@@ -1,0 +1,67 @@
+{
+  "model": "Fourier symbols of local central-difference L/N continuum Hamiltonians; not original quantum qubit models",
+  "wavevector_test": [
+    0.29,
+    -0.44,
+    0.21
+  ],
+  "constraint_checks": {
+    "gauss_rank": 3,
+    "all_constraint_rank": 4,
+    "poisson_comm_norm": 2.7809732887839817e-17,
+    "double_curl_divergence": 2.903608476555912e-17,
+    "physical_pairs": 2
+  },
+  "N_scalar_constraint_closure_residual": 2.237726045655905e-16,
+  "L_TT_exponent_q": 2.9999999999999996,
+  "N_TT_exponent_q": 0.9999999999999996,
+  "L_TT_prefactor": 0.9999999999999996,
+  "N_TT_prefactor": 0.9999999999999997,
+  "lattice_fit_exponents_N128_1to12": {
+    "L": 2.9338869805262844,
+    "N": 0.9779623268420946
+  },
+  "lattice_fit_exponents_N512_1to12": {
+    "L": 2.9959046854299234,
+    "N": 0.9986348951433072
+  },
+  "classical_full_spectrum_qz_0_3": {
+    "L": {
+      "eigenvalues_imag": [
+        -0.027000000000000003,
+        -0.027,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.027,
+        0.027000000000000003
+      ],
+      "nonzero_modes": 2
+    },
+    "N": {
+      "eigenvalues_imag": [
+        -0.3000000000000002,
+        -0.29999999999999993,
+        -2.571391052492541e-09,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        2.571391052492541e-09,
+        0.29999999999999993,
+        0.3000000000000002
+      ],
+      "nonzero_modes": 2
+    }
+  },
+  "central_difference_corner_zero": "sin(pi)=0: fake gapless edge mode; not physical prediction",
+  "assumption_a": "a=1 (arbitrary lattice units)",
+  "assumption_Jg": "J=g=1"
+}

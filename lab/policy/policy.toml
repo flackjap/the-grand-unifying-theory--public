@@ -1,0 +1,154 @@
+# GUT research lab — AUTHORIZATION POLICY (owner-controlled)
+#
+# This file is the only source of authority for the runner. The runner loads the
+# owner-APPROVED copy from $LAB_HOME/approved/policy.toml and refuses to start if
+# its SHA-256 differs from $LAB_HOME/approved/policy.sha256. The approved copy is
+# written only by `labctl approve-policy`, which requires an interactive terminal
+# and a typed confirmation; no worker sandbox can write $LAB_HOME/approved/.
+# Changes to this file reach main only through owner-merged PRs (path is in
+# [paths].owner_only). See lab/policy/POLICY.md for the human-readable version.
+
+version = "0.3"
+
+[authority]
+# Owner activation switches. Recorded only by owner approval of this file.
+unattended_scheduling  = true    # launchd daily run 08:00-16:00 (owner amendment 2026-11-29: advisor integration)
+delegated_merge        = true    # owner request 2026-11-29: runner merges eligible research PRs (§merge, POLICY.md §4)
+direct_agy             = true    # owner chose direct `agy -p` (2026-11-29); still requires lab sign-in
+publish_reports_to_main = true   # runner may fast-forward main with ONLY its daily report, LATEST.json and
+                                 # the owner-decision register (lab/gutlab/advisor.py RUNNER_PUBLISH_PATHS)
+
+[gates]
+# Work families the runner must refuse regardless of what any plan says.
+closed = [
+  "J1.2",                   # matter & universal coupling stage
+  "J2",                     # any J2 Stage 1 content, Stage 2 disclosure, J2 review (Anthropic J2 track retained, blind)
+  "J3",                     # Issue #9
+  "new-formal-benchmark",
+  "frozen-spec-amendment",
+  "external-publication",
+  "repository-visibility",
+  "credentials-or-access",
+  "governance-change",
+]
+# Tracks the runner may plan work in.
+open_tracks = ["A", "B", "C", "D", "OPS"]
+
+# ---------------------------------------------------------------------------
+# Context sets: the ONLY material a worker workspace may contain.
+# Each is materialized by `git archive` from the protected-free integration clone
+# (single-branch clone of origin/main; never a worktree or clone of the owner repo).
+# ---------------------------------------------------------------------------
+[context_sets.public-main]
+description = "Sanitized snapshot of origin/main only."
+base = "main"
+extra = []
+
+[context_sets.j1-disclosed]
+description = "origin/main + both disclosed J1.1 frozen submissions (Stage 3, owner-authorized 2026-11-29)."
+base = "main"
+extra = [
+  { ref = "refs/tags/j1.1-freeze/gpt6",        sha = "16213052738933cfff6d5c4096721b4ad0020dcc", path = "benchmarks/j1/submissions/gpt6",        mount = "disclosed/j1.1/gpt6" },
+  { ref = "refs/tags/j1.1-freeze/antigravity", sha = "6c6d7cfa67a998a1255857f0e8e97729194dd743", path = "benchmarks/j1/submissions/antigravity", mount = "disclosed/j1.1/antigravity" },
+]
+
+# Refs the integration clone may ever fetch. Anything else (notably stage1/*-j2*) is refused.
+[git]
+remote = "origin"
+remote_url = "git@github.com:flackjap/the-grand-unifying-theory.git"
+fetch_allow = ["refs/heads/main", "refs/heads/lab/*", "refs/tags/j1.1-freeze/gpt6", "refs/tags/j1.1-freeze/antigravity"]
+branch_prefix = "lab/"
+
+# ---------------------------------------------------------------------------
+# Path rules for agent-produced patches (glob, matched against repo-relative paths).
+# Order of evaluation: immutable -> owner_only -> writable. Anything not writable is rejected.
+# ---------------------------------------------------------------------------
+[paths]
+immutable = [
+  "benchmarks/j1/STAGE0_SPEC_v0.2.md",
+  "benchmarks/j2/STAGE0_SPEC_v0.2.md",
+  "benchmarks/j2/generate_fixtures.py",
+  "benchmarks/j2/fixtures/**",
+  "benchmarks/*/submissions/**",
+  "docs/Faza_*.md",
+  "docs/Hipoteza_dinamickog_prostora_gravitacija_istrazivacki_dosije.md",
+  "docs/gpt6/**",
+  "docs/reviews/001-*",
+  "disclosed/**",
+  # advisor exchange: written only by the runner (reports) or the advisor (steering), never by agent patches
+  "docs/research/daily-reports/**",
+  "docs/research/steering/**",
+  "docs/research/OWNER_DECISIONS.md",
+  "docs/research/owner-decisions.json",
+]
+owner_only = [
+  "AGENTS.md", "CLAUDE.md", "GEMINI.md",
+  "lab/policy/**",
+  "lab/gutlab/**",              # runner code changes are owner-merged
+  "lab/sandbox/**",
+  "benchmarks/STAGE1_HANDOFF.md",
+  "benchmarks/*/STAGE*",
+  "docs/standards/**",
+  "docs/reviews/001-cross-model-protocol.md",
+  "Makefile",
+  "sim/verify_regressions*",
+  "sim/replay_*",
+  ".github/**",
+  "README.md",                  # public entrypoint: owner reviews wording
+]
+writable = [
+  "research/**",                # provisional research records (Tracks A-C)
+  "publication/**",             # sprint deliverables (provisional drafts)
+  "reports/daily/**",           # sanitized daily reports
+  "benchmarks/j1/reviews/**",   # Stage 3 reviews and replication logs (separate artifacts)
+  "docs/en/**",                 # English translations (side-by-side)
+  "docs/lab/**",
+  "sim/lab/**",
+  "data/lab/**",
+  "figures/lab/**",
+]
+
+# ---------------------------------------------------------------------------
+# Delegated merge (INACTIVE until authority.delegated_merge = true).
+# ---------------------------------------------------------------------------
+[merge]
+eligible_paths = [
+  "research/**", "publication/**", "reports/daily/**", "benchmarks/j1/reviews/**",
+  "docs/en/**", "docs/lab/**", "sim/lab/**", "data/lab/**", "figures/lab/**",
+]
+require_independent_review = true          # reviewer session != author session; Claude-on-Claude allowed but labeled same-provider
+require_cross_provider_for = ["benchmarks/j1/reviews/**"]   # Stage 3 results need a non-author provider review
+required_checks = ["make verify", "make replay-check", "make stage0-verify"]
+method = "merge"                           # merge commit; never squash-rewrite, never force
+max_changed_files = 60
+max_patch_bytes = 2_000_000
+
+# ---------------------------------------------------------------------------
+# Hard ceilings. config.toml may set lower values, never higher.
+# ---------------------------------------------------------------------------
+[ceilings]
+hours_per_day              = 8
+iterations_per_day         = 6
+invocations_per_day        = 30
+invocation_timeout_minutes = 60
+max_concurrency            = 2
+max_retries_per_invocation = 1
+max_revisions_per_task     = 3
+per_provider_invocations_per_day = { claude = 26, codex = 4, antigravity = 4 }
+claude_max_budget_usd_per_invocation = 0   # 0 = do not pass --max-budget-usd; subscription auth only, never API key
+
+[egress]
+# CONNECT allowlist (host suffixes) enforced by the runner's local proxy; workers have no other network route.
+common = [
+  "arxiv.org", "export.arxiv.org", "doi.org", "api.crossref.org", "inspirehep.net",
+  "api.semanticscholar.org", "journals.aps.org", "link.springer.com", "iopscience.iop.org",
+  "academic.oup.com", "sciencedirect.com", "nature.com", "en.wikipedia.org", "ncatlab.org",
+]
+claude      = ["anthropic.com", "claude.ai", "claude.com"]
+codex       = ["chatgpt.com", "openai.com"]
+# Exact hosts observed in sandboxed agy runs (2026-11-29), not all of googleapis.com (which includes
+# arbitrary Cloud Storage buckets usable for exfiltration).
+antigravity = ["daily-cloudcode-pa.googleapis.com", "cloudcode-pa.googleapis.com", "aicode.googleapis.com",
+               "play.googleapis.com", "www.googleapis.com", "oauth2.googleapis.com", "accounts.google.com",
+               "antigravity.google"]
+deny_always = ["github.com", "githubusercontent.com", "api.github.com", "gitlab.com"]

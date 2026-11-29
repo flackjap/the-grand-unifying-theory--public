@@ -1,0 +1,150 @@
+{
+ "type": "object",
+ "additionalProperties": false,
+ "required": [
+  "status",
+  "summary",
+  "claims",
+  "negative_results",
+  "files_changed",
+  "commands_run",
+  "references",
+  "open_questions",
+  "blocker",
+  "notes_for_reviewer"
+ ],
+ "properties": {
+  "status": {
+   "type": "string",
+   "enum": [
+    "completed",
+    "partial",
+    "failed",
+    "blocked"
+   ]
+  },
+  "summary": {
+   "type": "string"
+  },
+  "claims": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "statement",
+     "kind",
+     "evidence",
+     "scope",
+     "confidence"
+    ],
+    "properties": {
+     "statement": {
+      "type": "string"
+     },
+     "kind": {
+      "type": "string",
+      "enum": [
+       "ESTABLISHED",
+       "MODEL_ASSUMPTION",
+       "DERIVATION",
+       "CONDITIONAL_CONSTRUCTION",
+       "NUMERICAL_OBSERVATION",
+       "HYPOTHESIS",
+       "OPEN_QUESTION"
+      ]
+     },
+     "evidence": {
+      "type": "string"
+     },
+     "scope": {
+      "type": "string"
+     },
+     "confidence": {
+      "type": "string",
+      "enum": [
+       "high",
+       "medium",
+       "low"
+      ]
+     }
+    }
+   }
+  },
+  "negative_results": {
+   "type": "array",
+   "items": {
+    "type": "string"
+   }
+  },
+  "files_changed": {
+   "type": "array",
+   "items": {
+    "type": "string"
+   }
+  },
+  "commands_run": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "cmd",
+     "exit_code",
+     "summary"
+    ],
+    "properties": {
+     "cmd": {
+      "type": "string"
+     },
+     "exit_code": {
+      "type": "integer"
+     },
+     "summary": {
+      "type": "string"
+     }
+    }
+   }
+  },
+  "references": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "citation",
+     "identifier",
+     "used_for",
+     "verified"
+    ],
+    "properties": {
+     "citation": {
+      "type": "string"
+     },
+     "identifier": {
+      "type": "string"
+     },
+     "used_for": {
+      "type": "string"
+     },
+     "verified": {
+      "type": "boolean"
+     }
+    }
+   }
+  },
+  "open_questions": {
+   "type": "array",
+   "items": {
+    "type": "string"
+   }
+  },
+  "blocker": {
+   "type": "string"
+  },
+  "notes_for_reviewer": {
+   "type": "string"
+  }
+ },
+ "$schema": "http://json-schema.org/draft-07/schema#"
+}

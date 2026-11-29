@@ -1,0 +1,33 @@
+# Compiled C++ simulation binaries
+sim/e7_radial
+sim/e7_two_body
+sim/c1_light_metric
+sim/c2_rotation_fd
+sim/c3_emergent_spin2
+sim/d1_entanglement_geometry
+sim/d2_phase_d_e_benchmark
+sim/e1_bmv_entanglement
+sim/e2_poisson_causal_network
+sim/f1_sorkin_entanglement
+sim/f2_everpresent_lambda
+sim/g1_everpresent_rev
+sim/g2_bmv_feasibility
+sim/h1_curved_sj_bd
+sim/h2_gquest_interferometer
+sim/i0_medium_challenge
+sim/i1_curved_mutual_info_and_defects
+sim/i2_bmv_stern_gerlach
+sim/verify_regressions
+sim/n3_mutual_info_sweep
+sim/replay_f1_h1_i1_fixed_tqli
+*.o
+*.out
+*.dSYM/
+
+# OS / Editor artifacts
+.DS_Store
+Thumbs.db
+__pycache__/
+*.pyc
+.vscode/
+.idea/

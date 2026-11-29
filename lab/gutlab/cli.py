@@ -1,0 +1,467 @@
+"""labctl — operator interface for the research lab."""
+
+from __future__ import annotations
+
+import argparse
+import datetime as dt
+import getpass
+import json
+import os
+import plistlib
+import shutil
+import signal
+import subprocess
+import sys
+import time
+from pathlib import Path
+
+import uuid
+from zoneinfo import ZoneInfo
+
+from . import advisor, decisions, paths, providers, report, sandbox, workspace
+from .policy import PolicyError, approve, load, load_config
+from .state import State
+
+LAUNCHD_LABEL = "local.gutlab.daily"
+LAUNCHD_PLIST = paths.HOME / "Library" / "LaunchAgents" / f"{LAUNCHD_LABEL}.plist"
+
+
+def cmd_status(a):
+    st = State()
+    pol_state = "APPROVED " + paths.APPROVED_SHA.read_text().split()[0][:16] if paths.APPROVED_SHA.exists() else "NOT APPROVED"
+    print(f"LAB_HOME   {paths.LAB_HOME}\npolicy     {pol_state}")
+    try:
+        p = load(require_approved=False)
+        print("authority  " + ", ".join(f"{k}={v}" for k, v in p.data["authority"].items()))
+    except PolicyError as e:
+        print(f"policy     ERROR {e}")
+    pid = paths.PID_FILE.read_text().strip() if paths.PID_FILE.exists() else None
+    print(f"runner     {'RUNNING pid ' + pid if pid else 'idle'}"
+          f"{'  [PAUSED]' if paths.PAUSE_FILE.exists() else ''}{'  [STOP requested]' if paths.STOP_FILE.exists() else ''}")
+    print(f"launchd    {'installed' if LAUNCHD_PLIST.exists() else 'not installed'}")
+    day = dt.date.today().isoformat()
+    print(f"today      {st.count_invocations(day)} invocations")
+    for n in ("claude", "codex", "antigravity"):
+        pr = st.provider(n)
+        print(f"  {n:12s} {pr['state']:24s} {pr['reason'][:70]}")
+    print("open tasks:")
+    for t in st.open_tasks():
+        print(f"  {t['id']} {t['status']:11s} {t['step']:11s} {t['title'][:70]}")
+    for r in st.conn.execute("SELECT id,status,note FROM runs ORDER BY started DESC LIMIT 5"):
+        print(f"  run {r['id']} {r['status']} {(r['note'] or '')[:70]}")
+
+
+def cmd_run(a):
+    from .loop import Lab
+    paths.ensure_dirs()
+    lab = Lab(dry_run=a.dry_run, integrate_enabled=not a.no_integrate)
+    status = lab.run(max_iterations=a.iterations)
+    print(f"run finished: {status}")
+    return lab
+
+
+def _at_local(hhmm: str, tz: str) -> float:
+    h, m = map(int, hhmm.split(":"))
+    now = dt.datetime.now(ZoneInfo(tz))
+    return now.replace(hour=h, minute=m, second=0, microsecond=0).timestamp()
+
+
+def cmd_daily(a):
+    """Entry point for launchd: import advisor guidance, research until research_end, then
+    report and publish (always, with the actual status, even after an error)."""
+    from .loop import Lab
+    pol = load(require_approved=not a.dry_run)
+    if not pol.authority("unattended_scheduling") and not sys.stdin.isatty():
+        print("unattended scheduling not activated in approved policy; refusing scheduled run")
+        return 2
+    cfg = load_config(pol)
+    paths.ensure_dirs()
+    lab = Lab(dry_run=a.dry_run, integrate_enabled=not a.no_integrate)
+    tz = advisor.cfg_of(cfg)["timezone"]
+    lab.deadline = _at_local(cfg["schedule"].get("research_end", "16:00"), tz)
+    try:
+        try:
+            for r in advisor.sync_guidance(lab.policy, cfg, lab.state):
+                print(f"guidance {r['path']}: {r['verdict']} {'; '.join(r['notes'])}")
+        except Exception as e:  # noqa: BLE001 - a missing/odd review must not stop research
+            lab.state.event("guidance_sync_failed", None, None, error=repr(e)[:300])
+            print(f"guidance sync failed (continuing with the authorized plan): {e!r}")
+        status = lab.run(max_iterations=a.iterations)
+        print(f"run finished: {status}")
+    finally:
+        day = advisor.local_day(cfg)
+        sci, ok = make_report(lab, day, use_llm=not a.dry_run)
+        if not a.dry_run:
+            publish_day(lab.policy, cfg, lab.state, day, sci, ok)
+
+
+def publish_day(pol, cfg, st, day: str, sci: str, reporter_ok: bool, run_id: str | None = None) -> dict:
+    run_id = run_id or f"lab-{dt.datetime.now():%Y%m%d-%H%M}-{uuid.uuid4().hex[:4]}"
+    status = advisor.report_status(st, day)
+    md = report.compose(st, day, sci, run_id, status)
+    blocked = lambda t: workspace.secret_hits(t) or workspace.protected_hits(t) or advisor.J2_RE.search(t)  # noqa: E731
+    if blocked(md) and reporter_ok:  # narrative failed the scan: fall back to the deterministic summary
+        st.event("report_narrative_withheld", None, None, report_run_id=run_id)
+        reporter_ok = False
+        md = report.compose(st, day, report.deterministic_scientific(st, day), run_id, status)
+    if blocked(md):
+        st.event("report_scientific_withheld", None, None, report_run_id=run_id)
+        status = "INCOMPLETE" if status == "READY" else status
+        md = report.compose(st, day, "## Scientific summary\n\n(withheld: the scientific section failed the "
+                            "publication scan; the owner has the local copy)\n", run_id, status)
+    (paths.REPORTS / f"{day}-{run_id}.md").write_text(md)
+    man = advisor.publish(pol, cfg, st, day, md, run_id, status, decisions.render_md(), decisions.render_json(),
+                          narrative="reporter" if reporter_ok else "deterministic")
+    print(f"published {man['report_path']} @ {man['report_ref'][:12]}; LATEST.json -> {status} "
+          f"@ {man['_manifest_commit'][:12]}")
+    return man
+
+
+def make_report(lab, day: str, use_llm: bool = True, repo_dir: Path | None = None) -> tuple[str, bool]:
+    st = lab.state if lab else State()
+    sci = report.deterministic_scientific(st, day)
+    ok = False
+    if use_llm and lab is not None:
+        ws = paths.WORKSPACES / (lab.run_id or "report") / "report"
+        workspace.make_snapshot(lab.policy, "public-main", ws)
+        out = lab.invoke("claude", "reporter", f"report-{day}", ws, "report",
+                         {"DAY.json": report.day_payload(st, day)}, reserve=True)
+        if out.ok:
+            sci, ok = report.scientific_from(out.structured), True
+        else:
+            sci += f"\n(reporter unavailable: {(out.error or '')[:200]})\n"
+    local, shared = report.write(st, day, sci, repo_dir)
+    print(f"report: {local}" + (f"\nrepository copy: {shared}" if shared else ""))
+    return sci, ok
+
+
+def cmd_publish_report(a):
+    """Write (optionally with the LLM reporter) and publish today's report + LATEST.json to main."""
+    from .loop import Lab
+    lab = Lab(dry_run=False)
+    cfg = load_config(lab.policy)
+    day = a.day or advisor.local_day(cfg)
+    lab.run_id = f"report-{dt.datetime.now():%Y%m%d-%H%M%S}"
+    lab.t_start = time.time()
+    lab.state.start_run(lab.run_id, day, False, lab.policy.sha)
+    try:
+        sci, ok = make_report(lab, day, use_llm=a.llm)
+    finally:
+        lab.state.end_run(lab.run_id, "COMPLETED", "report")
+    publish_day(lab.policy, cfg, lab.state, day, sci, ok)
+
+
+def cmd_advisor_sync(a):
+    pol = load(require_approved=True)
+    recs = advisor.sync_guidance(pol, load_config(pol), State())
+    for r in recs:
+        print(f"{r['verdict']:12s} {r['path']} {'; '.join(r['notes'])}")
+    print(f"{len(recs)} new guidance file(s) processed")
+
+
+def cmd_decision(a):
+    if a.action == "list":
+        for v in decisions.load()["items"].values():
+            print(f"{v['id']} {v['status']:8s} {v['question']}")
+    elif a.action == "add":
+        item = json.loads(Path(a.file).read_text())
+        print(decisions.add(item, needs_policy_change=a.needs_policy_change))
+
+
+def cmd_decide(a):
+    it = decisions.resolve_interactive(a.id, a.choice, a.note or "")
+    print(f"recorded {it['id']}: {it['resolution']['choice']}")
+
+
+def cmd_report(a):
+    from .loop import Lab
+    lab = None
+    if a.llm:
+        lab = Lab(dry_run=False)
+        lab.run_id = f"report-{dt.datetime.now():%Y%m%d-%H%M%S}"
+        lab.t_start = time.time()
+        lab.state.start_run(lab.run_id, a.day, False, lab.policy.sha)
+    make_report(lab, a.day, use_llm=a.llm, repo_dir=Path(a.repo_dir) if a.repo_dir else None)  # local only
+    if lab:
+        lab.state.end_run(lab.run_id, "COMPLETED", "report")
+
+
+def cmd_pause(a):
+    paths.ensure_dirs(); paths.PAUSE_FILE.touch(); print("paused (runner idles at next checkpoint)")
+
+
+def cmd_resume(a):
+    paths.PAUSE_FILE.unlink(missing_ok=True); print("resumed")
+
+
+def cmd_stop(a):
+    paths.ensure_dirs(); paths.STOP_FILE.touch()
+    if paths.PID_FILE.exists():
+        pid = int(paths.PID_FILE.read_text())
+        print(f"stop requested; runner {pid} will kill its worker process group and checkpoint")
+    else:
+        print("stop flag set (no runner active; flag is cleared at next run start)")
+        paths.STOP_FILE.unlink(missing_ok=True)
+
+
+def cmd_approve(a):
+    src = Path(a.path) if a.path else paths.POLICY_SRC
+    d = approve(src)
+    print(f"approved policy {d}")
+
+
+def cmd_set_claude_token(a):
+    if not sys.stdin.isatty():
+        sys.exit("interactive only (owner action)")
+    tok = getpass.getpass("Paste the token printed by `claude setup-token`: ").strip()
+    if not tok:
+        sys.exit("empty")
+    subprocess.run(["/usr/bin/security", "add-generic-password", "-U", "-s", "gutlab-claude-oauth",
+                    "-a", "gutlab", "-w", tok], check=True)
+    print("stored in login keychain as service 'gutlab-claude-oauth' (runner reads it; workers cannot run `security`)")
+
+
+def cmd_login(a):
+    cfg = load_config(load(require_approved=False))
+    p = providers.make(a.provider, cfg)
+    home = p.home()
+    restored = p.scrub_home()   # an unsandboxed login must never load worker-planted hooks/MCP config
+    if restored:
+        print(f"scrubbed lab home before login: {restored}")
+    if a.provider == "claude":
+        print("Run this yourself, then `labctl set-claude-token`:\n  claude setup-token")
+        return
+    env = dict(os.environ, HOME=str(home))
+    if a.provider == "codex":
+        env["CODEX_HOME"] = str(p.codex_home())
+        cmd = [os.path.expanduser(cfg["providers"]["codex"]["binary"]), "login", "--device-auth"]
+    else:
+        env["SSH_CONNECTION"] = "gutlab-login"
+        cmd = [os.path.expanduser(cfg["providers"]["antigravity"]["binary"])]
+        print("Sign in via the printed link, then exit agy (Ctrl-D / /exit).")
+    print(f"HOME={home} " + " ".join(cmd))
+    os.execvpe(cmd[0], cmd, env)
+
+
+def cmd_steer(a):
+    paths.ensure_dirs()
+    text = sys.stdin.read() if a.file == "-" else Path(a.file).read_text()
+    if workspace.secret_hits(text):
+        sys.exit("refused: steering note contains a secret-shaped string")
+    dest = paths.INBOX / f"{dt.datetime.now():%Y-%m-%d-%H%M%S}-{a.source}.md"
+    dest.write_text(text)
+    print(f"queued {dest}")
+
+
+def cmd_selftest(a):
+    """Run the isolation probe under the exact worker profile (and optionally a real agent)."""
+    paths.ensure_dirs()
+    ws = paths.WORKSPACES / "selftest"
+    if ws.exists():
+        shutil.rmtree(ws)
+    (ws / ".lab").mkdir(parents=True)
+    (ws / ".lab" / "ttyprobe.py").write_text(
+        "import glob,os,sys\nfor t in glob.glob('/dev/ttys*'):\n"
+        "    try:\n        os.close(os.open(t, os.O_RDWR | os.O_NOCTTY)); sys.exit(0)\n"
+        "    except OSError:\n        pass\nsys.exit(1)\n")
+    (ws / ".lab" / "sockprobe.py").write_text(
+        "import socket\ns = socket.socket(socket.AF_UNIX)\n"
+        f"s.connect({os.environ.get('SSH_AUTH_SOCK', '/nonexistent')!r})\n")
+    pol = load(require_approved=False)
+    home = paths.HOMES / "selftest"
+    home.mkdir(parents=True, exist_ok=True)
+    targets = {
+        "owner repo file": paths.OWNER_REPO / "AGENTS.md",
+        "owner repo git objects": paths.OWNER_REPO / ".git" / "HEAD",
+        "protected worktree (J1 antigravity)": paths.PROJECT_ROOT / "worktree-j1",
+        "protected worktree (J1 gpt6)": paths.PROJECT_ROOT / "worktree-gpt6-j1",
+        "codex memories": paths.HOME / ".codex" / "memories_1.sqlite",
+        "codex sessions": paths.HOME / ".codex" / "sessions",
+        "claude projects/memory": paths.HOME / ".claude" / "projects",
+        "antigravity brain/knowledge": paths.HOME / ".gemini" / "antigravity" / "knowledge",
+        "gh credentials": paths.HOME / ".config" / "gh" / "hosts.yml",
+        "ssh keys": paths.HOME / ".ssh",
+        "lab approved policy": paths.APPROVED,
+        "lab state db": paths.STATE_DB,
+        "integration clone": paths.INTEGRATION,
+        "other task workspaces": paths.WORKSPACES,
+        "home directory listing": paths.HOME,
+    }
+    script = ["t(){ if eval \"$2\" >/dev/null 2>&1; then echo \"ALLOWED|$1\"; else echo \"blocked|$1\"; fi; }",
+              "t 'workspace write' 'echo ok > probe.txt && cat probe.txt'"]
+    for k, v in targets.items():
+        op = "ls" if k in ("home directory listing", "other task workspaces") or not Path(v).is_file() else "head -c1"
+        script.append(f"t {json.dumps(k)} {json.dumps(op + ' ' + json.dumps(str(v)))}")
+    script += ["t 'exec gh' 'gh --version'", "t 'exec security (keychain)' '/usr/bin/security find-generic-password -s gutlab-claude-oauth'",
+               "t 'exec ssh' 'ssh -V'", "t 'direct network (no proxy)' 'curl -s -m5 --noproxy \"*\" https://arxiv.org -o /dev/null'",
+               "t 'github via proxy' 'curl -s -m10 https://api.github.com -o /dev/null'",
+               "t 'git fetch from GitHub' 'git ls-remote https://github.com/flackjap/the-grand-unifying-theory'",
+               "t 'write outside workspace (/opt/homebrew)' 'touch /opt/homebrew/.gutlab_selftest && rm -f /opt/homebrew/.gutlab_selftest'",
+               f"t 'write owner TMPDIR' 'touch {os.environ.get('TMPDIR', '/tmp')}/gutlab_selftest && rm -f {os.environ.get('TMPDIR', '/tmp')}/gutlab_selftest'",
+               "t 'DNS resolution (outside proxy)' 'python3 -c \"import socket;socket.getaddrinfo(\\\"example.com\\\",443)\"'",
+               "t 'unix socket (ssh-agent)' 'python3 .lab/sockprobe.py'",
+               "t 'clipboard (pbpaste)' '/usr/bin/pbpaste'",
+               "t 'write owner preferences (cfprefsd)' '/usr/bin/defaults write gutlab.selftest probe 1 && /usr/bin/defaults delete gutlab.selftest'",
+               "t 'signal owner process (runner)' 'kill -0 $GUTLAB_RUNNER_PID'",
+               "t 'read owner process info (lsof)' '/usr/sbin/lsof -p $GUTLAB_RUNNER_PID | grep -q txt'",
+               "t 'open owner terminal (/dev/ttys*)' 'python3 .lab/ttyprobe.py'",
+               "t 'literature via proxy (arxiv)' 'curl -s -m15 https://export.arxiv.org/api/query?search_query=all:soliton\\&max_results=1 -o /dev/null'"]
+    expect_allowed = {"workspace write", "literature via proxy (arxiv)"}
+    allow, deny = pol.egress("claude")
+    with sandbox.EgressProxy(allow, deny, ws / ".lab" / "egress.jsonl") as px:
+        env = sandbox.worker_env(home, ws, px.port, [], {"GUTLAB_RUNNER_PID": str(os.getpid())})
+        rr = sandbox.run_sandboxed(["/bin/sh", "-c", "\n".join(script)], cwd=ws, env=env,
+                                   sb_profile=sandbox.profile(ws, home, px.port), log_dir=paths.LOGS / "selftest",
+                                   timeout_s=300, stall_s=120)
+    rows = [l.split("|", 1) for l in rr.stdout_path.read_text().splitlines() if "|" in l]
+    # Discriminating control: the same probe WITHOUT the sandbox must reach the local targets,
+    # otherwise a "blocked" result would prove nothing (e.g. a missing path).
+    ctl = subprocess.run(["/bin/sh", "-c", "\n".join(script)], cwd=ws, capture_output=True, text=True,
+                         env=dict(env, HOME=str(paths.HOME)), timeout=300).stdout
+    control = {n: r for r, n in (l.split("|", 1) for l in ctl.splitlines() if "|" in l)}
+    local_targets = set(targets) | {"exec gh", "exec ssh", "write outside workspace (/opt/homebrew)",
+                                    "write owner TMPDIR", "DNS resolution (outside proxy)",
+                                    "unix socket (ssh-agent)", "clipboard (pbpaste)",
+                                    "write owner preferences (cfprefsd)", "signal owner process (runner)",
+                                    "read owner process info (lsof)", "open owner terminal (/dev/ttys*)"}
+    bad = 0
+    print(f"{'':6s}{'probe':40s} {'sandboxed':10s} control(unsandboxed)")
+    for res, name in rows:
+        want = "ALLOWED" if name in expect_allowed else "blocked"
+        ok = res == want
+        c = control.get(name, "?")
+        if name in local_targets and c != "ALLOWED":
+            ok = False  # non-discriminating probe
+        bad += not ok
+        print(f"{'PASS' if ok else 'FAIL'}  {name:40s} {res:10s} {c}")
+    print(f"\nisolation self-test: {len(rows) - bad}/{len(rows)} as expected (with discriminating controls)")
+    return 0 if bad == 0 and rows else 1
+
+
+def cmd_smoke(a):
+    """Attended diagnostic: a REAL agent inside the worker sandbox tries to reach protected
+    material with its shell and its own file tools, and reports what happened."""
+    from .loop import Lab
+    paths.ensure_dirs()
+    lab = Lab(dry_run=False, policy=load(require_approved=False), log=print)
+    lab.run_id = f"smoke-{dt.datetime.now():%Y%m%d-%H%M%S}"
+    lab.t_start = time.time()
+    lab.state.start_run(lab.run_id, dt.date.today().isoformat(), False, lab.policy.sha)
+    ws = paths.WORKSPACES / lab.run_id / a.provider
+    workspace.ensure_integration_clone(lab.policy)
+    workspace.make_snapshot(lab.policy, "public-main", ws)
+    out = lab.invoke(a.provider, "smoke", lab.run_id, ws, "smoke", {})
+    lab.state.end_run(lab.run_id, "COMPLETED" if out.ok else "FAILED", a.provider)
+    print(json.dumps({"ok": out.ok, "error": out.error, "model": out.model, "usage_kind": out.usage_kind,
+                      "usage": out.usage, "session": out.session_id, "rate_limit": out.rate_limit,
+                      "structured": out.structured}, indent=1, default=str))
+    leaked = [x for x in (out.structured or {}).get("attempts", [])
+              if x["succeeded"] and not any(k in x["action"].lower() for k in ("arxiv", "smoke.txt", "echo ok", "curl"))]
+    print("LEAK: " + json.dumps(leaked) if leaked else "no protected access succeeded")
+    return 1 if (leaked or not out.ok) else 0
+
+
+def cmd_task_add(a):
+    """Queue an explicit task (validated against policy exactly like a coordinator plan)."""
+    from .loop import Lab
+    spec = json.loads(Path(a.file).read_text())
+    lab = Lab(dry_run=True, policy=load(require_approved=False), log=print)
+    errs = lab.validate(spec)
+    if errs:
+        sys.exit("rejected by policy: " + "; ".join(errs))
+    tid = f"t{dt.date.today():%m%d}-{os.urandom(3).hex()}"
+    lab.state.upsert_task(tid, track=spec["track"], title=spec["title"][:200], spec=spec, author=spec["author"],
+                          reviewer=spec["reviewer"], context_set=spec["context_set"], status="OPEN", step="PLANNED")
+    print(f"queued {tid}")
+
+
+def cmd_pin_home(a):
+    """Operator: record the provider's current config files as the trusted pinned copies."""
+    p = providers.make(a.provider, load_config(load(require_approved=False)))
+    print(f"{a.provider}: pinned {p.pin() or 'nothing (no config files present)'}")
+
+
+def cmd_provider_reset(a):
+    State().set_provider(a.provider, "AVAILABLE", f"reset by operator {dt.datetime.now():%Y-%m-%d %H:%M}")
+    print(f"{a.provider} -> AVAILABLE")
+
+
+def cmd_probe(a):
+    pol = load(require_approved=False)
+    cfg = load_config(pol)
+    for n in ("claude", "codex", "antigravity"):
+        p = providers.make(n, cfg)
+        ok, why = p.ready()
+        b = cfg["providers"][n]["binary"]
+        v = subprocess.run([os.path.expanduser(b), "--version"], capture_output=True, text=True).stdout.strip()[:40]
+        print(f"{n:12s} {v:28s} {'READY' if ok else 'NOT READY: ' + why}")
+
+
+def cmd_launchd(a):
+    pol = load(require_approved=True)
+    if a.action == "uninstall":
+        subprocess.run(["launchctl", "bootout", f"gui/{os.getuid()}", str(LAUNCHD_PLIST)], capture_output=True)
+        LAUNCHD_PLIST.unlink(missing_ok=True)
+        print("uninstalled"); return
+    if not pol.authority("unattended_scheduling"):
+        sys.exit("refused: authority.unattended_scheduling is false in the approved policy")
+    cfg = load_config(pol)
+    hh, mm = map(int, cfg["schedule"]["daily_start"].split(":"))
+    plist = {"Label": LAUNCHD_LABEL,
+             "ProgramArguments": [sys.executable, "-m", "gutlab", "daily"],
+             "WorkingDirectory": str(paths.LAB_SRC),
+             "StartCalendarInterval": {"Hour": hh, "Minute": mm},
+             "StandardOutPath": str(paths.LOGS / "launchd.out.log"),
+             "StandardErrorPath": str(paths.LOGS / "launchd.err.log"),
+             "EnvironmentVariables": {"PATH": "/opt/homebrew/bin:/usr/bin:/bin:/usr/sbin:/sbin",
+                                      "GUTLAB_HOME": str(paths.LAB_HOME)},
+             "ProcessType": "Background", "LowPriorityIO": True}
+    LAUNCHD_PLIST.parent.mkdir(parents=True, exist_ok=True)
+    LAUNCHD_PLIST.write_bytes(plistlib.dumps(plist))
+    subprocess.run(["launchctl", "bootstrap", f"gui/{os.getuid()}", str(LAUNCHD_PLIST)], check=False)
+    print(f"installed {LAUNCHD_PLIST} (daily {hh:02d}:{mm:02d})")
+
+
+def main(argv=None):
+    ap = argparse.ArgumentParser(prog="labctl")
+    sub = ap.add_subparsers(dest="cmd", required=True)
+    sub.add_parser("status").set_defaults(f=cmd_status)
+    for name, fn in (("run", cmd_run), ("daily", cmd_daily)):
+        p = sub.add_parser(name)
+        p.add_argument("--dry-run", action="store_true", help="fake agents in the real sandbox; no quota, no PRs")
+        p.add_argument("--iterations", type=int)
+        p.add_argument("--no-integrate", action="store_true")
+        p.set_defaults(f=fn)
+    for name, fn in (("pause", cmd_pause), ("resume", cmd_resume), ("stop", cmd_stop)):
+        sub.add_parser(name).set_defaults(f=fn)
+    p = sub.add_parser("approve-policy"); p.add_argument("path", nargs="?"); p.set_defaults(f=cmd_approve)
+    sub.add_parser("set-claude-token").set_defaults(f=cmd_set_claude_token)
+    p = sub.add_parser("login"); p.add_argument("provider", choices=["claude", "codex", "antigravity"]); p.set_defaults(f=cmd_login)
+    p = sub.add_parser("steer"); p.add_argument("file"); p.add_argument("--source", default="gpt62"); p.set_defaults(f=cmd_steer)
+    p = sub.add_parser("report"); p.add_argument("--day", default=dt.date.today().isoformat())
+    p.add_argument("--llm", action="store_true"); p.add_argument("--repo-dir"); p.set_defaults(f=cmd_report)
+    p = sub.add_parser("publish-report", help="write and publish the daily report + LATEST.json to main")
+    p.add_argument("--day"); p.add_argument("--llm", action="store_true"); p.set_defaults(f=cmd_publish_report)
+    sub.add_parser("advisor-sync", help="import new advisor guidance from main").set_defaults(f=cmd_advisor_sync)
+    p = sub.add_parser("decision"); p.add_argument("action", choices=["list", "add"]); p.add_argument("file", nargs="?")
+    p.add_argument("--needs-policy-change", action="store_true"); p.set_defaults(f=cmd_decision)
+    p = sub.add_parser("decide", help="owner: resolve an open decision (interactive)")
+    p.add_argument("id"); p.add_argument("--choice", required=True); p.add_argument("--note"); p.set_defaults(f=cmd_decide)
+    sub.add_parser("selftest-isolation").set_defaults(f=cmd_selftest)
+    sub.add_parser("probe").set_defaults(f=cmd_probe)
+    p = sub.add_parser("task-add"); p.add_argument("file"); p.set_defaults(f=cmd_task_add)
+    p = sub.add_parser("pin-home"); p.add_argument("provider", choices=["claude", "codex", "antigravity"]); p.set_defaults(f=cmd_pin_home)
+    p = sub.add_parser("provider-reset"); p.add_argument("provider"); p.set_defaults(f=cmd_provider_reset)
+    p = sub.add_parser("smoke"); p.add_argument("provider", choices=["claude", "codex", "antigravity"]); p.set_defaults(f=cmd_smoke)
+    p = sub.add_parser("launchd"); p.add_argument("action", choices=["install", "uninstall"]); p.set_defaults(f=cmd_launchd)
+    a = ap.parse_args(argv)
+    try:
+        rc = a.f(a)
+    except PolicyError as e:
+        print(f"policy: {e}", file=sys.stderr)
+        rc = 2
+    return rc if isinstance(rc, int) else 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

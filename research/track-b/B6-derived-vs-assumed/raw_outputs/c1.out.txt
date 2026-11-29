@@ -1,0 +1,49 @@
+=== TEST C1-1A: Optical/Refractive Scalar Soliton — Exact WEP Violation Audit ===
+  L = (1/2)[s_t^2 - |grad s|^2] + s^-4 |psi_t|^2 - |grad psi|^2 - s^-2 |psi|^2
+  Analytic theorem: M_grav/M_inert = 4*pi*C/E = 1 + 4*I_grad_f/E  (violates WEP!)
+  s_c_hat  omega_hat   E_hat     I_df/E    4pi*C/E (num)   1+4I_df/E (th)   I_ds/(2I_df)
+   0.4617   0.88796     2.954   0.09660      1.386380        1.386380        1.000000
+   0.5258   0.87633     3.308   0.09127      1.365065        1.365065        1.000000
+   0.6103   0.87190     3.996   0.07735      1.309389        1.309389        1.000000
+   0.6868   0.88053     4.700   0.06175      1.247011        1.247011        1.000000
+   0.7649   0.89991     5.328   0.04524      1.180959        1.180959        1.000000
+   0.8446   0.92813     5.607   0.02890      1.115603        1.115603        1.000000
+   0.9070   0.95479     5.244   0.01677      1.067081        1.067081        1.000000
+  -> Eotvos parameter eta between w=0.888 and w=0.955 in Optical Scalar Model: eta = 0.2603 (MICROSCOPE: < 2e-15!)
+
+=== TEST C1-1B: Linearized Spin-2 Tensor Metric from Exact Soliton T_{mu nu} (Laue's Theorem & gamma_PPN) ===
+  nabla^2 hbar_{mu nu} = -16*pi*G * T_{mu nu},  h_{mu nu} = hbar_{mu nu} - (1/2) eta_{mu nu} hbar
+  omega_hat     E_tot    int(T_ii)/E (Laue!)    M_g/M_i (spin-2)    gamma_PPN (h_rr/h_00)
+    0.28841    85.542    +1.240975e-08           1.000000             +1.000000
+    0.47403    43.658    +3.315891e-09           1.000000             +1.000000
+    0.66397    25.359    +8.721775e-10           1.000000             +1.000000
+    0.85555    13.393    +1.012490e-10           1.000000             +1.000000
+
+=== TEST C1-2: Direct 2D Real-Time Wave-Packet ('Light') Bending & Shapiro Delay ===
+Flat-space wave-packet calibration (h=0.12, k0=3.2, z_R=28.8): theta_flat = +0.000000 rad, disp_offset = +0.9252
+
+  Model                       b    theta_PDE (rad)  theta_GR (rad)   ratio    dt_Shapiro   dt_GR    ratio
+  M-FLS Scalar (g=-1)      14.0      +0.000015        +0.044423     0.000      +0.0018   +0.9418    0.002
+  M-FLS Scalar (g=-1)      18.0      +0.000007        +0.032000     0.000      +0.0014   +0.7910    0.002
+  M-FLS Scalar (g=-1)      22.0      +0.000004        +0.024125     0.000      +0.0011   +0.6798    0.002
+  M-FLS Scalar (g=-1)      26.0      +0.000002        +0.018783     0.000      +0.0009   +0.5947    0.001
+
+  Optical Scalar (g=+1)    14.0      +0.049198        +0.044423     1.108      +1.0108   +0.9418    1.073
+  Optical Scalar (g=+1)    18.0      +0.034639        +0.032000     1.082      +0.8302   +0.7910    1.050
+  Optical Scalar (g=+1)    22.0      +0.025750        +0.024125     1.067      +0.7048   +0.6798    1.037
+  Optical Scalar (g=+1)    26.0      +0.019860        +0.018783     1.057      +0.6120   +0.5947    1.029
+
+  Spin-2 Tensor (g=+1)     14.0      +0.048612        +0.044423     1.094      +1.0047   +0.9418    1.067
+  Spin-2 Tensor (g=+1)     18.0      +0.034321        +0.032000     1.073      +0.8264   +0.7910    1.045
+  Spin-2 Tensor (g=+1)     22.0      +0.025556        +0.024125     1.059      +0.7022   +0.6798    1.033
+  Spin-2 Tensor (g=+1)     26.0      +0.019733        +0.018783     1.051      +0.6100   +0.5947    1.026
+
+Spin-2 wave-packet deflection fit: Delta_theta_inf(b) = 0.9367 * b^(-1.0661)  [GR exact: 0.7200 * b^(-1.0000)]
+
+=== TEST C1-3: Relativistic Bound Orbit & Perihelion Precession (e = 0.25, p = 2000 r_g) ===
+  Metric candidate                            dphi_num (rad)   dphi/dphi_GR   1PN analytic   Verdict
+  (1) M-FLS Scalar           (g=-1, b=1/2)     -0.0015710        -0.1667        -0.1667     FALSIFIED (retrograde, -1/6 GR)
+  (2) Linear Optical Scalar  (g=+1, b=1/2)     +0.0110267        +1.1700        +1.1667     FALSIFIED (+16.7% excess + WEP/LV)
+  (3) Linearized Spin-2      (g=+1, b=0)       +0.0125974        +1.3366        +1.3333     FALSIFIED (+33.3% excess: needs self-coupling!)
+  (4) Exponential Optical    (g=+1, b=+1)      +0.0094428        +1.0019        +1.0000     Matches static 1PN, FALSIFIED by LV/WEP/FD/GW
+  (5) Nonlinear Spin-2 / GR  (g=+1, b=+1)      +0.0094410        +1.0017        +1.0000     MATCHES GR (unique Lorentz+WEP+1PN solution)

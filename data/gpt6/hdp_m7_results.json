@@ -1,0 +1,360 @@
+{
+  "study": "M7",
+  "version": "1.0",
+  "units": "natural lattice units a=hbar=g=1 except where explained",
+  "cube_quantum_link": {
+    "vertices": 8,
+    "links": 12,
+    "faces": 6,
+    "unconstrained": 531441,
+    "gauss_states": 69,
+    "independent_faces": 5,
+    "connected_components": 1,
+    "undirected_transitions": 204,
+    "second_order_ground_coefficient": -6,
+    "microscopic_fourth_order_check": {
+      "path_count": 24,
+      "middle_energies_counts": {
+        "2": 16,
+        "4": 8
+      },
+      "amplitude_coefficient_t4_over_U3": -2.5
+    },
+    "small_K_log_fit_exponent": 1.9951767367245625,
+    "small_K_log_fit_coefficient": 5.889850499365285,
+    "samples": [
+      {
+        "K": 0.0,
+        "ground_energy": 0.0,
+        "spectral_gap": 2.0,
+        "electric_energy": 0.0,
+        "mean_plaquette_response": 0.0,
+        "lowest_energies": [
+          0.0,
+          2.0,
+          2.0,
+          2.0,
+          2.0,
+          2.0
+        ]
+      },
+      {
+        "K": 0.02,
+        "ground_energy": -0.0023988818786858128,
+        "spectral_gap": 1.9988110382170496,
+        "electric_energy": 0.002396649385481436,
+        "mean_plaquette_response": 0.039962760534723134,
+        "lowest_energies": [
+          -0.0023988818786858128,
+          1.9964121563383639,
+          1.99799720978708,
+          1.9979972097870813,
+          1.9979972097870835,
+          1.9983843375018497
+        ]
+      },
+      {
+        "K": 0.03,
+        "ground_energy": -0.005394351342991641,
+        "spectral_gap": 1.9973553734509395,
+        "electric_energy": 0.005383096512432567,
+        "mean_plaquette_response": 0.05987471030790734,
+        "lowest_energies": [
+          -0.005394351342991641,
+          1.9919610221079478,
+          1.9954859368601845,
+          1.9954859368601863,
+          1.9954859368601863,
+          1.9963208279901452
+        ]
+      },
+      {
+        "K": 0.05,
+        "ground_energy": -0.014956703629231207,
+        "spectral_gap": 1.9929152766780451,
+        "electric_energy": 0.014871006295723735,
+        "mean_plaquette_response": 0.09942569974984923,
+        "lowest_energies": [
+          -0.014956703629231207,
+          1.9779585730488138,
+          1.9873930475305515,
+          1.9873930475305523,
+          1.9873930475305523,
+          1.9893925498259195
+        ]
+      },
+      {
+        "K": 0.08,
+        "ground_energy": -0.03812073874644466,
+        "spectral_gap": 1.9833499801181738,
+        "electric_energy": 0.03757664546199251,
+        "mean_plaquette_response": 0.1577028837675751,
+        "lowest_energies": [
+          -0.03812073874644466,
+          1.9452292413717291,
+          1.9673247527818045,
+          1.9673247527818045,
+          1.9673247527818054,
+          1.970494471770175
+        ]
+      },
+      {
+        "K": 0.1,
+        "ground_energy": -0.05932793872880858,
+        "spectral_gap": 1.9758894376091982,
+        "electric_energy": 0.05803689034283478,
+        "mean_plaquette_response": 0.19560804845273883,
+        "lowest_energies": [
+          -0.05932793872880858,
+          1.9165614988803896,
+          1.9484111708082246,
+          1.948411170808225,
+          1.948411170808226,
+          1.950693766337153
+        ]
+      },
+      {
+        "K": 0.15,
+        "ground_energy": -0.1317557356385251,
+        "spectral_gap": 1.9577371865049746,
+        "electric_energy": 0.1258027230202695,
+        "mean_plaquette_response": 0.2861760651764394,
+        "lowest_energies": [
+          -0.1317557356385251,
+          1.8259814508664496,
+          1.8684789557524781,
+          1.8805372124988522,
+          1.8805372124988535,
+          1.8805372124988553
+        ]
+      },
+      {
+        "K": 0.25,
+        "ground_energy": -0.35305992284819826,
+        "spectral_gap": 1.921805132396189,
+        "electric_energy": 0.3173198858333636,
+        "mean_plaquette_response": 0.44691987245437553,
+        "lowest_energies": [
+          -0.35305992284819826,
+          1.5687452095479908,
+          1.5927661941035858,
+          1.6572027380907683,
+          1.6572027380907688,
+          1.6572027380907688
+        ]
+      },
+      {
+        "K": 0.5,
+        "ground_energy": -1.2614642980152513,
+        "spectral_gap": 1.876244469361182,
+        "electric_energy": 0.9584421593416631,
+        "mean_plaquette_response": 0.7399688191189715,
+        "lowest_energies": [
+          -1.2614642980152513,
+          0.6147801713459307,
+          0.8081840596719243,
+          0.8081840596719243,
+          0.8081840596719252,
+          0.8909066488023907
+        ]
+      },
+      {
+        "K": 0.75,
+        "ground_energy": -2.5040545009294073,
+        "spectral_gap": 2.2553330799915354,
+        "electric_energy": 1.5325201348402588,
+        "mean_plaquette_response": 0.8970165857265928,
+        "lowest_energies": [
+          -2.5040545009294073,
+          -0.24872142093787186,
+          -0.15807571707133458,
+          -0.1580757170713325,
+          -0.15807571707133147,
+          0.1369985887809836
+        ]
+      },
+      {
+        "K": 1.0,
+        "ground_energy": -3.909239391978689,
+        "spectral_gap": 2.7579455632301864,
+        "electric_energy": 1.8934094840381799,
+        "mean_plaquette_response": 0.9671081460028109,
+        "lowest_energies": [
+          -3.909239391978689,
+          -1.1512938287485028,
+          -1.1512938287485028,
+          -1.1512938287485028,
+          -1.032563576385926,
+          -0.6501496406477747
+        ]
+      }
+    ]
+  },
+  "periodic_harmonic_lattice": {
+    "eigenvalue_checks": [
+      {
+        "k": [
+          0.1,
+          0.2,
+          0.3
+        ],
+        "eigenvalues": [
+          -1.3877787807814457e-17,
+          0.13918553551025314,
+          0.13918553551025314
+        ],
+        "analytic_khat_sq": 0.13918553551025314
+      },
+      {
+        "k": [
+          0.4,
+          0.2,
+          0.0
+        ],
+        "eigenvalues": [
+          -2.7755575615628914e-17,
+          0.19774485631174651,
+          0.1977448563117466
+        ],
+        "analytic_khat_sq": 0.19774485631174657
+      },
+      {
+        "k": [
+          1.5707963267948966,
+          0.0,
+          0.0
+        ],
+        "eigenvalues": [
+          0.0,
+          1.9999999999999998,
+          1.9999999999999998
+        ],
+        "analytic_khat_sq": 1.9999999999999998
+      },
+      {
+        "k": [
+          3.141592653589793,
+          0.0,
+          0.0
+        ],
+        "eigenvalues": [
+          0.0,
+          4.0,
+          4.0
+        ],
+        "analytic_khat_sq": 4.0
+      },
+      {
+        "k": [
+          3.141592653589793,
+          0.6,
+          0.9
+        ],
+        "eigenvalues": [
+          3.3306690738754696e-16,
+          5.106108833639311,
+          5.106108833639315
+        ],
+        "analytic_khat_sq": 5.106108833639314
+      }
+    ],
+    "finite_size_scaling": [
+      {
+        "L": 8,
+        "k_min": 0.7853981633974483,
+        "omega_min": 0.7653668647301795,
+        "omega_over_k": 0.9744953584044326,
+        "deviation_percent": -2.5504641595567423
+      },
+      {
+        "L": 12,
+        "k_min": 0.5235987755982988,
+        "omega_min": 0.5176380902050415,
+        "omega_over_k": 0.9886159294653692,
+        "deviation_percent": -1.1384070534630752
+      },
+      {
+        "L": 16,
+        "k_min": 0.39269908169872414,
+        "omega_min": 0.39018064403225655,
+        "omega_over_k": 0.9935868511442059,
+        "deviation_percent": -0.6413148855794137
+      },
+      {
+        "L": 24,
+        "k_min": 0.2617993877991494,
+        "omega_min": 0.26105238444010315,
+        "omega_over_k": 0.9971466573496369,
+        "deviation_percent": -0.28533426503630777
+      },
+      {
+        "L": 32,
+        "k_min": 0.19634954084936207,
+        "omega_min": 0.19603428065912118,
+        "omega_over_k": 0.9983943930356183,
+        "deviation_percent": -0.16056069643817228
+      },
+      {
+        "L": 48,
+        "k_min": 0.1308996938995747,
+        "omega_min": 0.13080625846028612,
+        "omega_over_k": 0.9992862058229085,
+        "deviation_percent": -0.0713794177091498
+      },
+      {
+        "L": 64,
+        "k_min": 0.09817477042468103,
+        "omega_min": 0.09813534865483603,
+        "omega_over_k": 0.9995984531496791,
+        "deviation_percent": -0.040154685032089965
+      },
+      {
+        "L": 96,
+        "k_min": 0.06544984694978735,
+        "omega_min": 0.06543816564355229,
+        "omega_over_k": 0.9998215227876083,
+        "deviation_percent": -0.017847721239172554
+      }
+    ],
+    "note": "Each nonzero k has one longitudinal zero-frequency gauge direction and two equal transverse frequencies in the harmonic model; these are imposed gauge field modes, not demonstrated many-body emergent photons."
+  },
+  "charge_green": {
+    "samples": [
+      {
+        "L": 64,
+        "G0": 0.24920328389380503,
+        "fitted_constant": -0.0033171059312600924,
+        "A_1_over_r": 0.07799206447674795,
+        "B_1_over_r3": 0.037930972724667535,
+        "continuum_A": 0.07957747154594767,
+        "A_relative_error_percent": -1.9922812806188739
+      },
+      {
+        "L": 96,
+        "G0": 0.25037913173616777,
+        "fitted_constant": -0.002272424054466642,
+        "A_1_over_r": 0.07886979124393875,
+        "B_1_over_r3": 0.03166445880921758,
+        "continuum_A": 0.07957747154594767,
+        "A_relative_error_percent": -0.8892972951525717
+      },
+      {
+        "L": 128,
+        "G0": 0.2509670853309923,
+        "fitted_constant": -0.001715311118556179,
+        "A_1_over_r": 0.0790749735519771,
+        "B_1_over_r3": 0.030207605630003586,
+        "continuum_A": 0.07957747154594767,
+        "A_relative_error_percent": -0.6314576025206292
+      }
+    ],
+    "interpretation": "For charges (+1,-1), minimized quadratic electric energy equals g*[G(0)-G(r)]; the large-distance interaction term is -g/(4πr), not universal attractive gravity."
+  },
+  "critical_limitations": [
+    "Finite cube: no photon or thermodynamic limit is established.",
+    "Cube ring Hamiltonian explicitly enforces Gauss law; emergent symmetry is not a demonstrated phase here.",
+    "The 3D harmonic model is distinct from the finite quantum-link model; no phase equivalence was derived.",
+    "The Coulomb potential comes from imposing Gauss law, quadratic electric energy, and charges; it is not gravity and not universal attraction.",
+    "The model has helicities ±1; no helicity ±2 or generally covariant geometry has been derived."
+  ]
+}

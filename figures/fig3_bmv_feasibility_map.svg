@@ -1,0 +1,100 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 420" width="980" height="420" role="img" aria-label="BMV Gravity-Induced Entanglement Experimental Feasibility Map (Phase G2)">
+<defs>
+  <style>
+    text { font-family: system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; fill: #0f172a; }
+    .mono { font-family: ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace; }
+    .title { font-size: 16px; font-weight: 700; fill: #0f172a; }
+    .subtitle { font-size: 11.5px; fill: #475569; }
+    .panel-title { font-size: 13px; font-weight: 700; fill: #1e293b; }
+    .axis-label { font-size: 11.5px; font-weight: 600; fill: #334155; }
+    .tick { font-size: 10px; fill: #475569; }
+    .legend { font-size: 10.5px; fill: #1e293b; }
+    .note { font-size: 10px; fill: #475569; }
+  </style>
+</defs>
+<rect x="0.5" y="0.5" width="979" height="419" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+
+<text x="28" y="34" class="title">Figure 3 — Realistic SI Experimental Feasibility Map for BMV Gravity Entanglement (Phase G2)</text>
+<text x="28" y="53" class="subtitle">Exact 4×4 Lindblad Negativity N(τ_opt) ≥ 0.05 with 2πR² quantum He gas, Kirchhoff-Planck BB photons &amp; Casimir-Polder bounds (sim/g2_bmv_feasibility.cpp)</text>
+<text x="78" y="80" class="panel-title">(a) Max Tolerable Vacuum Pressure P_max(m) @ 1 K</text>
+<rect x="78" y="92" width="390" height="265" fill="#f8fafc" stroke="#cbd5e1"/>
+<rect x="78" y="222.5" width="390" height="134.5" fill="#dcfce7" opacity="0.45"/>
+<line x1="78" y1="222.5" x2="468" y2="222.5" stroke="#059669" stroke-width="1.4" stroke-dasharray="5,4"/>
+<text x="86" y="235.5" style="font-size:9.5px;font-weight:600;fill:#065f46">Cryo-UHV Benchmark (~10⁻¹⁴ Pa)</text>
+<line x1="128.9" y1="92" x2="128.9" y2="357" stroke="#e2e8f0"/>
+<text x="128.9" y="372" text-anchor="middle" class="tick">5e-15</text>
+<line x1="198.0" y1="92" x2="198.0" y2="357" stroke="#e2e8f0"/>
+<text x="198.0" y="372" text-anchor="middle" class="tick">1e-14</text>
+<line x1="307.6" y1="92" x2="307.6" y2="357" stroke="#e2e8f0"/>
+<text x="307.6" y="372" text-anchor="middle" class="tick">3e-14</text>
+<line x1="427.6" y1="92" x2="427.6" y2="357" stroke="#e2e8f0"/>
+<text x="427.6" y="372" text-anchor="middle" class="tick">1e-13</text>
+<line x1="78" y1="310.8" x2="468" y2="310.8" stroke="#e2e8f0"/>
+<text x="71" y="314.3" text-anchor="end" class="tick">10⁻¹⁵ Pa</text>
+<line x1="78" y1="222.5" x2="468" y2="222.5" stroke="#e2e8f0"/>
+<text x="71" y="226.0" text-anchor="end" class="tick">10⁻¹⁴ Pa</text>
+<line x1="78" y1="134.1" x2="468" y2="134.1" stroke="#e2e8f0"/>
+<text x="71" y="137.6" text-anchor="end" class="tick">10⁻¹³ Pa</text>
+<polyline points="198.0,319.9 307.6,246.2 427.6,188.3" fill="none" stroke="#ea580c" stroke-width="2.6"/>
+<polyline points="128.9,276.4 198.0,228.5 307.6,185.2 427.6,123.5" fill="none" stroke="#0284c7" stroke-width="2.6"/>
+<circle cx="198.0" cy="319.9" r="4.5" fill="#ea580c"/>
+<circle cx="307.6" cy="246.2" r="4.5" fill="#ea580c"/>
+<circle cx="427.6" cy="188.3" r="4.5" fill="#ea580c"/>
+<circle cx="128.9" cy="276.4" r="4.5" fill="#0284c7"/>
+<text x="128.9" y="267.4" text-anchor="middle" class="mono" style="font-size:9px;font-weight:700;fill:#0369a1">20×KTM</text>
+<circle cx="198.0" cy="228.5" r="4.5" fill="#0284c7"/>
+<text x="198.0" y="219.5" text-anchor="middle" class="mono" style="font-size:9px;font-weight:700;fill:#0369a1">51×KTM</text>
+<circle cx="307.6" cy="185.2" r="4.5" fill="#0284c7"/>
+<text x="307.6" y="176.2" text-anchor="middle" class="mono" style="font-size:9px;font-weight:700;fill:#0369a1">221×KTM</text>
+<circle cx="427.6" cy="123.5" r="4.5" fill="#0284c7"/>
+<text x="427.6" y="114.5" text-anchor="middle" class="mono" style="font-size:9px;font-weight:700;fill:#0369a1">1100×KTM</text>
+<rect x="88" y="102" width="215" height="44" rx="5" fill="#ffffff" stroke="#cbd5e1"/>
+<line x1="96" y1="116" x2="116" y2="116" stroke="#0284c7" stroke-width="2.6"/>
+<text x="122" y="120" class="legend">Supercond. Shield (50 μm, 10.8× easier)</text>
+<line x1="96" y1="134" x2="116" y2="134" stroke="#ea580c" stroke-width="2.6"/>
+<text x="122" y="138" class="legend">Unshielded (200 μm, d_CP = 107 μm)</text>
+<text x="273.0" y="393" text-anchor="middle" class="axis-label">Diamond Sphere Mass m [kg]</text>
+<text x="18" y="224.5" text-anchor="middle" transform="rotate(-90 18 224.5)" class="axis-label">Max Pressure P_max [Pa]</text>
+<text x="545" y="80" class="panel-title">(b) Max Diamond Temperature T_int,max(m) &amp; Optimal τ_opt</text>
+<rect x="545" y="92" width="395" height="265" fill="#f8fafc" stroke="#cbd5e1"/>
+<line x1="545" y1="198.0" x2="940" y2="198.0" stroke="#6366f1" stroke-width="1.4" stroke-dasharray="5,4"/>
+<text x="553" y="193.0" style="font-size:9.5px;font-weight:600;fill:#4338ca">Liquid He-4 Boiling Point (4.2 K)</text>
+<line x1="596.6" y1="92" x2="596.6" y2="357" stroke="#e2e8f0"/>
+<text x="596.6" y="372" text-anchor="middle" class="tick">5e-15</text>
+<line x1="666.6" y1="92" x2="666.6" y2="357" stroke="#e2e8f0"/>
+<text x="666.6" y="372" text-anchor="middle" class="tick">1e-14</text>
+<line x1="777.5" y1="92" x2="777.5" y2="357" stroke="#e2e8f0"/>
+<text x="777.5" y="372" text-anchor="middle" class="tick">3e-14</text>
+<line x1="899.1" y1="92" x2="899.1" y2="357" stroke="#e2e8f0"/>
+<text x="899.1" y="372" text-anchor="middle" class="tick">1e-13</text>
+<line x1="545" y1="319.1" x2="940" y2="319.1" stroke="#e2e8f0"/>
+<text x="538" y="322.6" text-anchor="end" class="tick">1 K</text>
+<line x1="545" y1="281.3" x2="940" y2="281.3" stroke="#e2e8f0"/>
+<text x="538" y="284.8" text-anchor="end" class="tick">2 K</text>
+<line x1="545" y1="243.4" x2="940" y2="243.4" stroke="#e2e8f0"/>
+<text x="538" y="246.9" text-anchor="end" class="tick">3 K</text>
+<line x1="545" y1="205.6" x2="940" y2="205.6" stroke="#e2e8f0"/>
+<text x="538" y="209.1" text-anchor="end" class="tick">4 K</text>
+<line x1="545" y1="167.7" x2="940" y2="167.7" stroke="#e2e8f0"/>
+<text x="538" y="171.2" text-anchor="end" class="tick">5 K</text>
+<line x1="545" y1="129.9" x2="940" y2="129.9" stroke="#e2e8f0"/>
+<text x="538" y="133.4" text-anchor="end" class="tick">6 K</text>
+<polyline points="666.6,280.9 777.5,251.0 899.1,227.1" fill="none" stroke="#ea580c" stroke-width="2.6"/>
+<polyline points="596.6,222.2 666.6,194.6 777.5,171.5 899.1,128.0" fill="none" stroke="#0284c7" stroke-width="2.6"/>
+<circle cx="666.6" cy="280.9" r="4.5" fill="#ea580c"/>
+<text x="666.6" y="295.9" text-anchor="middle" class="mono" style="font-size:9px;fill:#c2410c">2.01 K</text>
+<circle cx="777.5" cy="251.0" r="4.5" fill="#ea580c"/>
+<text x="777.5" y="266.0" text-anchor="middle" class="mono" style="font-size:9px;fill:#c2410c">2.80 K</text>
+<circle cx="899.1" cy="227.1" r="4.5" fill="#ea580c"/>
+<text x="899.1" y="242.1" text-anchor="middle" class="mono" style="font-size:9px;fill:#c2410c">3.43 K</text>
+<circle cx="596.6" cy="222.2" r="4.5" fill="#0284c7"/>
+<text x="596.6" y="213.2" text-anchor="middle" class="mono" style="font-size:9px;font-weight:700;fill:#0369a1">3.56K (τ=2.5s)</text>
+<circle cx="666.6" cy="194.6" r="4.5" fill="#0284c7"/>
+<text x="666.6" y="185.6" text-anchor="middle" class="mono" style="font-size:9px;font-weight:700;fill:#0369a1">4.29K (τ=2.5s)</text>
+<circle cx="777.5" cy="171.5" r="4.5" fill="#0284c7"/>
+<text x="777.5" y="162.5" text-anchor="middle" class="mono" style="font-size:9px;font-weight:700;fill:#0369a1">4.90K (τ=0.52s)</text>
+<circle cx="899.1" cy="128.0" r="4.5" fill="#0284c7"/>
+<text x="899.1" y="119.0" text-anchor="middle" class="mono" style="font-size:9px;font-weight:700;fill:#0369a1">6.05K (τ=47ms)</text>
+<text x="742.5" y="393" text-anchor="middle" class="axis-label">Diamond Sphere Mass m [kg]</text>
+<text x="502" y="224.5" text-anchor="middle" transform="rotate(-90 502 224.5)" class="axis-label">Max Internal Temp T_int,max [K]</text>
+</svg>

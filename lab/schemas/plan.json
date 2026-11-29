@@ -1,0 +1,232 @@
+{
+ "type": "object",
+ "additionalProperties": false,
+ "required": [
+  "decision",
+  "stop_reason",
+  "state_summary",
+  "task",
+  "guidance_dispositions",
+  "owner_decision_requests"
+ ],
+ "properties": {
+  "decision": {
+   "type": "string",
+   "enum": [
+    "task",
+    "stop"
+   ]
+  },
+  "stop_reason": {
+   "type": "string"
+  },
+  "state_summary": {
+   "type": "string"
+  },
+  "task": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "track",
+    "title",
+    "question",
+    "objective",
+    "assumptions",
+    "success_criteria",
+    "failure_criteria",
+    "expected_evidence",
+    "scope_paths",
+    "context_set",
+    "author",
+    "reviewer",
+    "requires_cross_provider_review",
+    "integration",
+    "priority",
+    "beads_id",
+    "rationale",
+    "gates_touched"
+   ],
+   "properties": {
+    "track": {
+     "type": "string",
+     "enum": [
+      "A",
+      "B",
+      "C",
+      "D",
+      "OPS"
+     ]
+    },
+    "title": {
+     "type": "string"
+    },
+    "question": {
+     "type": "string"
+    },
+    "objective": {
+     "type": "string"
+    },
+    "assumptions": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     }
+    },
+    "success_criteria": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     }
+    },
+    "failure_criteria": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     }
+    },
+    "expected_evidence": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     }
+    },
+    "scope_paths": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     }
+    },
+    "context_set": {
+     "type": "string",
+     "enum": [
+      "public-main",
+      "j1-disclosed"
+     ]
+    },
+    "author": {
+     "type": "string",
+     "enum": [
+      "claude",
+      "codex",
+      "antigravity"
+     ]
+    },
+    "reviewer": {
+     "type": "string",
+     "enum": [
+      "claude",
+      "codex",
+      "antigravity"
+     ]
+    },
+    "requires_cross_provider_review": {
+     "type": "boolean"
+    },
+    "integration": {
+     "type": "string",
+     "enum": [
+      "pr",
+      "none"
+     ]
+    },
+    "priority": {
+     "type": "integer"
+    },
+    "beads_id": {
+     "type": "string"
+    },
+    "rationale": {
+     "type": "string"
+    },
+    "gates_touched": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     }
+    }
+   }
+  },
+  "guidance_dispositions": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "source",
+     "recommendation",
+     "disposition",
+     "reason"
+    ],
+    "properties": {
+     "source": {
+      "type": "string"
+     },
+     "recommendation": {
+      "type": "string"
+     },
+     "disposition": {
+      "type": "string",
+      "enum": [
+       "accepted",
+       "challenged",
+       "deferred",
+       "superseded"
+      ]
+     },
+     "reason": {
+      "type": "string"
+     }
+    }
+   }
+  },
+  "owner_decision_requests": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "question",
+     "significance",
+     "options",
+     "recommended",
+     "reasoning",
+     "blocks",
+     "continues"
+    ],
+    "properties": {
+     "question": {
+      "type": "string"
+     },
+     "significance": {
+      "type": "string"
+     },
+     "options": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      }
+     },
+     "recommended": {
+      "type": "string"
+     },
+     "reasoning": {
+      "type": "string"
+     },
+     "blocks": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      }
+     },
+     "continues": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      }
+     }
+    }
+   }
+  }
+ },
+ "$schema": "http://json-schema.org/draft-07/schema#"
+}

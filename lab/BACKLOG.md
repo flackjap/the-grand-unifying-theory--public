@@ -1,0 +1,58 @@
+# Authorized research backlog — sprint 2026-11-30 → 2026-12-12
+
+> Planning input for the coordinator. Authority comes from the approved policy (`lab/policy/policy.toml`); this list can **narrow** that authority but never extends it. Each item states its question, its falsifiable objective and its default allocation. Priorities: **P0** blocks the milestone, **P1** is high, **P2** is normal. Items are candidates, not quotas: skip anything that would not change what we believe.
+>
+> The publication deadline never changes how a claim is classified.
+
+## Track A — Mathematical foundations: J1.1 Stage 3 (owner-authorized 2026-11-29)
+
+Context set: `j1-disclosed`. Protocol: `benchmarks/j1/STAGE2_DISCLOSURE_PROCEDURE.md` §4. Outputs go under `benchmarks/j1/reviews/`. Frozen submissions are never edited.
+
+| ID | P | Question / objective | Author | Reviewer |
+|---|---|---|---|---|
+| A1 | P0 | **Antigravity reviews the GPT-6/Codex J1.1 submission.** Check artifact completeness (HANDOFF §4), rubric conformance and the J1-A…J1-E gates against the frozen v0.2 spec. Re-run the reproduction command. Assess the scope of every theorem and its loopholes. Classify findings by severity. | antigravity | claude (fresh) |
+| A2 | P0 | **Codex reviews the Antigravity J1.1 submission.** Same checklist as A1. | codex | claude (fresh) |
+| A3 | P1 | **Independent Claude review of both submissions.** This is a third, same-family-independent reading. It is labeled Claude-only and is not cross-provider validation. | claude | codex or antigravity |
+| A4 | P1 | **Independent numerical replication.** Re-implement the critical step of each submission (mode count / dispersion / control) from the spec and the submission's stated model. Do not copy its code. Compare numbers within stated tolerances. | codex (of AG), antigravity (of GPT-6) | claude |
+| A5 | P1 | **"Class-specific theorem vs full benchmark" memo.** For each no-go or partial result, state exactly which class 𝒞 is excluded, which assumptions carry the proof, and what the result does **not** exclude (N3). | claude | cross-provider |
+| A6 | P2 | Author replies (accepted / contested / needs experiment) to findings from A1–A4, recorded as separate artifacts. | original authors' providers | — |
+
+Stage 3 conclusion: a recommendation on whether J1.2 should be **proposed** to the owner. Proposing is not authorizing.
+
+## Track B — Dynamical excitations (already-disclosed historical research only)
+
+Sources: `docs/Faza_A_B_*.md`, `sim/e7_radial.cpp`, `sim/e7_two_body.cpp`, `docs/Faza_C2_*.md`, `sim/c2_rotation_fd.cpp`, `docs/gpt6/` M2a–M2c, and the neutrality standard §4.1–4.2 / §4.7 registers. Outputs go under `research/track-b/`, `sim/lab/`, `data/lab/`.
+
+| ID | P | Question / objective | Author | Reviewer |
+|---|---|---|---|---|
+| B1 | P0 | **Reproduce A–B `TEST 1/2`** from `sim/e7_radial.cpp` at the recorded parameters. Add resolution / `r_max` / boundary convergence. Falsifiable: the energy-radiated and core-charge-change figures must agree within the stated tolerances, or the result is recorded as non-reproduced. | claude | codex |
+| B2 | P0 | **Independent check of the M-FLS branch criteria.** Recompute E/Q and dQ/dω along ω̃∈[0.22, 0.95] (Vakhitov–Kolokolov). Compare with Friedberg–Lee–Sirlin (Phys. Rev. D 13, 2739 (1976)) and the standard Q-ball literature. Distinguish the energetic criterion from dynamical evidence (ladder X3). | claude | antigravity |
+| B3 | P1 | **X2 validation.** Is the radial solution a solution of the *unrestricted* 3D equations? Evolve the radial profile on a 3D Cartesian grid for a finite time, with resolution controls. Scope: existence validation only. | claude | codex |
+| B4 | P1 | **X4 symmetry-breaking stability (finite-time).** Apply ℓ=1, 2 deformations and random-phase perturbations to the B1/B3 soliton in 3D. Record the perturbation class, amplitude and observation time. Success and failure conditions must be stated before running. | codex (alternative implementation) | claude |
+| B5 | P2 | **C2 toroidal vortex.** List which results rest on the axisymmetric reduction. Run one bounded non-axisymmetric perturbation test, or record it as infeasible within budget. | claude | antigravity |
+| B6 | P2 | **"Derived vs assumed interactions" audit** for A–B / C1 / C2: which inter-soliton forces come from the field equations, and which from imposed sectors (e.g. the C1 spin-2 sector)? | antigravity (original analysis) | claude |
+| B7 | P2 | **Spontaneous formation (X5) scoping.** Literature review on Q-ball and oscillon formation from generic initial data, and whether a bounded experiment is meaningful here. Scoping only; any experiment needs an explicit task. | claude | — |
+
+## Track C — Literature and novelty
+
+| ID | P | Question / objective | Author | Reviewer |
+|---|---|---|---|---|
+| C1 | P0 | **Novelty matrix** for our strongest disclosed results (A–B virial M_g=M_i identity, C3 operator spectrum, E2 Myrheim–Meyer recovery, the Weinberg–Witten discussion). Classify each as established / reformulated / computational demonstration / potential extension / potentially novel / unresolved, with exact references. | claude | codex |
+| C2 | P1 | Verify every reference cited in the publication drafts. Each must exist and support the claim it is cited for. | claude | antigravity |
+| C3 | P2 | Literature map for "matter as excitations of space" (Clifford, Wheeler geons, analogue gravity, emergent gravity programs), with honest positioning. | antigravity | claude |
+
+## Track D — Communication and publication (deliverables due 2026-12-12, provisional)
+
+| ID | P | Question / objective | Author | Reviewer |
+|---|---|---|---|---|
+| D1 | P0 | Maintain `publication/2026-12/CLAIMS_REGISTER.md`. Every article claim maps to a reviewed register entry and an accessible source. | claude | cross-provider for headline claims |
+| D2 | P0 | `TECHNICAL_REPORT.md`: definitions, assumptions, theorem statements, proofs, methods, controls, error budgets, limitations, provenance, reproduction. | claude | codex + antigravity (critical claims) |
+| D3 | P0 | `POPULAR_SCIENCE_ARTICLE.md` (3,000–5,000 words), working title "What If Matter Is a Motion of Space Itself?". Drafted after D1/D2 have stable entries. | claude | claude (fresh) + one cross-provider read |
+| D4 | P1 | Figures for the publication, generated from scripts under `figures/lab/` with reproduction links. | claude | — |
+| D5 | P1 | **Wave 1 English translation** (`repo-f42.2`: README, Dossier v2, Synthesis). Assigned to Antigravity. If no Antigravity PR exists by 2026-12-02, Claude drafts it and Antigravity reviews. | antigravity | claude |
+| D6 | P2 | Neutrality-standard register entries for C1, D/E, F, G, H, I2 and GPT-6 M1, M3–M6, M8–M12 (descriptive, source-cited). Note: edits to `docs/standards/**` are owner-merged. | claude | codex |
+| D7 | P2 | Research explorer English localization (`repo-dak.2`, blocked on D5). | claude | — |
+
+## Not authorized (refuse; surface to the owner if needed)
+
+J1.2 · anything touching J2 Stage 1 content or J2 Stage 2 · J3 / Issue #9 · new formal benchmarks · amendments to frozen specs · external publication or repository-visibility changes · credentials and access · changes to governance documents or to the lab's own policy.

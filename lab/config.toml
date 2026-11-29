@@ -1,0 +1,55 @@
+# GUT research lab — operational configuration (not authority).
+# Values here are clamped to [ceilings] in lab/policy/policy.toml; they can never raise a ceiling.
+
+[schedule]
+daily_start = "08:00"          # local time (Europe/Belgrade), launchd start
+research_end = "16:00"         # no new iteration starts after this; the report follows
+report_deadline = "18:00"      # the daily report and LATEST.json are published by this time
+window_hours = 8
+iterations = 6
+invocations = 30
+report_reserve = 2             # Claude invocations held back from research for the daily reporter (inside the ceilings)
+concurrency = 1                # start conservative; reviewers may run 2 in parallel later
+
+# GPT-6.2 advisor exchange over main (lab/gutlab/advisor.py)
+[advisor]
+reports_dir = "docs/research/daily-reports"
+steering_dir = "docs/research/steering"
+timezone = "Europe/Belgrade"
+
+[invocation]
+timeout_minutes = 45
+retries = 1
+stall_minutes = 20             # no output for this long -> treated as hung, killed, marked TIMEOUT
+
+# Initial planning weights (share of invocations), not quotas. Adjusted by availability.
+[allocation]
+claude = 0.80
+codex = 0.10
+antigravity = 0.10
+secondary_reserve_fraction = 0.25   # keep this share of codex/agy weekly budget for high-priority work
+
+# Weekly self-imposed caps for secondary providers (estimated invocations; providers do not
+# expose reliable remaining-quota values to scripts). Owner can tune these.
+[weekly_caps]
+codex = 16
+antigravity = 16
+
+[providers.claude]
+binary = "~/.local/bin/claude"
+model = "claude-opus-5-5"
+reviewer_model = "claude-opus-5-5"
+effort = "high"
+max_turns = 200
+allowed_tools = ["Read", "Edit", "Write", "Glob", "Grep", "Bash", "WebFetch", "WebSearch", "TodoWrite"]
+
+[providers.codex]
+# Native binary (the npm `codex` wrapper is a Node script that cannot initialize inside the sandbox).
+binary = "~/.nvm/versions/node/v24.18.0/lib/node_modules/@openai/codex/node_modules/@openai/codex-darwin-arm64/vendor/aarch64-apple-darwin/bin/codex"
+model = ""                      # empty = account default; recorded per run from output
+node_dir = "~/.nvm/versions/node/v24.18.0/lib/node_modules/@openai/codex/node_modules/@openai/codex-darwin-arm64/vendor/aarch64-apple-darwin"
+
+[providers.antigravity]
+binary = "~/.local/bin/agy"
+model = "gemini-4-argon-high"   # always pin a Gemini model for an independent Google view
+print_timeout = "40m"

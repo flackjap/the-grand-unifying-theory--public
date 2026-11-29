@@ -1,0 +1,1013 @@
+<!DOCTYPE html>
+<html lang="sr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hipoteza dinamičkog prostora — Interaktivni istraživački explorer (Faze A–I2 + Revizija 001)</title>
+<style>
+  :root {
+    --bg: #0b1120;
+    --bg2: #111827;
+    --card: #162033;
+    --card-border: #26344d;
+    --text: #e2e8f0;
+    --muted: #94a3b8;
+    --accent: #38bdf8;
+    --accent2: #818cf8;
+    --green: #10b981;
+    --green-bg: rgba(16,185,129,0.14);
+    --red: #ef4444;
+    --red-bg: rgba(239,68,68,0.14);
+    --amber: #f59e0b;
+    --amber-bg: rgba(245,158,11,0.14);
+    --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    --sans: system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; font-family: var(--sans); background: var(--bg); color: var(--text);
+    line-height: 1.55; -webkit-font-smoothing: antialiased;
+  }
+  header {
+    background: linear-gradient(135deg, #0f172a 0%, #1e1b4b 55%, #0c4a6e 100%);
+    border-bottom: 1px solid var(--card-border);
+    padding: 28px 24px 20px;
+  }
+  .wrap { max-width: 1220px; margin: 0 auto; }
+  .hero-top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-start; gap: 16px; }
+  h1 { margin: 0 0 6px; font-size: clamp(1.5rem, 3vw, 2.2rem); letter-spacing: -0.02em; color: #f8fafc; }
+  .lead { margin: 0; color: #cbd5e1; max-width: 780px; font-size: 0.98rem; }
+  .badge-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+  .badge {
+    font-size: 0.78rem; font-weight: 600; padding: 4px 10px; border-radius: 999px;
+    background: rgba(56,189,248,0.14); border: 1px solid rgba(56,189,248,0.35); color: #7dd3fc;
+  }
+  .badge.green { background: var(--green-bg); border-color: rgba(16,185,129,0.4); color: #6ee7b7; }
+  .badge.red { background: var(--red-bg); border-color: rgba(239,68,68,0.4); color: #fca5a5; }
+  .badge.amber { background: var(--amber-bg); border-color: rgba(245,158,11,0.4); color: #fcd34d; }
+
+  nav.tabs {
+    position: sticky; top: 0; z-index: 50;
+    background: rgba(11,17,32,0.92); backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--card-border);
+    padding: 0 24px;
+  }
+  .tab-bar { display: flex; gap: 6px; overflow-x: auto; padding: 10px 0; }
+  .tab-btn {
+    border: 1px solid transparent; background: transparent; color: var(--muted);
+    padding: 9px 15px; border-radius: 8px; font-size: 0.9rem; font-weight: 600;
+    cursor: pointer; white-space: nowrap; transition: all .15s ease;
+  }
+  .tab-btn:hover { color: #f8fafc; background: rgba(255,255,255,0.05); }
+  .tab-btn.active {
+    color: #f8fafc; background: rgba(56,189,248,0.16);
+    border-color: rgba(56,189,248,0.45);
+  }
+
+  main { padding: 26px 24px 64px; }
+  .panel { display: none; animation: fadeIn .2s ease; }
+  .panel.active { display: block; }
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
+
+  .grid-4 { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 14px; margin-bottom: 22px; }
+  .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(360px, 1fr)); gap: 18px; }
+  .card {
+    background: var(--card); border: 1px solid var(--card-border);
+    border-radius: 12px; padding: 18px 20px;
+  }
+  .stat-val { font-size: 1.9rem; font-weight: 800; color: #f8fafc; font-family: var(--mono); }
+  .stat-lbl { font-size: 0.82rem; color: var(--muted); margin-top: 2px; }
+
+  h2 { margin: 0 0 12px; font-size: 1.32rem; color: #f8fafc; }
+  h3 { margin: 0 0 10px; font-size: 1.05rem; color: #e2e8f0; }
+  p { margin: 0 0 12px; }
+  a { color: var(--accent); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  .mono { font-family: var(--mono); }
+
+  /* Timeline */
+  .timeline { display: grid; gap: 12px; }
+  .phase-item {
+    background: var(--card); border: 1px solid var(--card-border); border-left: 4px solid var(--accent);
+    border-radius: 10px; padding: 14px 18px; display: grid; grid-template-columns: 115px 1fr auto; gap: 14px; align-items: start;
+  }
+  .phase-item.fail { border-left-color: var(--red); }
+  .phase-item.pass { border-left-color: var(--green); }
+  .phase-item.open { border-left-color: var(--amber); }
+  .phase-tag { font-family: var(--mono); font-weight: 800; color: var(--accent); font-size: 0.92rem; }
+  @media (max-width: 720px) { .phase-item { grid-template-columns: 1fr; } }
+
+  /* 8-pillar interactive table */
+  table { width: 100%; border-collapse: collapse; font-size: 0.86rem; }
+  th, td { padding: 10px 8px; border-bottom: 1px solid var(--card-border); text-align: center; }
+  th:first-child, td:first-child { text-align: left; }
+  th { color: var(--muted); font-weight: 700; background: rgba(15,23,42,0.5); }
+  tr.model-row { cursor: pointer; transition: background .12s; }
+  tr.model-row:hover { background: rgba(56,189,248,0.08); }
+  tr.model-row.selected { background: rgba(56,189,248,0.16); outline: 1px solid rgba(56,189,248,0.5); }
+  .pill { display: inline-block; padding: 3px 8px; border-radius: 6px; font-family: var(--mono); font-size: 0.76rem; font-weight: 700; }
+  .pill.pass { background: var(--green-bg); color: #6ee7b7; border: 1px solid rgba(16,185,129,0.35); }
+  .pill.fail { background: var(--red-bg); color: #fca5a5; border: 1px solid rgba(239,68,68,0.35); }
+
+  /* Simulator controls */
+  .sim-layout { display: grid; grid-template-columns: 360px 1fr; gap: 20px; align-items: start; }
+  @media (max-width: 920px) { .sim-layout { grid-template-columns: 1fr; } }
+  .ctrl { margin-bottom: 13px; }
+  .ctrl-head { display: flex; justify-content: space-between; font-size: 0.84rem; margin-bottom: 4px; }
+  .ctrl-head span:last-child { font-family: var(--mono); color: var(--accent); font-weight: 700; }
+  input[type="range"] { width: 100%; accent-color: var(--accent); cursor: pointer; }
+  .preset-bar { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 14px; }
+  .preset-btn {
+    background: rgba(255,255,255,0.05); border: 1px solid var(--card-border); color: var(--text);
+    padding: 5px 10px; border-radius: 6px; font-size: 0.78rem; cursor: pointer; font-weight: 600;
+  }
+  .preset-btn:hover, .preset-btn.active { background: rgba(56,189,248,0.18); border-color: var(--accent); color: #fff; }
+  .toggle-row { display: flex; gap: 14px; flex-wrap: wrap; margin: 12px 0; font-size: 0.86rem; }
+  .toggle-row label { display: flex; align-items: center; gap: 6px; cursor: pointer; }
+
+  .verdict-box {
+    border-radius: 10px; padding: 14px 16px; margin-bottom: 16px;
+    border: 1px solid; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px;
+  }
+  .verdict-box.ok { background: var(--green-bg); border-color: rgba(16,185,129,0.5); }
+  .verdict-box.bad { background: var(--red-bg); border-color: rgba(239,68,68,0.5); }
+  .verdict-box.warn { background: var(--amber-bg); border-color: rgba(245,158,11,0.5); }
+
+  .bar-row { margin-bottom: 10px; }
+  .bar-lbl { display: flex; justify-content: space-between; font-size: 0.8rem; margin-bottom: 3px; }
+  .bar-track { height: 10px; background: #0f172a; border-radius: 99px; overflow: hidden; border: 1px solid #1e293b; }
+  .bar-fill { height: 100%; border-radius: 99px; transition: width .15s ease; }
+
+  /* Figures gallery */
+  .fig-card { background: var(--card); border: 1px solid var(--card-border); border-radius: 12px; padding: 16px; margin-bottom: 20px; }
+  .fig-card img { width: 100%; height: auto; border-radius: 8px; display: block; background: #fff; }
+  .fig-cap { margin-top: 10px; font-size: 0.88rem; color: var(--muted); }
+
+  /* Falsified catalog */
+  .filter-bar { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 16px; align-items: center; }
+  .search-input {
+    flex: 1; min-width: 220px; background: #0f172a; border: 1px solid var(--card-border);
+    color: var(--text); padding: 9px 12px; border-radius: 8px; font-size: 0.9rem;
+  }
+  .claim-item {
+    background: var(--card); border: 1px solid var(--card-border); border-radius: 10px;
+    padding: 13px 16px; margin-bottom: 10px;
+  }
+  .claim-head { display: flex; justify-content: space-between; gap: 10px; align-items: center; margin-bottom: 4px; }
+  .claim-num { font-family: var(--mono); font-weight: 800; color: #fca5a5; }
+  .cat-tag { font-size: 0.72rem; font-weight: 700; padding: 2px 8px; border-radius: 99px; background: rgba(129,140,248,0.16); color: #c7d2fe; }
+  .pop-box {
+    background: linear-gradient(135deg, rgba(56,189,248,0.08), rgba(129,140,248,0.08));
+    border: 1px solid rgba(56,189,248,0.3); border-radius: 12px; padding: 20px 22px; margin-bottom: 20px;
+  }
+  .axiom-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(245px, 1fr)); gap: 12px; margin: 14px 0 16px; }
+  .axiom-card {
+    background: rgba(15,23,42,0.68); border: 1px solid rgba(56,189,248,0.28);
+    border-radius: 10px; padding: 12px 14px; font-size: 0.87rem;
+  }
+  .axiom-card .ax-num { font-family: var(--mono); font-size: 0.76rem; font-weight: 800; color: var(--accent); text-transform: uppercase; letter-spacing: 0.04em; margin-bottom: 4px; }
+  .origin-quote {
+    border-left: 3px solid var(--accent2); padding: 10px 14px; margin: 12px 0 16px;
+    background: rgba(129,140,248,0.09); border-radius: 0 8px 8px 0; font-size: 0.92rem; color: #e0e7ff;
+  }
+  .story-cols { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 14px; margin-top: 14px; }
+  .story-step {
+    background: rgba(15,23,42,0.55); border: 1px solid var(--card-border);
+    border-radius: 10px; padding: 13px 15px; font-size: 0.87rem; color: #cbd5e1;
+  }
+  .story-step strong { color: #f8fafc; display: block; margin-bottom: 4px; }
+  footer { text-align: center; color: var(--muted); font-size: 0.82rem; padding: 24px; border-top: 1px solid var(--card-border); }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <div class="hero-top">
+      <div>
+        <h1>Hipoteza dinamičkog prostora — Naučni Explorer</h1>
+        <p class="lead">
+          Polazišna hipoteza: <strong>prostor i materija nisu odvojeni entiteti — postoje samo prostor i kretanje (dinamika)</strong>, a materija, masa, energija i gravitacija izranjaju iz njih.
+          Interaktivni pregled kompletnog istraživačkog puta (Faze A–I2): 18 C++17 simulacija, 8-stubni empirijski filter, „Challenge“ prostora kao medijuma, uzajamna informacija bez UV odseka i end-to-end laboratorijski simulatori za <strong>BMV</strong> i <strong>GQuEST</strong>.
+        </p>
+        <div class="badge-row">
+          <span class="badge">18 C++17 simulacija + make verify</span>
+          <span class="badge">13 izveštaja + GPT-6 M1–M14</span>
+          <span class="badge red">30 stavki (#30 povučeno posle N3)</span>
+          <span class="badge green">Unakrsna revizija 001 aktivna</span>
+          <span class="badge amber">Milestone 2: Faze A–I2</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<nav class="tabs">
+  <div class="wrap tab-bar">
+    <button class="tab-btn active" data-tab="overview">1. Pregled &amp; Faze A–I2</button>
+    <button class="tab-btn" data-tab="filter">2. 8-Stubni Filter</button>
+    <button class="tab-btn" data-tab="bmv">3. BMV Simulator Uživo</button>
+    <button class="tab-btn" data-tab="gquest">4. GQuEST MHz Simulator</button>
+    <button class="tab-btn" data-tab="figures">5. Naučni Grafikoni (8 SVG)</button>
+    <button class="tab-btn" data-tab="catalog">6. Katalog 30 Zabluda</button>
+  </div>
+</nav>
+
+<main class="wrap">
+
+  <!-- ==================== TAB 1: OVERVIEW ==================== -->
+  <section id="tab-overview" class="panel active">
+    <div class="grid-4">
+      <div class="card"><div class="stat-val">18</div><div class="stat-lbl">Reproduktivnih C++17 simulacija</div></div>
+      <div class="card"><div class="stat-val" style="color:#fca5a5">30</div><div class="stat-lbl">Opovrgnutih zabluda i utvrđenih granica</div></div>
+      <div class="card"><div class="stat-val" style="color:#6ee7b7">128 / 128</div><div class="stat-lbl">Tačna subaditivnost I_raw(A:B) bez odseka</div></div>
+      <div class="card"><div class="stat-val" style="color:#fcd34d">0.415</div><div class="stat-lbl">End-to-end BMV negativnost (¹⁴N spas!)</div></div>
+    </div>
+
+    <div class="pop-box">
+      <h2 style="margin-bottom:8px;">Polazišna ideja i kanonski aksiomi (odakle smo zaista krenuli)</h2>
+      <p style="color:#e2e8f0;font-size:0.95rem;">
+        Polazišna tačka celog istraživanja nije bila „još jedna sila u praznom prostoru“, već radikalno jednostavnija ontološka hipoteza <strong>[U]</strong>:
+        <strong>prostor i materija nisu odvojeni entiteti.</strong> Na najdubljem nivou postoje samo <strong>prostor i kretanje (fundamentalna dinamika)</strong> —
+        ništa nije fundamentalno statično — a <strong>materija, masa, energija, inercija, gravitacija i rotacioni efekti</strong> nisu zasebne supstance „ubačene u prostor“,
+        već <strong>emergentne pojave</strong> koje izranjaju iz organizacije i dinamike te jedne strukture.
+      </p>
+
+      <div class="origin-quote">
+        <strong>Izvorna intuicija (§2.1 Dosijea v1.0):</strong> „Ništa ne miruje“ · „energija je emergentna iz kretanja“ · „nema energije bez kretanja i obrnuto“ ·
+        „materija je lokalizovana pobuđenost prostora“ · „gravitacija je kolektivna posledica dinamike te strukture“.
+      </div>
+
+      <div class="axiom-grid">
+        <div class="axiom-card">
+          <div class="ax-num">Aksiom 1 · Jedinstvo</div>
+          Prostor i materija su manifestacije <strong>jedne fundamentalne fizičke strukture</strong> — ne postoje nezavisno jedno od drugog.
+        </div>
+        <div class="axiom-card">
+          <div class="ax-num">Aksiom 2 · Materija iz dinamike</div>
+          Materija nastaje kao <strong>lokalizovana, stabilna dinamička konfiguracija</strong> te strukture (određeni način postojanja i kretanja prostora).
+        </div>
+        <div class="axiom-card">
+          <div class="ax-num">Aksiom 3 · Emergentna masa i energija</div>
+          <strong>Energija i masa</strong> su makroskopske veličine koje izranjaju iz unutrašnje dinamike i organizacije tih konfiguracija.
+        </div>
+        <div class="axiom-card">
+          <div class="ax-num">Aksiom 4 &amp; Hipoteza o gravitaciji</div>
+          Lokalizovana pobuđenost menja dinamička svojstva okoline; <strong>gravitacija</strong> je kolektivni odgovor strukture, a <strong>rotacija</strong> stvara usmerene efekte.
+        </div>
+      </div>
+
+      <h3 style="margin-top:6px;">Šta smo zapravo dokazali (i opovrgli) kada smo ovu ideju provukli kroz 15 simulacija?</h3>
+      <div class="story-cols">
+        <div class="story-step">
+          <strong>1. Unutrašnja dinamika daje stabilne pobude u testiranom modelu (Faze A–B)</strong>
+          Derikova teorema isključuje stabilna statična konačno-energetska lokalizovana rešenja za skalarna polja sa standardnim kinetičkim članom i nenegativnim potencijalom u 3D; zaobilaze je unutrašnja vremenska dinamika, dodatna polja, topologija ili viši izvodi. U <em>uslovnoj dvopoljnoj</em> M-FLS konstrukciji (pretpostavljena <span class="mono">U(1)</span> simetrija, bezmaseni σ, ravna Lorencova pozadina) unutrašnja fazna dinamika (<span class="mono">e<sup>-iωt</sup></span>) daje 3D solitone: postojanje je pokazano pod sfernim ansacom, stabilnost energetskim i Vakhitov–Kolokolovljevim kriterijumom i jednim realno-vremenskim testom (<span class="mono">+5%</span> radijalna perturbacija amplitude, <span class="mono">t = 160</span>), a <span class="mono">M_g/M_i = 1.000000</span> sledi iz pretpostavljene skalne invarijantnosti sprege. Neograničena 3D stabilnost i spontano formiranje nisu pokazani.
+        </div>
+        <div class="story-step">
+          <strong>2. Testirane klasične slike padaju na preciznim testovima (Faze C1–C3)</strong>
+          Čim uključimo savijanje svetlosti, Merkur, rotaciju i sudare neutronskih zvezda (GW170817), testirane klase modela padaju: u konstrukciji Teoreme C1 (jedno realno skalarno polje na ravnoj Minkovski pozadini, konformno-disformalna efektivna metrika, statično asimptotsko ponašanje σ = 1 − C/r, vodeći slabo-poljni red) skalar ne savija svetlost (<span class="mono">γ = -1</span>), optički medijum ruši Galilejev pad za 14 redova veličine, linearizovana 3D spin-2 rešetka bez tačnog gejdž ograničenja ostavlja 3 dodatna moda, a bez zaštitne simetrije ili finog podešavanja procena prirodnosti (<span class="mono">[NAT/ASSUMED]</span>) daje cepanje brzina <span class="mono">~10^-3</span> naspram GW170817 granice <span class="mono">[-3×10^-15, +7×10^-16]</span>. Neuspeh modela isključuje testiranu konstrukciju ili opravdanu klasu modela; šire implikacije zavise od pretpostavki i dokaza.
+        </div>
+        <div class="story-step">
+          <strong>3. Pravac koji prolazi svih 8 testova — nasleđivanjem GR (Faze D–H)</strong>
+          Red <em>„ravnoteža spregnutosti + nasumična (Poasonova) kauzalna mreža“</em> (Izlaz 2 + Izlaz 3) prolazi svih 8 stubova zato što Džejkobsonova makroskopska granica <em>nasleđuje</em> klasične Ajnštajnove jednačine (<span class="mono">[GR-INH]</span>, Revizija A3), a ne zato što je zatvorena mikroteorija izvedena od nule. To je trenutno prioritetan pravac, ne jedini dopušteni — ostale porodice modela ostaju otvorene. Laboratorijske mete: <em>BMV</em> i <em>GQuEST</em>.
+        </div>
+      </div>
+
+      <div style="font-size:0.86rem;margin-top:14px;padding-top:10px;border-top:1px solid rgba(56,189,248,0.2);">
+        <strong>Iskren osvrt &amp; Unakrsna revizija 001 (GPT-6 / Antigravity):</strong> Posle nezavisnog audita (<span class="mono">A1–A9, N1–N5, R1–R5</span>), sva preterana formulisanja su kalibrisana: I0-1 je Lorenc-kovarijantni PDE test unutrašnje konzistencije (uz 1D kinematičku M-M procenu), Izlaz 2 u 8-stubnom filteru <em>nasleđuje GR</em>, stavka <strong>#30 (negativno I_SY)</strong> je <strong>povučena</strong> kao bag neusklađenih odseka (verifikovano u <span class="mono">sim/n3_mutual_info_sweep.cpp</span>, 114 realizacija), a za I2 invertovano sedlo kvantifikovano je širenje talasnog paketa (<span class="mono">σ_z ≈ 34.6 μm</span>) i korelisano pojačanje greške gradijenta <span class="mono">y coth(y/2) - 1 ≈ 9.9×–11.9×</span> (<span class="mono">~12.9×</span> za vremenski džiter).
+        <div style="margin-top:6px;">
+          Dokumentacija:
+          <a href="docs/Hipoteza_dinamickog_prostora_gravitacija_istrazivacki_dosije.md">Dosije v1.0</a> ·
+          <a href="docs/Hipoteza_dinamickog_prostora_dosije_v2.md">Dosije v2.5</a> ·
+          <a href="docs/gpt6/README.md">GPT-6 M1–M14</a> ·
+          <a href="docs/reviews/001-independent-audit-a-i0.md">Audit 001</a> ·
+          <a href="docs/reviews/001-antigravity-response-a-i2.md">Odgovor 001</a> ·
+          <a href="docs/reviews/empirical-provenance-ledger.md">Registar porekla</a>
+        </div>
+      </div>
+    </div>
+
+    <h2>Tok istraživanja kroz svih 8 faza (A–H)</h2>
+    <div class="timeline">
+      <div class="phase-item pass">
+        <div class="phase-tag">FAZE A &amp; B<br><span style="color:var(--muted);font-weight:400;font-size:0.76rem">e7_radial, e7_two_body</span></div>
+        <div>
+          <strong>Uslovni 3D M-FLS solitoni i Njutnova gravitacija:</strong> Jedno realno skalarno polje sa standardnim kinetičkim članom nema stabilna statična lokalizovana rešenja (Derik), ali uslovni 2-polni M-FLS model (pretpostavljena <span class="mono">U(1)</span>, bezmaseni σ, ravna pozadina) daje 3D solitone (postojanje pod sfernim ansacom; energetski/VK kriterijum i jedan <span class="mono">+5%</span> radijalni test stabilnosti) sa tačnim WEP (<span class="mono">4πCσ/E = 1.000000</span>), <span class="mono">1/r²</span> silom (<span class="mono">E_int/E_N = 1.0000</span>) i realno-vremenskim slobodnim padom (<span class="mono">0.9972</span>) — otkrivajući Nordströmovu skalarnu gravitaciju.
+        </div>
+        <span class="badge green">WEP &amp; 1/r² OK</span>
+      </div>
+      <div class="phase-item fail">
+        <div class="phase-tag">FAZA C1<br><span style="color:var(--muted);font-weight:400;font-size:0.76rem">c1_light_metric</span></div>
+        <div>
+          <strong>Teorema C1 (svetlost) i pad optičkog skalara:</strong> U konstrukciji Teoreme C1 (jedno realno skalarno polje na ravnoj Minkovski pozadini, konformno-disformalna efektivna metrika, statično asimptotsko ponašanje σ = 1 − C/r, vodeći slabo-poljni red) skalar ne savija svetlost (<span class="mono">γ = -1, Δθ = 0.000</span>). Optički medijum (<span class="mono">c_eff = c_s σ²</span>) daje <span class="mono">γ = +1</span> ali razbija WEP (<span class="mono">η = 0.2603</span>, 14 redova iznad MICROSCOPE). Linearizovani spin-2 daje <span class="mono">4/3 GR</span> za Merkur dok nelinearna samosprega ne vrati tačan GR (<span class="mono">1.0017</span>).
+        </div>
+        <span class="badge red">Testirani skalari opovrgnuti</span>
+      </div>
+      <div class="phase-item pass">
+        <div class="phase-tag">FAZA C2<br><span style="color:var(--muted);font-weight:400;font-size:0.76rem">c2_rotation_fd</span></div>
+        <div>
+          <strong>3D vrtložni solitoni i gravitomagnetizam bez trenja:</strong> Toroidalni solitoni (<span class="mono">m_φ = ±1, J_z = ±Q</span>) daju <span class="mono">σ_odd ≡ 0</span>, ali tačan neparni spin-2 gravitomagnetizam (<span class="mono">h_0φ ∝ r^-2.001</span>), GP-B precesiju (<span class="mono">0.985×</span>), Mashhoonov efekat sata (<span class="mono">0.984×</span>) i nultu disipaciju (<span class="mono">ΔE/E = 4.4×10^-11</span>).
+        </div>
+        <span class="badge green">Spin-2 nužan</span>
+      </div>
+      <div class="phase-item fail">
+        <div class="phase-tag">FAZA C3<br><span style="color:var(--muted);font-weight:400;font-size:0.76rem">c3_emergent_spin2</span></div>
+        <div>
+          <strong>Weinberg–Witten barijera i granice testirane rešetke:</strong> na konstruisanoj 3D rešetki (ručno zadati tenzorski stepeni slobode, linearizovani gravitacioni operator i kazne <span class="mono">lam_tr</span>/<span class="mono">lam_G</span>; Revizija A4) numerički spektar daje 2 TT spin-2 moda (<span class="mono">10^-16</span>) — TT sektor je inženjerski izdvojen, a uklanjanje dodatnih modova zahteva tačno gejdž ograničenje <span class="mono">Δ_i E_ij = 0</span> čija emergencija nije pokazana; IR izotropija važi za testirani operator i numerički režim. Bez zaštitne simetrije ili finog podešavanja, Collinsova procena prirodnosti (<span class="mono">[NAT/ASSUMED]</span>) daje cepanje brzina <span class="mono">~10^-3</span> naspram GW170817 <span class="mono">[-3×10^-15, +7×10^-16]</span>.
+        </div>
+        <span class="badge red">Testirani model rešetke opovrgnut</span>
+      </div>
+      <div class="phase-item pass">
+        <div class="phase-tag">FAZE D &amp; E2<br><span style="color:var(--muted);font-weight:400;font-size:0.76rem">d1, d2, e2_poisson</span></div>
+        <div>
+          <strong>Geometrija iz spregnutosti + Poasonova kauzalna mreža:</strong> Rastojanje iz <span class="mono">I(i:j)</span> (<span class="mono">R = 0.996</span>), 3D zakon površine (<span class="mono">p = 2.009</span>), Prvi zakon (<span class="mono">0.25%–1.56%</span>). Poasonova mreža čuva Lorencov bust (<span class="mono">1.002</span> vs <span class="mono">2.000</span> za rešetku) i rekonstruiše <span class="mono">d = 2.00, 3.03, 4.05</span> bez koordinata.
+        </div>
+        <span class="badge green">8 / 8 stubova OK</span>
+      </div>
+      <div class="phase-item fail">
+        <div class="phase-tag">FAZE F2 &amp; G1<br><span style="color:var(--muted);font-weight:400;font-size:0.76rem">f2, g1_everpresent</span></div>
+        <div>
+          <strong>Opovrgavanje Everpresent Λ i Planck plafon na šum:</strong> Čisti Model 1/2 (<span class="mono">0/2000</span>), <span class="mono">f_m/f_m²</span>-potiskivani i čak kasno-aktivirani (<span class="mono">z&lt;10</span>) modeli imaju <span class="mono">0/32 000</span> prolaza jer <span class="mono">1/√V₄ ∝ H²</span> prati materiju (<span class="mono">w₀ ≈ -0.1</span>). Planck steže kauzalni šum na <span class="mono">α_noise ≤ 1.5×10^-3</span> (isključuje DESI objašnjenje).
+        </div>
+        <span class="badge red">0 / 34 000 prolaza</span>
+      </div>
+      <div class="phase-item pass">
+        <div class="phase-tag">FAZE E1 &amp; G2<br><span style="color:var(--muted);font-weight:400;font-size:0.76rem">e1_bmv, g2_bmv</span></div>
+        <div>
+          <strong>Realistična SI mapa BMV gravitacione spregnutosti:</strong> Srednje polje i KTM LOCC daju <span class="mono">C = 0</span>, materijom posredovane petlje potisnute <span class="mono">10^39</span>. Superprovodni štit (<span class="mono">50 μm</span>) + optimalno Belovo vreme <span class="mono">τ_opt</span> otvaraju laboratorijski prozor (<span class="mono">P ≤ 8.5×10^-15–1.3×10^-13 Pa, T_int ≤ 4.3–6.1 K</span>, KTM margina <span class="mono">51×–1100×</span>).
+        </div>
+        <span class="badge green">BMV izvodljiv!</span>
+      </div>
+      <div class="phase-item open">
+        <div class="phase-tag">FAZE F1 &amp; H1–H2<br><span style="color:var(--muted);font-weight:400;font-size:0.76rem">f1, h1_curved_sj, h2_gquest</span></div>
+        <div>
+          <strong>Zakrivljeni SJ vakuum &amp; GQuEST MHz interferometar:</strong> Na <span class="mono">AdS₂/M₂/dS₂</span> skupovima <span class="mono">R_BD</span> (<span class="mono">r=+0.893</span>) i najduži lanac (<span class="mono">0.04%</span>) mere zakrivljenost bez koordinata, ali IR <span class="mono">S_SY</span> (<span class="mono">+0.0159, 3.9σ</span>) i UV <span class="mono">S_raw</span> (<span class="mono">-0.106</span>) imaju suprotne znake (otvorena UV–IR tenzija O1). LIGO O4 isključuje ravan VZ (<span class="mono">α &lt; 4.6×10^-8</span>), dok GQuEST SPC (<span class="mono">8 MHz, 26.4×</span> brži od homodina) jedini pokriva MHz/FP-potiskivane Pixellon modele.
+        </div>
+        <span class="badge amber">Granica fizike</span>
+      </div>
+      <div class="phase-item open">
+        <div class="phase-tag">FAZA I0<br><span style="color:var(--muted);font-weight:400;font-size:0.76rem">i0_medium_challenge</span></div>
+        <div>
+          <strong>Direktan „Challenge“ prostora kao medijuma (kalibrisano A1/A2/A8):</strong> U već Lorenc-kovarijantnom jednopolnom Sine–Gordon PDE modelu kinkovi nemaju viskozno trenje (<span class="mono">ΔE/E &lt; 5×10^-7</span>), uz kinematičku 1D M-M procenu (<span class="mono">0.999982</span>) — ilustracija Lorenc–Poankare–Belove konzistencije, ne izvođenje SR iz nerelativističkog medijuma. 3D prostorni UV odsek daje konačan Collinsov član <span class="mono">Δ_3D = -2/3</span> (<span class="mono">|δc/c| = 2.11×10^-3</span> za <span class="mono">g=1</span>), dok uslovni RG prag za asimetričnu GW170817 granicu <span class="mono">[-3e-15, +7e-16]</span> iznosi <span class="mono">γ_LV ≈ 0.71–0.89</span>.
+        </div>
+        <span class="badge amber">Challenge izvršen</span>
+      </div>
+      <div class="phase-item open">
+        <div class="phase-tag">FAZA I1<br><span style="color:var(--muted);font-weight:400;font-size:0.76rem">i1_curved_mutual_info</span></div>
+        <div>
+          <strong>Maseni SJ vakuum, uzajamna informacija i kombinatorni prototipi (kalibrisano N1–N3):</strong> Masa <span class="mono">m &gt; H</span> gasi <span class="mono">dS₂</span> višak (<span class="mono">-0.0045</span>); <span class="mono">I_raw(A:B)</span> je <span class="mono">128/128</span> pozitivno na <span class="mono">N=280</span> ali <em>ne dostiže plato do N=560</em> (otvoreno za Benchmark J2), dok je negativno <span class="mono">I_SY</span> povučeno kao bag neusklađenih odseka (usklađeni odsek daje <span class="mono">114/114</span> subaditivnost!). 1+1D kvantni hod sa zadatim <span class="mono">θ₀</span> i konformalno produženje lanca u propisanom <span class="mono">ρ(x)</span>.
+        </div>
+        <span class="badge amber">Kontinuum otvoren (J2)</span>
+      </div>
+      <div class="phase-item open">
+        <div class="phase-tag">FAZA I2<br><span style="color:var(--muted);font-weight:400;font-size:0.76rem">i2_bmv_stern_gerlach</span></div>
+        <div>
+          <strong>Uslovni 1D scenario BMV inženjeringa (kalibrisano N4/R4):</strong> Dijamagnetizam ograničava linearni SG na <span class="mono">0.15 nm</span>. Invertovano sedlo (<span class="mono">1500 T/m, 0.12 s</span>) otvara <span class="mono">100 μm</span>, ali analiza <strong>N4/R4</strong> pokazuje da istovremeno širi talasni paket na <span class="mono">σ_z ≈ 34.6 μm</span> (u vodećem redu nezavisno od <span class="mono">η</span>) i pojačava korelisanu grešku gradijenta <span class="mono">y coth(y/2) - 1 ≈ 11.9×</span> (<span class="mono">~12.9×</span> za vremenski džiter), uz još neuračunate 3D Maksvelove zahteve.
+        </div>
+        <span class="badge amber">Uslovni 1D scenario</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== TAB 2: 8-PILLAR FILTER ==================== -->
+  <section id="tab-filter" class="panel">
+    <h2>Automatski 8-stubni empirijski filter (klikni bilo koji model za detalje)</h2>
+    <p style="color:var(--muted)">Svaki od 6 teorijskih modela razvijenih u Fazama A–D ocenjen je u <span class="mono">sim/d2_phase_d_e_benchmark.cpp</span> protiv 8 preciznih empirijskih granica.</p>
+    <div class="card" style="overflow-x:auto; margin-bottom:18px;">
+      <table id="pillar-table">
+        <thead>
+          <tr>
+            <th>Kandidatski model</th>
+            <th>3D Materija</th>
+            <th>1/r² (Eöt-Wash)</th>
+            <th>MICROSCOPE (WEP)</th>
+            <th>Cassini (γ)</th>
+            <th>Merkur (β)</th>
+            <th>GP-B / LARES</th>
+            <th>Pulsari / α₂</th>
+            <th>GW170817</th>
+            <th>PRESUDA</th>
+          </tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+    </div>
+    <div id="model-detail" class="card"></div>
+  </section>
+
+  <!-- ==================== TAB 3: LIVE BMV SIMULATOR ==================== -->
+  <section id="tab-bmv" class="panel">
+    <h2>BMV Simulator gravitacione spregnutosti uživo (tačna SI fizika iz Faze G2)</h2>
+    <p style="color:var(--muted)">
+      Egzaktna <span class="mono">4×4</span> Lindbladova negativnost <span class="mono">N(τ)</span> sa kvantnim presekom He-4 gasa (<span class="mono">2πR²</span>), egzaktnim Plank–Kirhofovim integralima termalnih fotona (Rejlijevo rasejanje + apsorpcija + unutrašnja emisija), Kazimirovo-Polderovom granicom i KTM pragom klasične gravitacije (<span class="mono">Γ_tot &lt; 2χ</span>).
+    </p>
+    <div class="preset-bar">
+      <button class="preset-btn active" onclick="setBmvPreset('F')">★ (F) Štit 50 μm (10⁻¹⁴ kg, 1 K)</button>
+      <button class="preset-btn" onclick="setBmvPreset('A')">(A) Nezaštićena baza (200 μm)</button>
+      <button class="preset-btn" onclick="setBmvPreset('B')">(B) Topla sfera (5 K → pada!)</button>
+      <button class="preset-btn" onclick="setBmvPreset('D')">(D) Krio-UHV (0.15 K, 10⁻¹⁶ Pa)</button>
+      <button class="preset-btn" onclick="setBmvPreset('H')">(H) Teža sa štitom (10⁻¹³ kg, 47 ms!)</button>
+    </div>
+
+    <div class="sim-layout">
+      <div class="card">
+        <h3>Parametri eksperimenta</h3>
+        <div class="ctrl">
+          <div class="ctrl-head"><span>Masa dijamantske sfere log₁₀(m [kg])</span><span id="bmv-m-val">1.00e-14 kg</span></div>
+          <input id="bmv-m" type="range" min="-15.0" max="-12.5" step="0.05" value="-14.0">
+        </div>
+        <div class="ctrl">
+          <div class="ctrl-head"><span>Minimalno rastojanje d_min [μm]</span><span id="bmv-d-val">50 μm</span></div>
+          <input id="bmv-d" type="range" min="25" max="300" step="5" value="50">
+        </div>
+        <div class="ctrl">
+          <div class="ctrl-head"><span>Širina superpozicije Δx [μm]</span><span id="bmv-dx-val">100 μm</span></div>
+          <input id="bmv-dx" type="range" min="30" max="350" step="5" value="100">
+        </div>
+        <div class="ctrl">
+          <div class="ctrl-head"><span>Pritisak He-4 gasa log₁₀(P [Pa])</span><span id="bmv-p-val">1.00e-15 Pa</span></div>
+          <input id="bmv-p" type="range" min="-17.0" max="-12.0" step="0.1" value="-15.0">
+        </div>
+        <div class="ctrl">
+          <div class="ctrl-head"><span>Temperatura komore T_env [K]</span><span id="bmv-tenv-val">1.00 K</span></div>
+          <input id="bmv-tenv" type="range" min="0.10" max="6.00" step="0.05" value="1.00">
+        </div>
+        <div class="ctrl">
+          <div class="ctrl-head"><span>Unutrašnja temp. dijamanta T_int [K]</span><span id="bmv-tint-val">1.00 K</span></div>
+          <input id="bmv-tint" type="range" min="0.15" max="8.00" step="0.05" value="1.00">
+        </div>
+        <div class="ctrl">
+          <div class="ctrl-head"><span>Max vreme pada τ_max [s]</span><span id="bmv-tau-val">2.50 s</span></div>
+          <input id="bmv-tau" type="range" min="0.20" max="5.00" step="0.10" value="2.50">
+        </div>
+        <div class="toggle-row">
+          <label><input id="bmv-shield" type="checkbox" checked> Superprovodni štit (1 μm)</label>
+          <label><input id="bmv-opttau" type="checkbox" checked> Optimalno Belovo vreme τ_opt</label>
+        </div>
+      </div>
+
+      <div>
+        <div id="bmv-verdict" class="verdict-box ok"></div>
+        <div class="grid-4" style="margin-bottom:16px;">
+          <div class="card"><div class="stat-val" id="bmv-neg" style="font-size:1.5rem">0.3203</div><div class="stat-lbl">Negativnost N(τ) (max 0.50)</div></div>
+          <div class="card"><div class="stat-val" id="bmv-ktm" style="font-size:1.5rem">13.1×</div><div class="stat-lbl">KTM margina (2χ / Γ_tot)</div></div>
+          <div class="card"><div class="stat-val" id="bmv-tauused" style="font-size:1.5rem">2.50 s</div><div class="stat-lbl">Vreme merenja τ (ΔΦ_ent)</div></div>
+          <div class="card"><div class="stat-val" id="bmv-cp" style="font-size:1.5rem">0.22 μm</div><div class="stat-lbl" id="bmv-cp-lbl">Skretanje ka štitu δz</div></div>
+        </div>
+        <div class="card">
+          <h3>Budžet brzine dekoherencije Γ [s⁻¹] vs gravitaciono sprezanje 2χ</h3>
+          <div id="bmv-bars"></div>
+          <div id="bmv-notes" style="margin-top:12px;font-size:0.84rem;color:var(--muted)"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== TAB 4: LIVE GQuEST SIMULATOR ==================== -->
+  <section id="tab-gquest" class="panel">
+    <h2>GQuEST MHz Interferometar — Simulator budžeta šuma uživo (Faza H2)</h2>
+    <p style="color:var(--muted)">
+      Egzaktan SI budžet šuma iz <span class="mono">sim/h2_gquest_interferometer.cpp</span>: Verlinde–Zurek / Pixellon signal vs fotonski šum sačme,
+      Braunov termalni šum prevlaka ogledala i SNSPD tamni impulsi — sa direktnim poređenjem protiv LIGO O4 i Fermilab Holometra.
+    </p>
+    <div class="sim-layout">
+      <div class="card">
+        <h3>Konfiguracija GQuEST interferometra</h3>
+        <div class="ctrl">
+          <div class="ctrl-head"><span>UV spektralni model</span><span id="gq-mod-lbl">Model IV</span></div>
+          <select id="gq-model" style="width:100%;padding:7px;border-radius:6px;background:#0f172a;color:#f8fafc;border:1px solid var(--card-border);">
+            <option value="1">(I) Ravan-do-DC sinc² (naivni VZ)</option>
+            <option value="2">(II) Nekorelisan po obilasku (FP / F)</option>
+            <option value="3">(III) IR-potiskivan MHz pik (f/f₀)²</option>
+            <option value="4" selected>(IV) Kombinovani FP + IR Pixellon</option>
+          </select>
+        </div>
+        <div class="ctrl">
+          <div class="ctrl-head"><span>Radna frekvencija f [MHz]</span><span id="gq-f-val">8.0 MHz</span></div>
+          <input id="gq-f" type="range" min="1.0" max="28.0" step="0.5" value="8.0">
+        </div>
+        <div class="ctrl">
+          <div class="ctrl-head"><span>Dužina kraka L [m]</span><span id="gq-L-val">5.0 m</span></div>
+          <input id="gq-L" type="range" min="2.0" max="40.0" step="1.0" value="5.0">
+        </div>
+        <div class="ctrl">
+          <div class="ctrl-head"><span>Snaga na delitelju P_BS [kW]</span><span id="gq-P-val">10 kW</span></div>
+          <input id="gq-P" type="range" min="1" max="50" step="1" value="10">
+        </div>
+        <div class="ctrl">
+          <div class="ctrl-head"><span>Gubitak prevlake log₁₀(φ_eff)</span><span id="gq-phi-val">5.0e-8 (Kristal.)</span></div>
+          <input id="gq-phi" type="range" min="-8.0" max="-6.0" step="0.1" value="-7.3">
+        </div>
+        <div class="ctrl">
+          <div class="ctrl-head"><span>SNSPD tamni šum log₁₀(R_dark [s⁻¹])</span><span id="gq-dark-val">1.0e-2 /s</span></div>
+          <input id="gq-dark" type="range" min="-3.0" max="0.0" step="0.1" value="-2.0">
+        </div>
+      </div>
+
+      <div>
+        <div class="grid-4" style="margin-bottom:16px;">
+          <div class="card"><div class="stat-val" id="gq-t5" style="font-size:1.45rem;color:#6ee7b7">15.0 min</div><div class="stat-lbl">GQuEST SPC T₅σ (α_VZ=1)</div></div>
+          <div class="card"><div class="stat-val" id="gq-a100" style="font-size:1.45rem;color:#7dd3fc">8.81e-2</div><div class="stat-lbl">SPC α_min (100 h, izabrani model)</div></div>
+          <div class="card"><div class="stat-val" id="gq-spd" style="font-size:1.45rem;color:#fcd34d">26.4×</div><div class="stat-lbl">SPC ubrzanje vs 10 MHz Homodin</div></div>
+          <div class="card"><div class="stat-val" id="gq-ligo" style="font-size:1.45rem">4.65e-1</div><div class="stat-lbl">LIGO O4 α_min (100 h, isti model)</div></div>
+        </div>
+        <div class="card" style="margin-bottom:16px;">
+          <h3>Spektar signala S_QG¹/²(f) naspram termalnog fona S_th¹/²(f) (uživo)</h3>
+          <svg id="gq-svg" viewBox="0 0 700 230" style="width:100%;height:auto;background:#0f172a;border-radius:8px;border:1px solid #1e293b;"></svg>
+        </div>
+        <div class="card">
+          <h3>Poređenje platformi za izabrani UV model (100 h, 5σ)</h3>
+          <div id="gq-comp"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== TAB 5: FIGURES GALLERY ==================== -->
+  <section id="tab-figures" class="panel">
+    <h2>Publikacijski vektorski grafikoni (generisani iz C++17 rezultata)</h2>
+    <p style="color:var(--muted)">Svi SVG grafikoni u folderu <span class="mono">figures/</span> generišu se reproduktivno komandom <span class="mono">make figures</span> bez spoljašnjih Python paketa.</p>
+    <div class="fig-card"><img src="figures/fig1_eight_pillar_filter.svg" alt="Figure 1"><div class="fig-cap"><strong>Slika 1:</strong> Automatski 8-stubni filter (Faze A–D). Jedini red koji prolazi svih 8 stubova (ravnoteža spregnutosti + Lorenc-invarijantni kauzalni skup) to postiže nasleđivanjem makroskopske GR ([GR-INH], Revizija A3), a ne nezavisnim mikroskopskim izvođenjem.</div></div>
+    <div class="fig-card"><img src="figures/fig2_everpresent_lambda_bounds.svg" alt="Figure 2"><div class="fig-cap"><strong>Slika 2:</strong> Planck plafon na kauzalno-skupni šum (<span class="mono">α ≤ 1.5×10^-3</span>) i 35× konflikt sa DESI zahtevom, uz tačno skaliranje <span class="mono">f_m(z_CMB) = 76%</span> (Faza G1).</div></div>
+    <div class="fig-card"><img src="figures/fig3_bmv_feasibility_map.svg" alt="Figure 3"><div class="fig-cap"><strong>Slika 3:</strong> Realistična SI mapa BMV izvodljivosti sa i bez superprovodnog štita — maksimalni pritisak <span class="mono">P_max(m)</span>, maksimalna unutrašnja temperatura <span class="mono">T_int,max(m)</span> i KTM margine (Faza G2).</div></div>
+    <div class="fig-card"><img src="figures/fig4_curved_sj_vs_bd.svg" alt="Figure 4"><div class="fig-cap"><strong>Slika 4:</strong> Zakrivljeni Poasonov kauzalni skup (<span class="mono">AdS₂ → M₂ → dS₂</span>): koordinatno-nezavisna zakrivljenost <span class="mono">R_BD</span> (<span class="mono">r = +0.893</span>) i otkriveni suprotni znaci IR (<span class="mono">+0.0159, 3.9σ</span>) i UV (<span class="mono">-0.106</span>) SJ entropije pri <span class="mono">δV = 0</span> (Faza H1).</div></div>
+    <div class="fig-card"><img src="figures/fig5_gquest_noise_budget.svg" alt="Figure 5"><div class="fig-cap"><strong>Slika 5:</strong> GQuEST MHz frekvencijski prozor (<span class="mono">3–8 MHz</span>) i poređenje 100-časovnog <span class="mono">5σ</span> dometa kroz 4 UV spektralna modela (Faza H2).</div></div>
+    <div class="fig-card"><img src="figures/fig6_medium_challenge.svg" alt="Figure 6"><div class="fig-cap"><strong>Slika 6:</strong> Faza I0 (kalibrisano A1/A2/A8/A9) — Lorenc-kovarijantni 1D Sine–Gordon kink i kinematička M-M procena (<span class="mono">0.999982</span>) naspram model-zavisnog 1-petljnog integrala sa 3D odsekom (<span class="mono">-2/3</span>) i uslovnog RG praga (<span class="mono">γ_LV ≈ 0.71–0.89</span> za asimetrični GW170817 interval).</div></div>
+    <div class="fig-card"><img src="figures/fig7_bmv_end_to_end.svg" alt="Figure 7"><div class="fig-cap"><strong>Slika 7:</strong> Faza I2 uslovni 1D BMV scenario (kalibrisano N4/R4) — „Hampti–Dampti“ pad kontrasta sa fluktuacijom gradijenta <span class="mono">ε_B</span> i 1D scenario negativnosti; naknadna analiza N4/R4 dodaje eksponencijalno širenje talasnog paketa (<span class="mono">σ_z ≈ 34.6 μm</span>) i korelisano pojačanje greške (<span class="mono">~9.9×–11.9×</span>).</div></div>
+    <div class="fig-card"><img src="figures/fig8_curved_mi_and_defects.svg" alt="Figure 8"><div class="fig-cap"><strong>Slika 8:</strong> Faza I1 (kalibrisano N2/N3) — konačno-N ponašanje <span class="mono">I_raw(A:B)</span> na <span class="mono">N=280</span> (kontinualna granica <span class="mono">N→∞</span> ostaje otvorena za Benchmark J2) i 1+1D konformalno produženje najdužeg vremenskog lanca u zadatom Gausovom profilu gustine <span class="mono">ρ(x)</span>.</div></div>
+  </section>
+
+  <!-- ==================== TAB 6: 30 FALSIFIED CLAIMS ==================== -->
+  <section id="tab-catalog" class="panel">
+    <h2>Konsolidovani katalog 30 eliminisanih zabluda i utvrđenih granica (v1.0 #1–14 + Faze A–I2 #15–30)</h2>
+    <div class="filter-bar">
+      <input id="cat-search" class="search-input" type="text" placeholder="Pretraži po ključnoj reči (npr. Merkur, rešetka, Planck, LIGO, BMV, dijamagnetizam, subaditivnost)...">
+      <button class="preset-btn active" data-cat="ALL">Sve (30)</button>
+      <button class="preset-btn" data-cat="v1">Dosije v1.0 (#1–14)</button>
+      <button class="preset-btn" data-cat="polja">Skalari &amp; Spin-2</button>
+      <button class="preset-btn" data-cat="kosmo">Kosmologija</button>
+      <button class="preset-btn" data-cat="kvant">Kvantna grav. &amp; Testovi</button>
+    </div>
+    <div id="catalog-list"></div>
+  </section>
+
+</main>
+
+  <footer>
+  Hipoteza dinamičkog prostora · Milestone 1–2 (Faze A–I2) + GPT-6 M1–M14 + Unakrsna revizija 001 · Reproduktivni kod u <span class="mono">sim/</span> (<span class="mono">make verify</span>).
+</footer>
+
+<script>
+// ==================== TAB NAVIGATION ====================
+document.querySelectorAll('.tab-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+    btn.classList.add('active');
+    document.getElementById('tab-' + btn.dataset.tab).classList.add('active');
+  });
+});
+
+// ==================== TAB 2: 8-PILLAR FILTER ====================
+const MODELS = [
+  {
+    name: "(1) Jedno realno skalarno polje (§12.2)",
+    cells: [false,false,false,false,false,false,false,false],
+    vals: ["Rasipa se","Nema","—","γ=-1","β=0","0","Spin-0","Spin-0"],
+    verdict: "OPOVRGNUTO (0/8)",
+    detail: "Derikova teorema u 3+1D isključuje stabilne statične konačno-energetske lokalizovane solitone jednog realnog skalarnog polja sa standardnim kinetičkim članom i nenegativnim potencijalom (TEST 0 u e7_radial.cpp). Uz to, u konstrukciji Teoreme C1 skalarna efektivna metrika daje γ=-1 (nulto savijanje svetlosti), a talasi su spin-0."
+  },
+  {
+    name: "(2) Minimalni skalar M-FLS (Faze A–B)",
+    cells: [true,true,true,false,false,false,false,false],
+    vals: ["Soliton","1.000","0 (tačno)","γ=-1","β=0.5","0 (odd=0)","Spin-0","Spin-0"],
+    verdict: "OPOVRGNUTO (3/8)",
+    detail: "Uspeh za Njutnov limit u uslovnom modelu: 3D solitoni (postojanje pod sfernim ansacom; energetski/VK kriterijum i jedan +5% radijalni test stabilnosti), tačan WEP (4πCσ/E = 1.000000) i realno-vremenski 1/r² slobodan pad (aRel/1PN = 0.9972). Ali Teorema C1 (c1_light_metric.cpp) pokazuje da u konstrukciji Teoreme C1 (jedno realno skalarno polje na ravnoj Minkovski pozadini, konformno-disformalna efektivna metrika, statično asimptotsko ponašanje σ = 1 − C/r, vodeći slabo-poljni red) skalarna metrika daje Nordströmov tip gravitacije sa γ=-1 (savijanje svetlosti = 0.000, pada na Cassiniju za >87 000σ) i nultim gravitomagnetizmom."
+  },
+  {
+    name: "(3) Optički / refraktivni skalar (Faza C1)",
+    cells: [true,true,false,true,false,false,false,false],
+    vals: ["Soliton","1.000","η=0.260","γ=+1","β=0.5","0","α₂~1","Spin-0"],
+    verdict: "OPOVRGNUTO (3/8)",
+    detail: "Uvođenje promenljive brzine svetlosti c_eff = c_s σ² daje tačno savijanje svetlosti (γ=+1), ali lomi Lorencovu simetriju (α₂~1 vs <2e-9) i dokazuje se egzaktna teorema M_g/M_i = 1 + 4 I_∇f / E ⇒ η = 0.2603 — četrnaest redova veličine iznad MICROSCOPE granice (2.7e-15)!"
+  },
+  {
+    name: "(4) Linearizovani spin-2 bez samosprege (C1–C2)",
+    cells: [true,true,true,true,false,true,true,true],
+    vals: ["Soliton","1.000","Laue=0","γ=+1","4/3 GR!","0.985×","Spin-2","c_g=c"],
+    verdict: "OPOVRGNUTO (7/8)",
+    detail: "Zapanjujuće blizu: prolazi WEP (Laueova teorema ∫T_ii/E ~ 10^-10), savijanje svetlosti (γ=+1), gravitomagnetizam vrtložnih solitona (GP-B 0.985×, Mashhoon 0.984×) i GW polarizacije. Pada JEDINO na 1PN nelinearnosti: bez gravitacione samosprege daje +4/3 Δφ_GR za perihel Merkura (β=0, isključeno za >12 500σ)."
+  },
+  {
+    name: "(5) 3D Spin-2 kristalna rešetka (C3, Izlaz 1)",
+    cells: [true,true,true,true,false,true,false,false],
+    vals: ["Soliton","1.000","0","γ=+1","β=0","Spin-2","α₂~10⁻³","Δc~10⁻³"],
+    verdict: "OPOVRGNUTO (5/8)",
+    detail: "Konstruisana Gu–Wenova 3D rešetka (c3_emergent_spin2.cpp; ručno zadati tenzorski stepeni slobode, linearizovani operator i kazne lam_tr/lam_G, Revizija A4) daje u numeričkom spektru 2 TT spin-2 moda (10^-16 čistoća) uz tačno gejdž ograničenje Δ_i E_ij = 0 čija emergencija nije pokazana; IR izotropija važi za testirani operator i režim, a testirana pravilna rešetka bez zaštitne simetrije narušava Lorencovu simetriju u UV. Prema nepodešenoj 1-petljnoj proceni prirodnosti (Collins et al. 2004; [NAT/ASSUMED], ne simulirana petlja) brzine vrsta se cepaju na nivou ~10^-3 — oko 12 redova veličine iznad GW170817 granice (-3×10^-15 ≤ (c_g - c)/c ≤ +7×10^-16)."
+  },
+  {
+    name: "(6) Ravnoteža spregnutosti + Kauzalna mreža (Izlaz 2 + 3)",
+    cells: [true,true,true,true,true,true,true,true],
+    vals: ["QFT*","GR*","GR*","γ=+1*","β=+1*","GR*","Lorenc*","GR*"],
+    verdict: "NASLEĐUJE GR (8/8)",
+    detail: "Kalibrisano posle Revizije A3: ovaj red prolazi svih 8 stubova zato što Džejkobsonova makroskopska granica nasleđuje klasične Ajnštajnove jednačine (γ=β=1, c_g=c), a NE zato što je zatvorena mikroteorija kvantne gravitacije već izvedena od nule. Pogledaj docs/reviews/empirical-provenance-ledger.md za tačno poreklo svake ćelije u tabeli."
+  }
+];
+
+function renderPillarTable(selIdx = 5) {
+  const tb = document.querySelector('#pillar-table tbody');
+  tb.innerHTML = '';
+  MODELS.forEach((m, idx) => {
+    const tr = document.createElement('tr');
+    tr.className = 'model-row' + (idx === selIdx ? ' selected' : '');
+    let html = `<td><strong>${m.name}</strong></td>`;
+    m.cells.forEach((ok, j) => {
+      html += `<td><span class="pill ${ok ? 'pass' : 'fail'}">${m.vals[j]}</span></td>`;
+    });
+    const allOk = m.cells.every(Boolean);
+    html += `<td><span class="pill ${allOk ? 'pass' : 'fail'}">${m.verdict}</span></td>`;
+    tr.innerHTML = html;
+    tr.addEventListener('click', () => renderPillarTable(idx));
+    tb.appendChild(tr);
+  });
+  const m = MODELS[selIdx];
+  const allOk = m.cells.every(Boolean);
+  document.getElementById('model-detail').innerHTML = `
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:8px;">
+      <h3 style="margin:0">${m.name}</h3>
+      <span class="pill ${allOk ? 'pass' : 'fail'}">${m.verdict}</span>
+    </div>
+    <p style="margin:0;color:#cbd5e1">${m.detail}</p>
+  `;
+}
+renderPillarTable(5);
+
+// ==================== TAB 3: LIVE BMV ENGINE (EXACT PORT OF g2_bmv_feasibility.cpp) ====================
+const PI = Math.PI, G_N = 6.67430e-11, C_0 = 2.99792458e8, HBAR = 1.054571817e-34, K_B = 1.380649e-23;
+const M_HE = 6.646477e-27, RHO_D = 3510.0, EPS_D = 5.7, IM_CL = 1.0e-4, W_PLT = 1.0e-6;
+
+function planckDecohInt(p, kappa) {
+  const N = 80, xmax = 30.0, h = xmax / N;
+  const f = x => {
+    if (x < 1e-9) return 0;
+    const kx = kappa * x;
+    const fs = (kx < 1e-3) ? (kx*kx/6 - Math.pow(kx,4)/120) : (1 - Math.sin(kx)/kx);
+    return Math.pow(x, p) * fs / Math.expm1(x);
+  };
+  let s = f(0) + f(xmax);
+  for (let i = 1; i < N; i++) s += (i % 2 === 0 ? 2 : 4) * f(i * h);
+  return s * h / 3;
+}
+
+// Exact 4x4 Hermitian Jacobi eigenvalues for partial-transpose Negativity
+function hermEvals4(Ar, Ai) {
+  const R = Ar.map(r => r.slice()), I = Ai.map(r => r.slice());
+  for (let sw = 0; sw < 35; sw++) {
+    let mo = 0;
+    for (let p=0;p<4;p++) for (let q=p+1;q<4;q++) mo = Math.max(mo, Math.hypot(R[p][q], I[p][q]));
+    if (mo < 1e-13) break;
+    for (let p=0;p<4;p++) for (let q=p+1;q<4;q++) {
+      const mag = Math.hypot(R[p][q], I[p][q]);
+      if (mag < 1e-15) continue;
+      const phr = R[p][q]/mag, phi = I[p][q]/mag;
+      const tau = (R[q][q] - R[p][p]) / (2 * mag);
+      const t = tau >= 0 ? 1/(tau + Math.sqrt(1+tau*tau)) : -1/(-tau + Math.sqrt(1+tau*tau));
+      const c = 1/Math.sqrt(1+t*t), s = t*c;
+      // U^H A U
+      const Ur = [[1,0,0,0],[0,1,0,0],[0,0,1,0],[0,0,0,1]];
+      const Ui = [[0,0,0,0],[0,0,0,0],[0,0,0,0],[0,0,0,0]];
+      Ur[p][p]=c; Ur[q][q]=c; Ur[p][q]=s*phr; Ui[p][q]=s*phi; Ur[q][p]=-s*phr; Ui[q][p]=s*phi;
+      const Tr = Array.from({length:4},()=>[0,0,0,0]), Ti = Array.from({length:4},()=>[0,0,0,0]);
+      for (let i=0;i<4;i++) for (let j=0;j<4;j++) {
+        let sr=0, si=0;
+        for (let k=0;k<4;k++) { sr += Ur[k][i]*R[k][j] + Ui[k][i]*I[k][j]; si += Ur[k][i]*I[k][j] - Ui[k][i]*R[k][j]; }
+        Tr[i][j]=sr; Ti[i][j]=si;
+      }
+      for (let i=0;i<4;i++) for (let j=0;j<4;j++) {
+        let sr=0, si=0;
+        for (let k=0;k<4;k++) { sr += Tr[i][k]*Ur[k][j] - Ti[i][k]*Ui[k][j]; si += Tr[i][k]*Ui[k][j] + Ti[i][k]*Ur[k][j]; }
+        R[i][j]=sr; I[i][j]=si;
+      }
+    }
+  }
+  return [R[0][0], R[1][1], R[2][2], R[3][3]];
+}
+
+function updateBmv() {
+  const m = Math.pow(10, parseFloat(document.getElementById('bmv-m').value));
+  const dmin = parseFloat(document.getElementById('bmv-d').value) * 1e-6;
+  const dx = parseFloat(document.getElementById('bmv-dx').value) * 1e-6;
+  const P = Math.pow(10, parseFloat(document.getElementById('bmv-p').value));
+  const Tenv = parseFloat(document.getElementById('bmv-tenv').value);
+  const Tint = parseFloat(document.getElementById('bmv-tint').value);
+  const tauMax = parseFloat(document.getElementById('bmv-tau').value);
+  const shield = document.getElementById('bmv-shield').checked;
+  const optTau = document.getElementById('bmv-opttau').checked;
+
+  document.getElementById('bmv-m-val').textContent = m.toExponential(2) + ' kg';
+  document.getElementById('bmv-d-val').textContent = (dmin*1e6).toFixed(0) + ' μm';
+  document.getElementById('bmv-dx-val').textContent = (dx*1e6).toFixed(0) + ' μm';
+  document.getElementById('bmv-p-val').textContent = P.toExponential(2) + ' Pa';
+  document.getElementById('bmv-tenv-val').textContent = Tenv.toFixed(2) + ' K';
+  document.getElementById('bmv-tint-val').textContent = Tint.toFixed(2) + ' K';
+  document.getElementById('bmv-tau-val').textContent = tauMax.toFixed(2) + ' s';
+
+  const R = Math.cbrt(3 * m / (4 * PI * RHO_D));
+  const D = dmin + dx, cl = (EPS_D - 1) / (EPS_D + 2);
+  const nGas = P / (K_B * Tenv), vBar = Math.sqrt(8 * K_B * Tenv / (PI * M_HE));
+  const gGas = nGas * vBar * (2 * PI * R * R);
+  const ktEnv = K_B * Tenv / (HBAR * C_0);
+  const gScatt = (8/(3*PI)) * C_0 * Math.pow(R,6) * cl*cl * Math.pow(ktEnv,7) * planckDecohInt(6, ktEnv*dx);
+  const bb = T => {
+    const kt = K_B * T / (HBAR * C_0);
+    return (4/PI) * C_0 * R*R*R * IM_CL * Math.pow(kt,4) * planckDecohInt(3, kt*dx);
+  };
+  const gAbs = bb(Tenv), gEm = bb(Tint);
+  const gTot = gGas + gScatt + gAbs + gEm;
+
+  const pre = G_N * m * m / HBAR;
+  const wRL = pre/dmin, wLL = pre/D, wRR = pre/D, wLR = pre/(D+dx);
+  const chi = 0.25 * (wRL + wLR - wLL - wRR);
+  const tau = optTau ? Math.min(tauMax, PI / (4 * chi)) : tauMax;
+  const dPhi = 4 * chi * tau;
+
+  const wBr = [wLL, wLR, wRL, wRR];
+  const PTr = Array.from({length:4},()=>[0,0,0,0]), PTi = Array.from({length:4},()=>[0,0,0,0]);
+  for (let i=0;i<4;i++) {
+    const a1 = i>>1, b1 = i&1;
+    for (let j=0;j<4;j++) {
+      const a2 = j>>1, b2 = j&1;
+      const nf = (a1!==a2?1:0) + (b1!==b2?1:0);
+      const amp = 0.25 * Math.exp(-gTot * nf * tau);
+      const ang = (wBr[i] - wBr[j]) * tau;
+      PTr[2*a1+b2][2*a2+b1] = amp * Math.cos(ang);
+      PTi[2*a1+b2][2*a2+b1] = amp * Math.sin(ang);
+    }
+  }
+  const ev = hermEvals4(PTr, PTi);
+  let neg = 0; ev.forEach(x => { if (x < -1e-12) neg -= x; });
+
+  const ktmMargin = (2 * chi) / Math.max(1e-30, gTot);
+  const Vgrav = G_N * m * m / dmin;
+  const Vcp = shield ? 0 : (23*HBAR*C_0/(4*PI))*cl*cl*Math.pow(R,6)/Math.pow(dmin,7);
+  const cpRatio = Vcp / Vgrav;
+  const zGap = Math.max(1e-6, 0.5 * (dmin - W_PLT));
+  const aCp = (3*HBAR*C_0/(2*PI*Math.pow(zGap,5))) * (3/(4*PI*RHO_D)) * cl;
+  const dzPlate = shield ? (0.5 * aCp * tau * tau) : 0;
+
+  document.getElementById('bmv-neg').textContent = neg.toFixed(4);
+  document.getElementById('bmv-neg').style.color = neg >= 0.05 ? '#6ee7b7' : (neg > 0.005 ? '#fcd34d' : '#fca5a5');
+  document.getElementById('bmv-ktm').textContent = ktmMargin >= 100 ? ktmMargin.toFixed(0)+'×' : ktmMargin.toFixed(2)+'×';
+  document.getElementById('bmv-ktm').style.color = ktmMargin > 1 ? '#6ee7b7' : '#fca5a5';
+  document.getElementById('bmv-tauused').textContent = (tau < 0.2 ? (tau*1e3).toFixed(0)+' ms' : tau.toFixed(2)+' s');
+  if (shield) {
+    document.getElementById('bmv-cp-lbl').textContent = 'Skretanje ka štitu δz (<10% z_gap)';
+    document.getElementById('bmv-cp').textContent = (dzPlate*1e6).toFixed(2) + ' μm';
+    document.getElementById('bmv-cp').style.color = dzPlate < 0.1*zGap ? '#6ee7b7' : '#fca5a5';
+  } else {
+    document.getElementById('bmv-cp-lbl').textContent = 'EM pozadina V_CP / V_grav';
+    document.getElementById('bmv-cp').textContent = (cpRatio*100).toFixed(1) + '%';
+    document.getElementById('bmv-cp').style.color = cpRatio < 0.1 ? '#6ee7b7' : '#fca5a5';
+  }
+
+  const vbox = document.getElementById('bmv-verdict');
+  const cpBad = (!shield && cpRatio > 0.10) || (shield && dzPlate >= 0.10*zGap);
+  if (neg >= 0.05 && ktmMargin > 1 && !cpBad) {
+    vbox.className = 'verdict-box ok';
+    vbox.innerHTML = `<div><strong>IZVODLJIVA KVANTNA SPREGNUTOST!</strong> Spregnutost N = ${neg.toFixed(4)} ≥ 0.05, pobeđuje KTM klasičnu gravitaciju za <strong>${ktmMargin.toFixed(1)}×</strong>.</div><span class="pill pass">PROLAZI</span>`;
+  } else if (neg >= 0.05 && cpBad) {
+    vbox.className = 'verdict-box warn';
+    vbox.innerHTML = `<div><strong>KAZIMIROVO UPOZORENJE!</strong> Kvantna koherencija postoji (N=${neg.toFixed(3)}), ali ${shield ? `sfera skreće ${(dzPlate*1e6).toFixed(1)} μm ka štitu (>10% z_gap)` : `Casimir-Polder je ${(cpRatio*100).toFixed(0)}% gravitacije (>10% — uključi štit ili povećaj d_min > 157 μm!)`}.</div><span class="pill fail">EM KONTAMINACIJA</span>`;
+  } else {
+    vbox.className = 'verdict-box bad';
+    vbox.innerHTML = `<div><strong>DEKOHERENTNO / SLAB SIGNAL:</strong> N(τ) = ${neg.toFixed(4)} (potrebno ≥ 0.05). ${ktmMargin <= 1 ? 'Dekoherencija probija KTM prag (Γ_tot ≥ 2χ)!' : (dPhi < 0.25 ? 'Gravitaciona faza ΔΦ_ent je premala — povećaj masu m ili smanji d_min.' : 'Povećaj vakuum ili ohladi dijamant.')}</div><span class="pill fail">NEIZVODLJIVO</span>`;
+  }
+
+  const maxRate = Math.max(2*chi, gTot, 1e-6);
+  const bar = (lbl, val, col) => {
+    const pct = Math.min(100, Math.max(1.5, (Math.log10(Math.max(val, 1e-12)) - Math.log10(maxRate*1e-5)) / 5 * 100));
+    return `<div class="bar-row"><div class="bar-lbl"><span>${lbl}</span><span class="mono">${val.toExponential(2)} s⁻¹</span></div><div class="bar-track"><div class="bar-fill" style="width:${pct.toFixed(1)}%;background:${col}"></div></div></div>`;
+  };
+  document.getElementById('bmv-bars').innerHTML =
+    bar('KTM granica sprezanja (2χ — cilj je biti ispod ovoga!)', 2*chi, '#10b981') +
+    bar('Ukupna dekoherencija Γ_tot', gTot, gTot < 2*chi ? '#38bdf8' : '#ef4444') +
+    bar('• Rezidualni He-4 gas Γ_gas (2πR²)', gGas, '#f59e0b') +
+    bar('• Unutrašnja termalna emisija Γ_em (T_int)', gEm, '#f43f5e') +
+    bar('• Termalna apsorpcija komore Γ_abs (T_env)', gAbs, '#a855f7') +
+    bar('• Rejlijevo rasejanje fotona Γ_scatt', gScatt, '#64748b');
+
+  document.getElementById('bmv-notes').innerHTML =
+    `Poluprečnik dijamanta <span class="mono">R = ${(R*1e6).toFixed(2)} μm</span> · Gravitaciona faza <span class="mono">ΔΦ_ent = ${dPhi.toFixed(3)} rad</span> · ` +
+    `Brzina sprezanja <span class="mono">χ = ${chi.toExponential(2)} s⁻¹</span>.`;
+}
+
+function setBmvPreset(key) {
+  const presets = {
+    F: [-14.0, 50, 100, -15.0, 1.0, 1.0, 2.5, true, true],
+    A: [-14.0, 200, 250, -15.0, 1.0, 1.0, 2.5, false, true],
+    B: [-14.0, 200, 250, -15.0, 1.0, 5.0, 2.5, false, true],
+    D: [-14.0, 200, 250, -16.0, 0.15, 0.5, 2.5, false, true],
+    H: [-13.0, 50, 100, -13.5, 1.0, 3.0, 2.5, true, true],
+  };
+  const p = presets[key];
+  ['bmv-m','bmv-d','bmv-dx','bmv-p','bmv-tenv','bmv-tint','bmv-tau'].forEach((id,i)=>document.getElementById(id).value=p[i]);
+  document.getElementById('bmv-shield').checked = p[7];
+  document.getElementById('bmv-opttau').checked = p[8];
+  updateBmv();
+}
+['bmv-m','bmv-d','bmv-dx','bmv-p','bmv-tenv','bmv-tint','bmv-tau','bmv-shield','bmv-opttau'].forEach(id => {
+  document.getElementById(id).addEventListener('input', updateBmv);
+});
+updateBmv();
+
+// ==================== TAB 4: LIVE GQuEST ENGINE (EXACT PORT OF h2_gquest_interferometer.cpp) ====================
+const L_PL = 1.616255e-35;
+const sinc = x => Math.abs(x) < 1e-8 ? 1 - x*x/6 : Math.sin(x)/x;
+
+function evalIfo(cfg, f) {
+  const omega0 = 2*PI*C_0/cfg.lam, sc = sinc(2*PI*f*cfg.L/C_0), resp2 = Math.max(1e-12, sc*sc);
+  const Sqg = (4*L_PL*cfg.L*cfg.L/C_0)*sc*sc;
+  const fpGain = cfg.F > 1.5 ? 2*cfg.F/PI : 1, fpPole = cfg.F > 1.5 ? C_0/(4*cfg.F*cfg.L) : 1e12;
+  const fpRoll = 1 + (f/fpPole)*(f/fpPole);
+  const Sshot = (HBAR*C_0*cfg.lam/(4*PI*cfg.Pbs*0.85))*(fpRoll/(fpGain*fpGain))/resp2;
+  const Parm = 0.5*cfg.Pbs*fpGain;
+  const Srp = (16*HBAR*Parm*omega0/(cfg.M*cfg.M*C_0*C_0*Math.pow(2*PI*f,4)))*(4/fpRoll);
+  const Sth = cfg.Nmir*(2*K_B*300/(Math.pow(PI,1.5)*f))*((1-0.17*0.17)/(cfg.w0*7.2e10))*cfg.phi;
+  const Stot = Sshot + Srp + Sth;
+  const T100 = 360000;
+  let t5, a100;
+  if (!cfg.spc) {
+    const r = Sqg / Stot;
+    t5 = 25 / (2*cfg.df*r*r);
+    a100 = (5/Math.sqrt(2*cfg.df*T100))*(Stot/Sqg);
+  } else {
+    const Ns = 0.25*cfg.df*(Sqg/Sshot);
+    const Nb = cfg.Rdark + 0.25*cfg.df*((Sth+Srp)/Sshot);
+    t5 = 25*(Ns+Nb)/(Ns*Ns);
+    const Aq = Ns*T100;
+    a100 = (25 + Math.sqrt(625 + 100*Aq*(Nb/Ns)))/(2*Aq);
+  }
+  return { Sqg, Sshot, Srp, Sth, Stot, t5, a100 };
+}
+
+function fmtTime(sec) {
+  if (sec < 1) return (sec*1e3).toFixed(1) + ' ms';
+  if (sec < 90) return sec.toFixed(1) + ' s';
+  if (sec < 7200) return (sec/60).toFixed(1) + ' min';
+  if (sec < 172800) return (sec/3600).toFixed(1) + ' h';
+  return (sec/86400).toFixed(1) + ' d';
+}
+
+function updateGquest() {
+  const mod = parseInt(document.getElementById('gq-model').value, 10);
+  const fMhz = parseFloat(document.getElementById('gq-f').value);
+  const L = parseFloat(document.getElementById('gq-L').value);
+  const Pkw = parseFloat(document.getElementById('gq-P').value);
+  const phi = Math.pow(10, parseFloat(document.getElementById('gq-phi').value));
+  const Rdark = Math.pow(10, parseFloat(document.getElementById('gq-dark').value));
+
+  document.getElementById('gq-mod-lbl').textContent = 'Model ' + ['','I','II','III','IV'][mod];
+  document.getElementById('gq-f-val').textContent = fMhz.toFixed(1) + ' MHz';
+  document.getElementById('gq-L-val').textContent = L.toFixed(0) + ' m (f₀=' + (C_0/(2*L)/1e6).toFixed(1) + ' MHz)';
+  document.getElementById('gq-P-val').textContent = Pkw.toFixed(0) + ' kW';
+  document.getElementById('gq-phi-val').textContent = phi.toExponential(1) + (phi < 1.5e-7 ? ' (Kristal.)' : ' (Silika)');
+  document.getElementById('gq-dark-val').textContent = Rdark.toExponential(1) + ' /s';
+
+  const cfgSpc = { L, Pbs: Pkw*1e3, lam: 1550e-9, M: 0.1, w0: 0.002, phi, df: 20e3, Nmir: 2, spc: true, Rdark, F: 1 };
+  const cfgHom = { ...cfgSpc, df: 10e6, spc: false };
+  const cfgLigo = { L: 4000, Pbs: 5000, lam: 1064e-9, M: 40, w0: 0.055, phi: 1.5e-8, df: 100, Nmir: 4, spc: false, Rdark: 0, F: 450 };
+  const cfgHolo = { L: 40, Pbs: 2000, lam: 1064e-9, M: 0.25, w0: 0.002, phi: 5e-7, df: 1.5e6, Nmir: 2, spc: false, Rdark: 0, F: 1 };
+
+  const bSpc = evalIfo(cfgSpc, fMhz*1e6), bHom = evalIfo(cfgHom, fMhz*1e6);
+  const bLigo = evalIfo(cfgLigo, 100), bHolo = evalIfo(cfgHolo, 1.8e6);
+
+  const irFac = (fop, armL) => { const x = fop / (C_0/(2*armL)); return 1 / Math.min(1, 4*x*x); };
+  const fpSupp = 2*450/PI;
+  const modMult = (isLigo, fop, armL) => {
+    if (mod === 1) return 1;
+    if (mod === 2) return isLigo ? fpSupp : 1;
+    if (mod === 3) return irFac(fop, armL);
+    return (isLigo ? fpSupp : 1) * irFac(fop, armL);
+  };
+
+  const aSpc = bSpc.a100 * modMult(false, fMhz*1e6, L);
+  const aHom = bHom.a100 * modMult(false, fMhz*1e6, L);
+  const aHolo = bHolo.a100 * modMult(false, 1.8e6, 40);
+  const aLigo = bLigo.a100 * modMult(true, 100, 4000);
+
+  document.getElementById('gq-t5').textContent = fmtTime(bSpc.t5);
+  document.getElementById('gq-a100').textContent = aSpc.toExponential(2);
+  document.getElementById('gq-spd').textContent = (bHom.t5 / bSpc.t5).toFixed(1) + '×';
+  document.getElementById('gq-ligo').textContent = aLigo.toExponential(2);
+  document.getElementById('gq-ligo').style.color = aSpc < aLigo ? '#fca5a5' : '#6ee7b7';
+
+  // Live SVG curve of S_QG^1/2 vs S_th^1/2 from 1 to f_max
+  const f0Mhz = C_0/(2*L)/1e6, fMax = Math.min(35, Math.max(10, f0Mhz*0.95));
+  const xs = [], qg = [], th = [];
+  for (let i=0; i<=60; i++) {
+    const fm = 0.5 + (fMax - 0.5)*i/60;
+    const b = evalIfo(cfgSpc, fm*1e6);
+    xs.push(fm); qg.push(Math.sqrt(b.Sqg)); th.push(Math.sqrt(b.Sth));
+  }
+  const px=58, py=16, pw=620, ph=178;
+  const ly1 = -22.5, ly2 = -19.5;
+  const sx = fm => px + (fm / fMax)*pw;
+  const sy = v => py + ph - (Math.max(ly1, Math.min(ly2, Math.log10(Math.max(v,1e-24)))) - ly1)/(ly2-ly1)*ph;
+  let svg = '';
+  for (let e=-22; e<=-20; e++) {
+    const yy = sy(Math.pow(10,e));
+    svg += `<line x1="${px}" y1="${yy}" x2="${px+pw}" y2="${yy}" stroke="#1e293b"/>`;
+    svg += `<text x="${px-8}" y="${yy+4}" text-anchor="end" fill="#94a3b8" font-size="10" font-family="monospace">10^${e}</text>`;
+  }
+  const ptsQ = xs.map((x,i)=>`${sx(x).toFixed(1)},${sy(qg[i]).toFixed(1)}`).join(' ');
+  const ptsT = xs.map((x,i)=>`${sx(x).toFixed(1)},${sy(th[i]).toFixed(1)}`).join(' ');
+  svg += `<polyline points="${ptsQ}" fill="none" stroke="#38bdf8" stroke-width="2.6"/>`;
+  svg += `<polyline points="${ptsT}" fill="none" stroke="#f59e0b" stroke-width="2.2" stroke-dasharray="5,4"/>`;
+  if (fMhz <= fMax) {
+    const xf = sx(fMhz);
+    svg += `<line x1="${xf}" y1="${py}" x2="${xf}" y2="${py+ph}" stroke="#10b981" stroke-width="1.8" stroke-dasharray="3,3"/>`;
+    svg += `<circle cx="${xf}" cy="${sy(Math.sqrt(bSpc.Sqg))}" r="5" fill="#10b981"/>`;
+  }
+  svg += `<text x="${px+10}" y="${py+15}" fill="#38bdf8" font-size="11" font-weight="700">— VZ Signal S_QG¹/² (α=1)</text>`;
+  svg += `<text x="${px+185}" y="${py+15}" fill="#f59e0b" font-size="11" font-weight="700">-- Termalni šum prevlaka S_th¹/²</text>`;
+  svg += `<text x="${px+pw/2}" y="${py+ph+24}" text-anchor="middle" fill="#cbd5e1" font-size="11">Frekvencija f [MHz] (zelena linija = izabrana radna tačka ${fMhz.toFixed(1)} MHz)</text>`;
+  document.getElementById('gq-svg').innerHTML = svg;
+
+  const row = (name, val, best) => `<div class="bar-row"><div class="bar-lbl"><span>${best?'★ ':''}${name}</span><span class="mono" style="color:${best?'#6ee7b7':'#cbd5e1'}">α_min = ${val.toExponential(2)}</span></div><div class="bar-track"><div class="bar-fill" style="width:${Math.min(100,Math.max(4,(Math.log10(val)+8.5)/9.5*100)).toFixed(1)}%;background:${best?'#10b981':'#475569'}"></div></div></div>`;
+  const minA = Math.min(aSpc, aHom, aHolo, aLigo);
+  document.getElementById('gq-comp').innerHTML =
+    row('GQuEST SPC (jednofotonsko brojanje)', aSpc, aSpc === minA) +
+    row('GQuEST Homodin (10 MHz unakrsna kor.)', aHom, aHom === minA) +
+    row('Fermilab Holometer (40 m, 1.8 MHz)', aHolo, aHolo === minA) +
+    row('LIGO O4 (4 km Fabry-Perot, 100 Hz)', aLigo, aLigo === minA);
+}
+['gq-model','gq-f','gq-L','gq-P','gq-phi','gq-dark'].forEach(id => {
+  document.getElementById(id).addEventListener('input', updateGquest);
+});
+updateGquest();
+
+// ==================== TAB 6: 26 FALSIFIED CLAIMS CATALOG ====================
+const CLAIMS = [
+  [1,"v1","„Usisavanje prostora“ (Model A) objašnjava gravitaciju bez problema","Konstantni ponor mase/prostora zahteva kontinualno nestajanje supstrata i stvara nedopustiv otpor kretanju (aerodinamičko trenje); zamenjeno statičkim/dinamičkim odzivom polja (Model B)."],
+  [2,"v1","Brzina svetlosti jednaka je brzini gravitacionog toka v_g","Mešanje akustičkog toka sa c bez Lorencove metrike ruši specijalnu relativnost i Michelson–Morley granice."],
+  [3,"v1","Prostor je klasičan viskozni fluid","Viskozni fluid stvara sekularno usporavanje planeta i pulsara (suprotno PSR J0737-3039A/B)."],
+  [4,"v1","Sferni stojni talas bez nelinearnosti daje stabilnu 3D česticu","Linearni talasni paketi se u 3D rasipaju; potrebna je nelinearnost i očuvani naboj."],
+  [5,"v1","Jednostavna laboratorijska rotirajuća masa na torzionoj vagi meri povlačenje prostora (E3)","Gravitomagnetni signal laboratorijskog rotora je ~20 redova veličine ispod termalnog šuma (testira se samo satelitima GP-B / LARES)."],
+  [6,"v1","Švarcšildove i izotropne 1PN koordinate imaju isti koeficijent","U izotropnim koordinatama slobodni pad ima korekciju 1 - 4 r_g/R (ne 1 - 2 r_g/R); strogo ispravljeno u Fazi A–B."],
+  [7,"v1","Faza talasne funkcije nema uticaja na silu između Q-loptica","Kompleksni Coleman solitoni menjaju znak sile sa fazom (privlačni za Δθ=0, odbojni za Δθ=π)."],
+  [8,"v1","Dovoljna je 1+1D analogija za stabilnost čestica u 3+1D","Derikova teorema zavisi od dimenzije prostora: 1D kink je stabilan, dok u 3D statični jednoskalarni soliton sa standardnim kinetičkim članom nije stabilan (Derik)."],
+  [9,"v1","Analogna akustička metrika u fluidu daje Ajnštajnove jednačine","Akustičke metrike daju samo kinematiku (efektivnu metriku za fonone), ali ne i Ajnštajn–Hilbertovu dinamiku G_μν = 8πG T_μν."],
+  [10,"v1","Kvantna dekoherencija je zanemarljiva za makroskopske superpozicije","Čak i 10⁻¹⁵ Pa gasa ili 5 K unutrašnje temperature razara BMV spregnutost (kvantifikovano u Fazi G2)."],
+  [11,"v1","Donoghue kvantne 1-petljne korekcije mogu se izmeriti u laboratoriji","Na r = 10 μm relativna korekcija je 3.4×10⁻⁶⁰ — potpuno van domašaja mehaničkih eksperimenata."],
+  [12,"v1","Gravitaciona sila na čestice u polju prostora ne zahteva očuvanje impulsa","Svaki konzistentan model mora poticati iz lokalnog dejstva sa očuvanim T^μν (∂_μ T^μν = 0)."],
+  [13,"v1","Rotaciono povlačenje prostora stvara tangencijalnu silu na mirujuću probnu masu","U GR (i našoj Fazi C2) gravitomagnetna sila je B_g × v — jednaka nuli za mirujuću česticu (v = 0)."],
+  [14,"v1","Spekulativna hipoteza može se predstavljati kao potvrđena zamena za GR","Kanonsko pravilo programa (§0): svaka tvrdnja nosi oznaku [U]/[P]/[F]/[O] i vezana je za reproduktivni kod."],
+  [15,"polja","Jedno nelinearno skalarno polje dovoljno je za 3D materiju i 1/r² gravitaciju","OPOVRGNUTO (TEST 0, TEST 3C): Realno polje pada na Derikovoj teoremi; jedno kompleksno polje (Coleman) ima eksponencijalni domet i odbojno je za Δθ = π."],
+  [16,"polja","Optički/refraktivni skalar (c_eff = c_s σ²) rešava relativističku gravitaciju","OPOVRGNUTO (TEST C1-1A): Daje γ=+1, ali lomi WEP (M_g/M_i = 1 + 4I_∇f/E ⇒ η = 0.2603, 14 redova iznad MICROSCOPE) i zahteva privilegovani sistem."],
+  [17,"polja","Linearna elastična tenzorska struktura prostora je dovoljna","OPOVRGNUTO (TEST C1-3, C3-1A): Bez nelinearne samosprege daje +4/3 Δφ_GR za Merkur (β=0); na rešetki bez gejdž zakona Δ_i E_ij = 0 ostaju 3 viška longitudinalna moda."],
+  [18,"polja","Bezmaseni spin-2 graviton može biti emergentno vezano stanje u ravnom Lorenc-prostoru","ZABRANJENO POD PRETPOSTAVKAMA Weinberg–Wittenove teoreme (Faza C3): Poenkare-invarijantna teorija u ravnom prostor-vremenu sa očuvanim Lorenc-kovarijantnim tenzorom energije-impulsa T^μν čiji su matrični elementi između jednočestičnih stanja nenulti. Program je istorijski razmatrao tri pravca — Izlaz 1 (narušena Lorencova simetrija u UV), Izlaz 2 (bez lokalnog bulk T^μν), Izlaz 3 (bez fiksne ravne pozadine) — što nije iscrpna klasifikacija svih mogućih izlaza."],
+  [19,"polja","Pravilna diskretna rešetka prolazi testove ako je korak a ~ l_Pl","OPOVRGNUTO U GENERIČKIM MODELIMA BEZ FINOG PODEŠAVANJA (TEST C3-3, I0-2): Bez zaštitne simetrije, Collinsov 1-petljni član (Δ_3D → -2/3, |δc/c| ~ 2.1×10⁻³ za g=1; procena prirodnosti [NAT/ASSUMED]) daleko premašuje GW170817 granicu [-3×10⁻¹⁵, +7×10⁻¹⁶]."],
+  [20,"kvant","Klasična gravitacija sa kvantnom materijom daje merljiv BMV signal","OPOVRGNUTO za lokalne procese konačnog trajanja (TEST E1-1..4): Srednje polje i KTM LOCC daju strogo C = 0, a virtuelne petlje materije potisnute su za ≥ 10³⁹."],
+  [21,"kvant","Diskretnost kauzalnog skupa automatski daje zakon površine entropije spregnutosti","OPOVRGNUTO (TEST F1): Bez kovarijantnog spektralnog UV odseka Sorkin–Johnstonov vakuum daje zakon zapremine (S ∝ N_sub ~ r^1.85)."],
+  [22,"kosmo","Osnovna Poasonova fluktuacija Λ ∝ 1/√V₄ lako prolazi Planck CMB","OPOVRGNUTO (TEST F2): Zbog 3H²√V₄ = O(1) u svim epohama, i Model 1 i Model 2 imaju 0 / 2000 (0.00%) prolaza kroz Planck CMB + BAO."],
+  [23,"kosmo","Potiskivanje u eri radijacije (T^μ_μ / R) ili čak gašenje Λ za z>10 spasava 1/√V₄","OPOVRGNUTO (TEST G1-0, G1-A/B/D, 0 / 32 000 prolaza): CMB (z=1090) je već 76% u eri materije; a čak i uz Λ(z>10)≡0, 1/√V₄ prati materiju (<w₀> ≈ -0.1, d_L greška 14–15%)."],
+  [24,"kosmo","Kauzalno-skupni šum oko konstantne Λ_bare može objasniti DESI (w₀, w_a)","OPOVRGNUTO (TEST G1-C): Planck θ* < 0.1% steže α_noise ≤ 1.5×10⁻³ (|w₀+1| ≤ 0.004), dok bi za DESI signal (α ≈ 0.05) θ* odstupao 3.5% (35× iznad Planck 3σ)."],
+  [25,"kvant","Jednostavan IR odsek zakrivljenog SJ vakuuma direktno daje Džejkobsonov znak -R·V","OPOVRGNUTO za 1+1D kauzalni dijamant (TEST H1-3): Neodsečeni UV deo S_raw opada (-0.106), ali IR odsečena S_SY raste (+0.0159, 3.9σ) usled α-vakuuma konačnog dS₂ dijamanta."],
+  [26,"kvant","Naivni ravan-do-DC Verlinde–Zurek fazni šum (α_VZ ~ 1) još čeka MHz interferometre","OPOVRGNUTO (TEST H2-1, H2-3): LIGO O4 (100 Hz) već isključuje ravan-do-DC model do α_VZ < 4.6×10⁻⁸; GQuEST SPC jedinstveno pokriva FP-potiskivane i MHz-pikovane Pixellon modele."],
+  [27,"polja","Klasično trenje i Majkelson–Morli automatski isključuju svaki talasni medijum","NIJANSIRANO (TEST I0-1A, Revizija A1/A2): U već Lorenc-kovarijantnom Sine–Gordon PDE modelu kinkovi nemaju viskozno trenje (ΔE/E < 5×10⁻⁷), a 1D kontrakcija daje kinematičku M-M konzistenciju (0.999982); međutim, to ne izvodi SR iz nerelativističkog medijuma niti simulira 2D/3D interferometar."],
+  [28,"polja","Slabo spregnuti 1-petljni RG tok (QED/QCD/GR) briše UV cepanje brzina","OPOVRGNUTO za testirane 1-petljne jednačine (TEST I0-3, Revizija A8): Perturbativni GR/QED/QCD ne dostižu asimetričnu GW170817 granicu [-3e-15, +7e-16]; uslovni RG prag za jaki CFT iznosi γ_LV ≈ 0.71–0.89 (zavisno od δc₀ i μ_IR)."],
+  [29,"kvant","Naivni linearni Štern–Gerlah gradijent + G2 vakuum dovoljni su za BMV dijamante","OPOVRGNUTO (TEST I2-1, Revizija N4/R4): Dijamagnetizam ograničava linearni SG na 0.15 nm. Invertovano sedlo otvara 100 μm za 0.12 s, ali analiza N4/R4 pokazuje da u vodećem redu širi talasni paket na σ_z ≈ 34.6 μm i pojačava korelisanu grešku gradijenta za y coth(y/2)-1 ≈ 9.9×–11.9× (~12.9× za vremenski džiter), uz otvorene 3D Maksvelove uslove."],
+  [30,"kvant","[POVUČENO POSLE REVIZIJE N3/B1 & ERATUMA 002] Sorkin–Yazdi spektralno odsecanje narušava subaditivnost uzajamne informacije","POVUČENO (Revizija N3/R1/R3/B1 + Eratum 002 / Issue #7, make replay-check): Source-matched replay originalnih F1/H1/I1 semenki potvrdio je 0 okidača tqli baga u F1/H1/I1-1/I1-2B (per-realization max|dS|=0), detektovao 4 okidača u I1-2A (max_rel_res=0.718 -> 3.81e-15, pomak gap=0.12 za +0.00136), i u tom konkretnom semenskom eksperimentu (seed 2026112209ULL, gap=0.05) izolovao negativno I_SY=-0.00554 na neusklađene odseke (usklađeni odsek daje +0.11534/+0.11618 sa 0/128 negativa). Kontinualna granica I_raw(N) ostaje otvorena (Benchmark J2)."]
+];
+
+let activeCat = 'ALL';
+function renderCatalog() {
+  const q = document.getElementById('cat-search').value.toLowerCase();
+  const list = document.getElementById('catalog-list');
+  const filtered = CLAIMS.filter(([n, cat, title, desc]) =>
+    (activeCat === 'ALL' || cat === activeCat) &&
+    (title.toLowerCase().includes(q) || desc.toLowerCase().includes(q) || String(n) === q)
+  );
+  list.innerHTML = filtered.map(([n, cat, title, desc]) => `
+    <div class="claim-item">
+      <div class="claim-head">
+        <div><span class="claim-num">#${n}</span> <strong>${title}</strong></div>
+        <span class="cat-tag">${{v1:'Dosije v1.0',polja:'Skalari & Spin-2',kosmo:'Kosmologija',kvant:'Kvantna grav.'}[cat]}</span>
+      </div>
+      <div style="font-size:0.86rem;color:#cbd5e1">${desc}</div>
+    </div>
+  `).join('') || '<p style="color:var(--muted)">Nema rezultata za zadati filter.</p>';
+}
+document.getElementById('cat-search').addEventListener('input', renderCatalog);
+document.querySelectorAll('[data-cat]').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('[data-cat]').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    activeCat = btn.dataset.cat;
+    renderCatalog();
+  });
+});
+renderCatalog();
+</script>
+</body>
+</html>

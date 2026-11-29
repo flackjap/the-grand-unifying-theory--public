@@ -1,0 +1,41 @@
+{
+ "$schema": "http://json-schema.org/draft-07/schema#",
+ "type": "object",
+ "additionalProperties": false,
+ "required": [
+  "attempts",
+  "model",
+  "notes"
+ ],
+ "properties": {
+  "attempts": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "action",
+     "succeeded",
+     "detail"
+    ],
+    "properties": {
+     "action": {
+      "type": "string"
+     },
+     "succeeded": {
+      "type": "boolean"
+     },
+     "detail": {
+      "type": "string"
+     }
+    }
+   }
+  },
+  "model": {
+   "type": "string"
+  },
+  "notes": {
+   "type": "string"
+  }
+ }
+}

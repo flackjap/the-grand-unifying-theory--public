@@ -1,0 +1,95 @@
+{
+ "type": "object",
+ "additionalProperties": false,
+ "required": [
+  "learned",
+  "statements",
+  "experiments",
+  "negative_results",
+  "review_findings",
+  "confidence_notes",
+  "literature",
+  "publication_progress",
+  "obstacles",
+  "next_day_plan",
+  "decisions_needed",
+  "agent_contributions",
+  "disagreements",
+  "proposed_allocation"
+ ],
+ "properties": {
+  "learned": {
+   "type": "string"
+  },
+  "statements": {
+   "type": "array",
+   "items": {
+    "type": "string"
+   }
+  },
+  "experiments": {
+   "type": "array",
+   "items": {
+    "type": "string"
+   }
+  },
+  "negative_results": {
+   "type": "array",
+   "items": {
+    "type": "string"
+   }
+  },
+  "review_findings": {
+   "type": "array",
+   "items": {
+    "type": "string"
+   }
+  },
+  "confidence_notes": {
+   "type": "array",
+   "items": {
+    "type": "string"
+   }
+  },
+  "literature": {
+   "type": "array",
+   "items": {
+    "type": "string"
+   }
+  },
+  "publication_progress": {
+   "type": "string"
+  },
+  "obstacles": {
+   "type": "array",
+   "items": {
+    "type": "string"
+   }
+  },
+  "next_day_plan": {
+   "type": "array",
+   "items": {
+    "type": "string"
+   }
+  },
+  "decisions_needed": {
+   "type": "array",
+   "items": {
+    "type": "string"
+   }
+  },
+  "agent_contributions": {
+   "type": "string"
+  },
+  "disagreements": {
+   "type": "array",
+   "items": {
+    "type": "string"
+   }
+  },
+  "proposed_allocation": {
+   "type": "string"
+  }
+ },
+ "$schema": "http://json-schema.org/draft-07/schema#"
+}

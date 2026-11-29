@@ -1,0 +1,5092 @@
+{
+  "schema_version": "TGU-J2-fixtures-v0.2",
+  "status": "FROZEN_v0.2",
+  "seed_tag": "TGU-J2-v0.2",
+  "quantization_bits": 52,
+  "coord_formula": "x = ldexp((2*q + 1) - 2^52, -53) where q = uint64_be(SHA256[:8]) >> 12",
+  "geometry": {
+    "V_big": 1.0,
+    "r_dia": 0.15,
+    "V_dia": 0.045,
+    "gaps": [
+      0.08,
+      0.12
+    ]
+  },
+  "reference_fixtures": [
+    {
+      "filename": "ref_minimal_6.csv",
+      "committed_in_repo": true,
+      "N": 6,
+      "bytes": 231,
+      "sha256": "4748b8c99a6c06b1005e760cad084db81919214a3668c7bc39f8cda33a6e0ccb",
+      "description": "6-event hand-worked fixture: 1 common past, 1 timelike pair in A, 1 timelike pair in B, 1 common future",
+      "geometry": {
+        "g_0.08": {
+          "N_A": 2,
+          "N_B": 2,
+          "causal_pairs_A": 1,
+          "causal_pairs_B": 1,
+          "cross_causal_pairs_AB": 0
+        },
+        "g_0.12": {
+          "N_A": 2,
+          "N_B": 2,
+          "causal_pairs_A": 1,
+          "causal_pairs_B": 1,
+          "cross_causal_pairs_AB": 0
+        }
+      }
+    },
+    {
+      "filename": "ref_spacelike_12.csv",
+      "committed_in_repo": true,
+      "N": 12,
+      "bytes": 449,
+      "sha256": "3748655b028fca5d99deb4dde6e60b9dda13fa40e72c3638d98cbb5595ca0952",
+      "description": "12-event small multi-link fixture: 4 events in A, 4 events in B, 4 bulk past/future context events",
+      "geometry": {
+        "g_0.08": {
+          "N_A": 4,
+          "N_B": 4,
+          "causal_pairs_A": 6,
+          "causal_pairs_B": 6,
+          "cross_causal_pairs_AB": 0
+        },
+        "g_0.12": {
+          "N_A": 4,
+          "N_B": 4,
+          "causal_pairs_A": 6,
+          "causal_pairs_B": 6,
+          "cross_causal_pairs_AB": 0
+        }
+      }
+    },
+    {
+      "filename": "ref_singular_8.csv",
+      "committed_in_repo": true,
+      "N": 8,
+      "bytes": 303,
+      "sha256": "8be1a0d3d2716bf0f44205093c3b7a9775fd285700e739c0a25b85f0b3f8605c",
+      "description": "8-event singular/rank-deficient fixture: isolated kernel event in A (rank 2 of 3) and zero-link B (Delta_B = 0, rank 0 of 2)",
+      "geometry": {
+        "g_0.08": {
+          "N_A": 3,
+          "N_B": 2,
+          "causal_pairs_A": 1,
+          "causal_pairs_B": 0,
+          "cross_causal_pairs_AB": 0
+        },
+        "g_0.12": {
+          "N_A": 3,
+          "N_B": 2,
+          "causal_pairs_A": 1,
+          "causal_pairs_B": 0,
+          "cross_causal_pairs_AB": 0
+        }
+      }
+    }
+  ],
+  "ensemble_fixtures": [
+    {
+      "filename": "paired_N0200_rep000.csv",
+      "tier": "core",
+      "committed_in_repo": true,
+      "N": 200,
+      "rep": 0,
+      "bytes": 7417,
+      "sha256": "98c0f63c5ded9ec7824f536db68aa50d6fb3acfdef4122ed4f953f40676bbd42",
+      "geometry": {
+        "g_0.08": {
+          "N_A": 14,
+          "N_B": 10,
+          "causal_pairs_A": 52,
+          "causal_pairs_B": 20,
+          "cross_causal_pairs_AB": 0
+        },
+        "g_0.12": {
+          "N_A": 12,
+          "N_B": 9,
+          "causal_pairs_A": 42,
+          "causal_pairs_B": 17,
+          "cross_causal_pairs_AB": 0
+        }
+      }
+    },
+    {
+      "filename": "paired_N0200_rep001.csv",
+      "tier": "core",
+      "committed_in_repo": true,
+      "N": 200,
+      "rep": 1,
+      "bytes": 7415,
+      "sha256": "8dff529a2fe2cf84d93aadd9b03c06773e6bf2ec320a1fe8e53f498ba5b1c722",
+      "geometry": {
+        "g_0.08": {
+          "N_A": 13,
+          "N_B": 7,
+          "causal_pairs_A": 25,
+          "causal_pairs_B": 10,
+          "cross_causal_pairs_AB": 0
+        },
+        "g_0.12": {
+          "N_A": 14,
+          "N_B": 8,
+          "causal_pairs_A": 34,
+          "causal_pairs_B": 20,
+          "cross_causal_pairs_AB": 0
+        }
+      }
+    },
+    {
+      "filename": "paired_N0200_rep002.csv",
+      "tier": "core",
+      "committed_in_repo": true,
+      "N": 200,
+      "rep": 2,
+      "bytes": 7380,
+      "sha256": "fbca84eb18c0821a6576aa0de3dc18069f2090b2c1b7719b6c8750d58ee73d11",
+      "geometry": {
+        "g_0.08": {
+          "N_A": 5,
+          "N_B": 6,
+          "causal_pairs_A": 7,
+          "causal_pairs_B": 4,
+          "cross_causal_pairs_AB": 0
+        },
+        "g_0.12": {
+          "N_A": 4,
+          "N_B": 5,
+          "causal_pairs_A": 3,
+          "causal_pairs_B": 2,
+          "cross_causal_pairs_AB": 0
+        }
+      }
+    },
+    {
+      "filename": "paired_N0200_rep003.csv",
+      "tier": "core",
+      "committed_in_repo": false,
+      "N": 200,
+      "rep": 3,
+      "bytes": 7418,
+      "sha256": "27aa9d0c3d1e42c240b8cd24927d83511d653dafd096a0e5390013acfef3270e",
+      "geometry": {
+        "g_0.08": {
+          "N_A": 9,
+          "N_B": 14,
+          "causal_pairs_A": 8,
+          "causal_pairs_B": 28,
+          "cross_causal_pairs_AB": 0
+        },
+        "g_0.12": {
+          "N_A": 7,
+          "N_B": 14,
+          "causal_pairs_A": 11,
+          "causal_pairs_B": 28,
+          "cross_causal_pairs_AB": 0
+        }
+      }
+    },
+    {
+      "filename": "paired_N0200_rep004.csv",
+      "tier": "core",
+      "committed_in_repo": false,
+      "N": 200,
+      "rep": 4,
+      "bytes": 7408,
+      "sha256": "dd42fe013affc5b1907c81d9c0888d8edd60d589ae7c8fdab484d2cc80ecb0cb",
+      "geometry": {
+        "g_0.08": {
+          "N_A": 4,
+          "N_B": 13,
+          "causal_pairs_A": 3,
+          "causal_pairs_B": 42,
+          "cross_causal_pairs_AB": 0
+        },
+        "g_0.12": {
+          "N_A": 4,
+          "N_B": 13,
+          "causal_pairs_A": 3,
+          "causal_pairs_B": 41,
+          "cross_causal_pairs_AB": 0
+        }
+      }
+    },
+    {
+      "filename": "paired_N0200_rep005.csv",
+      "tier": "core",
+      "committed_in_repo": false,
+      "N": 200,
+      "rep": 5,
+      "bytes": 7407,
+      "sha256": "fa049cc0ee56e340011aebbf34db88648b9974f0f7dacd5d5cf51888c63314e7",
+      "geometry": {
+        "g_0.08": {
+          "N_A": 16,
+          "N_B": 11,
+          "causal_pairs_A": 61,
+          "causal_pairs_B": 36,
+          "cross_causal_pairs_AB": 0
+        },
+        "g_0.12": {
+          "N_A": 14,
+          "N_B": 11,
+          "causal_pairs_A": 41,
+          "causal_pairs_B": 38,
+          "cross_causal_pairs_AB": 0
+        }
+      }
+    },
+    {
+      "filename": "paired_N0200_rep006.csv",
+      "tier": "core",
+      "committed_in_repo": false,
+      "N": 200,
+      "rep": 6,
+      "bytes": 7407,
+      "sha256": "0da3b70f1a0f73f09b0edfb7634ff663dd380d14989974c6ee8f1d86e8fd31f9",
+      "geometry": {
+        "g_0.08": {
+          "N_A": 11,
+          "N_B": 4,
+          "causal_pairs_A": 26,
+          "causal_pairs_B": 5,
+          "cross_causal_pairs_AB": 0
+        },
+        "g_0.12": {
+          "N_A": 10,
+          "N_B": 5,
+          "causal_pairs_A": 25,
+          "causal_pairs_B": 5,
+          "cross_causal_pairs_AB": 0
+        }
+      }
+    },
+    {
+      "filename": "paired_N0200_rep007.csv",
+      "tier": "core",
+      "committed_in_repo": false,
+      "N": 200,
+      "rep": 7,
+      "bytes": 7409,
+      "sha256": "51fc0d3af3263472792c0f62d59d6b0b2fd131703593665aafd882394b750463",
+      "geometry": {
+        "g_0.08": {
+          "N_A": 16,
+          "N_B": 11,
+          "causal_pairs_A": 48,
+          "causal_pairs_B": 26,
+          "cross_causal_pairs_AB": 0
+        },
+        "g_0.12": {
+          "N_A": 16,
+          "N_B": 13,
+          "causal_pairs_A": 42,
+          "causal_pairs_B": 36,
+          "cross_causal_pairs_AB": 0
+        }
+      }
+    },
+    {
+      "filename": "paired_N0200_rep008.csv",
+      "tier": "core",
+      "committed_in_repo": false,
+      "N": 200,
+      "rep": 8,
+      "bytes": 7399,
+      "sha256": "2a46e9a1ce6f563b5f5f1a322cfe60f8be7a241e59a15c268fec7105dca95d7e",
+      "geometry": {
+        "g_0.08": {
+          "N_A": 7,
+          "N_B": 16,
+          "causal_pairs_A": 16,
+          "causal_pairs_B": 59,
+          "cross_causal_pairs_AB": 0
+        },
+        "g_0.12": {
+          "N_A": 8,
+          "N_B": 15,
+          "causal_pairs_A": 23,
+          "causal_pairs_B": 47,
+          "cross_causal_pairs_AB": 0
+        }
+      }
+    },
+    {
+      "filename": "paired_N0200_rep009.csv",
+      "tier": "core",
+      "committed_in_repo": false,
+      "N": 200,
+      "rep": 9,
+      "bytes": 7391,
+      "sha256": "0c845f49a8ae92ba098c55fc1e47648f574abf181010066ed9dc9b33d0c8bc28",
+      "geometry": {
+        "g_0.08": {
+          "N_A": 12,
+          "N_B": 11,
+          "causal_pairs_A": 38,
+          "causal_pairs_B": 28,
+          "cross_causal_pairs_AB": 0
+        },
+        "g_0.12": {
+          "N_A": 14,
+          "N_B": 11,
+          "causal_pairs_A": 57,
+          "causal_pairs_B": 34,
+          "cross_causal_pairs_AB": 0
+        }
+      }
+    },
+    {
+      "filename": "paired_N0200_rep010.csv",
+      "tier": "core",
+      "committed_in_repo": false,
+      "N": 200,
+      "rep": 10,
+      "bytes": 7416,
+      "sha256": "cd097bb777d30c1044625dcb5c095de31458b3adf2e2c0327b6af038548363a2",
+      "geometry": {
+        "g_0.08": {
+          "N_A": 10,
+          "N_B": 11,
+          "causal_pairs_A": 14,
+          "causal_pairs_B": 28,
+          "cross_causal_pairs_AB": 0
+        },
+        "g_0.12": {
+          "N_A": 10,
+          "N_B": 10,
+          "causal_pairs_A": 21,
+          "causal_pairs_B": 18,
+          "cross_causal_pairs_AB": 0
+        }
+      }
+    },
+    {
+      "filename": "paired_N0200_rep011.csv",
+      "tier": "core",
+      "committed_in_repo": false,
+      "N": 200,
+      "rep": 11,
+      "bytes": 7404,
+      "sha256": "6c2c53c8890eac3d4553352e36b2fc3f53436aa9c64effdab1de5b9340aa3a20",
+      "geometry": {
+        "g_0.08": {
+          "N_A": 8,
+          "N_B": 7,
+          "causal_pairs_A": 8,
+          "causal_pairs_B": 13,
+          "cross_causal_pairs_AB": 0
+        },
+        "g_0.12": {
+          "N_A": 9,
+          "N_B": 6,
+          "causal_pairs_A": 17,
+          "causal_pairs_B": 7,
+          "cross_causal_pairs_AB": 0
+        }
+      }
+    },
+    {
+      "filename": "paired_N0200_rep012.csv",
+      "tier": "core",
+      "committed_in_repo": false,
+      "N": 200,
+      "rep": 12,
+      "bytes": 7422,
+      "sha256": "5e83d63819c147d4ec148acda899aed3fac5965285d1fc8c46fd9cf10f2673b5",
+      "geometry": {
+        "g_0.08": {
+          "N_A": 11,
+          "N_B": 7,
+          "causal_pairs_A": 23,
+          "causal_pairs_B": 12,
+          "cross_causal_pairs_AB": 0
+        },
+        "g_0.12": {
+          "N_A": 9,
+          "N_B": 7,
+          "causal_pairs_A": 17,
+          "causal_pairs_B": 8,
+          "cross_causal_pairs_AB": 0
+        }
+      }
+    },
+    {
+      "filename": "paired_N0200_rep013.csv",
+      "tier": "core",
+      "committed_in_repo": false,
+      "N": 200,
+      "rep": 13,
+      "bytes": 7411,
+      "sha256": "aaa71289768cda2daf0cc6598b69d6da5baa8d378e0a9e49eb853b5236e492ce",
+      "geometry": {
+        "g_0.08": {
+          "N_A": 8,
+          "N_B": 9,
+          "causal_pairs_A": 21,
+          "causal_pairs_B": 16,
+          "cross_causal_pairs_AB": 0
+        },
+        "g_0.12": {
+          "N_A": 9,
+          "N_B": 8,
+          "causal_pairs_A": 26,
+          "causal_pairs_B": 11,
+          "cross_causal_pairs_AB": 0
+        }
+      }
+    },
+    {
+      "filename": "paired_N0200_rep014.csv",
+      "tier": "core",
+      "committed_in_repo": false,
+      "N": 200,
+      "rep": 14,
+      "bytes": 7397,
+      "sha256": "0afbf3e053293841cb4c27cd591d99a75a2f4ec761cbae801074da195319dd2a",
+      "geometry": {
+        "g_0.08": {
+          "N_A": 9,
+          "N_B": 4,
+          "causal_pairs_A": 17,
+          "causal_pairs_B": 6,
+          "cross_causal_pairs_AB": 0
+        },
+        "g_0.12": {
+          "N_A": 9,
+          "N_B": 5,
+          "causal_pairs_A": 21,
+          "causal_pairs_B": 10,
+          "cross_causal_pairs_AB": 0
+        }
+      }
+    },
+    {
+      "filename": "paired_N0200_rep015.csv",
+      "tier": "core",
+      "committed_in_repo": false,
+      "N": 200,
+      "rep": 15,
+      "bytes": 7396,
+      "sha256": "5594ed3e8d04229df9f1b7a8a186914d25d8500758f4931129bc3ac21982ba07",
+      "geometry": {
+        "g_0.08": {
+          "N_A": 12,
+          "N_B": 7,
+          "causal_pairs_A": 33,
+          "causal_pairs_B": 13,
+          "cross_causal_pairs_AB": 0
+        },
+        "g_0.12": {
+          "N_A": 13,
+          "N_B": 8,
+          "causal_pairs_A": 44,
+          "causal_pairs_B": 13,
+          "cross_causal_pairs_AB": 0
+        }
+      }
+    },
+    {
+      "filename": "paired_N0200_rep016.csv",
+      "tier": "core",
+      "committed_in_repo": false,
+      "N": 200,
+      "rep": 16,
+      "bytes": 7395,
+      "sha256": "8b5bb7d5cce05cb98e27e3045750f9c089268c0ad095af7d73791f16c0aadfa5",
+      "geometry": {
+        "g_0.08": {
+          "N_A": 7,
+          "N_B": 14,
+          "causal_pairs_A": 11,
+          "causal_pairs_B": 40,
+          "cross_causal_pairs_AB": 0
+        },
+        "g_0.12": {
+          "N_A": 7,
+          "N_B": 12,
+          "causal_pairs_A": 11,
+          "causal_pairs_B": 34,
+          "cross_causal_pairs_AB": 0
+        }
+      }
+    },
+    {
+      "filename": "paired_N0200_rep017.csv",
+      "tier": "core",
+      "committed_in_repo": false,
+      "N": 200,
+      "rep": 17,
+      "bytes": 7403,
+      "sha256": "f203e1ca9eb1b90e70cc7ade59a70cd269904713aab3fe294fb0b5f5a221954e",
+      "geometry": {
+        "g_0.08": {
+          "N_A": 8,
+          "N_B": 6,
+          "causal_pairs_A": 12,
+          "causal_pairs_B": 5,
+          "cross_causal_pairs_AB": 0
+        },
+        "g_0.12": {
+          "N_A": 8,
+          "N_B": 5,
+          "causal_pairs_A": 12,
+          "causal_pairs_B": 6,
+          "cross_causal_pairs_AB": 0
+        }
+      }
+    },
+    {
+      "filename": "paired_N0200_rep018.csv",
+      "tier": "core",
+      "committed_in_repo": false,
+      "N": 200,
+      "rep": 18,
+      "bytes": 7405,
+      "sha256": "05099757bfce5db7572260d64a6379b044dacf522752087f1c71745920e413dd",
+      "geometry": {
+        "g_0.08": {
+          "N_A": 12,
+          "N_B": 11,
+          "causal_pairs_A": 35,
+          "causal_pairs_B": 24,
+          "cross_causal_pairs_AB": 0
+        },
+        "g_0.12": {
+          "N_A": 12,
+          "N_B": 12,
+          "causal_pairs_A": 27,
+          "causal_pairs_B": 28,
+          "cross_causal_pairs_AB": 0
+        }
+      }
+    },
+    {
+      "filename": "paired_N0200_rep019.csv",
+      "tier": "core",
+      "committed_in_repo": false,
+      "N": 200,
+      "rep": 19,
+      "bytes": 7410,
+      "sha256": "dd0e4798af3eff0bc6bbda63486b6a8c86c2eab25d2d0782d1b3e2dceb655904",
+      "geometry": {
+        "g_0.08": {
+          "N_A": 5,
+          "N_B": 14,
+          "causal_pairs_A": 5,
+          "causal_pairs_B": 42,
+          "cross_causal_pairs_AB": 0
+        },
+        "g_0.12": {
+          "N_A": 7,
+          "N_B": 14,
+          "causal_pairs_A": 14,
+          "causal_pairs_B": 44,
+          "cross_causal_pairs_AB": 0
+        }
+      }
+    },
+    {
+      "filename": "paired_N0200_rep020.csv",
+      "tier": "core",
+      "committed_in_repo": false,
+      "N": 200,
+      "rep": 20,
+      "bytes": 7404,
+      "sha256": "90be898ed4485358152b01d664d5c3e9a2f291b845477981b40cf19639f5fcc4",
+      "geometry": {
+        "g_0.08": {
+          "N_A": 5,
+          "N_B": 10,
+          "causal_pairs_A": 7,
+          "causal_pairs_B": 23,
+          "cross_causal_pairs_AB": 0
+        },
+        "g_0.12": {
+          "N_A": 7,
+          "N_B": 12,
+          "causal_pairs_A": 9,
+          "causal_pairs_B": 39,
+          "cross_causal_pairs_AB": 0
+        }
+      }
+    },
+    {
+      "filename": "paired_N0200_rep021.csv",
+      "tier": "core",
+      "committed_in_repo": false,
+      "N": 200,
+      "rep": 21,
+      "bytes": 7379,
+      "sha256": "1867e4650d6653570ca1dfc7c4d569c115532ecf99f80e7b326dc497dde9b9fb",
+      "geometry": {
+        "g_0.08": {
+          "N_A": 10,
+          "N_B": 7,
+          "causal_pairs_A": 25,
+          "causal_pairs_B": 11,
+          "cross_causal_pairs_AB": 0
+        },
+        "g_0.12": {
+          "N_A": 9,
+          "N_B": 8,
+          "causal_pairs_A": 21,
+          "causal_pairs_B": 14,
+          "cross_causal_pairs_AB": 0
+        }
+      }
+    },
+    {
+      "filename": "paired_N0200_rep022.csv",
+      "tier": "core",
+      "committed_in_repo": false,
+      "N": 200,
+      "rep": 22,
+      "bytes": 7400,
+      "sha256": "8d261c69fae6a1e5f0e2eeb2a2efcd8a3c12205391d72a4ee95d6f0a97f76e60",
+      "geometry": {
+        "g_0.08": {
+          "N_A": 11,
+          "N_B": 12,
+          "causal_pairs_A": 29,
+          "causal_pairs_B": 38,
+          "cross_causal_pairs_AB": 0
+        },
+        "g_0.12": {
+          "N_A": 11,
+          "N_B": 11,
+          "causal_pairs_A": 29,
+          "causal_pairs_B": 34,
+          "cross_causal_pairs_AB": 0
+        }
+      }
+    },
+    {
+      "filename": "paired_N0200_rep023.csv",
+      "tier": "core",
+      "committed_in_repo": false,
+      "N": 200,
+      "rep": 23,
+      "bytes": 7408,
+      "sha256": "dd42bdd2ec65ae89b6209a92bc531ac76cc2bee09c75fc06d4a9263a713f2369",
+      "geometry": {
+        "g_0.08": {
+          "N_A": 11,
+          "N_B": 9,
+          "causal_pairs_A": 29,
+          "causal_pairs_B": 16,
+          "cross_causal_pairs_AB": 0
+        },
+        "g_0.12": {
+          "N_A": 11,
+          "N_B": 7,
+          "causal_pairs_A": 29,
+          "causal_pairs_B": 11,
+          "cross_causal_pairs_AB": 0
+        }
+      }
+    },
+    {
+      "filename": "paired_N0200_rep024.csv",
+      "tier": "core",
+      "committed_in_repo": false,
+      "N": 200,
+      "rep": 24,
+      "bytes": 7426,
+      "sha256": "ebe916036ba392071d0cf0807d8c76f57257015db11b9196669036874187b607",
+      "geometry": {
+        "g_0.08": {
+          "N_A": 8,
+          "N_B": 12,
+          "causal_pairs_A": 15,
+          "causal_pairs_B": 34,
+          "cross_causal_pairs_AB": 0
+        },
+        "g_0.12": {
+          "N_A": 7,
+          "N_B": 12,
+          "causal_pairs_A": 12,
+          "causal_pairs_B": 34,
+          "cross_causal_pairs_AB": 0
+        }
+      }
+    },
+    {
+      "filename": "paired_N0200_rep025.csv",
+      "tier": "core",
+      "committed_in_repo": false,
+      "N": 200,
+      "rep": 25,
+      "bytes": 7407,
+      "sha256": "86f9d949bc2d05fc1af062e888d40fb3801dac80e19ba88542d68acc856d5d4c",
+      "geometry": {
+        "g_0.08": {
+          "N_A": 10,
+          "N_B": 11,
+          "causal_pairs_A": 22,
+          "causal_pairs_B": 30,
+          "cross_causal_pairs_AB": 0
+        },
+        "g_0.12": {
+          "N_A": 9,
+          "N_B": 9,
+          "causal_pairs_A": 15,
+          "causal_pairs_B": 25,
+          "cross_causal_pairs_AB": 0
+        }
+      }
+    },
+    {
+      "filename": "paired_N0200_rep026.csv",
+      "tier": "core",
+      "committed_in_repo": false,
+      "N": 200,
+      "rep": 26,
+      "bytes": 7421,
+      "sha256": "0f2c1ab9b99106440aa57f295fb24a2ff4e52246b9391c73464d3f792e357b4d",
+      "geometry": {
+        "g_0.08": {
+          "N_A": 6,
+          "N_B": 14,
+          "causal_pairs_A": 11,
+          "causal_pairs_B": 30,
+          "cross_causal_pairs_AB": 0
+        },
+        "g_0.12": {
+          "N_A": 6,
+          "N_B": 12,
+          "causal_pairs_A": 11,
+          "causal_pairs_B": 14,
+          "cross_causal_pairs_AB": 0
+        }
+      }
+    },
+    {
+      "filename": "paired_N0200_rep027.csv",
+      "tier": "core",
+      "committed_in_repo": false,
+      "N": 200,
+      "rep": 27,
+      "bytes": 7401,
+      "sha256": "a0bfd6c74ce0489ea2a6c79e7373411b46fda5432ca66d72ca6fd5ab0670c87d",
+      "geometry": {
+        "g_0.08": {
+          "N_A": 6,
+          "N_B": 7,
+          "causal_pairs_A": 8,
+          "causal_pairs_B": 16,
+          "cross_causal_pairs_AB": 0
+        },
+        "g_0.12": {
+          "N_A": 6,
+          "N_B": 5,
+          "causal_pairs_A": 8,
+          "causal_pairs_B": 10,
+          "cross_causal_pairs_AB": 0
+        }
+      }
+    },
+    {
+      "filename": "paired_N0200_rep028.csv",
+      "tier": "core",
+      "committed_in_repo": false,
+      "N": 200,
+      "rep": 28,
+      "bytes": 7400,
+      "sha256": "baaa1389ab867bc9e8b30da335b7ba31cbdc0aa13f2efad6396de36d20e458d1",
+      "geometry": {
+        "g_0.08": {
+          "N_A": 8,
+          "N_B": 9,
+          "causal_pairs_A": 11,
+          "causal_pairs_B": 25,
+          "cross_causal_pairs_AB": 0
+        },
+        "g_0.12": {
+          "N_A": 8,
+          "N_B": 8,
+          "causal_pairs_A": 11,
+          "causal_pairs_B": 19,
+          "cross_causal_pairs_AB": 0
+        }
+      }
+    },
+    {
+      "filename": "paired_N0200_rep029.csv",
+      "tier": "core",
+      "committed_in_repo": false,
+      "N": 200,
+      "rep": 29,
+      "bytes": 7389,
+      "sha256": "fec2ec6cbcd9ed2ecdd4d7cdb5657a103bcacf464a642e5de7d21e7420540bdc",
+      "geometry": {
+        "g_0.08": {
+          "N_A": 8,
+          "N_B": 15,
+          "causal_pairs_A": 22,
+          "causal_pairs_B": 45,
+          "cross_causal_pairs_AB": 0
+        },
+        "g_0.12": {
+          "N_A": 8,
+          "N_B": 16,
+          "causal_pairs_A": 17,
+          "causal_pairs_B": 45,
+          "cross_causal_pairs_AB": 0
+        }
+      }
+    },
+    {
+      "filename": "paired_N0200_rep030.csv",
+      "tier": "core",
+      "committed_in_repo": false,
+      "N": 200,
+      "rep": 30,
+      "bytes": 7403,
+      "sha256": "888809ec166f17b684e8600374f052d18ce66169ffebe982e3631fd91fe768ec",
+      "geometry": {
+        "g_0.08": {
+          "N_A": 9,
+          "N_B": 10,
+          "causal_pairs_A": 17,
+          "causal_pairs_B": 26,
+          "cross_causal_pairs_AB": 0
+        },
+        "g_0.12": {
+          "N_A": 7,
+          "N_B": 9,
+          "causal_pairs_A": 13,
+          "causal_pairs_B": 22,
+          "cross_causal_pairs_AB": 0
+        }
+      }
+    },
+    {
+      "filename": "paired_N0200_rep031.csv",
+      "tier": "core",
+      "committed_in_repo": false,
+      "N": 200,
+      "rep": 31,
+      "bytes": 7407,
+      "sha256": "b165f00d7c562dc4b4efd725514ffdbaeaf6e8dd4b701f4d04e9d9fbf97f1dbc",
+      "geometry": {
+        "g_0.08": {
+          "N_A": 9,
+          "N_B": 11,
+          "causal_pairs_A": 26,
+          "causal_pairs_B": 27,
+          "cross_causal_pairs_AB": 0
+        },
+        "g_0.12": {
+          "N_A": 7,
+          "N_B": 11,
+          "causal_pairs_A": 15,
+          "causal_pairs_B": 27,
+          "cross_causal_pairs_AB": 0
+        }
+      }
+    },
+    {
+      "filename": "paired_N0200_rep032.csv",
+      "tier": "core",
+      "committed_in_repo": false,
+      "N": 200,
+      "rep": 32,
+      "bytes": 7387,
+      "sha256": "d62d078b007b2129187a2bbe367490e7b860b265e8613c9f76ace520f5614390",
+      "geometry": {
+        "g_0.08": {
+          "N_A": 12,
+          "N_B": 6,
+          "causal_pairs_A": 31,
+          "causal_pairs_B": 9,
+          "cross_causal_pairs_AB": 0
+        },
+        "g_0.12": {
+          "N_A": 12,
+          "N_B": 7,
+          "causal_pairs_A": 37,
+          "causal_pairs_B": 13,
+          "cross_causal_pairs_AB": 0
+        }
+      }
+    },
+    {
+      "filename": "paired_N0200_rep033.csv",
+      "tier": "core",
+      "committed_in_repo": false,
+      "N": 200,
+      "rep": 33,
+      "bytes": 7415,
+      "sha256": "cc1f08da5d0eecd33abcde51837ba593564c73328e8d0dac2fe1f9ae88e6080a",
+      "geometry": {
+        "g_0.08": {
+          "N_A": 7,
+          "N_B": 8,
+          "causal_pairs_A": 14,
+          "causal_pairs_B": 16,
+          "cross_causal_pairs_AB": 0
+        },
+        "g_0.12": {
+          "N_A": 7,
+          "N_B": 7,
+          "causal_pairs_A": 11,
+          "causal_pairs_B": 8,
+          "cross_causal_pairs_AB": 0
+        }
+      }
+    },
+    {
+      "filename": "paired_N0200_rep034.csv",
+      "tier": "core",
+      "committed_in_repo": false,
+      "N": 200,
+      "rep": 34,
+      "bytes": 7415,
+      "sha256": "635216dc6f53f117cd839744dc0a471388eafba3aaf9bb9dfd2498aeec3c2024",
+      "geometry": {
+        "g_0.08": {
+          "N_A": 8,
+          "N_B": 7,
+          "causal_pairs_A": 13,
+          "causal_pairs_B": 13,
+          "cross_causal_pairs_AB": 0
+        },
+        "g_0.12": {
+          "N_A": 8,
+          "N_B": 6,
+          "causal_pairs_A": 12,
+          "causal_pairs_B": 10,
+          "cross_causal_pairs_AB": 0
+        }
+      }
+    },
+    {
+      "filename": "paired_N0200_rep035.csv",
+      "tier": "core",
+      "committed_in_repo": false,
+      "N": 200,
+      "rep": 35,
+      "bytes": 7413,
+      "sha256": "24879785039f7d1b12ec15f63d1909ba83deaf93eb1807641b989f9a931ac31f",
+      "geometry": {
+        "g_0.08": {
+          "N_A": 7,
+          "N_B": 11,
+          "causal_pairs_A": 8,
+          "causal_pairs_B": 34,
+          "cross_causal_pairs_AB": 0
+        },
+        "g_0.12": {
+          "N_A": 8,
+          "N_B": 15,
+          "causal_pairs_A": 9,
+          "causal_pairs_B": 64,
+          "cross_causal_pairs_AB": 0
+        }
+      }
+    },
+    {
+      "filename": "paired_N0200_rep036.csv",
+      "tier": "core",
+      "committed_in_repo": false,
+      "N": 200,
+      "rep": 36,
+      "bytes": 7404,
+      "sha256": "2456d44fb1161b14c763a9b78425254831f3b14684dbf0450cffdd061725f326",
+      "geometry": {
+        "g_0.08": {
+          "N_A": 9,
+          "N_B": 9,
+          "causal_pairs_A": 21,
+          "causal_pairs_B": 18,
+          "cross_causal_pairs_AB": 0
+        },
+        "g_0.12": {
+          "N_A": 11,
+          "N_B": 7,
+          "causal_pairs_A": 38,
+          "causal_pairs_B": 6,
+          "cross_causal_pairs_AB": 0
+        }
+      }
+    },
+    {
+      "filename": "paired_N0200_rep037.csv",
+      "tier": "core",
+      "committed_in_repo": false,
+      "N": 200,
+      "rep": 37,
+      "bytes": 7413,
+      "sha256": "754cc9fe76252cc72d1856d8fd4ff47fcd37baecfefab979017e9bffb7ff875d",
+      "geometry": {
+        "g_0.08": {
+          "N_A": 12,
+          "N_B": 9,
+          "causal_pairs_A": 43,
+          "causal_pairs_B": 16,
+          "cross_causal_pairs_AB": 0
+        },
+        "g_0.12": {
+          "N_A": 12,
+          "N_B": 9,
+          "causal_pairs_A": 46,
+          "causal_pairs_B": 20,
+          "cross_causal_pairs_AB": 0
+        }
+      }
+    },
+    {
+      "filename": "paired_N0200_rep038.csv",
+      "tier": "core",
+      "committed_in_repo": false,
+      "N": 200,
+      "rep": 38,
+      "bytes": 7411,
+      "sha256": "aa3d6f0a1f0eedcefb308954fee7768b04c02727ec473c1f81f7e790763cac55",
+      "geometry": {
+        "g_0.08": {
+          "N_A": 7,
+          "N_B": 5,
+          "causal_pairs_A": 12,
+          "causal_pairs_B": 7,
+          "cross_causal_pairs_AB": 0
+        },
+        "g_0.12": {
+          "N_A": 6,
+          "N_B": 5,
+          "causal_pairs_A": 7,
+          "causal_pairs_B": 8,
+          "cross_causal_pairs_AB": 0
+        }
+      }
+    },
+    {
+      "filename": "paired_N0200_rep039.csv",
+      "tier": "core",
+      "committed_in_repo": false,
+      "N": 200,
+      "rep": 39,
+      "bytes": 7410,
+      "sha256": "5578be58b72935bf5dd23d1a2ec943dab1ad65804d99086be0ad3517d14167ed",
+      "geometry": {
+        "g_0.08": {
+          "N_A": 13,
+          "N_B": 11,
+          "causal_pairs_A": 27,
+          "causal_pairs_B": 38,
+          "cross_causal_pairs_AB": 0
+        },
+        "g_0.12": {
+          "N_A": 12,
+          "N_B": 13,
+          "causal_pairs_A": 22,
+          "causal_pairs_B": 58,
+          "cross_causal_pairs_AB": 0
+        }
+      }
+    },
+    {
+      "filename": "paired_N0200_rep040.csv",
+      "tier": "core",
+      "committed_in_repo": false,
+      "N": 200,
+      "rep": 40,
+      "bytes": 7403,
+      "sha256": "8a10fd86abcf48f854768be4ea98946689581732a9d4cf7ef982de3f0847a714",
+      "geometry": {
+        "g_0.08": {
+          "N_A": 9,
+          "N_B": 7,
+          "causal_pairs_A": 22,
+          "causal_pairs_B": 14,
+          "cross_causal_pairs_AB": 0
+        },
+        "g_0.12": {
+          "N_A": 8,
+          "N_B": 9,
+          "causal_pairs_A": 21,
+          "causal_pairs_B": 16,
+          "cross_causal_pairs_AB": 0
+        }
+      }
+    },
+    {
+      "filename": "paired_N0200_rep041.csv",
+      "tier": "core",
+      "committed_in_repo": false,
+      "N": 200,
+      "rep": 41,
+      "bytes": 7404,
+      "sha256": "55f90d32e14014ca48af9a07595d4d155a8fe009a33713aaa25e369a249dffa3",
+      "geometry": {
+        "g_0.08": {
+          "N_A": 5,
+          "N_B": 7,
+          "causal_pairs_A": 7,
+          "causal_pairs_B": 6,
+          "cross_causal_pairs_AB": 0
+        },
+        "g_0.12": {
+          "N_A": 6,
+          "N_B": 7,
+          "causal_pairs_A": 7,
+          "causal_pairs_B": 7,
+          "cross_causal_pairs_AB": 0
+        }
+      }
+    },
+    {
+      "filename": "paired_N0200_rep042.csv",
+      "tier": "core",
+      "committed_in_repo": false,
+      "N": 200,
+      "rep": 42,
+      "bytes": 7417,
+      "sha256": "2a889c3ce1556435766b83dd52899de2dc12457a7fa5ef6a6c98f047766981aa",
+      "geometry": {
+        "g_0.08": {
+          "N_A": 7,
+          "N_B": 15,
+          "causal_pairs_A": 9,
+          "causal_pairs_B": 50,
+          "cross_causal_pairs_AB": 0
+        },
+        "g_0.12": {
+          "N_A": 7,
+          "N_B": 15,
+          "causal_pairs_A": 11,
+          "causal_pairs_B": 50,
+          "cross_causal_pairs_AB": 0
+        }
+      }
+    },
+    {
+      "filename": "paired_N0200_rep043.csv",
+      "tier": "core",
+      "committed_in_repo": false,
+      "N": 200,
+      "rep": 43,
+      "bytes": 7395,
+      "sha256": "41aa7442a5e85c4709f3d998135f31399ea24024f462c66a3064a2fa189edd99",
+      "geometry": {
+        "g_0.08": {
+          "N_A": 8,
+          "N_B": 8,
+          "causal_pairs_A": 10,
+          "causal_pairs_B": 21,
+          "cross_causal_pairs_AB": 0
+        },
+        "g_0.12": {
+          "N_A": 10,
+          "N_B": 9,
+          "causal_pairs_A": 21,
+          "causal_pairs_B": 19,
+          "cross_causal_pairs_AB": 0
+        }
+      }
+    },
+    {
+      "filename": "paired_N0200_rep044.csv",
+      "tier": "core",
+      "committed_in_repo": false,
+      "N": 200,
+      "rep": 44,
+      "bytes": 7402,
+      "sha256": "fef66b0b896e3735c4d0b5c55d6d0028503359fbdcf5cc8878497acf3ffb647c",
+      "geometry": {
+        "g_0.08": {
+          "N_A": 10,
+          "N_B": 8,
+          "causal_pairs_A": 25,
+          "causal_pairs_B": 13,
+          "cross_causal_pairs_AB": 0
+        },
+        "g_0.12": {
+          "N_A": 8,
+          "N_B": 7,
+          "causal_pairs_A": 8,
+          "causal_pairs_B": 8,
+          "cross_causal_pairs_AB": 0
+        }
+      }
+    },
+    {
+      "filename": "paired_N0200_rep045.csv",
+      "tier": "core",
+      "committed_in_repo": false,
+      "N": 200,
+      "rep": 45,
+      "bytes": 7400,
+      "sha256": "fa27e72ce3b60bc784a656c9e0a5da6e2ed3c30ca5a7186d5590306b0c0a6ba5",
+      "geometry": {
+        "g_0.08": {
+          "N_A": 11,
+          "N_B": 7,
+          "causal_pairs_A": 26,
+          "causal_pairs_B": 12,
+          "cross_causal_pairs_AB": 0
+        },
+        "g_0.12": {
+          "N_A": 10,
+          "N_B": 7,
+          "causal_pairs_A": 25,
+          "causal_pairs_B": 12,
+          "cross_causal_pairs_AB": 0
+        }
+      }
+    },
+    {
+      "filename": "paired_N0200_rep046.csv",
+      "tier": "core",
+      "committed_in_repo": false,
+      "N": 200,
+      "rep": 46,
+      "bytes": 7405,
+      "sha256": "cc07b8b8698a4cf22ae7c4c8212ecbcbf46cb971fd2a37bfdff39fdd7631fc9f",
+      "geometry": {
+        "g_0.08": {
+          "N_A": 8,
+          "N_B": 4,
+          "causal_pairs_A": 14,
+          "causal_pairs_B": 3,
+          "cross_causal_pairs_AB": 0
+        },
+        "g_0.12": {
+          "N_A": 9,
+          "N_B": 4,
+          "causal_pairs_A": 18,
+          "causal_pairs_B": 6,
+          "cross_causal_pairs_AB": 0
+        }
+      }
+    },
+    {
+      "filename": "paired_N0200_rep047.csv",
+      "tier": "core",
+      "committed_in_repo": false,
+      "N": 200,
+      "rep": 47,
+      "bytes": 7420,
+      "sha256": "db7bcae9fa611ab3e4a6cf09c5f5b3df894d026202713b66d503dd6d2f1e3c4b",
+      "geometry": {
+        "g_0.08": {
+          "N_A": 7,
+          "N_B": 14,
+          "causal_pairs_A": 8,
+          "causal_pairs_B": 33,
+          "cross_causal_pairs_AB": 0
+        },
+        "g_0.12": {
+          "N_A": 7,
+          "N_B": 14,
+          "causal_pairs_A": 9,
+          "causal_pairs_B": 30,
+          "cross_causal_pairs_AB": 0
+        }
+      }
+    },
+    {
+      "filename": "paired_N0400_rep000.csv",
+      "tier": "core",
+      "committed_in_repo": true,
+      "N": 400,
+      "rep": 0,
+      "bytes": 14915,
+      "sha256": "0c089711c2753c82ee4c03fc5de3f232bb12ba42a6a10486be6e20dc46b73ae9",
+      "geometry": {
+        "g_0.08": {
+          "N_A": 21,
+          "N_B": 15,
+          "causal_pairs_A": 108,
+          "causal_pairs_B": 66,
+          "cross_causal_pairs_AB": 0
+        },
+        "g_0.12": {
+          "N_A": 23,
+          "N_B": 17,
+          "causal_pairs_A": 111,
+          "causal_pairs_B": 76,
+          "cross_causal_pairs_AB": 0
+        }
+      }
+    },
+    {
+      "filename": "paired_N0400_rep001.csv",
+      "tier": "core",
+      "committed_in_repo": true,
+      "N": 400,
+      "rep": 1,
+      "bytes": 14909,
+      "sha256": "b6a636d2a2546e5b3a6c11253a6f3b97c005d97d3a9dcbf7179ee462e998ff43",
+      "geometry": {
+        "g_0.08": {
+          "N_A": 14,
+          "N_B": 20,
+          "causal_pairs_A": 59,
+          "causal_pairs_B": 87,
+          "cross_causal_pairs_AB": 0
+        },
+        "g_0.12": {
+          "N_A": 11,
+          "N_B": 21,
+          "causal_pairs_A": 41,
+          "causal_pairs_B": 93,
+          "cross_causal_pairs_AB": 0
+        }
+      }
+    },
+    {
+      "filename": "paired_N0400_rep002.csv",
+      "tier": "core",
+      "committed_in_repo": true,
+      "N": 400,
+      "rep": 2,
+      "bytes": 14920,
+      "sha256": "84c14ed1cb1c7382fdff385f0292d22b8822d235b179b75b8cfee39ed08d2f8e",
+      "geometry": {
+        "g_0.08": {
+          "N_A": 18,
+          "N_B": 19,
+          "causal_pairs_A": 69,
+          "causal_pairs_B": 100,
+          "cross_causal_pairs_AB": 0
+        },
+        "g_0.12": {
+          "N_A": 18,
+          "N_B": 18,
+          "causal_pairs_A": 79,
+          "causal_pairs_B": 70,
+          "cross_causal_pairs_AB": 0
+        }
+      }
+    },
+    {
+      "filename": "paired_N0400_rep003.csv",
+      "tier": "core",
+      "committed_in_repo": false,
+      "N": 400,
+      "rep": 3,
+      "bytes": 14895,
+      "sha256": "300f954337c5b3027453b2ac950a7460aae9a4af62cf5e84b0f43711d28b4073",
+      "geometry": {
+        "g_0.08": {
+          "N_A": 20,
+          "N_B": 26,
+          "causal_pairs_A": 112,
+          "causal_pairs_B": 147,
+          "cross_causal_pairs_AB": 0
+        },
+        "g_0.12": {
+          "N_A": 22,
+          "N_B": 24,
+          "causal_pairs_A": 138,
+          "causal_pairs_B": 131,
+          "cross_causal_pairs_AB": 0
+        }
+      }
+    },
+    {
+      "filename": "paired_N0400_rep004.csv",
+      "tier": "core",
+      "committed_in_repo": false,
+      "N": 400,
+      "rep": 4,
+      "bytes": 14918,
+      "sha256": "a8a699c36414b17a9ccc0edfb8fcd17969baf4c2355e8ad9aab14a056c8c126e",
+      "geometry": {
+        "g_0.08": {
+          "N_A": 18,
+          "N_B": 18,
+          "causal_pairs_A": 64,
+          "causal_pairs_B": 92,
+          "cross_causal_pairs_AB": 0
+        },
+        "g_0.12": {
+          "N_A": 15,
+          "N_B": 18,
+          "causal_pairs_A": 35,
+          "causal_pairs_B": 72,
+          "cross_causal_pairs_AB": 0
+        }
+      }
+    },
+    {
+      "filename": "paired_N0400_rep005.csv",
+      "tier": "core",
+      "committed_in_repo": false,
+      "N": 400,
+      "rep": 5,
+      "bytes": 14906,
+      "sha256": "358bb356bdfb156561940bdcd44f36eb88434a1b165f87821191f70115aa78f7",
+      "geometry": {
+        "g_0.08": {
+          "N_A": 20,
+          "N_B": 12,
+          "causal_pairs_A": 81,
+          "causal_pairs_B": 36,
+          "cross_causal_pairs_AB": 0
+        },
+        "g_0.12": {
+          "N_A": 24,
+          "N_B": 12,
+          "causal_pairs_A": 95,
+          "causal_pairs_B": 27,
+          "cross_causal_pairs_AB": 0
+        }
+      }
+    },
+    {
+      "filename": "paired_N0400_rep006.csv",
+      "tier": "core",
+      "committed_in_repo": false,
+      "N": 400,
+      "rep": 6,
+      "bytes": 14907,
+      "sha256": "33aeb051c06b94b52fb8a5cbe040b8aaab7aede908ae60543a7eec19d5d7ac01",
+      "geometry": {
+        "g_0.08": {
+          "N_A": 18,
+          "N_B": 17,
+          "causal_pairs_A": 83,
+          "causal_pairs_B": 75,
+          "cross_causal_pairs_AB": 0
+        },
+        "g_0.12": {
+          "N_A": 19,
+          "N_B": 19,
+          "causal_pairs_A": 101,
+          "causal_pairs_B": 78,
+          "cross_causal_pairs_AB": 0
+        }
+      }
+    },
+    {
+      "filename": "paired_N0400_rep007.csv",
+      "tier": "core",
+      "committed_in_repo": false,
+      "N": 400,
+      "rep": 7,
+      "bytes": 14909,
+      "sha256": "31915c0f43f5ebdf33e164f26177aae1bda860381201d93223c1aaaaf302afdf",
+      "geometry": {
+        "g_0.08": {
+          "N_A": 18,
+          "N_B": 15,
+          "causal_pairs_A": 60,
+          "causal_pairs_B": 55,
+          "cross_causal_pairs_AB": 0
+        },
+        "g_0.12": {
+          "N_A": 18,
+          "N_B": 16,
+          "causal_pairs_A": 63,
+          "causal_pairs_B": 55,
+          "cross_causal_pairs_AB": 0
+        }
+      }
+    },
+    {
+      "filename": "paired_N0400_rep008.csv",
+      "tier": "core",
+      "committed_in_repo": false,
+      "N": 400,
+      "rep": 8,
+      "bytes": 14917,
+      "sha256": "2f48cabe0cc4f2b03e81aeb8291e46db0bc5656802cf0adce4b41e878262d9bc",
+      "geometry": {
+        "g_0.08": {
+          "N_A": 26,
+          "N_B": 17,
+          "causal_pairs_A": 171,
+          "causal_pairs_B": 70,
+          "cross_causal_pairs_AB": 0
+        },
+        "g_0.12": {
+          "N_A": 26,
+          "N_B": 20,
+          "causal_pairs_A": 208,
+          "causal_pairs_B": 111,
+          "cross_causal_pairs_AB": 0
+        }
+      }
+    },
+    {
+      "filename": "paired_N0400_rep009.csv",
+      "tier": "core",
+      "committed_in_repo": false,
+      "N": 400,
+      "rep": 9,
+      "bytes": 14900,
+      "sha256": "c5b4dcabceb88e45d19826decac5d73ad8e61079cacd01862bc0593dd347bed8",
+      "geometry": {
+        "g_0.08": {
+          "N_A": 21,
+          "N_B": 16,
+          "causal_pairs_A": 102,
+          "causal_pairs_B": 50,
+          "cross_causal_pairs_AB": 0
+        },
+        "g_0.12": {
+          "N_A": 21,
+          "N_B": 19,
+          "causal_pairs_A": 88,
+          "causal_pairs_B": 74,
+          "cross_causal_pairs_AB": 0
+        }
+      }
+    },
+    {
+      "filename": "paired_N0400_rep010.csv",
+      "tier": "core",
+      "committed_in_repo": false,
+      "N": 400,
+      "rep": 10,
+      "bytes": 14910,
+      "sha256": "dd336ff7b4654330fe8afe10b5bb2be3f05e840db28e35c16794dd7eea40ef7a",
+      "geometry": {
+        "g_0.08": {
+          "N_A": 12,
+          "N_B": 25,
+          "causal_pairs_A": 43,
+          "causal_pairs_B": 166,
+          "cross_causal_pairs_AB": 0
+        },
+        "g_0.12": {
+          "N_A": 11,
+          "N_B": 23,
+          "causal_pairs_A": 31,
+          "causal_pairs_B": 146,
+          "cross_causal_pairs_AB": 0
+        }
+      }
+    },
+    {
+      "filename": "paired_N0400_rep011.csv",
+      "tier": "core",
+      "committed_in_repo": false,
+      "N": 400,
+      "rep": 11,
+      "bytes": 14899,
+      "sha256": "85656ed42fa55e26f02a6cd5abaa9accd3656b041d6de6e728fab830fcd03b53",
+      "geometry": {
+        "g_0.08": {
+          "N_A": 19,
+          "N_B": 17,
+          "causal_pairs_A": 94,
+          "causal_pairs_B": 65,
+          "cross_causal_pairs_AB": 0
+        },
+        "g_0.12": {
+          "N_A": 16,
+          "N_B": 17,
+          "causal_pairs_A": 58,
+          "causal_pairs_B": 56,
+          "cross_causal_pairs_AB": 0
+        }
+      }
+    },
+    {
+      "filename": "paired_N0400_rep012.csv",
+      "tier": "core",
+      "committed_in_repo": false,
+      "N": 400,
+      "rep": 12,
+      "bytes": 14910,
+      "sha256": "1c7d60531823107ac6e0180051080733f48dffb10789440a6e5b764537cfaa39",
+      "geometry": {
+        "g_0.08": {
+          "N_A": 16,
+          "N_B": 20,
+          "causal_pairs_A": 55,
+          "causal_pairs_B": 93,
+          "cross_causal_pairs_AB": 0
+        },
+        "g_0.12": {
+          "N_A": 16,
+          "N_B": 18,
+          "causal_pairs_A": 54,
+          "causal_pairs_B": 70,
+          "cross_causal_pairs_AB": 0
+        }
+      }
+    },
+    {
+      "filename": "paired_N0400_rep013.csv",
+      "tier": "core",
+      "committed_in_repo": false,
+      "N": 400,
+      "rep": 13,
+      "bytes": 14903,
+      "sha256": "28a117b7a0ea5005b20da6dce357fd290298dbcff8ab10cd8ff945fa43ce42f1",
+      "geometry": {
+        "g_0.08": {
+          "N_A": 28,
+          "N_B": 10,
+          "causal_pairs_A": 172,
+          "causal_pairs_B": 19,
+          "cross_causal_pairs_AB": 0
+        },
+        "g_0.12": {
+          "N_A": 32,
+          "N_B": 10,
+          "causal_pairs_A": 234,
+          "causal_pairs_B": 26,
+          "cross_causal_pairs_AB": 0
+        }
+      }
+    },
+    {
+      "filename": "paired_N0400_rep014.csv",
+      "tier": "core",
+      "committed_in_repo": false,
+      "N": 400,
+      "rep": 14,
+      "bytes": 14921,
+      "sha256": "55d6bcda465ee482efe05b471337945c94027d5cc8b711f95e4359be0804b997",
+      "geometry": {
+        "g_0.08": {
+          "N_A": 17,
+          "N_B": 20,
+          "causal_pairs_A": 86,
+          "causal_pairs_B": 132,
+          "cross_causal_pairs_AB": 0
+        },
+        "g_0.12": {
+          "N_A": 19,
+          "N_B": 21,
+          "causal_pairs_A": 107,
+          "causal_pairs_B": 125,
+          "cross_causal_pairs_AB": 0
+        }
+      }
+    },
+    {
+      "filename": "paired_N0400_rep015.csv",
+      "tier": "core",
+      "committed_in_repo": false,
+      "N": 400,
+      "rep": 15,
+      "bytes": 14930,
+      "sha256": "90ddeb76868513d4211f0ac55738d874fba62cb463dabcb1d2a2ab07f7f5a4b5",
+      "geometry": {
+        "g_0.08": {
+          "N_A": 23,
+          "N_B": 20,
+          "causal_pairs_A": 143,
+          "causal_pairs_B": 82,
+          "cross_causal_pairs_AB": 0
+        },
+        "g_0.12": {
+          "N_A": 21,
+          "N_B": 23,
+          "causal_pairs_A": 108,
+          "causal_pairs_B": 107,
+          "cross_causal_pairs_AB": 0
+        }
+      }
+    },
+    {
+      "filename": "paired_N0400_rep016.csv",
+      "tier": "core",
+      "committed_in_repo": false,
+      "N": 400,
+      "rep": 16,
+      "bytes": 14890,
+      "sha256": "437d6b54bee4849a766c8ba0dd8fba1a8d394762818f29050e5e62372c3a7076",
+      "geometry": {
+        "g_0.08": {
+          "N_A": 15,
+          "N_B": 19,
+          "causal_pairs_A": 53,
+          "causal_pairs_B": 87,
+          "cross_causal_pairs_AB": 0
+        },
+        "g_0.12": {
+          "N_A": 15,
+          "N_B": 20,
+          "causal_pairs_A": 65,
+          "causal_pairs_B": 99,
+          "cross_causal_pairs_AB": 0
+        }
+      }
+    },
+    {
+      "filename": "paired_N0400_rep017.csv",
+      "tier": "core",
+      "committed_in_repo": false,
+      "N": 400,
+      "rep": 17,
+      "bytes": 14910,
+      "sha256": "5e7a1d05613d286b2b72b3e6d6f4959f9ee7926b7323807a22566a7317f50630",
+      "geometry": {
+        "g_0.08": {
+          "N_A": 15,
+          "N_B": 17,
+          "causal_pairs_A": 49,
+          "causal_pairs_B": 81,
+          "cross_causal_pairs_AB": 0
+        },
+        "g_0.12": {
+          "N_A": 13,
+          "N_B": 18,
+          "causal_pairs_A": 32,
+          "causal_pairs_B": 91,
+          "cross_causal_pairs_AB": 0
+        }
+      }
+    },
+    {
+      "filename": "paired_N0400_rep018.csv",
+      "tier": "core",
+      "committed_in_repo": false,
+      "N": 400,
+      "rep": 18,
+      "bytes": 14887,
+      "sha256": "1bbe7d24f7a16d29574f3a6f295502f9a1e03f9605b01b96ed781eaf3cd2721c",
+      "geometry": {
+        "g_0.08": {
+          "N_A": 23,
+          "N_B": 17,
+          "causal_pairs_A": 152,
+          "causal_pairs_B": 63,
+          "cross_causal_pairs_AB": 0
+        },
+        "g_0.12": {
+          "N_A": 23,
+          "N_B": 16,
+          "causal_pairs_A": 152,
+          "causal_pairs_B": 61,
+          "cross_causal_pairs_AB": 0
+        }
+      }
+    },
+    {
+      "filename": "paired_N0400_rep019.csv",
+      "tier": "core",
+      "committed_in_repo": false,
+      "N": 400,
+      "rep": 19,
+      "bytes": 14931,
+      "sha256": "d2a44dfb23e1c3f0be2e2ac64a7bdeaeca904647093bf0b565f8b3d995915f06",
+      "geometry": {
+        "g_0.08": {
+          "N_A": 14,
+          "N_B": 14,
+          "causal_pairs_A": 48,
+          "causal_pairs_B": 37,
+          "cross_causal_pairs_AB": 0
+        },
+        "g_0.12": {
+          "N_A": 16,
+          "N_B": 16,
+          "causal_pairs_A": 54,
+          "causal_pairs_B": 52,
+          "cross_causal_pairs_AB": 0
+        }
+      }
+    },
+    {
+      "filename": "paired_N0400_rep020.csv",
+      "tier": "core",
+      "committed_in_repo": false,
+      "N": 400,
+      "rep": 20,
+      "bytes": 14891,
+      "sha256": "5dc3f6d002383682bcbfdb92a5a744efc06c1e8e66f45650f67a4636215e18e1",
+      "geometry": {
+        "g_0.08": {
+          "N_A": 24,
+          "N_B": 13,
+          "causal_pairs_A": 148,
+          "causal_pairs_B": 35,
+          "cross_causal_pairs_AB": 0
+        },
+        "g_0.12": {
+          "N_A": 19,
+          "N_B": 15,
+          "causal_pairs_A": 88,
+          "causal_pairs_B": 54,
+          "cross_causal_pairs_AB": 0
+        }
+      }
+    },
+    {
+      "filename": "paired_N0400_rep021.csv",
+      "tier": "core",
+      "committed_in_repo": false,
+      "N": 400,
+      "rep": 21,
+      "bytes": 14877,
+      "sha256": "a753c7697e118340ff07ae56ce13875d15fc80e6ba66d38ce7c69c62d93389ac",
+      "geometry": {
+        "g_0.08": {
+          "N_A": 13,
+          "N_B": 18,
+          "causal_pairs_A": 38,
+          "causal_pairs_B": 77,
+          "cross_causal_pairs_AB": 0
+        },
+        "g_0.12": {
+          "N_A": 12,
+          "N_B": 16,
+          "causal_pairs_A": 30,
+          "causal_pairs_B": 60,
+          "cross_causal_pairs_AB": 0
+        }
+      }
+    },
+    {
+      "filename": "paired_N0400_rep022.csv",
+      "tier": "core",
+      "committed_in_repo": false,
+      "N": 400,
+      "rep": 22,
+      "bytes": 14917,
+      "sha256": "c91ccdd8f74f00398dff3a88834b1ecfd9bd2f28804c1a25dd2c21fd8213b7a4",
+      "geometry": {
+        "g_0.08": {
+          "N_A": 18,
+          "N_B": 8,
+          "causal_pairs_A": 61,
+          "causal_pairs_B": 15,
+          "cross_causal_pairs_AB": 0
+        },
+        "g_0.12": {
+          "N_A": 16,
+          "N_B": 9,
+          "causal_pairs_A": 49,
+          "causal_pairs_B": 11,
+          "cross_causal_pairs_AB": 0
+        }
+      }
+    },
+    {
+      "filename": "paired_N0400_rep023.csv",
+      "tier": "core",
+      "committed_in_repo": false,
+      "N": 400,
+      "rep": 23,
+      "bytes": 14910,
+      "sha256": "87f9af26e36c8789f441bef354fb6263a4264c7a84eec3d4214d215d83964f12",
+      "geometry": {
+        "g_0.08": {
+          "N_A": 17,
+          "N_B": 12,
+          "causal_pairs_A": 49,
+          "causal_pairs_B": 44,
+          "cross_causal_pairs_AB": 0
+        },
+        "g_0.12": {
+          "N_A": 20,
+          "N_B": 15,
+          "causal_pairs_A": 81,
+          "causal_pairs_B": 66,
+          "cross_causal_pairs_AB": 0
+        }
+      }
+    },
+    {
+      "filename": "paired_N0400_rep024.csv",
+      "tier": "core",
+      "committed_in_repo": false,
+      "N": 400,
+      "rep": 24,
+      "bytes": 14908,
+      "sha256": "ecfa90122f40b2cfd5118821c7d022b2674661e2682b9bcf8a0922db6355baf2",
+      "geometry": {
+        "g_0.08": {
+          "N_A": 17,
+          "N_B": 16,
+          "causal_pairs_A": 49,
+          "causal_pairs_B": 65,
+          "cross_causal_pairs_AB": 0
+        },
+        "g_0.12": {
+          "N_A": 20,
+          "N_B": 16,
+          "causal_pairs_A": 75,
+          "causal_pairs_B": 75,
+          "cross_causal_pairs_AB": 0
+        }
+      }
+    },
+    {
+      "filename": "paired_N0400_rep025.csv",
+      "tier": "core",
+      "committed_in_repo": false,
+      "N": 400,
+      "rep": 25,
+      "bytes": 14914,
+      "sha256": "b23c3b6133332588888f2d5f6e9009cc3d13859fe6d404a3f0ddfc9800e702ab",
+      "geometry": {
+        "g_0.08": {
+          "N_A": 19,
+          "N_B": 22,
+          "causal_pairs_A": 73,
+          "causal_pairs_B": 127,
+          "cross_causal_pairs_AB": 0
+        },
+        "g_0.12": {
+          "N_A": 20,
+          "N_B": 18,
+          "causal_pairs_A": 111,
+          "causal_pairs_B": 89,
+          "cross_causal_pairs_AB": 0
+        }
+      }
+    },
+    {
+      "filename": "paired_N0400_rep026.csv",
+      "tier": "core",
+      "committed_in_repo": false,
+      "N": 400,
+      "rep": 26,
+      "bytes": 14925,
+      "sha256": "63ab471b77cd58a548762b30e39e6823b369cc6a4d6e4271f5f4a4d4263efaee",
+      "geometry": {
+        "g_0.08": {
+          "N_A": 13,
+          "N_B": 24,
+          "causal_pairs_A": 23,
+          "causal_pairs_B": 158,
+          "cross_causal_pairs_AB": 0
+        },
+        "g_0.12": {
+          "N_A": 14,
+          "N_B": 26,
+          "causal_pairs_A": 31,
+          "causal_pairs_B": 163,
+          "cross_causal_pairs_AB": 0
+        }
+      }
+    },
+    {
+      "filename": "paired_N0400_rep027.csv",
+      "tier": "core",
+      "committed_in_repo": false,
+      "N": 400,
+      "rep": 27,
+      "bytes": 14908,
+      "sha256": "3024713c3d75d3d343521e76caf8dc7f5593558d97b028cfd689caf1ffa4fb43",
+      "geometry": {
+        "g_0.08": {
+          "N_A": 12,
+          "N_B": 23,
+          "causal_pairs_A": 33,
+          "causal_pairs_B": 126,
+          "cross_causal_pairs_AB": 0
+        },
+        "g_0.12": {
+          "N_A": 14,
+          "N_B": 21,
+          "causal_pairs_A": 40,
+          "causal_pairs_B": 97,
+          "cross_causal_pairs_AB": 0
+        }
+      }
+    },
+    {
+      "filename": "paired_N0400_rep028.csv",
+      "tier": "core",
+      "committed_in_repo": false,
+      "N": 400,
+      "rep": 28,
+      "bytes": 14903,
+      "sha256": "80598aba72c3300e2b233887b5c06ddbba125f4c2424916a3a4f88755d7e4806",
+      "geometry": {
+        "g_0.08": {
+          "N_A": 28,
+          "N_B": 14,
+          "causal_pairs_A": 151,
+          "causal_pairs_B": 60,
+          "cross_causal_pairs_AB": 0
+        },
+        "g_0.12": {
+          "N_A": 33,
+          "N_B": 15,
+          "causal_pairs_A": 190,
+          "causal_pairs_B": 55,
+          "cross_causal_pairs_AB": 0
+        }
+      }
+    },
+    {
+      "filename": "paired_N0400_rep029.csv",
+      "tier": "core",
+      "committed_in_repo": false,
+      "N": 400,
+      "rep": 29,
+      "bytes": 14898,
+      "sha256": "8fa0bbab327fd3c3fad9caa52c92c60d55ca89e494f6b8a2f91e21b0db7fc1cc",
+      "geometry": {
+        "g_0.08": {
+          "N_A": 12,
+          "N_B": 19,
+          "causal_pairs_A": 37,
+          "causal_pairs_B": 77,
+          "cross_causal_pairs_AB": 0
+        },
+        "g_0.12": {
+          "N_A": 11,
+          "N_B": 18,
+          "causal_pairs_A": 16,
+          "causal_pairs_B": 58,
+          "cross_causal_pairs_AB": 0
+        }
+      }
+    },
+    {
+      "filename": "paired_N0400_rep030.csv",
+      "tier": "core",
+      "committed_in_repo": false,
+      "N": 400,
+      "rep": 30,
+      "bytes": 14896,
+      "sha256": "4611c363972b0c72b87b5df93e43bd95add88b9a77dbf60b56f2f6adeaeebc18",
+      "geometry": {
+        "g_0.08": {
+          "N_A": 23,
+          "N_B": 13,
+          "causal_pairs_A": 118,
+          "causal_pairs_B": 37,
+          "cross_causal_pairs_AB": 0
+        },
+        "g_0.12": {
+          "N_A": 23,
+          "N_B": 13,
+          "causal_pairs_A": 137,
+          "causal_pairs_B": 36,
+          "cross_causal_pairs_AB": 0
+        }
+      }
+    },
+    {
+      "filename": "paired_N0400_rep031.csv",
+      "tier": "core",
+      "committed_in_repo": false,
+      "N": 400,
+      "rep": 31,
+      "bytes": 14905,
+      "sha256": "8763bbfe2cbf01769e8be6b600558478306baa97dd853339683a6642a34478eb",
+      "geometry": {
+        "g_0.08": {
+          "N_A": 18,
+          "N_B": 15,
+          "causal_pairs_A": 94,
+          "causal_pairs_B": 38,
+          "cross_causal_pairs_AB": 0
+        },
+        "g_0.12": {
+          "N_A": 13,
+          "N_B": 18,
+          "causal_pairs_A": 60,
+          "causal_pairs_B": 57,
+          "cross_causal_pairs_AB": 0
+        }
+      }
+    },
+    {
+      "filename": "paired_N0400_rep032.csv",
+      "tier": "core",
+      "committed_in_repo": false,
+      "N": 400,
+      "rep": 32,
+      "bytes": 14912,
+      "sha256": "a3c3cc4f7096090d6cc6213e009f3e5c4bfcfb427b6ade2ccdb6e129d1dfd825",
+      "geometry": {
+        "g_0.08": {
+          "N_A": 9,
+          "N_B": 23,
+          "causal_pairs_A": 16,
+          "causal_pairs_B": 148,
+          "cross_causal_pairs_AB": 0
+        },
+        "g_0.12": {
+          "N_A": 8,
+          "N_B": 21,
+          "causal_pairs_A": 16,
+          "causal_pairs_B": 102,
+          "cross_causal_pairs_AB": 0
+        }
+      }
+    },
+    {
+      "filename": "paired_N0400_rep033.csv",
+      "tier": "core",
+      "committed_in_repo": false,
+      "N": 400,
+      "rep": 33,
+      "bytes": 14889,
+      "sha256": "55e30ac0efe58bb0d22d89ae86933c4c6113aa7313b057933a689cd65c81e249",
+      "geometry": {
+        "g_0.08": {
+          "N_A": 27,
+          "N_B": 17,
+          "causal_pairs_A": 139,
+          "causal_pairs_B": 45,
+          "cross_causal_pairs_AB": 0
+        },
+        "g_0.12": {
+          "N_A": 28,
+          "N_B": 13,
+          "causal_pairs_A": 166,
+          "causal_pairs_B": 30,
+          "cross_causal_pairs_AB": 0
+        }
+      }
+    },
+    {
+      "filename": "paired_N0400_rep034.csv",
+      "tier": "core",
+      "committed_in_repo": false,
+      "N": 400,
+      "rep": 34,
+      "bytes": 14893,
+      "sha256": "8ec89310cb13c1b1a22c7ef030f5ce54781ce260d275aa4f617a272970251566",
+      "geometry": {
+        "g_0.08": {
+          "N_A": 13,
+          "N_B": 24,
+          "causal_pairs_A": 24,
+          "causal_pairs_B": 111,
+          "cross_causal_pairs_AB": 0
+        },
+        "g_0.12": {
+          "N_A": 14,
+          "N_B": 26,
+          "causal_pairs_A": 26,
+          "causal_pairs_B": 155,
+          "cross_causal_pairs_AB": 0
+        }
+      }
+    },
+    {
+      "filename": "paired_N0400_rep035.csv",
+      "tier": "core",
+      "committed_in_repo": false,
+      "N": 400,
+      "rep": 35,
+      "bytes": 14877,
+      "sha256": "2025cefaef9d6c41b087c690d0174a738f558d411cf8a176ab088cf83bbe57ec",
+      "geometry": {
+        "g_0.08": {
+          "N_A": 21,
+          "N_B": 19,
+          "causal_pairs_A": 85,
+          "causal_pairs_B": 79,
+          "cross_causal_pairs_AB": 0
+        },
+        "g_0.12": {
+          "N_A": 24,
+          "N_B": 17,
+          "causal_pairs_A": 104,
+          "causal_pairs_B": 67,
+          "cross_causal_pairs_AB": 0
+        }
+      }
+    },
+    {
+      "filename": "paired_N0400_rep036.csv",
+      "tier": "core",
+      "committed_in_repo": false,
+      "N": 400,
+      "rep": 36,
+      "bytes": 14904,
+      "sha256": "91df412205a29d10a5daa658b606cf89cdced4e91c491c1ede9ab39a97e634b6",
+      "geometry": {
+        "g_0.08": {
+          "N_A": 22,
+          "N_B": 22,
+          "causal_pairs_A": 94,
+          "causal_pairs_B": 132,
+          "cross_causal_pairs_AB": 0
+        },
+        "g_0.12": {
+          "N_A": 23,
+          "N_B": 23,
+          "causal_pairs_A": 112,
+          "causal_pairs_B": 138,
+          "cross_causal_pairs_AB": 0
+        }
+      }
+    },
+    {
+      "filename": "paired_N0400_rep037.csv",
+      "tier": "core",
+      "committed_in_repo": false,
+      "N": 400,
+      "rep": 37,
+      "bytes": 14900,
+      "sha256": "b8db6b1a85d2825e6d0169a3468d17cb75b20677f79f45a2132d250ce4319698",
+      "geometry": {
+        "g_0.08": {
+          "N_A": 17,
+          "N_B": 16,
+          "causal_pairs_A": 68,
+          "causal_pairs_B": 67,
+          "cross_causal_pairs_AB": 0
+        },
+        "g_0.12": {
+          "N_A": 15,
+          "N_B": 20,
+          "causal_pairs_A": 49,
+          "causal_pairs_B": 119,
+          "cross_causal_pairs_AB": 0
+        }
+      }
+    },
+    {
+      "filename": "paired_N0400_rep038.csv",
+      "tier": "core",
+      "committed_in_repo": false,
+      "N": 400,
+      "rep": 38,
+      "bytes": 14923,
+      "sha256": "e722ee94eff287d28dfdd5be3fa9637a3fdccc3c9ec86a89e8f9aaf12745ad2b",
+      "geometry": {
+        "g_0.08": {
+          "N_A": 18,
+          "N_B": 32,
+          "causal_pairs_A": 71,
+          "causal_pairs_B": 238,
+          "cross_causal_pairs_AB": 0
+        },
+        "g_0.12": {
+          "N_A": 23,
+          "N_B": 30,
+          "causal_pairs_A": 122,
+          "causal_pairs_B": 209,
+          "cross_causal_pairs_AB": 0
+        }
+      }
+    },
+    {
+      "filename": "paired_N0400_rep039.csv",
+      "tier": "core",
+      "committed_in_repo": false,
+      "N": 400,
+      "rep": 39,
+      "bytes": 14891,
+      "sha256": "f137707d603d76bff721723f3130b92c5fe8da34cca0d9f71681989ae96924a4",
+      "geometry": {
+        "g_0.08": {
+          "N_A": 19,
+          "N_B": 14,
+          "causal_pairs_A": 85,
+          "causal_pairs_B": 32,
+          "cross_causal_pairs_AB": 0
+        },
+        "g_0.12": {
+          "N_A": 16,
+          "N_B": 17,
+          "causal_pairs_A": 58,
+          "causal_pairs_B": 64,
+          "cross_causal_pairs_AB": 0
+        }
+      }
+    },
+    {
+      "filename": "paired_N0400_rep040.csv",
+      "tier": "core",
+      "committed_in_repo": false,
+      "N": 400,
+      "rep": 40,
+      "bytes": 14922,
+      "sha256": "94b9eb3049a287888d42b382cfdb55c72248a57cae1d062a46a7184c91416594",
+      "geometry": {
+        "g_0.08": {
+          "N_A": 22,
+          "N_B": 23,
+          "causal_pairs_A": 88,
+          "causal_pairs_B": 138,
+          "cross_causal_pairs_AB": 0
+        },
+        "g_0.12": {
+          "N_A": 20,
+          "N_B": 23,
+          "causal_pairs_A": 70,
+          "causal_pairs_B": 122,
+          "cross_causal_pairs_AB": 0
+        }
+      }
+    },
+    {
+      "filename": "paired_N0400_rep041.csv",
+      "tier": "core",
+      "committed_in_repo": false,
+      "N": 400,
+      "rep": 41,
+      "bytes": 14900,
+      "sha256": "8d095989793662b9e87d9089471fe9b12f9f3b2f42125e40719dd824aedd647c",
+      "geometry": {
+        "g_0.08": {
+          "N_A": 21,
+          "N_B": 14,
+          "causal_pairs_A": 93,
+          "causal_pairs_B": 46,
+          "cross_causal_pairs_AB": 0
+        },
+        "g_0.12": {
+          "N_A": 19,
+          "N_B": 13,
+          "causal_pairs_A": 67,
+          "causal_pairs_B": 51,
+          "cross_causal_pairs_AB": 0
+        }
+      }
+    },
+    {
+      "filename": "paired_N0400_rep042.csv",
+      "tier": "core",
+      "committed_in_repo": false,
+      "N": 400,
+      "rep": 42,
+      "bytes": 14915,
+      "sha256": "d6a028a8c633dfdde9fc04cc63b40479ef3f79d4a4b9da39592e0357edb445f6",
+      "geometry": {
+        "g_0.08": {
+          "N_A": 12,
+          "N_B": 17,
+          "causal_pairs_A": 38,
+          "causal_pairs_B": 62,
+          "cross_causal_pairs_AB": 0
+        },
+        "g_0.12": {
+          "N_A": 12,
+          "N_B": 15,
+          "causal_pairs_A": 32,
+          "causal_pairs_B": 51,
+          "cross_causal_pairs_AB": 0
+        }
+      }
+    },
+    {
+      "filename": "paired_N0400_rep043.csv",
+      "tier": "core",
+      "committed_in_repo": false,
+      "N": 400,
+      "rep": 43,
+      "bytes": 14910,
+      "sha256": "b71e583db80f8bdac4fb54e216041c5b02ea61c5d7f99e62771e346bef86eb7e",
+      "geometry": {
+        "g_0.08": {
+          "N_A": 22,
+          "N_B": 19,
+          "causal_pairs_A": 123,
+          "causal_pairs_B": 112,
+          "cross_causal_pairs_AB": 0
+        },
+        "g_0.12": {
+          "N_A": 19,
+          "N_B": 21,
+          "causal_pairs_A": 79,
+          "causal_pairs_B": 113,
+          "cross_causal_pairs_AB": 0
+        }
+      }
+    },
+    {
+      "filename": "paired_N0400_rep044.csv",
+      "tier": "core",
+      "committed_in_repo": false,
+      "N": 400,
+      "rep": 44,
+      "bytes": 14912,
+      "sha256": "aa299b134f81d8fdfed8a1d52326f9059916c26f930ae8892d48dd95d9cbdc43",
+      "geometry": {
+        "g_0.08": {
+          "N_A": 26,
+          "N_B": 14,
+          "causal_pairs_A": 193,
+          "causal_pairs_B": 50,
+          "cross_causal_pairs_AB": 0
+        },
+        "g_0.12": {
+          "N_A": 28,
+          "N_B": 14,
+          "causal_pairs_A": 200,
+          "causal_pairs_B": 43,
+          "cross_causal_pairs_AB": 0
+        }
+      }
+    },
+    {
+      "filename": "paired_N0400_rep045.csv",
+      "tier": "core",
+      "committed_in_repo": false,
+      "N": 400,
+      "rep": 45,
+      "bytes": 14919,
+      "sha256": "34b5dae70957923a1a30b61fd6d08c301fc41bda7e891e6c0e817cc04ce8d9f6",
+      "geometry": {
+        "g_0.08": {
+          "N_A": 15,
+          "N_B": 19,
+          "causal_pairs_A": 70,
+          "causal_pairs_B": 81,
+          "cross_causal_pairs_AB": 0
+        },
+        "g_0.12": {
+          "N_A": 13,
+          "N_B": 25,
+          "causal_pairs_A": 55,
+          "causal_pairs_B": 150,
+          "cross_causal_pairs_AB": 0
+        }
+      }
+    },
+    {
+      "filename": "paired_N0400_rep046.csv",
+      "tier": "core",
+      "committed_in_repo": false,
+      "N": 400,
+      "rep": 46,
+      "bytes": 14931,
+      "sha256": "ff323a06d9b3606ad0e4c433224c560b4209c7ab055d10da3ae8cb875fbf81c2",
+      "geometry": {
+        "g_0.08": {
+          "N_A": 16,
+          "N_B": 15,
+          "causal_pairs_A": 32,
+          "causal_pairs_B": 55,
+          "cross_causal_pairs_AB": 0
+        },
+        "g_0.12": {
+          "N_A": 18,
+          "N_B": 13,
+          "causal_pairs_A": 60,
+          "causal_pairs_B": 47,
+          "cross_causal_pairs_AB": 0
+        }
+      }
+    },
+    {
+      "filename": "paired_N0400_rep047.csv",
+      "tier": "core",
+      "committed_in_repo": false,
+      "N": 400,
+      "rep": 47,
+      "bytes": 14927,
+      "sha256": "fe1449a55065df7de8b9763622ed95e9b987371bf35d4a702d66a5d1d0c1490f",
+      "geometry": {
+        "g_0.08": {
+          "N_A": 19,
+          "N_B": 14,
+          "causal_pairs_A": 102,
+          "causal_pairs_B": 37,
+          "cross_causal_pairs_AB": 0
+        },
+        "g_0.12": {
+          "N_A": 16,
+          "N_B": 14,
+          "causal_pairs_A": 67,
+          "causal_pairs_B": 27,
+          "cross_causal_pairs_AB": 0
+        }
+      }
+    },
+    {
+      "filename": "paired_N0800_rep000.csv",
+      "tier": "core",
+      "committed_in_repo": true,
+      "N": 800,
+      "rep": 0,
+      "bytes": 29899,
+      "sha256": "11d5511826eaa1f2660f73662b5ca324fca9423fb53347ab39b190c591ac3e0f",
+      "geometry": {
+        "g_0.08": {
+          "N_A": 42,
+          "N_B": 33,
+          "causal_pairs_A": 448,
+          "causal_pairs_B": 269,
+          "cross_causal_pairs_AB": 0
+        },
+        "g_0.12": {
+          "N_A": 41,
+          "N_B": 32,
+          "causal_pairs_A": 414,
+          "causal_pairs_B": 246,
+          "cross_causal_pairs_AB": 0
+        }
+      }
+    },
+    {
+      "filename": "paired_N0800_rep001.csv",
+      "tier": "core",
+      "committed_in_repo": true,
+      "N": 800,
+      "rep": 1,
+      "bytes": 29921,
+      "sha256": "5008ba888dc5d12e345cdacbb82268bd8bc6bb7fb671230df7a2e87cbf1acd7a",
+      "geometry": {
+        "g_0.08": {
+          "N_A": 40,
+          "N_B": 35,
+          "causal_pairs_A": 470,
+          "causal_pairs_B": 278,
+          "cross_causal_pairs_AB": 0
+        },
+        "g_0.12": {
+          "N_A": 36,
+          "N_B": 36,
+          "causal_pairs_A": 310,
+          "causal_pairs_B": 300,
+          "cross_causal_pairs_AB": 0
+        }
+      }
+    },
+    {
+      "filename": "paired_N0800_rep002.csv",
+      "tier": "core",
+      "committed_in_repo": true,
+      "N": 800,
+      "rep": 2,
+      "bytes": 29903,
+      "sha256": "1a6459bcc1cc4fc7284fe611aa246423fb7fbcfb825b5782a9194d611dd262ef",
+      "geometry": {
+        "g_0.08": {
+          "N_A": 41,
+          "N_B": 30,
+          "causal_pairs_A": 376,
+          "causal_pairs_B": 235,
+          "cross_causal_pairs_AB": 0
+        },
+        "g_0.12": {
+          "N_A": 40,
+          "N_B": 32,
+          "causal_pairs_A": 376,
+          "causal_pairs_B": 259,
+          "cross_causal_pairs_AB": 0
+        }
+      }
+    },
+    {
+      "filename": "paired_N0800_rep003.csv",
+      "tier": "core",
+      "committed_in_repo": false,
+      "N": 800,
+      "rep": 3,
+      "bytes": 29910,
+      "sha256": "1d77d084ceedeea34b24b2e4857b88cd66a6faef40e4bfaa831648c6688d9546",
+      "geometry": {
+        "g_0.08": {
+          "N_A": 30,
+          "N_B": 43,
+          "causal_pairs_A": 233,
+          "causal_pairs_B": 410,
+          "cross_causal_pairs_AB": 0
+        },
+        "g_0.12": {
+          "N_A": 29,
+          "N_B": 44,
+          "causal_pairs_A": 224,
+          "causal_pairs_B": 465,
+          "cross_causal_pairs_AB": 0
+        }
+      }
+    },
+    {
+      "filename": "paired_N0800_rep004.csv",
+      "tier": "core",
+      "committed_in_repo": false,
+      "N": 800,
+      "rep": 4,
+      "bytes": 29905,
+      "sha256": "d82a397d3df10f8fa200ad36680460149e82536497c85236c272af5888a5e380",
+      "geometry": {
+        "g_0.08": {
+          "N_A": 41,
+          "N_B": 43,
+          "causal_pairs_A": 419,
+          "causal_pairs_B": 368,
+          "cross_causal_pairs_AB": 0
+        },
+        "g_0.12": {
+          "N_A": 39,
+          "N_B": 43,
+          "causal_pairs_A": 374,
+          "causal_pairs_B": 388,
+          "cross_causal_pairs_AB": 0
+        }
+      }
+    },
+    {
+      "filename": "paired_N0800_rep005.csv",
+      "tier": "core",
+      "committed_in_repo": false,
+      "N": 800,
+      "rep": 5,
+      "bytes": 29888,
+      "sha256": "2f8b1a0245d21cdd5fcc3160e19efcb52048cc3ba61ac792ded6e43aa327207d",
+      "geometry": {
+        "g_0.08": {
+          "N_A": 38,
+          "N_B": 38,
+          "causal_pairs_A": 358,
+          "causal_pairs_B": 252,
+          "cross_causal_pairs_AB": 0
+        },
+        "g_0.12": {
+          "N_A": 39,
+          "N_B": 40,
+          "causal_pairs_A": 346,
+          "causal_pairs_B": 332,
+          "cross_causal_pairs_AB": 0
+        }
+      }
+    },
+    {
+      "filename": "paired_N0800_rep006.csv",
+      "tier": "core",
+      "committed_in_repo": false,
+      "N": 800,
+      "rep": 6,
+      "bytes": 29927,
+      "sha256": "b45446088e3bcd3b0e492077375b2e3a31bf6d73e5ae29ecb9f57a7760d10455",
+      "geometry": {
+        "g_0.08": {
+          "N_A": 30,
+          "N_B": 35,
+          "causal_pairs_A": 232,
+          "causal_pairs_B": 309,
+          "cross_causal_pairs_AB": 0
+        },
+        "g_0.12": {
+          "N_A": 31,
+          "N_B": 40,
+          "causal_pairs_A": 249,
+          "causal_pairs_B": 404,
+          "cross_causal_pairs_AB": 0
+        }
+      }
+    },
+    {
+      "filename": "paired_N0800_rep007.csv",
+      "tier": "core",
+      "committed_in_repo": false,
+      "N": 800,
+      "rep": 7,
+      "bytes": 29906,
+      "sha256": "ba6087fb215e8ca4a73f7784742be35dc761e1e885969165b3e2833e2de6d37a",
+      "geometry": {
+        "g_0.08": {
+          "N_A": 33,
+          "N_B": 37,
+          "causal_pairs_A": 222,
+          "causal_pairs_B": 310,
+          "cross_causal_pairs_AB": 0
+        },
+        "g_0.12": {
+          "N_A": 37,
+          "N_B": 40,
+          "causal_pairs_A": 332,
+          "causal_pairs_B": 330,
+          "cross_causal_pairs_AB": 0
+        }
+      }
+    },
+    {
+      "filename": "paired_N0800_rep008.csv",
+      "tier": "core",
+      "committed_in_repo": false,
+      "N": 800,
+      "rep": 8,
+      "bytes": 29917,
+      "sha256": "56d32d38a265d1cb2b03475dee824e5b2dc0f527e1808de7db27a1dacc3bdfbb",
+      "geometry": {
+        "g_0.08": {
+          "N_A": 41,
+          "N_B": 34,
+          "causal_pairs_A": 407,
+          "causal_pairs_B": 270,
+          "cross_causal_pairs_AB": 0
+        },
+        "g_0.12": {
+          "N_A": 40,
+          "N_B": 36,
+          "causal_pairs_A": 398,
+          "causal_pairs_B": 267,
+          "cross_causal_pairs_AB": 0
+        }
+      }
+    },
+    {
+      "filename": "paired_N0800_rep009.csv",
+      "tier": "core",
+      "committed_in_repo": false,
+      "N": 800,
+      "rep": 9,
+      "bytes": 29885,
+      "sha256": "9e63e45eb06deb62db15c860759e2aab6dcc68b1909d4b3fc0cb86e451bce159",
+      "geometry": {
+        "g_0.08": {
+          "N_A": 37,
+          "N_B": 45,
+          "causal_pairs_A": 340,
+          "causal_pairs_B": 413,
+          "cross_causal_pairs_AB": 0
+        },
+        "g_0.12": {
+          "N_A": 36,
+          "N_B": 44,
+          "causal_pairs_A": 334,
+          "causal_pairs_B": 392,
+          "cross_causal_pairs_AB": 0
+        }
+      }
+    },
+    {
+      "filename": "paired_N0800_rep010.csv",
+      "tier": "core",
+      "committed_in_repo": false,
+      "N": 800,
+      "rep": 10,
+      "bytes": 29896,
+      "sha256": "62455f1d702b3896f145f6f8b5b0b255a5ece1865f77f44f293e8b7586b36b1e",
+      "geometry": {
+        "g_0.08": {
+          "N_A": 33,
+          "N_B": 38,
+          "causal_pairs_A": 246,
+          "causal_pairs_B": 364,
+          "cross_causal_pairs_AB": 0
+        },
+        "g_0.12": {
+          "N_A": 31,
+          "N_B": 36,
+          "causal_pairs_A": 234,
+          "causal_pairs_B": 370,
+          "cross_causal_pairs_AB": 0
+        }
+      }
+    },
+    {
+      "filename": "paired_N0800_rep011.csv",
+      "tier": "core",
+      "committed_in_repo": false,
+      "N": 800,
+      "rep": 11,
+      "bytes": 29909,
+      "sha256": "680a6461b63032ee7a0532b16d2b98b8b00d7ec7add0e193ce4b13d33f4d72c4",
+      "geometry": {
+        "g_0.08": {
+          "N_A": 33,
+          "N_B": 38,
+          "causal_pairs_A": 236,
+          "causal_pairs_B": 351,
+          "cross_causal_pairs_AB": 0
+        },
+        "g_0.12": {
+          "N_A": 37,
+          "N_B": 39,
+          "causal_pairs_A": 323,
+          "causal_pairs_B": 368,
+          "cross_causal_pairs_AB": 0
+        }
+      }
+    },
+    {
+      "filename": "paired_N0800_rep012.csv",
+      "tier": "core",
+      "committed_in_repo": false,
+      "N": 800,
+      "rep": 12,
+      "bytes": 29909,
+      "sha256": "e7b15f677bfec2e544ed046b80ad492b2aafc5780a72a75274fcd68042b130aa",
+      "geometry": {
+        "g_0.08": {
+          "N_A": 28,
+          "N_B": 28,
+          "causal_pairs_A": 190,
+          "causal_pairs_B": 164,
+          "cross_causal_pairs_AB": 0
+        },
+        "g_0.12": {
+          "N_A": 28,
+          "N_B": 35,
+          "causal_pairs_A": 180,
+          "causal_pairs_B": 266,
+          "cross_causal_pairs_AB": 0
+        }
+      }
+    },
+    {
+      "filename": "paired_N0800_rep013.csv",
+      "tier": "core",
+      "committed_in_repo": false,
+      "N": 800,
+      "rep": 13,
+      "bytes": 29939,
+      "sha256": "ff71b95c9337f55502adc2f07daa058265d568d840c892d3f8ab3d18961136c3",
+      "geometry": {
+        "g_0.08": {
+          "N_A": 33,
+          "N_B": 39,
+          "causal_pairs_A": 265,
+          "causal_pairs_B": 382,
+          "cross_causal_pairs_AB": 0
+        },
+        "g_0.12": {
+          "N_A": 35,
+          "N_B": 36,
+          "causal_pairs_A": 246,
+          "causal_pairs_B": 314,
+          "cross_causal_pairs_AB": 0
+        }
+      }
+    },
+    {
+      "filename": "paired_N0800_rep014.csv",
+      "tier": "core",
+      "committed_in_repo": false,
+      "N": 800,
+      "rep": 14,
+      "bytes": 29926,
+      "sha256": "a4f5601b29c864aaaaa2aa58a18524ab4962410f167edc0ddf4f16edddfd60fb",
+      "geometry": {
+        "g_0.08": {
+          "N_A": 41,
+          "N_B": 40,
+          "causal_pairs_A": 373,
+          "causal_pairs_B": 324,
+          "cross_causal_pairs_AB": 0
+        },
+        "g_0.12": {
+          "N_A": 45,
+          "N_B": 36,
+          "causal_pairs_A": 429,
+          "causal_pairs_B": 251,
+          "cross_causal_pairs_AB": 0
+        }
+      }
+    },
+    {
+      "filename": "paired_N0800_rep015.csv",
+      "tier": "core",
+      "committed_in_repo": false,
+      "N": 800,
+      "rep": 15,
+      "bytes": 29920,
+      "sha256": "4bf053b96e499126d7443902c38a7ac913ba53387e06bfb237627af8b26ee195",
+      "geometry": {
+        "g_0.08": {
+          "N_A": 31,
+          "N_B": 40,
+          "causal_pairs_A": 252,
+          "causal_pairs_B": 385,
+          "cross_causal_pairs_AB": 0
+        },
+        "g_0.12": {
+          "N_A": 32,
+          "N_B": 41,
+          "causal_pairs_A": 246,
+          "causal_pairs_B": 413,
+          "cross_causal_pairs_AB": 0
+        }
+      }
+    },
+    {
+      "filename": "paired_N0800_rep016.csv",
+      "tier": "core",
+      "committed_in_repo": false,
+      "N": 800,
+      "rep": 16,
+      "bytes": 29914,
+      "sha256": "9a1e896075449c1d05e0e4d5190d42316fa0f7271aa64e31b1509f0439ece75d",
+      "geometry": {
+        "g_0.08": {
+          "N_A": 47,
+          "N_B": 46,
+          "causal_pairs_A": 562,
+          "causal_pairs_B": 618,
+          "cross_causal_pairs_AB": 0
+        },
+        "g_0.12": {
+          "N_A": 42,
+          "N_B": 46,
+          "causal_pairs_A": 450,
+          "causal_pairs_B": 614,
+          "cross_causal_pairs_AB": 0
+        }
+      }
+    },
+    {
+      "filename": "paired_N0800_rep017.csv",
+      "tier": "core",
+      "committed_in_repo": false,
+      "N": 800,
+      "rep": 17,
+      "bytes": 29929,
+      "sha256": "60844aeb0678119a0e9e18d5753db97465661b7a5f59dde1594b7b8b0bf33b34",
+      "geometry": {
+        "g_0.08": {
+          "N_A": 45,
+          "N_B": 37,
+          "causal_pairs_A": 555,
+          "causal_pairs_B": 340,
+          "cross_causal_pairs_AB": 0
+        },
+        "g_0.12": {
+          "N_A": 47,
+          "N_B": 36,
+          "causal_pairs_A": 584,
+          "causal_pairs_B": 335,
+          "cross_causal_pairs_AB": 0
+        }
+      }
+    },
+    {
+      "filename": "paired_N0800_rep018.csv",
+      "tier": "core",
+      "committed_in_repo": false,
+      "N": 800,
+      "rep": 18,
+      "bytes": 29925,
+      "sha256": "3a127a9e14eff767fae3c65f5cdd474df44adac2aa043faf1f40c676a3c8d319",
+      "geometry": {
+        "g_0.08": {
+          "N_A": 31,
+          "N_B": 30,
+          "causal_pairs_A": 205,
+          "causal_pairs_B": 211,
+          "cross_causal_pairs_AB": 0
+        },
+        "g_0.12": {
+          "N_A": 29,
+          "N_B": 30,
+          "causal_pairs_A": 204,
+          "causal_pairs_B": 210,
+          "cross_causal_pairs_AB": 0
+        }
+      }
+    },
+    {
+      "filename": "paired_N0800_rep019.csv",
+      "tier": "core",
+      "committed_in_repo": false,
+      "N": 800,
+      "rep": 19,
+      "bytes": 29946,
+      "sha256": "1f4fbf766c64300570f6dc7e5f9719e12ea38e8055b786e723b6bf7fb95e2d0d",
+      "geometry": {
+        "g_0.08": {
+          "N_A": 33,
+          "N_B": 44,
+          "causal_pairs_A": 323,
+          "causal_pairs_B": 410,
+          "cross_causal_pairs_AB": 0
+        },
+        "g_0.12": {
+          "N_A": 37,
+          "N_B": 43,
+          "causal_pairs_A": 316,
+          "causal_pairs_B": 400,
+          "cross_causal_pairs_AB": 0
+        }
+      }
+    },
+    {
+      "filename": "paired_N0800_rep020.csv",
+      "tier": "core",
+      "committed_in_repo": false,
+      "N": 800,
+      "rep": 20,
+      "bytes": 29943,
+      "sha256": "b64e10f0844d270d2ca2bb5ca2a8559132b707bdd85afeacf46896deb0f30bdd",
+      "geometry": {
+        "g_0.08": {
+          "N_A": 36,
+          "N_B": 44,
+          "causal_pairs_A": 342,
+          "causal_pairs_B": 469,
+          "cross_causal_pairs_AB": 0
+        },
+        "g_0.12": {
+          "N_A": 33,
+          "N_B": 41,
+          "causal_pairs_A": 272,
+          "causal_pairs_B": 458,
+          "cross_causal_pairs_AB": 0
+        }
+      }
+    },
+    {
+      "filename": "paired_N0800_rep021.csv",
+      "tier": "core",
+      "committed_in_repo": false,
+      "N": 800,
+      "rep": 21,
+      "bytes": 29931,
+      "sha256": "08fb3bc700e492f3e6be10381f02a686b0514b4e5658e845a60cb14d470df3cd",
+      "geometry": {
+        "g_0.08": {
+          "N_A": 35,
+          "N_B": 46,
+          "causal_pairs_A": 375,
+          "causal_pairs_B": 524,
+          "cross_causal_pairs_AB": 0
+        },
+        "g_0.12": {
+          "N_A": 32,
+          "N_B": 46,
+          "causal_pairs_A": 286,
+          "causal_pairs_B": 542,
+          "cross_causal_pairs_AB": 0
+        }
+      }
+    },
+    {
+      "filename": "paired_N0800_rep022.csv",
+      "tier": "core",
+      "committed_in_repo": false,
+      "N": 800,
+      "rep": 22,
+      "bytes": 29920,
+      "sha256": "56047a81c9735b5c28814bf033cb40d6dde7056fc5d78f82400e0ef356ba3566",
+      "geometry": {
+        "g_0.08": {
+          "N_A": 36,
+          "N_B": 40,
+          "causal_pairs_A": 324,
+          "causal_pairs_B": 397,
+          "cross_causal_pairs_AB": 0
+        },
+        "g_0.12": {
+          "N_A": 37,
+          "N_B": 44,
+          "causal_pairs_A": 394,
+          "causal_pairs_B": 458,
+          "cross_causal_pairs_AB": 0
+        }
+      }
+    },
+    {
+      "filename": "paired_N0800_rep023.csv",
+      "tier": "core",
+      "committed_in_repo": false,
+      "N": 800,
+      "rep": 23,
+      "bytes": 29904,
+      "sha256": "68d22729e45bf055c5be9235217463a956f7e943a5c0717a03008f418a4399e5",
+      "geometry": {
+        "g_0.08": {
+          "N_A": 30,
+          "N_B": 28,
+          "causal_pairs_A": 234,
+          "causal_pairs_B": 182,
+          "cross_causal_pairs_AB": 0
+        },
+        "g_0.12": {
+          "N_A": 32,
+          "N_B": 28,
+          "causal_pairs_A": 246,
+          "causal_pairs_B": 199,
+          "cross_causal_pairs_AB": 0
+        }
+      }
+    },
+    {
+      "filename": "paired_N0800_rep024.csv",
+      "tier": "core",
+      "committed_in_repo": false,
+      "N": 800,
+      "rep": 24,
+      "bytes": 29917,
+      "sha256": "afdfdafa0cdce9be90dfef0cdfabee083ba80fd68c5a226811d95e5fb30e780a",
+      "geometry": {
+        "g_0.08": {
+          "N_A": 45,
+          "N_B": 42,
+          "causal_pairs_A": 582,
+          "causal_pairs_B": 421,
+          "cross_causal_pairs_AB": 0
+        },
+        "g_0.12": {
+          "N_A": 40,
+          "N_B": 40,
+          "causal_pairs_A": 385,
+          "causal_pairs_B": 406,
+          "cross_causal_pairs_AB": 0
+        }
+      }
+    },
+    {
+      "filename": "paired_N0800_rep025.csv",
+      "tier": "core",
+      "committed_in_repo": false,
+      "N": 800,
+      "rep": 25,
+      "bytes": 29914,
+      "sha256": "7d49952664c1a40eb2c412d05932fe98a7460d602ffd609037e3b9170dc4da74",
+      "geometry": {
+        "g_0.08": {
+          "N_A": 32,
+          "N_B": 35,
+          "causal_pairs_A": 232,
+          "causal_pairs_B": 317,
+          "cross_causal_pairs_AB": 0
+        },
+        "g_0.12": {
+          "N_A": 34,
+          "N_B": 42,
+          "causal_pairs_A": 262,
+          "causal_pairs_B": 478,
+          "cross_causal_pairs_AB": 0
+        }
+      }
+    },
+    {
+      "filename": "paired_N0800_rep026.csv",
+      "tier": "core",
+      "committed_in_repo": false,
+      "N": 800,
+      "rep": 26,
+      "bytes": 29898,
+      "sha256": "0509f2ba78185b428a0fe8404df148d21781fba00d971aa9301541fd63107a41",
+      "geometry": {
+        "g_0.08": {
+          "N_A": 35,
+          "N_B": 25,
+          "causal_pairs_A": 288,
+          "causal_pairs_B": 155,
+          "cross_causal_pairs_AB": 0
+        },
+        "g_0.12": {
+          "N_A": 42,
+          "N_B": 21,
+          "causal_pairs_A": 456,
+          "causal_pairs_B": 113,
+          "cross_causal_pairs_AB": 0
+        }
+      }
+    },
+    {
+      "filename": "paired_N0800_rep027.csv",
+      "tier": "core",
+      "committed_in_repo": false,
+      "N": 800,
+      "rep": 27,
+      "bytes": 29898,
+      "sha256": "60f5871d86323a421d7826d3f47f00ef3b3d371fe8c6ba7a4db846122c992163",
+      "geometry": {
+        "g_0.08": {
+          "N_A": 33,
+          "N_B": 30,
+          "causal_pairs_A": 270,
+          "causal_pairs_B": 225,
+          "cross_causal_pairs_AB": 0
+        },
+        "g_0.12": {
+          "N_A": 33,
+          "N_B": 27,
+          "causal_pairs_A": 229,
+          "causal_pairs_B": 180,
+          "cross_causal_pairs_AB": 0
+        }
+      }
+    },
+    {
+      "filename": "paired_N0800_rep028.csv",
+      "tier": "core",
+      "committed_in_repo": false,
+      "N": 800,
+      "rep": 28,
+      "bytes": 29948,
+      "sha256": "76776edaeb32a1782faf56b47de922463bf52a4304e55824b66bbfd75f77a278",
+      "geometry": {
+        "g_0.08": {
+          "N_A": 42,
+          "N_B": 38,
+          "causal_pairs_A": 448,
+          "causal_pairs_B": 372,
+          "cross_causal_pairs_AB": 0
+        },
+        "g_0.12": {
+          "N_A": 45,
+          "N_B": 34,
+          "causal_pairs_A": 555,
+          "causal_pairs_B": 285,
+          "cross_causal_pairs_AB": 0
+        }
+      }
+    },
+    {
+      "filename": "paired_N0800_rep029.csv",
+      "tier": "core",
+      "committed_in_repo": false,
+      "N": 800,
+      "rep": 29,
+      "bytes": 29894,
+      "sha256": "76c580e12310a4958ce41fe34facfacf36ed39c55540f003eb884b91fec105ca",
+      "geometry": {
+        "g_0.08": {
+          "N_A": 29,
+          "N_B": 31,
+          "causal_pairs_A": 205,
+          "causal_pairs_B": 262,
+          "cross_causal_pairs_AB": 0
+        },
+        "g_0.12": {
+          "N_A": 26,
+          "N_B": 27,
+          "causal_pairs_A": 165,
+          "causal_pairs_B": 227,
+          "cross_causal_pairs_AB": 0
+        }
+      }
+    },
+    {
+      "filename": "paired_N0800_rep030.csv",
+      "tier": "core",
+      "committed_in_repo": false,
+      "N": 800,
+      "rep": 30,
+      "bytes": 29918,
+      "sha256": "79d6baed5388fbd160b65cf7c41d702b23982f899344192bdb0ee27c26b1e5aa",
+      "geometry": {
+        "g_0.08": {
+          "N_A": 34,
+          "N_B": 41,
+          "causal_pairs_A": 263,
+          "causal_pairs_B": 465,
+          "cross_causal_pairs_AB": 0
+        },
+        "g_0.12": {
+          "N_A": 37,
+          "N_B": 39,
+          "causal_pairs_A": 286,
+          "causal_pairs_B": 348,
+          "cross_causal_pairs_AB": 0
+        }
+      }
+    },
+    {
+      "filename": "paired_N0800_rep031.csv",
+      "tier": "core",
+      "committed_in_repo": false,
+      "N": 800,
+      "rep": 31,
+      "bytes": 29932,
+      "sha256": "a6fde5e2773c0bb347fdb208c71f2f7a143370c73c8bba6a2748d334ed35ab9b",
+      "geometry": {
+        "g_0.08": {
+          "N_A": 38,
+          "N_B": 34,
+          "causal_pairs_A": 408,
+          "causal_pairs_B": 295,
+          "cross_causal_pairs_AB": 0
+        },
+        "g_0.12": {
+          "N_A": 36,
+          "N_B": 36,
+          "causal_pairs_A": 307,
+          "causal_pairs_B": 328,
+          "cross_causal_pairs_AB": 0
+        }
+      }
+    },
+    {
+      "filename": "paired_N1600_rep000.csv",
+      "tier": "core",
+      "committed_in_repo": true,
+      "N": 1600,
+      "rep": 0,
+      "bytes": 60494,
+      "sha256": "0c94fdf7a6759fd35630f54461450a89338b0b351decd1bcda00b5837321955f",
+      "geometry": {
+        "g_0.08": {
+          "N_A": 67,
+          "N_B": 85,
+          "causal_pairs_A": 1027,
+          "causal_pairs_B": 1950,
+          "cross_causal_pairs_AB": 0
+        },
+        "g_0.12": {
+          "N_A": 70,
+          "N_B": 76,
+          "causal_pairs_A": 1125,
+          "causal_pairs_B": 1544,
+          "cross_causal_pairs_AB": 0
+        }
+      }
+    },
+    {
+      "filename": "paired_N1600_rep001.csv",
+      "tier": "core",
+      "committed_in_repo": true,
+      "N": 1600,
+      "rep": 1,
+      "bytes": 60504,
+      "sha256": "8b4458c2d0993c8170f85efe2f201594a879fe2cbb6165c387ef8821e134be52",
+      "geometry": {
+        "g_0.08": {
+          "N_A": 72,
+          "N_B": 61,
+          "causal_pairs_A": 1287,
+          "causal_pairs_B": 814,
+          "cross_causal_pairs_AB": 0
+        },
+        "g_0.12": {
+          "N_A": 68,
+          "N_B": 58,
+          "causal_pairs_A": 1268,
+          "causal_pairs_B": 764,
+          "cross_causal_pairs_AB": 0
+        }
+      }
+    },
+    {
+      "filename": "paired_N1600_rep002.csv",
+      "tier": "core",
+      "committed_in_repo": true,
+      "N": 1600,
+      "rep": 2,
+      "bytes": 60548,
+      "sha256": "53984ab05960a500a65f84606066fc7bbc7dcd64cf739c384064dd02961a230a",
+      "geometry": {
+        "g_0.08": {
+          "N_A": 58,
+          "N_B": 84,
+          "causal_pairs_A": 753,
+          "causal_pairs_B": 1528,
+          "cross_causal_pairs_AB": 0
+        },
+        "g_0.12": {
+          "N_A": 54,
+          "N_B": 78,
+          "causal_pairs_A": 708,
+          "causal_pairs_B": 1392,
+          "cross_causal_pairs_AB": 0
+        }
+      }
+    },
+    {
+      "filename": "paired_N1600_rep003.csv",
+      "tier": "core",
+      "committed_in_repo": false,
+      "N": 1600,
+      "rep": 3,
+      "bytes": 60553,
+      "sha256": "c280f1d15a10b441f8f341fd3a26d55056ee9e3232c66c5f49a9687c6634e3a8",
+      "geometry": {
+        "g_0.08": {
+          "N_A": 75,
+          "N_B": 65,
+          "causal_pairs_A": 1367,
+          "causal_pairs_B": 1101,
+          "cross_causal_pairs_AB": 0
+        },
+        "g_0.12": {
+          "N_A": 73,
+          "N_B": 59,
+          "causal_pairs_A": 1245,
+          "causal_pairs_B": 880,
+          "cross_causal_pairs_AB": 0
+        }
+      }
+    },
+    {
+      "filename": "paired_N1600_rep004.csv",
+      "tier": "core",
+      "committed_in_repo": false,
+      "N": 1600,
+      "rep": 4,
+      "bytes": 60490,
+      "sha256": "6facbc624ecc528bacdf54fd0c7a8d92a45553359590d8334c4260d75ae1d153",
+      "geometry": {
+        "g_0.08": {
+          "N_A": 80,
+          "N_B": 70,
+          "causal_pairs_A": 1643,
+          "causal_pairs_B": 1086,
+          "cross_causal_pairs_AB": 0
+        },
+        "g_0.12": {
+          "N_A": 79,
+          "N_B": 72,
+          "causal_pairs_A": 1542,
+          "causal_pairs_B": 1167,
+          "cross_causal_pairs_AB": 0
+        }
+      }
+    },
+    {
+      "filename": "paired_N1600_rep005.csv",
+      "tier": "core",
+      "committed_in_repo": false,
+      "N": 1600,
+      "rep": 5,
+      "bytes": 60549,
+      "sha256": "122283e5c6b78e26e900150b086ff4e28117d948c9a9f53d8297a26d53b8f895",
+      "geometry": {
+        "g_0.08": {
+          "N_A": 81,
+          "N_B": 64,
+          "causal_pairs_A": 1607,
+          "causal_pairs_B": 998,
+          "cross_causal_pairs_AB": 0
+        },
+        "g_0.12": {
+          "N_A": 78,
+          "N_B": 69,
+          "causal_pairs_A": 1566,
+          "causal_pairs_B": 1010,
+          "cross_causal_pairs_AB": 0
+        }
+      }
+    },
+    {
+      "filename": "paired_N1600_rep006.csv",
+      "tier": "core",
+      "committed_in_repo": false,
+      "N": 1600,
+      "rep": 6,
+      "bytes": 60527,
+      "sha256": "76559dff1f9719f550a1bff6be3f53ee0292dceddafa10888b9b1090f3bc645f",
+      "geometry": {
+        "g_0.08": {
+          "N_A": 72,
+          "N_B": 75,
+          "causal_pairs_A": 1387,
+          "causal_pairs_B": 1387,
+          "cross_causal_pairs_AB": 0
+        },
+        "g_0.12": {
+          "N_A": 69,
+          "N_B": 69,
+          "causal_pairs_A": 1303,
+          "causal_pairs_B": 1123,
+          "cross_causal_pairs_AB": 0
+        }
+      }
+    },
+    {
+      "filename": "paired_N1600_rep007.csv",
+      "tier": "core",
+      "committed_in_repo": false,
+      "N": 1600,
+      "rep": 7,
+      "bytes": 60535,
+      "sha256": "8fa611cf767c7e13353cfa16510387143941d37d9006b157dea7dd86667dca6e",
+      "geometry": {
+        "g_0.08": {
+          "N_A": 60,
+          "N_B": 86,
+          "causal_pairs_A": 967,
+          "causal_pairs_B": 1892,
+          "cross_causal_pairs_AB": 0
+        },
+        "g_0.12": {
+          "N_A": 59,
+          "N_B": 81,
+          "causal_pairs_A": 826,
+          "causal_pairs_B": 1530,
+          "cross_causal_pairs_AB": 0
+        }
+      }
+    },
+    {
+      "filename": "paired_N1600_rep008.csv",
+      "tier": "core",
+      "committed_in_repo": false,
+      "N": 1600,
+      "rep": 8,
+      "bytes": 60537,
+      "sha256": "7102bb4642961f1bbafe66871a6290669a287dd3bdfbdc9c474d606206540df1",
+      "geometry": {
+        "g_0.08": {
+          "N_A": 63,
+          "N_B": 88,
+          "causal_pairs_A": 920,
+          "causal_pairs_B": 1926,
+          "cross_causal_pairs_AB": 0
+        },
+        "g_0.12": {
+          "N_A": 65,
+          "N_B": 76,
+          "causal_pairs_A": 1002,
+          "causal_pairs_B": 1428,
+          "cross_causal_pairs_AB": 0
+        }
+      }
+    },
+    {
+      "filename": "paired_N1600_rep009.csv",
+      "tier": "core",
+      "committed_in_repo": false,
+      "N": 1600,
+      "rep": 9,
+      "bytes": 60559,
+      "sha256": "d6759626ba52f1cfa7736c2a3c4450c8bc60854804734cca5b29f7db5dd5e62a",
+      "geometry": {
+        "g_0.08": {
+          "N_A": 75,
+          "N_B": 75,
+          "causal_pairs_A": 1476,
+          "causal_pairs_B": 1637,
+          "cross_causal_pairs_AB": 0
+        },
+        "g_0.12": {
+          "N_A": 75,
+          "N_B": 73,
+          "causal_pairs_A": 1560,
+          "causal_pairs_B": 1504,
+          "cross_causal_pairs_AB": 0
+        }
+      }
+    },
+    {
+      "filename": "paired_N1600_rep010.csv",
+      "tier": "core",
+      "committed_in_repo": false,
+      "N": 1600,
+      "rep": 10,
+      "bytes": 60502,
+      "sha256": "3727f29a54acbf5dbd42ee9c9831185738eb062e6eac2b6e0c205c82451019bb",
+      "geometry": {
+        "g_0.08": {
+          "N_A": 67,
+          "N_B": 68,
+          "causal_pairs_A": 1380,
+          "causal_pairs_B": 1146,
+          "cross_causal_pairs_AB": 0
+        },
+        "g_0.12": {
+          "N_A": 65,
+          "N_B": 65,
+          "causal_pairs_A": 1121,
+          "causal_pairs_B": 1031,
+          "cross_causal_pairs_AB": 0
+        }
+      }
+    },
+    {
+      "filename": "paired_N1600_rep011.csv",
+      "tier": "core",
+      "committed_in_repo": false,
+      "N": 1600,
+      "rep": 11,
+      "bytes": 60527,
+      "sha256": "29bbc7807f77b35386383bfea9691a860c504b4d0e864331b7a2b3f60f1250b4",
+      "geometry": {
+        "g_0.08": {
+          "N_A": 78,
+          "N_B": 63,
+          "causal_pairs_A": 1441,
+          "causal_pairs_B": 891,
+          "cross_causal_pairs_AB": 0
+        },
+        "g_0.12": {
+          "N_A": 78,
+          "N_B": 68,
+          "causal_pairs_A": 1480,
+          "causal_pairs_B": 926,
+          "cross_causal_pairs_AB": 0
+        }
+      }
+    },
+    {
+      "filename": "paired_N1600_rep012.csv",
+      "tier": "core",
+      "committed_in_repo": false,
+      "N": 1600,
+      "rep": 12,
+      "bytes": 60454,
+      "sha256": "f52eeea6eb5627ffe85d8470cc7e16d53d698a14f59a7fef2919f6f9429fe1d0",
+      "geometry": {
+        "g_0.08": {
+          "N_A": 68,
+          "N_B": 76,
+          "causal_pairs_A": 1032,
+          "causal_pairs_B": 1304,
+          "cross_causal_pairs_AB": 0
+        },
+        "g_0.12": {
+          "N_A": 65,
+          "N_B": 80,
+          "causal_pairs_A": 868,
+          "causal_pairs_B": 1635,
+          "cross_causal_pairs_AB": 0
+        }
+      }
+    },
+    {
+      "filename": "paired_N1600_rep013.csv",
+      "tier": "core",
+      "committed_in_repo": false,
+      "N": 1600,
+      "rep": 13,
+      "bytes": 60518,
+      "sha256": "218d91f8338f4ab5cbc305c47e1a37938a228883280f862d9e87618b9d40e2a0",
+      "geometry": {
+        "g_0.08": {
+          "N_A": 86,
+          "N_B": 73,
+          "causal_pairs_A": 1765,
+          "causal_pairs_B": 1325,
+          "cross_causal_pairs_AB": 0
+        },
+        "g_0.12": {
+          "N_A": 82,
+          "N_B": 78,
+          "causal_pairs_A": 1655,
+          "causal_pairs_B": 1461,
+          "cross_causal_pairs_AB": 0
+        }
+      }
+    },
+    {
+      "filename": "paired_N1600_rep014.csv",
+      "tier": "core",
+      "committed_in_repo": false,
+      "N": 1600,
+      "rep": 14,
+      "bytes": 60613,
+      "sha256": "4d746b3e3f6cad1a41ef2a35eee2173c3927729bae32193c11ef0e83436cd90a",
+      "geometry": {
+        "g_0.08": {
+          "N_A": 89,
+          "N_B": 70,
+          "causal_pairs_A": 1802,
+          "causal_pairs_B": 1299,
+          "cross_causal_pairs_AB": 0
+        },
+        "g_0.12": {
+          "N_A": 90,
+          "N_B": 76,
+          "causal_pairs_A": 1881,
+          "causal_pairs_B": 1577,
+          "cross_causal_pairs_AB": 0
+        }
+      }
+    },
+    {
+      "filename": "paired_N1600_rep015.csv",
+      "tier": "core",
+      "committed_in_repo": false,
+      "N": 1600,
+      "rep": 15,
+      "bytes": 60540,
+      "sha256": "055874cf7e66d3f1b3839ffc3ca1a2c2970555283592a8fa3076913d35d5aee3",
+      "geometry": {
+        "g_0.08": {
+          "N_A": 79,
+          "N_B": 77,
+          "causal_pairs_A": 1555,
+          "causal_pairs_B": 1494,
+          "cross_causal_pairs_AB": 0
+        },
+        "g_0.12": {
+          "N_A": 81,
+          "N_B": 77,
+          "causal_pairs_A": 1606,
+          "causal_pairs_B": 1421,
+          "cross_causal_pairs_AB": 0
+        }
+      }
+    },
+    {
+      "filename": "paired_N1600_rep016.csv",
+      "tier": "core",
+      "committed_in_repo": false,
+      "N": 1600,
+      "rep": 16,
+      "bytes": 60517,
+      "sha256": "f50d6f384f1637f14cf82e606468c88fbb79364a3a7956bed228cf7ff65d38a5",
+      "geometry": {
+        "g_0.08": {
+          "N_A": 85,
+          "N_B": 74,
+          "causal_pairs_A": 1896,
+          "causal_pairs_B": 1463,
+          "cross_causal_pairs_AB": 0
+        },
+        "g_0.12": {
+          "N_A": 76,
+          "N_B": 72,
+          "causal_pairs_A": 1395,
+          "causal_pairs_B": 1324,
+          "cross_causal_pairs_AB": 0
+        }
+      }
+    },
+    {
+      "filename": "paired_N1600_rep017.csv",
+      "tier": "core",
+      "committed_in_repo": false,
+      "N": 1600,
+      "rep": 17,
+      "bytes": 60508,
+      "sha256": "7bc44fb5522ec9fc3a2f1b7d33d30494f9af5ded77571458f5f423aa25a59dd7",
+      "geometry": {
+        "g_0.08": {
+          "N_A": 52,
+          "N_B": 81,
+          "causal_pairs_A": 731,
+          "causal_pairs_B": 1751,
+          "cross_causal_pairs_AB": 0
+        },
+        "g_0.12": {
+          "N_A": 51,
+          "N_B": 84,
+          "causal_pairs_A": 683,
+          "causal_pairs_B": 1897,
+          "cross_causal_pairs_AB": 0
+        }
+      }
+    },
+    {
+      "filename": "paired_N1600_rep018.csv",
+      "tier": "core",
+      "committed_in_repo": false,
+      "N": 1600,
+      "rep": 18,
+      "bytes": 60520,
+      "sha256": "b51269aeb26876e0ee57ec20f9563daba4e102a16bc9def55e6590bb2bc8f72a",
+      "geometry": {
+        "g_0.08": {
+          "N_A": 68,
+          "N_B": 88,
+          "causal_pairs_A": 1201,
+          "causal_pairs_B": 1938,
+          "cross_causal_pairs_AB": 0
+        },
+        "g_0.12": {
+          "N_A": 71,
+          "N_B": 85,
+          "causal_pairs_A": 1197,
+          "causal_pairs_B": 1822,
+          "cross_causal_pairs_AB": 0
+        }
+      }
+    },
+    {
+      "filename": "paired_N1600_rep019.csv",
+      "tier": "core",
+      "committed_in_repo": false,
+      "N": 1600,
+      "rep": 19,
+      "bytes": 60568,
+      "sha256": "2205a53a3aa5ad1dba17ac0f24d2c20c10e8c2c2d38340bdf7dc3413b0d9361d",
+      "geometry": {
+        "g_0.08": {
+          "N_A": 71,
+          "N_B": 68,
+          "causal_pairs_A": 1086,
+          "causal_pairs_B": 1101,
+          "cross_causal_pairs_AB": 0
+        },
+        "g_0.12": {
+          "N_A": 64,
+          "N_B": 72,
+          "causal_pairs_A": 897,
+          "causal_pairs_B": 1378,
+          "cross_causal_pairs_AB": 0
+        }
+      }
+    },
+    {
+      "filename": "paired_N1600_rep020.csv",
+      "tier": "core",
+      "committed_in_repo": false,
+      "N": 1600,
+      "rep": 20,
+      "bytes": 60529,
+      "sha256": "bcd79ad40a1ecc7a9723de3a7e6374dd7fb7adbcbd1a8a1479715b6496809d0e",
+      "geometry": {
+        "g_0.08": {
+          "N_A": 70,
+          "N_B": 71,
+          "causal_pairs_A": 1232,
+          "causal_pairs_B": 1127,
+          "cross_causal_pairs_AB": 0
+        },
+        "g_0.12": {
+          "N_A": 68,
+          "N_B": 78,
+          "causal_pairs_A": 1222,
+          "causal_pairs_B": 1535,
+          "cross_causal_pairs_AB": 0
+        }
+      }
+    },
+    {
+      "filename": "paired_N1600_rep021.csv",
+      "tier": "core",
+      "committed_in_repo": false,
+      "N": 1600,
+      "rep": 21,
+      "bytes": 60469,
+      "sha256": "45fb3165739c5d8d625e062f2030c3de05bedafb1dbf8fe29b9efa70351d7883",
+      "geometry": {
+        "g_0.08": {
+          "N_A": 78,
+          "N_B": 58,
+          "causal_pairs_A": 1371,
+          "causal_pairs_B": 845,
+          "cross_causal_pairs_AB": 0
+        },
+        "g_0.12": {
+          "N_A": 81,
+          "N_B": 63,
+          "causal_pairs_A": 1430,
+          "causal_pairs_B": 1025,
+          "cross_causal_pairs_AB": 0
+        }
+      }
+    },
+    {
+      "filename": "paired_N1600_rep022.csv",
+      "tier": "core",
+      "committed_in_repo": false,
+      "N": 1600,
+      "rep": 22,
+      "bytes": 60514,
+      "sha256": "0ac2f2cfd762bc628d73d163c82eb20b77b89e9215e5eb48f25017d29257202e",
+      "geometry": {
+        "g_0.08": {
+          "N_A": 74,
+          "N_B": 74,
+          "causal_pairs_A": 1491,
+          "causal_pairs_B": 1547,
+          "cross_causal_pairs_AB": 0
+        },
+        "g_0.12": {
+          "N_A": 75,
+          "N_B": 71,
+          "causal_pairs_A": 1545,
+          "causal_pairs_B": 1441,
+          "cross_causal_pairs_AB": 0
+        }
+      }
+    },
+    {
+      "filename": "paired_N1600_rep023.csv",
+      "tier": "core",
+      "committed_in_repo": false,
+      "N": 1600,
+      "rep": 23,
+      "bytes": 60496,
+      "sha256": "bdc9c23871b8694a86f0c1933615906213e24c79bd2f5ba12b748a13803d8534",
+      "geometry": {
+        "g_0.08": {
+          "N_A": 69,
+          "N_B": 59,
+          "causal_pairs_A": 1191,
+          "causal_pairs_B": 827,
+          "cross_causal_pairs_AB": 0
+        },
+        "g_0.12": {
+          "N_A": 72,
+          "N_B": 64,
+          "causal_pairs_A": 1309,
+          "causal_pairs_B": 1011,
+          "cross_causal_pairs_AB": 0
+        }
+      }
+    },
+    {
+      "filename": "paired_N2400_rep000.csv",
+      "tier": "core",
+      "committed_in_repo": true,
+      "N": 2400,
+      "rep": 0,
+      "bytes": 91313,
+      "sha256": "5bdae3fe40572e368915eba635626a391041484df8d452fe59d22c1e189d9c78",
+      "geometry": {
+        "g_0.08": {
+          "N_A": 104,
+          "N_B": 96,
+          "causal_pairs_A": 2798,
+          "causal_pairs_B": 2233,
+          "cross_causal_pairs_AB": 0
+        },
+        "g_0.12": {
+          "N_A": 107,
+          "N_B": 89,
+          "causal_pairs_A": 2748,
+          "causal_pairs_B": 1886,
+          "cross_causal_pairs_AB": 0
+        }
+      }
+    },
+    {
+      "filename": "paired_N2400_rep001.csv",
+      "tier": "core",
+      "committed_in_repo": false,
+      "N": 2400,
+      "rep": 1,
+      "bytes": 91378,
+      "sha256": "6b3b4d36b3b39fa266f84bd497c6d154a166834a7c7fba9b4dbc9e59487be680",
+      "geometry": {
+        "g_0.08": {
+          "N_A": 125,
+          "N_B": 109,
+          "causal_pairs_A": 3452,
+          "causal_pairs_B": 2923,
+          "cross_causal_pairs_AB": 0
+        },
+        "g_0.12": {
+          "N_A": 126,
+          "N_B": 112,
+          "causal_pairs_A": 3351,
+          "causal_pairs_B": 2988,
+          "cross_causal_pairs_AB": 0
+        }
+      }
+    },
+    {
+      "filename": "paired_N2400_rep002.csv",
+      "tier": "core",
+      "committed_in_repo": false,
+      "N": 2400,
+      "rep": 2,
+      "bytes": 91299,
+      "sha256": "f0fd1d90d6be452c5e8dff19e5ab120509fc41a5ac8735221d7c43b41470848c",
+      "geometry": {
+        "g_0.08": {
+          "N_A": 108,
+          "N_B": 114,
+          "causal_pairs_A": 3185,
+          "causal_pairs_B": 3127,
+          "cross_causal_pairs_AB": 0
+        },
+        "g_0.12": {
+          "N_A": 108,
+          "N_B": 106,
+          "causal_pairs_A": 3031,
+          "causal_pairs_B": 2925,
+          "cross_causal_pairs_AB": 0
+        }
+      }
+    },
+    {
+      "filename": "paired_N2400_rep003.csv",
+      "tier": "core",
+      "committed_in_repo": false,
+      "N": 2400,
+      "rep": 3,
+      "bytes": 91360,
+      "sha256": "90cb24219d7c32da430af6f2433979f558237efcf818dd07e18754d395de3933",
+      "geometry": {
+        "g_0.08": {
+          "N_A": 108,
+          "N_B": 103,
+          "causal_pairs_A": 3228,
+          "causal_pairs_B": 2995,
+          "cross_causal_pairs_AB": 0
+        },
+        "g_0.12": {
+          "N_A": 109,
+          "N_B": 97,
+          "causal_pairs_A": 3442,
+          "causal_pairs_B": 2560,
+          "cross_causal_pairs_AB": 0
+        }
+      }
+    },
+    {
+      "filename": "paired_N2400_rep004.csv",
+      "tier": "core",
+      "committed_in_repo": false,
+      "N": 2400,
+      "rep": 4,
+      "bytes": 91328,
+      "sha256": "a0b1b92a608b8326377d21012c7c9b87deab7f88d3ae02e47126c709952c8cc7",
+      "geometry": {
+        "g_0.08": {
+          "N_A": 103,
+          "N_B": 102,
+          "causal_pairs_A": 2482,
+          "causal_pairs_B": 2584,
+          "cross_causal_pairs_AB": 0
+        },
+        "g_0.12": {
+          "N_A": 100,
+          "N_B": 102,
+          "causal_pairs_A": 2349,
+          "causal_pairs_B": 2573,
+          "cross_causal_pairs_AB": 0
+        }
+      }
+    },
+    {
+      "filename": "paired_N2400_rep005.csv",
+      "tier": "core",
+      "committed_in_repo": false,
+      "N": 2400,
+      "rep": 5,
+      "bytes": 91328,
+      "sha256": "78701f7d4484b4e993fa9fc589376dcd0e470e61720cfd5f3153cbe5b46cd6d4",
+      "geometry": {
+        "g_0.08": {
+          "N_A": 122,
+          "N_B": 104,
+          "causal_pairs_A": 3775,
+          "causal_pairs_B": 2748,
+          "cross_causal_pairs_AB": 0
+        },
+        "g_0.12": {
+          "N_A": 121,
+          "N_B": 106,
+          "causal_pairs_A": 3625,
+          "causal_pairs_B": 2743,
+          "cross_causal_pairs_AB": 0
+        }
+      }
+    },
+    {
+      "filename": "paired_N2400_rep006.csv",
+      "tier": "core",
+      "committed_in_repo": false,
+      "N": 2400,
+      "rep": 6,
+      "bytes": 91385,
+      "sha256": "da7bde4253c2e00d66af8249c35bfb125831cd424c3ad340a1765fdd96dd20cd",
+      "geometry": {
+        "g_0.08": {
+          "N_A": 106,
+          "N_B": 90,
+          "causal_pairs_A": 2944,
+          "causal_pairs_B": 1915,
+          "cross_causal_pairs_AB": 0
+        },
+        "g_0.12": {
+          "N_A": 101,
+          "N_B": 85,
+          "causal_pairs_A": 2760,
+          "causal_pairs_B": 1719,
+          "cross_causal_pairs_AB": 0
+        }
+      }
+    },
+    {
+      "filename": "paired_N2400_rep007.csv",
+      "tier": "core",
+      "committed_in_repo": false,
+      "N": 2400,
+      "rep": 7,
+      "bytes": 91291,
+      "sha256": "6aebdaf96b3e1d059c04ec8b0b57ade98ec753b3e9a8d01906202fc45a6cc90f",
+      "geometry": {
+        "g_0.08": {
+          "N_A": 117,
+          "N_B": 110,
+          "causal_pairs_A": 3316,
+          "causal_pairs_B": 3177,
+          "cross_causal_pairs_AB": 0
+        },
+        "g_0.12": {
+          "N_A": 114,
+          "N_B": 107,
+          "causal_pairs_A": 3320,
+          "causal_pairs_B": 3092,
+          "cross_causal_pairs_AB": 0
+        }
+      }
+    },
+    {
+      "filename": "paired_N2400_rep008.csv",
+      "tier": "core",
+      "committed_in_repo": false,
+      "N": 2400,
+      "rep": 8,
+      "bytes": 91321,
+      "sha256": "b3c969de3221d1e28ffc0d3218b4db5d48252271ae0f670f0dbad26f9d324d84",
+      "geometry": {
+        "g_0.08": {
+          "N_A": 125,
+          "N_B": 85,
+          "causal_pairs_A": 3582,
+          "causal_pairs_B": 1892,
+          "cross_causal_pairs_AB": 0
+        },
+        "g_0.12": {
+          "N_A": 120,
+          "N_B": 91,
+          "causal_pairs_A": 3327,
+          "causal_pairs_B": 2018,
+          "cross_causal_pairs_AB": 0
+        }
+      }
+    },
+    {
+      "filename": "paired_N2400_rep009.csv",
+      "tier": "core",
+      "committed_in_repo": false,
+      "N": 2400,
+      "rep": 9,
+      "bytes": 91317,
+      "sha256": "aae9f65ec76cfcf6efaf2e8e318c654cd15995d4cacc23fa0a365a6b7900c744",
+      "geometry": {
+        "g_0.08": {
+          "N_A": 97,
+          "N_B": 119,
+          "causal_pairs_A": 2123,
+          "causal_pairs_B": 3393,
+          "cross_causal_pairs_AB": 0
+        },
+        "g_0.12": {
+          "N_A": 94,
+          "N_B": 114,
+          "causal_pairs_A": 1997,
+          "causal_pairs_B": 3109,
+          "cross_causal_pairs_AB": 0
+        }
+      }
+    },
+    {
+      "filename": "paired_N2400_rep010.csv",
+      "tier": "core",
+      "committed_in_repo": false,
+      "N": 2400,
+      "rep": 10,
+      "bytes": 91364,
+      "sha256": "f53d7bdff4f054c8db11e7f4f8f9a7d298a444fb3669c29337d6ce67480bbce4",
+      "geometry": {
+        "g_0.08": {
+          "N_A": 102,
+          "N_B": 102,
+          "causal_pairs_A": 2463,
+          "causal_pairs_B": 2679,
+          "cross_causal_pairs_AB": 0
+        },
+        "g_0.12": {
+          "N_A": 99,
+          "N_B": 99,
+          "causal_pairs_A": 2339,
+          "causal_pairs_B": 2432,
+          "cross_causal_pairs_AB": 0
+        }
+      }
+    },
+    {
+      "filename": "paired_N2400_rep011.csv",
+      "tier": "core",
+      "committed_in_repo": false,
+      "N": 2400,
+      "rep": 11,
+      "bytes": 91369,
+      "sha256": "08caf536f784b9830949180dff4858ff91752e391d4e409fb78c4bea7281dfc7",
+      "geometry": {
+        "g_0.08": {
+          "N_A": 103,
+          "N_B": 91,
+          "causal_pairs_A": 2741,
+          "causal_pairs_B": 2050,
+          "cross_causal_pairs_AB": 0
+        },
+        "g_0.12": {
+          "N_A": 98,
+          "N_B": 97,
+          "causal_pairs_A": 2524,
+          "causal_pairs_B": 2206,
+          "cross_causal_pairs_AB": 0
+        }
+      }
+    },
+    {
+      "filename": "paired_N2400_rep012.csv",
+      "tier": "core",
+      "committed_in_repo": false,
+      "N": 2400,
+      "rep": 12,
+      "bytes": 91266,
+      "sha256": "30dbc9400e5e69e918fea87cd92565a0baacfc3da296259fa43692aeffc2f35c",
+      "geometry": {
+        "g_0.08": {
+          "N_A": 101,
+          "N_B": 110,
+          "causal_pairs_A": 2767,
+          "causal_pairs_B": 3110,
+          "cross_causal_pairs_AB": 0
+        },
+        "g_0.12": {
+          "N_A": 108,
+          "N_B": 110,
+          "causal_pairs_A": 3152,
+          "causal_pairs_B": 3083,
+          "cross_causal_pairs_AB": 0
+        }
+      }
+    },
+    {
+      "filename": "paired_N2400_rep013.csv",
+      "tier": "core",
+      "committed_in_repo": false,
+      "N": 2400,
+      "rep": 13,
+      "bytes": 91292,
+      "sha256": "6b53f850ea4cb67f64ad029d05284867e2f47d15fcd118d88b4b715d223e7ac7",
+      "geometry": {
+        "g_0.08": {
+          "N_A": 106,
+          "N_B": 103,
+          "causal_pairs_A": 2376,
+          "causal_pairs_B": 2724,
+          "cross_causal_pairs_AB": 0
+        },
+        "g_0.12": {
+          "N_A": 103,
+          "N_B": 97,
+          "causal_pairs_A": 2229,
+          "causal_pairs_B": 2250,
+          "cross_causal_pairs_AB": 0
+        }
+      }
+    },
+    {
+      "filename": "paired_N2400_rep014.csv",
+      "tier": "core",
+      "committed_in_repo": false,
+      "N": 2400,
+      "rep": 14,
+      "bytes": 91332,
+      "sha256": "3c1be1b019f3041ffc97c37764cc9f3ca5c7e7e80f370817a9e8a674db1ed186",
+      "geometry": {
+        "g_0.08": {
+          "N_A": 126,
+          "N_B": 103,
+          "causal_pairs_A": 3938,
+          "causal_pairs_B": 2764,
+          "cross_causal_pairs_AB": 0
+        },
+        "g_0.12": {
+          "N_A": 114,
+          "N_B": 109,
+          "causal_pairs_A": 3079,
+          "causal_pairs_B": 2869,
+          "cross_causal_pairs_AB": 0
+        }
+      }
+    },
+    {
+      "filename": "paired_N2400_rep015.csv",
+      "tier": "core",
+      "committed_in_repo": false,
+      "N": 2400,
+      "rep": 15,
+      "bytes": 91330,
+      "sha256": "3edffb30bcd2d71aa0a010b6f200abc1f692f9cfb91ad874bd416bffed2c26d4",
+      "geometry": {
+        "g_0.08": {
+          "N_A": 109,
+          "N_B": 116,
+          "causal_pairs_A": 2611,
+          "causal_pairs_B": 3528,
+          "cross_causal_pairs_AB": 0
+        },
+        "g_0.12": {
+          "N_A": 113,
+          "N_B": 109,
+          "causal_pairs_A": 3054,
+          "causal_pairs_B": 2946,
+          "cross_causal_pairs_AB": 0
+        }
+      }
+    },
+    {
+      "filename": "paired_N2400_rep016.csv",
+      "tier": "core",
+      "committed_in_repo": false,
+      "N": 2400,
+      "rep": 16,
+      "bytes": 91351,
+      "sha256": "94e8fda71145e0e874e4c724ae801ec9c4e8bc274a6e36a38bf5519a6563efe4",
+      "geometry": {
+        "g_0.08": {
+          "N_A": 116,
+          "N_B": 96,
+          "causal_pairs_A": 3378,
+          "causal_pairs_B": 2472,
+          "cross_causal_pairs_AB": 0
+        },
+        "g_0.12": {
+          "N_A": 125,
+          "N_B": 91,
+          "causal_pairs_A": 3514,
+          "causal_pairs_B": 2162,
+          "cross_causal_pairs_AB": 0
+        }
+      }
+    },
+    {
+      "filename": "paired_N2400_rep017.csv",
+      "tier": "core",
+      "committed_in_repo": false,
+      "N": 2400,
+      "rep": 17,
+      "bytes": 91284,
+      "sha256": "8e5ba7b96b370bea92dc193f9c92694bd10141d7649866b33aa0ab7d7fa8a4d1",
+      "geometry": {
+        "g_0.08": {
+          "N_A": 118,
+          "N_B": 105,
+          "causal_pairs_A": 3481,
+          "causal_pairs_B": 2871,
+          "cross_causal_pairs_AB": 0
+        },
+        "g_0.12": {
+          "N_A": 122,
+          "N_B": 101,
+          "causal_pairs_A": 3925,
+          "causal_pairs_B": 2639,
+          "cross_causal_pairs_AB": 0
+        }
+      }
+    },
+    {
+      "filename": "paired_N2400_rep018.csv",
+      "tier": "core",
+      "committed_in_repo": false,
+      "N": 2400,
+      "rep": 18,
+      "bytes": 91321,
+      "sha256": "a3f8c551c144ded366bba49b13781243b77003723911d25949961267483dabdf",
+      "geometry": {
+        "g_0.08": {
+          "N_A": 131,
+          "N_B": 90,
+          "causal_pairs_A": 4296,
+          "causal_pairs_B": 2122,
+          "cross_causal_pairs_AB": 0
+        },
+        "g_0.12": {
+          "N_A": 129,
+          "N_B": 90,
+          "causal_pairs_A": 4458,
+          "causal_pairs_B": 1948,
+          "cross_causal_pairs_AB": 0
+        }
+      }
+    },
+    {
+      "filename": "paired_N2400_rep019.csv",
+      "tier": "core",
+      "committed_in_repo": false,
+      "N": 2400,
+      "rep": 19,
+      "bytes": 91391,
+      "sha256": "d8bc1d4b2eb1c1caa8129d1f9d25cb54f1533218c373249cfd45de8dd1506039",
+      "geometry": {
+        "g_0.08": {
+          "N_A": 109,
+          "N_B": 100,
+          "causal_pairs_A": 2443,
+          "causal_pairs_B": 2562,
+          "cross_causal_pairs_AB": 0
+        },
+        "g_0.12": {
+          "N_A": 107,
+          "N_B": 107,
+          "causal_pairs_A": 2496,
+          "causal_pairs_B": 2973,
+          "cross_causal_pairs_AB": 0
+        }
+      }
+    },
+    {
+      "filename": "paired_N3200_rep000.csv",
+      "tier": "high_n",
+      "committed_in_repo": true,
+      "N": 3200,
+      "rep": 0,
+      "bytes": 122119,
+      "sha256": "5ec749c82e65080ce6b448579e887f19f427a33793ae089696fff0084e5a528b",
+      "geometry": {
+        "g_0.08": {
+          "N_A": 123,
+          "N_B": 149,
+          "causal_pairs_A": 3802,
+          "causal_pairs_B": 5708,
+          "cross_causal_pairs_AB": 0
+        },
+        "g_0.12": {
+          "N_A": 129,
+          "N_B": 157,
+          "causal_pairs_A": 4074,
+          "causal_pairs_B": 6672,
+          "cross_causal_pairs_AB": 0
+        }
+      }
+    },
+    {
+      "filename": "paired_N3200_rep001.csv",
+      "tier": "high_n",
+      "committed_in_repo": false,
+      "N": 3200,
+      "rep": 1,
+      "bytes": 122128,
+      "sha256": "584cd2e0cf4104030867eff8a7642a81fcfbd355bd765c01e03bb4597f1b4e98",
+      "geometry": {
+        "g_0.08": {
+          "N_A": 144,
+          "N_B": 133,
+          "causal_pairs_A": 5090,
+          "causal_pairs_B": 4192,
+          "cross_causal_pairs_AB": 0
+        },
+        "g_0.12": {
+          "N_A": 141,
+          "N_B": 131,
+          "causal_pairs_A": 4664,
+          "causal_pairs_B": 4211,
+          "cross_causal_pairs_AB": 0
+        }
+      }
+    },
+    {
+      "filename": "paired_N3200_rep002.csv",
+      "tier": "high_n",
+      "committed_in_repo": false,
+      "N": 3200,
+      "rep": 2,
+      "bytes": 122107,
+      "sha256": "5a6062b5465d02fb9be020b86e5d3490d739425e3d5ba09f9ac87214b4b358db",
+      "geometry": {
+        "g_0.08": {
+          "N_A": 156,
+          "N_B": 147,
+          "causal_pairs_A": 5721,
+          "causal_pairs_B": 4875,
+          "cross_causal_pairs_AB": 0
+        },
+        "g_0.12": {
+          "N_A": 141,
+          "N_B": 144,
+          "causal_pairs_A": 4794,
+          "causal_pairs_B": 4905,
+          "cross_causal_pairs_AB": 0
+        }
+      }
+    },
+    {
+      "filename": "paired_N3200_rep003.csv",
+      "tier": "high_n",
+      "committed_in_repo": false,
+      "N": 3200,
+      "rep": 3,
+      "bytes": 122129,
+      "sha256": "05191c2d6a88359a37b2c5fcbf92f00e95d3de7f5b5d33bec435114e02264c86",
+      "geometry": {
+        "g_0.08": {
+          "N_A": 141,
+          "N_B": 153,
+          "causal_pairs_A": 4566,
+          "causal_pairs_B": 5728,
+          "cross_causal_pairs_AB": 0
+        },
+        "g_0.12": {
+          "N_A": 153,
+          "N_B": 149,
+          "causal_pairs_A": 5413,
+          "causal_pairs_B": 5445,
+          "cross_causal_pairs_AB": 0
+        }
+      }
+    },
+    {
+      "filename": "paired_N3200_rep004.csv",
+      "tier": "high_n",
+      "committed_in_repo": false,
+      "N": 3200,
+      "rep": 4,
+      "bytes": 122086,
+      "sha256": "c5b775bf56ed94fe1e411065cf00ad8f9dca5f3fb24ab433a3339cdd0af5458c",
+      "geometry": {
+        "g_0.08": {
+          "N_A": 163,
+          "N_B": 142,
+          "causal_pairs_A": 6084,
+          "causal_pairs_B": 5174,
+          "cross_causal_pairs_AB": 0
+        },
+        "g_0.12": {
+          "N_A": 163,
+          "N_B": 139,
+          "causal_pairs_A": 6172,
+          "causal_pairs_B": 4754,
+          "cross_causal_pairs_AB": 0
+        }
+      }
+    },
+    {
+      "filename": "paired_N3200_rep005.csv",
+      "tier": "high_n",
+      "committed_in_repo": false,
+      "N": 3200,
+      "rep": 5,
+      "bytes": 122069,
+      "sha256": "198135a95251561bca7aa1f3687b9028d79e6f08b81652fd01b6428e0b615bbf",
+      "geometry": {
+        "g_0.08": {
+          "N_A": 140,
+          "N_B": 152,
+          "causal_pairs_A": 4731,
+          "causal_pairs_B": 6136,
+          "cross_causal_pairs_AB": 0
+        },
+        "g_0.12": {
+          "N_A": 137,
+          "N_B": 146,
+          "causal_pairs_A": 4923,
+          "causal_pairs_B": 5571,
+          "cross_causal_pairs_AB": 0
+        }
+      }
+    },
+    {
+      "filename": "paired_N3200_rep006.csv",
+      "tier": "high_n",
+      "committed_in_repo": false,
+      "N": 3200,
+      "rep": 6,
+      "bytes": 122135,
+      "sha256": "e54f160e75934c72e7818ed0f0cd14381189271c0a6571bd87c0501b8c8551fc",
+      "geometry": {
+        "g_0.08": {
+          "N_A": 149,
+          "N_B": 141,
+          "causal_pairs_A": 5390,
+          "causal_pairs_B": 4791,
+          "cross_causal_pairs_AB": 0
+        },
+        "g_0.12": {
+          "N_A": 153,
+          "N_B": 148,
+          "causal_pairs_A": 5705,
+          "causal_pairs_B": 5389,
+          "cross_causal_pairs_AB": 0
+        }
+      }
+    },
+    {
+      "filename": "paired_N3200_rep007.csv",
+      "tier": "high_n",
+      "committed_in_repo": false,
+      "N": 3200,
+      "rep": 7,
+      "bytes": 122179,
+      "sha256": "c2bc63eb41f857dcce2974ea9752037473b964a00b05cea207ca6006c7635b45",
+      "geometry": {
+        "g_0.08": {
+          "N_A": 154,
+          "N_B": 134,
+          "causal_pairs_A": 6295,
+          "causal_pairs_B": 4703,
+          "cross_causal_pairs_AB": 0
+        },
+        "g_0.12": {
+          "N_A": 140,
+          "N_B": 132,
+          "causal_pairs_A": 5241,
+          "causal_pairs_B": 4358,
+          "cross_causal_pairs_AB": 0
+        }
+      }
+    },
+    {
+      "filename": "paired_N3200_rep008.csv",
+      "tier": "high_n",
+      "committed_in_repo": false,
+      "N": 3200,
+      "rep": 8,
+      "bytes": 122096,
+      "sha256": "7bbb1bde15413056cf6fe71a3ba0e96e5c48313a1a5b054f38e1d61c3139f3a4",
+      "geometry": {
+        "g_0.08": {
+          "N_A": 138,
+          "N_B": 129,
+          "causal_pairs_A": 5165,
+          "causal_pairs_B": 4255,
+          "cross_causal_pairs_AB": 0
+        },
+        "g_0.12": {
+          "N_A": 144,
+          "N_B": 131,
+          "causal_pairs_A": 4975,
+          "causal_pairs_B": 4204,
+          "cross_causal_pairs_AB": 0
+        }
+      }
+    },
+    {
+      "filename": "paired_N3200_rep009.csv",
+      "tier": "high_n",
+      "committed_in_repo": false,
+      "N": 3200,
+      "rep": 9,
+      "bytes": 122167,
+      "sha256": "600c7a4b5b4c5f7e024350f0827d552bbaa21ad9c27c3f818f8ffed57749cbfc",
+      "geometry": {
+        "g_0.08": {
+          "N_A": 159,
+          "N_B": 136,
+          "causal_pairs_A": 6824,
+          "causal_pairs_B": 4385,
+          "cross_causal_pairs_AB": 0
+        },
+        "g_0.12": {
+          "N_A": 154,
+          "N_B": 130,
+          "causal_pairs_A": 6436,
+          "causal_pairs_B": 4241,
+          "cross_causal_pairs_AB": 0
+        }
+      }
+    },
+    {
+      "filename": "paired_N3200_rep010.csv",
+      "tier": "high_n",
+      "committed_in_repo": false,
+      "N": 3200,
+      "rep": 10,
+      "bytes": 122141,
+      "sha256": "e47846e99c9a85ae8031e2176090721be10fea6e22660ba795f20865ab93a685",
+      "geometry": {
+        "g_0.08": {
+          "N_A": 137,
+          "N_B": 127,
+          "causal_pairs_A": 4770,
+          "causal_pairs_B": 3957,
+          "cross_causal_pairs_AB": 0
+        },
+        "g_0.12": {
+          "N_A": 142,
+          "N_B": 124,
+          "causal_pairs_A": 5227,
+          "causal_pairs_B": 4132,
+          "cross_causal_pairs_AB": 0
+        }
+      }
+    },
+    {
+      "filename": "paired_N3200_rep011.csv",
+      "tier": "high_n",
+      "committed_in_repo": false,
+      "N": 3200,
+      "rep": 11,
+      "bytes": 122128,
+      "sha256": "06e4d8da7344e538b1799417c266077d7dbe55b565af363bd57a586d2e2c6347",
+      "geometry": {
+        "g_0.08": {
+          "N_A": 131,
+          "N_B": 168,
+          "causal_pairs_A": 4338,
+          "causal_pairs_B": 6388,
+          "cross_causal_pairs_AB": 0
+        },
+        "g_0.12": {
+          "N_A": 138,
+          "N_B": 171,
+          "causal_pairs_A": 4494,
+          "causal_pairs_B": 7064,
+          "cross_causal_pairs_AB": 0
+        }
+      }
+    },
+    {
+      "filename": "paired_N3200_rep012.csv",
+      "tier": "high_n",
+      "committed_in_repo": false,
+      "N": 3200,
+      "rep": 12,
+      "bytes": 122146,
+      "sha256": "da1ae3956d33664112c452a08597ccb111b08f09fdab9b1335c3141ee1bb04ac",
+      "geometry": {
+        "g_0.08": {
+          "N_A": 133,
+          "N_B": 171,
+          "causal_pairs_A": 4456,
+          "causal_pairs_B": 7571,
+          "cross_causal_pairs_AB": 0
+        },
+        "g_0.12": {
+          "N_A": 141,
+          "N_B": 167,
+          "causal_pairs_A": 4589,
+          "causal_pairs_B": 7112,
+          "cross_causal_pairs_AB": 0
+        }
+      }
+    },
+    {
+      "filename": "paired_N3200_rep013.csv",
+      "tier": "high_n",
+      "committed_in_repo": false,
+      "N": 3200,
+      "rep": 13,
+      "bytes": 122074,
+      "sha256": "e7d745a1a61585d474b64a3999c051984aeab6d5e3bf9aa62162662cb22443a0",
+      "geometry": {
+        "g_0.08": {
+          "N_A": 157,
+          "N_B": 112,
+          "causal_pairs_A": 6013,
+          "causal_pairs_B": 2907,
+          "cross_causal_pairs_AB": 0
+        },
+        "g_0.12": {
+          "N_A": 154,
+          "N_B": 116,
+          "causal_pairs_A": 5557,
+          "causal_pairs_B": 3254,
+          "cross_causal_pairs_AB": 0
+        }
+      }
+    },
+    {
+      "filename": "paired_N3200_rep014.csv",
+      "tier": "high_n",
+      "committed_in_repo": false,
+      "N": 3200,
+      "rep": 14,
+      "bytes": 122095,
+      "sha256": "c9021c62a564929060835833b9bf8719ca4a7f699be4964c6a77eb00c8b9f9e8",
+      "geometry": {
+        "g_0.08": {
+          "N_A": 137,
+          "N_B": 125,
+          "causal_pairs_A": 4320,
+          "causal_pairs_B": 3798,
+          "cross_causal_pairs_AB": 0
+        },
+        "g_0.12": {
+          "N_A": 138,
+          "N_B": 120,
+          "causal_pairs_A": 4492,
+          "causal_pairs_B": 3772,
+          "cross_causal_pairs_AB": 0
+        }
+      }
+    },
+    {
+      "filename": "paired_N3200_rep015.csv",
+      "tier": "high_n",
+      "committed_in_repo": false,
+      "N": 3200,
+      "rep": 15,
+      "bytes": 122102,
+      "sha256": "25fcbb89e7d7b347e969b03e943b083975c54b527fe230623b6d97ddbde2c413",
+      "geometry": {
+        "g_0.08": {
+          "N_A": 157,
+          "N_B": 150,
+          "causal_pairs_A": 5698,
+          "causal_pairs_B": 5410,
+          "cross_causal_pairs_AB": 0
+        },
+        "g_0.12": {
+          "N_A": 164,
+          "N_B": 151,
+          "causal_pairs_A": 5877,
+          "causal_pairs_B": 5772,
+          "cross_causal_pairs_AB": 0
+        }
+      }
+    },
+    {
+      "filename": "paired_N4000_rep000.csv",
+      "tier": "high_n",
+      "committed_in_repo": true,
+      "N": 4000,
+      "rep": 0,
+      "bytes": 152903,
+      "sha256": "dd22975aa7a533a90ba154e43b401472e8cdd0681fe40e7789391cce06b84eca",
+      "geometry": {
+        "g_0.08": {
+          "N_A": 168,
+          "N_B": 183,
+          "causal_pairs_A": 7025,
+          "causal_pairs_B": 8477,
+          "cross_causal_pairs_AB": 0
+        },
+        "g_0.12": {
+          "N_A": 183,
+          "N_B": 181,
+          "causal_pairs_A": 8585,
+          "causal_pairs_B": 7917,
+          "cross_causal_pairs_AB": 0
+        }
+      }
+    },
+    {
+      "filename": "paired_N4000_rep001.csv",
+      "tier": "high_n",
+      "committed_in_repo": false,
+      "N": 4000,
+      "rep": 1,
+      "bytes": 152903,
+      "sha256": "5f3ec6d8f1296bb6b4a0260af1dfd4623862273186fb50e025e2ed72f28d9c9f",
+      "geometry": {
+        "g_0.08": {
+          "N_A": 190,
+          "N_B": 201,
+          "causal_pairs_A": 8532,
+          "causal_pairs_B": 10088,
+          "cross_causal_pairs_AB": 0
+        },
+        "g_0.12": {
+          "N_A": 194,
+          "N_B": 200,
+          "causal_pairs_A": 8890,
+          "causal_pairs_B": 10075,
+          "cross_causal_pairs_AB": 0
+        }
+      }
+    },
+    {
+      "filename": "paired_N4000_rep002.csv",
+      "tier": "high_n",
+      "committed_in_repo": false,
+      "N": 4000,
+      "rep": 2,
+      "bytes": 152908,
+      "sha256": "2bd172465d0c35bc234d8aa44c3cdcc9372ccd736e48e7c84b22ae20c7aa51ea",
+      "geometry": {
+        "g_0.08": {
+          "N_A": 206,
+          "N_B": 181,
+          "causal_pairs_A": 10807,
+          "causal_pairs_B": 7442,
+          "cross_causal_pairs_AB": 0
+        },
+        "g_0.12": {
+          "N_A": 200,
+          "N_B": 172,
+          "causal_pairs_A": 10008,
+          "causal_pairs_B": 7113,
+          "cross_causal_pairs_AB": 0
+        }
+      }
+    },
+    {
+      "filename": "paired_N4000_rep003.csv",
+      "tier": "high_n",
+      "committed_in_repo": false,
+      "N": 4000,
+      "rep": 3,
+      "bytes": 152851,
+      "sha256": "b01f9433545d5ce5db7d6e3b83ce856a238a2c849834ba000fa8e0603ef3bf1d",
+      "geometry": {
+        "g_0.08": {
+          "N_A": 176,
+          "N_B": 176,
+          "causal_pairs_A": 7638,
+          "causal_pairs_B": 7141,
+          "cross_causal_pairs_AB": 0
+        },
+        "g_0.12": {
+          "N_A": 169,
+          "N_B": 169,
+          "causal_pairs_A": 6734,
+          "causal_pairs_B": 6949,
+          "cross_causal_pairs_AB": 0
+        }
+      }
+    },
+    {
+      "filename": "paired_N4000_rep004.csv",
+      "tier": "high_n",
+      "committed_in_repo": false,
+      "N": 4000,
+      "rep": 4,
+      "bytes": 152884,
+      "sha256": "5f81a06858a4319715f3d8e5dfbbb3fdffd5a5c093ccdc997113c43cf7f2fec8",
+      "geometry": {
+        "g_0.08": {
+          "N_A": 178,
+          "N_B": 164,
+          "causal_pairs_A": 7707,
+          "causal_pairs_B": 6489,
+          "cross_causal_pairs_AB": 0
+        },
+        "g_0.12": {
+          "N_A": 176,
+          "N_B": 162,
+          "causal_pairs_A": 7835,
+          "causal_pairs_B": 6075,
+          "cross_causal_pairs_AB": 0
+        }
+      }
+    },
+    {
+      "filename": "paired_N4000_rep005.csv",
+      "tier": "high_n",
+      "committed_in_repo": false,
+      "N": 4000,
+      "rep": 5,
+      "bytes": 152880,
+      "sha256": "a696b6f841bdc9f05ed42d989e7287ddc207abc1c2628f61dfe52beb9bee397d",
+      "geometry": {
+        "g_0.08": {
+          "N_A": 178,
+          "N_B": 158,
+          "causal_pairs_A": 7452,
+          "causal_pairs_B": 5560,
+          "cross_causal_pairs_AB": 0
+        },
+        "g_0.12": {
+          "N_A": 180,
+          "N_B": 175,
+          "causal_pairs_A": 8155,
+          "causal_pairs_B": 7112,
+          "cross_causal_pairs_AB": 0
+        }
+      }
+    },
+    {
+      "filename": "paired_N4000_rep006.csv",
+      "tier": "high_n",
+      "committed_in_repo": false,
+      "N": 4000,
+      "rep": 6,
+      "bytes": 152934,
+      "sha256": "ae79a38ec0b253011f7edefaaca79a6e4b3e0c5db8c1aca6c379cf0bcc209e74",
+      "geometry": {
+        "g_0.08": {
+          "N_A": 201,
+          "N_B": 173,
+          "causal_pairs_A": 10454,
+          "causal_pairs_B": 7838,
+          "cross_causal_pairs_AB": 0
+        },
+        "g_0.12": {
+          "N_A": 195,
+          "N_B": 167,
+          "causal_pairs_A": 9479,
+          "causal_pairs_B": 6937,
+          "cross_causal_pairs_AB": 0
+        }
+      }
+    },
+    {
+      "filename": "paired_N4000_rep007.csv",
+      "tier": "high_n",
+      "committed_in_repo": false,
+      "N": 4000,
+      "rep": 7,
+      "bytes": 152916,
+      "sha256": "2447af0ef03d7c8cc891d7e9e58cccb1782e9d46ad1d8a8dcd6a0b90757bfb7a",
+      "geometry": {
+        "g_0.08": {
+          "N_A": 185,
+          "N_B": 179,
+          "causal_pairs_A": 8191,
+          "causal_pairs_B": 7587,
+          "cross_causal_pairs_AB": 0
+        },
+        "g_0.12": {
+          "N_A": 172,
+          "N_B": 186,
+          "causal_pairs_A": 6942,
+          "causal_pairs_B": 8429,
+          "cross_causal_pairs_AB": 0
+        }
+      }
+    },
+    {
+      "filename": "paired_N4000_rep008.csv",
+      "tier": "high_n",
+      "committed_in_repo": false,
+      "N": 4000,
+      "rep": 8,
+      "bytes": 152907,
+      "sha256": "4b6554dc4278757af02d7a40d963edf03cef5a3d10224e0a23df9eb15c783078",
+      "geometry": {
+        "g_0.08": {
+          "N_A": 160,
+          "N_B": 175,
+          "causal_pairs_A": 6631,
+          "causal_pairs_B": 7503,
+          "cross_causal_pairs_AB": 0
+        },
+        "g_0.12": {
+          "N_A": 162,
+          "N_B": 179,
+          "causal_pairs_A": 6969,
+          "causal_pairs_B": 8007,
+          "cross_causal_pairs_AB": 0
+        }
+      }
+    },
+    {
+      "filename": "paired_N4000_rep009.csv",
+      "tier": "high_n",
+      "committed_in_repo": false,
+      "N": 4000,
+      "rep": 9,
+      "bytes": 152856,
+      "sha256": "3743476f18fd19c5c1d976cd9a96ba19fd835bffde7a9e0d4d04d01eb82a6187",
+      "geometry": {
+        "g_0.08": {
+          "N_A": 163,
+          "N_B": 166,
+          "causal_pairs_A": 6353,
+          "causal_pairs_B": 7204,
+          "cross_causal_pairs_AB": 0
+        },
+        "g_0.12": {
+          "N_A": 177,
+          "N_B": 169,
+          "causal_pairs_A": 7389,
+          "causal_pairs_B": 7185,
+          "cross_causal_pairs_AB": 0
+        }
+      }
+    },
+    {
+      "filename": "paired_N4000_rep010.csv",
+      "tier": "high_n",
+      "committed_in_repo": false,
+      "N": 4000,
+      "rep": 10,
+      "bytes": 152896,
+      "sha256": "5a810c4edd2b3073b6936521a5ebcb9a952d9117ff2e9a2836ccf27535031359",
+      "geometry": {
+        "g_0.08": {
+          "N_A": 182,
+          "N_B": 168,
+          "causal_pairs_A": 8121,
+          "causal_pairs_B": 6836,
+          "cross_causal_pairs_AB": 0
+        },
+        "g_0.12": {
+          "N_A": 182,
+          "N_B": 174,
+          "causal_pairs_A": 8409,
+          "causal_pairs_B": 7273,
+          "cross_causal_pairs_AB": 0
+        }
+      }
+    },
+    {
+      "filename": "paired_N4000_rep011.csv",
+      "tier": "high_n",
+      "committed_in_repo": false,
+      "N": 4000,
+      "rep": 11,
+      "bytes": 152965,
+      "sha256": "25716dad9fde83f0f75f6a10007016dde29eb65b38d01ab6c98d6a4dc199b63a",
+      "geometry": {
+        "g_0.08": {
+          "N_A": 186,
+          "N_B": 172,
+          "causal_pairs_A": 7717,
+          "causal_pairs_B": 6919,
+          "cross_causal_pairs_AB": 0
+        },
+        "g_0.12": {
+          "N_A": 187,
+          "N_B": 189,
+          "causal_pairs_A": 7811,
+          "causal_pairs_B": 8131,
+          "cross_causal_pairs_AB": 0
+        }
+      }
+    }
+  ]
+}

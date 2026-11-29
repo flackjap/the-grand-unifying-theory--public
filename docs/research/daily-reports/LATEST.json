@@ -1,0 +1,169 @@
+{
+  "schema": "gutlab-daily-manifest/1",
+  "run_id": "lab-20261129-1654-44c7",
+  "date": "2026-11-29",
+  "timezone": "Europe/Belgrade",
+  "status": "READY",
+  "ready_for_review": true,
+  "narrative": "deterministic",
+  "report_path": "docs/research/daily-reports/2026-11-29-lab-20261129-1654-44c7.md",
+  "report_ref": "a3298ab45fb6f07880f2249bf2ca95cc70c62525",
+  "branch": "main",
+  "owner_decisions_path": "docs/research/OWNER_DECISIONS.md",
+  "evidence": [
+    {
+      "path": "research/track-b/B6-derived-vs-assumed/AUDIT.md",
+      "ref": "01e9e4f933a673cad8bfb73a22266bcd911efd10",
+      "task_id": "t1129-cd4330",
+      "branch": "lab/t1129-cd4330",
+      "pr": "https://github.com/flackjap/the-grand-unifying-theory/pull/21",
+      "review": "same-provider fresh session"
+    },
+    {
+      "path": "research/track-b/B6-derived-vs-assumed/CLAIMS_TABLE.csv",
+      "ref": "01e9e4f933a673cad8bfb73a22266bcd911efd10",
+      "task_id": "t1129-cd4330",
+      "branch": "lab/t1129-cd4330",
+      "pr": "https://github.com/flackjap/the-grand-unifying-theory/pull/21",
+      "review": "same-provider fresh session"
+    },
+    {
+      "path": "research/track-b/B6-derived-vs-assumed/NUMERICAL_CHECKS.md",
+      "ref": "01e9e4f933a673cad8bfb73a22266bcd911efd10",
+      "task_id": "t1129-cd4330",
+      "branch": "lab/t1129-cd4330",
+      "pr": "https://github.com/flackjap/the-grand-unifying-theory/pull/21",
+      "review": "same-provider fresh session"
+    },
+    {
+      "path": "research/track-b/B6-derived-vs-assumed/REFERENCES.md",
+      "ref": "01e9e4f933a673cad8bfb73a22266bcd911efd10",
+      "task_id": "t1129-cd4330",
+      "branch": "lab/t1129-cd4330",
+      "pr": "https://github.com/flackjap/the-grand-unifying-theory/pull/21",
+      "review": "same-provider fresh session"
+    },
+    {
+      "path": "research/track-b/B6-derived-vs-assumed/make_claims_csv.py",
+      "ref": "01e9e4f933a673cad8bfb73a22266bcd911efd10",
+      "task_id": "t1129-cd4330",
+      "branch": "lab/t1129-cd4330",
+      "pr": "https://github.com/flackjap/the-grand-unifying-theory/pull/21",
+      "review": "same-provider fresh session"
+    },
+    {
+      "path": "research/track-b/B6-derived-vs-assumed/raw_outputs/c1.out.txt",
+      "ref": "01e9e4f933a673cad8bfb73a22266bcd911efd10",
+      "task_id": "t1129-cd4330",
+      "branch": "lab/t1129-cd4330",
+      "pr": "https://github.com/flackjap/the-grand-unifying-theory/pull/21",
+      "review": "same-provider fresh session"
+    },
+    {
+      "path": "research/track-b/B6-derived-vs-assumed/raw_outputs/c1.time.txt",
+      "ref": "01e9e4f933a673cad8bfb73a22266bcd911efd10",
+      "task_id": "t1129-cd4330",
+      "branch": "lab/t1129-cd4330",
+      "pr": "https://github.com/flackjap/the-grand-unifying-theory/pull/21",
+      "review": "same-provider fresh session"
+    },
+    {
+      "path": "research/track-b/B6-derived-vs-assumed/raw_outputs/c2.out.txt",
+      "ref": "01e9e4f933a673cad8bfb73a22266bcd911efd10",
+      "task_id": "t1129-cd4330",
+      "branch": "lab/t1129-cd4330",
+      "pr": "https://github.com/flackjap/the-grand-unifying-theory/pull/21",
+      "review": "same-provider fresh session"
+    },
+    {
+      "path": "research/track-b/B6-derived-vs-assumed/raw_outputs/c2.time.txt",
+      "ref": "01e9e4f933a673cad8bfb73a22266bcd911efd10",
+      "task_id": "t1129-cd4330",
+      "branch": "lab/t1129-cd4330",
+      "pr": "https://github.com/flackjap/the-grand-unifying-theory/pull/21",
+      "review": "same-provider fresh session"
+    },
+    {
+      "path": "research/track-b/B6-derived-vs-assumed/raw_outputs/e7_radial.out.txt",
+      "ref": "01e9e4f933a673cad8bfb73a22266bcd911efd10",
+      "task_id": "t1129-cd4330",
+      "branch": "lab/t1129-cd4330",
+      "pr": "https://github.com/flackjap/the-grand-unifying-theory/pull/21",
+      "review": "same-provider fresh session"
+    },
+    {
+      "path": "research/track-b/B6-derived-vs-assumed/raw_outputs/e7_radial.time.txt",
+      "ref": "01e9e4f933a673cad8bfb73a22266bcd911efd10",
+      "task_id": "t1129-cd4330",
+      "branch": "lab/t1129-cd4330",
+      "pr": "https://github.com/flackjap/the-grand-unifying-theory/pull/21",
+      "review": "same-provider fresh session"
+    },
+    {
+      "path": "research/track-b/B6-derived-vs-assumed/raw_outputs/e7_two_body.out.txt",
+      "ref": "01e9e4f933a673cad8bfb73a22266bcd911efd10",
+      "task_id": "t1129-cd4330",
+      "branch": "lab/t1129-cd4330",
+      "pr": "https://github.com/flackjap/the-grand-unifying-theory/pull/21",
+      "review": "same-provider fresh session"
+    },
+    {
+      "path": "research/track-b/B6-derived-vs-assumed/raw_outputs/e7_two_body.time.txt",
+      "ref": "01e9e4f933a673cad8bfb73a22266bcd911efd10",
+      "task_id": "t1129-cd4330",
+      "branch": "lab/t1129-cd4330",
+      "pr": "https://github.com/flackjap/the-grand-unifying-theory/pull/21",
+      "review": "same-provider fresh session"
+    },
+    {
+      "path": "research/track-b/B6-derived-vs-assumed/raw_outputs/tail_correction.out.txt",
+      "ref": "01e9e4f933a673cad8bfb73a22266bcd911efd10",
+      "task_id": "t1129-cd4330",
+      "branch": "lab/t1129-cd4330",
+      "pr": "https://github.com/flackjap/the-grand-unifying-theory/pull/21",
+      "review": "same-provider fresh session"
+    },
+    {
+      "path": "research/track-b/B6-derived-vs-assumed/tail_correction.py",
+      "ref": "01e9e4f933a673cad8bfb73a22266bcd911efd10",
+      "task_id": "t1129-cd4330",
+      "branch": "lab/t1129-cd4330",
+      "pr": "https://github.com/flackjap/the-grand-unifying-theory/pull/21",
+      "review": "same-provider fresh session"
+    }
+  ],
+  "pending_not_ready": [
+    {
+      "task_id": "t1129-875b0f",
+      "title": "B1: Reproduce A-B TEST 1/TEST 2 (M-FLS radial soliton) with convergence controls",
+      "status": "DEFERRED",
+      "step": "PLANNED",
+      "why_not_evidence": "not committed"
+    },
+    {
+      "task_id": "t1129-50ab88",
+      "title": "B6: Derived-vs-assumed interactions audit for Phases A–B, C1, C2 (M-FLS solitons, effective metric, gravitomagnetism)",
+      "status": "REJECTED",
+      "step": "PLANNED",
+      "why_not_evidence": "not committed"
+    },
+    {
+      "task_id": "t1129-d71986",
+      "title": "B2: Independent dense-branch check of E/Q and dQ/dω criteria for the M-FLS radial soliton family",
+      "status": "DEFERRED",
+      "step": "AUTHORED",
+      "why_not_evidence": "not committed"
+    },
+    {
+      "task_id": "t1129-f80d09",
+      "title": "C1a: Derivation audit, counterexample search and literature positioning of the M-FLS virial identity 4πC/E = 1 (M_g = M_i)",
+      "status": "DEFERRED",
+      "step": "AUTHORED",
+      "why_not_evidence": "not committed"
+    }
+  ],
+  "expected_guidance_path": "docs/research/steering/2026-11-29-lab-20261129-1654-44c7.md",
+  "policy_sha256": "23d69301660e333f870cc4c61f6df272551db7f2fd2da2f7624c5d64e5b1ef7c",
+  "generated_at": "2026-11-29T16:54:54+01:00",
+  "notes": "Read only the paths listed here at the given refs. This manifest grants no access to protected submissions. Items under pending_not_ready are not ready for scientific review."
+}

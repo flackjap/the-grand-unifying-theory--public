@@ -1,0 +1,4 @@
+real 46.91
+user 42.45
+sys 0.37
+exit 0

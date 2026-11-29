@@ -1,0 +1,33 @@
+TEST 3A (Lrho=64, h=0.25, Lr_eff=63.75)
+   R    F_rep      tail      tail/F_rep   F_raw     F_rep/F_N  F_raw/F_N
+    12   -0.22927   -0.00621     2.71%     -0.22306    0.6451     0.6277
+    16   -0.21264   -0.00615     2.89%     -0.20649    1.0637     1.0330
+    20   -0.13291   -0.00607     4.57%     -0.12684    1.0389     0.9914
+    24   -0.08947   -0.00598     6.68%     -0.08349    1.0070     0.9398
+    30   -0.05703   -0.00581    10.19%     -0.05122    1.0030     0.9008
+    36   -0.03985   -0.00562    14.09%     -0.03423    1.0092     0.8670
+    44   -0.02698   -0.00533    19.74%     -0.02165    1.0207     0.8192
+Power-law fit R in [24,44]: reported |F| = 47.74 R^-1.9773 ; on-grid part only |F_raw| = 98.63 R^-2.2246 ; Newton 51.17 R^-2
+
+TEST 3B (R = 30)
+  Lrho=40 h=0.25 Lr_eff=39.75 | F/F_N reported 1.0254 | tail/F_N = +0.2338 | on-grid F_raw/F_N = 0.7916
+  Lrho=52 h=0.25 Lr_eff=51.75 | F/F_N reported 1.0092 | tail/F_N = +0.1490 | on-grid F_raw/F_N = 0.8602
+  Lrho=64 h=0.25 Lr_eff=63.75 | F/F_N reported 1.0030 | tail/F_N = +0.1022 | on-grid F_raw/F_N = 0.9008
+  Lrho=52 h=0.16 Lr_eff=51.84 | F/F_N reported 1.0091 | tail/F_N = +0.1485 | on-grid F_raw/F_N = 0.8606
+
+CONTROL (exact two-monopole sigma on z=0, same truncation Lr)
+  full-plane monopole force / F_N at R=30: 0.999995  [(4 pi C/E)^2 = 0.999995]
+   R    F_mono_grid   F_raw(obs)   F_raw/F_mono_grid   F_mono_grid/F_N
+    12    -0.34916     -0.22306        0.6388             0.9825
+    16    -0.19375     -0.20649        1.0658             0.9692
+    20    -0.12186     -0.12684        1.0408             0.9525
+    24    -0.08287     -0.08349        1.0076             0.9327
+    30    -0.05105     -0.05122        1.0033             0.8978
+    36    -0.03387     -0.03423        1.0107             0.8578
+    44    -0.02111     -0.02165        1.0259             0.7985
+Power-law fit R in [24,44]: exact-monopole truncated on-grid |F| = 108.27 R^-2.2548 ; observed on-grid R^-2.2246
+TEST 3B control at R = 30:
+  Lrho=40 h=0.25 | monopole on-grid/F_N = 0.7662 | observed on-grid/F_N = 0.7916 | obs/mono = 1.0332
+  Lrho=52 h=0.25 | monopole on-grid/F_N = 0.8510 | observed on-grid/F_N = 0.8602 | obs/mono = 1.0108
+  Lrho=64 h=0.25 | monopole on-grid/F_N = 0.8978 | observed on-grid/F_N = 0.9008 | obs/mono = 1.0033
+  Lrho=52 h=0.16 | monopole on-grid/F_N = 0.8515 | observed on-grid/F_N = 0.8606 | obs/mono = 1.0107
