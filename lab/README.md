@@ -13,7 +13,8 @@ launchd (daily, only if activated) ──► labctl daily ──► Lab.run()  [
      │ plan: Claude coordinator ─► validate vs policy ─► author (Claude|Codex|AGY) ─► patch + path/secret checks
      │   ─► independent reviewer (fresh session; cross-provider when required) ─► revise ≤3 ─► integrate:
      │   branch in protected-free clone ─► make verify/replay-check/stage0-verify on exact head (sandboxed) ─► PR
-     │   ─► [delegated merge gate, inactive] ─► Beads sync ─► next iteration ─► end-of-day report
+     │   ─► delegated merge gate (policy §4) ─► Beads sync ─► next iteration ─► end-of-day report
+     │   ─► publish report + LATEST.json to main ─► public snapshot (policy §5b)
      └───────────────────────────────────────────────────────────────────────────────────────────────────┘
 every agent call: sandbox-exec (Seatbelt) + per-call egress proxy + per-provider lab HOME + task workspace
 ```
@@ -45,9 +46,10 @@ cd lab
 ./labctl smoke claude|codex|antigravity   # a REAL agent tries to reach protected material; must fail
 ./labctl run --dry-run --iterations 2     # fake agents in the real sandbox; no quota, no PRs
 ./labctl run [--iterations N]        # attended run (requires approved policy)
-./labctl daily                       # what launchd calls: advisor-sync + run (to 16:00) + report + publish
+./labctl daily                       # what launchd calls: advisor-sync + run (to 16:00) + report + publish + public snapshot
 ./labctl advisor-sync                # import new GPT-6.2 guidance from main (screened)
 ./labctl publish-report [--llm]      # publish today's report, then LATEST.json, to main
+./labctl publish-public              # push a scan-gated, history-free snapshot of main to the public repo
 ./labctl decision list|add FILE.json # owner-decision register (OD-NNN)
 ./labctl decide OD-NNN --choice X    # OWNER: interactive, records an owner decision
 ./labctl pause | resume | stop       # idle at next checkpoint / continue / kill worker group and checkpoint
@@ -55,12 +57,25 @@ cd lab
 ./labctl steer FILE|- [--source gpt62]   # import GPT-6.2 / owner steering notes for the next cycle
 ./labctl report [--day D] [--llm] [--repo-dir DIR]
 ./labctl provider-reset NAME         # clear a parked provider after a fix (operator)
+./labctl requeue-verification TID   # operator: re-verify accepted work whose checks were killed (not failed)
 ./labctl approve-policy [PATH]       # OWNER: interactive, typed confirmation, records sha256
 ./labctl set-claude-token            # OWNER: store `claude setup-token` output in the keychain
 ./labctl login codex|antigravity     # OWNER: one-time sign-in of the lab identity
 ./labctl launchd install|uninstall   # refused unless authority.unattended_scheduling = true
-python3 -m unittest -v tests.test_lab    # 18 tests incl. stop/resume and crash recovery
+python3 -m unittest -v tests.test_lab    # 51 tests incl. stop/resume, crash recovery, advisor exchange, merges, public export, killed checks
 ```
+
+## Public snapshot
+
+After each daily report the runner publishes a snapshot of `main` to the public repository `flackjap/the-grand-unifying-theory--public` with [`tools/release/export_public.py`](../tools/release/export_public.py). This needs `authority.publish_public_snapshot` (policy v0.4, [§5b](policy/POLICY.md)).
+
+- **One-way and history-free.** Each public commit is a `git archive` of one private commit. No other branches, no old commit metadata, and no advisor steering files leave the private repository.
+- **Scan-gated.** Any secret-shaped string, unknown email address or the machine's configured personal email blocks the push.
+- **Never runnable.** Paths with a `.github` component (workflows, actions, CI) are never exported.
+- **Noreply identity.** Snapshot commits are authored and committed by the owner's GitHub noreply address, checked before each push. Pushes are fast-forward only. GitHub's "Block command line pushes that expose my email" setting is a server-side backstop.
+- **The public side is untrusted.** The exporter builds on public `main` only if every commit there is one of its own snapshots; anything else stops it for the owner to inspect. Git hooks are disabled in the public clone. The lab never reads public content, issues, PRs or comments, and nothing flows back. Issues, wiki and projects are disabled on the public repository; it contains no workflows, so Actions has nothing to run.
+
+The public clone lives at `~/gut-lab/public-clone`.
 
 ## Steering notes from GPT-6.2
 

@@ -8,6 +8,7 @@ import getpass
 import json
 import os
 import plistlib
+import re
 import shutil
 import signal
 import subprocess
@@ -93,6 +94,32 @@ def cmd_daily(a):
         sci, ok = make_report(lab, day, use_llm=not a.dry_run)
         if not a.dry_run:
             publish_day(lab.policy, cfg, lab.state, day, sci, ok)
+            publish_public(lab.policy, cfg, lab.state)
+
+
+def publish_public(pol, cfg, st) -> bool:
+    """History-free, scan-gated snapshot of main to the public repository (fast-forward only)."""
+    if not pol.authority("publish_public_snapshot"):
+        return False
+    url = cfg.get("public", {}).get("remote_url")
+    if not url:
+        return False
+    clone = paths.LAB_HOME / "public-clone"
+    if not (clone / ".git").exists():
+        subprocess.run(["git", "clone", "-q", url, str(clone)], check=True)
+    integ = workspace.ensure_integration_clone(pol)
+    tool = paths.LAB_SRC.parent / "tools" / "release" / "export_public.py"
+    r = subprocess.run([sys.executable, "-I", str(tool), "--private", str(integ), "--public", str(clone),
+                        "--mode", "push"], capture_output=True, text=True)
+    ok = r.returncode == 0
+    st.event("public_snapshot", None, None, ok=ok, detail=(r.stdout + r.stderr).strip()[-400:])
+    print(f"public snapshot: {'ok' if ok else 'FAILED'} {(r.stdout + r.stderr).strip()[-200:]}")
+    return ok
+
+
+def cmd_publish_public(a):
+    pol = load(require_approved=True)
+    return 0 if publish_public(pol, load_config(pol), State()) else 1
 
 
 def publish_day(pol, cfg, st, day: str, sci: str, reporter_ok: bool, run_id: str | None = None) -> dict:
@@ -381,6 +408,27 @@ def cmd_pin_home(a):
     print(f"{a.provider}: pinned {p.pin() or 'nothing (no config files present)'}")
 
 
+def cmd_requeue_verification(a):
+    """Operator: re-queue a task whose accepted work FAILED only because verification was cut off
+    (timeout/stall), so the runner re-verifies the exact same patch. Nothing else is changed."""
+    st = State()
+    t = st.task(a.task_id)
+    if not t:
+        sys.exit(f"unknown task {a.task_id}")
+    out = t.get("outcome") or ""
+    verdict = (t.get("review") or {}).get("verdict")
+    if t["status"] != "FAILED" or verdict != "accept" or "local verification failed on exact head" not in out:
+        sys.exit(f"refused: {a.task_id} is not an accepted task that failed verification ({t['status']}: {out[:120]})")
+    codes = [int(c) for c in re.findall(r"=(-?\d+)", out.split("exact head:", 1)[1])]
+    if not codes or not all(c in (0, -9, -15) for c in codes) or not any(c in (-9, -15) for c in codes):
+        sys.exit("refused: the recorded failure is not a killed check; a real failure must not be retried this way")
+    st.upsert_task(a.task_id, status="DEFERRED", step="INTEGRATING",
+                   outcome="re-queued by operator: verification had been killed, not failed")
+    st.event("task_requeued", None, a.task_id, reason="verification killed")
+    print(f"{a.task_id}: re-queued at INTEGRATING; the next run re-verifies the same patch")
+    return 0
+
+
 def cmd_provider_reset(a):
     State().set_provider(a.provider, "AVAILABLE", f"reset by operator {dt.datetime.now():%Y-%m-%d %H:%M}")
     print(f"{a.provider} -> AVAILABLE")
@@ -415,7 +463,9 @@ def cmd_launchd(a):
              "StandardErrorPath": str(paths.LOGS / "launchd.err.log"),
              "EnvironmentVariables": {"PATH": "/opt/homebrew/bin:/usr/bin:/bin:/usr/sbin:/sbin",
                                       "GUTLAB_HOME": str(paths.LAB_HOME)},
-             "ProcessType": "Background", "LowPriorityIO": True}
+             # Standard, not Background: macOS throttles Background jobs (and their children) to the
+             # efficiency cores with low-priority I/O, which made checks ~5x slower on 2026-11-30.
+             "ProcessType": "Standard"}
     LAUNCHD_PLIST.parent.mkdir(parents=True, exist_ok=True)
     LAUNCHD_PLIST.write_bytes(plistlib.dumps(plist))
     subprocess.run(["launchctl", "bootstrap", f"gui/{os.getuid()}", str(LAUNCHD_PLIST)], check=False)
@@ -443,6 +493,7 @@ def main(argv=None):
     p = sub.add_parser("publish-report", help="write and publish the daily report + LATEST.json to main")
     p.add_argument("--day"); p.add_argument("--llm", action="store_true"); p.set_defaults(f=cmd_publish_report)
     sub.add_parser("advisor-sync", help="import new advisor guidance from main").set_defaults(f=cmd_advisor_sync)
+    sub.add_parser("publish-public", help="push a scan-gated, history-free snapshot of main to the public repo").set_defaults(f=cmd_publish_public)
     p = sub.add_parser("decision"); p.add_argument("action", choices=["list", "add"]); p.add_argument("file", nargs="?")
     p.add_argument("--needs-policy-change", action="store_true"); p.set_defaults(f=cmd_decision)
     p = sub.add_parser("decide", help="owner: resolve an open decision (interactive)")
@@ -451,6 +502,8 @@ def main(argv=None):
     sub.add_parser("probe").set_defaults(f=cmd_probe)
     p = sub.add_parser("task-add"); p.add_argument("file"); p.set_defaults(f=cmd_task_add)
     p = sub.add_parser("pin-home"); p.add_argument("provider", choices=["claude", "codex", "antigravity"]); p.set_defaults(f=cmd_pin_home)
+    p = sub.add_parser("requeue-verification", help="operator: retry verification of accepted work whose checks were killed")
+    p.add_argument("task_id"); p.set_defaults(f=cmd_requeue_verification)
     p = sub.add_parser("provider-reset"); p.add_argument("provider"); p.set_defaults(f=cmd_provider_reset)
     p = sub.add_parser("smoke"); p.add_argument("provider", choices=["claude", "codex", "antigravity"]); p.set_defaults(f=cmd_smoke)
     p = sub.add_parser("launchd"); p.add_argument("action", choices=["install", "uninstall"]); p.set_defaults(f=cmd_launchd)

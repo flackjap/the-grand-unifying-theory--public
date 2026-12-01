@@ -8,6 +8,7 @@ import json
 import os
 import re
 import subprocess
+import sys
 import tarfile
 import io
 from pathlib import Path
@@ -18,6 +19,37 @@ from .workspace import git
 
 CHECK_SUMMARY = re.compile(r"(SUMMARY: .*|REPLAY REGRESSION CHECKS: \d+ passed, \d+ failed|BOUNDARY SELF-TEST SUMMARY: .*|"
                            r"VERIFIED OK .*?:|NEGATIVE CONTROL PASS \(optimize=\d\)|\[PASS\] --self-test-fail.*)")
+
+
+# Measured 2026-11-30 in the verification sandbox (OD-001): replay-check's silent `--check` step takes
+# 300 s at normal priority and 1124 s under launchd's Background throttling (taskpolicy -b); verify
+# and stage0-verify take <20 s either way. 3600 s is 12x / 3.2x headroom. The old 900 s stall rule
+# SIGTERMed the silent step (exit -15). No check is skipped or shortened.
+VERIFY_TIMEOUT_S = 3600
+
+
+class VerificationInterrupted(RuntimeError):
+    """A check was killed by the timeout: an infrastructure problem, not evidence against the work."""
+
+
+def pinned_python(cfg: dict) -> Path:
+    """The interpreter every `python3` in a verification resolves to.
+
+    `[verify] python` in config.toml, else the interpreter running the runner (launchd starts it
+    by full path, e.g. /opt/homebrew/opt/python@3.14/bin/python3.14). This keeps a Homebrew
+    upgrade of the unversioned `python3` from silently changing the toolchain of a verification."""
+    p = (cfg.get("verify") or {}).get("python") or sys.executable
+    return Path(p).expanduser()
+
+
+def _python_shim(dest: Path, py: Path) -> Path:
+    """A bin dir, first on PATH, whose python3/python are the pinned interpreter."""
+    d = dest / ".lab" / "pybin"
+    d.mkdir(parents=True, exist_ok=True)
+    for name in ("python3", "python"):
+        (d / name).unlink(missing_ok=True)
+        (d / name).symlink_to(py)
+    return d
 
 
 def verify_commit(sha: str, run_id: str, cfg: dict) -> dict:
@@ -31,22 +63,32 @@ def verify_commit(sha: str, run_id: str, cfg: dict) -> dict:
     with tarfile.open(fileobj=io.BytesIO(data)) as tf:
         tf.extractall(dest, filter="data")
     results, ok = [], True
-    env = sandbox.worker_env(dest / ".lab" / "home", dest, None, [])
+    py = pinned_python(cfg)
+    expected_py = subprocess.run([str(py), "--version"], capture_output=True, text=True).stdout.strip()
+    env = sandbox.worker_env(dest / ".lab" / "home", dest, None, [str(_python_shim(dest, py))])
     (dest / ".lab" / "home").mkdir(parents=True, exist_ok=True)
+    # The toolchain as the checks see it: same PATH, same sandbox.
+    probe = sandbox.run_sandboxed(["sh", "-c", "c++ --version | head -1; python3 --version"], cwd=dest, env=env,
+                                  sb_profile=sandbox.profile(dest, None, None),
+                                  log_dir=dest.parent / f"verify-{sha[:12]}-logs" / "toolchain", timeout_s=120, stall_s=120)
+    tool = [ln.strip() for ln in probe.stdout_path.read_text(errors="replace").splitlines() if ln.strip()]
+    if not expected_py or expected_py not in tool:
+        # Fail closed: never verify with an interpreter other than the pinned one.
+        return {"sha": sha, "ok": False, "toolchain": tool,
+                "results": [{"check": "pinned python", "exit_code": 1, "passed": False, "seconds": 0, "killed": False,
+                             "summary": [f"expected {expected_py or 'a working ' + str(py)}, sandbox has {tool}"]}]}
     for check in cfg_checks(cfg):
         log_dir = dest.parent / f"verify-{sha[:12]}-logs" / check.replace(" ", "_")
         rr = sandbox.run_sandboxed(check.split(), cwd=dest, env=env,
                                    sb_profile=sandbox.profile(dest, None, None), log_dir=log_dir,
-                                   timeout_s=1800, stall_s=900)
+                                   timeout_s=VERIFY_TIMEOUT_S, stall_s=VERIFY_TIMEOUT_S)  # checks may be silent for minutes
         out = rr.stdout_path.read_text(errors="replace") + rr.stderr_path.read_text(errors="replace")
         lines = sorted(set(m.group(0).strip() for m in CHECK_SUMMARY.finditer(out)), key=out.find)
         passed = rr.exit_code == 0 and not rr.timed_out
         ok &= passed
         results.append({"check": check, "exit_code": rr.exit_code, "passed": passed, "summary": lines[-8:],
-                        "seconds": round(rr.seconds)})
-    tool = subprocess.run(["c++", "--version"], capture_output=True, text=True).stdout.splitlines()[:1]
-    py = subprocess.run(["python3", "--version"], capture_output=True, text=True).stdout.strip()
-    return {"sha": sha, "ok": ok, "results": results, "toolchain": tool + [py]}
+                        "seconds": round(rr.seconds), "killed": bool(rr.timed_out or rr.stalled)})
+    return {"sha": sha, "ok": ok, "results": results, "toolchain": tool}
 
 
 def cfg_checks(cfg: dict) -> list[str]:
@@ -87,6 +129,9 @@ def open_pr(policy: Policy, cfg: dict, task: dict, patch: str, run_id: str) -> d
         v = verify_commit(sha, run_id, cfg)
         (paths.RUNS / run_id / f"verify-{sha[:12]}.json").write_text(json.dumps(v, indent=1))
         if not v["ok"]:
+            if any(r.get("killed") for r in v["results"]) and all(r["passed"] or r.get("killed") for r in v["results"]):
+                raise VerificationInterrupted("verification interrupted (timeout) on exact head: " +
+                                              "; ".join(f"{r['check']}={r['exit_code']}" for r in v["results"]))
             raise RuntimeError("local verification failed on exact head: " +
                                "; ".join(f"{r['check']}={r['exit_code']}" for r in v["results"]))
         git("push", "-q", "origin", f"{sha}:refs/heads/{branch}", cwd=repo)

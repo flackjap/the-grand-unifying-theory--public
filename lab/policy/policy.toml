@@ -8,13 +8,15 @@
 # Changes to this file reach main only through owner-merged PRs (path is in
 # [paths].owner_only). See lab/policy/POLICY.md for the human-readable version.
 
-version = "0.3"
+version = "0.4"
 
 [authority]
 # Owner activation switches. Recorded only by owner approval of this file.
 unattended_scheduling  = true    # launchd daily run 08:00-16:00 (owner amendment 2026-11-29: advisor integration)
 delegated_merge        = true    # owner request 2026-11-29: runner merges eligible research PRs (§merge, POLICY.md §4)
 direct_agy             = true    # owner chose direct `agy -p` (2026-11-29); still requires lab sign-in
+publish_public_snapshot = true   # owner 2026-11-29: daily history-free snapshot of main to the public repo
+                                 # (tools/release/export_public.py: scan-gated, noreply identity, fast-forward only)
 publish_reports_to_main = true   # runner may fast-forward main with ONLY its daily report, LATEST.json and
                                  # the owner-decision register (lab/gutlab/advisor.py RUNNER_PUBLISH_PATHS)
 

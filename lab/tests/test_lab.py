@@ -5,6 +5,7 @@ Run:  cd lab && python3 -m unittest -v tests.test_lab
 """
 import json
 import os
+import shutil
 import signal
 import subprocess
 import sys
@@ -248,6 +249,48 @@ class LoopTests(unittest.TestCase):
             "SELECT role FROM invocations WHERE run_id=? ORDER BY id", (lab2.run_id,))]
         self.assertEqual(roles[0], "coordinator")
         self.assertEqual(lab.state.task(tid)["step"], "AUTHORED")
+
+    def test_interrupted_verification_defers_and_reverifies(self):
+        lab = fresh_lab()
+        lab.integrate_enabled = True
+        calls = []
+
+        def open_pr(pol, cfg, t, patch, run_id):
+            calls.append(t["id"])
+            if len(calls) == 1:
+                raise integrate.VerificationInterrupted("verification interrupted (timeout) on exact head: "
+                                                        "make replay-check=-15")
+            return {"branch": "lab/x", "pr_url": "https://example.com/pr/1", "sha": "a" * 40,
+                    "verify_summary": "ok"}
+        with unittest.mock.patch.object(integrate, "open_pr", open_pr), \
+             unittest.mock.patch.object(integrate, "merge_if_eligible", lambda *a, **k: (False, "test")):
+            lab.run(max_iterations=2)
+            t = lab.state.task(calls[0])
+            self.assertEqual((t["status"], t["step"]), ("DEFERRED", "INTEGRATING"), t["outcome"])
+            self.assertEqual(calls.count(t["id"]), 1)   # not retried twice in the same run
+            lab2 = Lab(dry_run=True, policy=test_policy(), state=lab.state, log=lambda *_: None)
+            lab2.integrate_enabled = True
+            lab2.run(max_iterations=1)
+        t = lab.state.task(t["id"])
+        self.assertEqual(t["status"], "DONE", t["outcome"])
+        self.assertEqual(calls.count(t["id"]), 2)
+        roles = [r[0] for r in lab.state.conn.execute(
+            "SELECT role FROM invocations WHERE run_id=?", (lab2.run_id,))]
+        self.assertNotIn("author", roles)             # same reviewed patch, no new authoring
+
+    def test_review_resumes_even_when_author_is_capped(self):
+        lab = fresh_lab()
+        set_mode("reviewer", "rate_limit")
+        lab.run(max_iterations=1)
+        t = lab.state.conn.execute("SELECT * FROM tasks").fetchone()
+        self.assertEqual((t["status"], t["step"]), ("DEFERRED", "AUTHORED"))
+        set_mode("reviewer", None)
+        lab.state.set_provider("codex", "AVAILABLE", "test")
+        lab.state.set_provider(t["author"], "RATE_LIMITED", "test", retry_after=time.time() + 3600)
+        if t["author"] == "codex":
+            self.skipTest("fixture author is the reviewer provider")
+        Lab(dry_run=True, policy=test_policy(), state=lab.state, log=lambda *_: None).run(max_iterations=1)
+        self.assertEqual(lab.state.task(t["id"])["status"], "DONE", lab.state.task(t["id"])["outcome"])
 
     def test_scope_escape_rejected(self):
         lab = fresh_lab()
@@ -653,6 +696,76 @@ class AdvisorTests(unittest.TestCase):
         self.assertEqual(recs["pr-7-ffffffff.md"], "REJECTED")
         self.assertEqual(len(list(paths.INBOX.glob("*advisor-pr7-*.md"))), 1)
 
+    def test_public_snapshot_history_free_noreply_and_scan_gated(self):
+        pub_bare = TMP / f"public-{time.time_ns()}.git"
+        sh("git", "init", "-q", "--bare", "-b", "main", str(pub_bare))
+        pub = TMP / f"public-clone-{time.time_ns()}"
+        sh("git", "clone", "-q", str(pub_bare), str(pub))
+        ext_commit({"docs/research/steering/x.md": "advisor text\n", "research/ok.md": "fine\n",
+                    ".github/workflows/evil.yml": "on: push\n", "sub/.github/workflows/x.yml": "on: push\n"})
+        workspace.ensure_integration_clone(self.pol)
+        tool = Path(__file__).resolve().parents[2] / "tools" / "release" / "export_public.py"
+        run = lambda: subprocess.run([sys.executable, "-I", str(tool), "--private", str(paths.INTEGRATION),  # noqa: E731
+                                      "--public", str(pub), "--mode", "push"], capture_output=True, text=True)
+        r = run()
+        self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
+        log = sh("git", "--git-dir", str(pub_bare), "log", "--format=%ae %ce", "main").splitlines()
+        self.assertEqual(log, ["1690227+flackjap@users.noreply.github.com 1690227+flackjap@users.noreply.github.com"])
+        files = sh("git", "--git-dir", str(pub_bare), "ls-tree", "-r", "--name-only", "main").splitlines()
+        self.assertIn("research/ok.md", files)
+        self.assertIn("PUBLIC_SNAPSHOT.md", files)
+        self.assertFalse(any(f.startswith("docs/research/steering/") for f in files))
+        self.assertFalse(any(".github" in f.split("/") for f in files))      # workflows never exported
+        # a leaked address blocks the export and nothing is pushed
+        ext_commit({"research/leak.md": "contact someone.private" + "@" + "gmail.com\n"})   # built at runtime: this file is exported too
+        r = run()
+        self.assertNotEqual(r.returncode, 0)
+        self.assertIn("EXPORT BLOCKED", r.stdout)
+        self.assertEqual(len(sh("git", "--git-dir", str(pub_bare), "log", "--format=%H", "main").splitlines()), 1)
+        ext_commit({"research/leak.md": "fixed\n"})
+        # a commit on public main not made by the exporter (e.g. a web edit) blocks further exports
+        other = TMP / f"public-other-{time.time_ns()}"
+        sh("git", "clone", "-q", str(pub_bare), str(other))
+        (other / "README.md").write_text("edited elsewhere\n")
+        sh("git", "-C", str(other), "add", "README.md")
+        sh("git", "-C", str(other), "-c", "user.name=x", "-c", "user.email=x@example.com",
+           "commit", "-q", "-m", "Update README.md")
+        sh("git", "-C", str(other), "push", "-q", "origin", "HEAD:main")
+        ext_commit({"research/more.md": "more\n"})
+        r = run()
+        self.assertNotEqual(r.returncode, 0)
+        self.assertIn("not made by this exporter", r.stdout)
+        self.assertEqual(sh("git", "--git-dir", str(pub_bare), "log", "-1", "--format=%s", "main"), "Update README.md")
+
+    def test_requeue_only_killed_verification(self):
+        from gutlab import cli
+        import argparse
+        st = State(paths.DRY_STATE_DB)
+        st.conn.execute("DELETE FROM tasks WHERE id LIKE 'tq-%'")
+        for tid, out in (("tq-killed", "integration failed: local verification failed on exact head: "
+                                       "make verify=0; make replay-check=-15; make stage0-verify=0"),
+                         ("tq-real", "integration failed: local verification failed on exact head: "
+                                     "make verify=2; make replay-check=0; make stage0-verify=0")):
+            st.upsert_task(tid, status="FAILED", step="INTEGRATING", outcome=out, review={"verdict": "accept"},
+                           spec={}, title=tid, run_id="r")
+        with unittest.mock.patch.object(cli, "State", lambda: st):
+            self.assertEqual(cli.cmd_requeue_verification(argparse.Namespace(task_id="tq-killed")), 0)
+            with self.assertRaises(SystemExit):
+                cli.cmd_requeue_verification(argparse.Namespace(task_id="tq-real"))
+        self.assertEqual((st.task("tq-killed")["status"], st.task("tq-killed")["step"]), ("DEFERRED", "INTEGRATING"))
+        self.assertEqual(st.task("tq-real")["status"], "FAILED")
+
+    def test_public_export_scan_passes_on_this_repository(self):
+        """The repository's own committed tree must pass the export scan, or the daily snapshot would block."""
+        sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "tools" / "release"))
+        import export_public
+        repo = Path(__file__).resolve().parents[2]
+        tree, _ = export_public.export(repo, "HEAD")
+        try:
+            self.assertEqual(export_public.scan_tree(tree), [])
+        finally:
+            shutil.rmtree(tree)
+
     def test_decision_choice_must_be_a_declared_option(self):
         did = decisions.add({"question": "q?", "significance": "s", "options": ["Erratum note", "Leave as is"],
                              "recommended": "Erratum note", "reasoning": "r", "blocks": ["b"], "continues": ["c"]})
@@ -675,6 +788,19 @@ class AdvisorTests(unittest.TestCase):
         self.st.end_run(rid, "COMPLETED", "")
         sci = report.deterministic_scientific(self.st, self.day)
         self.assertIn("deterministic fallback", sci)
+
+
+class PinnedPythonTests(unittest.TestCase):
+    def test_verification_python_is_pinned(self):
+        self.assertEqual(integrate.pinned_python({}), Path(sys.executable))
+        self.assertEqual(integrate.pinned_python({"verify": {"python": ""}}), Path(sys.executable))
+        self.assertEqual(integrate.pinned_python({"verify": {"python": "/x/python3.14"}}), Path("/x/python3.14"))
+        with tempfile.TemporaryDirectory() as d:
+            shim = integrate._python_shim(Path(d), Path(sys.executable))
+            for name in ("python3", "python"):
+                out = subprocess.run([str(shim / name), "-c", "import sys;print(sys.version)"],
+                                     capture_output=True, text=True).stdout.strip()
+                self.assertEqual(out, sys.version)
 
 
 if __name__ == "__main__":

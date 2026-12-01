@@ -53,3 +53,14 @@ node_dir = "~/.nvm/versions/node/v24.18.0/lib/node_modules/@openai/codex/node_mo
 binary = "~/.local/bin/agy"
 model = "gemini-4-argon-high"   # always pin a Gemini model for an independent Google view
 print_timeout = "40m"
+
+# Exact-head verification (make verify / replay-check / stage0-verify), lab/gutlab/integrate.py
+[verify]
+# Interpreter every `python3` in a verification resolves to. Empty = the runner's own interpreter,
+# which launchd starts by full path (python@3.14). The PR records the version the sandbox saw,
+# and verification fails closed if it differs.
+python = ""
+
+# Daily public snapshot (requires authority.publish_public_snapshot)
+[public]
+remote_url = "git@github.com:flackjap/the-grand-unifying-theory--public.git"

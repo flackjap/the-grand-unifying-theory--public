@@ -1,6 +1,6 @@
-# Research-lab authorization policy (v0.3, for owner approval)
+# Research-lab authorization policy (v0.4, for owner approval)
 
-**Status:** v0.1 approved by the owner 2026-11-29 (sha `36e2cc8d…`). v0.2 PROPOSED the same day for the GPT-6.2 advisor integration: it turns on `unattended_scheduling` and `publish_reports_to_main` and widens the daily window to 8 h. v0.2 approved 2026-11-29 (sha `23d69301…`). v0.3 PROPOSED the same evening at the owner's request: it turns on `delegated_merge`. Nothing below is active until the owner both
+**Status:** v0.1 approved by the owner 2026-11-29 (sha `36e2cc8d…`). v0.2 PROPOSED the same day for the GPT-6.2 advisor integration: it turns on `unattended_scheduling` and `publish_reports_to_main` and widens the daily window to 8 h. v0.2 approved 2026-11-29 (sha `23d69301…`). v0.3 (approved, sha `a8c35eee…`) turned on `delegated_merge`. v0.4 PROPOSED: `publish_public_snapshot`, a daily snapshot to the public repository. Nothing below is active until the owner both
 1. merges this document and `policy.toml` (both are owner-only paths), and
 2. runs `lab/labctl approve-policy` in an interactive terminal, which records the SHA-256 of the approved `policy.toml`.
 
@@ -85,6 +85,16 @@ The contract is [`docs/research/ADVISOR_CONTRACT.md`](../../docs/research/ADVISO
 - Steering files are excluded from every worker workspace.
 - Guidance never changes this policy. Gates, path classes and context sets apply to every planned task whatever the steering says.
 - Owner decisions from the ChatGPT conversation take effect only once the owner records them with `labctl decide` (interactive), or through a policy change and `labctl approve-policy`.
+
+## 5b. Public snapshot (`authority.publish_public_snapshot = true` in v0.4)
+
+After each daily report, the runner pushes a snapshot of `main` to `flackjap/the-grand-unifying-theory--public` using `tools/release/export_public.py`.
+- The snapshot is history-free: one `git archive` commit, so no other branches and no old commit metadata leave the private repository.
+- It leaves out `docs/research/steering/**` and every path with a `.github` component, so no workflow or CI configuration can ever run on the public repository.
+- It is scan-gated. Any secret-shaped string, unknown email address, or the machine's configured personal email aborts the push.
+- It is committed with the owner's GitHub noreply identity, which is checked before the push, and pushed fast-forward only.
+- The public repository is untrusted. The exporter builds on public `main` only if every commit there is one of its own snapshots; any other commit (a web edit, a collaborator push) stops the export for the owner to inspect. Git hooks are disabled in the public clone.
+- The lab never reads the public repository's content, issues, PRs or comments, and nothing flows back from it.
 
 ## 6. Providers and quota
 

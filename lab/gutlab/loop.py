@@ -56,6 +56,7 @@ class Lab:
         self.iterations = 0
         self.consecutive_failures = 0
         self._last_ws: dict = {}
+        self.integration_attempted: set[str] = set()
 
     # ------------------------------------------------------------------
     # budgets & controls
@@ -333,14 +334,14 @@ class Lab:
         if t["step"] == "REVIEWING":       # interrupted mid-review: redo the review (V6)
             self.state.upsert_task(tid, step="AUTHORED")
         self.state.upsert_task(tid, run_id=self.run_id, status="IN_PROGRESS")
-        author = self.pick_author(spec)
-        if author is None:
-            self.state.upsert_task(tid, status="DEFERRED", outcome=f"planned author {spec['author']} unavailable; deferred, not reassigned")
-            return
         while True:
             t = self.state.task(tid)
             step = t["step"]
             if step in ("PLANNED", "AUTHORING"):
+                author = self.pick_author(spec)   # only authoring needs the author; reviews/integration don't
+                if author is None:
+                    self.state.upsert_task(tid, status="DEFERRED", outcome=f"planned author {spec['author']} unavailable; deferred, not reassigned")
+                    return
                 self.author_step(tid, author)
             elif step == "AUTHORED":
                 self.review_step(tid)
@@ -482,6 +483,12 @@ class Lab:
             return
         try:
             info = integrate.open_pr(self.policy, self.cfg, t, patch, self.run_id)
+        except integrate.VerificationInterrupted as e:
+            # The checks were cut off (e.g. a throttled machine), not failed: keep the reviewed work and
+            # retry verification later. At most one attempt per task per run.
+            self.integration_attempted.add(tid)
+            self.finish(tid, "DEFERRED", f"{e}; will re-verify"[:500], keep_step="INTEGRATING")
+            return
         except Exception as e:  # noqa: BLE001
             self.finish(tid, "FAILED", f"integration failed: {e}"[:500])
             return
@@ -588,6 +595,8 @@ class Lab:
                         # Resume only if the step that blocked it can now actually proceed.
                         if t["step"] == "AUTHORED":
                             ready = self.pick_reviewer(t["spec"], t["author"])[0] is not None
+                        elif t["step"] == "INTEGRATING":
+                            ready = t["id"] not in self.integration_attempted   # no agent needed
                         else:
                             ready = self.provider_allowed(t["author"])[0]
                         if not ready:
