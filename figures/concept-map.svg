@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 452" width="900" height="452" role="img" aria-labelledby="t d">
+  <title id="t">Conceptual map of the dynamic-space hypothesis</title>
+  <desc id="d">One physical structure and its microscopic dynamics is proposed to give rise to persistent localized patterns (matter, mass, energy and inertia) and to effective geometry (causal relations, distance and time). Both are proposed to shape the interactions between patterns (gravity and potentially other forces). Every arrow is a proposed relationship, not a demonstrated derivation.</desc>
+  <style>
+    text { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; text-anchor: middle; }
+    .card { fill: #f6f8fa; stroke: #d0d7de; }
+    .title { fill: #1f2328; font-size: 17px; font-weight: 600; }
+    .sub { fill: #59636e; font-size: 14px; }
+    .note { fill: #59636e; font-size: 13px; text-anchor: start; }
+    .link { fill: none; stroke: #6e7781; stroke-width: 1.6; stroke-dasharray: 6 6; stroke-linecap: round; }
+    .head { fill: #6e7781; }
+    .source { fill: #eef0ff; stroke: #5a67d8; }
+    .matter { fill: #e6f6f3; stroke: #1b8f80; }
+    .geometry { fill: #f3edfb; stroke: #8250df; }
+    .gravity { fill: #fdf3e1; stroke: #b7791f; }
+    .node { stroke-width: 1.6; }
+    @media (prefers-color-scheme: dark) {
+      .card { fill: #161b22; stroke: #30363d; }
+      .title { fill: #f0f6fc; }
+      .sub, .note { fill: #9da7b3; }
+      .link { stroke: #8b949e; }
+      .head { fill: #8b949e; }
+      .source { fill: #1c2145; stroke: #8f9bff; }
+      .matter { fill: #0f2b29; stroke: #3fc1b0; }
+      .geometry { fill: #251a3b; stroke: #b392f0; }
+      .gravity { fill: #33260d; stroke: #e3b341; }
+    }
+  </style>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path class="head" d="M0,0.8 L10,5 L0,9.2 Z"/>
+    </marker>
+  </defs>
+
+  <rect class="card" x="0.5" y="0.5" width="899" height="451" rx="14"/>
+
+  <path class="link" d="M400,106 C400,146 220,134 220,170" marker-end="url(#arrow)"/>
+  <path class="link" d="M500,106 C500,146 680,134 680,170" marker-end="url(#arrow)"/>
+  <path class="link" d="M220,254 C220,294 400,282 400,318" marker-end="url(#arrow)"/>
+  <path class="link" d="M680,254 C680,294 500,282 500,318" marker-end="url(#arrow)"/>
+
+  <rect class="node source" x="290" y="28" width="320" height="76" rx="22"/>
+  <text class="title" x="450" y="61">One physical structure</text>
+  <text class="sub" x="450" y="84">and its microscopic dynamics</text>
+
+  <rect class="node matter" x="60" y="176" width="320" height="76" rx="22"/>
+  <text class="title" x="220" y="209">Persistent localized patterns</text>
+  <text class="sub" x="220" y="232">matter, mass, energy and inertia</text>
+
+  <rect class="node geometry" x="520" y="176" width="320" height="76" rx="22"/>
+  <text class="title" x="680" y="209">Effective geometry</text>
+  <text class="sub" x="680" y="232">causal relations, distance and time</text>
+
+  <rect class="node gravity" x="290" y="324" width="320" height="76" rx="22"/>
+  <text class="title" x="450" y="357">Interactions between patterns</text>
+  <text class="sub" x="450" y="380">gravity and potentially other forces</text>
+
+  <path class="link" d="M262,428 L306,428"/>
+  <text class="note" x="318" y="432.5">proposed relationship, not a demonstrated derivation</text>
+</svg>

@@ -412,3 +412,11 @@ For this physics project, results stay provisional until they are justified by m
 - [Daily advisor exchange protocol](ADVISOR_CONTRACT.md)
 - [Scientific collaboration protocol](../reviews/001-cross-model-protocol.md)
 - [Repository governance](../../AGENTS.md)
+
+### AI-assisted research elsewhere
+
+AI is already becoming part of scientific research. These projects are examples of the field's development, not affiliations or endorsements of this project.
+
+- [Google Research's AI co-scientist](https://research.google/blog/accelerating-scientific-breakthroughs-with-an-ai-co-scientist/) explores multi-agent hypothesis generation and research planning.
+- [Google DeepMind's AlphaEvolve](https://deepmind.google/blog/alphaevolve-a-gemini-powered-coding-agent-for-designing-advanced-algorithms/) combines generated programs and automated evaluators to tackle mathematical and algorithmic problems.
+- [Google's Gemini for Science and Empirical Research Assistance work](https://research.google/blog/a-new-era-of-innovation-google-research-at-io-2026/) further illustrates how scientific workflows can benefit from these tools.
