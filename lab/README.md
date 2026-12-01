@@ -56,13 +56,14 @@ cd lab
 ./labctl task-add FILE.json          # queue an explicit task (validated like a coordinator plan)
 ./labctl steer FILE|- [--source gpt62]   # import GPT-6.2 / owner steering notes for the next cycle
 ./labctl report [--day D] [--llm] [--repo-dir DIR]
+./labctl set-reviewer TID PROVIDER  # operator: choose the next reviewer (cross-provider rule kept)
 ./labctl provider-reset NAME         # clear a parked provider after a fix (operator)
-./labctl requeue-verification TID   # operator: re-verify accepted work whose checks were killed (not failed)
+./labctl requeue-verification TID   # operator: re-verify accepted work cut off by infrastructure (killed check, GH007 push, withdrawn reviewer model)
 ./labctl approve-policy [PATH]       # OWNER: interactive, typed confirmation, records sha256
 ./labctl set-claude-token            # OWNER: store `claude setup-token` output in the keychain
 ./labctl login codex|antigravity     # OWNER: one-time sign-in of the lab identity
 ./labctl launchd install|uninstall   # refused unless authority.unattended_scheduling = true
-python3 -m unittest -v tests.test_lab    # 51 tests incl. stop/resume, crash recovery, advisor exchange, merges, public export, killed checks
+python3 -m unittest -v tests.test_lab    # 54 tests incl. stop/resume, crash recovery, advisor exchange, merges, public export, killed checks
 ```
 
 ## Public snapshot
@@ -85,4 +86,4 @@ Paste the advisor's note into a file and run `./labctl steer note.md`, or drop a
 
 ## Failure semantics
 
-A timeout, stall, non-zero exit, missing or invalid structured output, a policy-violating patch, or failed verification is an explicit failure, never a completion. A limit or authentication error parks that provider until its reset (no repeated invocations) and defers the task with its artifacts preserved. Three consecutive failures stop the run as a blocker. A same-provider review is always labeled as such and never counts as cross-provider validation.
+A timeout, stall, non-zero exit, missing or invalid structured output, a policy-violating patch, or failed verification is an explicit failure, never a completion. A limit or authentication error, or a configured model the CLI does not recognize (`CONFIGURATION_INVALID`, cleared when the configured model changes), parks that provider until its reset (no repeated invocations) and defers the task with its artifacts preserved. Task commits pushed to GitHub use the owner's GitHub noreply identity (`[git]` in `config.toml`), never the global git config. Three consecutive failures stop the run as a blocker. A same-provider review is always labeled as such and never counts as cross-provider validation.

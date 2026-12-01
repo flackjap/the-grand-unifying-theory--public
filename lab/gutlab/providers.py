@@ -62,6 +62,10 @@ LIMIT_PATTERNS = [
     (re.compile(r"weekly (usage )?limit|weekly quota|exhausted your quota", re.I), "WEEKLY_LIMIT_REACHED"),
     (re.compile(r"session limit|usage limit|rate.?limit|too many requests|\b429\b|resets? (at|in)|try again (at|in)", re.I), "RATE_LIMITED"),
     (re.compile(r"unauthenticated|\b401\b|not logged in|please (log ?in|sign ?in)|invalid (api key|token)|oauth token|authentication (failed|required)|/login", re.I), "AUTHENTICATION_REQUIRED"),
+    # A configured model the CLI does not know: retrying cannot help, so the provider is parked
+    # until the configuration changes (owner instruction 2026-12-01).
+    (re.compile(r"not recognized as a known model|invalid model selection|unknown model|model .{0,40}"
+                r"(not found|does not exist|is not supported|not available)", re.I), "CONFIGURATION_INVALID"),
     (re.compile(r"\b5\d\d\b|overloaded|capacity|temporarily unavailable|ECONN|network error|timed out", re.I), "TEMPORARILY_UNAVAILABLE"),
 ]
 

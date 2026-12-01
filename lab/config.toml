@@ -51,8 +51,14 @@ node_dir = "~/.nvm/versions/node/v24.18.0/lib/node_modules/@openai/codex/node_mo
 
 [providers.antigravity]
 binary = "~/.local/bin/agy"
-model = "gemini-4-argon-high"   # always pin a Gemini model for an independent Google view
+model = "gemini-4-neon-high"     # always pin a Gemini model for an independent Google view (argon was withdrawn 2026-12-01; see `agy models`)
 print_timeout = "40m"
+
+# Identity of task commits the runner pushes (must be a GitHub noreply address; GitHub's
+# email-privacy protection stays on). Empty = the owner's noreply identity.
+[git]
+commit_name = ""
+commit_email = ""
 
 # Exact-head verification (make verify / replay-check / stage0-verify), lab/gutlab/integrate.py
 [verify]

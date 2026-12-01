@@ -53,6 +53,24 @@ Sources: `docs/Faza_A_B_*.md`, `sim/e7_radial.cpp`, `sim/e7_two_body.cpp`, `docs
 | D6 | P2 | Neutrality-standard register entries for C1, D/E, F, G, H, I2 and GPT-6 M1, M3–M6, M8–M12 (descriptive, source-cited). Note: edits to `docs/standards/**` are owner-merged. | claude | codex |
 | D7 | P2 | Research explorer English localization (`repo-dak.2`, blocked on D5). | claude | — |
 
+## Long-term roadmap (after the 2026-12-12 milestone; not schedulable in this sprint)
+
+### Track Q — Quantum foundations: deterministic dynamics and emergent quantum statistics
+
+Source: [owner input, 2026-12-01](../docs/research/QUANTUM_FOUNDATIONS_OWNER_INPUT.md), with its qualifications, which are binding here:
+- This is a **candidate research direction**. It is not an established result, a new axiom or a formal benchmark.
+- Determinism and superdeterminism are **not** mandatory axioms or model assumptions. The four historical working postulates are unchanged.
+- The goal is a physical model that satisfies Bell's constraints and *explains*, rather than encodes, the observed correlations. A fitted measurement-dependent distribution is a fit, not a dynamical explanation.
+
+Do not plan Track Q work before the milestone deliverables (Track D) are complete, and never in place of them.
+
+| ID | P | Question / objective | Author | Reviewer |
+|---|---|---|---|---|
+| Q1 | P2 (post-milestone) | **Assumption audit and literature positioning** (owner input §4.1–4.2). Compare the proposal with Bell-local stochastic and deterministic models, de Broglie–Bohm, contextual, measurement-dependent, retrocausal and cellular-automaton approaches. State which premises are imposed, inherited or derived. Include the CHSH bound for measurement-independent local models as a **known control theorem**, not a discovery. Use disclosed sources only. | claude | cross-provider |
+| Q2 | P3 (post-Q1) | **Mechanism and operational-constraint scoping** (owner input §4.3–4.6). Scope only: what a model would have to specify (state space, evolution law, ensemble, measurement map, locality notion, setting-dependence mechanism, imposed vs derived), and the operational targets it must meet (full singlet statistics, no-signalling, robustness, Born rule, falsifiability). No model is committed to and no benchmark is proposed without an owner decision. | claude | codex or antigravity |
+
+A new formal benchmark, a change to model definitions or postulates, or any claim that the project has a measurement-dependent mechanism needs an explicit owner decision (OD entry).
+
 ## Not authorized (refuse; surface to the owner if needed)
 
-J1.2 · anything touching J2 Stage 1 content or J2 Stage 2 · J3 / Issue #9 · new formal benchmarks · amendments to frozen specs · external publication or repository-visibility changes · credentials and access · changes to governance documents or to the lab's own policy.
+J1.2 · anything touching J2 Stage 1 content or J2 Stage 2 · J3 / Issue #9 · new formal benchmarks (including any quantum-foundations benchmark) · determinism or superdeterminism as a mandatory axiom or model assumption · amendments to frozen specs · external publication or repository-visibility changes · credentials and access · changes to governance documents or to the lab's own policy.

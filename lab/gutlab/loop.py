@@ -95,6 +95,13 @@ class Lab:
             if time.time() >= st["retry_after"]:
                 self.state.set_provider(name, "AVAILABLE", "retry_after passed")
                 st = self.state.provider(name)
+        if st["state"] == "CONFIGURATION_INVALID":
+            pc = (self.cfg.get("providers") or {}).get(name) or {}
+            configured = {pc.get(k) for k in ("model", "reviewer_model")} - {None, ""}
+            parked = (st["reason"] or "").split(":", 1)[0].removeprefix("model=")
+            if parked and parked not in configured:   # the owner changed the model: try again
+                self.state.set_provider(name, "AVAILABLE", f"configured model changed from {parked}")
+                st = self.state.provider(name)
         if st["state"] not in ("AVAILABLE", "QUOTA_LOW"):
             return False, f"{st['state']}: {st['reason']}"
         if name == "antigravity" and not self.policy.authority("direct_agy") and not self.dry_run:
@@ -204,11 +211,13 @@ class Lab:
             if rr.stopped:
                 raise Stop("stop requested during invocation", kind="STOPPED")
             st = out.provider_state
-            if st in ("RATE_LIMITED", "WEEKLY_LIMIT_REACHED", "AUTHENTICATION_REQUIRED"):
+            if st in ("RATE_LIMITED", "WEEKLY_LIMIT_REACHED", "AUTHENTICATION_REQUIRED", "CONFIGURATION_INVALID"):
                 ra = out.retry_after or (time.time() + (3600 if st == "RATE_LIMITED" else 6 * 3600)
-                                         if st != "AUTHENTICATION_REQUIRED" else None)
-                self.state.set_provider(provider, st, (out.error or "")[:300], retry_after=ra,
-                                        reported=out.rate_limit)
+                                         if st not in ("AUTHENTICATION_REQUIRED", "CONFIGURATION_INVALID") else None)
+                reason = (out.error or "")[:300]
+                if st == "CONFIGURATION_INVALID":   # parked until the configured model changes
+                    reason = f"model={model}: {reason}"[:300]
+                self.state.set_provider(provider, st, reason, retry_after=ra, reported=out.rate_limit)
                 self.state.event("provider_state", self.run_id, task_id, provider=provider, state=st)
                 return out  # never hammer a limited provider
             if attempt > retries:
@@ -535,7 +544,8 @@ class Lab:
             self.log(f"  merge sweep {r['id']}: {'merged ' if ok else 'not merged: '}{why[:160]}")
 
     def fail_or_defer(self, tid: str, out: providers.Outcome, role: str, keep_step: str | None = None):
-        if out.provider_state in ("SKIPPED", "RATE_LIMITED", "WEEKLY_LIMIT_REACHED", "AUTHENTICATION_REQUIRED"):
+        if out.provider_state in ("SKIPPED", "RATE_LIMITED", "WEEKLY_LIMIT_REACHED", "AUTHENTICATION_REQUIRED",
+                                  "CONFIGURATION_INVALID"):
             self.finish(tid, "DEFERRED", f"{role} deferred: {out.error}"[:400], keep_step=keep_step or "PLANNED")
         else:
             self.consecutive_failures += 1

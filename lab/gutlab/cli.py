@@ -409,23 +409,61 @@ def cmd_pin_home(a):
 
 
 def cmd_requeue_verification(a):
-    """Operator: re-queue a task whose accepted work FAILED only because verification was cut off
-    (timeout/stall), so the runner re-verifies the exact same patch. Nothing else is changed."""
+    """Operator: re-queue accepted work that FAILED at integration for an infrastructure reason,
+    so the runner re-verifies the exact same patch. Two causes qualify: verification was cut off
+    (timeout/stall: exit -9/-15, no real failure), or the push was rejected by GitHub's
+    email-privacy rule (GH007). Work whose review never ran because the pinned reviewer model was
+    withdrawn is re-queued for review. A real check failure is never re-queued."""
     st = State()
     t = st.task(a.task_id)
     if not t:
         sys.exit(f"unknown task {a.task_id}")
     out = t.get("outcome") or ""
     verdict = (t.get("review") or {}).get("verdict")
-    if t["status"] != "FAILED" or verdict != "accept" or "local verification failed on exact head" not in out:
-        sys.exit(f"refused: {a.task_id} is not an accepted task that failed verification ({t['status']}: {out[:120]})")
-    codes = [int(c) for c in re.findall(r"=(-?\d+)", out.split("exact head:", 1)[1])]
-    if not codes or not all(c in (0, -9, -15) for c in codes) or not any(c in (-9, -15) for c in codes):
-        sys.exit("refused: the recorded failure is not a killed check; a real failure must not be retried this way")
-    st.upsert_task(a.task_id, status="DEFERRED", step="INTEGRATING",
-                   outcome="re-queued by operator: verification had been killed, not failed")
-    st.event("task_requeued", None, a.task_id, reason="verification killed")
-    print(f"{a.task_id}: re-queued at INTEGRATING; the next run re-verifies the same patch")
+    if (t["status"] == "FAILED" and t["step"] == "REVIEWING" and out.startswith("reviewer invocation failed:")
+            and "not recognized as a known model" in out):
+        # The pinned model was withdrawn by the provider: the review never ran. Redo it (after the
+        # owner pins a new model); the authored patch is unchanged.
+        st.upsert_task(a.task_id, status="DEFERRED", step="AUTHORED",
+                       outcome="re-queued by operator: reviewer model was unavailable")
+        st.event("task_requeued", None, a.task_id, reason="reviewer model unavailable")
+        print(f"{a.task_id}: re-queued for review (reviewer model was unavailable)")
+        return 0
+    if t["status"] != "FAILED" or verdict != "accept" or not out.startswith("integration failed:"):
+        sys.exit(f"refused: {a.task_id} is not accepted work that failed integration ({t['status']}: {out[:120]})")
+    if "local verification failed on exact head" in out:
+        codes = [int(c) for c in re.findall(r"=(-?\d+)", out.split("exact head:", 1)[1])]
+        if not codes or not all(c in (0, -9, -15) for c in codes) or not any(c in (-9, -15) for c in codes):
+            sys.exit("refused: the recorded failure is not a killed check; a real failure must not be retried this way")
+        reason = "verification killed"
+    elif "git push" in out and "GH007" in out:
+        reason = "push rejected: private email (GH007)"
+    else:
+        sys.exit(f"refused: not a killed check or a GH007 push rejection ({out[:120]})")
+    st.upsert_task(a.task_id, status="DEFERRED", step="INTEGRATING", outcome=f"re-queued by operator: {reason}")
+    st.event("task_requeued", None, a.task_id, reason=reason)
+    print(f"{a.task_id}: re-queued at INTEGRATING ({reason}); the next run re-verifies the same patch")
+    return 0
+
+
+def cmd_set_reviewer(a):
+    """Operator (on owner instruction): choose which provider reviews a task next. Only tasks
+    still awaiting review; a cross-provider requirement is never relaxed."""
+    st = State()
+    t = st.task(a.task_id)
+    if not t:
+        sys.exit(f"unknown task {a.task_id}")
+    if t["status"] not in ("DEFERRED", "FAILED") or t["step"] not in ("AUTHORED", "REVIEWING"):
+        sys.exit(f"refused: {a.task_id} is not awaiting review ({t['status']} at {t['step']})")
+    pol = load(require_approved=False)
+    cfg = load_config(pol)
+    fam = lambda n: providers.make(n, cfg, False).cross_provider_family  # noqa: E731
+    if t["spec"].get("requires_cross_provider_review") and fam(a.provider) == fam(t["author"]):
+        sys.exit(f"refused: {a.task_id} requires a cross-provider review; {a.provider} is the author's family")
+    spec = dict(t["spec"], reviewer=a.provider)
+    st.upsert_task(a.task_id, spec=spec)
+    st.event("task_reviewer_set", None, a.task_id, reviewer=a.provider, previous=t["spec"].get("reviewer"))
+    print(f"{a.task_id}: next review by {a.provider} (was {t['spec'].get('reviewer')})")
     return 0
 
 
@@ -467,8 +505,17 @@ def cmd_launchd(a):
              # efficiency cores with low-priority I/O, which made checks ~5x slower on 2026-11-30.
              "ProcessType": "Standard"}
     LAUNCHD_PLIST.parent.mkdir(parents=True, exist_ok=True)
+    if paths.PID_FILE.exists():
+        try:
+            os.kill(int(paths.PID_FILE.read_text()), 0)
+            sys.exit("a run is in progress; reinstalling would unload (kill) it. Retry when the runner is idle.")
+        except (ProcessLookupError, ValueError):
+            pass
     LAUNCHD_PLIST.write_bytes(plistlib.dumps(plist))
-    subprocess.run(["launchctl", "bootstrap", f"gui/{os.getuid()}", str(LAUNCHD_PLIST)], check=False)
+    # Unload any loaded copy first: bootstrap fails (error 5) on a loaded label and would leave the
+    # OLD job definition active, e.g. the throttled Background job that remained after 2026-11-30.
+    subprocess.run(["launchctl", "bootout", f"gui/{os.getuid()}/{LAUNCHD_LABEL}"], capture_output=True)
+    subprocess.run(["launchctl", "bootstrap", f"gui/{os.getuid()}", str(LAUNCHD_PLIST)], check=True)
     print(f"installed {LAUNCHD_PLIST} (daily {hh:02d}:{mm:02d})")
 
 
@@ -504,6 +551,9 @@ def main(argv=None):
     p = sub.add_parser("pin-home"); p.add_argument("provider", choices=["claude", "codex", "antigravity"]); p.set_defaults(f=cmd_pin_home)
     p = sub.add_parser("requeue-verification", help="operator: retry verification of accepted work whose checks were killed")
     p.add_argument("task_id"); p.set_defaults(f=cmd_requeue_verification)
+    p = sub.add_parser("set-reviewer", help="operator: choose the provider for a task's next review")
+    p.add_argument("task_id"); p.add_argument("provider", choices=["claude", "codex", "antigravity"])
+    p.set_defaults(f=cmd_set_reviewer)
     p = sub.add_parser("provider-reset"); p.add_argument("provider"); p.set_defaults(f=cmd_provider_reset)
     p = sub.add_parser("smoke"); p.add_argument("provider", choices=["claude", "codex", "antigravity"]); p.set_defaults(f=cmd_smoke)
     p = sub.add_parser("launchd"); p.add_argument("action", choices=["install", "uninstall"]); p.set_defaults(f=cmd_launchd)

@@ -28,6 +28,28 @@ CHECK_SUMMARY = re.compile(r"(SUMMARY: .*|REPLAY REGRESSION CHECKS: \d+ passed, 
 VERIFY_TIMEOUT_S = 3600
 
 
+# Local-only commits (verification merge candidates) use the lab identity.
+LAB_GIT_ENV = {"GIT_AUTHOR_NAME": "gutlab", "GIT_AUTHOR_EMAIL": "gutlab@localhost",
+               "GIT_COMMITTER_NAME": "gutlab", "GIT_COMMITTER_EMAIL": "gutlab@localhost"}
+# Pushed task commits use the owner's GitHub noreply identity (owner instruction 2026-12-01), never
+# the owner's global git config: GitHub's email privacy rule rejects pushes that carry the private
+# address (GH007). Provenance (author agent, reviewer, run) is in the commit trailers.
+DEFAULT_COMMIT_NAME = "flackjap"
+DEFAULT_COMMIT_EMAIL = "1690227+flackjap@users.noreply.github.com"
+NOREPLY_EMAIL = re.compile(r"^(\d+\+)?[A-Za-z0-9-]+@users\.noreply\.github\.com$")
+
+
+def commit_env(cfg: dict) -> dict:
+    """Identity for task commits pushed to GitHub. Fails closed unless it is a GitHub noreply address."""
+    g = cfg.get("git") or {}
+    name = g.get("commit_name") or DEFAULT_COMMIT_NAME
+    email = g.get("commit_email") or DEFAULT_COMMIT_EMAIL
+    if not NOREPLY_EMAIL.match(email):
+        raise RuntimeError(f"[git] commit_email must be a GitHub noreply address, got {email!r}")
+    return {"GIT_AUTHOR_NAME": name, "GIT_AUTHOR_EMAIL": email,
+            "GIT_COMMITTER_NAME": name, "GIT_COMMITTER_EMAIL": email}
+
+
 class VerificationInterrupted(RuntimeError):
     """A check was killed by the timeout: an infrastructure problem, not evidence against the work."""
 
@@ -124,7 +146,7 @@ def open_pr(policy: Policy, cfg: dict, task: dict, patch: str, run_id: str) -> d
         for blob in (msg, body_probe):   # scan BEFORE anything is committed or pushed (R1)
             if workspace.secret_hits(blob) or workspace.protected_hits(blob):
                 raise RuntimeError("commit/PR text failed secret/protected scan")
-        git("commit", "-q", "--no-verify", "-m", msg, cwd=repo)
+        git("commit", "-q", "--no-verify", "-m", msg, cwd=repo, env=dict(os.environ, **commit_env(cfg)))
         sha = git("rev-parse", "HEAD", cwd=repo)
         v = verify_commit(sha, run_id, cfg)
         (paths.RUNS / run_id / f"verify-{sha[:12]}.json").write_text(json.dumps(v, indent=1))
@@ -250,8 +272,7 @@ def refresh_verification(policy: Policy, cfg: dict, info: dict, main_now: str, r
         return "merge with current main conflicts"
     tree = r.stdout.split()[0]
     cand = git("commit-tree", tree, "-p", main_now, "-p", info["sha"], "-m", "lab: merge candidate (verification only)",
-               cwd=repo, env=dict(os.environ, GIT_AUTHOR_NAME="gutlab", GIT_AUTHOR_EMAIL="gutlab@localhost",
-                                  GIT_COMMITTER_NAME="gutlab", GIT_COMMITTER_EMAIL="gutlab@localhost"))
+               cwd=repo, env=dict(os.environ, **LAB_GIT_ENV))
     v = verify_commit(cand, run_id, cfg)
     if not v["ok"]:
         return f"checks fail on the merge with current main ({cand[:12]})"

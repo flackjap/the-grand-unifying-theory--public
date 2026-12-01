@@ -5,6 +5,7 @@ Run:  cd lab && python3 -m unittest -v tests.test_lab
 """
 import json
 import os
+import re
 import shutil
 import signal
 import subprocess
@@ -745,15 +746,44 @@ class AdvisorTests(unittest.TestCase):
         for tid, out in (("tq-killed", "integration failed: local verification failed on exact head: "
                                        "make verify=0; make replay-check=-15; make stage0-verify=0"),
                          ("tq-real", "integration failed: local verification failed on exact head: "
-                                     "make verify=2; make replay-check=0; make stage0-verify=0")):
+                                     "make verify=2; make replay-check=0; make stage0-verify=0"),
+                         ("tq-gh007", "integration failed: git push -q origin failed: remote: error: GH007: Your push "
+                                      "would publish a private email address."),
+                         ("tq-other", "integration failed: merge with current main conflicts")):
             st.upsert_task(tid, status="FAILED", step="INTEGRATING", outcome=out, review={"verdict": "accept"},
                            spec={}, title=tid, run_id="r")
+        st.upsert_task("tq-model", status="FAILED", step="REVIEWING", spec={}, title="m", run_id="r",
+                       outcome="reviewer invocation failed: 4-argon-high is not recognized as a known model or custom model")
+        st.upsert_task("tq-revfail", status="FAILED", step="REVIEWING", spec={}, title="m", run_id="r",
+                       outcome="reviewer invocation failed: stall after 1765s")
         with unittest.mock.patch.object(cli, "State", lambda: st):
             self.assertEqual(cli.cmd_requeue_verification(argparse.Namespace(task_id="tq-killed")), 0)
             with self.assertRaises(SystemExit):
                 cli.cmd_requeue_verification(argparse.Namespace(task_id="tq-real"))
+            self.assertEqual(cli.cmd_requeue_verification(argparse.Namespace(task_id="tq-gh007")), 0)
+            with self.assertRaises(SystemExit):
+                cli.cmd_requeue_verification(argparse.Namespace(task_id="tq-other"))
+            self.assertEqual(cli.cmd_requeue_verification(argparse.Namespace(task_id="tq-model")), 0)
+            with self.assertRaises(SystemExit):
+                cli.cmd_requeue_verification(argparse.Namespace(task_id="tq-revfail"))
         self.assertEqual((st.task("tq-killed")["status"], st.task("tq-killed")["step"]), ("DEFERRED", "INTEGRATING"))
         self.assertEqual(st.task("tq-real")["status"], "FAILED")
+        self.assertEqual(st.task("tq-gh007")["status"], "DEFERRED")
+        self.assertEqual(st.task("tq-other")["status"], "FAILED")
+        self.assertEqual((st.task("tq-model")["status"], st.task("tq-model")["step"]), ("DEFERRED", "AUTHORED"))
+        self.assertEqual(st.task("tq-revfail")["status"], "FAILED")
+
+    def test_lab_commits_never_use_the_owners_git_identity(self):
+        src = (Path(__file__).resolve().parents[1] / "gutlab" / "integrate.py").read_text()
+        calls = [src[m.start():m.start() + 250].split("\n\n")[0] for m in re.finditer(r'git\("commit', src)]
+        self.assertEqual(len(calls), 2)
+        self.assertIn("commit_env(cfg)", calls[0])       # pushed task commit
+        self.assertIn("LAB_GIT_ENV", calls[1])           # local-only merge candidate
+        env = integrate.commit_env({})
+        self.assertEqual(env["GIT_AUTHOR_EMAIL"], "1690227+flackjap@users.noreply.github.com")
+        self.assertEqual(env["GIT_COMMITTER_EMAIL"], env["GIT_AUTHOR_EMAIL"])
+        with self.assertRaises(RuntimeError):
+            integrate.commit_env({"git": {"commit_email": "someone" + "@" + "example.com"}})
 
     def test_public_export_scan_passes_on_this_repository(self):
         """The repository's own committed tree must pass the export scan, or the daily snapshot would block."""
@@ -775,6 +805,38 @@ class AdvisorTests(unittest.TestCase):
         for bad in ("3", "0", "something else", ""):
             with self.assertRaises(ValueError):
                 decisions.match_option(it, bad)
+
+    def test_invalid_model_parks_provider_until_model_changes(self):
+        from gutlab import providers
+        err = ('error: invalid model selection (--model "gemini-4-argon-high" --effort ""): model gemini-4-argon-high '
+               'is not recognized as a known model or custom model in settings')
+        self.assertEqual(providers.classify(err), "CONFIGURATION_INVALID")
+        self.assertEqual(providers.classify("429 too many requests"), "RATE_LIMITED")
+        pc = self.lab.cfg.setdefault("providers", {}).setdefault("antigravity", {})
+        pc["model"] = "gemini-4-argon-high"
+        self.st.set_provider("antigravity", "CONFIGURATION_INVALID", "model=gemini-4-argon-high: " + err[:80])
+        ok, why = self.lab.provider_allowed("antigravity")
+        self.assertFalse(ok)                                   # same model: stays parked, no invocation spent
+        self.assertIn("CONFIGURATION_INVALID", why)
+        pc["model"] = "gemini-4-neon-high"
+        self.assertTrue(self.lab.provider_allowed("antigravity")[0])   # model changed: usable again
+        self.assertEqual(self.st.provider("antigravity")["state"], "AVAILABLE")
+
+    def test_set_reviewer_respects_cross_provider_rule(self):
+        from gutlab import cli
+        import argparse
+        st = State(paths.DRY_STATE_DB)
+        st.upsert_task("tr-1", status="DEFERRED", step="AUTHORED", author="claude", title="t", run_id="r",
+                       spec={"reviewer": "claude", "requires_cross_provider_review": True})
+        st.upsert_task("tr-done", status="DONE", step="DONE", author="claude", title="t", run_id="r",
+                       spec={"reviewer": "claude"})
+        with unittest.mock.patch.object(cli, "State", lambda: st):
+            self.assertEqual(cli.cmd_set_reviewer(argparse.Namespace(task_id="tr-1", provider="codex")), 0)
+            with self.assertRaises(SystemExit):
+                cli.cmd_set_reviewer(argparse.Namespace(task_id="tr-1", provider="claude"))
+            with self.assertRaises(SystemExit):
+                cli.cmd_set_reviewer(argparse.Namespace(task_id="tr-done", provider="codex"))
+        self.assertEqual(st.task("tr-1")["spec"]["reviewer"], "codex")
 
     def test_reporter_reserve_and_deterministic_fallback(self):
         cap = self.lab.cfg["per_provider_daily"]["claude"]
