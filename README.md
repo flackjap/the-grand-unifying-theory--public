@@ -8,7 +8,7 @@
 
 *AI-generated artistic illustration of the dynamic-space hypothesis. It is not a simulation or a claim about the microscopic geometry of space.*
 
-[The idea](#a-different-starting-point) · [What we have found](#what-we-have-found-so-far) · [What we have not done](#what-we-have-not-done) · [How the lab runs](#how-the-research-is-done) · [Explore the research](#explore-the-research) · [Reproduce the work](#reproduce-the-work) · [Srpski / Serbian archive](docs/sr/README.sr.md)
+[The idea](#a-different-starting-point) · [What we have found](#what-we-have-found-so-far) · [What we have not done](#what-we-have-not-done) · [How the lab runs](#how-the-research-is-done) · [Explore the research](#explore-the-research) · [Reproduce the work](#reproduce-the-work) · [Srpski / Serbian](README.sr.md)
 
 > [!IMPORTANT]
 > This is an **ambitious research program, not an established physical theory**. Its purpose is to discover which parts of the original intuition survive mathematical analysis, numerical tests and scientific criticism.
