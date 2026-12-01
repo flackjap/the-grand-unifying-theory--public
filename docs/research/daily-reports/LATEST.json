@@ -1,13 +1,13 @@
 {
   "schema": "gutlab-daily-manifest/1",
-  "run_id": "lab-20261130-1459-0904",
-  "date": "2026-11-30",
+  "run_id": "lab-20261201-0921-3653",
+  "date": "2026-12-01",
   "timezone": "Europe/Belgrade",
   "status": "READY",
   "ready_for_review": true,
   "narrative": "reporter",
-  "report_path": "docs/research/daily-reports/2026-11-30-lab-20261130-1459-0904.md",
-  "report_ref": "4d18d88cb95298270611a59c71a006f934eb986e",
+  "report_path": "docs/research/daily-reports/2026-12-01-lab-20261201-0921-3653.md",
+  "report_ref": "d85f940c444b82b6ea6458bba46dda13b4154fea",
   "branch": "main",
   "owner_decisions_path": "docs/research/OWNER_DECISIONS.md",
   "evidence": [],
@@ -20,13 +20,6 @@
       "why_not_evidence": "not committed"
     },
     {
-      "task_id": "t1129-e11e3b",
-      "title": "A1: Stage 3 adversarial review of the GPT-6/Codex J1.1 submission (by Antigravity)",
-      "status": "FAILED",
-      "step": "AUTHORING",
-      "why_not_evidence": "not committed"
-    },
-    {
       "task_id": "t1129-e273f6",
       "title": "A2: Stage 3 adversarial review of the Antigravity J1.1 submission (by Codex)",
       "status": "FAILED",
@@ -36,15 +29,22 @@
     {
       "task_id": "t1129-d71986",
       "title": "B2: Independent dense-branch check of E/Q and dQ/dω criteria for the M-FLS radial soliton family",
-      "status": "DEFERRED",
-      "step": "AUTHORED",
+      "status": "FAILED",
+      "step": "INTEGRATING",
+      "why_not_evidence": "not committed"
+    },
+    {
+      "task_id": "t1129-f80d09",
+      "title": "C1a: Derivation audit, counterexample search and literature positioning of the M-FLS virial identity 4πC/E = 1 (M_g = M_i)",
+      "status": "FAILED",
+      "step": "REVIEWING",
       "why_not_evidence": "not committed"
     },
     {
       "task_id": "t1130-ebb193",
       "title": "B6b: Combined scalar-plus-tensor exchange in the M-FLS model with its postulated linear tensor sector (B6 open question OQ-1)",
-      "status": "DEFERRED",
-      "step": "AUTHORED",
+      "status": "FAILED",
+      "step": "REVIEWING",
       "why_not_evidence": "not committed"
     },
     {
@@ -55,8 +55,8 @@
       "why_not_evidence": "not committed"
     }
   ],
-  "expected_guidance_path": "docs/research/steering/2026-11-30-lab-20261130-1459-0904.md",
-  "policy_sha256": "a8c35eee6f73dcc88058315f92e725301daa797665b7c6c279e27fc17a8ac386",
-  "generated_at": "2026-11-30T14:59:36+01:00",
+  "expected_guidance_path": "docs/research/steering/2026-12-01-lab-20261201-0921-3653.md",
+  "policy_sha256": "e6261ddf064f8ad6d9b4bb27fc2155f1415f25549f2a89f2054a2fabab8adc09",
+  "generated_at": "2026-12-01T09:21:53+01:00",
   "notes": "Read only the paths listed here at the given refs. This manifest grants no access to protected submissions. Items under pending_not_ready are not ready for scientific review."
 }

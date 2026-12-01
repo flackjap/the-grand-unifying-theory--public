@@ -2,7 +2,9 @@
 
 Maintained by the research lab. Decisions are resolved only by the owner through the lab's authorization mechanism (`labctl decide`, or a policy change approved with `labctl approve-policy`). A pending decision blocks only the work listed under it.
 
-## Open (1)
+## Open (0)
+
+## Resolved (1)
 
 ### OD-001: Lab integration verification `make replay-check` is being killed (exit -15) on the runner. It failed integration of B1 (t1129-875b0f) and A2 (t1129-e273f6), even though make verify and make stage0-verify passed. During planning, `replay_f1_h1_i1_fixed_tqli --check --no-write` alone ran about 500 s in the foreground and then until a background time limit (up to 10 more minutes) without finishing, so its true run time is unmeasured. How should integration verification handle this check?
 
@@ -12,7 +14,5 @@ Maintained by the research lab. Decisions are resolved only by the owner through
 - **Blocks:** Integration (PR merge) of lab tasks, including today's B6b and re-attempts of B1 and A2
 - **Can continue meanwhile:** Authoring and same-session review of research artifacts; Planning and derivation work in all authorized tracks
 - **Needs a policy change:** no
-- Opened 2026-11-30
-
-## Resolved (0)
+- Opened 2026-11-30; resolved 2026-12-01T01:50:35: **(a) Raise the runner's timeout for replay-check, after first measuring its full run time on the runner** ()
 
