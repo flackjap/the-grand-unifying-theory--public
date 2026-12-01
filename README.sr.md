@@ -255,6 +255,8 @@ Možda nikada nećemo stići do potpune ujedinjene teorije. Umesto toga, možda 
 
 Svaka zaista nova teorema zahtevala bi rigorozan dokaz i poređenje sa postojećom literaturom. Svaka predložena fizička teorija morala bi da reprodukuje postojeće dokaze i da da proverljiva predviđanja. Ako stignemo do te tačke, prirodni sledeći koraci uključuju tehničke rukopise, spoljnu kritiku, slanje radova na recenziju i, potencijalno, predloge laboratorijskih eksperimenata. Repozitorijum već istražuje uslovne scenarije izvodljivosti za gravitaciono posredovanu spregnutost (BMV) i interferometrijske potrage za mikroskopskim efektima prostor-vremena (GQuEST). To nisu tvrdnje da je neki eksperiment potvrdio našu hipotezu.
 
+Gledano dalje unapred, zanima nas da li bi statistika kvantnih merenja, uključujući njihovu prividnu slučajnost, mogla da nastane iz iste osnovne dinamike kao materija i prostor-vreme. Belova teorema oštro ograničava svaku takvu ideju. Deterministički modeli zavisni od merenja (measurement-dependent) jedan su od mogućih puteva, ali projekat nije utvrdio nijedan takav mehanizam i ne pretpostavlja ni determinizam ni superdeterminizam. Ovo je [kandidatski pravac zabeležen za kasnije](docs/research/QUANTUM_FOUNDATIONS_OWNER_INPUT.md), planiran za period posle objavljivanja zakazanog za 12. decembar 2026. To nije rezultat, nije novi aksiom i nije rad koji je u toku.
+
 Naš prvi cilj je jasan, reproduktivan skup istraživanja koji drugi mogu da ispitaju, reprodukuju, ospore i na njemu grade.
 
 ---
@@ -272,6 +274,7 @@ Engleski je primarni jezik žive dokumentacije projekta i budućih istraživanja
 | [Nezavisna GPT-6 istraživačka arhiva](docs/gpt6/README.md) | Matematička i računska istraživanja M1-M14 |
 | [Registar empirijskog porekla](docs/reviews/empirical-provenance-ledger.md) | Koja su poređenja simulirana, analitička, preuzeta ili model-zavisna |
 | [Standard neutralnosti](docs/standards/MODEL_ASSUMPTIONS_AND_NEUTRALITY.md) | Pretpostavke modela, obuhvat nalaza i porodice istraživanja |
+| [Beleška o kvantnim temeljima (doprinos vlasnika, engleski)](docs/research/QUANTUM_FOUNDATIONS_OWNER_INPUT.md) | Kandidatski dugoročni pravac o prividnoj kvantnoj slučajnosti i ograničenjima koja postavlja Belova teorema. Nije rezultat, novi aksiom niti rad u toku |
 | [J1 specifikacija](benchmarks/j1/STAGE0_SPEC_v0.2.md) · [J2 specifikacija](benchmarks/j2/STAGE0_SPEC_v0.2.md) · [Protokol primopredaje](benchmarks/STAGE1_HANDOFF.md) | Zamrznute definicije benchmark testova za spin-2 mikrodinamiku i uzajamnu informaciju kauzalnih skupova. Za zaštićene faze potrebno je posebno odobrenje |
 
 ### Tehnička mapa

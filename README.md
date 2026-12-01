@@ -253,6 +253,8 @@ We may never arrive at a complete unified theory. We may instead identify useful
 
 Any genuinely novel theorem would need rigorous proof and comparison with existing literature. Any proposed physical theory would need to recover existing evidence and produce testable predictions. If we reach that point, the natural next steps include technical manuscripts, external criticism, peer-reviewed submissions and potentially proposals for laboratory experiments. The repository already explores conditional feasibility scenarios for gravitationally mediated entanglement (BMV) and interferometric searches for microscopic spacetime effects (GQuEST). These are not claims that an experiment has verified our hypothesis.
 
+Further out, we are interested in whether the statistics of quantum measurement, including its apparent randomness, could arise from the same underlying dynamics as matter and spacetime. Bell's theorem sharply constrains any such idea. Deterministic, measurement-dependent models are one possible avenue, but the project has not established any such mechanism, and it assumes neither determinism nor superdeterminism. This is a [candidate direction recorded for later](docs/research/QUANTUM_FOUNDATIONS_OWNER_INPUT.md), planned for after the publication milestone of 12 December 2026. It is not a result, not a new axiom and not work in progress.
+
 Our first objective is a clear, reproducible body of research that others can examine, reproduce, challenge and build upon.
 
 ---
@@ -270,6 +272,7 @@ English is the primary language of the project's living documentation and future
 | [Independent GPT-6 research archive](docs/gpt6/README.md) | Mathematical and computational investigations M1-M14 |
 | [Empirical provenance ledger](docs/reviews/empirical-provenance-ledger.md) | Which comparisons are simulated, analytical, inherited or model-dependent |
 | [Neutrality standard](docs/standards/MODEL_ASSUMPTIONS_AND_NEUTRALITY.md) | Model assumptions, scope of findings and research families |
+| [Quantum foundations note (owner input)](docs/research/QUANTUM_FOUNDATIONS_OWNER_INPUT.md) | A candidate long-term direction on apparent quantum randomness and the constraints set by Bell's theorem. Not a result, a new axiom or work in progress |
 | [J1 specification](benchmarks/j1/STAGE0_SPEC_v0.2.md) · [J2 specification](benchmarks/j2/STAGE0_SPEC_v0.2.md) · [Handoff protocol](benchmarks/STAGE1_HANDOFF.md) | Frozen benchmark definitions for spin-2 microdynamics and causal-set mutual information. Separate authorization is required for protected stages |
 
 ### Technical map
