@@ -28,7 +28,7 @@
 
 ### Where things stand
 
-There is no derived theory here, no experimental confirmation and no new prediction that has been demonstrated. What exists is a set of explicit models. Some recover a piece of known physics under stated assumptions. Several fail gravitational tests or recover the desired behavior only by inheriting assumptions from established physics. No model here is presented as a replacement for general relativity. One claim in the project's own record was publicly withdrawn after an audit. Since the end of November 2026 the lab has also been re-checking its own earlier results, and the first of those checks are [summarized below](#do-the-earlier-results-survive-a-second-look). Every result is scoped to the model and the assumptions it was obtained with, and research records are provisional unless the [claims register](publication/2026-12/CLAIMS_REGISTER.md) says otherwise.
+There is no derived theory here, no experimental confirmation and no new prediction that has been demonstrated. What exists is a set of explicit models. Some recover a piece of known physics under stated assumptions. Several fail gravitational tests or recover the desired behavior only by inheriting assumptions from established physics. No model here is presented as a replacement for general relativity. One claim in the project's own record was publicly withdrawn after an audit. Since the end of November 2026 the lab has also been re-checking its own earlier results, and the first of those checks are [summarized below](#do-the-earlier-results-survive-a-second-look). Every result is scoped to the model and the assumptions it was obtained with, and research records are provisional unless the [claims register](publication/2026-12/CLAIMS_REGISTER.md) says otherwise. The project starts from a belief that things in nature are simple, or are born from simple rules. That is a belief and not a finding, and nothing here proves it.
 
 ---
 
@@ -60,9 +60,11 @@ The search for unification long predates this project. In particle physics, a [G
 
 ### How it started
 
-I first had this idea in **2015**. I am a software engineer and a theoretical physics enthusiast. I am not a professional physicist or a quantum physics researcher.
+I first had this idea in **2015**. I am a software engineer and a theoretical physics enthusiast. I am not a professional physicist or a quantum physics researcher. My career took a different path, and I never had enough time to do this professionally.
 
-For the next ten years I kept trying to put the idea into words. I wanted to explain it simply without losing precision, to avoid the scientific pitfalls, and to explore questions that needed expertise beyond my professional background. In 2025 I began exploring it with AI systems, which made more systematic formalization and criticism possible. In 2026 that grew into mathematical models, simulations, independent investigations, audits and reproducibility benchmarks.
+But the idea kept bugging me. For the next ten years I kept coming back to it, studying, searching for patterns and trying to put it into words. I wanted to explain it simply without losing precision, to avoid the scientific pitfalls, and to explore questions that needed expertise beyond my professional background. In time I saw how small my steps were. Scientists themselves now use AI to speed up their research, so in 2025 I began exploring the idea with AI systems, which made more systematic formalization and criticism possible. In 2026 that grew into mathematical models, simulations, independent investigations, audits and reproducibility benchmarks.
+
+I know how pretentious this may sound. A software engineer thinks he can arrive at a theory this grand before professional scientists who have spent decades on the same questions. I could not resist the urge. Deep down I believe that things in nature are simple, or are born from simple rules, and I keep trying to rethink them until they work together. At the very least I wanted to write about it publicly, to get it off my chest and out of my head.
 
 The original intuition predates the use of AI. Whatever credibility this project earns has to come from its arguments, calculations and evidence, not from the background of the person proposing them.
 

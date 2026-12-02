@@ -30,7 +30,7 @@
 
 ### Trenutno stanje
 
-Ovde nema izvedene teorije, nema eksperimentalne potvrde i nema demonstriranog novog predviđanja. Postoji skup eksplicitnih modela. Neki od njih, pod navedenim pretpostavkama, reprodukuju deo poznate fizike. Nekoliko njih pada na gravitacionim testovima ili željeno ponašanje reprodukuje samo zato što preuzima pretpostavke iz utvrđene fizike. Nijedan model ovde nije predstavljen kao zamena za opštu teoriju relativnosti. Jedna tvrdnja iz sopstvene evidencije projekta javno je povučena posle revizije. Od kraja novembra 2026. laboratorija iznova proverava i sopstvene ranije rezultate, a prve takve provere su [sažete niže](#da-li-raniji-rezultati-izdržavaju-ponovnu-proveru). Svaki rezultat važi samo za model i pretpostavke pod kojima je dobijen, a istraživački zapisi su privremeni osim ako [registar tvrdnji](publication/2026-12/CLAIMS_REGISTER.md) ne kaže drugačije.
+Ovde nema izvedene teorije, nema eksperimentalne potvrde i nema demonstriranog novog predviđanja. Postoji skup eksplicitnih modela. Neki od njih, pod navedenim pretpostavkama, reprodukuju deo poznate fizike. Nekoliko njih pada na gravitacionim testovima ili željeno ponašanje reprodukuje samo zato što preuzima pretpostavke iz utvrđene fizike. Nijedan model ovde nije predstavljen kao zamena za opštu teoriju relativnosti. Jedna tvrdnja iz sopstvene evidencije projekta javno je povučena posle revizije. Od kraja novembra 2026. laboratorija iznova proverava i sopstvene ranije rezultate, a prve takve provere su [sažete niže](#da-li-raniji-rezultati-izdržavaju-ponovnu-proveru). Svaki rezultat važi samo za model i pretpostavke pod kojima je dobijen, a istraživački zapisi su privremeni osim ako [registar tvrdnji](publication/2026-12/CLAIMS_REGISTER.md) ne kaže drugačije. Projekat polazi od uverenja da su stvari u prirodi jednostavne, ili da nastaju iz jednostavnih pravila. To je uverenje, a ne nalaz, i ništa ovde ga ne dokazuje.
 
 ---
 
@@ -62,9 +62,11 @@ Potraga za ujedinjenjem počela je mnogo pre ovog projekta. U fizici čestica, [
 
 ### Kako je počelo
 
-Ova ideja mi je prvi put pala na pamet **2015. godine**. Ja sam softverski inženjer i entuzijasta za teorijsku fiziku. Nisam profesionalni fizičar niti istraživač u oblasti kvantne fizike.
+Ova ideja mi je prvi put pala na pamet **2015. godine**. Ja sam softverski inženjer i entuzijasta za teorijsku fiziku. Nisam profesionalni fizičar niti istraživač u oblasti kvantne fizike. Karijera me je odvela drugim putem i nikada nisam imao dovoljno vremena da se ovim bavim profesionalno.
 
-Narednih deset godina pokušavao sam da ideju pretočim u reči. Želeo sam da je objasnim jednostavno, a da ne izgubim na preciznosti, da izbegnem naučne zamke i da istražim pitanja za koja je bila potrebna stručnost izvan mog profesionalnog iskustva. Godine 2025. počeo sam da je istražujem uz pomoć AI sistema, što je omogućilo sistematičniju formalizaciju i kritiku. Godine 2026. to je preraslo u matematičke modele, simulacije, nezavisna istraživanja, revizije i benchmark testove reproduktivnosti.
+Ali ideja mi nije dala mira. Narednih deset godina stalno sam joj se vraćao, učio, tražio obrasce i pokušavao da je pretočim u reči. Želeo sam da je objasnim jednostavno, a da ne izgubim na preciznosti, da izbegnem naučne zamke i da istražim pitanja za koja je bila potrebna stručnost izvan mog profesionalnog iskustva. Vremenom sam video koliko su moji koraci mali. I sami naučnici danas koriste veštačku inteligenciju da ubrzaju svoja istraživanja, pa sam 2025. godine počeo da ideju istražujem uz pomoć AI sistema, što je omogućilo sistematičniju formalizaciju i kritiku. Godine 2026. to je preraslo u matematičke modele, simulacije, nezavisna istraživanja, revizije i benchmark testove reproduktivnosti.
+
+Znam koliko pretenciozno ovo može da zvuči. Softverski inženjer misli da može da dođe do ovako velike teorije pre profesionalnih naučnika koji su istim pitanjima posvetili decenije. Nisam mogao da odolim. Duboko u sebi verujem da su stvari u prirodi jednostavne, ili da nastaju iz jednostavnih pravila, i uporno pokušavam da ih iznova promislim sve dok se ne uklope u celinu. Hteo sam makar da o tome javno pišem, da to skinem s duše i izbacim iz glave.
 
 Prvobitna intuicija starija je od upotrebe veštačke inteligencije. Kakav god kredibilitet ovaj projekat stekne, mora da proistekne iz njegovih argumenata, proračuna i dokaza, a ne iz biografije osobe koja ih predlaže.
 
