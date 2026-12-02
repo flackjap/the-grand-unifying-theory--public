@@ -1,0 +1,39 @@
+[build] Compiling j1_benchmark (C++17, -O3 -Wall -Wextra -Wpedantic -Werror, Apple Accelerate)...
+clang++: error: couldn't create cache file '/var/folders/5m/_50245r93m9g0ws02tslzxdr0000gn/T/xcrun_db-aL6SeoTU' (errno=Operation not permitted)
+clang++: error: couldn't create cache file '/var/folders/5m/_50245r93m9g0ws02tslzxdr0000gn/T/xcrun_db-48GmXjSh' (errno=Operation not permitted)
+[run] Executing C++17 benchmark suite with /usr/bin/time -l...
+=== Benchmark J1 (Stage J1.1) — Independent Antigravity C++17/Accelerate Suite ===
+[1/4] Running Module 1: Exact Algebraic No-Go & PSD Rank Verification...
+[2/4] Running Module 2: Tier 1 Microscopic ED, SW Bridge & Real-Space Lattice Algebra...
+[3/4] Running Module 3: Tier 2 Dispersion (L=8,16,32), J1-B2 Isotropy/Ward & J1-C Sweeps...
+[4/4] Running Module 4: Gate J1-E Calibration/Negative Controls & Conservation Checks...
+Completed cleanly in 9.34281 s.
+  LAPACK dsyev calls: 6329 | max_rel_res=3.968464e-15 | max_ortho=5.464711e-15
+  LAPACK dgesvd calls: 2 | max_rel_res=7.530160e-16
+  Conservation: max_dE=2.897162e-07 | max_dC=2.024984e-15
+  All hard Stage 0 FROZEN v0.2 guards PASSED.
+        9.69 real         8.06 user         0.25 sys
+            64864256  maximum resident set size
+                   0  average shared memory size
+                   0  average unshared data size
+                   0  average unshared stack size
+                4876  page reclaims
+                 133  page faults
+                   0  swaps
+                   0  block input operations
+                   0  block output operations
+                   0  messages sent
+                   0  messages received
+                   0  signals received
+                 104  voluntary context switches
+               13458  involuntary context switches
+         28628733620  instructions retired
+          9941550437  cycles elapsed
+            61129136  peak memory footprint
+[verify] Running independent exact rational-arithmetic verification (Python stdlib)...
+python3: error: couldn't create cache file '/var/folders/5m/_50245r93m9g0ws02tslzxdr0000gn/T/xcrun_db-aLhuZ0Bu' (errno=Operation not permitted)
+python3: error: couldn't create cache file '/var/folders/5m/_50245r93m9g0ws02tslzxdr0000gn/T/xcrun_db-tiapamHX' (errno=Operation not permitted)
+[Exact Rational Check] PASS: full_diffeo=1, tdiff=3, scalar_charge=3, 9D_Oh_invariants=15
+[done] All artifacts generated cleanly in /Users/flackjap/gut-lab/ws/t1129-e273f6/author-r0-328914/benchmarks/j1/reviews/replication/codex-on-antigravity/replay/data/
+./run.sh  19.14s user 2.04s system 81% cpu 25.935 total
+exit=0

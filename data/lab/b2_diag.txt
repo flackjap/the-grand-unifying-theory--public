@@ -1,0 +1,40 @@
+== b2_selftest.txt (3 runs)
+[diag] step-size collapses=0, r_max hits=0, step-limit hits=0
+[diag] step-size collapses=0, r_max hits=0, step-limit hits=0
+[diag] step-size collapses=0, r_max hits=0, step-limit hits=0
+== b2_mfls_branch.csv
+[diag] step-size collapses=0, r_max hits=0, step-limit hits=0
+== b2_branch_thr1e-7.csv
+[diag] step-size collapses=0, r_max hits=0, step-limit hits=0
+== b2_refine.csv
+[diag] step-size collapses=0, r_max hits=0, step-limit hits=0
+== b2_source_match.csv
+[diag] step-size collapses=0, r_max hits=0, step-limit hits=0
+== b2_convergence.csv
+[diag] step-size collapses=0, r_max hits=0, step-limit hits=0
+== b2_lowp.csv
+[diag] step-size collapses=0, r_max hits=0, step-limit hits=0
+== b2_subnormal.csv
+[diag] step-size collapses=0, r_max hits=0, step-limit hits=0
+== b2_sn_limit.txt
+[diag] step-size collapses=0, r_max hits=0, step-limit hits=0
+== b2_prec.csv
+[diag] step-size collapses=0, r_max hits=0, step-limit hits=0
+== b2_scan.csv
+[diag] step-size collapses=0, r_max hits=0, step-limit hits=0
+[diag] step-size collapses=0, r_max hits=0, step-limit hits=0
+[diag] step-size collapses=0, r_max hits=0, step-limit hits=0
+[diag] step-size collapses=0, r_max hits=0, step-limit hits=0
+[diag] step-size collapses=0, r_max hits=0, step-limit hits=0
+[diag] step-size collapses=0, r_max hits=0, step-limit hits=0
+[diag] step-size collapses=0, r_max hits=0, step-limit hits=0
+[diag] step-size collapses=0, r_max hits=0, step-limit hits=0
+[diag] step-size collapses=0, r_max hits=0, step-limit hits=0
+[diag] step-size collapses=0, r_max hits=0, step-limit hits=0
+[diag] step-size collapses=0, r_max hits=0, step-limit hits=0
+[diag] step-size collapses=0, r_max hits=0, step-limit hits=0
+[diag] step-size collapses=0, r_max hits=0, step-limit hits=0
+[diag] step-size collapses=0, r_max hits=0, step-limit hits=0
+[diag] step-size collapses=0, r_max hits=0, step-limit hits=0
+[diag] step-size collapses=0, r_max hits=0, step-limit hits=0
+[diag] step-size collapses=0, r_max hits=0, step-limit hits=0

@@ -1,0 +1,165 @@
+--- sim/e7_two_body.cpp	2026-11-30 12:09:51
++++ sim/lab/b6c/e7_two_body_param.cpp	2026-11-30 13:58:12
+@@ -15,6 +15,9 @@
+ #include <algorithm>
+ #include <iostream>
+ #include <string>
++#include <chrono>    // [B6c] per-configuration wall time
++#include <cstdlib>   // [B6c] argv parsing
++#include <cstring>   // [B6c] argv parsing
+ 
+ constexpr double PI = 3.14159265358979323846;
+ 
+@@ -251,9 +254,13 @@
+     inline int idx(int i, int j) const { return i * Nz + j; }
+ };
+ 
++// [B6c] diagnostics only: final SOR max-update and iteration count (numerics unchanged)
++struct SolverStats { int iters = -1; double last_max_res = -1.0; bool converged = false; };
++
+ void solve_sigma_elliptic(const AxisymGrid& g, const std::vector<double>& psi2,
+                           std::vector<double>& sigma, double m_sigma = 0.0,
+-                          int max_iter = 5000, double tol = 1e-11) {
++                          int max_iter = 5000, double tol = 1e-11,
++                          SolverStats* stats = nullptr) {
+     const int Nr = g.Nr, Nz = g.Nz;
+     const double h = g.h, h2 = h * h, m2 = m_sigma * m_sigma;
+     double rho_jac = 0.5 * (std::cos(PI / Nr) + std::cos(PI / Nz));
+@@ -295,12 +302,18 @@
+             double z1 = std::abs(g.z(Nz - 1)), R1 = std::hypot(r_b, z1), a1 = h * (1.0 / R1 + m_sigma) * (z1 / R1);
+             sigma[g.idx(i, Nz - 1)] = (sigma[g.idx(i, Nz - 2)] + a1) / (1.0 + a1);
+         }
+-        if (max_res < tol && iter > 20) break;
++        if (stats) { stats->iters = iter + 1; stats->last_max_res = max_res; }
++        if (max_res < tol && iter > 20) { if (stats) stats->converged = true; break; }
+     }
+ }
+ 
+ struct TwoBodyMeas {
+     double E_tot, Q_tot, Omega_tot, F_stress_ext, C_tot;
++    // [B6c] extra printed diagnostics (appended; original five fields unchanged)
++    double F_raw = 0, F_tail = 0, Lr = 0, z_mid = 0;
++    double E_psi_kin = 0, E_psi_grad = 0, E_int_pot = 0, E_sig_exact = 0;
++    double sbgA = 1, sbgB = 1, w_ref = 0;
++    SolverStats solver;
+ };
+ 
+ // Adiabatic local-background rescaling:
+@@ -354,7 +367,8 @@
+         }
+     }
+ 
+-    solve_sigma_elliptic(g, psi2, sigma, m_sigma);
++    SolverStats sstats;  // [B6c] diagnostics only
++    solve_sigma_elliptic(g, psi2, sigma, m_sigma, 5000, 1e-11, &sstats);
+ 
+     double E_psi_kin = 0, E_psi_grad = 0, E_int_pot = 0, E_sig_exact = 0, Q_tot = 0, C_int = 0;
+     for (int i = 0; i < Nr - 1; ++i) {
+@@ -411,7 +425,18 @@
+     // Grand potential Omega = E - w_ref * Q (for equal solitons with signB=+1, matches fixed-Q interaction even at small R!)
+     double w_ref = 0.5 * (sbgA * solA.omega + (solB ? sbgB * solB->omega : sbgA * solA.omega));
+     double Omega_tot = E_tot - w_ref * Q_tot;
+-    return {E_tot, Q_tot, Omega_tot, F_ext, C_int / (4.0 * PI)};
++    TwoBodyMeas out{E_tot, Q_tot, Omega_tot, F_ext, C_int / (4.0 * PI)};
++    // [B6c] diagnostics only (no effect on the five original fields)
++    double F_tail_print = 0.0;
++    if (solB != nullptr && m_sigma == 0.0) {   // same closed form as above, recomputed for printing only
++        double Rsep = std::abs(zB - zA), Lr = (Nr - 1) * h, a = 0.25 * Rsep * Rsep;
++        double CA = solA.C_1d, CB = solB->C_1d, w0 = Lr * Lr + a;
++        F_tail_print = 0.5 * PI * ((CA * CA + CB * CB) * a / (w0 * w0) - (CA + CB) * (CA + CB) / w0);
++    }
++    out.F_raw = F_raw; out.F_tail = F_tail_print; out.Lr = (Nr - 1) * h; out.z_mid = g.z(j_mid);
++    out.E_psi_kin = E_psi_kin; out.E_psi_grad = E_psi_grad; out.E_int_pot = E_int_pot; out.E_sig_exact = E_sig_exact;
++    out.sbgA = sbgA; out.sbgB = sbgB; out.w_ref = w_ref; out.solver = sstats;
++    return out;
+ }
+ 
+ void run_coleman_negative_control() {
+@@ -711,7 +736,7 @@
+     return {aA_meas, aB_meas, aRel_meas, aA_1pn, aB_1pn, aRel_1pn, E_drift, Pz_max};
+ }
+ 
+-int main() {
++int run_original_main() {   // [B6c] renamed from main(); body unchanged
+     RadialSoliton S1 = build_mfls(0.60); // omega=0.66397, E=25.359, C=2.018, R_rms=4.38
+     RadialSoliton S2 = build_mfls(0.30); // omega=0.47403, E=43.658, C=3.474, R_rms=4.68
+     std::printf("Reference Soliton S1: omega=%.5f, E=%.4f, Q=%.4f, C=%.5f, R_rms=%.3f\n",
+@@ -819,4 +844,78 @@
+     run_freefall_pde("S1+S1 Finer grid (dtheta=0, h=0.16)", S1, S1, R0, 0.0, +1, 48.0, 60.0, 0.16, T_end);
+ 
+     return 0;
++}
++
++// ============================================================================
++// [B6c] Run-matrix control (new). Uses only measure_mfls_config/build_mfls as is.
++//   full                                  -> run_original_main() (reproduction guard)
++//   sweep ID Lrho Lz h R1,R2,... PM       -> one grid; PM=1 adds position-matched singles
++// ============================================================================
++static void print_row(const char* kind, const char* id, double Lrho, double Lz_req, double h,
++                      const AxisymGrid& g, double R, double zA, double zB,
++                      const TwoBodyMeas& m, double wall) {
++    std::printf("ROW,%s,%s,%.4f,%.4f,%.4f,%d,%d,%.10f,%.10f,%.10f,%.4f,%.4f,%.4f,"
++                "%.15e,%.15e,%.15e,%.15e,%.15e,%.15e,%.15e,%.15e,%.15e,%.15e,%.15e,"
++                "%.15e,%.15e,%.15e,%d,%.6e,%d,%.4f\n",
++                kind, id, Lrho, Lz_req, h, g.Nr, g.Nz, g.Lz, m.Lr, m.z_mid, R, zA, zB,
++                m.E_tot, m.Q_tot, m.Omega_tot, m.F_stress_ext, m.C_tot, m.F_raw, m.F_tail,
++                m.E_psi_kin, m.E_psi_grad, m.E_int_pot, m.E_sig_exact,
++                m.sbgA, m.sbgB, m.w_ref, m.solver.iters, m.solver.last_max_res,
++                m.solver.converged ? 1 : 0, wall);
++    std::fflush(stdout);
+ }
++
++int run_sweep(const char* id, double Lrho, double Lz, double h, const std::vector<double>& Rs, bool pm) {
++    RadialSoliton S1 = build_mfls(0.60);
++    std::printf("S1,%.17g,%.17g,%.17g,%.17g,%.17g\n", S1.omega, S1.E_1d, S1.Q_1d, S1.C_1d, S1.R_rms);
++    AxisymGrid g(Lrho, Lz, h);
++    double zmid = g.z((g.Nz - 1) / 2);
++    double Rmax = *std::max_element(Rs.begin(), Rs.end());
++    std::printf("GRID,%s,Lrho=%.4f,Lz_req=%.4f,h=%.4f,Nr=%d,Nz=%d,Lz_eff=%.10f,Lr=%.10f,zmid=%.3e,margin=%.4f\n",
++                id, Lrho, Lz, h, g.Nr, g.Nz, g.Lz, (g.Nr - 1) * h, zmid, g.Lz - 0.5 * Rmax);
++    if (std::abs(zmid) > 1e-12) { std::printf("GUARD_FAIL midplane z=%.3e\n", zmid); return 3; }
++    if (g.Lz - 0.5 * Rmax < 30.0) { std::printf("GUARD_FAIL axial margin %.4f < 30\n", g.Lz - 0.5 * Rmax); return 4; }
++    std::printf("HEADER,kind,id,Lrho,Lz_req,h,Nr,Nz,Lz_eff,Lr,z_mid,R,zA,zB,E_tot,Q_tot,Omega_tot,F_ext,C_tot,"
++                "F_raw,F_tail,E_psi_kin,E_psi_grad,E_int_pot,E_sig_exact,sbgA,sbgB,w_ref,"
++                "solver_iters,solver_res,solver_conv,wall_s\n");
++    using clk = std::chrono::steady_clock;
++    {
++        auto t0 = clk::now();
++        auto m = measure_mfls_config(g, S1, 0.0, nullptr, 0.0, 0.0, +1, 0.0, false);
++        double w = std::chrono::duration<double>(clk::now() - t0).count();
++        print_row("single0", id, Lrho, Lz, h, g, 0.0, 0.0, 0.0, m, w);
++    }
++    for (double R : Rs) {
++        auto t0 = clk::now();
++        auto m = measure_mfls_config(g, S1, -0.5 * R, &S1, +0.5 * R, 0.0, +1, 0.0, true);
++        double w = std::chrono::duration<double>(clk::now() - t0).count();
++        print_row("two", id, Lrho, Lz, h, g, R, -0.5 * R, +0.5 * R, m, w);
++        if (pm) {
++            auto t1 = clk::now();
++            auto s = measure_mfls_config(g, S1, +0.5 * R, nullptr, 0.0, 0.0, +1, 0.0, false);
++            double w1 = std::chrono::duration<double>(clk::now() - t1).count();
++            print_row("singlepm", id, Lrho, Lz, h, g, R, +0.5 * R, 0.0, s, w1);
++        }
++    }
++    std::printf("DONE,%s\n", id);
++    return 0;
++}
++
++int main(int argc, char** argv) {
++    if (argc >= 2 && std::strcmp(argv[1], "full") == 0) return run_original_main();
++    if (argc == 8 && std::strcmp(argv[1], "sweep") == 0) {
++        std::vector<double> Rs;
++        std::string list = argv[6];
++        size_t pos = 0;
++        while (pos < list.size()) {
++            size_t c = list.find(',', pos);
++            if (c == std::string::npos) c = list.size();
++            Rs.push_back(std::atof(list.substr(pos, c - pos).c_str()));
++            pos = c + 1;
++        }
++        return run_sweep(argv[2], std::atof(argv[3]), std::atof(argv[4]), std::atof(argv[5]), Rs,
++                         std::atoi(argv[7]) != 0);
++    }
++    std::fprintf(stderr, "usage: %s full | sweep ID Lrho Lz h R1,R2,... PM\n", argv[0]);
++    return 2;
++}

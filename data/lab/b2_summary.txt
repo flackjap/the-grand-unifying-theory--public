@@ -1,0 +1,368 @@
+=== 0. Validity (central cut + both stencil cuts + no unclassified shooting integrations) ===
+branch         : rows=148, valid=145, invalid=3 (inside [0.22,0.95]: 0); unclassified shooting integrations total=0
+   failed central cuts=0, rows with a failed stencil cut=3; omega of invalid rows in [0.999942, 0.999967]
+branch thr1e-7 : rows=148, valid=123, invalid=25 (inside [0.22,0.95]: 0); unclassified shooting integrations total=0
+   failed central cuts=21, rows with a failed stencil cut=24; omega of invalid rows in [0.995590, 0.999967]
+refine         : rows=600, valid=600, invalid=0 (inside [0.22,0.95]: 0); unclassified shooting integrations total=0
+lowp           : rows=31, valid=31, invalid=0 (inside [0.22,0.95]: 0); unclassified shooting integrations total=0
+subnormal      : rows=18, valid=18, invalid=0 (inside [0.22,0.95]: 0); unclassified shooting integrations total=0
+source match: rows=6, valid=6
+integration-failure diagnostics per run (b2_diag.txt):
+   == b2_selftest.txt (3 runs)
+   [diag] step-size collapses=0, r_max hits=0, step-limit hits=0
+   [diag] step-size collapses=0, r_max hits=0, step-limit hits=0
+   [diag] step-size collapses=0, r_max hits=0, step-limit hits=0
+   == b2_mfls_branch.csv
+   [diag] step-size collapses=0, r_max hits=0, step-limit hits=0
+   == b2_branch_thr1e-7.csv
+   [diag] step-size collapses=0, r_max hits=0, step-limit hits=0
+   == b2_refine.csv
+   [diag] step-size collapses=0, r_max hits=0, step-limit hits=0
+   == b2_source_match.csv
+   [diag] step-size collapses=0, r_max hits=0, step-limit hits=0
+   == b2_convergence.csv
+   [diag] step-size collapses=0, r_max hits=0, step-limit hits=0
+   == b2_lowp.csv
+   [diag] step-size collapses=0, r_max hits=0, step-limit hits=0
+   == b2_subnormal.csv
+   [diag] step-size collapses=0, r_max hits=0, step-limit hits=0
+   == b2_sn_limit.txt
+   [diag] step-size collapses=0, r_max hits=0, step-limit hits=0
+   == b2_prec.csv
+   [diag] step-size collapses=0, r_max hits=0, step-limit hits=0
+   == b2_scan.csv
+   [diag] step-size collapses=0, r_max hits=0, step-limit hits=0
+   [diag] step-size collapses=0, r_max hits=0, step-limit hits=0
+   [diag] step-size collapses=0, r_max hits=0, step-limit hits=0
+   [diag] step-size collapses=0, r_max hits=0, step-limit hits=0
+   [diag] step-size collapses=0, r_max hits=0, step-limit hits=0
+   [diag] step-size collapses=0, r_max hits=0, step-limit hits=0
+   [diag] step-size collapses=0, r_max hits=0, step-limit hits=0
+   [diag] step-size collapses=0, r_max hits=0, step-limit hits=0
+   [diag] step-size collapses=0, r_max hits=0, step-limit hits=0
+   [diag] step-size collapses=0, r_max hits=0, step-limit hits=0
+   [diag] step-size collapses=0, r_max hits=0, step-limit hits=0
+   [diag] step-size collapses=0, r_max hits=0, step-limit hits=0
+   [diag] step-size collapses=0, r_max hits=0, step-limit hits=0
+   [diag] step-size collapses=0, r_max hits=0, step-limit hits=0
+   [diag] step-size collapses=0, r_max hits=0, step-limit hits=0
+   [diag] step-size collapses=0, r_max hits=0, step-limit hits=0
+   [diag] step-size collapses=0, r_max hits=0, step-limit hits=0
+
+=== 1. Sampling ===
+branch: points=148, omega in [0.003937225425, 0.99996737], in [0.22,0.95]: 74, max omega gap inside = 0.02266
+refine: points=600, omega in [0.213363322550, 0.95501473], in [0.22,0.95]: 575, max omega gap inside = 0.00222
+branch: omega<0.22: 22, omega>0.95: 52, sigma(0)<0.01: 29
+min sigma(0): branch 6.961636e-201; lowp 6.9817400000e-301 (omega = 0.002636893336); subnormal control 6.983477e-313 (omega = 0.0025364465)
+
+=== 2. Criteria AT SAMPLED POINTS (valid rows) ===
+branch         : valid=145; all E/Q<1: True; all local dQ/dw<0: True; in [0.22,0.95]: n=74, min 1-E/Q=0.018508, least negative dQ/dw=-68.8057 at omega=0.87305
+refine         : valid=600; all E/Q<1: True; all local dQ/dw<0: True; in [0.22,0.95]: n=575, min 1-E/Q=0.017467, least negative dQ/dw=-68.8010 at omega=0.87053
+lowp           : valid=31; all E/Q<1: True; all local dQ/dw<0: True; in [0.22,0.95]: n=1, min 1-E/Q=0.578968, least negative dQ/dw=-2060.8515 at omega=0.25027
+subnormal      : valid=18; all E/Q<1: True; all local dQ/dw<0: True
+branch thr1e-7 : valid=123; all E/Q<1: True; all local dQ/dw<0: True; in [0.22,0.95]: n=74, min 1-E/Q=0.018508, least negative dQ/dw=-68.8057 at omega=0.87305
+branch: omega strictly increasing in sample order: True; Q strictly decreasing: True; min local domega/dlnp = 8.4394e-06; all grid dQ/dw<0: True
+refine: omega strictly increasing in sample order: True; Q strictly decreasing: True; min local domega/dlnp = 2.6149e-02; all grid dQ/dw<0: True
+max |grid/local - 1|: branch inside [0.22,0.95] = 2.310e-02; refine = 2.712e-05
+E/Q > omega at every branch/refine/lowp point (D1): True
+max E/Q on branch = 0.9999891230 at omega = 0.99996737
+
+=== 3. Lowp: centered slopes and identity residuals (archived; B2-03) ===
+rows=31, valid=31, all dQ/dw<0: True, max |rel identity residual| = 6.593e-07
+consistency of the slope with the observed scaling Q*w^2 ~ K: (dQ/dw) / (-2 Q / w) [=1 iff dlnQ/dlnw = -2]
+   omega=0.002637  dQ/dw=-2.112751e+09  ratio=1.00641
+   omega=0.003158  dQ/dw=-1.227480e+09  ratio=1.00703
+   omega=0.003937  dQ/dw=-6.319853e+08  ratio=1.00787
+   omega=0.042620  dQ/dw=-4.715641e+05  ratio=1.02714
+   omega=0.150670  dQ/dw=-9.918010e+03  ratio=1.05115
+   omega=0.188050  dQ/dw=-5.003750e+03  ratio=1.05580
+   omega=0.250267  dQ/dw=-2.060852e+03  ratio=1.05957
+subnormal control (p=1e-300..1e-312 x rtol 1e-10,1e-11,1e-12):
+   rtol=1e-10 sigma0=6.982e-301 omega=0.002636893351 Q=2767802.836677 E/Q=0.0052071750 dQ/dw=-2.112696e+09 resid=+1.98e-05 valid=1
+   rtol=1e-10 sigma0=6.982e-305 omega=0.002602537199 Q=2841836.997609 E/Q=0.0051397648 dQ/dw=-2.197809e+09 resid=-5.61e-08 valid=1
+   rtol=1e-10 sigma0=6.983e-307 omega=0.002585693369 Q=2879220.086648 E/Q=0.0051067124 dQ/dw=-2.241165e+09 resid=+4.64e-06 valid=1
+   rtol=1e-10 sigma0=6.983e-309 omega=0.002569066601 Q=2916847.219481 E/Q=0.0050740838 dQ/dw=-2.285111e+09 resid=-5.05e-08 valid=1
+   rtol=1e-10 sigma0=6.983e-311 omega=0.002552652648 Q=2954718.567485 E/Q=0.0050418709 dQ/dw=-2.329619e+09 resid=-2.38e-08 valid=1
+   rtol=1e-10 sigma0=6.983e-313 omega=0.002536447182 Q=2992834.758745 E/Q=0.0050100651 dQ/dw=-2.374694e+09 resid=-6.74e-08 valid=1
+   rtol=1e-11 sigma0=6.982e-301 omega=0.002636893336 Q=2767802.867724 E/Q=0.0052071750 dQ/dw=-2.112751e+09 resid=-1.22e-07 valid=1
+   rtol=1e-11 sigma0=6.982e-305 omega=0.002602537074 Q=2841837.272635 E/Q=0.0051397646 dQ/dw=-2.197802e+09 resid=-1.15e-07 valid=1
+   rtol=1e-11 sigma0=6.983e-307 omega=0.002585693100 Q=2879220.689876 E/Q=0.0051067119 dQ/dw=-2.241176e+09 resid=-6.12e-08 valid=1
+   rtol=1e-11 sigma0=6.983e-309 omega=0.002569066171 Q=2916848.203645 E/Q=0.0050740830 dQ/dw=-2.285110e+09 resid=-1.75e-06 valid=1
+   rtol=1e-11 sigma0=6.983e-311 omega=0.002552652129 Q=2954719.777451 E/Q=0.0050418699 dQ/dw=-2.329616e+09 resid=-5.87e-08 valid=1
+   rtol=1e-11 sigma0=6.983e-313 omega=0.002536446922 Q=2992835.376521 E/Q=0.0050100646 dQ/dw=-2.374645e+09 resid=-4.89e-07 valid=1
+   rtol=1e-12 sigma0=6.982e-301 omega=0.002636893332 Q=2767802.875576 E/Q=0.0052071750 dQ/dw=-2.112738e+09 resid=-2.31e-07 valid=1
+   rtol=1e-12 sigma0=6.982e-305 omega=0.002602537039 Q=2841837.350763 E/Q=0.0051397645 dQ/dw=-2.197807e+09 resid=-6.62e-08 valid=1
+   rtol=1e-12 sigma0=6.983e-307 omega=0.002585693019 Q=2879220.871967 E/Q=0.0051067117 dQ/dw=-2.241178e+09 resid=-4.64e-08 valid=1
+   rtol=1e-12 sigma0=6.983e-309 omega=0.002569066011 Q=2916848.567484 E/Q=0.0050740827 dQ/dw=-2.285105e+09 resid=-1.15e-07 valid=1
+   rtol=1e-12 sigma0=6.983e-311 omega=0.002552651853 Q=2954720.421223 E/Q=0.0050418693 dQ/dw=-2.329630e+09 resid=+5.87e-08 valid=1
+   rtol=1e-12 sigma0=6.983e-313 omega=0.002536446485 Q=2992836.413689 E/Q=0.0050100638 dQ/dw=-2.374683e+09 resid=-1.70e-07 valid=1
+   p=1e-312: rtol spread rel. omega=2.75e-07, rel. Q=5.53e-07
+   p=1e-310: rtol spread rel. omega=3.11e-07, rel. Q=6.27e-07
+   p=1e-308: rtol spread rel. omega=2.30e-07, rel. Q=4.62e-07
+   p=1e-306: rtol spread rel. omega=1.35e-07, rel. Q=2.73e-07
+   p=1e-304: rtol spread rel. omega=6.15e-08, rel. Q=1.24e-07
+   p=1e-300: rtol spread rel. omega=7.21e-09, rel. Q=1.41e-08
+
+=== 4. Between samples: CONDITIONAL statement (not a proof; r2 rewrite, review B2-R1-01) ===
+Pool = valid sampled rows PLUS the two exact interval-end solves omega=0.22, 0.95 (b2_prec.csv, base).
+Every gap [w_i, w_{i+1}] of the pool that intersects [0.22,0.95] is analysed (including the gaps that
+contain the interval ends), so the analysed gaps cover the whole closed interval.
+Premises: P-reg (a C^1 branch p -> (omega,Q,E) exists for every p in the analysed range and is the
+continuation of the sampled solutions); P-err(eta) (the TRUE slope and domega/dlnp at each sample lie
+within relative eta of the computed value, the TRUE 1-E/Q within absolute eta_m, and computed omega and
+ln p positions are exact to within the same margins); P-Lip(K) (inside every analysed gap the true
+quantity is Lipschitz with constant <= K * L_obs, L_obs = largest finite-difference variation observed
+over the analysed gaps).  Under all three, no sign change / turning point / E/Q=1 crossing occurs on
+[0.22,0.95] if K < K_max = min over gaps of L_req(eta)/L_obs.  The premises are NOT established; the
+eta values below are assumed, and the empirical changes of Sec. 11 are not certified bounds.
+exact-end solves (base): omega=0.219999999999999 valid=1 dQ/dw=-3076.949938 E/Q=0.376373524 domega/dlnp=2.779861e-02; omega=0.949999999999994 valid=1 dQ/dw=-82.581428 E/Q=0.982567427 domega/dlnp=4.552706e-02
+r2 construction (exact-abscissa premise; lower bracketing margin only ~1e-15; superseded by r3 below):
+  branch: 76 analysed gaps over 77 pool points, covering [0.219999999999999, 0.951797227026000] (contains [0.22,0.95]: True); max gap 0.02266
+     at all analysed gap ends: slopes < 0: True; domega/dlnp > 0: True; 1-E/Q > 0: True; min 1-E/Q = 0.016778; least negative slope = -68.8057
+     eta=0e+00: dQ/dw sign change: K_max global=0.268, local(own+neighbour gaps)=5.3; omega(p) turning: K_max global=1.71
+     eta=1e-06: dQ/dw sign change: K_max global=0.268, local(own+neighbour gaps)=5.3; omega(p) turning: K_max global=1.71
+     eta=1e-04: dQ/dw sign change: K_max global=0.268, local(own+neighbour gaps)=5.3; omega(p) turning: K_max global=1.71
+     eta=1e-02: dQ/dw sign change: K_max global=0.265, local(own+neighbour gaps)=5.2; omega(p) turning: K_max global=1.69
+     eta_m=0e+00: E/Q=1 crossing: K_max global=5.04
+     eta_m=1e-06: E/Q=1 crossing: K_max global=5.04
+     eta_m=1e-04: E/Q=1 crossing: K_max global=5.02
+  refine: 577 analysed gaps over 578 pool points, covering [0.219999999999999, 0.950570879298000] (contains [0.22,0.95]: True); max gap 0.00222
+     at all analysed gap ends: slopes < 0: True; domega/dlnp > 0: True; 1-E/Q > 0: True; min 1-E/Q = 0.017225; least negative slope = -68.8010
+     eta=0e+00: dQ/dw sign change: K_max global=1.753, local(own+neighbour gaps)=185.9; omega(p) turning: K_max global=68.49
+     eta=1e-06: dQ/dw sign change: K_max global=1.753, local(own+neighbour gaps)=185.9; omega(p) turning: K_max global=68.49
+     eta=1e-04: dQ/dw sign change: K_max global=1.753, local(own+neighbour gaps)=185.8; omega(p) turning: K_max global=68.49
+     eta=1e-02: dQ/dw sign change: K_max global=1.735, local(own+neighbour gaps)=184.0; omega(p) turning: K_max global=67.81
+     eta_m=0e+00: E/Q=1 crossing: K_max global=34.67
+     eta_m=1e-06: E/Q=1 crossing: K_max global=34.67
+     eta_m=1e-04: E/Q=1 crossing: K_max global=34.48
+r3 construction (review B2-R2-02): outer pool point on each side with margin >= 1e-05; true widths bounded by archived width + 2 eps (P-pos):
+  branch: 77 analysed gaps over 78 pool points (exact-end solves are interior pool points); outer points omega_lo=0.203263099146 (margin below 0.22: 1.674e-02), omega_hi=0.951797227026 (margin above 0.95: 1.797e-03); max archived gap 0.02266
+     coverage of [0.22,0.95] by the true gap chain holds under P-pos(eps_w) for eps_w < 1.797e-03 (all tested eps_w qualify)
+     at all analysed gap ends: slopes < 0: True; domega/dlnp > 0: True; 1-E/Q > 0: True; min 1-E/Q = 0.016778; least negative slope = -68.8057
+     eps_w=0e+00 eps_lnp=0.0e+00 eta=0e+00: dQ/dw sign change K_max global=0.212, local=5.3; omega(p) turning K_max global=1.43
+     eps_w=0e+00 eps_lnp=0.0e+00 eta=1e-02: dQ/dw sign change K_max global=0.210, local=5.2; omega(p) turning K_max global=1.42
+     eps_w=0e+00 eta_m=0e+00: E/Q=1 crossing K_max global=4.97
+     eps_w=0e+00 eta_m=1e-04: E/Q=1 crossing K_max global=4.94
+     eps_w=1e-12 eps_lnp=5.1e-07 eta=0e+00: dQ/dw sign change K_max global=0.212, local=5.3; omega(p) turning K_max global=1.43
+     eps_w=1e-12 eps_lnp=5.1e-07 eta=1e-02: dQ/dw sign change K_max global=0.210, local=5.2; omega(p) turning K_max global=1.42
+     eps_w=1e-12 eta_m=0e+00: E/Q=1 crossing K_max global=4.97
+     eps_w=1e-12 eta_m=1e-04: E/Q=1 crossing K_max global=4.94
+     eps_w=1e-09 eps_lnp=5.1e-07 eta=0e+00: dQ/dw sign change K_max global=0.212, local=5.3; omega(p) turning K_max global=1.43
+     eps_w=1e-09 eps_lnp=5.1e-07 eta=1e-02: dQ/dw sign change K_max global=0.210, local=5.2; omega(p) turning K_max global=1.42
+     eps_w=1e-09 eta_m=0e+00: E/Q=1 crossing K_max global=4.97
+     eps_w=1e-09 eta_m=1e-04: E/Q=1 crossing K_max global=4.94
+     eps_w=1e-06 eps_lnp=5.1e-07 eta=0e+00: dQ/dw sign change K_max global=0.212, local=5.3; omega(p) turning K_max global=1.43
+     eps_w=1e-06 eps_lnp=5.1e-07 eta=1e-02: dQ/dw sign change K_max global=0.210, local=5.2; omega(p) turning K_max global=1.42
+     eps_w=1e-06 eta_m=0e+00: E/Q=1 crossing K_max global=4.97
+     eps_w=1e-06 eta_m=1e-04: E/Q=1 crossing K_max global=4.94
+  refine: 578 analysed gaps over 579 pool points (exact-end solves are interior pool points); outer points omega_lo=0.219695569767 (margin below 0.22: 3.044e-04), omega_hi=0.950570879298 (margin above 0.95: 5.709e-04); max archived gap 0.00222
+     coverage of [0.22,0.95] by the true gap chain holds under P-pos(eps_w) for eps_w < 3.044e-04 (all tested eps_w qualify)
+     at all analysed gap ends: slopes < 0: True; domega/dlnp > 0: True; 1-E/Q > 0: True; min 1-E/Q = 0.017225; least negative slope = -68.8010
+     eps_w=0e+00 eps_lnp=0.0e+00 eta=0e+00: dQ/dw sign change K_max global=1.746, local=185.9; omega(p) turning K_max global=68.49
+     eps_w=0e+00 eps_lnp=0.0e+00 eta=1e-02: dQ/dw sign change K_max global=1.729, local=184.0; omega(p) turning K_max global=67.81
+     eps_w=0e+00 eta_m=0e+00: E/Q=1 crossing K_max global=34.66
+     eps_w=0e+00 eta_m=1e-04: E/Q=1 crossing K_max global=34.47
+     eps_w=1e-12 eps_lnp=5.1e-07 eta=0e+00: dQ/dw sign change K_max global=1.746, local=185.9; omega(p) turning K_max global=68.49
+     eps_w=1e-12 eps_lnp=5.1e-07 eta=1e-02: dQ/dw sign change K_max global=1.729, local=184.0; omega(p) turning K_max global=67.80
+     eps_w=1e-12 eta_m=0e+00: E/Q=1 crossing K_max global=34.66
+     eps_w=1e-12 eta_m=1e-04: E/Q=1 crossing K_max global=34.47
+     eps_w=1e-09 eps_lnp=5.1e-07 eta=0e+00: dQ/dw sign change K_max global=1.746, local=185.9; omega(p) turning K_max global=68.49
+     eps_w=1e-09 eps_lnp=5.1e-07 eta=1e-02: dQ/dw sign change K_max global=1.729, local=184.0; omega(p) turning K_max global=67.80
+     eps_w=1e-09 eta_m=0e+00: E/Q=1 crossing K_max global=34.66
+     eps_w=1e-09 eta_m=1e-04: E/Q=1 crossing K_max global=34.47
+     eps_w=1e-06 eps_lnp=5.1e-07 eta=0e+00: dQ/dw sign change K_max global=1.745, local=185.7; omega(p) turning K_max global=68.49
+     eps_w=1e-06 eps_lnp=5.1e-07 eta=1e-02: dQ/dw sign change K_max global=1.727, local=183.8; omega(p) turning K_max global=67.80
+     eps_w=1e-06 eta_m=0e+00: E/Q=1 crossing K_max global=34.56
+     eps_w=1e-06 eta_m=1e-04: E/Q=1 crossing K_max global=34.36
+
+=== 5. Virial identities and dE/dw = w dQ/dw (valid rows) ===
+branch         : max|4piC/E-1|=8.95e-10 max|I_ds/2I_df-1|=1.67e-09 max|I_Q/(I_df+I_int)-1|=1.65e-09; identity rel. residual max=4.314e-07 median=5.477e-09, max inside [0.22,0.95]=4.197e-08
+branch thr1e-7 : max|4piC/E-1|=3.00e-12 max|I_ds/2I_df-1|=1.70e-11 max|I_Q/(I_df+I_int)-1|=1.70e-11; identity rel. residual max=4.197e-08 median=6.433e-09, max inside [0.22,0.95]=4.197e-08
+refine         : max|4piC/E-1|=5.40e-11 max|I_ds/2I_df-1|=5.20e-11 max|I_Q/(I_df+I_int)-1|=3.80e-11; identity rel. residual max=4.198e-08 median=1.421e-08, max inside [0.22,0.95]=4.198e-08
+lowp           : max|4piC/E-1|=1.27e-09 max|I_ds/2I_df-1|=2.40e-09 max|I_Q/(I_df+I_int)-1|=2.39e-09; identity rel. residual max=6.593e-07 median=4.299e-09, max inside [0.22,0.95]=9.830e-10
+subnormal      : max|4piC/E-1|=1.37e-09 max|I_ds/2I_df-1|=2.59e-09 max|I_Q/(I_df+I_int)-1|=2.57e-09; identity rel. residual max=1.983e-05 median=1.148e-07
+thr 1e-7 vs base thr 1e-6 on 123 common valid points (74 inside [0.22,0.95]):
+   all: max rel change Q=3.02e-11, E=4.15e-10, dQ/dw=4.15e-07
+   inside: max rel change Q=1.31e-11, E=1.04e-11, dQ/dw=1.52e-10
+
+=== 6. Source table comparison (docs/Faza_A_B_Mikrodinamicki_Model_MFLS_E7.md Sec. 4.1) ===
+omega   | rel.dev: sigma0      f0         R_rms      Q          E          E/Q   | dQdw ours  src
+0.21853 | -6.36e-03 -4.99e-06 -8.53e-06 -4.94e-05 -4.99e-05 -1.07e-04 |  -3141.65 None
+0.37612 | +3.19e-04 -6.05e-05 -2.62e-05 +2.67e-05 -2.80e-05 -6.65e-05 |   -576.27 -882.6
+0.47403 | +8.44e-05 +5.11e-05 -9.84e-05 -7.60e-05 -5.22e-05 +2.17e-05 |   -281.43 -405.2
+0.66397 | -4.02e-05 -6.22e-06 +4.57e-06 -3.76e-05 -3.23e-05 -1.30e-05 |   -108.24 -133.7
+0.82982 | -7.64e-05 -2.19e-04 -3.67e-05 -1.40e-04 +3.15e-04 +2.57e-05 |    -70.58 -75.6
+0.94858 | +6.21e-05 -8.43e-04 -1.40e-05 +4.01e-04 -2.05e-04 -5.19e-05 |    -81.84 -74.4
+max |rel dev| over Q, E, E/Q = 4.005e-04  (target <= 5e-3)
+differences exceeding the half-unit rounding of the printed source digit (3):
+   Q@0.21853: |diff|=0.01603 > half-unit 0.005
+   E@0.21853: |diff|=0.00606 > half-unit 0.005
+   E_over_Q@0.94858: |diff|=0.00005 > half-unit 5e-05
+
+=== 7. Source dQ/dw column: mean-value-theorem bracket test ===
+Source dQ/dw = backward secant between consecutive members of a 10-member family (sim/e7_radial.cpp:474-477);
+the previous member lies in [omega_prev_tabulated, omega_i). MVT => secant in [min,max] of dQ/dw there
+(using sampled local slopes, branch + refine + match: a sampled range, not a rigorous enclosure).
+omega 0.21853->0.37612: local dQ/dw range [-3141.7, -576.3] ; source -882.6 inside: True ; our secant over tabulated pair = -1406.1; local at 0.37612 = -576.27
+omega 0.37612->0.47403: local dQ/dw range [-576.3, -281.4] ; source -405.2 inside: True ; our secant over tabulated pair = -405.1; local at 0.47403 = -281.43
+omega 0.47403->0.66397: local dQ/dw range [-281.4, -108.2] ; source -133.7 inside: True ; our secant over tabulated pair = -173.9; local at 0.66397 = -108.24
+omega 0.66397->0.82982: local dQ/dw range [-108.2, -70.6] ; source -75.6 inside: True ; our secant over tabulated pair = -85.1; local at 0.82982 = -70.58
+omega 0.82982->0.94858: local dQ/dw range [-81.8, -68.8] ; source -74.4 inside: True ; our secant over tabulated pair = -71.4; local at 0.94858 = -81.84
+
+=== 8. Asymptotics ===
+low-omega end (sigma0 -> 0):  omega*ln(1/sigma0), Q*omega^2, E*omega, (E/Q)/omega, R_rms*omega, f0;
+C/sqrt(Q/2) in B2 normalization and C/sqrt(Q_B2) (= LPS-normalized C/sqrt(Q_LPS/2), since Q_LPS = 2 Q_B2)
+  sigma0=6.98e-301 omega=0.002637  w*ln=1.8224  Qw2=19.2451  Ew=38.0041  (E/Q)/w=1.9747  Rw=1.6704  f0=0.69817  C/sqrt(Q/2)=0.9749  C/sqrt(Q)=0.6894
+  sigma0=6.94e-151 omega=0.005228  w*ln=1.8077  Qw2=19.0439  Ew=37.4072  (E/Q)/w=1.9643  Rw=1.6707  f0=0.69447  C/sqrt(Q/2)=0.9647  C/sqrt(Q)=0.6821
+  sigma0=6.90e-81 omega=0.009684  w*ln=1.7875  Qw2=18.7939  Ew=36.6675  (E/Q)/w=1.9510  Rw=1.6714  f0=0.68978  C/sqrt(Q/2)=0.9519  C/sqrt(Q)=0.6731
+  sigma0=6.85e-51 omega=0.015290  w*ln=1.7661  Qw2=18.5530  Ew=35.9556  (E/Q)/w=1.9380  Rw=1.6724  f0=0.68516  C/sqrt(Q/2)=0.9394  C/sqrt(Q)=0.6643
+  sigma0=6.72e-21 omega=0.036627  w*ln=1.7013  Qw2=17.9123  Ew=34.0616  (E/Q)/w=1.9016  Rw=1.6780  f0=0.67219  C/sqrt(Q/2)=0.9057  C/sqrt(Q)=0.6404
+  sigma0=6.69e-18 omega=0.042620  w*ln=1.6854  Qw2=17.7712  Ew=33.6432  (E/Q)/w=1.8931  Rw=1.6800  f0=0.66916  C/sqrt(Q/2)=0.8981  C/sqrt(Q)=0.6351
+  sigma0=6.65e-15 omega=0.050986  w*ln=1.6644  Qw2=17.5908  Ew=33.1069  (E/Q)/w=1.8821  Rw=1.6830  f0=0.66518  C/sqrt(Q/2)=0.8883  C/sqrt(Q)=0.6282
+  sigma0=6.60e-12 omega=0.063496  w*ln=1.6347  Qw2=17.3486  Ew=32.3838  (E/Q)/w=1.8666  Rw=1.6879  f0=0.65962  C/sqrt(Q/2)=0.8750  C/sqrt(Q)=0.6187
+  sigma0=6.51e-09 omega=0.084282  w*ln=1.5887  Qw2=16.9985  Ew=31.3297  (E/Q)/w=1.8431  Rw=1.6974  f0=0.65105  C/sqrt(Q/2)=0.8552  C/sqrt(Q)=0.6047
+  sigma0=6.35e-06 omega=0.125771  w*ln=1.5051  Qw2=16.4256  Ew=29.5716  (E/Q)/w=1.8003  Rw=1.7207  f0=0.63520  C/sqrt(Q/2)=0.8211  C/sqrt(Q)=0.5806
+  sigma0=5.88e-03 omega=0.250267  w*ln=1.2853  Qw2=15.2441  Ew=25.6456  (E/Q)/w=1.6823  Rw=1.8271  f0=0.58817  C/sqrt(Q/2)=0.7392  C/sqrt(Q)=0.5227
+high-omega end (eps = sqrt(1-w^2) -> 0): compare Q/eps -> 2N_SN, (1-E/Q)/eps^2 -> 1/6, dQdw*eps/w -> -2N_SN
+  omega=0.99973079 eps=0.02320  Q/eps=22.03266  (1-E/Q)/eps^2=0.166729  dQdw*eps/w=-22.0487  valid=1
+  omega=0.99977777 eps=0.02108  Q/eps=22.03126  (1-E/Q)/eps^2=0.166718  dQdw*eps/w=-22.0445  valid=1
+  omega=0.99981656 eps=0.01915  Q/eps=22.03010  (1-E/Q)/eps^2=0.166709  dQdw*eps/w=-22.0410  valid=1
+  omega=0.99984858 eps=0.01740  Q/eps=22.02915  (1-E/Q)/eps^2=0.166702  dQdw*eps/w=-22.0382  valid=1
+  omega=0.99987501 eps=0.01581  Q/eps=22.02836  (1-E/Q)/eps^2=0.166695  dQdw*eps/w=-22.0358  valid=1
+  omega=0.99989683 eps=0.01436  Q/eps=22.02771  (1-E/Q)/eps^2=0.166690  dQdw*eps/w=-22.0339  valid=1
+  omega=0.99991484 eps=0.01305  Q/eps=22.02717  (1-E/Q)/eps^2=0.166686  dQdw*eps/w=-22.0322  valid=1
+  omega=0.99992971 eps=0.01186  Q/eps=22.02673  (1-E/Q)/eps^2=0.166683  dQdw*eps/w=-22.0309  valid=1
+  omega=0.99994198 eps=0.01077  Q/eps=22.02636  (1-E/Q)/eps^2=0.166680  dQdw*eps/w=-22.0298  valid=0
+  omega=0.99995211 eps=0.00979  Q/eps=22.02606  (1-E/Q)/eps^2=0.166677  dQdw*eps/w=-22.0289  valid=1
+  omega=0.99996047 eps=0.00889  Q/eps=22.02581  (1-E/Q)/eps^2=0.166676  dQdw*eps/w=-22.0282  valid=0
+  omega=0.99996737 eps=0.00808  Q/eps=22.02561  (1-E/Q)/eps^2=0.166674  dQdw*eps/w=-22.0275  valid=0
+epsilon^2 scaling of the deviation, valid rows with omega>=0.99 (n=33, eps in [0.0098,0.1408]): (Q/eps - 2N)/eps^2 in [14.895, 15.175]  (2N from the sn run)
+
+=== 9. Convergence summary (max relative change vs 'base'; VALID rows only, invalid rows excluded) ===
+base rows valid: 8/8
+  rtol1e-8    : valid 8/8  max|dQ/Q|=5.98e-09  max|dE/E|=3.72e-09  max|d(dQdw)/dQdw|=7.25e-09  max|resid|=4.25e-08  sign(dQdw)<0 at all valid p: True
+  rtol1e-9    : valid 8/8  max|dQ/Q|=6.05e-10  max|dE/E|=3.47e-10  max|d(dQdw)/dQdw|=2.88e-08  max|resid|=4.20e-08  sign(dQdw)<0 at all valid p: True
+  rtol1e-10   : valid 8/8  max|dQ/Q|=5.57e-11  max|dE/E|=3.00e-11  max|d(dQdw)/dQdw|=2.89e-08  max|resid|=4.20e-08  sign(dQdw)<0 at all valid p: True
+  rtol1e-12   : valid 8/8  max|dQ/Q|=5.61e-12  max|dE/E|=3.95e-12  max|d(dQdw)/dQdw|=8.57e-08  max|resid|=4.20e-08  sign(dQdw)<0 at all valid p: True
+  thr1e-3     : valid 8/8  max|dQ/Q|=3.04e-06  max|dE/E|=8.34e-05  max|d(dQdw)/dQdw|=1.83e-02  max|resid|=1.76e-02  sign(dQdw)<0 at all valid p: True
+  thr1e-4     : valid 8/8  max|dQ/Q|=3.60e-08  max|dE/E|=8.61e-07  max|d(dQdw)/dQdw|=1.81e-04  max|resid|=1.77e-04  sign(dQdw)<0 at all valid p: True
+  thr1e-5     : valid 8/8  max|dQ/Q|=4.10e-10  max|dE/E|=8.86e-09  max|d(dQdw)/dQdw|=1.85e-06  max|resid|=1.81e-06  sign(dQdw)<0 at all valid p: True
+  thr1e-7     : valid 7/8  max|dQ/Q|=4.42e-12  max|dE/E|=9.31e-11  max|d(dQdw)/dQdw|=2.02e-08  max|resid|=4.20e-08  sign(dQdw)<0 at all valid p: True
+      excluded p=3.0e+02: cut_ok=0 stencil(+,-)=(1,1) dQ/dw=-2.7639e+02
+  r0fac1e-3   : valid 8/8  max|dQ/Q|=0.00e+00  max|dE/E|=2.72e-12  max|d(dQdw)/dQdw|=2.10e-08  max|resid|=4.20e-08  sign(dQdw)<0 at all valid p: True
+  r0fac1e-6   : valid 8/8  max|dQ/Q|=0.00e+00  max|dE/E|=3.20e-13  max|d(dQdw)/dQdw|=2.53e-08  max|resid|=4.20e-08  sign(dQdw)<0 at all valid p: True
+  btol1e-6    : valid 0/8
+      excluded p=1.0e-40: cut_ok=0 stencil(+,-)=(0,0) dQ/dw=1.5179e+06
+      excluded p=1.0e-06: cut_ok=0 stencil(+,-)=(0,0) dQ/dw=-2.7539e+04
+      excluded p=3.7e-03: cut_ok=0 stencil(+,-)=(0,0) dQ/dw=-3.1770e+03
+      excluded p=9.1e-02: cut_ok=0 stencil(+,-)=(0,0) dQ/dw=-6.4067e+02
+      excluded p=4.0e-01: cut_ok=0 stencil(+,-)=(0,0) dQ/dw=-2.3084e+02
+      excluded p=2.1e+00: cut_ok=0 stencil(+,-)=(0,0) dQ/dw=-8.4135e+01
+      excluded p=1.5e+01: cut_ok=0 stencil(+,-)=(0,0) dQ/dw=-7.8977e+01
+      excluded p=3.0e+02: cut_ok=0 stencil(+,-)=(0,0) dQ/dw=-1.8644e+02
+  btol1e-10   : valid 0/8
+      excluded p=1.0e-40: cut_ok=1 stencil(+,-)=(0,0) dQ/dw=-5.5027e+06
+      excluded p=1.0e-06: cut_ok=0 stencil(+,-)=(0,1) dQ/dw=-2.7606e+04
+      excluded p=3.7e-03: cut_ok=1 stencil(+,-)=(0,0) dQ/dw=-3.1212e+03
+      excluded p=9.1e-02: cut_ok=0 stencil(+,-)=(1,1) dQ/dw=-6.3780e+02
+      excluded p=4.0e-01: cut_ok=0 stencil(+,-)=(1,0) dQ/dw=-2.3038e+02
+      excluded p=2.1e+00: cut_ok=0 stencil(+,-)=(1,0) dQ/dw=-8.3897e+01
+      excluded p=1.5e+01: cut_ok=0 stencil(+,-)=(0,0) dQ/dw=-7.8704e+01
+      excluded p=3.0e+02: cut_ok=0 stencil(+,-)=(0,0) dQ/dw=-2.7632e+02
+  delta1e-2   : valid 8/8  max|dQ/Q|=0.00e+00  max|dE/E|=0.00e+00  max|d(dQdw)/dQdw|=1.17e-05  max|resid|=4.20e-06  sign(dQdw)<0 at all valid p: True
+  delta1e-4   : valid 8/8  max|dQ/Q|=0.00e+00  max|dE/E|=0.00e+00  max|d(dQdw)/dQdw|=1.31e-07  max|resid|=1.69e-08  sign(dQdw)<0 at all valid p: True
+  hfix_rc/400 : valid 8/8  max|dQ/Q|=2.82e-06  max|dE/E|=1.46e-06  max|d(dQdw)/dQdw|=4.19e-06  max|resid|=4.19e-08  sign(dQdw)<0 at all valid p: True
+  hfix_rc/800 : valid 8/8  max|dQ/Q|=1.37e-07  max|dE/E|=7.08e-08  max|d(dQdw)/dQdw|=2.03e-07  max|resid|=4.19e-08  sign(dQdw)<0 at all valid p: True
+  hfix_rc/1600: valid 8/8  max|dQ/Q|=5.21e-09  max|dE/E|=2.70e-09  max|d(dQdw)/dQdw|=8.89e-09  max|resid|=4.20e-08  sign(dQdw)<0 at all valid p: True
+  hfix_rc/3200: valid 8/8  max|dQ/Q|=1.73e-10  max|dE/E|=8.95e-11  max|d(dQdw)/dQdw|=2.42e-09  max|resid|=4.20e-08  sign(dQdw)<0 at all valid p: True
+
+=== 10. Multiple-solution scan (numerical observation at the stated resolution) ===
+  p=1.0e-200 omega=0.00394: window w_hat in (0,2.873], N=20000, UNDER->OVER=1, OVER->UNDER=0, unclassified=0, omega_hat spacing = window/N = 5e-05 of the window
+  p=1.0e-40 omega=0.01896: window w_hat in (0,2.93], N=20000, UNDER->OVER=1, OVER->UNDER=0, unclassified=0, omega_hat spacing = window/N = 5e-05 of the window
+  p=1.0e-10 omega=0.06917: window w_hat in (0,3.043], N=20000, UNDER->OVER=1, OVER->UNDER=0, unclassified=0, omega_hat spacing = window/N = 5e-05 of the window
+  p=1.0e-04 omega=0.15067: window w_hat in (0,3.195], N=20000, UNDER->OVER=1, OVER->UNDER=0, unclassified=0, omega_hat spacing = window/N = 5e-05 of the window
+  p=1.0e-03 omega=0.18805: window w_hat in (0,3.267], N=20000, UNDER->OVER=1, OVER->UNDER=0, unclassified=0, omega_hat spacing = window/N = 5e-05 of the window
+  p=3.7e-03 omega=0.21899: window w_hat in (0,3.33], N=20000, UNDER->OVER=1, OVER->UNDER=0, unclassified=0, omega_hat spacing = window/N = 5e-05 of the window
+  p=1.0e-02 omega=0.25027: window w_hat in (0,3.4], N=20000, UNDER->OVER=1, OVER->UNDER=0, unclassified=0, omega_hat spacing = window/N = 5e-05 of the window
+  p=3.0e-02 omega=0.29689: window w_hat in (0,3.519], N=20000, UNDER->OVER=1, OVER->UNDER=0, unclassified=0, omega_hat spacing = window/N = 5e-05 of the window
+  p=1.0e-01 omega=0.37122: window w_hat in (0,3.761], N=20000, UNDER->OVER=1, OVER->UNDER=0, unclassified=0, omega_hat spacing = window/N = 5e-05 of the window
+  p=3.0e-01 omega=0.47294: window w_hat in (0,5.03], N=20000, UNDER->OVER=1, OVER->UNDER=0, unclassified=0, omega_hat spacing = window/N = 5e-05 of the window
+  p=1.0e+00 omega=0.63192: window w_hat in (0,9.055], N=20000, UNDER->OVER=1, OVER->UNDER=0, unclassified=0, omega_hat spacing = window/N = 5e-05 of the window
+  p=3.0e+00 omega=0.79267: window w_hat in (0,19.36], N=20000, UNDER->OVER=1, OVER->UNDER=0, unclassified=0, omega_hat spacing = window/N = 5e-05 of the window
+  p=1.0e+01 omega=0.91671: window w_hat in (0,54.51], N=20000, UNDER->OVER=1, OVER->UNDER=0, unclassified=0, omega_hat spacing = window/N = 5e-05 of the window
+  p=3.0e+01 omega=0.96918: window w_hat in (0,154.6], N=20000, UNDER->OVER=1, OVER->UNDER=0, unclassified=0, omega_hat spacing = window/N = 5e-05 of the window
+  p=1.0e+02 omega=0.99038: window w_hat in (0,504.6], N=20000, UNDER->OVER=1, OVER->UNDER=0, unclassified=0, omega_hat spacing = window/N = 5e-05 of the window
+  p=1.0e+03 omega=0.99902: window w_hat in (0,5005], N=20000, UNDER->OVER=1, OVER->UNDER=0, unclassified=0, omega_hat spacing = window/N = 5e-05 of the window
+  p=1.0e+04 omega=0.99990: window w_hat in (0,5e+04], N=20000, UNDER->OVER=1, OVER->UNDER=0, unclassified=0, omega_hat spacing = window/N = 5e-05 of the window
+
+=== 11. r2 precision control (b2_prec.csv; review B2-R1-02/-05) ===
+Max change vs base over VALID (base, variant) pairs at EQUAL p: relative for omega, Q, E, dQ/dw,
+domega/dlnp; absolute for E/Q.  Empirical sensitivity to the listed settings only; not certified bounds.
+  low (omega<0.2): 8 p values, omega in [0.002536447, 0.188050437]
+     rtol1e-12: valid pairs 8/8; omega 1.7e-07  Q 3.5e-07  E 1.8e-07  E/Q(abs) 8.6e-10  dQ/dw 1.6e-05  domega/dlnp 7.4e-06  all slopes<0: True
+     thr3e-7  : valid pairs 8/8; omega 5.8e-10  Q 1.1e-12  E 5.9e-10  E/Q(abs) 3.9e-12  dQ/dw 1.3e-06  domega/dlnp 1.3e-06  all slopes<0: True
+     delta3e-4: valid pairs 8/8; omega 0.0e+00  Q 0.0e+00  E 0.0e+00  E/Q(abs) 0.0e+00  dQ/dw 3.8e-05  domega/dlnp 3.8e-05  all slopes<0: True
+     tight    : valid pairs 8/8; omega 1.7e-07  Q 3.5e-07  E 1.7e-07  E/Q(abs) 8.6e-10  dQ/dw 1.1e-04  domega/dlnp 9.9e-05  all slopes<0: True
+  interval (0.2<=omega<=0.96): 7 p values, omega in [0.213363323, 0.955014735]
+     rtol1e-12: valid pairs 7/7; omega 4.2e-13  Q 8.6e-13  E 9.7e-13  E/Q(abs) 1.9e-13  dQ/dw 1.9e-10  domega/dlnp 3.4e-10  all slopes<0: True
+     thr3e-7  : valid pairs 7/7; omega 1.1e-11  Q 4.3e-12  E 9.4e-12  E/Q(abs) 3.9e-12  dQ/dw 1.6e-10  domega/dlnp 3.4e-10  all slopes<0: True
+     delta3e-4: valid pairs 7/7; omega 0.0e+00  Q 0.0e+00  E 0.0e+00  E/Q(abs) 0.0e+00  dQ/dw 1.0e-07  domega/dlnp 8.6e-08  all slopes<0: True
+     tight    : valid pairs 7/7; omega 1.1e-11  Q 3.5e-12  E 8.9e-12  E/Q(abs) 4.0e-12  dQ/dw 1.0e-07  domega/dlnp 8.5e-08  all slopes<0: True
+  high (omega>0.96): 3 p values, omega in [0.969180779, 0.999967370]
+     rtol1e-12: valid pairs 2/3; omega 5.0e-14  Q 1.3e-11  E 1.4e-11  E/Q(abs) 4.7e-14  dQ/dw 1.7e-09  domega/dlnp 8.7e-10  all slopes<0: True
+     thr3e-7  : valid pairs 2/3; omega 2.7e-13  Q 5.6e-12  E 5.1e-12  E/Q(abs) 2.1e-13  dQ/dw 2.2e-10  domega/dlnp 6.2e-11  all slopes<0: True
+     delta3e-4: valid pairs 2/3; omega 0.0e+00  Q 0.0e+00  E 0.0e+00  E/Q(abs) 0.0e+00  dQ/dw 1.2e-07  domega/dlnp 1.4e-07  all slopes<0: True
+     tight    : valid pairs 2/3; omega 2.2e-13  Q 9.0e-12  E 9.6e-12  E/Q(abs) 1.6e-13  dQ/dw 1.1e-07  domega/dlnp 1.5e-07  all slopes<0: True
+        p=3.000e+04 excluded from all pairs (base row invalid: cut_ok=0, f_cut_rel=1.119e-06); variants: rtol1e-12: valid=1 cut_ok=1 stencil=(1,1) dQ/dw=-2.726663e+03, thr3e-7: valid=0 cut_ok=0 stencil=(1,0) dQ/dw=-2.726665e+03, delta3e-4: valid=0 cut_ok=0 stencil=(0,1) dQ/dw=-2.726660e+03, tight: valid=0 cut_ok=0 stencil=(0,0) dQ/dw=-2.726663e+03
+  uppermost VALID prec row: p=3.000e+04 setting=rtol1e-12 omega=0.999967369952378 E/Q=0.999989123004 dQ/dw=-2.726663e+03 f_cut_rel=9.893e-07
+  sign of computed dQ/dw over ALL 90 prec rows (valid or not): all negative: True
+  f-tail fraction of int r^2 f^2 at base (thr 1e-6), grid p values: central cut reached (15): [9.37e-15, 4.30e-11]; central cut missed (1): p=3.0e+04 f_cut_rel=1.119e-06 tail_frac=5.92e-11
+
+=== 12. r3: low-omega data vs the consistently normalized Levin-Rubakov large-charge estimate (B2-R2-01) ===
+Levin & Rubakov, arXiv:1010.0030, Eqs. (4)-(10), with V=0, h=1, phi_1=1, phi=sigma, chi=psi: their energy and
+charge are B2's (Q_LR = 2 w int f^2 = Q_B2; energy of the confined quanta = w Q).  Minimizing
+E(R) = pi Q/R + 2 pi R gives R = C = sqrt(Q/2), E = 2 sqrt(2) pi sqrt(Q), w = pi/R, hence
+C/sqrt(Q) = 1/sqrt(2), Q w^2 = 2 pi^2, E w = 4 pi^2, (E/Q)/w = 2, C w = pi; and, for the box ground state
+sin(pi r/R)/r (premise of the estimate), R_rms w = pi sqrt(1/3 - 1/(2 pi^2)).  The literal LPS formula
+C = sqrt(Q_LPS/2) = sqrt(Q_B2) would instead give C/sqrt(Q_B2) = 1.
+   targets: C/sqrt(Q) = 0.707107, Q w^2 = 19.739209, E w = 39.478418, (E/Q)/w = 2.000000, C w = 3.141593, R_rms w = 1.670290
+   relative deviation (value/target - 1) along the valid lowp rows (sorted by decreasing omega):
+   sigma0=5.88e-03 omega=0.250267  C/sqrt(Q)=0.522699  C/sqrt(Q):-0.2608  Q w^2:-0.2277  E w:-0.3504  (E/Q)/w:-0.1588  C w:-0.3504  R_rms w:+0.0939  [vs literal LPS 1: -0.4773]
+   sigma0=6.35e-06 omega=0.125771  C/sqrt(Q)=0.580637  C/sqrt(Q):-0.1789  Q w^2:-0.1679  E w:-0.2509  (E/Q)/w:-0.0998  C w:-0.2509  R_rms w:+0.0302  [vs literal LPS 1: -0.4194]
+   sigma0=6.51e-09 omega=0.084282  C/sqrt(Q)=0.604702  C/sqrt(Q):-0.1448  Q w^2:-0.1388  E w:-0.2064  (E/Q)/w:-0.0785  C w:-0.2064  R_rms w:+0.0162  [vs literal LPS 1: -0.3953]
+   sigma0=6.60e-12 omega=0.063496  C/sqrt(Q)=0.618707  C/sqrt(Q):-0.1250  Q w^2:-0.1211  E w:-0.1797  (E/Q)/w:-0.0667  C w:-0.1797  R_rms w:+0.0106  [vs literal LPS 1: -0.3813]
+   sigma0=6.65e-15 omega=0.050986  C/sqrt(Q)=0.628153  C/sqrt(Q):-0.1117  Q w^2:-0.1088  E w:-0.1614  (E/Q)/w:-0.0590  C w:-0.1614  R_rms w:+0.0076  [vs literal LPS 1: -0.3718]
+   sigma0=6.69e-18 omega=0.042620  C/sqrt(Q)=0.635080  C/sqrt(Q):-0.1019  Q w^2:-0.0997  E w:-0.1478  (E/Q)/w:-0.0534  C w:-0.1478  R_rms w:+0.0058  [vs literal LPS 1: -0.3649]
+   sigma0=6.72e-21 omega=0.036627  C/sqrt(Q)=0.640442  C/sqrt(Q):-0.0943  Q w^2:-0.0926  E w:-0.1372  (E/Q)/w:-0.0492  C w:-0.1372  R_rms w:+0.0046  [vs literal LPS 1: -0.3596]
+   sigma0=6.85e-51 omega=0.015290  C/sqrt(Q)=0.664278  C/sqrt(Q):-0.0606  Q w^2:-0.0601  E w:-0.0892  (E/Q)/w:-0.0310  C w:-0.0892  R_rms w:+0.0013  [vs literal LPS 1: -0.3357]
+   sigma0=6.90e-81 omega=0.009684  C/sqrt(Q)=0.673074  C/sqrt(Q):-0.0481  Q w^2:-0.0479  E w:-0.0712  (E/Q)/w:-0.0245  C w:-0.0712  R_rms w:+0.0006  [vs literal LPS 1: -0.3269]
+   sigma0=6.94e-151 omega=0.005228  C/sqrt(Q)=0.682131  C/sqrt(Q):-0.0353  Q w^2:-0.0352  E w:-0.0525  (E/Q)/w:-0.0179  C w:-0.0525  R_rms w:+0.0003  [vs literal LPS 1: -0.3179]
+   sigma0=6.98e-301 omega=0.002637  C/sqrt(Q)=0.689382  C/sqrt(Q):-0.0251  Q w^2:-0.0250  E w:-0.0373  (E/Q)/w:-0.0126  C w:-0.0373  R_rms w:+0.0001  [vs literal LPS 1: -0.3106]
+   C/sqrt(Q) : |deviation| strictly decreasing as omega decreases over the 31 valid lowp rows: True; at lowest omega 2.5067e-02
+   Q w^2     : |deviation| strictly decreasing as omega decreases over the 31 valid lowp rows: True; at lowest omega 2.5032e-02
+   E w       : |deviation| strictly decreasing as omega decreases over the 31 valid lowp rows: True; at lowest omega 3.7346e-02
+   (E/Q)/w   : |deviation| strictly decreasing as omega decreases over the 31 valid lowp rows: True; at lowest omega 1.2631e-02
+   C w       : |deviation| strictly decreasing as omega decreases over the 31 valid lowp rows: True; at lowest omega 3.7346e-02
+   R_rms w   : |deviation| strictly decreasing as omega decreases over the 31 valid lowp rows: True; at lowest omega 9.3390e-05
+   lowest archived lowp row: omega=0.002636893336 C/sqrt(Q)=0.689382: 2.507% below 1/sqrt(2), 31.062% below the literal-LPS value 1
+   effective power of the C/sqrt(Q) deviation, d ln|dev| / d ln omega, between successive printed rows:
+      omega 0.250267 -> 0.125771: 0.5481
+      omega 0.125771 -> 0.084282: 0.5273
+      omega 0.084282 -> 0.063496: 0.5193
+      omega 0.063496 -> 0.050986: 0.5150
+      omega 0.050986 -> 0.042620: 0.5123
+      omega 0.042620 -> 0.036627: 0.5105
+      omega 0.036627 -> 0.015290: 0.5065
+      omega 0.015290 -> 0.009684: 0.5033
+      omega 0.009684 -> 0.005228: 0.5020
+      omega 0.005228 -> 0.002637: 0.5010
+   subnormal control rtol=1e-12: omega=0.0025364465 C/sqrt(Q)=0.689723 dev=-0.02458
+   subnormal control rtol=1e-11: omega=0.0025364469 C/sqrt(Q)=0.689723 dev=-0.02458
+   subnormal control rtol=1e-10: omega=0.0025364472 C/sqrt(Q)=0.689723 dev=-0.02458
+
+=== 13. r3: extent of the VALID samples (review B2-R2-03) ===
+   lowest valid omega:    0.002536446484 (prec, tight, p=1.000e-312)
+   uppermost valid omega: 0.999967369952 (prec, rtol1e-12, p=3.000e+04)
+   all valid samples (n=880): E/Q<1: True; computed dQ/dw<0: True
+   invalid branch rows (raw outputs only, not counted above): omega=0.999941977 cut_ok=1 stencil=(0,1) E/Q=0.9999806581 dQ/dw=-2.0449e+03; omega=0.999960468 cut_ok=1 stencil=(1,0) E/Q=0.9999868223 dQ/dw=-2.4773e+03; omega=0.999967370 cut_ok=1 stencil=(0,1) E/Q=0.9999891230 dQ/dw=-2.7267e+03
+   highest valid branch omega: 0.999952107

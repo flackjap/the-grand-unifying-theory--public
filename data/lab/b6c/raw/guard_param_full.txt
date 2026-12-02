@@ -1,0 +1,72 @@
+Reference Soliton S1: omega=0.66397, E=25.3593, Q=30.0791, C=2.01803, R_rms=4.380
+Reference Soliton S2: omega=0.47403, E=43.6583, Q=63.1165, C=3.47422, R_rms=4.676
+
+=== TEST 3A: Two-Body Interaction E_int|_Q(R) & Stress-Tensor Force F_z(R) (S1 + S1, Adiabatic) ===
+Single S1 on 2D grid (h=0.25, Lr=64, Lz=80): E_2D = 25.3596 (1D exact = 25.3593, err = 0.001%)
+     R   E_int|_Q(0)   E_int|_Q(pi)  E_int(anti-Q)   E_Newton      E_0/E_N     F_stress      F_Newton     F/F_N
+   12.0      -5.19483      -3.51783      -5.19936      -4.26477     1.2181      -0.22927      -0.35540    0.6451
+   16.0      -3.41056      -2.95755      -3.41422      -3.19857     1.0663      -0.21264      -0.19991    1.0637
+   20.0      -2.58642      -2.51121      -2.58947      -2.55886     1.0108      -0.13291      -0.12794    1.0389
+   24.0      -2.13253      -2.12290      -2.13513      -2.13238     1.0001      -0.08947      -0.08885    1.0070
+   30.0      -1.70491      -1.70458      -1.70706      -1.70591     0.9994      -0.05703      -0.05686    1.0030
+   36.0      -1.42258      -1.42257      -1.42440      -1.42159     1.0007      -0.03985      -0.03949    1.0092
+   44.0      -1.16730      -1.16730      -1.16881      -1.16312     1.0036      -0.02698      -0.02643    1.0206
+Power-law fit (weak-field regime R in [24, 44]):
+  |E_int(R)| = 50.199 * R^(-0.9942)   [Newton prediction: 51.177 * R^(-1.0000)]
+  |F_z(R)|   = 47.754 * R^(-1.9773)   [Newton prediction: 51.177 * R^(-2.0000)]
+
+Unequal-mass check S2+S1 at R=36: E_int = -2.45673 vs Newton -E1*E2/(4pi*R) = -2.44693 (ratio = 1.0040)
+
+=== TEST 3B: Resolution & Box-Size Convergence Check (Phase B6) at R = 30 ===
+  Smaller box (40x52, h=0.25)    | E1=25.3581 | E_int=-1.72032 (E/E_N=1.0086) | F_z=-0.05830 (F/F_N=1.0254)
+  Baseline    (52x68, h=0.25)    | E1=25.3591 | E_int=-1.70936 (E/E_N=1.0021) | F_z=-0.05738 (F/F_N=1.0092)
+  Larger box  (64x80, h=0.25)    | E1=25.3596 | E_int=-1.70598 (E/E_N=1.0000) | F_z=-0.05703 (F/F_N=1.0030)
+  Finer grid  (52x68, h=0.16)    | E1=25.3591 | E_int=-1.70453 (E/E_N=0.9992) | F_z=-0.05738 (F/F_N=1.0091)
+
+=== TEST 3C(i): Negative Control — Finite Mediator Mass m_sigma = 0.15 (Yukawa Screening) ===
+     R    E_int(m_s=0.15)    E_int(m_s=0)     Ratio (Yukawa suppression)   exp(-m_s*R)
+   12.0        +1.856444        -5.19483          -0.35736                   0.16530
+   16.0        +0.085785        -3.41056          -0.02515                   0.09072
+   20.0        -0.139955        -2.58642           0.05411                   0.04979
+   24.0        -0.095450        -2.13253           0.04476                   0.02732
+   30.0        -0.034592        -1.70491           0.02029                   0.01111
+   36.0        -0.011862        -1.42258           0.00834                   0.00452
+   44.0        -0.002927        -1.16730           0.00251                   0.00136
+
+=== TEST 3C(ii): Negative Control — Single Complex Field Coleman Q-Ball (NO gapless sigma) ===
+Coleman Q-ball (omega=0.85): E_1d = 127.2605, Q_1d = 129.5855, R_rms = 2.678, kappa = 0.5268
+     R   E_int(dtheta=0)   E_int(dtheta=pi)   Sign check
+    6.0    -9.324014e+00    +4.015661e+00   ATTRACTIVE(0) vs REPULSIVE(pi)!
+    8.0    -2.217490e+00    +1.561958e+00   ATTRACTIVE(0) vs REPULSIVE(pi)!
+   10.0    -5.665860e-01    +4.979887e-01   ATTRACTIVE(0) vs REPULSIVE(pi)!
+   12.0    -1.586095e-01    +1.516403e-01   ATTRACTIVE(0) vs REPULSIVE(pi)!
+   16.0    -1.424242e-02    +1.416948e-02   ATTRACTIVE(0) vs REPULSIVE(pi)!
+   20.0    -1.387697e-03    +1.386898e-03   ATTRACTIVE(0) vs REPULSIVE(pi)!
+
+=== TEST 4: Full Real-Time 3+1D Hyperbolic PDE Free-Fall (R0=28, Adiabatic IC, ZERO imposed gravity!) ===
+  S1+S1 In-phase (dtheta=0, h=0.25)   | R: 28.051->25.763 | aRel/N=1.0824 | aRel/1PN=0.9981 | dE/E=1.2e-05 | |Pz|=2.77e-15
+    aA=0.00292 (N:0.00270, 1PN:0.00293) | aB=-0.00292 (N:-0.00270, 1PN:-0.00293)
+    Trajectory samples (t, R_PDE vs R_Newton vs R_1PN_scalar):
+      t=  0.0 | zA=-14.0256 (1PN:-14.0256) | zB=+14.0256 (1PN:+14.0256) | R_PDE= 28.0511 | R_1PN= 28.0511 (err=+0.0000)
+      t=  3.8 | zA=-14.0050 (1PN:-14.0052) | zB=+14.0050 (1PN:+14.0052) | R_PDE= 28.0100 | R_1PN= 28.0104 (err=-0.0004)
+      t=  7.7 | zA=-13.9388 (1PN:-13.9439) | zB=+13.9388 (1PN:+13.9439) | R_PDE= 27.8776 | R_1PN= 27.8878 (err=-0.0102)
+      t= 11.5 | zA=-13.8302 (1PN:-13.8414) | zB=+13.8302 (1PN:+13.8414) | R_PDE= 27.6604 | R_1PN= 27.6827 (err=-0.0223)
+      t= 15.4 | zA=-13.6826 (1PN:-13.6969) | zB=+13.6826 (1PN:+13.6969) | R_PDE= 27.3652 | R_1PN= 27.3938 (err=-0.0286)
+      t= 19.2 | zA=-13.4917 (1PN:-13.5096) | zB=+13.4917 (1PN:+13.5096) | R_PDE= 26.9833 | R_1PN= 27.0192 (err=-0.0359)
+      t= 23.0 | zA=-13.2561 (1PN:-13.2782) | zB=+13.2561 (1PN:+13.2782) | R_PDE= 26.5123 | R_1PN= 26.5565 (err=-0.0442)
+      t= 26.9 | zA=-12.9738 (1PN:-13.0012) | zB=+12.9738 (1PN:+13.0012) | R_PDE= 25.9476 | R_1PN= 26.0024 (err=-0.0547)
+  S1+S1 Out-of-phase (dtheta=pi)      | R: 28.052->25.779 | aRel/N=1.0667 | aRel/1PN=0.9837 | dE/E=1.2e-05 | |Pz|=2.84e-15
+  S1+anti-S1 (+Q and -Q)              | R: 28.052->25.771 | aRel/N=1.0738 | aRel/1PN=0.9902 | dE/E=1.1e-05 | |Pz|=2.66e-15
+  S2+S1 Unequal mass (E2/E1=1.722)    | R: 28.084->24.800 | aRel/N=1.1445 | aRel/1PN=1.0099 | dE/E=1.5e-05 | |Pz|=1.44e-01
+    aA=0.00303 (N:0.00275, 1PN:0.00299) | aB=-0.00552 (N:-0.00473, 1PN:-0.00547)
+    Trajectory samples (t, R_PDE vs R_Newton vs R_1PN_scalar):
+      t=  0.0 | zA=-14.0318 (1PN:-14.0318) | zB=+14.0524 (1PN:+14.0524) | R_PDE= 28.0843 | R_1PN= 28.0843 (err=+0.0000)
+      t=  3.8 | zA=-14.0136 (1PN:-14.0115) | zB=+14.0163 (1PN:+14.0153) | R_PDE= 28.0299 | R_1PN= 28.0268 (err=+0.0031)
+      t=  7.7 | zA=-13.9499 (1PN:-13.9503) | zB=+13.8967 (1PN:+13.9037) | R_PDE= 27.8466 | R_1PN= 27.8541 (err=-0.0074)
+      t= 11.5 | zA=-13.8403 (1PN:-13.8477) | zB=+13.6981 (1PN:+13.7166) | R_PDE= 27.5383 | R_1PN= 27.5644 (err=-0.0261)
+      t= 15.4 | zA=-13.6879 (1PN:-13.7029) | zB=+13.4271 (1PN:+13.4523) | R_PDE= 27.1151 | R_1PN= 27.1552 (err=-0.0402)
+      t= 19.2 | zA=-13.4893 (1PN:-13.5144) | zB=+13.0772 (1PN:+13.1083) | R_PDE= 26.5664 | R_1PN= 26.6227 (err=-0.0562)
+      t= 23.0 | zA=-13.2437 (1PN:-13.2804) | zB=+12.6400 (1PN:+12.6810) | R_PDE= 25.8837 | R_1PN= 25.9614 (err=-0.0777)
+      t= 26.9 | zA=-12.9590 (1PN:-12.9985) | zB=+12.1106 (1PN:+12.1659) | R_PDE= 25.0696 | R_1PN= 25.1644 (err=-0.0948)
+  -> Unequal mass momentum & EP check: |aB/aA| = 1.8248 (1PN pred = 1.8283, Newton E2/E1 = 1.7216), aB/aB_1PN = 1.0092, aA/aA_1PN = 1.0111
+  S1+S1 Finer grid (dtheta=0, h=0.16) | R: 28.051->25.764 | aRel/N=1.0812 | aRel/1PN=0.9972 | dE/E=4.6e-05 | |Pz|=3.30e-15

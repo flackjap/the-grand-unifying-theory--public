@@ -1,0 +1,25 @@
+L=8: analytic [100] fitted z=0.8112539678, 1.6225079357, 2.4337619035; ADM trace omega^2=0.1005050634
+L=16: analytic [100] fitted z=0.9334022833, 1.8668045665, 2.8002068498; ADM trace omega^2=-0.1058863304
+L=32: analytic [100] fitted z=0.9836107321, 1.9672214642, 2.9508321963; ADM trace omega^2=-0.0354757956
+R2-A_TrScalar_z1 rows 15 distinct seeds 5
+R2-B_TrVector_Cotton_z3 rows 15 distinct seeds 5
+R2-C_Vector_Xu_z2 rows 15 distinct seeds 5
+R2-D_Extremal_Oh_z1 rows 15 distinct seeds 5
+MATCH algebra_nogo_summary.json
+MATCH algebra_psd_sweep.csv
+MATCH exact_rational_verification.json
+MATCH gate_j1c_perturbations.csv
+MATCH gate_j1e_conservation.csv
+MATCH gate_j1e_controls.csv
+MATCH gate_j1e_tt_nonlocality.csv
+MATCH excluding wall_time_sec summary.json
+MATCH tier1_cell_ed.csv
+MATCH tier1_realspace_algebra.csv
+MATCH tier1_sw_bridge.csv
+MATCH tier1_tet_gauge_ed.csv
+MATCH tier1_truncation_conv.csv
+MATCH tier2_dispersion.csv
+MATCH tier2_ir_fits.csv
+MATCH tier2_littlegroup_isotropy.csv
+MATCH tier2_tidal_ward.csv
+exit=0

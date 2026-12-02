@@ -1,0 +1,15 @@
+# B6c hashes and toolchain, recorded 2026-11-30T13:19:29Z
+c4cf1997df1e8a9ffb350c4b5a6ad8f586ed062dd1bcae4d12d8f97ae2b71b5e  sim/e7_two_body.cpp
+cc94f4578372706b1a5c175c1dc47dba076a242f6ac0bc3d4dbed08d3a30a868  sim/lab/b6c/e7_two_body_param.cpp
+aa2e95b9e10cebbca2443c62124b3b37d9cdbb2dda9d2663ef55190e40a478fc  sim/lab/b6c/analyze.py
+d58a924d845c1150f105490cdad6a5c43b18a7a496a045a7788125dd2e6b2f9e  sim/lab/b6c/pinning_check.py
+3d520066615ba95ffdf65447e05fd467df33672353d5118b93c7c80c3d96aae8  sim/lab/b6c/report_tables.py
+25777b646e2299504b146f9d122ac75b14b3dd79233d45981d24761293b02fb8  docs/Faza_A_B_Mikrodinamicki_Model_MFLS_E7.md
+7707ad90bedfc6aa821c09c867284fabc889b650591d46936e6bac637391a9fc  research/track-b/B6-derived-vs-assumed/raw_outputs/e7_two_body.out.txt
+7707ad90bedfc6aa821c09c867284fabc889b650591d46936e6bac637391a9fc  data/lab/b6c/raw/guard_original.txt
+7707ad90bedfc6aa821c09c867284fabc889b650591d46936e6bac637391a9fc  data/lab/b6c/raw/guard_param_full.txt
+# PLAN.md hash at initial freeze (12:56:52Z): 52d6937b4a69358ad84082a618e58af8178d65b05995bffede750d7b812690b0
+# compiler: Apple clang version 21.0.0 (clang-2100.3.34.2) ; flags -O3 -std=c++17
+# python: Python 3.14.8
+# platform: Darwin arm64
+a4605bb7b540d94964e589fe9eaf887c68a4c09ab8eaf4e8461e5c09c33e8698  sim/lab/b6c/exchange_estimate.py

@@ -1,0 +1,8 @@
+R=20  E_x=[E(0)-E(pi)]/2=-0.037605
+R=24  E_x=[E(0)-E(pi)]/2=-0.004815
+R=30  E_x=[E(0)-E(pi)]/2=-0.000165
+R=36  E_x=[E(0)-E(pi)]/2=-0.000005
+local decay rates: 20-24: 0.514, 24-30: 0.562
+R=20  -dE_x/dR ~ -k*E_x = -0.01932  = 14.54% of F_stress
+R=24  -dE_x/dR ~ -k*E_x = -0.00259  = 2.90% of F_stress
+R=30  -dE_x/dR ~ -k*E_x = -0.00009  = 0.16% of F_stress

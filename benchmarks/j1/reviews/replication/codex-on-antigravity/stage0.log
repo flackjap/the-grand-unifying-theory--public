@@ -1,0 +1,12 @@
+make: error: couldn't create cache file '/var/folders/5m/_50245r93m9g0ws02tslzxdr0000gn/T/xcrun_db-Ar3Yiiwi' (errno=Operation not permitted)
+make: error: couldn't create cache file '/var/folders/5m/_50245r93m9g0ws02tslzxdr0000gn/T/xcrun_db-L8m0NHK9' (errno=Operation not permitted)
+python3 benchmarks/j2/generate_fixtures.py --verify
+python3: error: couldn't create cache file '/var/folders/5m/_50245r93m9g0ws02tslzxdr0000gn/T/xcrun_db-3DZwcGMh' (errno=Operation not permitted)
+python3: error: couldn't create cache file '/var/folders/5m/_50245r93m9g0ws02tslzxdr0000gn/T/xcrun_db-TEuXwyNN' (errno=Operation not permitted)
+Traceback (most recent call last):
+  File "/Users/flackjap/gut-lab/ws/t1129-e273f6/author-r0-328914/benchmarks/j2/generate_fixtures.py", line 222, in <module>
+    def build_manifest(write_repo_dir: Path | None = None, write_all_dir: Path | None = None) -> dict:
+TypeError: unsupported operand type(s) for |: 'type' and 'NoneType'
+make: *** [stage0-verify] Error 1
+make stage0-verify  0.26s user 0.18s system 59% cpu 0.736 total
+exit=2

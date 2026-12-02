@@ -1,0 +1,4 @@
+Python 3.14.8
+[Exact Rational Check] PASS: full_diffeo=1, tdiff=3, scalar_charge=3, 9D_Oh_invariants=15
+python3 disclosed/j1.1/antigravity/src/verify_exact_rational.py "$d/rational"  0.18s user 0.04s system 78% cpu 0.274 total
+exit=0
