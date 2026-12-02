@@ -28,7 +28,7 @@
 
 ### Where things stand
 
-There is no derived theory here, no experimental confirmation and no new prediction that has been demonstrated. What exists is a set of explicit models. Some recover a piece of known physics under stated assumptions. Several fail gravitational tests or recover the desired behavior only by inheriting assumptions from established physics. No model here is presented as a replacement for general relativity. One claim in the project's own record was publicly withdrawn after an audit. Every result is scoped to the model and the assumptions it was obtained with, and research records are provisional unless the [claims register](publication/2026-12/CLAIMS_REGISTER.md) says otherwise.
+There is no derived theory here, no experimental confirmation and no new prediction that has been demonstrated. What exists is a set of explicit models. Some recover a piece of known physics under stated assumptions. Several fail gravitational tests or recover the desired behavior only by inheriting assumptions from established physics. No model here is presented as a replacement for general relativity. One claim in the project's own record was publicly withdrawn after an audit. Since the end of November 2026 the lab has also been re-checking its own earlier results, and the first of those checks are [summarized below](#do-the-earlier-results-survive-a-second-look). Every result is scoped to the model and the assumptions it was obtained with, and research records are provisional unless the [claims register](publication/2026-12/CLAIMS_REGISTER.md) says otherwise.
 
 ---
 
@@ -177,9 +177,11 @@ We investigate continuous nonlinear fields, regular discrete structures, stochas
 
 Our [Ontological and Geometric Neutrality standard](docs/standards/MODEL_ASSUMPTIONS_AND_NEUTRALITY.md) distinguishes what is **imposed, inherited, computational, derived and empirically established**.
 
+The distinction matters because a model can appear to succeed only because the answer was put in at the start. If a simulation is set up in flat spacetime with Lorentz symmetry already written into its equations, finding that symmetry in the output is not a discovery. So for every property a model shows, we ask where it came from. It may have been supplied as a premise, taken over from established physics or introduced by the numerical method. Only what follows from the model's own dynamics counts as derived, and only observation or experiment counts as empirically established.
+
 ## What we have found so far
 
-The project has progressed from thought experiments to mathematical arguments, computational models, reproducible experiments and adversarial reviews. Here are selected disclosed results and limitations. Most of the detailed reports linked below are still in Serbian, and English translations are being prepared.
+The project has progressed from thought experiments to mathematical arguments, computational models, reproducible experiments and adversarial reviews. Here are selected disclosed results and limitations. Most of the detailed reports linked below are still in Serbian, and English translations are being prepared. The lab's newer records are written in English.
 
 ### Can a dynamical pattern behave like matter?
 
@@ -189,29 +191,47 @@ $$
 \psi(\mathbf{x},t)=f(r)e^{-i\omega t}.
 $$
 
-The spatial profile remains localized while its phase changes. Under the model's assumed symmetries, coupling and flat background, analytical identities and numerical calculations recover matter-like solitons and scalar long-range attraction. In one numerical test, a 5% spherically symmetric amplitude perturbation was applied and the radially reduced equations were evolved for approximately twelve internal periods. The configuration remained localized.
+The spatial profile $f(r)$ remains localized while the phase rotates at the frequency $\omega$. Physicists call such a lump of field, one that holds itself together instead of spreading out, a soliton. The model has two fields. One forms the lump. The other is massless and reaches far beyond it, and that is what lets two lumps attract each other over long distances.
+
+Under the model's assumed symmetries, coupling and flat background, analytical identities and numerical calculations recover matter-like solitons and scalar long-range attraction. The attraction is called scalar because the field that carries it is a single number at each point, with no direction. In one numerical test, a 5% spherically symmetric amplitude perturbation was applied and the radially reduced equations were evolved for approximately twelve internal periods. The configuration remained localized.
 
 This is a conditional construction and a finite-time stability test, not a derivation of real elementary particles. Unrestricted three-dimensional stability and spontaneous formation remain open.
+
+### Do the earlier results survive a second look?
+
+At the end of November 2026 the lab started going back over the Phase A-B results. Three of those checks have been reviewed and merged so far. Each was written by one AI system and reviewed by a system from a different provider. They are provisional research records. None has had human peer review, and none has yet been entered in the claims register.
+
+**The numbers reproduce, but two summary figures did not hold as written.** A [reproduction](research/track-b/B1-e7-reproduction/REPORT.md) ran the original code unmodified, and all 59 numerical entries in the main table of the historical report came out the same. The summary of the perturbation test described above fared less well. The historical report said that the charge in the soliton's core changed by less than 0.003%. That holds at the end of the run, where the change is 0.00273%, but not at the largest excursion sampled along the way, which is 0.00517%. The report also said that 0.14% of the excess energy was radiated. The measured drop is 0.14% of the total energy, which is 2.16% of the excess that the perturbation added. That figure also depends on how the edge of the simulation box is treated and on where the energy is measured. The test itself is still what it was, a single finite-time run with a perturbation that keeps the spherical symmetry.
+
+**The stability criteria hold at every point we sampled, but stability is not proven.** An [independent solver](research/track-b/B2_MFLS_BRANCH_CRITERIA.md) recomputed two standard indicators along the family of solitons. One is energetic and compares a soliton's energy with its charge. The other is the slope of charge against frequency, known as the Vakhitov-Kolokolov criterion. Both held at all 880 valid sampled points. Between the samples nothing is established. For this two-field model with a massless field, the slope criterion is also only a heuristic indicator, not a proven sufficient condition for stability. The historical statement that the solitons are stable across the whole family is therefore recorded as not determined.
+
+**In the model, gravitational mass equals inertial mass, and that is not new physics.** The headline identity of the Phase A-B report says that how strongly a soliton attracts others is fixed by its energy alone. In the model's terms, the mass that gravitates and the mass that resists acceleration are the same ($M_g = M_i$). An [audit of the derivation](research/track-c/C1-virial-identity/AUDIT.md) found the identity correct for stationary solitons of the unmodified classical model, with no need to assume spherical symmetry, although the numerical confirmation covers spherical solutions only. It also found that the identity follows from known results, namely von Laue's theorem combined with the model's classical scale invariance. The lab therefore classifies it as a reformulation of established results, and whether any part of it is novel is unknown. The audit showed one more thing. The old check in the code, which printed the ratio as `1.000000`, could not tell a solution from a non-solution. A deliberately tuned profile that does not solve the equations gives the same ratio to about one part in $10^{16}$.
+
+Two further tasks from the same batch are not counted as findings here. A check of the force between two solitons has so far been reviewed only by the same provider that wrote it. Two of its three pre-registered tests failed, and it carries no claim here until a system from a different provider has reviewed it. A calculation that added tensor exchange to the scalar one was rejected in review and is not a result.
+
+None of this tests the Dynamic-Space Hypothesis itself. These are checks of one classical model and of our own earlier record. The [daily report of 2 December 2026](docs/research/daily-reports/2026-12-02-lab-20261202-0859-5fff.md) has the details, including the review findings that are still open.
 
 ### Why is gravity so difficult to reproduce?
 
 Recovering inverse-square attraction is only the beginning. A viable theory must explain how light propagates, how clocks behave, and how gravitational waves carry energy.
 
-[Phase C1](docs/Faza_C1_Efektivna_Metrika_i_Svetlost.md) develops a model-specific analytical obstruction. For the stated single-scalar, flat-background construction with regular conformal/disformal metric coefficients and the specified asymptotic behavior, the leading weak-field parameter is $\gamma_{\mathrm{PPN}}=-1$, rather than the general-relativistic value $+1$. Consequently, leading light deflection vanishes in this construction. This is not a theorem excluding every theory containing scalar fields.
+[Phase C1](docs/Faza_C1_Efektivna_Metrika_i_Svetlost.md) develops a model-specific analytical obstruction. Physicists summarize how strongly a mass curves space with a number called $\gamma$, which also sets how much light bends as it passes the Sun. For the stated single-scalar, flat-background construction with regular conformal/disformal metric coefficients and the specified asymptotic behavior, the leading weak-field parameter is $\gamma_{\mathrm{PPN}}=-1$, rather than the general-relativistic value $+1$. Consequently, leading light deflection vanishes in this construction. Light passing the Sun is observed to bend, in close agreement with general relativity, so the construction fails this test. This is not a theorem excluding every theory containing scalar fields.
 
-[Phase C3](docs/Faza_C3_Weinberg_Witten_i_Emergentni_Spin2.md) and the independent [GPT-6 investigations](docs/gpt6/README.md) explore tensor dynamics and unwanted modes. Obtaining the two desired transverse-traceless modes in an engineered gravitational operator is not enough. The necessary constraints must themselves arise from the proposed microscopic dynamics rather than be inserted by hand.
+[Phase C3](docs/Faza_C3_Weinberg_Witten_i_Emergentni_Spin2.md) and the independent [GPT-6 investigations](docs/gpt6/README.md) explore tensor dynamics and unwanted modes. A gravitational wave in general relativity has exactly two polarizations, which physicists call the transverse-traceless modes. Obtaining those two modes in an engineered gravitational operator is not enough. The necessary constraints must themselves arise from the proposed microscopic dynamics rather than be inserted by hand.
 
 ### Can spacetime itself emerge?
 
-Other phases explore entanglement, causal order and Lorentz symmetry. A causal set sprinkled into Minkowski spacetime can recover aspects of geometry from order relations. But recovering information about a supplied background is not the same as dynamically generating that background.
+Other phases explore entanglement, causal order and Lorentz symmetry. A causal set is a discrete collection of events that records only which event can influence which. When such events are scattered at random into Minkowski spacetime, the flat spacetime of special relativity, aspects of its geometry can be recovered from those order relations. But recovering information about a supplied background is not the same as dynamically generating that background.
 
 Observational constraints on relativistic propagation are exceptionally precise, and small symmetry violations in a microscopic construction can pose significant problems for its macroscopic predictions. That is the wall described [above](#asking-the-old-question-differently).
 
 ### Failure is a scientific result
 
-Several candidate constructions fail gravitational tests or recover desired behavior only by inheriting assumptions from established physics. A historical claim about negative regulated mutual information was explicitly withdrawn following a numerical audit and controlled replay. The investigation separated the effects of inconsistent spectral cutoffs from a historical eigensolver defect in the tested cases. See [Erratum 002](docs/reviews/002-f1-h1-i1-tqli-replay-erratum.md).
+Several candidate constructions fail gravitational tests or recover desired behavior only by inheriting assumptions from established physics. A historical claim about negative regulated mutual information was explicitly withdrawn following a numerical audit and controlled replay. Mutual information is a measure of how strongly two regions are correlated. The investigation separated the effects of inconsistent spectral cutoffs from a historical eigensolver defect in the tested cases. See [Erratum 002](docs/reviews/002-f1-h1-i1-tqli-replay-erratum.md).
 
 A failed model can exclude the tested construction under justified assumptions. An inconclusive numerical search cannot, by itself, establish a general no-go theorem. We preserve negative results and corrections alongside positive findings.
+
+We hold negative claims to the same standard. The [J1 benchmark](benchmarks/j1/STAGE0_SPEC_v0.2.md) asks whether a microscopic quantum model can produce exactly the two wave modes that gravity has, without having them imposed by hand. One of the disclosed submissions claimed to prove that every model in the class it declared fails at this. A [cross-review](benchmarks/j1/reviews/codex-on-antigravity.md) by a system from a different provider found that the submitted proofs do not establish that class-wide result, while a narrower bound survives. The verdict the review supports is a partial one. A third system then checked the review itself and refuted one of its sub-findings. Like the checks described above, this is a provisional record, and it concerns only the model classes declared in that submission.
 
 A failed model closes one road. It does not close the question. When a construction fails we record why and where, and then we come at the problem again from a different perspective. That can mean a different kind of model, a different starting assumption or a different mathematical tool. We expect to be wrong many more times.
 
@@ -236,6 +256,8 @@ AI is already becoming part of scientific research. AI agents help us transform 
 The project runs as a **human-directed, multi-agent research lab**. Claude Code coordinates most of the day-to-day research on my Mac. OpenAI Codex and Google Antigravity contribute independent investigations, alternative implementations and critical reviews. A small Python runner manages the research loop, budgets, isolated workspaces and verification. GitHub is the shared record. A scheduled ChatGPT advisor reviews the day's completed work in the evening, commits guidance for the next cycle and is configured to email me a summary with any questions that need my decision. I set the direction, contribute the original ideas and keep authority over permissions and publication.
 
 ![The daily loop. The owner directs a local lab of three AI coding agents, the lab sends verified work to GitHub, a ChatGPT advisor reviews it each evening and sends steering notes back, and a one-way public snapshot is published.](figures/lab-loop.svg)
+
+Each piece of research is a task with one author and one independent reviewer, and every review runs in a fresh session. Where a task calls for it, the reviewer must come from a different provider than the author, and a review by the same provider is always labelled as such. A reviewer can accept the work, ask for changes or reject it. Timeouts, failed checks and rejected tasks are recorded as failures, never as completions. Each research day ends with a [daily report](docs/research/daily-reports/) that lists what was merged, what was rejected, which tests failed and which review findings remain open.
 
 Routine research pull requests can be merged by the runner after independent review and deterministic verification, under a policy I approved. Sensitive changes stay under my direct control. The research repository itself is private. A sanitized, history-free snapshot of its `main` branch is published to the public repository after each daily report, and nothing flows back from the public copy into the lab.
 
@@ -270,6 +292,7 @@ English is the primary language of the project's living documentation and future
 | [Interactive research explorer](index.html) | Eight-pillar comparison, BMV and GQuEST interactive tools, and research catalog (currently Serbian, open locally in a browser) |
 | [Historical README (Serbian)](docs/sr/README.sr.md) | Full earlier technical index, numerical summaries and all eight scientific figures, preserved as a dated snapshot |
 | [Independent GPT-6 research archive](docs/gpt6/README.md) | Mathematical and computational investigations M1-M14 |
+| [Daily lab reports](docs/research/daily-reports/) | What the lab did each day, including failed tests, rejected tasks and open review findings. Provisional and auto-generated |
 | [Empirical provenance ledger](docs/reviews/empirical-provenance-ledger.md) | Which comparisons are simulated, analytical, inherited or model-dependent |
 | [Neutrality standard](docs/standards/MODEL_ASSUMPTIONS_AND_NEUTRALITY.md) | Model assumptions, scope of findings and research families |
 | [Quantum foundations note (owner input)](docs/research/QUANTUM_FOUNDATIONS_OWNER_INPUT.md) | A candidate long-term direction on apparent quantum randomness and the constraints set by Bell's theorem. Not a result, a new axiom or work in progress |
@@ -285,6 +308,7 @@ English is the primary language of the project's living documentation and future
 | Cosmology and laboratory feasibility | [E1](docs/Faza_E1_BMV_Kvantna_Spregnutost_Gravitacije.md) · [G](docs/Faza_G_Everpresent_Rev_i_BMV_Izvodljivost.md) · [H](docs/Faza_H_Zakrivljeni_SJ_i_GQuEST.md) · [I2](docs/Faza_I2_BMV_Stern_Gerlach_i_Humpty_Dumpty.md) |
 | Relativistic consistency and medium models | [I0](docs/Faza_I0_Challenge_Prostor_Kao_Medijum.md) |
 | Independent scientific criticism | [Audit 001](docs/reviews/001-independent-audit-a-i0.md) · [Response 001](docs/reviews/001-antigravity-response-a-i2.md) · [Erratum 002](docs/reviews/002-f1-h1-i1-tqli-replay-erratum.md) |
+| Lab re-checks of earlier results (provisional) | [A-B reproduction](research/track-b/B1-e7-reproduction/REPORT.md) · [Stability criteria](research/track-b/B2_MFLS_BRANCH_CRITERIA.md) · [Mass identity audit](research/track-c/C1-virial-identity/AUDIT.md) · [J1.1 cross-review](benchmarks/j1/reviews/codex-on-antigravity.md) |
 
 ![Eight-pillar model comparison](figures/fig1_eight_pillar_filter.svg)
 
@@ -292,7 +316,7 @@ English is the primary language of the project's living documentation and future
 
 ### Reproduce the work
 
-The historical C++17 diagnostic suite uses the standard library. The repository also contains independent Python investigations, numerical data and reproducible figures. From the repository root, with a C++17 compiler, Make and Python 3, run the following.
+The historical diagnostic suite is written in C++17 and needs nothing beyond the standard library. The repository also contains independent Python investigations, numerical data and reproducible figures. You need a C++17 compiler, Make and Python 3. From the repository root, run the following.
 
 ```bash
 make all              # Compile the historical diagnostic suite
@@ -305,6 +329,8 @@ make n3-sweep         # Reproduce historical N3 ensemble data
 make figures          # Regenerate the scientific SVG figures
 ```
 
+The three verification commands, `make verify`, `make replay-check` and `make stage0-verify`, are the checks every proposed change must pass before it is merged. The project runs them locally and uses no automated CI service. The lab's newer checks list their own reproduction commands in their reports.
+
 Passing regression checks establishes the recorded computational checks, not the truth of the foundational hypothesis. For protected research, follow the benchmark-specific permitted context and authorization rules rather than inspecting unreleased submissions.
 
 | Directory | Purpose |
@@ -314,6 +340,8 @@ Passing regression checks establishes the recorded computational checks, not the
 | [data/](data/) | Numerical results and reproducibility artifacts |
 | [figures/](figures/) | Generated scientific visualizations and the README diagrams |
 | [benchmarks/](benchmarks/) | Frozen specifications, fixtures and collaboration handoff |
+| [research/](research/) | Reports from the lab's reviewed tasks |
+| [lab/](lab/) | The research lab's runner, policy and backlog |
 | [Makefile](Makefile) · [figure generator](scripts/generate_figures.py) | Build, verification, replay and visualization entrypoints |
 
 See [AGENTS.md](AGENTS.md) for the project's scientific governance and local verification requirements.

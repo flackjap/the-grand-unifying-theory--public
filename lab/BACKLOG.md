@@ -71,6 +71,21 @@ Do not plan Track Q work before the milestone deliverables (Track D) are complet
 
 A new formal benchmark, a change to model definitions or postulates, or any claim that the project has a measurement-dependent mechanism needs an explicit owner decision (OD entry).
 
+### Track L — Lean pilot: machine-checked proofs of exact algebraic claims
+
+Owner request, 2026-12-02. This is a narrow pilot of the Lean 4 proof assistant with a pinned Mathlib. It is **not** a mandatory check. It covers only finite, exact algebraic statements where a machine-checked proof is cheaper and stronger than a reviewer reading a script. Out of scope: existence, stability, decay or regularity results (PDE or functional analysis), numerical results, and premises. A proof covers only the statement as written, so premise and scope review stay with the human-style reviewers.
+
+Do not plan Track L work before the milestone deliverables (Track D) are complete, and never in place of them.
+
+| ID | P | Question / objective | Author | Reviewer |
+|---|---|---|---|---|
+| L0 | P2 (post-milestone) | **Toolchain setup.** Create `formal/` (a Lake project) with the Lean toolchain and Mathlib version pinned, and a documented build command. Record build time and disk cost. Do not add it to `make verify` or the runner's mandatory checks. | claude | codex |
+| L1 | P2 (post-L0) | **A2 / J1.1 rank bound.** Formalize, over ℚ, the exact rank computations behind the A2 finding (rank 4 → 5 for the omitted O_h-invariant cubic electric stencil at the stated k values) and the surviving narrower rank bound, as far as it is a finite statement. Use only the disclosed J1.1 material on main. | codex | claude |
+| L2 | P2 (post-L0) | **C1a bare-mass scaling.** Formalize the algebraic step E − 4πC = 2α_b I_{f²} under the scaling ansatz, with the (1−α_b)^{-3/2} and (1−α_b)^{-1/2} integral scalings taken as explicit hypotheses. Show that the historical (1−α_b)^{-1} form differs. | claude | antigravity |
+| L3 | P3 (post-L0) | **B6b coefficients.** Formalize γ_eff = (G_h − G_σ)/(G_h + G_σ) from the stated leading-order potentials, and its identity with the Damour–Esposito-Farèse form for α0² = G_σ/G_h. This is algebra only. B6b itself stays rejected and its open finding about undressed charges is unaffected. | claude | codex |
+
+Each finding records either "DERIVATION (machine-checked: `formal/…`, Lean/Mathlib versions)" or "statement not formalized". After L1–L3, write a short evaluation: what Lean caught, what it cost, and whether it made review cheaper. Making Lean a mandatory check for exact-algebra claims needs an explicit owner decision (OD entry).
+
 ## Not authorized (refuse; surface to the owner if needed)
 
 J1.2 · anything touching J2 Stage 1 content or J2 Stage 2 · J3 / Issue #9 · new formal benchmarks (including any quantum-foundations benchmark) · determinism or superdeterminism as a mandatory axiom or model assumption · amendments to frozen specs · external publication or repository-visibility changes · credentials and access · changes to governance documents or to the lab's own policy.
