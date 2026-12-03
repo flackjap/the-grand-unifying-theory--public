@@ -1,0 +1,287 @@
+NEGATIVE CONTROL: injected unmapped token 7.777 into B2-02
+  ok  B1-01    data   display 59 vs data 59 (|diff| 0, tol 0.5)
+  ok  B1-01    data   display 0.0315 vs data 0.0315 (|diff| 0, tol 5e-05)
+  ok  B1-03    data   display 69.5861 vs data 69.5861 (|diff| 0, tol 5e-05)
+  ok  B1-03    data   display 0.0021 vs data 0.0021 (|diff| 0, tol 5e-05)
+  ok  B1-03    data   display 0.00055 vs data 0.00055 (|diff| 0, tol 5e-06)
+  ok  B1-03    data   display 69.5842 vs data 69.5842 (|diff| 0, tol 5e-05)
+  ok  B1-04    data   display 0.00273 vs data 0.00273043035895 (|diff| 4.3e-07, tol 5e-06)
+  ok  B1-04    data   display 69.5861 vs data 69.5861 (|diff| 0, tol 5e-05)
+  ok  B1-04    data   display 69.5842 vs data 69.5842 (|diff| 0, tol 5e-05)
+  ok  B1-04    data   display -0.002679 vs data -0.00267920401325 (|diff| 2.04e-07, tol 5e-07)
+  ok  B1-05    data   display 0.00517 vs data 0.00517344699589 (|diff| 3.45e-06, tol 5e-06)
+  ok  B1-05    data   display 0.005139 vs data 0.00513897234691 (|diff| 2.77e-08, tol 5e-07)
+  ok  B1-05    data   display 46.25 vs data 46.25 (|diff| 0, tol 0.005)
+  ok  B1-06    data   display 46.7245 vs data 46.7245 (|diff| 0, tol 5e-05)
+  ok  B1-06    data   display 46.6582 vs data 46.6582 (|diff| 0, tol 5e-05)
+  ok  B1-06    data   display 0.0663 vs data 0.0663 (|diff| 1.75e-15, tol 5e-05)
+  ok  B1-06    data   display 0.14190 vs data 0.141895579407 (|diff| 4.42e-06, tol 5e-06)
+  ok  B1-06    data   display 0.142037 vs data 0.142037046114 (|diff| 4.61e-08, tol 5e-07)
+  ok  B1-07    data   display 2.1623 vs data 2.16228556519 (|diff| 1.44e-05, tol 5e-05)
+  ok  B1-07    data   display 3.0662 vs data 3.0662 (|diff| 2.22e-15, tol 5e-05)
+  ok  B1-07    data   display 2.16444 vs data 2.16443692607 (|diff| 3.07e-06, tol 5e-06)
+  ok  B1-08    data   display 40 vs data 40 (|diff| 0, tol 0.5)
+  ok  B1-08    data   display 80 vs data 80 (|diff| 0, tol 0.5)
+  ok  B1-08    data   display 160 vs data 160 (|diff| 0, tol 0.5)
+  ok  B1-08    data   display 3.39e-3 vs data 0.0033883484 (|diff| 1.65e-06, tol 5e-06)
+  ok  B1-08    data   display 1.87e-2 vs data 0.018747505 (|diff| 4.75e-05, tol 5e-05)
+  ok  B1-08    data   display 3.0e-6 vs data 3.04049999755e-06 (|diff| 4.05e-08, tol 5e-08)
+  ok  B1-08    data   display 1.06e-3 vs data 0.0010593153 (|diff| 6.85e-07, tol 5e-06)
+  ok  B1-09    data   display 0.1 vs data 0.1 (|diff| 0, tol 0.05)
+  ok  B1-09    data   display 0.05 vs data 0.05 (|diff| 0, tol 0.005)
+  ok  B1-09    data   display 0.025 vs data 0.025 (|diff| 0, tol 0.0005)
+  ok  B1-09    data   display 1.29e-5 vs data 1.29145108595e-05 (|diff| 1.45e-08, tol 5e-08)
+  ok  B1-09    data   display 4.76e-6 vs data 4.76489065459e-06 (|diff| 4.89e-09, tol 5e-09)
+  ok  B1-09    data   display 3.09e-5 vs data 3.08959826753e-05 (|diff| 4.02e-09, tol 5e-08)
+  ok  B1-09    data   display 1.18e-5 vs data 1.18174511781e-05 (|diff| 1.75e-08, tol 5e-08)
+  ok  B1-09    data   display 7.71e-5 vs data 7.71066999974e-05 (|diff| 6.7e-09, tol 5e-08)
+  ok  B1-09    data   display 3.33e-5 vs data 3.32716000031e-05 (|diff| 2.84e-08, tol 5e-08)
+  ok  B1-10    data   display 4.58e-4 vs data 0.000458325300002 (|diff| 3.25e-07, tol 5e-07)
+  ok  B1-10    data   display 1.77e-7 vs data 1.77200000451e-07 (|diff| 2e-10, tol 5e-10)
+  ok  B1-10    data   display 1.84e-8 vs data 1.83786757576e-08 (|diff| 2.13e-11, tol 5e-11)
+  ok  B2-01    data   display 4.005e-4 vs data 0.0004005 (|diff| 5.42e-20, tol 5e-08)
+  ok  B2-02    data   display 880 vs data 880 (|diff| 0, tol 0.5)
+  ok  B2-02    data   display 145 vs data 145 (|diff| 0, tol 0.5)
+  ok  B2-02    data   display 600 vs data 600 (|diff| 0, tol 0.5)
+  ok  B2-02    data   display 31 vs data 31 (|diff| 0, tol 0.5)
+  ok  B2-02    data   display 18 vs data 18 (|diff| 0, tol 0.5)
+  ok  B2-02    data   display 86 vs data 86 (|diff| 0, tol 0.5)
+  ok  B2-02    data   display 0.0025364 vs data 0.00253644648379 (|diff| 4.65e-08, tol 5e-08)
+  ok  B2-02    data   display 0.99997 vs data 0.999967369952 (|diff| 2.63e-06, tol 5e-06)
+  ok  B2-02    data   display 0.999967369952 vs data 0.999967369952 (|diff| 3.78e-13, tol 5e-13)
+  ok  B2-02    data   display 0.9999891 vs data 0.999989123004 (|diff| 2.3e-08, tol 5e-08)
+  ok  B2-03    data   display 0.95 vs data 0.95 (|diff| 6e-15, tol 0.005)
+  ok  B2-03    data   display 0.017433 vs data 0.0174325730665 (|diff| 4.27e-07, tol 5e-07)
+  ok  B2-04    data   display 880 vs data 880 (|diff| 0, tol 0.5)
+  ok  B2-04    data   display 0.22 vs data 0.22 (|diff| 9.99e-16, tol 0.005)
+  ok  B2-04    data   display 0.95 vs data 0.95 (|diff| 6e-15, tol 0.005)
+  ok  B2-04    data   display -68.80 vs data -68.80095598 (|diff| 0.000956, tol 0.005)
+  ok  B2-04    data   display 0.8705 vs data 0.870528618741 (|diff| 2.86e-05, tol 5e-05)
+  ok  B2-04    data   display -3076.95 vs data -3076.9499382 (|diff| 6.18e-05, tol 0.005)
+  ok  B2-04    data   display -82.58 vs data -82.581428389 (|diff| 0.00143, tol 0.005)
+  ok  B2-04    data   display 1.2e-7 vs data 1.2e-07 (|diff| 0, tol 5e-09)
+  ok  B2-04    lower  bound 0.21 <= data 0.213363323
+  ok  B2-04    data   display 1.1e-4 vs data 0.00011 (|diff| 1.36e-20, tol 5e-06)
+  ok  B2-04    upper  bound 0.2 > data 0.188050437
+  ok  B2-05    data   display +1.5e6 vs data 1517856.33033 (|diff| 1.79e+04, tol 5e+04)
+  ok  B2-05    data   display 1e-40 vs data 1e-40 (|diff| 0, tol 5e-41)
+  ok  B2-09    data   display 11.0123180 vs data 11.0123180423 (|diff| 4.23e-08, tol 5e-08)
+  ok  B2-09    data   display 0.3333333333 vs data 0.3333333333 (|diff| 0, tol 5e-11)
+  ok  B2-12    data   display 53.2 vs data 53.1573741475 (|diff| 0.0426, tol 0.05)
+  ok  B2-13    data   display 0.002636893336 vs data 0.002636893336 (|diff| 0, tol 5e-13)
+  ok  B2-13    data   display 6.98e-301 vs data 6.98174e-301 (|diff| 1.74e-304, tol 1e-300)
+  ok  B2-13    data   display 0.0025364 vs data 0.002536446485 (|diff| 4.65e-08, tol 5e-08)
+  ok  B2-13    data   display 6.98e-313 vs data 6.983477e-313 (|diff| 3.48e-316, tol 1e-300)
+  ok  B2-14    data   display 1.822 vs data 1.82244878748 (|diff| 0.000449, tol 0.0005)
+  ok  B2-15    data   display 0.002636893336 vs data 0.002636893336 (|diff| 0, tol 5e-13)
+  ok  B2-15    data   display 0.689382 vs data 0.689381914424 (|diff| 8.56e-08, tol 5e-07)
+  ok  B2-15    data   display 2.51 vs data 2.50667469666 (|diff| 0.00333, tol 0.005)
+  ok  B2-15    data   display 31.06 vs data 31.0618085576 (|diff| 0.00181, tol 0.005)
+  ok  B2-15    data   display 31 vs data 31 (|diff| 0, tol 0.5)
+  ok  B2-18    data   display 0.0025364 vs data 0.002536446484 (|diff| 4.65e-08, tol 5e-08)
+  ok  B2-18    data   display 0.99997 vs data 0.999967369952 (|diff| 2.63e-06, tol 5e-06)
+  ok  B2-19    data   display 5.1e-7 vs data 5.1e-07 (|diff| 0, tol 5e-09)
+  ok  B2-19    data   display 1.727 vs data 1.727 (|diff| 0, tol 0.0005)
+  ok  B2-19    data   display 183.8 vs data 183.8 (|diff| 0, tol 0.05)
+  ok  B2-19    data   display 67.80 vs data 67.8 (|diff| 0, tol 0.005)
+  ok  B2-19    data   display 34.36 vs data 34.36 (|diff| 0, tol 0.005)
+  ok  B2-20    data   display 0.210 vs data 0.21 (|diff| 0, tol 0.0005)
+  ok  B2-20    data   display 1e-2 vs data 0.01 (|diff| 0, tol 0.005)
+  ok  B2-20    data   display 1.42 vs data 1.42 (|diff| 0, tol 0.005)
+  ok  B2-34    data   display 4.20e-8 vs data 4.197e-08 (|diff| 3e-11, tol 5e-11)
+  ok  C1A-03   data   display 0.30 vs data 0.3 (|diff| 0, tol 0.005)
+  ok  C1A-03   data   display 0.45 vs data 0.45 (|diff| 0, tol 0.005)
+  ok  C1A-03   data   display 0.60 vs data 0.6 (|diff| 0, tol 0.005)
+  ok  C1A-03   data   display 0.75 vs data 0.75 (|diff| 0, tol 0.005)
+  ok  C1A-03   data   display 0.90 vs data 0.9 (|diff| 0, tol 0.005)
+  ok  C1A-03   upper  bound 5e-12 > data 4.937e-12
+  ok  C1A-03   data   display 4.937e-12 vs data 4.937e-12 (|diff| 8.08e-28, tol 5e-16)
+  ok  C1A-03   upper  bound 4e-12 > data 3.942e-12
+  ok  C1A-03   data   display 3.596e-12 vs data 3.596e-12 (|diff| 0, tol 5e-16)
+  ok  C1A-03   data   display 3.942e-12 vs data 3.942e-12 (|diff| 0, tol 5e-16)
+  ok  C1A-04   data   display 15.21 vs data 15.2132463623 (|diff| 0.00325, tol 0.005)
+  ok  C1A-04   data   display 16.71 vs data 16.7106176266 (|diff| 0.000618, tol 0.005)
+  ok  C1A-04   data   display 0.08 vs data 0.08 (|diff| 0, tol 0.005)
+  ok  C1A-04   data   display 0.01 vs data 0.01 (|diff| 0, tol 0.005)
+  ok  C1A-05   data   display 0.1315 vs data 0.1315 (|diff| 0, tol 5e-05)
+  ok  C1A-05   data   display 3.124 vs data 3.124 (|diff| 0, tol 0.0005)
+  ok  C1A-05   data   display 1.110223e-16 vs data 1.110223e-16 (|diff| 0, tol 5e-23)
+  ok  C1A-05   data   display -0.2231 vs data -0.2231 (|diff| 0, tol 5e-05)
+  ok  C1A-05   data   display +0.008851 vs data 0.008851 (|diff| 0, tol 5e-07)
+  ok  C1A-07   data   display 1.0e-4 vs data 0.0001001032 (|diff| 1.03e-07, tol 5e-06)
+  ok  C1A-07   data   display 2.0e-1 vs data 0.201959 (|diff| 0.00196, tol 0.005)
+  ok  C1A-09   data   display 0.01 vs data 0.01 (|diff| 0, tol 0.005)
+  ok  C1A-09   upper  bound 3.3e-12 >= data 3.265e-12
+  ok  C1A-09   data   display 0.9562 vs data 0.9562192792 (|diff| 1.93e-05, tol 5e-05)
+  ok  C1A-09   data   display 0.37612 vs data 0.37612 (|diff| 0, tol 5e-06)
+  ok  C1A-09   data   display 0.9871 vs data 0.9871271397 (|diff| 2.71e-05, tol 5e-05)
+  ok  C1A-09   data   display 0.82982 vs data 0.82982 (|diff| 0, tol 5e-06)
+  ok  C1A-09   data   display 3.181e-2 vs data 0.0318089 (|diff| 1.1e-06, tol 5e-06)
+  ok  C1A-09   data   display 3.150e-2 vs data 0.03149982 (|diff| 1.8e-07, tol 5e-06)
+  ok  C1A-09   data   display 1.138e-4 vs data 0.0001138 (|diff| 0, tol 5e-08)
+  ok  C1A-09   data   display 6.015e-4 vs data 0.0006015 (|diff| 0, tol 5e-08)
+  ok  C1A-10   data   display 0.45 vs data 0.45 (|diff| 0, tol 0.005)
+  ok  C1A-10   data   display 0.01 vs data 0.01 (|diff| 0, tol 0.005)
+  ok  C1A-10   data   display 48 vs data 48 (|diff| 0, tol 0.5)
+  ok  C1A-10   data   display 2.51e-10 vs data 2.50848564143e-10 (|diff| 1.51e-13, tol 5e-13)
+  ok  C1A-10   data   display 3.21e-12 vs data 3.2056579613e-12 (|diff| 4.34e-15, tol 5e-15)
+  ok  C1A-10   data   display 0.75 vs data 0.75 (|diff| 0, tol 0.005)
+  ok  C1A-10   data   display 3.83e-12 vs data 3.83426623785e-12 (|diff| 4.27e-15, tol 5e-15)
+  ok  C1A-10   data   display 3.20e-12 vs data 3.19533288717e-12 (|diff| 4.67e-15, tol 5e-15)
+  ok  C1A-10   data   display 0.60 vs data 0.6 (|diff| 0, tol 0.005)
+  ok  C1A-10   data   display 0.90 vs data 0.9 (|diff| 0, tol 0.005)
+  ok  C1A-10   data   display 2.07e-12 vs data 2.07089900783e-12 (|diff| 8.99e-16, tol 5e-15)
+  ok  C1A-10   data   display 2.35e-12 vs data 2.34945396471e-12 (|diff| 5.46e-16, tol 5e-15)
+  ok  C1A-11   data   display 5.8 vs data 5.781898 (|diff| 0.0181, tol 0.05)
+  ok  C1A-33   data   display 0.6 vs data 0.6 (|diff| 0, tol 0.05)
+  ok  C1A-33   data   display 0.01 vs data 0.01 (|diff| 0, tol 0.005)
+  ok  C1A-33   data   display 56 vs data 56 (|diff| 0, tol 0.5)
+  ok  C1A-33   data   display 0.02 vs data 0.02 (|diff| 0, tol 0.005)
+  ok  C1A-33   data   display 0.05 vs data 0.05 (|diff| 0, tol 0.005)
+  ok  C1A-33   data   display 0.10 vs data 0.1 (|diff| 0, tol 0.005)
+  ok  C1A-33   data   display 0.30 vs data 0.3 (|diff| 0, tol 0.005)
+  ok  C1A-33   data   display 0.30 vs data 0.3 (|diff| 0, tol 0.005)
+  ok  C1A-33   data   display 1.17e-11 vs data 1.17e-11 (|diff| 1.62e-27, tol 5e-14)
+  ok  C1A-33   data   display 0.677 vs data 0.6769664 (|diff| 3.36e-05, tol 0.0005)
+  ok  C1A-33   data   display 9.2e-7 vs data 9.177501e-07 (|diff| 2.25e-09, tol 5e-09)
+  ok  B6-05    data   display 2.71 vs data 2.71 (|diff| 0, tol 0.005)
+  ok  B6-05    data   display 19.74 vs data 19.74 (|diff| 0, tol 0.005)
+  ok  B6-05    data   display 1.0076 vs data 1.0076 (|diff| 0, tol 5e-05)
+  ok  B6-05    data   display 1.0033 vs data 1.0033 (|diff| 0, tol 5e-05)
+  ok  B6-05    data   display 1.0107 vs data 1.0107 (|diff| 0, tol 5e-05)
+  ok  B6-05    data   display 1.0259 vs data 1.0259 (|diff| 0, tol 5e-05)
+  ok  B6-05    data   display 24 vs data 24 (|diff| 0, tol 0.5)
+  ok  B6-05    data   display 30 vs data 30 (|diff| 0, tol 0.5)
+  ok  B6-05    data   display 36 vs data 36 (|diff| 0, tol 0.5)
+  ok  B6-05    data   display 44 vs data 44 (|diff| 0, tol 0.5)
+  ok  B6-23    data   display 12 vs data 12 (|diff| 0, tol 0.5)
+  ok  B6-23    data   display +1.856 vs data 1.856444 (|diff| 0.000444, tol 0.0005)
+  ok  B6-23    data   display 16 vs data 16 (|diff| 0, tol 0.5)
+  ok  B6-23    data   display +0.086 vs data 0.085785 (|diff| 0.000215, tol 0.0005)
+  ok  B6-23    data   display 44 vs data 44 (|diff| 0, tol 0.5)
+  ok  B6-23    data   display -0.0029 vs data -0.002927 (|diff| 2.7e-05, tol 5e-05)
+  ok  B6-23    data   display -1.1673 vs data -1.1673 (|diff| 0, tol 5e-05)
+  ok  B6C-02   data   display 0.41 vs data 0.410995 (|diff| 0.000995, tol 0.005)
+  ok  B6C-02   data   display 0.92 vs data 0.917168 (|diff| 0.00283, tol 0.005)
+  ok  B6C-02   data   display 1.64 vs data 1.63624 (|diff| 0.00376, tol 0.005)
+  ok  B6C-02   data   display 2 vs data 2 (|diff| 0, tol 0.5)
+  ok  B6C-02   data   display 1.993 vs data 1.9932 (|diff| 0.0002, tol 0.0005)
+  ok  B6C-02   data   display 0.007 vs data 0.0068 (|diff| 0.0002, tol 0.0005)
+  ok  B6C-02   data   display 36 vs data 36 (|diff| 0, tol 0.5)
+  ok  B6C-03   data   display +2.504 vs data 2.5038 (|diff| 0.0002, tol 0.0005)
+  ok  B6C-03   data   display +2.12 vs data 2.12314 (|diff| 0.00314, tol 0.005)
+  ok  B6C-03   data   display +3.26 vs data 3.26254 (|diff| 0.00254, tol 0.005)
+  ok  B6C-03   data   display +6.66 vs data 6.66425 (|diff| 0.00425, tol 0.005)
+  ok  B6C-03   data   display 17 vs data 17 (|diff| 0, tol 0.5)
+  ok  B6C-03   data   display 18 vs data 18 (|diff| 0, tol 0.5)
+  ok  B6C-03   data   display 36 vs data 36 (|diff| 0, tol 0.5)
+  ok  B6C-04   data   display 36 vs data 36 (|diff| 0, tol 0.5)
+  ok  B6C-04   data   display -3.72 vs data -3.71643 (|diff| 0.00357, tol 0.005)
+  ok  B6C-04   data   display -2.39 vs data -2.39105 (|diff| 0.00105, tol 0.005)
+  ok  B6C-04   data   display 30 vs data 30 (|diff| 0, tol 0.5)
+  ok  B6C-04   data   display -4.97 vs data -4.9664 (|diff| 0.0036, tol 0.005)
+  ok  B6C-04   data   display -9.85 vs data -9.84668 (|diff| 0.00332, tol 0.005)
+  ok  B6C-04   data   display 16 vs data 16 (|diff| 0, tol 0.5)
+  ok  B6C-04   data   display 18 vs data 18 (|diff| 0, tol 0.5)
+  ok  B6C-04   data   display 0.11 vs data 0.112 (|diff| 0.002, tol 0.005)
+  ok  B6C-04   data   display 0.26 vs data 0.257 (|diff| 0.003, tol 0.005)
+  ok  B6C-04   data   display 0.44 vs data 0.444 (|diff| 0.004, tol 0.005)
+  ok  B6C-04   data   display 36 vs data 36 (|diff| 0, tol 0.5)
+  ok  B6C-04   data   display 36 vs data 36 (|diff| 0, tol 0.5)
+  ok  B6C-05   data   display 140 vs data 140 (|diff| 0, tol 0.5)
+  ok  B6C-05   data   display 5000 vs data 5000 (|diff| 0, tol 0.5)
+  ok  B6C-09   data   display 0.9972 vs data 0.99719926 (|diff| 7.4e-07, tol 5e-05)
+  ok  B6C-09   data   display 30 vs data 30 (|diff| 0, tol 0.5)
+  ok  B6C-09   data   display 0.9981 vs data 0.99805968 (|diff| 4.03e-05, tol 5e-05)
+  ok  B6C-09   data   display 36 vs data 36 (|diff| 0, tol 0.5)
+  ok  B6C-10   data   display +1.10 vs data 1.09609 (|diff| 0.00391, tol 0.005)
+  ok  B6C-10   data   display +1.58 vs data 1.58312 (|diff| 0.00312, tol 0.005)
+  ok  B6C-12   upper  bound 1 >= data 0.92544
+  ok  B6C-12   upper  bound 1.1 >= data 1.08653
+  ok  B6C-12   upper  bound 1.9 >= data 1.86157
+  ok  J1R-12   data   display 2.897162e-7 vs data 2.897162e-07 (|diff| 5.29e-23, tol 5e-14)
+  ok  J1R-15   data   display 17 vs data 17 (|diff| 0, tol 0.5)
+  ok  J1R-15   data   display 0 vs data 0 (|diff| 0, tol 0.5)
+  ok  J1R-15   data   display 1 vs data 1 (|diff| 0, tol 0.5)
+  ok  J1R-15   data   display 3 vs data 3 (|diff| 0, tol 0.5)
+  ok  J1R-15   data   display 15 vs data 15 (|diff| 0, tol 0.5)
+  ok  J1R-15   data   display 3 vs data 3 (|diff| 0, tol 0.5)
+  ok  J1R-16   data   display 2 vs data 2 (|diff| 0, tol 0.5)
+  ok  J1R-16   data   display 203 vs data 203 (|diff| 0, tol 0.5)
+  ok  J1R-16   data   display 18 vs data 18 (|diff| 0, tol 0.5)
+  ok  B1-01    assert B1-01a: exactly 59 table-cell rows exist (within or not), so no table cell is out of tolerance
+  ok  B1-05    assert B1-05a: the t=40 and t=60 archived samples each exceed the 0.003% bound
+  ok  B1-19    assert B1-19a: largest |endpoint charge change| over perturbed controls < 0.003% and smallest sampled maximum > 0.003%
+  ok  B1-19    assert B1-19b: fixed boundary energy loss is below 1e-4 of the baseline loss
+  ok  B2-02    assert B2-02a: E/Q < 1 on every valid row of all five sweeps
+  ok  B2-02    assert B2-02b: E/Q > omega on every valid row of all five sweeps
+  ok  B2-03    assert B2-03a: no valid row in [0.22,0.95] (branch, refine, prec) has a smaller 1-E/Q than the exact-end value
+  ok  B2-04    assert B2-04a: computed dQ/domega < 0 on every valid row of all five sweeps
+  ok  B2-05    assert B2-05a: the loosely converged row is flagged invalid
+  ok  B2-13    assert B2-13a: omega strictly increases with sigma0 over the valid lowp rows (monotone continuation)
+  ok  B2-15    assert B2-15a: |sqrt(2) C/sqrt(Q) - 1| strictly increases with omega (i.e. shrinks as omega decreases) over the valid lowp rows
+  ok  C1A-05   assert C1A-05a: every b5 row has |V1| > 1e-3 while |dev| < 1e-15 (ratio blind, residual not)
+  ok  C1A-10   assert C1A-10a: at omega=0.45 the 3R/4 flux and the Gauss source integral are within 3e-12 relative of C_flux
+  ok  B6C-02   assert B6C-02a: every a3 row passes and the G_r52/R0=36 row is the a3 maximum
+  ok  B6C-05   assert B6C-05a: all two-body configs hit the cap: 133 rows, max iterations 5000, none converged
+  ok  J1R-12   assert J1R-12a: replay.log line 14 carries the unconditional guard message
+  ok  B6C-03   assert B6C-03a: the scored grids in verdict.csv are exactly six (G_z100 absent)
+  ok  B6C-01   assert B6C-01a: original, parameterized-copy and B6-archived two-body outputs have identical SHA-256, equal to the hash recorded in hashes.txt:8
+  ok  B6C-04   assert B6C-04a: the test-(c) threshold T equals 0.02 at R0 = 24, 30, 36
+  ok  B6C-06   assert B6C-06a: p_observed is NA for E_int_Q, D1_Q, D1_Q_over_Fcorr, F_corr at all four R0 (16 of 16 rows)
+  ok  B6C-10   assert B6C-10a: six scored grids at R0 = 24 in test (c), all with a positive offset
+  ok  B6C-12   assert B6C-12a: the grids with Lrho>=64 and Lz=80 in configs.csv are exactly G_ref, G_h32, G_h16, G_r80
+  ok  B6C-12   assert B6C-12b: test (c) fails exactly at G_r52 and G_z60, R0 = 36, and nowhere else among scored points
+  ok  C1A-10   assert C1A-10a: all omega >= 0.45 rows of family.csv are at h = 0.01 (finest grid)
+entries=155 numeric_tokens=316 data_checks=202 bound_checks=8 quote_checks=89 declared_consts=3 assertions=24 reference_keys=4
+kinds: CONDITIONAL_CONSTRUCTION=5, DERIVATION=47, ESTABLISHED=1, HYPOTHESIS=6, MODEL_ASSUMPTION=6, NUMERICAL_OBSERVATION=55, OPEN_QUESTION=35
+statuses: RETRACTED=19, UNREVIEWED=133, UNREVIEWED · CONTESTED=3
+files read (SHA-256):
+  057f201e4b072150b687ccc925a7a9e6d9b72d5fb5df4e642b72be6dde754e90  benchmarks/j1/reviews/codex-on-antigravity.md
+  7fe98d99fd48273d63b06405fd0b02f4917b8b1174d5dce8af64878ffb504860  benchmarks/j1/reviews/replication/codex-on-antigravity/audit.log
+  f08bafa782b6b977116c483b2a9c8a976d9f16cf42564df418fed7bb0a20c73c  benchmarks/j1/reviews/replication/codex-on-antigravity/rational.log
+  c670ed6509b51519627d9e0ec9c81841bc3c33f9822e7af3e0de7d1d1f885cb6  benchmarks/j1/reviews/replication/codex-on-antigravity/replay.log
+  aecef93c1bd3fa869af7e8e2acee411442322c4edb78b7e233de8a22af87c1cb  benchmarks/j1/reviews/replication/codex-on-antigravity/stage0-retry.log
+  ce5448bf19eee623f61d12201e6b214a1923c69a669a193fa8e197bd48987717  benchmarks/j1/reviews/replication/codex-on-antigravity/stage0.log
+  ca4fd31d6932d1731c4604cb3f53e86bc0ecc0a57e5d2c710caea56459a2f4f4  data/lab/b1/comparison.csv
+  de42c25286ee5c7f6bf48944bac9a69faaf0361d26f61f2fdc98dfa8636b68ec  data/lab/b1/original.txt
+  17ece87af7ece5f69233365ba1663e0c4c8ee90382df35ae6303be7a5e7631e0  data/lab/b1/summary.csv
+  492a4d8f272c5eae5e1adfa7aba62c47753a69d724bfa06ec80b3b38aa0b0faf  data/lab/b1/timeseries.csv
+  9dcc4c071516be82c55a72cffc21074374f82478afbf828e516a0b1b7ab9046c  data/lab/b2_convergence.csv
+  3b9cb22289371ab59ff45a45628b907527c43bf000dcf0b03d497db7ffbb1ded  data/lab/b2_lowp.csv
+  b05d1b0b4bc61e23d4deb3e7a96fb30be41dfc95cb376fd6b5dc97ddf49368b6  data/lab/b2_mfls_branch.csv
+  3b07df9b893206860767a193b2e0a87937deb037a5710e6fbb95dc6107dcc1ac  data/lab/b2_prec.csv
+  842f0c2225d392e8b6bcd7a16f930668967615a5087dc4968ffbb973b16580b7  data/lab/b2_refine.csv
+  2442bd04cd1fa03f40c3fb0c8bba108c535ae7023c8f69e4325d09d30b4e545b  data/lab/b2_sn_limit.txt
+  ab30e1067ccf6bf63dd24b6b9d15b957ceecc8f3e44ff9f3e280416fe2d66180  data/lab/b2_subnormal.csv
+  feb9e3a7586017b85c17c209c8f965494caeb795fe9b4e9c1a47449c455866b8  data/lab/b2_summary.txt
+  585ab4621757c23191053782c4b3b401b9a8e666054a3c3850cff087feaab8d0  data/lab/b6c/analyze_stdout.txt
+  167d9dc537bb231b0a6488aebd5b3eda5d87fc12599900df91d84172097bb692  data/lab/b6c/configs.csv
+  35d552bbb8ecc09bb2014a8ebb02e531c6c7478f414c79f049d63b6f16f1a842  data/lab/b6c/convergence_h.csv
+  b4bc6a22c3faa029864e8ed25e5275a4717dc16932914cedec1784cfccf2c7a7  data/lab/b6c/posthoc_box_extrapolation.csv
+  7707ad90bedfc6aa821c09c867284fabc889b650591d46936e6bac637391a9fc  data/lab/b6c/raw/guard_original.txt
+  7707ad90bedfc6aa821c09c867284fabc889b650591d46936e6bac637391a9fc  data/lab/b6c/raw/guard_param_full.txt
+  3d2515399a0549ab7ad86ba43279476a37225582c8a26480ca8b6908f8b8da05  data/lab/b6c/raw/hashes.txt
+  92426b037d9402da2c9080b3777b9b33e14efece2c4fffb72b0bc79399646634  data/lab/b6c/verdict.csv
+  518de4f79ced61ee9450da26dfa623b29f2ba6d1e197b44cbe61194edba63174  data/lab/c1_virial/alpha_b_control.csv
+  8bf23c9e2cdb00c0297518a795f25b86189ec53980ec409fdee3fd715e993776  data/lab/c1_virial/convergence.csv
+  a90d22afb10d868d5d6a8d3e6c73d29c2be675d676d245097f5423ff3495a1fc  data/lab/c1_virial/family.csv
+  89d3875d623f2249acd6114ec6e7a85be438c8dfef69898d4b389baf12168d5b  data/lab/c1_virial/msigma_control.csv
+  24e0a136505377be6235d0452641e208f818cd82d34b7165d41f6194efb10773  data/lab/c1_virial/nonsolution_controls.csv
+  034f52256324ed21ed819d744abd4ec460aea6c89b0383d3afdcf3d4650060f3  data/lab/c1_virial/psi_tail.csv
+  6c04e58c6251b8d1ca9104d148d2a8b94d9c664abbdfa678c8b4ee08cacf80ef  data/lab/c1_virial/run_log.txt
+  25777b646e2299504b146f9d122ac75b14b3dd79233d45981d24761293b02fb8  docs/Faza_A_B_Mikrodinamicki_Model_MFLS_E7.md
+  392f2601128baf6a6608aa7d705efab947930cc2a98fb1d536df86e154e9a346  docs/Faza_C1_Efektivna_Metrika_i_Svetlost.md
+  1bed6dc1c553872789c80f4d670bdfeb6af10e9bfa2f9810accfc91ab733981f  publication/2026-12/CLAIMS_REGISTER.md
+  6ca7825b4eb96805be40e269dc0f23f645917910d8d22c73ef6a0bdb9b96836f  publication/2026-12/REFERENCES.md
+  801fce5b7cd0240a7c231429d3a8c6500db332114f6015dbd3b4fa99c270b796  research/track-b/B1-e7-reproduction/REPORT.md
+  e1274aa7ebf3aa13409a280e7f11b4a6fbbc854e52aefd2b35926cecbb7c2ce5  research/track-b/B2_MFLS_BRANCH_CRITERIA.md
+  53527702eb1b6e49d9834fcfb466e3f65a67d9b99d0a034b465e9ffb51417ca4  research/track-b/B6-derived-vs-assumed/AUDIT.md
+  7707ad90bedfc6aa821c09c867284fabc889b650591d46936e6bac637391a9fc  research/track-b/B6-derived-vs-assumed/raw_outputs/e7_two_body.out.txt
+  ba57f911d762d941040e907b56744b47267b7d51478567d7e721b0f15985b2cf  research/track-b/B6-derived-vs-assumed/raw_outputs/tail_correction.out.txt
+  1f97ef83d858652a8230bfaf577666892a4e232071a0c57483f9ac716b55e136  research/track-b/B6c-two-body-force-convergence/PLAN.md
+  2cd2f6c05d01b078b0be30bd9e02a5383c093bab0a6380fc7b2ab9940ed31ae0  research/track-b/B6c-two-body-force-convergence/REPORT.md
+  ab82df0f7753a8228246b016c240f077b59d7f595b05eeb49db534f9dd83797b  research/track-c/C1-virial-identity/AUDIT.md
+  52234e530cee0fedf5e5c3a2415db8125b31bdfd5e294f6f7993c742b0a46e66  sim/e7_radial.cpp
+FAIL: B2-02: unmapped numeric token '7.777'
+RESULT: FAIL (1 problems)

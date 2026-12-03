@@ -1,0 +1,42 @@
+g++ -O3 -std=c++17 -Wall -Wextra -Wno-unused-variable -Wno-unused-but-set-variable -Wno-unused-parameter sim/verify_regressions.cpp -o sim/verify_regressions
+./sim/verify_regressions
+=====================================================================
+  DYNAMIC-SPACE GRAVITY — STANDALONE CROSS-CHECK VERIFIER (A5/R1-R4)
+=====================================================================
+[Suite 1] C3 Spin-2 Lattice Eigenmodes & Longitudinal Mode Audit (A4/A5)
+  [PASS] C3 raw conformal mode (-kt^2) | actual=-1 expected=-1 |err|=1.33e-15 tol=1.00e-10
+  [PASS] C3 raw diffeomorphism zero mode | actual=8.32067e-19 expected=0 |err|=8.32e-19 tol=1.00e-12
+  [PASS] C3 raw TT mode (+kt^2) | actual=1 expected=1 |err|=6.66e-16 tol=1.00e-10
+  [PASS] C3 stabilized TT mode 0 (omega^2/kt^2) | actual=1 expected=1 |err|=9.99e-16 tol=1.00e-10
+  [PASS] C3 stabilized TT mode 1 (omega^2/kt^2) | actual=1 expected=1 |err|=1.33e-15 tol=1.00e-10
+  [PASS] C3 un-gapped longitudinal vector mode 2 (5*kt^2) | actual=5 expected=5 |err|=8.88e-15 tol=1.00e-06
+  [PASS] C3 un-gapped longitudinal scalar mode 4 (6.1678*kt^2) | actual=6.1678 expected=6.1678 |err|=1.51e-06 tol=1.00e-03
+[Suite 2] I0-1 Sine-Gordon Boost Consistency & UV Dispersion Breaking (A1/A5)
+  [PASS] I0-1A symplectic energy conservation (v=0.6)
+  [PASS] I0-1A continuum SG contraction W(0.6)/W(0) = 1/gamma | actual=0.800175 expected=0.8 |err|=1.75e-04 tol=3.00e-03
+  [PASS] I0-1B UV dispersion breaks Lorentz contraction (>5% at a=0.15)
+[Suite 3] I0-2 Toy Loop Cutoff Integral & A8 Asymmetric GW170817 RG Bounds
+  [PASS] I0-2 3D spatial-cutoff toy integral -> -2/3 as Lam->inf | actual=-0.666667 expected=-0.666667 |err|=1.00e-08 tol=1.00e-05
+  [PASS] I0-2 4D O(4)-covariant cutoff vanishes identically | actual=-2.30927e-15 expected=0 |err|=2.31e-15 tol=1.00e-08
+  [PASS] A8 gamma_LV (lower bound 3.0e-15, dc0=0.1, 1 TeV) | actual=0.840643 expected=0.8406 |err|=4.26e-05 tol=2.00e-03
+  [PASS] A8 gamma_LV (upper bound 7.0e-16, dc0=0.1, 1 TeV) | actual=0.879932 expected=0.8799 |err|=3.19e-05 tol=2.00e-03
+  [PASS] A8 gamma_LV (zero-delay 4.1e-16, dc0=0.1, 1 TeV) | actual=0.894374 expected=0.8944 |err|=2.64e-05 tol=2.00e-03
+[Suite 4] I1 / N3 Fast Cross-Check: Matched vs Mismatched Control & R3 State Positivity
+  [PASS] B1 eigensolver residual ||AV-Vd||/||A|| < 1e-11 across all calls
+  [PASS] B1 eigensolver orthogonality ||V^TV-I||/sqrt(n) < 1e-11 across all calls
+  [PASS] R3 exact spacelike block-diagonality ||Delta_AB-(Delta_A+Delta_B)||_F < 1e-12
+  [PASS] R3 matched projector direct-sum rank additivity (24/24)
+  [PASS] R3 matched projector direct-sum norm ||P_AB-(P_A+P_B)||_F < 1e-10
+  [PASS] R3 projected Hermitian state positivity min_eig(W_AB_proj) >= -1e-9
+  [PASS] R1/N3 I_raw and MATCHED I_SY nonnegative 24/24 on identical causets
+  [PASS] R1 negative control: MISMATCHED cutoffs induce I_SY < -1e-4 on same causets
+[Suite 5] I2 / N4 / R4 Diamagnetic Wall, Wavepacket Stretch & Exact Correlated Gain
+  [PASS] I2-1 linear SG diamagnetic cap at 1e4 T/m [m] | actual=1.489e-10 expected=1.49e-10 |err|=9.95e-14 tol=2.00e-12
+  [PASS] N4 inverted-saddle stretched sigma_z [um] (leading-order invariant) | actual=34.6187 expected=34.618 |err|=6.65e-04 tol=5.00e-02
+  [PASS] R4 correlated gain y*coth(y/2)-1 vs finite difference | actual=9.89212 expected=9.89212 |err|=9.07e-12 tol=1.00e-06
+  [PASS] R4 correlated gain value | actual=9.89212 expected=9.892 |err|=1.17e-04 tol=5.00e-03
+  [PASS] N4 inverted-saddle stretched sigma_z [um] (leading-order invariant) | actual=34.6176 expected=34.618 |err|=4.04e-04 tol=5.00e-02
+  [PASS] R4 correlated gain y*coth(y/2)-1 vs finite difference | actual=11.9066 expected=11.9066 |err|=3.30e-10 tol=1.00e-06
+  [PASS] R4 correlated gain value | actual=11.9066 expected=11.907 |err|=3.54e-04 tol=5.00e-03
+---------------------------------------------------------------------
+SUMMARY: 30 passed, 0 failed

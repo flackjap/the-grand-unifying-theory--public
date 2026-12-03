@@ -1,0 +1,7533 @@
+{
+ "_doc": "Value map for publication/2026-12/CLAIMS_REGISTER.md. One spec per distinct numeric token per entry. kind=data: compared with the data value to half a unit of the last displayed digit; upper/lower: bound; quote: token (or `text`) must occur on the cited lines; const: declared constant with reason. `assertions` are qualitative data checks (value must be 1). r1: upper/lower bounds are exact (no rounding slack); \"strict\": true for \"<\"/\"below\"; \"count\" gives the number of occurrences a spec covers (default 1); the sha256_equal locator compares file digests.",
+ "entries": [
+  {
+   "entry": "B1-01",
+   "values": [
+    {
+     "token": "59",
+     "kind": "data",
+     "loc": {
+      "type": "csv_agg",
+      "file": "data/lab/b1/comparison.csv",
+      "agg": "count",
+      "where": [
+       [
+        "metric",
+        "in",
+        [
+         "backward_slope",
+         "charge",
+         "energy",
+         "energy_per_charge",
+         "f0",
+         "omega",
+         "rms",
+         "scalar_ratio",
+         "sigma",
+         "virial_ratio"
+        ]
+       ],
+       [
+        "within",
+        "==",
+        "True"
+       ]
+      ]
+     }
+    },
+    {
+     "token": "0.0315",
+     "kind": "data",
+     "loc": {
+      "type": "csv",
+      "file": "data/lab/b1/comparison.csv",
+      "where": [
+       [
+        "metric",
+        "==",
+        "eta_model"
+       ]
+      ],
+      "col": "observed"
+     }
+    }
+   ]
+  },
+  {
+   "entry": "B1-02",
+   "values": [
+    {
+     "token": "0.47403",
+     "kind": "quote",
+     "file": "data/lab/b1/original.txt",
+     "lines": [
+      34,
+      34
+     ],
+     "text": "omega_hat = 0.47403"
+    },
+    {
+     "token": "13.255",
+     "kind": "quote",
+     "file": "data/lab/b1/original.txt",
+     "lines": [
+      34,
+      34
+     ],
+     "text": "period T = 13.255"
+    },
+    {
+     "token": "0.65",
+     "kind": "quote",
+     "file": "sim/e7_radial.cpp",
+     "lines": [
+      485,
+      485
+     ],
+     "text": "omega_hat ~ 0.65"
+    }
+   ]
+  },
+  {
+   "entry": "B1-03",
+   "values": [
+    {
+     "token": "69.584",
+     "kind": "quote",
+     "file": "docs/Faza_A_B_Mikrodinamicki_Model_MFLS_E7.md",
+     "lines": [
+      212,
+      212
+     ],
+     "text": "Q(r<20) = 69.584",
+     "count": 3
+    },
+    {
+     "token": "20",
+     "kind": "quote",
+     "file": "data/lab/b1/original.txt",
+     "lines": [
+      35,
+      35
+     ],
+     "text": "Q(r<20)"
+    },
+    {
+     "token": "69.5861",
+     "kind": "data",
+     "loc": {
+      "type": "regex",
+      "file": "data/lab/b1/original.txt",
+      "line": 35,
+      "pattern": "Q\\(r<20\\) = ([0-9.]+)"
+     }
+    },
+    {
+     "token": "0.0021",
+     "kind": "data",
+     "loc": {
+      "type": "csv",
+      "file": "data/lab/b1/comparison.csv",
+      "where": [
+       [
+        "metric",
+        "==",
+        "test2_initial_core_charge"
+       ]
+      ],
+      "col": "difference"
+     }
+    },
+    {
+     "token": "0.00055",
+     "kind": "data",
+     "loc": {
+      "type": "csv",
+      "file": "data/lab/b1/comparison.csv",
+      "where": [
+       [
+        "metric",
+        "==",
+        "test2_initial_core_charge"
+       ]
+      ],
+      "col": "tolerance"
+     }
+    },
+    {
+     "token": "160",
+     "kind": "quote",
+     "file": "data/lab/b1/original.txt",
+     "lines": [
+      43,
+      43
+     ],
+     "text": "t =  160.0"
+    },
+    {
+     "token": "69.5842",
+     "kind": "data",
+     "loc": {
+      "type": "regex",
+      "file": "data/lab/b1/original.txt",
+      "line": 43,
+      "pattern": "Q\\(r<20\\) = ([0-9.]+)"
+     }
+    }
+   ]
+  },
+  {
+   "entry": "B1-04",
+   "values": [
+    {
+     "token": "0.00273",
+     "kind": "data",
+     "loc": {
+      "type": "expr",
+      "expr": "(q0-q1)/q0*100",
+      "vars": {
+       "q0": {
+        "type": "regex",
+        "file": "data/lab/b1/original.txt",
+        "line": 35,
+        "pattern": "Q\\(r<20\\) = ([0-9.]+)"
+       },
+       "q1": {
+        "type": "regex",
+        "file": "data/lab/b1/original.txt",
+        "line": 43,
+        "pattern": "Q\\(r<20\\) = ([0-9.]+)"
+       }
+      }
+     }
+    },
+    {
+     "token": "69.5861",
+     "kind": "data",
+     "loc": {
+      "type": "regex",
+      "file": "data/lab/b1/original.txt",
+      "line": 35,
+      "pattern": "Q\\(r<20\\) = ([0-9.]+)"
+     }
+    },
+    {
+     "token": "69.5842",
+     "kind": "data",
+     "loc": {
+      "type": "regex",
+      "file": "data/lab/b1/original.txt",
+      "line": 43,
+      "pattern": "Q\\(r<20\\) = ([0-9.]+)"
+     }
+    },
+    {
+     "token": "-0.002679",
+     "kind": "data",
+     "loc": {
+      "type": "csv",
+      "file": "data/lab/b1/summary.csv",
+      "where": [
+       [
+        "case",
+        "==",
+        "baseline"
+       ]
+      ],
+      "col": "q_endpoint_pct"
+     }
+    },
+    {
+     "token": "0.003",
+     "kind": "quote",
+     "file": "docs/Faza_A_B_Mikrodinamicki_Model_MFLS_E7.md",
+     "lines": [
+      212,
+      212
+     ],
+     "text": "< 0.003\\%"
+    }
+   ]
+  },
+  {
+   "entry": "B1-05",
+   "values": [
+    {
+     "token": "0.00517",
+     "kind": "data",
+     "loc": {
+      "type": "expr",
+      "expr": "max(abs(q0-qmin), abs(qmax-q0))/q0*100",
+      "vars": {
+       "q0": {
+        "type": "regex",
+        "file": "data/lab/b1/original.txt",
+        "line": 35,
+        "pattern": "Q\\(r<20\\) = ([0-9.]+)"
+       },
+       "qmin": {
+        "type": "regex",
+        "file": "data/lab/b1/original.txt",
+        "lines": [
+         35,
+         43
+        ],
+        "pattern": "Q\\(r<20\\) = ([0-9.]+)",
+        "agg": "min"
+       },
+       "qmax": {
+        "type": "regex",
+        "file": "data/lab/b1/original.txt",
+        "lines": [
+         35,
+         43
+        ],
+        "pattern": "Q\\(r<20\\) = ([0-9.]+)",
+        "agg": "max"
+       }
+      }
+     }
+    },
+    {
+     "token": "40",
+     "kind": "quote",
+     "file": "data/lab/b1/original.txt",
+     "lines": [
+      37,
+      37
+     ],
+     "text": "t =   40.0"
+    },
+    {
+     "token": "60",
+     "kind": "quote",
+     "file": "data/lab/b1/original.txt",
+     "lines": [
+      38,
+      38
+     ],
+     "text": "t =   60.0"
+    },
+    {
+     "token": "0.003",
+     "kind": "quote",
+     "file": "docs/Faza_A_B_Mikrodinamicki_Model_MFLS_E7.md",
+     "lines": [
+      212,
+      212
+     ],
+     "text": "< 0.003\\%",
+     "count": 2
+    },
+    {
+     "token": "0.005139",
+     "kind": "data",
+     "loc": {
+      "type": "csv",
+      "file": "data/lab/b1/summary.csv",
+      "where": [
+       [
+        "case",
+        "==",
+        "baseline"
+       ]
+      ],
+      "col": "q_max_abs_pct"
+     }
+    },
+    {
+     "token": "46.25",
+     "kind": "data",
+     "loc": {
+      "type": "csv_agg",
+      "file": "data/lab/b1/timeseries.csv",
+      "agg": "argmax_absdev",
+      "where": [
+       [
+        "case",
+        "==",
+        "baseline"
+       ]
+      ],
+      "col": "core_charge",
+      "key": "t"
+     }
+    }
+   ]
+  },
+  {
+   "entry": "B1-06",
+   "values": [
+    {
+     "token": "46.7245",
+     "kind": "data",
+     "loc": {
+      "type": "regex",
+      "file": "data/lab/b1/original.txt",
+      "line": 35,
+      "pattern": "E_tot = ([0-9.]+)"
+     }
+    },
+    {
+     "token": "46.6582",
+     "kind": "data",
+     "loc": {
+      "type": "regex",
+      "file": "data/lab/b1/original.txt",
+      "line": 43,
+      "pattern": "E_tot = ([0-9.]+)"
+     }
+    },
+    {
+     "token": "0.0663",
+     "kind": "data",
+     "loc": {
+      "type": "expr",
+      "expr": "e0-e1",
+      "vars": {
+       "e0": {
+        "type": "regex",
+        "file": "data/lab/b1/original.txt",
+        "line": 35,
+        "pattern": "E_tot = ([0-9.]+)"
+       },
+       "e1": {
+        "type": "regex",
+        "file": "data/lab/b1/original.txt",
+        "line": 43,
+        "pattern": "E_tot = ([0-9.]+)"
+       }
+      }
+     }
+    },
+    {
+     "token": "0.14190",
+     "kind": "data",
+     "loc": {
+      "type": "expr",
+      "expr": "(e0-e1)/e0*100",
+      "vars": {
+       "e0": {
+        "type": "regex",
+        "file": "data/lab/b1/original.txt",
+        "line": 35,
+        "pattern": "E_tot = ([0-9.]+)"
+       },
+       "e1": {
+        "type": "regex",
+        "file": "data/lab/b1/original.txt",
+        "line": 43,
+        "pattern": "E_tot = ([0-9.]+)"
+       }
+      }
+     }
+    },
+    {
+     "token": "0.142037",
+     "kind": "data",
+     "loc": {
+      "type": "csv",
+      "file": "data/lab/b1/summary.csv",
+      "where": [
+       [
+        "case",
+        "==",
+        "baseline"
+       ]
+      ],
+      "col": "energy_loss_total_pct"
+     }
+    },
+    {
+     "token": "0.14",
+     "kind": "quote",
+     "file": "docs/Faza_A_B_Mikrodinamicki_Model_MFLS_E7.md",
+     "lines": [
+      212,
+      212
+     ],
+     "text": "0.14\\%"
+    }
+   ]
+  },
+  {
+   "entry": "B1-07",
+   "values": [
+    {
+     "token": "2.1623",
+     "kind": "data",
+     "loc": {
+      "type": "expr",
+      "expr": "(e0-e1)/(e0-eh)*100",
+      "vars": {
+       "e0": {
+        "type": "regex",
+        "file": "data/lab/b1/original.txt",
+        "line": 35,
+        "pattern": "E_tot = ([0-9.]+)"
+       },
+       "e1": {
+        "type": "regex",
+        "file": "data/lab/b1/original.txt",
+        "line": 43,
+        "pattern": "E_tot = ([0-9.]+)"
+       },
+       "eh": {
+        "type": "regex",
+        "file": "data/lab/b1/original.txt",
+        "line": 34,
+        "pattern": "E_hat = ([0-9.]+)"
+       }
+      }
+     }
+    },
+    {
+     "token": "3.0662",
+     "kind": "data",
+     "loc": {
+      "type": "expr",
+      "expr": "e0-eh",
+      "vars": {
+       "e0": {
+        "type": "regex",
+        "file": "data/lab/b1/original.txt",
+        "line": 35,
+        "pattern": "E_tot = ([0-9.]+)"
+       },
+       "eh": {
+        "type": "regex",
+        "file": "data/lab/b1/original.txt",
+        "line": 34,
+        "pattern": "E_hat = ([0-9.]+)"
+       }
+      }
+     }
+    },
+    {
+     "token": "2.16444",
+     "kind": "data",
+     "loc": {
+      "type": "csv",
+      "file": "data/lab/b1/summary.csv",
+      "where": [
+       [
+        "case",
+        "==",
+        "baseline"
+       ]
+      ],
+      "col": "energy_loss_excess_pct"
+     }
+    },
+    {
+     "token": "0.14",
+     "kind": "quote",
+     "file": "docs/Faza_A_B_Mikrodinamicki_Model_MFLS_E7.md",
+     "lines": [
+      212,
+      212
+     ],
+     "text": "0.14\\%$ viška energije"
+    }
+   ]
+  },
+  {
+   "entry": "B1-08",
+   "values": [
+    {
+     "token": "40",
+     "kind": "data",
+     "loc": {
+      "type": "csv",
+      "file": "data/lab/b1/summary.csv",
+      "where": [
+       [
+        "case",
+        "==",
+        "small"
+       ]
+      ],
+      "col": "radius"
+     }
+    },
+    {
+     "token": "80",
+     "kind": "data",
+     "loc": {
+      "type": "csv",
+      "file": "data/lab/b1/summary.csv",
+      "where": [
+       [
+        "case",
+        "==",
+        "baseline"
+       ]
+      ],
+      "col": "radius"
+     }
+    },
+    {
+     "token": "160",
+     "kind": "data",
+     "loc": {
+      "type": "csv",
+      "file": "data/lab/b1/summary.csv",
+      "where": [
+       [
+        "case",
+        "==",
+        "large"
+       ]
+      ],
+      "col": "radius"
+     }
+    },
+    {
+     "token": "3.39e-3",
+     "kind": "data",
+     "loc": {
+      "type": "expr",
+      "expr": "abs(a-b)",
+      "vars": {
+       "a": {
+        "type": "csv",
+        "file": "data/lab/b1/summary.csv",
+        "where": [
+         [
+          "case",
+          "==",
+          "small"
+         ]
+        ],
+        "col": "energy_loss"
+       },
+       "b": {
+        "type": "csv",
+        "file": "data/lab/b1/summary.csv",
+        "where": [
+         [
+          "case",
+          "==",
+          "baseline"
+         ]
+        ],
+        "col": "energy_loss"
+       }
+      }
+     }
+    },
+    {
+     "token": "1.87e-2",
+     "kind": "data",
+     "loc": {
+      "type": "expr",
+      "expr": "abs(a-b)",
+      "vars": {
+       "a": {
+        "type": "csv",
+        "file": "data/lab/b1/summary.csv",
+        "where": [
+         [
+          "case",
+          "==",
+          "baseline"
+         ]
+        ],
+        "col": "energy_loss"
+       },
+       "b": {
+        "type": "csv",
+        "file": "data/lab/b1/summary.csv",
+        "where": [
+         [
+          "case",
+          "==",
+          "large"
+         ]
+        ],
+        "col": "energy_loss"
+       }
+      }
+     }
+    },
+    {
+     "token": "3.0e-6",
+     "kind": "data",
+     "loc": {
+      "type": "csv",
+      "file": "data/lab/b1/summary.csv",
+      "where": [
+       [
+        "case",
+        "==",
+        "fixed"
+       ]
+      ],
+      "col": "energy_loss"
+     }
+    },
+    {
+     "token": "1.06e-3",
+     "kind": "data",
+     "loc": {
+      "type": "expr",
+      "expr": "abs(a-b)",
+      "vars": {
+       "a": {
+        "type": "csv",
+        "file": "data/lab/b1/summary.csv",
+        "where": [
+         [
+          "case",
+          "==",
+          "half_step"
+         ]
+        ],
+        "col": "energy_loss"
+       },
+       "b": {
+        "type": "csv",
+        "file": "data/lab/b1/summary.csv",
+        "where": [
+         [
+          "case",
+          "==",
+          "baseline"
+         ]
+        ],
+        "col": "energy_loss"
+       }
+      }
+     }
+    }
+   ]
+  },
+  {
+   "entry": "B1-09",
+   "values": [
+    {
+     "token": "0.1",
+     "kind": "data",
+     "loc": {
+      "type": "csv",
+      "file": "data/lab/b1/summary.csv",
+      "where": [
+       [
+        "case",
+        "==",
+        "coarse"
+       ]
+      ],
+      "col": "dr"
+     }
+    },
+    {
+     "token": "0.05",
+     "kind": "data",
+     "loc": {
+      "type": "csv",
+      "file": "data/lab/b1/summary.csv",
+      "where": [
+       [
+        "case",
+        "==",
+        "baseline"
+       ]
+      ],
+      "col": "dr"
+     }
+    },
+    {
+     "token": "0.025",
+     "kind": "data",
+     "loc": {
+      "type": "csv",
+      "file": "data/lab/b1/summary.csv",
+      "where": [
+       [
+        "case",
+        "==",
+        "fine"
+       ]
+      ],
+      "col": "dr"
+     }
+    },
+    {
+     "token": "1.29e-5",
+     "kind": "data",
+     "loc": {
+      "type": "expr",
+      "expr": "abs(a-b)",
+      "vars": {
+       "a": {
+        "type": "csv",
+        "file": "data/lab/b1/summary.csv",
+        "where": [
+         [
+          "case",
+          "==",
+          "coarse"
+         ]
+        ],
+        "col": "q_endpoint_pct"
+       },
+       "b": {
+        "type": "csv",
+        "file": "data/lab/b1/summary.csv",
+        "where": [
+         [
+          "case",
+          "==",
+          "baseline"
+         ]
+        ],
+        "col": "q_endpoint_pct"
+       }
+      }
+     }
+    },
+    {
+     "token": "4.76e-6",
+     "kind": "data",
+     "loc": {
+      "type": "expr",
+      "expr": "abs(a-b)",
+      "vars": {
+       "a": {
+        "type": "csv",
+        "file": "data/lab/b1/summary.csv",
+        "where": [
+         [
+          "case",
+          "==",
+          "baseline"
+         ]
+        ],
+        "col": "q_endpoint_pct"
+       },
+       "b": {
+        "type": "csv",
+        "file": "data/lab/b1/summary.csv",
+        "where": [
+         [
+          "case",
+          "==",
+          "fine"
+         ]
+        ],
+        "col": "q_endpoint_pct"
+       }
+      }
+     }
+    },
+    {
+     "token": "4.77e-6",
+     "kind": "quote",
+     "file": "research/track-b/B1-e7-reproduction/REPORT.md",
+     "lines": [
+      53,
+      53
+     ],
+     "text": "4.77\\times10^{-6}"
+    },
+    {
+     "token": "3.09e-5",
+     "kind": "data",
+     "loc": {
+      "type": "expr",
+      "expr": "abs(a-b)",
+      "vars": {
+       "a": {
+        "type": "csv",
+        "file": "data/lab/b1/summary.csv",
+        "where": [
+         [
+          "case",
+          "==",
+          "coarse"
+         ]
+        ],
+        "col": "q_max_abs_pct"
+       },
+       "b": {
+        "type": "csv",
+        "file": "data/lab/b1/summary.csv",
+        "where": [
+         [
+          "case",
+          "==",
+          "baseline"
+         ]
+        ],
+        "col": "q_max_abs_pct"
+       }
+      }
+     }
+    },
+    {
+     "token": "1.18e-5",
+     "kind": "data",
+     "loc": {
+      "type": "expr",
+      "expr": "abs(a-b)",
+      "vars": {
+       "a": {
+        "type": "csv",
+        "file": "data/lab/b1/summary.csv",
+        "where": [
+         [
+          "case",
+          "==",
+          "baseline"
+         ]
+        ],
+        "col": "q_max_abs_pct"
+       },
+       "b": {
+        "type": "csv",
+        "file": "data/lab/b1/summary.csv",
+        "where": [
+         [
+          "case",
+          "==",
+          "fine"
+         ]
+        ],
+        "col": "q_max_abs_pct"
+       }
+      }
+     }
+    },
+    {
+     "token": "7.71e-5",
+     "kind": "data",
+     "loc": {
+      "type": "expr",
+      "expr": "abs(a-b)",
+      "vars": {
+       "a": {
+        "type": "csv",
+        "file": "data/lab/b1/summary.csv",
+        "where": [
+         [
+          "case",
+          "==",
+          "coarse"
+         ]
+        ],
+        "col": "energy_loss"
+       },
+       "b": {
+        "type": "csv",
+        "file": "data/lab/b1/summary.csv",
+        "where": [
+         [
+          "case",
+          "==",
+          "baseline"
+         ]
+        ],
+        "col": "energy_loss"
+       }
+      }
+     }
+    },
+    {
+     "token": "3.33e-5",
+     "kind": "data",
+     "loc": {
+      "type": "expr",
+      "expr": "abs(a-b)",
+      "vars": {
+       "a": {
+        "type": "csv",
+        "file": "data/lab/b1/summary.csv",
+        "where": [
+         [
+          "case",
+          "==",
+          "baseline"
+         ]
+        ],
+        "col": "energy_loss"
+       },
+       "b": {
+        "type": "csv",
+        "file": "data/lab/b1/summary.csv",
+        "where": [
+         [
+          "case",
+          "==",
+          "fine"
+         ]
+        ],
+        "col": "energy_loss"
+       }
+      }
+     }
+    }
+   ]
+  },
+  {
+   "entry": "B1-10",
+   "values": [
+    {
+     "token": "4.58e-4",
+     "kind": "data",
+     "transform": "neg",
+     "loc": {
+      "type": "csv",
+      "file": "data/lab/b1/summary.csv",
+      "where": [
+       [
+        "case",
+        "==",
+        "zero"
+       ]
+      ],
+      "col": "initial_energy_above_stationary"
+     }
+    },
+    {
+     "token": "1.77e-7",
+     "kind": "data",
+     "transform": "neg",
+     "loc": {
+      "type": "csv",
+      "file": "data/lab/b1/summary.csv",
+      "where": [
+       [
+        "case",
+        "==",
+        "zero"
+       ]
+      ],
+      "col": "energy_loss"
+     }
+    },
+    {
+     "token": "1.84e-8",
+     "kind": "data",
+     "loc": {
+      "type": "csv",
+      "file": "data/lab/b1/summary.csv",
+      "where": [
+       [
+        "case",
+        "==",
+        "zero"
+       ]
+      ],
+      "col": "q_endpoint_pct"
+     }
+    }
+   ]
+  },
+  {
+   "entry": "B1-11",
+   "values": [
+    {
+     "token": "1.05",
+     "kind": "quote",
+     "file": "research/track-b/B1-e7-reproduction/REPORT.md",
+     "lines": [
+      30,
+      30
+     ],
+     "text": "multiplied by $1.05$",
+     "count": 2
+    },
+    {
+     "token": "20",
+     "kind": "quote",
+     "file": "research/track-b/B1-e7-reproduction/REPORT.md",
+     "lines": [
+      30,
+      30
+     ],
+     "text": "$r=20$"
+    }
+   ]
+  },
+  {
+   "entry": "B1-19",
+   "values": [
+    {
+     "token": "0.003",
+     "kind": "quote",
+     "file": "research/track-b/B1-e7-reproduction/REPORT.md",
+     "lines": [
+      53,
+      53
+     ],
+     "text": "below 0.003%"
+    }
+   ]
+  },
+  {
+   "entry": "B2-01",
+   "values": [
+    {
+     "token": "4.005e-4",
+     "kind": "data",
+     "loc": {
+      "type": "regex",
+      "file": "data/lab/b2_summary.txt",
+      "line": 196,
+      "pattern": "= ([0-9.e+-]+)"
+     }
+    },
+    {
+     "token": "0.5",
+     "kind": "quote",
+     "file": "research/track-b/B2_MFLS_BRANCH_CRITERIA.md",
+     "lines": [
+      139,
+      139
+     ],
+     "text": "inside the 0.5% target"
+    }
+   ]
+  },
+  {
+   "entry": "B2-02",
+   "values": [
+    {
+     "token": "880",
+     "kind": "data",
+     "loc": {
+      "type": "expr",
+      "expr": "a+b+c+d+e",
+      "vars": {
+       "a": {
+        "type": "csv_agg",
+        "file": "data/lab/b2_mfls_branch.csv",
+        "agg": "count",
+        "where": [
+         [
+          "valid",
+          "==",
+          "1"
+         ]
+        ]
+       },
+       "b": {
+        "type": "csv_agg",
+        "file": "data/lab/b2_refine.csv",
+        "agg": "count",
+        "where": [
+         [
+          "valid",
+          "==",
+          "1"
+         ]
+        ]
+       },
+       "c": {
+        "type": "csv_agg",
+        "file": "data/lab/b2_lowp.csv",
+        "agg": "count",
+        "where": [
+         [
+          "valid",
+          "==",
+          "1"
+         ]
+        ]
+       },
+       "d": {
+        "type": "csv_agg",
+        "file": "data/lab/b2_subnormal.csv",
+        "agg": "count",
+        "where": [
+         [
+          "valid",
+          "==",
+          "1"
+         ]
+        ]
+       },
+       "e": {
+        "type": "csv_agg",
+        "file": "data/lab/b2_prec.csv",
+        "agg": "count",
+        "where": [
+         [
+          "valid",
+          "==",
+          "1"
+         ]
+        ]
+       }
+      }
+     }
+    },
+    {
+     "token": "145",
+     "kind": "data",
+     "loc": {
+      "type": "csv_agg",
+      "file": "data/lab/b2_mfls_branch.csv",
+      "agg": "count",
+      "where": [
+       [
+        "valid",
+        "==",
+        "1"
+       ]
+      ]
+     }
+    },
+    {
+     "token": "600",
+     "kind": "data",
+     "loc": {
+      "type": "csv_agg",
+      "file": "data/lab/b2_refine.csv",
+      "agg": "count",
+      "where": [
+       [
+        "valid",
+        "==",
+        "1"
+       ]
+      ]
+     }
+    },
+    {
+     "token": "31",
+     "kind": "data",
+     "loc": {
+      "type": "csv_agg",
+      "file": "data/lab/b2_lowp.csv",
+      "agg": "count",
+      "where": [
+       [
+        "valid",
+        "==",
+        "1"
+       ]
+      ]
+     }
+    },
+    {
+     "token": "18",
+     "kind": "data",
+     "loc": {
+      "type": "csv_agg",
+      "file": "data/lab/b2_subnormal.csv",
+      "agg": "count",
+      "where": [
+       [
+        "valid",
+        "==",
+        "1"
+       ]
+      ]
+     }
+    },
+    {
+     "token": "86",
+     "kind": "data",
+     "loc": {
+      "type": "csv_agg",
+      "file": "data/lab/b2_prec.csv",
+      "agg": "count",
+      "where": [
+       [
+        "valid",
+        "==",
+        "1"
+       ]
+      ]
+     }
+    },
+    {
+     "token": "0.0025364",
+     "kind": "data",
+     "loc": {
+      "type": "expr",
+      "expr": "min(a,b,c,d,e)",
+      "vars": {
+       "a": {
+        "type": "csv_agg",
+        "file": "data/lab/b2_mfls_branch.csv",
+        "agg": "min",
+        "col": "omega",
+        "where": [
+         [
+          "valid",
+          "==",
+          "1"
+         ]
+        ]
+       },
+       "b": {
+        "type": "csv_agg",
+        "file": "data/lab/b2_refine.csv",
+        "agg": "min",
+        "col": "omega",
+        "where": [
+         [
+          "valid",
+          "==",
+          "1"
+         ]
+        ]
+       },
+       "c": {
+        "type": "csv_agg",
+        "file": "data/lab/b2_lowp.csv",
+        "agg": "min",
+        "col": "omega",
+        "where": [
+         [
+          "valid",
+          "==",
+          "1"
+         ]
+        ]
+       },
+       "d": {
+        "type": "csv_agg",
+        "file": "data/lab/b2_subnormal.csv",
+        "agg": "min",
+        "col": "omega",
+        "where": [
+         [
+          "valid",
+          "==",
+          "1"
+         ]
+        ]
+       },
+       "e": {
+        "type": "csv_agg",
+        "file": "data/lab/b2_prec.csv",
+        "agg": "min",
+        "col": "omega",
+        "where": [
+         [
+          "valid",
+          "==",
+          "1"
+         ]
+        ]
+       }
+      }
+     }
+    },
+    {
+     "token": "0.99997",
+     "kind": "data",
+     "loc": {
+      "type": "expr",
+      "expr": "max(a,b,c,d,e)",
+      "vars": {
+       "a": {
+        "type": "csv_agg",
+        "file": "data/lab/b2_mfls_branch.csv",
+        "agg": "max",
+        "col": "omega",
+        "where": [
+         [
+          "valid",
+          "==",
+          "1"
+         ]
+        ]
+       },
+       "b": {
+        "type": "csv_agg",
+        "file": "data/lab/b2_refine.csv",
+        "agg": "max",
+        "col": "omega",
+        "where": [
+         [
+          "valid",
+          "==",
+          "1"
+         ]
+        ]
+       },
+       "c": {
+        "type": "csv_agg",
+        "file": "data/lab/b2_lowp.csv",
+        "agg": "max",
+        "col": "omega",
+        "where": [
+         [
+          "valid",
+          "==",
+          "1"
+         ]
+        ]
+       },
+       "d": {
+        "type": "csv_agg",
+        "file": "data/lab/b2_subnormal.csv",
+        "agg": "max",
+        "col": "omega",
+        "where": [
+         [
+          "valid",
+          "==",
+          "1"
+         ]
+        ]
+       },
+       "e": {
+        "type": "csv_agg",
+        "file": "data/lab/b2_prec.csv",
+        "agg": "max",
+        "col": "omega",
+        "where": [
+         [
+          "valid",
+          "==",
+          "1"
+         ]
+        ]
+       }
+      }
+     }
+    },
+    {
+     "token": "0.999967369952",
+     "kind": "data",
+     "loc": {
+      "type": "csv_agg",
+      "file": "data/lab/b2_prec.csv",
+      "agg": "max",
+      "col": "omega",
+      "where": [
+       [
+        "valid",
+        "==",
+        "1"
+       ]
+      ]
+     }
+    },
+    {
+     "token": "0.9999891",
+     "kind": "data",
+     "loc": {
+      "type": "expr",
+      "expr": "max(a,b,c,d,e)",
+      "vars": {
+       "a": {
+        "type": "csv_agg",
+        "file": "data/lab/b2_mfls_branch.csv",
+        "agg": "max",
+        "col": "E_over_Q",
+        "where": [
+         [
+          "valid",
+          "==",
+          "1"
+         ]
+        ]
+       },
+       "b": {
+        "type": "csv_agg",
+        "file": "data/lab/b2_refine.csv",
+        "agg": "max",
+        "col": "E_over_Q",
+        "where": [
+         [
+          "valid",
+          "==",
+          "1"
+         ]
+        ]
+       },
+       "c": {
+        "type": "csv_agg",
+        "file": "data/lab/b2_lowp.csv",
+        "agg": "max",
+        "col": "E_over_Q",
+        "where": [
+         [
+          "valid",
+          "==",
+          "1"
+         ]
+        ]
+       },
+       "d": {
+        "type": "csv_agg",
+        "file": "data/lab/b2_subnormal.csv",
+        "agg": "max",
+        "col": "E_over_Q",
+        "where": [
+         [
+          "valid",
+          "==",
+          "1"
+         ]
+        ]
+       },
+       "e": {
+        "type": "csv_agg",
+        "file": "data/lab/b2_prec.csv",
+        "agg": "max",
+        "col": "E_over_Q",
+        "where": [
+         [
+          "valid",
+          "==",
+          "1"
+         ]
+        ]
+       }
+      }
+     }
+    },
+    {
+     "token": "1e-12",
+     "kind": "quote",
+     "file": "research/track-b/B2_MFLS_BRANCH_CRITERIA.md",
+     "lines": [
+      348,
+      348
+     ],
+     "text": "rtol-$10^{-12}$ `prec` row"
+    }
+   ]
+  },
+  {
+   "entry": "B2-03",
+   "values": [
+    {
+     "token": "0.22",
+     "kind": "quote",
+     "file": "research/track-b/B2_MFLS_BRANCH_CRITERIA.md",
+     "lines": [
+      347,
+      347
+     ],
+     "text": "[0.22,0.95]"
+    },
+    {
+     "token": "0.95",
+     "kind": "data",
+     "loc": {
+      "type": "csv",
+      "file": "data/lab/b2_prec.csv",
+      "where": [
+       [
+        "tag",
+        "==",
+        "endpoint_0.95"
+       ],
+       [
+        "setting",
+        "==",
+        "base"
+       ]
+      ],
+      "col": "omega"
+     },
+     "count": 2
+    },
+    {
+     "token": "0.017433",
+     "kind": "data",
+     "loc": {
+      "type": "expr",
+      "expr": "1-x",
+      "vars": {
+       "x": {
+        "type": "csv",
+        "file": "data/lab/b2_prec.csv",
+        "where": [
+         [
+          "tag",
+          "==",
+          "endpoint_0.95"
+         ],
+         [
+          "setting",
+          "==",
+          "base"
+         ]
+        ],
+        "col": "E_over_Q"
+       }
+      }
+     }
+    }
+   ]
+  },
+  {
+   "entry": "B2-04",
+   "values": [
+    {
+     "token": "880",
+     "kind": "data",
+     "loc": {
+      "type": "expr",
+      "expr": "a+b+c+d+e",
+      "vars": {
+       "a": {
+        "type": "csv_agg",
+        "file": "data/lab/b2_mfls_branch.csv",
+        "agg": "count",
+        "where": [
+         [
+          "valid",
+          "==",
+          "1"
+         ]
+        ]
+       },
+       "b": {
+        "type": "csv_agg",
+        "file": "data/lab/b2_refine.csv",
+        "agg": "count",
+        "where": [
+         [
+          "valid",
+          "==",
+          "1"
+         ]
+        ]
+       },
+       "c": {
+        "type": "csv_agg",
+        "file": "data/lab/b2_lowp.csv",
+        "agg": "count",
+        "where": [
+         [
+          "valid",
+          "==",
+          "1"
+         ]
+        ]
+       },
+       "d": {
+        "type": "csv_agg",
+        "file": "data/lab/b2_subnormal.csv",
+        "agg": "count",
+        "where": [
+         [
+          "valid",
+          "==",
+          "1"
+         ]
+        ]
+       },
+       "e": {
+        "type": "csv_agg",
+        "file": "data/lab/b2_prec.csv",
+        "agg": "count",
+        "where": [
+         [
+          "valid",
+          "==",
+          "1"
+         ]
+        ]
+       }
+      }
+     }
+    },
+    {
+     "token": "0.22",
+     "kind": "data",
+     "loc": {
+      "type": "csv",
+      "file": "data/lab/b2_prec.csv",
+      "where": [
+       [
+        "tag",
+        "==",
+        "endpoint_0.22"
+       ],
+       [
+        "setting",
+        "==",
+        "base"
+       ]
+      ],
+      "col": "omega"
+     },
+     "count": 2
+    },
+    {
+     "token": "0.95",
+     "kind": "data",
+     "loc": {
+      "type": "csv",
+      "file": "data/lab/b2_prec.csv",
+      "where": [
+       [
+        "tag",
+        "==",
+        "endpoint_0.95"
+       ],
+       [
+        "setting",
+        "==",
+        "base"
+       ]
+      ],
+      "col": "omega"
+     },
+     "count": 2
+    },
+    {
+     "token": "-68.80",
+     "kind": "data",
+     "loc": {
+      "type": "expr",
+      "expr": "max(a,b,c)",
+      "vars": {
+       "a": {
+        "type": "csv_agg",
+        "file": "data/lab/b2_mfls_branch.csv",
+        "agg": "max",
+        "col": "dQ_domega_local",
+        "where": [
+         [
+          "valid",
+          "==",
+          "1"
+         ],
+         [
+          "omega",
+          ">=",
+          "0.22"
+         ],
+         [
+          "omega",
+          "<=",
+          "0.95"
+         ]
+        ]
+       },
+       "b": {
+        "type": "csv_agg",
+        "file": "data/lab/b2_refine.csv",
+        "agg": "max",
+        "col": "dQ_domega_local",
+        "where": [
+         [
+          "valid",
+          "==",
+          "1"
+         ],
+         [
+          "omega",
+          ">=",
+          "0.22"
+         ],
+         [
+          "omega",
+          "<=",
+          "0.95"
+         ]
+        ]
+       },
+       "c": {
+        "type": "csv_agg",
+        "file": "data/lab/b2_prec.csv",
+        "agg": "max",
+        "col": "dQ_domega",
+        "where": [
+         [
+          "valid",
+          "==",
+          "1"
+         ],
+         [
+          "omega",
+          ">=",
+          "0.22"
+         ],
+         [
+          "omega",
+          "<=",
+          "0.95"
+         ]
+        ]
+       }
+      }
+     }
+    },
+    {
+     "token": "0.8705",
+     "kind": "data",
+     "loc": {
+      "type": "csv_agg",
+      "file": "data/lab/b2_refine.csv",
+      "agg": "argmax",
+      "col": "dQ_domega_local",
+      "key": "omega",
+      "where": [
+       [
+        "valid",
+        "==",
+        "1"
+       ],
+       [
+        "omega",
+        ">=",
+        "0.22"
+       ],
+       [
+        "omega",
+        "<=",
+        "0.95"
+       ]
+      ]
+     }
+    },
+    {
+     "token": "-3076.95",
+     "kind": "data",
+     "loc": {
+      "type": "csv",
+      "file": "data/lab/b2_prec.csv",
+      "where": [
+       [
+        "tag",
+        "==",
+        "endpoint_0.22"
+       ],
+       [
+        "setting",
+        "==",
+        "base"
+       ]
+      ],
+      "col": "dQ_domega"
+     }
+    },
+    {
+     "token": "-82.58",
+     "kind": "data",
+     "loc": {
+      "type": "csv",
+      "file": "data/lab/b2_prec.csv",
+      "where": [
+       [
+        "tag",
+        "==",
+        "endpoint_0.95"
+       ],
+       [
+        "setting",
+        "==",
+        "base"
+       ]
+      ],
+      "col": "dQ_domega"
+     }
+    },
+    {
+     "token": "1.2e-7",
+     "kind": "data",
+     "loc": {
+      "type": "regex",
+      "file": "data/lab/b2_summary.txt",
+      "lines": [
+       307,
+       315
+      ],
+      "pattern": "dQ/dw ([0-9.e+-]+)",
+      "agg": "max"
+     }
+    },
+    {
+     "token": "0.21",
+     "kind": "lower",
+     "loc": {
+      "type": "regex",
+      "file": "data/lab/b2_summary.txt",
+      "line": 306,
+      "pattern": "omega in \\[([0-9.]+),"
+     }
+    },
+    {
+     "token": "1.1e-4",
+     "kind": "data",
+     "loc": {
+      "type": "regex",
+      "file": "data/lab/b2_summary.txt",
+      "lines": [
+       302,
+       305
+      ],
+      "pattern": "dQ/dw ([0-9.e+-]+)",
+      "agg": "max"
+     }
+    },
+    {
+     "token": "0.2",
+     "kind": "upper",
+     "strict": true,
+     "loc": {
+      "type": "regex",
+      "file": "data/lab/b2_summary.txt",
+      "line": 301,
+      "pattern": "omega in \\[[0-9.]+, ([0-9.]+)\\]"
+     }
+    }
+   ]
+  },
+  {
+   "entry": "B2-05",
+   "values": [
+    {
+     "token": "1e-6",
+     "kind": "quote",
+     "file": "research/track-b/B2_MFLS_BRANCH_CRITERIA.md",
+     "lines": [
+      295,
+      295
+     ],
+     "text": "relative bisection tolerance $10^{-6}$"
+    },
+    {
+     "token": "+1.5e6",
+     "kind": "data",
+     "loc": {
+      "type": "csv",
+      "file": "data/lab/b2_convergence.csv",
+      "where": [
+       [
+        "p",
+        "==",
+        "1.0000e-40"
+       ],
+       [
+        "setting",
+        "==",
+        "btol1e-6"
+       ]
+      ],
+      "col": "dQ_domega"
+     }
+    },
+    {
+     "token": "1e-40",
+     "kind": "data",
+     "loc": {
+      "type": "csv",
+      "file": "data/lab/b2_convergence.csv",
+      "where": [
+       [
+        "p",
+        "==",
+        "1.0000e-40"
+       ],
+       [
+        "setting",
+        "==",
+        "btol1e-6"
+       ]
+      ],
+      "col": "p"
+     }
+    }
+   ]
+  },
+  {
+   "entry": "B2-09",
+   "values": [
+    {
+     "token": "6",
+     "kind": "const",
+     "why": "exact coefficient 1/2 - T/N with T/N = 1/3 (D5); not a data value"
+    },
+    {
+     "token": "11.0123180",
+     "kind": "data",
+     "loc": {
+      "type": "regex",
+      "file": "data/lab/b2_sn_limit.txt",
+      "line": 1,
+      "pattern": "N=int u\\^2=([0-9.]+)"
+     }
+    },
+    {
+     "token": "0.3333333333",
+     "kind": "data",
+     "loc": {
+      "type": "regex",
+      "file": "data/lab/b2_sn_limit.txt",
+      "line": 1,
+      "pattern": "T/N=([0-9.]+)"
+     }
+    }
+   ]
+  },
+  {
+   "entry": "B2-12",
+   "values": [
+    {
+     "token": "53.2",
+     "kind": "data",
+     "loc": {
+      "type": "expr",
+      "expr": "100*max(abs(s1/l1-1),abs(s2/l2-1),abs(s3/l3-1),abs(s4/l4-1),abs(s5/l5-1))",
+      "vars": {
+       "l1": {
+        "type": "regex",
+        "file": "data/lab/b2_summary.txt",
+        "line": 191,
+        "pattern": "\\|\\s+(-?[0-9.]+) (-?[0-9.]+)$",
+        "group": 1
+       },
+       "s1": {
+        "type": "regex",
+        "file": "data/lab/b2_summary.txt",
+        "line": 191,
+        "pattern": "\\|\\s+(-?[0-9.]+) (-?[0-9.]+)$",
+        "group": 2
+       },
+       "l2": {
+        "type": "regex",
+        "file": "data/lab/b2_summary.txt",
+        "line": 192,
+        "pattern": "\\|\\s+(-?[0-9.]+) (-?[0-9.]+)$",
+        "group": 1
+       },
+       "s2": {
+        "type": "regex",
+        "file": "data/lab/b2_summary.txt",
+        "line": 192,
+        "pattern": "\\|\\s+(-?[0-9.]+) (-?[0-9.]+)$",
+        "group": 2
+       },
+       "l3": {
+        "type": "regex",
+        "file": "data/lab/b2_summary.txt",
+        "line": 193,
+        "pattern": "\\|\\s+(-?[0-9.]+) (-?[0-9.]+)$",
+        "group": 1
+       },
+       "s3": {
+        "type": "regex",
+        "file": "data/lab/b2_summary.txt",
+        "line": 193,
+        "pattern": "\\|\\s+(-?[0-9.]+) (-?[0-9.]+)$",
+        "group": 2
+       },
+       "l4": {
+        "type": "regex",
+        "file": "data/lab/b2_summary.txt",
+        "line": 194,
+        "pattern": "\\|\\s+(-?[0-9.]+) (-?[0-9.]+)$",
+        "group": 1
+       },
+       "s4": {
+        "type": "regex",
+        "file": "data/lab/b2_summary.txt",
+        "line": 194,
+        "pattern": "\\|\\s+(-?[0-9.]+) (-?[0-9.]+)$",
+        "group": 2
+       },
+       "l5": {
+        "type": "regex",
+        "file": "data/lab/b2_summary.txt",
+        "line": 195,
+        "pattern": "\\|\\s+(-?[0-9.]+) (-?[0-9.]+)$",
+        "group": 1
+       },
+       "s5": {
+        "type": "regex",
+        "file": "data/lab/b2_summary.txt",
+        "line": 195,
+        "pattern": "\\|\\s+(-?[0-9.]+) (-?[0-9.]+)$",
+        "group": 2
+       }
+      }
+     }
+    }
+   ]
+  },
+  {
+   "entry": "B2-13",
+   "values": [
+    {
+     "token": "0.22",
+     "kind": "quote",
+     "file": "research/track-b/B2_MFLS_BRANCH_CRITERIA.md",
+     "lines": [
+      351,
+      351
+     ],
+     "text": "\\approx0.22"
+    },
+    {
+     "token": "0.002636893336",
+     "kind": "data",
+     "loc": {
+      "type": "csv_agg",
+      "file": "data/lab/b2_lowp.csv",
+      "agg": "min",
+      "col": "omega",
+      "where": [
+       [
+        "valid",
+        "==",
+        "1"
+       ]
+      ]
+     }
+    },
+    {
+     "token": "6.98e-301",
+     "kind": "data",
+     "loc": {
+      "type": "csv",
+      "file": "data/lab/b2_lowp.csv",
+      "where": [
+       [
+        "omega",
+        "==",
+        "0.002636893336"
+       ]
+      ],
+      "col": "sigma0"
+     }
+    },
+    {
+     "token": "0.0025364",
+     "kind": "data",
+     "loc": {
+      "type": "csv_agg",
+      "file": "data/lab/b2_subnormal.csv",
+      "agg": "min",
+      "col": "omega",
+      "where": [
+       [
+        "valid",
+        "==",
+        "1"
+       ]
+      ]
+     }
+    },
+    {
+     "token": "6.98e-313",
+     "kind": "data",
+     "loc": {
+      "type": "csv_agg",
+      "file": "data/lab/b2_subnormal.csv",
+      "agg": "min",
+      "col": "sigma0",
+      "where": [
+       [
+        "valid",
+        "==",
+        "1"
+       ]
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "entry": "B2-14",
+   "values": [
+    {
+     "token": "1.822",
+     "kind": "data",
+     "loc": {
+      "type": "expr",
+      "expr": "w*log(1/s)",
+      "vars": {
+       "w": {
+        "type": "csv",
+        "file": "data/lab/b2_lowp.csv",
+        "where": [
+         [
+          "omega",
+          "==",
+          "0.002636893336"
+         ]
+        ],
+        "col": "omega"
+       },
+       "s": {
+        "type": "csv",
+        "file": "data/lab/b2_lowp.csv",
+        "where": [
+         [
+          "omega",
+          "==",
+          "0.002636893336"
+         ]
+        ],
+        "col": "sigma0"
+       }
+      }
+     }
+    }
+   ]
+  },
+  {
+   "entry": "B2-15",
+   "values": [
+    {
+     "token": "0.002636893336",
+     "kind": "data",
+     "loc": {
+      "type": "csv_agg",
+      "file": "data/lab/b2_lowp.csv",
+      "agg": "min",
+      "col": "omega",
+      "where": [
+       [
+        "valid",
+        "==",
+        "1"
+       ]
+      ]
+     }
+    },
+    {
+     "token": "0.689382",
+     "kind": "data",
+     "loc": {
+      "type": "expr",
+      "expr": "c/sqrt(q)",
+      "vars": {
+       "c": {
+        "type": "csv",
+        "file": "data/lab/b2_lowp.csv",
+        "where": [
+         [
+          "omega",
+          "==",
+          "0.002636893336"
+         ]
+        ],
+        "col": "C_sigma"
+       },
+       "q": {
+        "type": "csv",
+        "file": "data/lab/b2_lowp.csv",
+        "where": [
+         [
+          "omega",
+          "==",
+          "0.002636893336"
+         ]
+        ],
+        "col": "Q"
+       }
+      }
+     }
+    },
+    {
+     "token": "2.51",
+     "kind": "data",
+     "loc": {
+      "type": "expr",
+      "expr": "100*(1-sqrt(2)*c/sqrt(q))",
+      "vars": {
+       "c": {
+        "type": "csv",
+        "file": "data/lab/b2_lowp.csv",
+        "where": [
+         [
+          "omega",
+          "==",
+          "0.002636893336"
+         ]
+        ],
+        "col": "C_sigma"
+       },
+       "q": {
+        "type": "csv",
+        "file": "data/lab/b2_lowp.csv",
+        "where": [
+         [
+          "omega",
+          "==",
+          "0.002636893336"
+         ]
+        ],
+        "col": "Q"
+       }
+      }
+     }
+    },
+    {
+     "token": "31.06",
+     "kind": "data",
+     "loc": {
+      "type": "expr",
+      "expr": "100*(1-c/sqrt(q))",
+      "vars": {
+       "c": {
+        "type": "csv",
+        "file": "data/lab/b2_lowp.csv",
+        "where": [
+         [
+          "omega",
+          "==",
+          "0.002636893336"
+         ]
+        ],
+        "col": "C_sigma"
+       },
+       "q": {
+        "type": "csv",
+        "file": "data/lab/b2_lowp.csv",
+        "where": [
+         [
+          "omega",
+          "==",
+          "0.002636893336"
+         ]
+        ],
+        "col": "Q"
+       }
+      }
+     }
+    },
+    {
+     "token": "31",
+     "kind": "data",
+     "loc": {
+      "type": "csv_agg",
+      "file": "data/lab/b2_lowp.csv",
+      "agg": "count",
+      "where": [
+       [
+        "valid",
+        "==",
+        "1"
+       ]
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "entry": "B2-18",
+   "values": [
+    {
+     "token": "0.0025364",
+     "kind": "data",
+     "loc": {
+      "type": "regex",
+      "file": "data/lab/b2_summary.txt",
+      "line": 364,
+      "pattern": "lowest valid omega:\\s+([0-9.]+)"
+     }
+    },
+    {
+     "token": "0.99997",
+     "kind": "data",
+     "loc": {
+      "type": "regex",
+      "file": "data/lab/b2_summary.txt",
+      "line": 365,
+      "pattern": "uppermost valid omega:\\s+([0-9.]+)"
+     }
+    }
+   ]
+  },
+  {
+   "entry": "B2-19",
+   "values": [
+    {
+     "token": "1e-2",
+     "kind": "quote",
+     "file": "research/track-b/B2_MFLS_BRANCH_CRITERIA.md",
+     "lines": [
+      333,
+      333
+     ],
+     "text": "\\eta\\le10^{-2}"
+    },
+    {
+     "token": "1e-4",
+     "kind": "quote",
+     "file": "research/track-b/B2_MFLS_BRANCH_CRITERIA.md",
+     "lines": [
+      333,
+      333
+     ],
+     "text": "\\eta_m\\le10^{-4}"
+    },
+    {
+     "token": "1e-6",
+     "kind": "quote",
+     "file": "research/track-b/B2_MFLS_BRANCH_CRITERIA.md",
+     "lines": [
+      333,
+      333
+     ],
+     "text": "\\varepsilon_\\omega\\le10^{-6}"
+    },
+    {
+     "token": "5.1e-7",
+     "kind": "data",
+     "loc": {
+      "type": "regex",
+      "file": "data/lab/b2_summary.txt",
+      "line": 174,
+      "pattern": "eps_lnp=([0-9.e+-]+)"
+     }
+    },
+    {
+     "token": "0.22",
+     "kind": "quote",
+     "file": "research/track-b/B2_MFLS_BRANCH_CRITERIA.md",
+     "lines": [
+      333,
+      333
+     ],
+     "text": "[0.22,0.95]",
+     "count": 2
+    },
+    {
+     "token": "0.95",
+     "kind": "quote",
+     "file": "research/track-b/B2_MFLS_BRANCH_CRITERIA.md",
+     "lines": [
+      333,
+      333
+     ],
+     "text": "[0.22,0.95]",
+     "count": 2
+    },
+    {
+     "token": "1.727",
+     "kind": "data",
+     "loc": {
+      "type": "regex",
+      "file": "data/lab/b2_summary.txt",
+      "line": 174,
+      "pattern": "sign change K_max global=([0-9.]+)"
+     }
+    },
+    {
+     "token": "183.8",
+     "kind": "data",
+     "loc": {
+      "type": "regex",
+      "file": "data/lab/b2_summary.txt",
+      "line": 174,
+      "pattern": "local=([0-9.]+)"
+     }
+    },
+    {
+     "token": "67.80",
+     "kind": "data",
+     "loc": {
+      "type": "regex",
+      "file": "data/lab/b2_summary.txt",
+      "line": 174,
+      "pattern": "turning K_max global=([0-9.]+)"
+     }
+    },
+    {
+     "token": "34.36",
+     "kind": "data",
+     "loc": {
+      "type": "regex",
+      "file": "data/lab/b2_summary.txt",
+      "line": 176,
+      "pattern": "crossing K_max global=([0-9.]+)"
+     }
+    }
+   ]
+  },
+  {
+   "entry": "B2-20",
+   "values": [
+    {
+     "token": "77",
+     "kind": "quote",
+     "file": "research/track-b/B2_MFLS_BRANCH_CRITERIA.md",
+     "lines": [
+      331,
+      331
+     ],
+     "text": "branch + exact ends (77)"
+    },
+    {
+     "token": "0.210",
+     "kind": "data",
+     "loc": {
+      "type": "regex",
+      "file": "data/lab/b2_summary.txt",
+      "line": 155,
+      "pattern": "sign change K_max global=([0-9.]+)"
+     }
+    },
+    {
+     "token": "1e-2",
+     "kind": "data",
+     "loc": {
+      "type": "regex",
+      "file": "data/lab/b2_summary.txt",
+      "line": 155,
+      "pattern": "eta=([0-9.e+-]+):"
+     }
+    },
+    {
+     "token": "1.42",
+     "kind": "data",
+     "loc": {
+      "type": "regex",
+      "file": "data/lab/b2_summary.txt",
+      "line": 155,
+      "pattern": "turning K_max global=([0-9.]+)"
+     }
+    },
+    {
+     "token": "0.22",
+     "kind": "quote",
+     "file": "research/track-b/B2_MFLS_BRANCH_CRITERIA.md",
+     "lines": [
+      331,
+      338
+     ],
+     "text": "[0.22,0.95]"
+    },
+    {
+     "token": "0.95",
+     "kind": "quote",
+     "file": "research/track-b/B2_MFLS_BRANCH_CRITERIA.md",
+     "lines": [
+      331,
+      338
+     ],
+     "text": "[0.22,0.95]"
+    }
+   ]
+  },
+  {
+   "entry": "B2-21",
+   "values": [
+    {
+     "token": "0.05",
+     "kind": "quote",
+     "file": "research/track-b/B2_MFLS_BRANCH_CRITERIA.md",
+     "lines": [
+      145,
+      145
+     ],
+     "text": "sub-0.05% differences"
+    }
+   ]
+  },
+  {
+   "entry": "B2-24",
+   "values": [
+    {
+     "token": "0.22",
+     "kind": "quote",
+     "file": "research/track-b/B2_MFLS_BRANCH_CRITERIA.md",
+     "lines": [
+      450,
+      450
+     ],
+     "text": "[0.22,0.95]"
+    },
+    {
+     "token": "0.95",
+     "kind": "quote",
+     "file": "research/track-b/B2_MFLS_BRANCH_CRITERIA.md",
+     "lines": [
+      450,
+      450
+     ],
+     "text": "[0.22,0.95]"
+    }
+   ]
+  },
+  {
+   "entry": "B2-34",
+   "values": [
+    {
+     "token": "4e-10",
+     "kind": "quote",
+     "file": "research/track-b/B2_MFLS_BRANCH_CRITERIA.md",
+     "lines": [
+      203,
+      203
+     ],
+     "text": "≤ $4\\times10^{-10}$"
+    },
+    {
+     "token": "4.20e-8",
+     "kind": "data",
+     "loc": {
+      "type": "regex",
+      "file": "data/lab/b2_summary.txt",
+      "line": 180,
+      "pattern": "identity rel\\. residual max=([0-9.e+-]+)"
+     }
+    }
+   ]
+  },
+  {
+   "entry": "B2-37",
+   "values": [
+    {
+     "token": "1e-7",
+     "kind": "quote",
+     "file": "research/track-b/B2_MFLS_BRANCH_CRITERIA.md",
+     "lines": [
+      552,
+      552
+     ],
+     "text": "≲ $10^{-7}$ at valid points"
+    },
+    {
+     "token": "1e-4",
+     "kind": "quote",
+     "file": "research/track-b/B2_MFLS_BRANCH_CRITERIA.md",
+     "lines": [
+      290,
+      290
+     ],
+     "text": "$1.1\\times10^{-4}$"
+    }
+   ]
+  },
+  {
+   "entry": "B2-38",
+   "values": [
+    {
+     "token": "0.22",
+     "kind": "quote",
+     "file": "research/track-b/B2_MFLS_BRANCH_CRITERIA.md",
+     "lines": [
+      300,
+      300
+     ],
+     "text": "[0.22,0.95]"
+    },
+    {
+     "token": "0.95",
+     "kind": "quote",
+     "file": "research/track-b/B2_MFLS_BRANCH_CRITERIA.md",
+     "lines": [
+      300,
+      300
+     ],
+     "text": "[0.22,0.95]"
+    }
+   ]
+  },
+  {
+   "entry": "B2-41",
+   "values": [
+    {
+     "token": "5e-5",
+     "kind": "quote",
+     "file": "research/track-b/B2_MFLS_BRANCH_CRITERIA.md",
+     "lines": [
+      555,
+      555
+     ],
+     "text": "$5\\times10^{-5}$ of the window"
+    }
+   ]
+  },
+  {
+   "entry": "C1A-03",
+   "values": [
+    {
+     "token": "0.30",
+     "kind": "data",
+     "loc": {
+      "type": "csv_agg",
+      "file": "data/lab/c1_virial/family.csv",
+      "agg": "min",
+      "col": "omega"
+     }
+    },
+    {
+     "token": "0.45",
+     "kind": "data",
+     "loc": {
+      "type": "csv",
+      "file": "data/lab/c1_virial/family.csv",
+      "where": [
+       [
+        "omega",
+        "==",
+        "0.450000"
+       ]
+      ],
+      "col": "omega"
+     }
+    },
+    {
+     "token": "0.60",
+     "kind": "data",
+     "loc": {
+      "type": "csv",
+      "file": "data/lab/c1_virial/family.csv",
+      "where": [
+       [
+        "omega",
+        "==",
+        "0.600000"
+       ]
+      ],
+      "col": "omega"
+     }
+    },
+    {
+     "token": "0.75",
+     "kind": "data",
+     "loc": {
+      "type": "csv",
+      "file": "data/lab/c1_virial/family.csv",
+      "where": [
+       [
+        "omega",
+        "==",
+        "0.750000"
+       ]
+      ],
+      "col": "omega"
+     }
+    },
+    {
+     "token": "0.90",
+     "kind": "data",
+     "loc": {
+      "type": "csv_agg",
+      "file": "data/lab/c1_virial/family.csv",
+      "agg": "max",
+      "col": "omega"
+     }
+    },
+    {
+     "token": "5e-12",
+     "kind": "upper",
+     "loc": {
+      "type": "csv_agg",
+      "file": "data/lab/c1_virial/family.csv",
+      "agg": "maxabs",
+      "col": "dev_ratio"
+     },
+     "strict": true
+    },
+    {
+     "token": "4.937e-12",
+     "kind": "data",
+     "loc": {
+      "type": "csv_agg",
+      "file": "data/lab/c1_virial/family.csv",
+      "agg": "maxabs",
+      "col": "dev_ratio"
+     }
+    },
+    {
+     "token": "4e-12",
+     "kind": "upper",
+     "loc": {
+      "type": "expr",
+      "expr": "max(a,b)",
+      "vars": {
+       "a": {
+        "type": "csv_agg",
+        "file": "data/lab/c1_virial/family.csv",
+        "agg": "maxabs",
+        "col": "V1_ident1"
+       },
+       "b": {
+        "type": "csv_agg",
+        "file": "data/lab/c1_virial/family.csv",
+        "agg": "maxabs",
+        "col": "V2_ident2"
+       }
+      }
+     },
+     "strict": true
+    },
+    {
+     "token": "3.596e-12",
+     "kind": "data",
+     "loc": {
+      "type": "csv_agg",
+      "file": "data/lab/c1_virial/family.csv",
+      "agg": "maxabs",
+      "col": "V1_ident1"
+     }
+    },
+    {
+     "token": "3.942e-12",
+     "kind": "data",
+     "loc": {
+      "type": "csv_agg",
+      "file": "data/lab/c1_virial/family.csv",
+      "agg": "maxabs",
+      "col": "V2_ident2"
+     }
+    }
+   ]
+  },
+  {
+   "entry": "C1A-04",
+   "values": [
+    {
+     "token": "15.21",
+     "kind": "data",
+     "loc": {
+      "type": "expr",
+      "expr": "min(a1/a2,a2/a3,b1/b2,b2/b3,c1/c2,c2/c3,d1/d2,d2/d3,e1/e2,e2/e3)",
+      "vars": {
+       "a1": {
+        "type": "csv",
+        "file": "data/lab/c1_virial/convergence.csv",
+        "where": [
+         [
+          "omega",
+          "==",
+          "0.300000"
+         ],
+         [
+          "h",
+          "==",
+          "0.08000"
+         ],
+         [
+          "R",
+          "==",
+          "48.00"
+         ]
+        ],
+        "col": "dev_ratio"
+       },
+       "a2": {
+        "type": "csv",
+        "file": "data/lab/c1_virial/convergence.csv",
+        "where": [
+         [
+          "omega",
+          "==",
+          "0.300000"
+         ],
+         [
+          "h",
+          "==",
+          "0.04000"
+         ],
+         [
+          "R",
+          "==",
+          "48.00"
+         ]
+        ],
+        "col": "dev_ratio"
+       },
+       "a3": {
+        "type": "csv",
+        "file": "data/lab/c1_virial/convergence.csv",
+        "where": [
+         [
+          "omega",
+          "==",
+          "0.300000"
+         ],
+         [
+          "h",
+          "==",
+          "0.02000"
+         ],
+         [
+          "R",
+          "==",
+          "48.00"
+         ]
+        ],
+        "col": "dev_ratio"
+       },
+       "b1": {
+        "type": "csv",
+        "file": "data/lab/c1_virial/convergence.csv",
+        "where": [
+         [
+          "omega",
+          "==",
+          "0.450000"
+         ],
+         [
+          "h",
+          "==",
+          "0.08000"
+         ],
+         [
+          "R",
+          "==",
+          "48.00"
+         ]
+        ],
+        "col": "dev_ratio"
+       },
+       "b2": {
+        "type": "csv",
+        "file": "data/lab/c1_virial/convergence.csv",
+        "where": [
+         [
+          "omega",
+          "==",
+          "0.450000"
+         ],
+         [
+          "h",
+          "==",
+          "0.04000"
+         ],
+         [
+          "R",
+          "==",
+          "48.00"
+         ]
+        ],
+        "col": "dev_ratio"
+       },
+       "b3": {
+        "type": "csv",
+        "file": "data/lab/c1_virial/convergence.csv",
+        "where": [
+         [
+          "omega",
+          "==",
+          "0.450000"
+         ],
+         [
+          "h",
+          "==",
+          "0.02000"
+         ],
+         [
+          "R",
+          "==",
+          "48.00"
+         ]
+        ],
+        "col": "dev_ratio"
+       },
+       "c1": {
+        "type": "csv",
+        "file": "data/lab/c1_virial/convergence.csv",
+        "where": [
+         [
+          "omega",
+          "==",
+          "0.600000"
+         ],
+         [
+          "h",
+          "==",
+          "0.08000"
+         ],
+         [
+          "R",
+          "==",
+          "56.00"
+         ]
+        ],
+        "col": "dev_ratio"
+       },
+       "c2": {
+        "type": "csv",
+        "file": "data/lab/c1_virial/convergence.csv",
+        "where": [
+         [
+          "omega",
+          "==",
+          "0.600000"
+         ],
+         [
+          "h",
+          "==",
+          "0.04000"
+         ],
+         [
+          "R",
+          "==",
+          "56.00"
+         ]
+        ],
+        "col": "dev_ratio"
+       },
+       "c3": {
+        "type": "csv",
+        "file": "data/lab/c1_virial/convergence.csv",
+        "where": [
+         [
+          "omega",
+          "==",
+          "0.600000"
+         ],
+         [
+          "h",
+          "==",
+          "0.02000"
+         ],
+         [
+          "R",
+          "==",
+          "56.00"
+         ]
+        ],
+        "col": "dev_ratio"
+       },
+       "d1": {
+        "type": "csv",
+        "file": "data/lab/c1_virial/convergence.csv",
+        "where": [
+         [
+          "omega",
+          "==",
+          "0.750000"
+         ],
+         [
+          "h",
+          "==",
+          "0.08000"
+         ],
+         [
+          "R",
+          "==",
+          "64.00"
+         ]
+        ],
+        "col": "dev_ratio"
+       },
+       "d2": {
+        "type": "csv",
+        "file": "data/lab/c1_virial/convergence.csv",
+        "where": [
+         [
+          "omega",
+          "==",
+          "0.750000"
+         ],
+         [
+          "h",
+          "==",
+          "0.04000"
+         ],
+         [
+          "R",
+          "==",
+          "64.00"
+         ]
+        ],
+        "col": "dev_ratio"
+       },
+       "d3": {
+        "type": "csv",
+        "file": "data/lab/c1_virial/convergence.csv",
+        "where": [
+         [
+          "omega",
+          "==",
+          "0.750000"
+         ],
+         [
+          "h",
+          "==",
+          "0.02000"
+         ],
+         [
+          "R",
+          "==",
+          "64.00"
+         ]
+        ],
+        "col": "dev_ratio"
+       },
+       "e1": {
+        "type": "csv",
+        "file": "data/lab/c1_virial/convergence.csv",
+        "where": [
+         [
+          "omega",
+          "==",
+          "0.900000"
+         ],
+         [
+          "h",
+          "==",
+          "0.08000"
+         ],
+         [
+          "R",
+          "==",
+          "96.00"
+         ]
+        ],
+        "col": "dev_ratio"
+       },
+       "e2": {
+        "type": "csv",
+        "file": "data/lab/c1_virial/convergence.csv",
+        "where": [
+         [
+          "omega",
+          "==",
+          "0.900000"
+         ],
+         [
+          "h",
+          "==",
+          "0.04000"
+         ],
+         [
+          "R",
+          "==",
+          "96.00"
+         ]
+        ],
+        "col": "dev_ratio"
+       },
+       "e3": {
+        "type": "csv",
+        "file": "data/lab/c1_virial/convergence.csv",
+        "where": [
+         [
+          "omega",
+          "==",
+          "0.900000"
+         ],
+         [
+          "h",
+          "==",
+          "0.02000"
+         ],
+         [
+          "R",
+          "==",
+          "96.00"
+         ]
+        ],
+        "col": "dev_ratio"
+       }
+      }
+     }
+    },
+    {
+     "token": "16.71",
+     "kind": "data",
+     "loc": {
+      "type": "expr",
+      "expr": "max(a1/a2,a2/a3,b1/b2,b2/b3,c1/c2,c2/c3,d1/d2,d2/d3,e1/e2,e2/e3)",
+      "vars": {
+       "a1": {
+        "type": "csv",
+        "file": "data/lab/c1_virial/convergence.csv",
+        "where": [
+         [
+          "omega",
+          "==",
+          "0.300000"
+         ],
+         [
+          "h",
+          "==",
+          "0.08000"
+         ],
+         [
+          "R",
+          "==",
+          "48.00"
+         ]
+        ],
+        "col": "dev_ratio"
+       },
+       "a2": {
+        "type": "csv",
+        "file": "data/lab/c1_virial/convergence.csv",
+        "where": [
+         [
+          "omega",
+          "==",
+          "0.300000"
+         ],
+         [
+          "h",
+          "==",
+          "0.04000"
+         ],
+         [
+          "R",
+          "==",
+          "48.00"
+         ]
+        ],
+        "col": "dev_ratio"
+       },
+       "a3": {
+        "type": "csv",
+        "file": "data/lab/c1_virial/convergence.csv",
+        "where": [
+         [
+          "omega",
+          "==",
+          "0.300000"
+         ],
+         [
+          "h",
+          "==",
+          "0.02000"
+         ],
+         [
+          "R",
+          "==",
+          "48.00"
+         ]
+        ],
+        "col": "dev_ratio"
+       },
+       "b1": {
+        "type": "csv",
+        "file": "data/lab/c1_virial/convergence.csv",
+        "where": [
+         [
+          "omega",
+          "==",
+          "0.450000"
+         ],
+         [
+          "h",
+          "==",
+          "0.08000"
+         ],
+         [
+          "R",
+          "==",
+          "48.00"
+         ]
+        ],
+        "col": "dev_ratio"
+       },
+       "b2": {
+        "type": "csv",
+        "file": "data/lab/c1_virial/convergence.csv",
+        "where": [
+         [
+          "omega",
+          "==",
+          "0.450000"
+         ],
+         [
+          "h",
+          "==",
+          "0.04000"
+         ],
+         [
+          "R",
+          "==",
+          "48.00"
+         ]
+        ],
+        "col": "dev_ratio"
+       },
+       "b3": {
+        "type": "csv",
+        "file": "data/lab/c1_virial/convergence.csv",
+        "where": [
+         [
+          "omega",
+          "==",
+          "0.450000"
+         ],
+         [
+          "h",
+          "==",
+          "0.02000"
+         ],
+         [
+          "R",
+          "==",
+          "48.00"
+         ]
+        ],
+        "col": "dev_ratio"
+       },
+       "c1": {
+        "type": "csv",
+        "file": "data/lab/c1_virial/convergence.csv",
+        "where": [
+         [
+          "omega",
+          "==",
+          "0.600000"
+         ],
+         [
+          "h",
+          "==",
+          "0.08000"
+         ],
+         [
+          "R",
+          "==",
+          "56.00"
+         ]
+        ],
+        "col": "dev_ratio"
+       },
+       "c2": {
+        "type": "csv",
+        "file": "data/lab/c1_virial/convergence.csv",
+        "where": [
+         [
+          "omega",
+          "==",
+          "0.600000"
+         ],
+         [
+          "h",
+          "==",
+          "0.04000"
+         ],
+         [
+          "R",
+          "==",
+          "56.00"
+         ]
+        ],
+        "col": "dev_ratio"
+       },
+       "c3": {
+        "type": "csv",
+        "file": "data/lab/c1_virial/convergence.csv",
+        "where": [
+         [
+          "omega",
+          "==",
+          "0.600000"
+         ],
+         [
+          "h",
+          "==",
+          "0.02000"
+         ],
+         [
+          "R",
+          "==",
+          "56.00"
+         ]
+        ],
+        "col": "dev_ratio"
+       },
+       "d1": {
+        "type": "csv",
+        "file": "data/lab/c1_virial/convergence.csv",
+        "where": [
+         [
+          "omega",
+          "==",
+          "0.750000"
+         ],
+         [
+          "h",
+          "==",
+          "0.08000"
+         ],
+         [
+          "R",
+          "==",
+          "64.00"
+         ]
+        ],
+        "col": "dev_ratio"
+       },
+       "d2": {
+        "type": "csv",
+        "file": "data/lab/c1_virial/convergence.csv",
+        "where": [
+         [
+          "omega",
+          "==",
+          "0.750000"
+         ],
+         [
+          "h",
+          "==",
+          "0.04000"
+         ],
+         [
+          "R",
+          "==",
+          "64.00"
+         ]
+        ],
+        "col": "dev_ratio"
+       },
+       "d3": {
+        "type": "csv",
+        "file": "data/lab/c1_virial/convergence.csv",
+        "where": [
+         [
+          "omega",
+          "==",
+          "0.750000"
+         ],
+         [
+          "h",
+          "==",
+          "0.02000"
+         ],
+         [
+          "R",
+          "==",
+          "64.00"
+         ]
+        ],
+        "col": "dev_ratio"
+       },
+       "e1": {
+        "type": "csv",
+        "file": "data/lab/c1_virial/convergence.csv",
+        "where": [
+         [
+          "omega",
+          "==",
+          "0.900000"
+         ],
+         [
+          "h",
+          "==",
+          "0.08000"
+         ],
+         [
+          "R",
+          "==",
+          "96.00"
+         ]
+        ],
+        "col": "dev_ratio"
+       },
+       "e2": {
+        "type": "csv",
+        "file": "data/lab/c1_virial/convergence.csv",
+        "where": [
+         [
+          "omega",
+          "==",
+          "0.900000"
+         ],
+         [
+          "h",
+          "==",
+          "0.04000"
+         ],
+         [
+          "R",
+          "==",
+          "96.00"
+         ]
+        ],
+        "col": "dev_ratio"
+       },
+       "e3": {
+        "type": "csv",
+        "file": "data/lab/c1_virial/convergence.csv",
+        "where": [
+         [
+          "omega",
+          "==",
+          "0.900000"
+         ],
+         [
+          "h",
+          "==",
+          "0.02000"
+         ],
+         [
+          "R",
+          "==",
+          "96.00"
+         ]
+        ],
+        "col": "dev_ratio"
+       }
+      }
+     }
+    },
+    {
+     "token": "0.08",
+     "kind": "data",
+     "loc": {
+      "type": "csv_agg",
+      "file": "data/lab/c1_virial/convergence.csv",
+      "agg": "max",
+      "col": "h"
+     }
+    },
+    {
+     "token": "0.04",
+     "kind": "quote",
+     "file": "research/track-c/C1-virial-identity/AUDIT.md",
+     "lines": [
+      688,
+      688
+     ],
+     "text": "0.08\\to0.04\\to0.02"
+    },
+    {
+     "token": "0.02",
+     "kind": "quote",
+     "file": "research/track-c/C1-virial-identity/AUDIT.md",
+     "lines": [
+      688,
+      689
+     ],
+     "text": "0.02",
+     "count": 2
+    },
+    {
+     "token": "16",
+     "kind": "const",
+     "why": "2^4, the error ratio of a fourth-order scheme under halving of h",
+     "count": 2
+    },
+    {
+     "token": "0.01",
+     "kind": "data",
+     "loc": {
+      "type": "csv_agg",
+      "file": "data/lab/c1_virial/convergence.csv",
+      "agg": "min",
+      "col": "h"
+     }
+    },
+    {
+     "token": "1e-12",
+     "kind": "quote",
+     "file": "research/track-c/C1-virial-identity/AUDIT.md",
+     "lines": [
+      690,
+      690
+     ],
+     "text": "a few $\\times10^{-12}$"
+    }
+   ]
+  },
+  {
+   "entry": "C1A-05",
+   "values": [
+    {
+     "token": "0.1315",
+     "kind": "data",
+     "loc": {
+      "type": "csv_agg",
+      "file": "data/lab/c1_virial/nonsolution_controls.csv",
+      "agg": "min",
+      "col": "psi_eq_L2rel",
+      "where": [
+       [
+        "control",
+        "startswith",
+        "b5"
+       ]
+      ]
+     }
+    },
+    {
+     "token": "3.124",
+     "kind": "data",
+     "loc": {
+      "type": "csv_agg",
+      "file": "data/lab/c1_virial/nonsolution_controls.csv",
+      "agg": "max",
+      "col": "psi_eq_L2rel",
+      "where": [
+       [
+        "control",
+        "startswith",
+        "b5"
+       ]
+      ]
+     }
+    },
+    {
+     "token": "1.110223e-16",
+     "kind": "data",
+     "loc": {
+      "type": "csv_agg",
+      "file": "data/lab/c1_virial/nonsolution_controls.csv",
+      "agg": "maxabs",
+      "col": "dev",
+      "where": [
+       [
+        "control",
+        "startswith",
+        "b5"
+       ]
+      ]
+     }
+    },
+    {
+     "token": "-0.2231",
+     "kind": "data",
+     "loc": {
+      "type": "csv_agg",
+      "file": "data/lab/c1_virial/nonsolution_controls.csv",
+      "agg": "min",
+      "col": "V1",
+      "where": [
+       [
+        "control",
+        "startswith",
+        "b5"
+       ]
+      ]
+     }
+    },
+    {
+     "token": "+0.008851",
+     "kind": "data",
+     "loc": {
+      "type": "csv_agg",
+      "file": "data/lab/c1_virial/nonsolution_controls.csv",
+      "agg": "max",
+      "col": "V1",
+      "where": [
+       [
+        "control",
+        "startswith",
+        "b5"
+       ]
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "entry": "C1A-07",
+   "values": [
+    {
+     "token": "1.0e-4",
+     "kind": "data",
+     "loc": {
+      "type": "csv_agg",
+      "file": "data/lab/c1_virial/nonsolution_controls.csv",
+      "agg": "minabs",
+      "col": "dev",
+      "where": [
+       [
+        "control",
+        "prefix_in",
+        [
+         "b1",
+         "b2",
+         "b3",
+         "b4"
+        ]
+       ]
+      ]
+     }
+    },
+    {
+     "token": "2.0e-1",
+     "kind": "data",
+     "loc": {
+      "type": "csv_agg",
+      "file": "data/lab/c1_virial/nonsolution_controls.csv",
+      "agg": "maxabs",
+      "col": "dev",
+      "where": [
+       [
+        "control",
+        "prefix_in",
+        [
+         "b1",
+         "b2",
+         "b3",
+         "b4"
+        ]
+       ]
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "entry": "C1A-09",
+   "values": [
+    {
+     "token": "0.01",
+     "kind": "data",
+     "loc": {
+      "type": "csv_agg",
+      "file": "data/lab/c1_virial/alpha_b_control.csv",
+      "agg": "min",
+      "col": "h"
+     }
+    },
+    {
+     "token": "3.3e-12",
+     "kind": "upper",
+     "loc": {
+      "type": "csv_agg",
+      "file": "data/lab/c1_virial/alpha_b_control.csv",
+      "agg": "maxabs",
+      "col": "direct_minus_derived",
+      "where": [
+       [
+        "h",
+        "==",
+        "0.010"
+       ]
+      ]
+     }
+    },
+    {
+     "token": "0.9562",
+     "kind": "data",
+     "loc": {
+      "type": "csv",
+      "file": "data/lab/c1_virial/alpha_b_control.csv",
+      "where": [
+       [
+        "omega_hat",
+        "==",
+        "0.37612"
+       ],
+       [
+        "h",
+        "==",
+        "0.010"
+       ]
+      ],
+      "col": "ratio_direct"
+     }
+    },
+    {
+     "token": "0.37612",
+     "kind": "data",
+     "loc": {
+      "type": "csv",
+      "file": "data/lab/c1_virial/alpha_b_control.csv",
+      "where": [
+       [
+        "omega_hat",
+        "==",
+        "0.37612"
+       ],
+       [
+        "h",
+        "==",
+        "0.010"
+       ]
+      ],
+      "col": "omega_hat"
+     }
+    },
+    {
+     "token": "0.9566",
+     "kind": "quote",
+     "file": "docs/Faza_A_B_Mikrodinamicki_Model_MFLS_E7.md",
+     "lines": [
+      214,
+      214
+     ],
+     "text": "M_g/M_i = 0.9566"
+    },
+    {
+     "token": "0.9871",
+     "kind": "data",
+     "loc": {
+      "type": "csv",
+      "file": "data/lab/c1_virial/alpha_b_control.csv",
+      "where": [
+       [
+        "omega_hat",
+        "==",
+        "0.82982"
+       ],
+       [
+        "h",
+        "==",
+        "0.010"
+       ]
+      ],
+      "col": "ratio_direct"
+     }
+    },
+    {
+     "token": "0.82982",
+     "kind": "data",
+     "loc": {
+      "type": "csv",
+      "file": "data/lab/c1_virial/alpha_b_control.csv",
+      "where": [
+       [
+        "omega_hat",
+        "==",
+        "0.82982"
+       ],
+       [
+        "h",
+        "==",
+        "0.010"
+       ]
+      ],
+      "col": "omega_hat"
+     }
+    },
+    {
+     "token": "0.9873",
+     "kind": "quote",
+     "file": "docs/Faza_A_B_Mikrodinamicki_Model_MFLS_E7.md",
+     "lines": [
+      214,
+      214
+     ],
+     "text": "M_g/M_i = 0.9873"
+    },
+    {
+     "token": "3.181e-2",
+     "kind": "data",
+     "loc": {
+      "type": "regex",
+      "file": "data/lab/c1_virial/run_log.txt",
+      "line": 55,
+      "pattern": "direct=([0-9.e+-]+)"
+     }
+    },
+    {
+     "token": "3.150e-2",
+     "kind": "data",
+     "loc": {
+      "type": "regex",
+      "file": "data/lab/c1_virial/run_log.txt",
+      "line": 55,
+      "pattern": "report_formula=([0-9.e+-]+)"
+     }
+    },
+    {
+     "token": "3.15e-2",
+     "kind": "quote",
+     "file": "docs/Faza_A_B_Mikrodinamicki_Model_MFLS_E7.md",
+     "lines": [
+      214,
+      214
+     ],
+     "text": "3.15 \\times 10^{-2}"
+    },
+    {
+     "token": "1.138e-4",
+     "kind": "data",
+     "loc": {
+      "type": "csv_agg",
+      "file": "data/lab/c1_virial/alpha_b_control.csv",
+      "agg": "minabs",
+      "col": "direct_minus_report",
+      "where": [
+       [
+        "h",
+        "==",
+        "0.010"
+       ]
+      ]
+     }
+    },
+    {
+     "token": "6.015e-4",
+     "kind": "data",
+     "loc": {
+      "type": "csv_agg",
+      "file": "data/lab/c1_virial/alpha_b_control.csv",
+      "agg": "maxabs",
+      "col": "direct_minus_report",
+      "where": [
+       [
+        "h",
+        "==",
+        "0.010"
+       ]
+      ]
+     }
+    },
+    {
+     "token": "0.01",
+     "kind": "quote",
+     "file": "research/track-c/C1-virial-identity/AUDIT.md",
+     "lines": [
+      434,
+      434
+     ],
+     "text": "$\\alpha_b=0.01$",
+     "why": "alpha_b (the h = 0.01 occurrence is the data spec)"
+    }
+   ]
+  },
+  {
+   "entry": "C1A-10",
+   "values": [
+    {
+     "token": "0.45",
+     "kind": "quote",
+     "file": "research/track-c/C1-virial-identity/AUDIT.md",
+     "lines": [
+      644,
+      644
+     ],
+     "text": "ω ≥ 0.45"
+    },
+    {
+     "token": "0.45",
+     "kind": "data",
+     "loc": {
+      "type": "csv",
+      "file": "data/lab/c1_virial/family.csv",
+      "where": [
+       [
+        "omega",
+        "==",
+        "0.450000"
+       ]
+      ],
+      "col": "omega"
+     }
+    },
+    {
+     "token": "3e-12",
+     "kind": "quote",
+     "file": "research/track-c/C1-virial-identity/AUDIT.md",
+     "lines": [
+      644,
+      644
+     ],
+     "text": "\\le3\\times10^{-12}"
+    },
+    {
+     "token": "0.01",
+     "kind": "data",
+     "loc": {
+      "type": "csv",
+      "file": "data/lab/c1_virial/family.csv",
+      "where": [
+       [
+        "omega",
+        "==",
+        "0.450000"
+       ]
+      ],
+      "col": "h"
+     }
+    },
+    {
+     "token": "48",
+     "kind": "data",
+     "loc": {
+      "type": "csv",
+      "file": "data/lab/c1_virial/family.csv",
+      "where": [
+       [
+        "omega",
+        "==",
+        "0.450000"
+       ]
+      ],
+      "col": "R"
+     }
+    },
+    {
+     "token": "2.51e-10",
+     "kind": "data",
+     "loc": {
+      "type": "expr",
+      "expr": "abs(a/b-1)",
+      "vars": {
+       "a": {
+        "type": "csv",
+        "file": "data/lab/c1_virial/family.csv",
+        "where": [
+         [
+          "omega",
+          "==",
+          "0.450000"
+         ]
+        ],
+        "col": "C_flux_half"
+       },
+       "b": {
+        "type": "csv",
+        "file": "data/lab/c1_virial/family.csv",
+        "where": [
+         [
+          "omega",
+          "==",
+          "0.450000"
+         ]
+        ],
+        "col": "C_flux"
+       }
+      }
+     },
+     "count": 2
+    },
+    {
+     "token": "3.21e-12",
+     "kind": "data",
+     "loc": {
+      "type": "expr",
+      "expr": "abs(a/b-1)",
+      "vars": {
+       "a": {
+        "type": "csv",
+        "file": "data/lab/c1_virial/family.csv",
+        "where": [
+         [
+          "omega",
+          "==",
+          "0.450000"
+         ]
+        ],
+        "col": "C_fit_free"
+       },
+       "b": {
+        "type": "csv",
+        "file": "data/lab/c1_virial/family.csv",
+        "where": [
+         [
+          "omega",
+          "==",
+          "0.450000"
+         ]
+        ],
+        "col": "C_flux"
+       }
+      }
+     }
+    },
+    {
+     "token": "0.75",
+     "kind": "data",
+     "loc": {
+      "type": "csv",
+      "file": "data/lab/c1_virial/family.csv",
+      "where": [
+       [
+        "omega",
+        "==",
+        "0.750000"
+       ]
+      ],
+      "col": "omega"
+     }
+    },
+    {
+     "token": "3.83e-12",
+     "kind": "data",
+     "loc": {
+      "type": "expr",
+      "expr": "abs(a/b-1)",
+      "vars": {
+       "a": {
+        "type": "csv",
+        "file": "data/lab/c1_virial/family.csv",
+        "where": [
+         [
+          "omega",
+          "==",
+          "0.750000"
+         ]
+        ],
+        "col": "C_flux_half"
+       },
+       "b": {
+        "type": "csv",
+        "file": "data/lab/c1_virial/family.csv",
+        "where": [
+         [
+          "omega",
+          "==",
+          "0.750000"
+         ]
+        ],
+        "col": "C_flux"
+       }
+      }
+     }
+    },
+    {
+     "token": "3.20e-12",
+     "kind": "data",
+     "loc": {
+      "type": "expr",
+      "expr": "max(x,y,z)",
+      "vars": {
+       "x": {
+        "type": "expr",
+        "expr": "abs(a/b-1)",
+        "vars": {
+         "a": {
+          "type": "csv",
+          "file": "data/lab/c1_virial/family.csv",
+          "where": [
+           [
+            "omega",
+            "==",
+            "0.750000"
+           ]
+          ],
+          "col": "C_flux_3q"
+         },
+         "b": {
+          "type": "csv",
+          "file": "data/lab/c1_virial/family.csv",
+          "where": [
+           [
+            "omega",
+            "==",
+            "0.750000"
+           ]
+          ],
+          "col": "C_flux"
+         }
+        }
+       },
+       "y": {
+        "type": "expr",
+        "expr": "abs(a/b-1)",
+        "vars": {
+         "a": {
+          "type": "csv",
+          "file": "data/lab/c1_virial/family.csv",
+          "where": [
+           [
+            "omega",
+            "==",
+            "0.750000"
+           ]
+          ],
+          "col": "C_fit"
+         },
+         "b": {
+          "type": "csv",
+          "file": "data/lab/c1_virial/family.csv",
+          "where": [
+           [
+            "omega",
+            "==",
+            "0.750000"
+           ]
+          ],
+          "col": "C_flux"
+         }
+        }
+       },
+       "z": {
+        "type": "expr",
+        "expr": "abs(a/b-1)",
+        "vars": {
+         "a": {
+          "type": "csv",
+          "file": "data/lab/c1_virial/family.csv",
+          "where": [
+           [
+            "omega",
+            "==",
+            "0.750000"
+           ]
+          ],
+          "col": "C_src"
+         },
+         "b": {
+          "type": "csv",
+          "file": "data/lab/c1_virial/family.csv",
+          "where": [
+           [
+            "omega",
+            "==",
+            "0.750000"
+           ]
+          ],
+          "col": "C_flux"
+         }
+        }
+       }
+      }
+     }
+    },
+    {
+     "token": "0.60",
+     "kind": "data",
+     "loc": {
+      "type": "csv",
+      "file": "data/lab/c1_virial/family.csv",
+      "where": [
+       [
+        "omega",
+        "==",
+        "0.600000"
+       ]
+      ],
+      "col": "omega"
+     }
+    },
+    {
+     "token": "0.90",
+     "kind": "data",
+     "loc": {
+      "type": "csv",
+      "file": "data/lab/c1_virial/family.csv",
+      "where": [
+       [
+        "omega",
+        "==",
+        "0.900000"
+       ]
+      ],
+      "col": "omega"
+     }
+    },
+    {
+     "token": "2.07e-12",
+     "kind": "data",
+     "loc": {
+      "type": "expr",
+      "expr": "max(a,b,c,d,e)",
+      "vars": {
+       "a": {
+        "type": "expr",
+        "expr": "abs(a/b-1)",
+        "vars": {
+         "a": {
+          "type": "csv",
+          "file": "data/lab/c1_virial/family.csv",
+          "where": [
+           [
+            "omega",
+            "==",
+            "0.600000"
+           ]
+          ],
+          "col": "C_flux_half"
+         },
+         "b": {
+          "type": "csv",
+          "file": "data/lab/c1_virial/family.csv",
+          "where": [
+           [
+            "omega",
+            "==",
+            "0.600000"
+           ]
+          ],
+          "col": "C_flux"
+         }
+        }
+       },
+       "b": {
+        "type": "expr",
+        "expr": "abs(a/b-1)",
+        "vars": {
+         "a": {
+          "type": "csv",
+          "file": "data/lab/c1_virial/family.csv",
+          "where": [
+           [
+            "omega",
+            "==",
+            "0.600000"
+           ]
+          ],
+          "col": "C_flux_3q"
+         },
+         "b": {
+          "type": "csv",
+          "file": "data/lab/c1_virial/family.csv",
+          "where": [
+           [
+            "omega",
+            "==",
+            "0.600000"
+           ]
+          ],
+          "col": "C_flux"
+         }
+        }
+       },
+       "c": {
+        "type": "expr",
+        "expr": "abs(a/b-1)",
+        "vars": {
+         "a": {
+          "type": "csv",
+          "file": "data/lab/c1_virial/family.csv",
+          "where": [
+           [
+            "omega",
+            "==",
+            "0.600000"
+           ]
+          ],
+          "col": "C_fit"
+         },
+         "b": {
+          "type": "csv",
+          "file": "data/lab/c1_virial/family.csv",
+          "where": [
+           [
+            "omega",
+            "==",
+            "0.600000"
+           ]
+          ],
+          "col": "C_flux"
+         }
+        }
+       },
+       "d": {
+        "type": "expr",
+        "expr": "abs(a/b-1)",
+        "vars": {
+         "a": {
+          "type": "csv",
+          "file": "data/lab/c1_virial/family.csv",
+          "where": [
+           [
+            "omega",
+            "==",
+            "0.600000"
+           ]
+          ],
+          "col": "C_fit_free"
+         },
+         "b": {
+          "type": "csv",
+          "file": "data/lab/c1_virial/family.csv",
+          "where": [
+           [
+            "omega",
+            "==",
+            "0.600000"
+           ]
+          ],
+          "col": "C_flux"
+         }
+        }
+       },
+       "e": {
+        "type": "expr",
+        "expr": "abs(a/b-1)",
+        "vars": {
+         "a": {
+          "type": "csv",
+          "file": "data/lab/c1_virial/family.csv",
+          "where": [
+           [
+            "omega",
+            "==",
+            "0.600000"
+           ]
+          ],
+          "col": "C_src"
+         },
+         "b": {
+          "type": "csv",
+          "file": "data/lab/c1_virial/family.csv",
+          "where": [
+           [
+            "omega",
+            "==",
+            "0.600000"
+           ]
+          ],
+          "col": "C_flux"
+         }
+        }
+       }
+      }
+     }
+    },
+    {
+     "token": "2.35e-12",
+     "kind": "data",
+     "loc": {
+      "type": "expr",
+      "expr": "max(a,b,c,d,e)",
+      "vars": {
+       "a": {
+        "type": "expr",
+        "expr": "abs(a/b-1)",
+        "vars": {
+         "a": {
+          "type": "csv",
+          "file": "data/lab/c1_virial/family.csv",
+          "where": [
+           [
+            "omega",
+            "==",
+            "0.900000"
+           ]
+          ],
+          "col": "C_flux_half"
+         },
+         "b": {
+          "type": "csv",
+          "file": "data/lab/c1_virial/family.csv",
+          "where": [
+           [
+            "omega",
+            "==",
+            "0.900000"
+           ]
+          ],
+          "col": "C_flux"
+         }
+        }
+       },
+       "b": {
+        "type": "expr",
+        "expr": "abs(a/b-1)",
+        "vars": {
+         "a": {
+          "type": "csv",
+          "file": "data/lab/c1_virial/family.csv",
+          "where": [
+           [
+            "omega",
+            "==",
+            "0.900000"
+           ]
+          ],
+          "col": "C_flux_3q"
+         },
+         "b": {
+          "type": "csv",
+          "file": "data/lab/c1_virial/family.csv",
+          "where": [
+           [
+            "omega",
+            "==",
+            "0.900000"
+           ]
+          ],
+          "col": "C_flux"
+         }
+        }
+       },
+       "c": {
+        "type": "expr",
+        "expr": "abs(a/b-1)",
+        "vars": {
+         "a": {
+          "type": "csv",
+          "file": "data/lab/c1_virial/family.csv",
+          "where": [
+           [
+            "omega",
+            "==",
+            "0.900000"
+           ]
+          ],
+          "col": "C_fit"
+         },
+         "b": {
+          "type": "csv",
+          "file": "data/lab/c1_virial/family.csv",
+          "where": [
+           [
+            "omega",
+            "==",
+            "0.900000"
+           ]
+          ],
+          "col": "C_flux"
+         }
+        }
+       },
+       "d": {
+        "type": "expr",
+        "expr": "abs(a/b-1)",
+        "vars": {
+         "a": {
+          "type": "csv",
+          "file": "data/lab/c1_virial/family.csv",
+          "where": [
+           [
+            "omega",
+            "==",
+            "0.900000"
+           ]
+          ],
+          "col": "C_fit_free"
+         },
+         "b": {
+          "type": "csv",
+          "file": "data/lab/c1_virial/family.csv",
+          "where": [
+           [
+            "omega",
+            "==",
+            "0.900000"
+           ]
+          ],
+          "col": "C_flux"
+         }
+        }
+       },
+       "e": {
+        "type": "expr",
+        "expr": "abs(a/b-1)",
+        "vars": {
+         "a": {
+          "type": "csv",
+          "file": "data/lab/c1_virial/family.csv",
+          "where": [
+           [
+            "omega",
+            "==",
+            "0.900000"
+           ]
+          ],
+          "col": "C_src"
+         },
+         "b": {
+          "type": "csv",
+          "file": "data/lab/c1_virial/family.csv",
+          "where": [
+           [
+            "omega",
+            "==",
+            "0.900000"
+           ]
+          ],
+          "col": "C_flux"
+         }
+        }
+       }
+      }
+     }
+    }
+   ]
+  },
+  {
+   "entry": "C1A-11",
+   "values": [
+    {
+     "token": "0.3",
+     "kind": "quote",
+     "file": "research/track-c/C1-virial-identity/AUDIT.md",
+     "lines": [
+      109,
+      109
+     ],
+     "text": "ω = 0.3"
+    },
+    {
+     "token": "5.8",
+     "kind": "data",
+     "loc": {
+      "type": "expr",
+      "expr": "x-1",
+      "vars": {
+       "x": {
+        "type": "csv_agg",
+        "file": "data/lab/c1_virial/psi_tail.csv",
+        "agg": "max",
+        "col": "C_over_kappa",
+        "where": [
+         [
+          "omega",
+          "==",
+          "0.30"
+         ]
+        ]
+       }
+      }
+     }
+    }
+   ]
+  },
+  {
+   "entry": "C1A-18",
+   "values": [
+    {
+     "token": "8",
+     "kind": "const",
+     "why": "8 pi = 2 x 4 pi: in the LPS normalization the kinetic term has no factor 1/2, which doubles E relative to the C1a normalization (AUDIT.md:260)"
+    }
+   ]
+  },
+  {
+   "entry": "C1A-30",
+   "values": [
+    {
+     "token": "0.08",
+     "kind": "quote",
+     "file": "research/track-c/C1-virial-identity/AUDIT.md",
+     "lines": [
+      691,
+      691
+     ],
+     "text": "0.08\\to0.01"
+    },
+    {
+     "token": "0.01",
+     "kind": "quote",
+     "file": "research/track-c/C1-virial-identity/AUDIT.md",
+     "lines": [
+      691,
+      691
+     ],
+     "text": "0.08\\to0.01"
+    }
+   ]
+  },
+  {
+   "entry": "B6-01",
+   "values": [
+    {
+     "token": "1.000000",
+     "kind": "quote",
+     "file": "research/track-b/B6-derived-vs-assumed/AUDIT.md",
+     "lines": [
+      115,
+      115
+     ],
+     "text": "M_g/M_i=1.000000"
+    },
+    {
+     "token": "+1.000000",
+     "kind": "quote",
+     "file": "research/track-b/B6-derived-vs-assumed/AUDIT.md",
+     "lines": [
+      115,
+      115
+     ],
+     "text": "=+1.000000"
+    }
+   ]
+  },
+  {
+   "entry": "B6-02",
+   "values": [
+    {
+     "token": "0.18",
+     "kind": "quote",
+     "file": "research/track-b/B6-derived-vs-assumed/AUDIT.md",
+     "lines": [
+      149,
+      149
+     ],
+     "text": "$r_g=0.18$ for light"
+    },
+    {
+     "token": "1.0",
+     "kind": "quote",
+     "file": "research/track-b/B6-derived-vs-assumed/AUDIT.md",
+     "lines": [
+      149,
+      149
+     ],
+     "text": "$r_g=1.0$ for orbits"
+    },
+    {
+     "token": "1e-2",
+     "kind": "quote",
+     "file": "research/track-b/B6-derived-vs-assumed/AUDIT.md",
+     "lines": [
+      151,
+      151
+     ],
+     "text": "`eps = 1e-2`"
+    }
+   ]
+  },
+  {
+   "entry": "B6-03",
+   "values": [
+    {
+     "token": "+1.0017",
+     "kind": "quote",
+     "file": "research/track-b/B6-derived-vs-assumed/AUDIT.md",
+     "lines": [
+      119,
+      119
+     ],
+     "text": "$+1.0017$"
+    }
+   ]
+  },
+  {
+   "entry": "B6-04",
+   "values": [
+    {
+     "token": "0.000000",
+     "kind": "quote",
+     "file": "research/track-b/B6-derived-vs-assumed/AUDIT.md",
+     "lines": [
+      182,
+      182
+     ],
+     "text": "a_{\\rm tang}=0.000000"
+    },
+    {
+     "token": "39.2",
+     "kind": "quote",
+     "file": "research/track-b/B6-derived-vs-assumed/AUDIT.md",
+     "lines": [
+      135,
+      135
+     ],
+     "text": "39.2$ mas/yr"
+    }
+   ]
+  },
+  {
+   "entry": "B6-05",
+   "values": [
+    {
+     "token": "2.71",
+     "kind": "data",
+     "loc": {
+      "type": "regex",
+      "file": "research/track-b/B6-derived-vs-assumed/raw_outputs/tail_correction.out.txt",
+      "lines": [
+       3,
+       9
+      ],
+      "pattern": "([0-9.]+)%",
+      "agg": "min"
+     }
+    },
+    {
+     "token": "19.74",
+     "kind": "data",
+     "loc": {
+      "type": "regex",
+      "file": "research/track-b/B6-derived-vs-assumed/raw_outputs/tail_correction.out.txt",
+      "lines": [
+       3,
+       9
+      ],
+      "pattern": "([0-9.]+)%",
+      "agg": "max"
+     }
+    },
+    {
+     "token": "1.0076",
+     "kind": "data",
+     "loc": {
+      "type": "regex",
+      "file": "research/track-b/B6-derived-vs-assumed/raw_outputs/tail_correction.out.txt",
+      "line": 24,
+      "pattern": "^\\s+24\\s+\\S+\\s+\\S+\\s+([0-9.]+)"
+     }
+    },
+    {
+     "token": "1.0033",
+     "kind": "data",
+     "loc": {
+      "type": "regex",
+      "file": "research/track-b/B6-derived-vs-assumed/raw_outputs/tail_correction.out.txt",
+      "line": 25,
+      "pattern": "^\\s+30\\s+\\S+\\s+\\S+\\s+([0-9.]+)"
+     }
+    },
+    {
+     "token": "1.0107",
+     "kind": "data",
+     "loc": {
+      "type": "regex",
+      "file": "research/track-b/B6-derived-vs-assumed/raw_outputs/tail_correction.out.txt",
+      "line": 26,
+      "pattern": "^\\s+36\\s+\\S+\\s+\\S+\\s+([0-9.]+)"
+     }
+    },
+    {
+     "token": "1.0259",
+     "kind": "data",
+     "loc": {
+      "type": "regex",
+      "file": "research/track-b/B6-derived-vs-assumed/raw_outputs/tail_correction.out.txt",
+      "line": 27,
+      "pattern": "^\\s+44\\s+\\S+\\s+\\S+\\s+([0-9.]+)"
+     }
+    },
+    {
+     "token": "24",
+     "kind": "data",
+     "loc": {
+      "type": "regex",
+      "file": "research/track-b/B6-derived-vs-assumed/raw_outputs/tail_correction.out.txt",
+      "line": 24,
+      "pattern": "^\\s+([0-9]+)\\s"
+     }
+    },
+    {
+     "token": "30",
+     "kind": "data",
+     "loc": {
+      "type": "regex",
+      "file": "research/track-b/B6-derived-vs-assumed/raw_outputs/tail_correction.out.txt",
+      "line": 25,
+      "pattern": "^\\s+([0-9]+)\\s"
+     }
+    },
+    {
+     "token": "36",
+     "kind": "data",
+     "loc": {
+      "type": "regex",
+      "file": "research/track-b/B6-derived-vs-assumed/raw_outputs/tail_correction.out.txt",
+      "line": 26,
+      "pattern": "^\\s+([0-9]+)\\s"
+     }
+    },
+    {
+     "token": "44",
+     "kind": "data",
+     "loc": {
+      "type": "regex",
+      "file": "research/track-b/B6-derived-vs-assumed/raw_outputs/tail_correction.out.txt",
+      "line": 27,
+      "pattern": "^\\s+([0-9]+)\\s"
+     }
+    }
+   ]
+  },
+  {
+   "entry": "B6-18",
+   "values": [
+    {
+     "token": "0.9367",
+     "kind": "quote",
+     "file": "research/track-b/B6-derived-vs-assumed/AUDIT.md",
+     "lines": [
+      296,
+      296
+     ],
+     "text": "0.9367 vs 0.72"
+    },
+    {
+     "token": "0.72",
+     "kind": "quote",
+     "file": "research/track-b/B6-derived-vs-assumed/AUDIT.md",
+     "lines": [
+      296,
+      296
+     ],
+     "text": "0.9367 vs 0.72"
+    }
+   ]
+  },
+  {
+   "entry": "B6C-02",
+   "values": [
+    {
+     "token": "0.41",
+     "kind": "data",
+     "scale": 100,
+     "loc": {
+      "type": "csv",
+      "file": "data/lab/b6c/verdict.csv",
+      "where": [
+       [
+        "test",
+        "==",
+        "a2"
+       ],
+       [
+        "R0",
+        "==",
+        "24"
+       ]
+      ],
+      "col": "value"
+     }
+    },
+    {
+     "token": "0.92",
+     "kind": "data",
+     "scale": 100,
+     "loc": {
+      "type": "csv",
+      "file": "data/lab/b6c/verdict.csv",
+      "where": [
+       [
+        "test",
+        "==",
+        "a2"
+       ],
+       [
+        "R0",
+        "==",
+        "30"
+       ]
+      ],
+      "col": "value"
+     }
+    },
+    {
+     "token": "1.64",
+     "kind": "data",
+     "scale": 100,
+     "loc": {
+      "type": "csv",
+      "file": "data/lab/b6c/verdict.csv",
+      "where": [
+       [
+        "test",
+        "==",
+        "a2"
+       ],
+       [
+        "R0",
+        "==",
+        "36"
+       ]
+      ],
+      "col": "value"
+     }
+    },
+    {
+     "token": "24",
+     "kind": "quote",
+     "file": "research/track-b/B6c-two-body-force-convergence/PLAN.md",
+     "lines": [
+      92,
+      92
+     ],
+     "text": "\\{24,30,36\\}"
+    },
+    {
+     "token": "30",
+     "kind": "quote",
+     "file": "research/track-b/B6c-two-body-force-convergence/PLAN.md",
+     "lines": [
+      92,
+      92
+     ],
+     "text": "\\{24,30,36\\}"
+    },
+    {
+     "token": "36",
+     "kind": "quote",
+     "file": "research/track-b/B6c-two-body-force-convergence/PLAN.md",
+     "lines": [
+      92,
+      92
+     ],
+     "text": "\\{24,30,36\\}"
+    },
+    {
+     "token": "2",
+     "kind": "data",
+     "scale": 100,
+     "loc": {
+      "type": "csv",
+      "file": "data/lab/b6c/verdict.csv",
+      "where": [
+       [
+        "test",
+        "==",
+        "a3"
+       ],
+       [
+        "grid",
+        "==",
+        "G_r52"
+       ],
+       [
+        "R0",
+        "==",
+        "36"
+       ]
+      ],
+      "col": "threshold"
+     }
+    },
+    {
+     "token": "1.993",
+     "kind": "data",
+     "scale": 100,
+     "loc": {
+      "type": "csv",
+      "file": "data/lab/b6c/verdict.csv",
+      "where": [
+       [
+        "test",
+        "==",
+        "a3"
+       ],
+       [
+        "grid",
+        "==",
+        "G_r52"
+       ],
+       [
+        "R0",
+        "==",
+        "36"
+       ]
+      ],
+      "col": "value"
+     }
+    },
+    {
+     "token": "0.007",
+     "kind": "data",
+     "scale": 100,
+     "loc": {
+      "type": "expr",
+      "expr": "t-v",
+      "vars": {
+       "t": {
+        "type": "csv",
+        "file": "data/lab/b6c/verdict.csv",
+        "where": [
+         [
+          "test",
+          "==",
+          "a3"
+         ],
+         [
+          "grid",
+          "==",
+          "G_r52"
+         ],
+         [
+          "R0",
+          "==",
+          "36"
+         ]
+        ],
+        "col": "threshold"
+       },
+       "v": {
+        "type": "csv",
+        "file": "data/lab/b6c/verdict.csv",
+        "where": [
+         [
+          "test",
+          "==",
+          "a3"
+         ],
+         [
+          "grid",
+          "==",
+          "G_r52"
+         ],
+         [
+          "R0",
+          "==",
+          "36"
+         ]
+        ],
+        "col": "value"
+       }
+      }
+     }
+    },
+    {
+     "token": "36",
+     "kind": "data",
+     "loc": {
+      "type": "csv_agg",
+      "file": "data/lab/b6c/verdict.csv",
+      "agg": "argmax",
+      "col": "value",
+      "key": "R0",
+      "where": [
+       [
+        "test",
+        "==",
+        "a3"
+       ],
+       [
+        "grid",
+        "==",
+        "G_r52"
+       ]
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "entry": "B6C-03",
+   "values": [
+    {
+     "token": "2",
+     "kind": "quote",
+     "file": "research/track-b/B6c-two-body-force-convergence/PLAN.md",
+     "lines": [
+      82,
+      82
+     ],
+     "text": "\\le 2\\%"
+    },
+    {
+     "token": "24",
+     "kind": "quote",
+     "file": "research/track-b/B6c-two-body-force-convergence/PLAN.md",
+     "lines": [
+      82,
+      82
+     ],
+     "text": "\\{24,30,36\\}"
+    },
+    {
+     "token": "30",
+     "kind": "quote",
+     "file": "research/track-b/B6c-two-body-force-convergence/PLAN.md",
+     "lines": [
+      82,
+      82
+     ],
+     "text": "\\{24,30,36\\}"
+    },
+    {
+     "token": "36",
+     "kind": "quote",
+     "file": "research/track-b/B6c-two-body-force-convergence/PLAN.md",
+     "lines": [
+      82,
+      82
+     ],
+     "text": "\\{24,30,36\\}"
+    },
+    {
+     "token": "52",
+     "kind": "quote",
+     "file": "research/track-b/B6c-two-body-force-convergence/PLAN.md",
+     "lines": [
+      82,
+      82
+     ],
+     "text": "L_\\rho\\ge52"
+    },
+    {
+     "token": "+2.504",
+     "kind": "data",
+     "scale": 100,
+     "loc": {
+      "type": "csv",
+      "file": "data/lab/b6c/verdict.csv",
+      "where": [
+       [
+        "test",
+        "==",
+        "b"
+       ],
+       [
+        "grid",
+        "==",
+        "G_r52"
+       ],
+       [
+        "R0",
+        "==",
+        "36"
+       ]
+      ],
+      "col": "value"
+     }
+    },
+    {
+     "token": "+2.12",
+     "kind": "data",
+     "scale": 100,
+     "loc": {
+      "type": "csv",
+      "file": "data/lab/b6c/verdict.csv",
+      "where": [
+       [
+        "test",
+        "==",
+        "b(G_r40,unscored)"
+       ],
+       [
+        "R0",
+        "==",
+        "24"
+       ]
+      ],
+      "col": "value"
+     }
+    },
+    {
+     "token": "+3.26",
+     "kind": "data",
+     "scale": 100,
+     "loc": {
+      "type": "csv",
+      "file": "data/lab/b6c/verdict.csv",
+      "where": [
+       [
+        "test",
+        "==",
+        "b(G_r40,unscored)"
+       ],
+       [
+        "R0",
+        "==",
+        "30"
+       ]
+      ],
+      "col": "value"
+     }
+    },
+    {
+     "token": "+6.66",
+     "kind": "data",
+     "scale": 100,
+     "loc": {
+      "type": "csv",
+      "file": "data/lab/b6c/verdict.csv",
+      "where": [
+       [
+        "test",
+        "==",
+        "b(G_r40,unscored)"
+       ],
+       [
+        "R0",
+        "==",
+        "36"
+       ]
+      ],
+      "col": "value"
+     }
+    },
+    {
+     "token": "17",
+     "kind": "data",
+     "loc": {
+      "type": "csv_agg",
+      "file": "data/lab/b6c/verdict.csv",
+      "agg": "count",
+      "where": [
+       [
+        "test",
+        "==",
+        "b"
+       ],
+       [
+        "pass_",
+        "==",
+        "True"
+       ]
+      ]
+     }
+    },
+    {
+     "token": "18",
+     "kind": "data",
+     "loc": {
+      "type": "csv_agg",
+      "file": "data/lab/b6c/verdict.csv",
+      "agg": "count",
+      "where": [
+       [
+        "test",
+        "==",
+        "b"
+       ]
+      ]
+     }
+    },
+    {
+     "token": "20",
+     "kind": "quote",
+     "file": "research/track-b/B6c-two-body-force-convergence/REPORT.md",
+     "lines": [
+      235,
+      235
+     ],
+     "text": "20 of 21 scored points pass"
+    },
+    {
+     "token": "21",
+     "kind": "quote",
+     "file": "research/track-b/B6c-two-body-force-convergence/REPORT.md",
+     "lines": [
+      235,
+      235
+     ],
+     "text": "20 of 21 scored points pass"
+    },
+    {
+     "token": "36",
+     "kind": "data",
+     "loc": {
+      "type": "csv",
+      "file": "data/lab/b6c/verdict.csv",
+      "where": [
+       [
+        "test",
+        "==",
+        "b"
+       ],
+       [
+        "pass_",
+        "==",
+        "False"
+       ]
+      ],
+      "col": "R0"
+     }
+    }
+   ]
+  },
+  {
+   "entry": "B6C-04",
+   "values": [
+    {
+     "token": "2",
+     "kind": "quote",
+     "file": "research/track-b/B6c-two-body-force-convergence/PLAN.md",
+     "lines": [
+      86,
+      88
+     ],
+     "text": "T=2\\%",
+     "count": 2
+    },
+    {
+     "token": "36",
+     "kind": "data",
+     "loc": {
+      "type": "csv",
+      "file": "data/lab/b6c/verdict.csv",
+      "where": [
+       [
+        "test",
+        "==",
+        "c"
+       ],
+       [
+        "grid",
+        "==",
+        "G_r52"
+       ],
+       [
+        "R0",
+        "==",
+        "36"
+       ]
+      ],
+      "col": "R0"
+     }
+    },
+    {
+     "token": "-3.72",
+     "kind": "data",
+     "scale": 100,
+     "loc": {
+      "type": "csv",
+      "file": "data/lab/b6c/verdict.csv",
+      "where": [
+       [
+        "test",
+        "==",
+        "c"
+       ],
+       [
+        "grid",
+        "==",
+        "G_r52"
+       ],
+       [
+        "R0",
+        "==",
+        "36"
+       ]
+      ],
+      "col": "value"
+     }
+    },
+    {
+     "token": "-2.39",
+     "kind": "data",
+     "scale": 100,
+     "loc": {
+      "type": "csv",
+      "file": "data/lab/b6c/verdict.csv",
+      "where": [
+       [
+        "test",
+        "==",
+        "c"
+       ],
+       [
+        "grid",
+        "==",
+        "G_z60"
+       ],
+       [
+        "R0",
+        "==",
+        "36"
+       ]
+      ],
+      "col": "value"
+     }
+    },
+    {
+     "token": "30",
+     "kind": "data",
+     "loc": {
+      "type": "csv",
+      "file": "data/lab/b6c/verdict.csv",
+      "where": [
+       [
+        "test",
+        "==",
+        "c(G_r40,separate)"
+       ],
+       [
+        "R0",
+        "==",
+        "30"
+       ]
+      ],
+      "col": "R0"
+     }
+    },
+    {
+     "token": "-4.97",
+     "kind": "data",
+     "scale": 100,
+     "loc": {
+      "type": "csv",
+      "file": "data/lab/b6c/verdict.csv",
+      "where": [
+       [
+        "test",
+        "==",
+        "c(G_r40,separate)"
+       ],
+       [
+        "R0",
+        "==",
+        "30"
+       ]
+      ],
+      "col": "value"
+     }
+    },
+    {
+     "token": "-9.85",
+     "kind": "data",
+     "scale": 100,
+     "loc": {
+      "type": "csv",
+      "file": "data/lab/b6c/verdict.csv",
+      "where": [
+       [
+        "test",
+        "==",
+        "c(G_r40,separate)"
+       ],
+       [
+        "R0",
+        "==",
+        "36"
+       ]
+      ],
+      "col": "value"
+     }
+    },
+    {
+     "token": "16",
+     "kind": "data",
+     "loc": {
+      "type": "csv_agg",
+      "file": "data/lab/b6c/verdict.csv",
+      "agg": "count",
+      "where": [
+       [
+        "test",
+        "==",
+        "c"
+       ],
+       [
+        "pass_",
+        "==",
+        "True"
+       ]
+      ]
+     }
+    },
+    {
+     "token": "18",
+     "kind": "data",
+     "loc": {
+      "type": "csv_agg",
+      "file": "data/lab/b6c/verdict.csv",
+      "agg": "count",
+      "where": [
+       [
+        "test",
+        "==",
+        "c"
+       ]
+      ]
+     }
+    },
+    {
+     "token": "19",
+     "kind": "quote",
+     "file": "research/track-b/B6c-two-body-force-convergence/REPORT.md",
+     "lines": [
+      236,
+      236
+     ],
+     "text": "19 of 21 scored points pass"
+    },
+    {
+     "token": "21",
+     "kind": "quote",
+     "file": "research/track-b/B6c-two-body-force-convergence/REPORT.md",
+     "lines": [
+      236,
+      236
+     ],
+     "text": "19 of 21 scored points pass"
+    },
+    {
+     "token": "0.11",
+     "kind": "data",
+     "scale": 100,
+     "loc": {
+      "type": "regex",
+      "file": "data/lab/b6c/analyze_stdout.txt",
+      "line": 47,
+      "pattern": "^\\s+\\d+\\s+\\S+\\s+\\S+\\s+(\\S+)\\s+\\S+\\s*$"
+     }
+    },
+    {
+     "token": "0.26",
+     "kind": "data",
+     "scale": 100,
+     "loc": {
+      "type": "regex",
+      "file": "data/lab/b6c/analyze_stdout.txt",
+      "line": 48,
+      "pattern": "^\\s+\\d+\\s+\\S+\\s+\\S+\\s+(\\S+)\\s+\\S+\\s*$"
+     }
+    },
+    {
+     "token": "0.44",
+     "kind": "data",
+     "scale": 100,
+     "loc": {
+      "type": "regex",
+      "file": "data/lab/b6c/analyze_stdout.txt",
+      "line": 49,
+      "pattern": "^\\s+\\d+\\s+\\S+\\s+\\S+\\s+(\\S+)\\s+\\S+\\s*$"
+     }
+    },
+    {
+     "token": "36",
+     "kind": "data",
+     "loc": {
+      "type": "csv",
+      "file": "data/lab/b6c/verdict.csv",
+      "where": [
+       [
+        "test",
+        "==",
+        "c"
+       ],
+       [
+        "grid",
+        "==",
+        "G_z60"
+       ],
+       [
+        "R0",
+        "==",
+        "36"
+       ]
+      ],
+      "col": "R0"
+     }
+    },
+    {
+     "token": "36",
+     "kind": "data",
+     "loc": {
+      "type": "csv",
+      "file": "data/lab/b6c/verdict.csv",
+      "where": [
+       [
+        "test",
+        "==",
+        "c(G_r40,separate)"
+       ],
+       [
+        "R0",
+        "==",
+        "36"
+       ]
+      ],
+      "col": "R0"
+     }
+    }
+   ]
+  },
+  {
+   "entry": "B6C-05",
+   "values": [
+    {
+     "token": "140",
+     "kind": "data",
+     "loc": {
+      "type": "expr",
+      "expr": "a+b",
+      "vars": {
+       "a": {
+        "type": "csv_agg",
+        "file": "data/lab/b6c/configs.csv",
+        "agg": "count",
+        "where": [
+         [
+          "solver_conv",
+          "==",
+          "0"
+         ]
+        ]
+       },
+       "b": {
+        "type": "regex",
+        "file": "data/lab/b6c/analyze_stdout.txt",
+        "lines": [
+         6,
+         12
+        ],
+        "pattern": "single0 conv=0 ",
+        "count": true
+       }
+      }
+     }
+    },
+    {
+     "token": "5000",
+     "kind": "data",
+     "loc": {
+      "type": "csv_agg",
+      "file": "data/lab/b6c/configs.csv",
+      "agg": "min",
+      "col": "solver_iters"
+     }
+    },
+    {
+     "token": "1e-11",
+     "kind": "quote",
+     "file": "research/track-b/B6c-two-body-force-convergence/REPORT.md",
+     "lines": [
+      208,
+      208
+     ],
+     "text": "`tol=1e-11`"
+    }
+   ]
+  },
+  {
+   "entry": "B6C-09",
+   "values": [
+    {
+     "token": "0.9972",
+     "kind": "data",
+     "loc": {
+      "type": "csv",
+      "file": "data/lab/b6c/posthoc_box_extrapolation.csv",
+      "where": [
+       [
+        "quantity",
+        "==",
+        "Fcorr_over_FN"
+       ],
+       [
+        "R0",
+        "==",
+        "30"
+       ]
+      ],
+      "col": "limit_L_inf"
+     }
+    },
+    {
+     "token": "30",
+     "kind": "data",
+     "loc": {
+      "type": "csv",
+      "file": "data/lab/b6c/posthoc_box_extrapolation.csv",
+      "where": [
+       [
+        "quantity",
+        "==",
+        "Fcorr_over_FN"
+       ],
+       [
+        "R0",
+        "==",
+        "30"
+       ]
+      ],
+      "col": "R0"
+     }
+    },
+    {
+     "token": "0.9981",
+     "kind": "data",
+     "loc": {
+      "type": "csv",
+      "file": "data/lab/b6c/posthoc_box_extrapolation.csv",
+      "where": [
+       [
+        "quantity",
+        "==",
+        "Fcorr_over_FN"
+       ],
+       [
+        "R0",
+        "==",
+        "36"
+       ]
+      ],
+      "col": "limit_L_inf"
+     }
+    },
+    {
+     "token": "36",
+     "kind": "data",
+     "loc": {
+      "type": "csv",
+      "file": "data/lab/b6c/posthoc_box_extrapolation.csv",
+      "where": [
+       [
+        "quantity",
+        "==",
+        "Fcorr_over_FN"
+       ],
+       [
+        "R0",
+        "==",
+        "36"
+       ]
+      ],
+      "col": "R0"
+     }
+    },
+    {
+     "token": "0.25",
+     "kind": "quote",
+     "file": "research/track-b/B6c-two-body-force-convergence/REPORT.md",
+     "lines": [
+      179,
+      179
+     ],
+     "text": "$h=0.25$"
+    },
+    {
+     "token": "80",
+     "kind": "quote",
+     "file": "research/track-b/B6c-two-body-force-convergence/REPORT.md",
+     "lines": [
+      179,
+      179
+     ],
+     "text": "$L_z=80$"
+    }
+   ]
+  },
+  {
+   "entry": "B6C-10",
+   "values": [
+    {
+     "token": "24",
+     "kind": "quote",
+     "file": "research/track-b/B6c-two-body-force-convergence/REPORT.md",
+     "lines": [
+      184,
+      184
+     ],
+     "text": "$R_0=24$"
+    },
+    {
+     "token": "+1.10",
+     "kind": "data",
+     "scale": 100,
+     "loc": {
+      "type": "csv_agg",
+      "file": "data/lab/b6c/verdict.csv",
+      "agg": "min",
+      "col": "value",
+      "where": [
+       [
+        "test",
+        "==",
+        "c"
+       ],
+       [
+        "R0",
+        "==",
+        "24"
+       ]
+      ]
+     }
+    },
+    {
+     "token": "+1.58",
+     "kind": "data",
+     "scale": 100,
+     "loc": {
+      "type": "csv_agg",
+      "file": "data/lab/b6c/verdict.csv",
+      "agg": "max",
+      "col": "value",
+      "where": [
+       [
+        "test",
+        "==",
+        "c"
+       ],
+       [
+        "R0",
+        "==",
+        "24"
+       ]
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "entry": "B6C-12",
+   "values": [
+    {
+     "token": "64",
+     "kind": "quote",
+     "file": "research/track-b/B6c-two-body-force-convergence/REPORT.md",
+     "lines": [
+      247,
+      247
+     ],
+     "text": "L_\\rho\\ge64"
+    },
+    {
+     "token": "80",
+     "kind": "quote",
+     "file": "research/track-b/B6c-two-body-force-convergence/REPORT.md",
+     "lines": [
+      247,
+      247
+     ],
+     "text": "$L_z=80$"
+    },
+    {
+     "token": "24",
+     "kind": "quote",
+     "file": "research/track-b/B6c-two-body-force-convergence/REPORT.md",
+     "lines": [
+      247,
+      247
+     ],
+     "text": "$R=24$–36"
+    },
+    {
+     "token": "36",
+     "kind": "quote",
+     "file": "research/track-b/B6c-two-body-force-convergence/REPORT.md",
+     "lines": [
+      247,
+      247
+     ],
+     "text": "$R=24$–36"
+    },
+    {
+     "token": "36",
+     "kind": "quote",
+     "file": "research/track-b/B6c-two-body-force-convergence/REPORT.md",
+     "lines": [
+      249,
+      249
+     ],
+     "text": "at $R=36$"
+    },
+    {
+     "token": "1",
+     "kind": "quote",
+     "file": "research/track-b/B6c-two-body-force-convergence/REPORT.md",
+     "lines": [
+      249,
+      249
+     ],
+     "text": "~1–2% level"
+    },
+    {
+     "token": "2",
+     "kind": "quote",
+     "file": "research/track-b/B6c-two-body-force-convergence/REPORT.md",
+     "lines": [
+      249,
+      249
+     ],
+     "text": "~1–2% level"
+    },
+    {
+     "token": "2",
+     "kind": "quote",
+     "file": "research/track-b/B6c-two-body-force-convergence/REPORT.md",
+     "lines": [
+      249,
+      249
+     ],
+     "text": "at the 2% level"
+    },
+    {
+     "token": "52",
+     "kind": "quote",
+     "file": "research/track-b/B6c-two-body-force-convergence/REPORT.md",
+     "lines": [
+      249,
+      249
+     ],
+     "text": "$L_\\rho=52$"
+    },
+    {
+     "token": "60",
+     "kind": "quote",
+     "file": "research/track-b/B6c-two-body-force-convergence/REPORT.md",
+     "lines": [
+      249,
+      249
+     ],
+     "text": "$L_z=60$"
+    },
+    {
+     "token": "1",
+     "kind": "upper",
+     "scale": 100,
+     "loc": {
+      "type": "csv_agg",
+      "file": "data/lab/b6c/verdict.csv",
+      "agg": "maxabs",
+      "col": "value",
+      "where": [
+       [
+        "test",
+        "==",
+        "a3"
+       ],
+       [
+        "grid",
+        "in",
+        [
+         "G_ref",
+         "G_h32",
+         "G_h16",
+         "G_r80"
+        ]
+       ],
+       [
+        "R0",
+        "in",
+        [
+         "24",
+         "30",
+         "36"
+        ]
+       ]
+      ]
+     }
+    },
+    {
+     "token": "1.1",
+     "kind": "upper",
+     "scale": 100,
+     "loc": {
+      "type": "csv_agg",
+      "file": "data/lab/b6c/verdict.csv",
+      "agg": "maxabs",
+      "col": "value",
+      "where": [
+       [
+        "test",
+        "==",
+        "b"
+       ],
+       [
+        "grid",
+        "in",
+        [
+         "G_ref",
+         "G_h32",
+         "G_h16",
+         "G_r80"
+        ]
+       ],
+       [
+        "R0",
+        "in",
+        [
+         "24",
+         "30",
+         "36"
+        ]
+       ]
+      ]
+     }
+    },
+    {
+     "token": "1.9",
+     "kind": "upper",
+     "scale": 100,
+     "loc": {
+      "type": "csv_agg",
+      "file": "data/lab/b6c/verdict.csv",
+      "agg": "maxabs",
+      "col": "value",
+      "where": [
+       [
+        "test",
+        "==",
+        "c"
+       ],
+       [
+        "grid",
+        "in",
+        [
+         "G_ref",
+         "G_h32",
+         "G_h16",
+         "G_r80"
+        ]
+       ],
+       [
+        "R0",
+        "in",
+        [
+         "24",
+         "30",
+         "36"
+        ]
+       ]
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "entry": "J1R-12",
+   "values": [
+    {
+     "token": "2.897162e-7",
+     "kind": "data",
+     "loc": {
+      "type": "regex",
+      "file": "benchmarks/j1/reviews/replication/codex-on-antigravity/replay.log",
+      "line": 13,
+      "pattern": "max_dE=([0-9.e+-]+)"
+     }
+    }
+   ]
+  },
+  {
+   "entry": "J1R-15",
+   "values": [
+    {
+     "token": "17",
+     "kind": "data",
+     "loc": {
+      "type": "regex",
+      "file": "benchmarks/j1/reviews/replication/codex-on-antigravity/audit.log",
+      "lines": [
+       8,
+       24
+      ],
+      "pattern": "^MATCH ",
+      "count": true
+     }
+    },
+    {
+     "token": "0",
+     "kind": "data",
+     "loc": {
+      "type": "regex",
+      "file": "benchmarks/j1/reviews/replication/codex-on-antigravity/audit.log",
+      "line": 25,
+      "pattern": "^exit=([0-9]+)$"
+     }
+    },
+    {
+     "token": "1",
+     "kind": "data",
+     "loc": {
+      "type": "regex",
+      "file": "benchmarks/j1/reviews/replication/codex-on-antigravity/rational.log",
+      "line": 2,
+      "pattern": "full_diffeo=([0-9]+)"
+     }
+    },
+    {
+     "token": "3",
+     "kind": "data",
+     "loc": {
+      "type": "regex",
+      "file": "benchmarks/j1/reviews/replication/codex-on-antigravity/rational.log",
+      "line": 2,
+      "pattern": "tdiff=([0-9]+)"
+     }
+    },
+    {
+     "token": "15",
+     "kind": "data",
+     "loc": {
+      "type": "regex",
+      "file": "benchmarks/j1/reviews/replication/codex-on-antigravity/rational.log",
+      "line": 2,
+      "pattern": "invariants=([0-9]+)"
+     }
+    },
+    {
+     "token": "3",
+     "kind": "data",
+     "loc": {
+      "type": "regex",
+      "file": "benchmarks/j1/reviews/replication/codex-on-antigravity/rational.log",
+      "line": 2,
+      "pattern": "scalar_charge=([0-9]+)"
+     }
+    }
+   ]
+  },
+  {
+   "entry": "J1R-16",
+   "values": [
+    {
+     "token": "2",
+     "kind": "data",
+     "loc": {
+      "type": "regex",
+      "file": "benchmarks/j1/reviews/replication/codex-on-antigravity/stage0.log",
+      "line": 12,
+      "pattern": "^exit=([0-9]+)$"
+     }
+    },
+    {
+     "token": "203",
+     "kind": "data",
+     "loc": {
+      "type": "regex",
+      "file": "benchmarks/j1/reviews/replication/codex-on-antigravity/stage0-retry.log",
+      "line": 4,
+      "pattern": "([0-9]+) manifest entries"
+     }
+    },
+    {
+     "token": "18",
+     "kind": "data",
+     "loc": {
+      "type": "regex",
+      "file": "benchmarks/j1/reviews/replication/codex-on-antigravity/stage0-retry.log",
+      "line": 4,
+      "pattern": "([0-9]+) committed CSVs"
+     }
+    }
+   ]
+  },
+  {
+   "entry": "C1A-33",
+   "values": [
+    {
+     "token": "0.6",
+     "kind": "data",
+     "loc": {
+      "type": "csv_agg",
+      "file": "data/lab/c1_virial/msigma_control.csv",
+      "agg": "max",
+      "col": "omega"
+     }
+    },
+    {
+     "token": "0.01",
+     "kind": "data",
+     "loc": {
+      "type": "csv_agg",
+      "file": "data/lab/c1_virial/msigma_control.csv",
+      "agg": "max",
+      "col": "h"
+     }
+    },
+    {
+     "token": "56",
+     "kind": "data",
+     "loc": {
+      "type": "csv_agg",
+      "file": "data/lab/c1_virial/msigma_control.csv",
+      "agg": "max",
+      "col": "R"
+     }
+    },
+    {
+     "token": "0.02",
+     "kind": "data",
+     "loc": {
+      "type": "csv",
+      "file": "data/lab/c1_virial/msigma_control.csv",
+      "where": [
+       [
+        "m_sigma",
+        "==",
+        "0.020"
+       ]
+      ],
+      "col": "m_sigma"
+     }
+    },
+    {
+     "token": "0.05",
+     "kind": "data",
+     "loc": {
+      "type": "csv",
+      "file": "data/lab/c1_virial/msigma_control.csv",
+      "where": [
+       [
+        "m_sigma",
+        "==",
+        "0.050"
+       ]
+      ],
+      "col": "m_sigma"
+     }
+    },
+    {
+     "token": "0.10",
+     "kind": "data",
+     "loc": {
+      "type": "csv",
+      "file": "data/lab/c1_virial/msigma_control.csv",
+      "where": [
+       [
+        "m_sigma",
+        "==",
+        "0.100"
+       ]
+      ],
+      "col": "m_sigma"
+     }
+    },
+    {
+     "token": "0.30",
+     "kind": "data",
+     "loc": {
+      "type": "csv",
+      "file": "data/lab/c1_virial/msigma_control.csv",
+      "where": [
+       [
+        "m_sigma",
+        "==",
+        "0.300"
+       ]
+      ],
+      "col": "m_sigma"
+     }
+    },
+    {
+     "token": "0.30",
+     "kind": "data",
+     "loc": {
+      "type": "csv_agg",
+      "file": "data/lab/c1_virial/msigma_control.csv",
+      "agg": "argmax",
+      "col": "diff",
+      "key": "m_sigma",
+      "where": [
+       [
+        "m_sigma",
+        "!=",
+        "0.000"
+       ]
+      ]
+     }
+    },
+    {
+     "token": "1.17e-11",
+     "kind": "data",
+     "loc": {
+      "type": "csv_agg",
+      "file": "data/lab/c1_virial/msigma_control.csv",
+      "agg": "maxabs",
+      "col": "diff",
+      "where": [
+       [
+        "m_sigma",
+        "!=",
+        "0.000"
+       ]
+      ]
+     }
+    },
+    {
+     "token": "0.677",
+     "kind": "data",
+     "loc": {
+      "type": "csv",
+      "file": "data/lab/c1_virial/msigma_control.csv",
+      "where": [
+       [
+        "m_sigma",
+        "==",
+        "0.020"
+       ]
+      ],
+      "col": "4pi_r2dsigma_at_R_over_E"
+     }
+    },
+    {
+     "token": "9.2e-7",
+     "kind": "data",
+     "loc": {
+      "type": "csv",
+      "file": "data/lab/c1_virial/msigma_control.csv",
+      "where": [
+       [
+        "m_sigma",
+        "==",
+        "0.300"
+       ]
+      ],
+      "col": "4pi_r2dsigma_at_R_over_E"
+     }
+    },
+    {
+     "token": "1e-11",
+     "kind": "quote",
+     "file": "research/track-c/C1-virial-identity/AUDIT.md",
+     "lines": [
+      806,
+      806
+     ],
+     "text": "confirmed to $10^{-11}$"
+    }
+   ]
+  },
+  {
+   "entry": "B6-23",
+   "values": [
+    {
+     "token": "0.15",
+     "kind": "quote",
+     "file": "research/track-b/B6-derived-vs-assumed/raw_outputs/e7_two_body.out.txt",
+     "lines": [
+      26,
+      26
+     ],
+     "text": "m_sigma = 0.15"
+    },
+    {
+     "token": "12",
+     "kind": "data",
+     "loc": {
+      "type": "regex",
+      "file": "research/track-b/B6-derived-vs-assumed/raw_outputs/e7_two_body.out.txt",
+      "line": 28,
+      "pattern": "^\\s+([0-9.]+)\\s+([+-][0-9.]+)\\s+([+-][0-9.]+)",
+      "group": 1
+     }
+    },
+    {
+     "token": "+1.856",
+     "kind": "data",
+     "loc": {
+      "type": "regex",
+      "file": "research/track-b/B6-derived-vs-assumed/raw_outputs/e7_two_body.out.txt",
+      "line": 28,
+      "pattern": "^\\s+([0-9.]+)\\s+([+-][0-9.]+)\\s+([+-][0-9.]+)",
+      "group": 2
+     }
+    },
+    {
+     "token": "16",
+     "kind": "data",
+     "loc": {
+      "type": "regex",
+      "file": "research/track-b/B6-derived-vs-assumed/raw_outputs/e7_two_body.out.txt",
+      "line": 29,
+      "pattern": "^\\s+([0-9.]+)\\s+([+-][0-9.]+)\\s+([+-][0-9.]+)",
+      "group": 1
+     }
+    },
+    {
+     "token": "+0.086",
+     "kind": "data",
+     "loc": {
+      "type": "regex",
+      "file": "research/track-b/B6-derived-vs-assumed/raw_outputs/e7_two_body.out.txt",
+      "line": 29,
+      "pattern": "^\\s+([0-9.]+)\\s+([+-][0-9.]+)\\s+([+-][0-9.]+)",
+      "group": 2
+     }
+    },
+    {
+     "token": "44",
+     "kind": "data",
+     "loc": {
+      "type": "regex",
+      "file": "research/track-b/B6-derived-vs-assumed/raw_outputs/e7_two_body.out.txt",
+      "line": 34,
+      "pattern": "^\\s+([0-9.]+)\\s+([+-][0-9.]+)\\s+([+-][0-9.]+)",
+      "group": 1
+     }
+    },
+    {
+     "token": "-0.0029",
+     "kind": "data",
+     "loc": {
+      "type": "regex",
+      "file": "research/track-b/B6-derived-vs-assumed/raw_outputs/e7_two_body.out.txt",
+      "line": 34,
+      "pattern": "^\\s+([0-9.]+)\\s+([+-][0-9.]+)\\s+([+-][0-9.]+)",
+      "group": 2
+     }
+    },
+    {
+     "token": "-1.1673",
+     "kind": "data",
+     "loc": {
+      "type": "regex",
+      "file": "research/track-b/B6-derived-vs-assumed/raw_outputs/e7_two_body.out.txt",
+      "line": 34,
+      "pattern": "^\\s+([0-9.]+)\\s+([+-][0-9.]+)\\s+([+-][0-9.]+)",
+      "group": 3
+     }
+    }
+   ]
+  }
+ ],
+ "assertions": [
+  {
+   "id": "B1-01a",
+   "entry": "B1-01",
+   "desc": "exactly 59 table-cell rows exist (within or not), so no table cell is out of tolerance",
+   "loc": {
+    "type": "expr",
+    "expr": "n == 59",
+    "vars": {
+     "n": {
+      "type": "csv_agg",
+      "file": "data/lab/b1/comparison.csv",
+      "agg": "count",
+      "where": [
+       [
+        "metric",
+        "in",
+        [
+         "backward_slope",
+         "charge",
+         "energy",
+         "energy_per_charge",
+         "f0",
+         "omega",
+         "rms",
+         "scalar_ratio",
+         "sigma",
+         "virial_ratio"
+        ]
+       ]
+      ]
+     }
+    }
+   }
+  },
+  {
+   "id": "B1-05a",
+   "entry": "B1-05",
+   "desc": "the t=40 and t=60 archived samples each exceed the 0.003% bound",
+   "loc": {
+    "type": "expr",
+    "expr": "((q0-a)/q0*100 > 0.003) and ((q0-b)/q0*100 > 0.003)",
+    "vars": {
+     "q0": {
+      "type": "regex",
+      "file": "data/lab/b1/original.txt",
+      "line": 35,
+      "pattern": "Q\\(r<20\\) = ([0-9.]+)"
+     },
+     "a": {
+      "type": "regex",
+      "file": "data/lab/b1/original.txt",
+      "line": 37,
+      "pattern": "Q\\(r<20\\) = ([0-9.]+)"
+     },
+     "b": {
+      "type": "regex",
+      "file": "data/lab/b1/original.txt",
+      "line": 38,
+      "pattern": "Q\\(r<20\\) = ([0-9.]+)"
+     }
+    }
+   }
+  },
+  {
+   "id": "B1-19a",
+   "entry": "B1-19",
+   "desc": "largest |endpoint charge change| over perturbed controls < 0.003% and smallest sampled maximum > 0.003%",
+   "loc": {
+    "type": "expr",
+    "expr": "(a < 0.003) and (b > 0.003)",
+    "vars": {
+     "a": {
+      "type": "csv_agg",
+      "file": "data/lab/b1/summary.csv",
+      "agg": "maxabs",
+      "col": "q_endpoint_pct",
+      "where": [
+       [
+        "case",
+        "!=",
+        "zero"
+       ]
+      ]
+     },
+     "b": {
+      "type": "csv_agg",
+      "file": "data/lab/b1/summary.csv",
+      "agg": "min",
+      "col": "q_max_abs_pct",
+      "where": [
+       [
+        "case",
+        "!=",
+        "zero"
+       ]
+      ]
+     }
+    }
+   }
+  },
+  {
+   "id": "B1-19b",
+   "entry": "B1-19",
+   "desc": "fixed boundary energy loss is below 1e-4 of the baseline loss",
+   "loc": {
+    "type": "expr",
+    "expr": "a < 1e-4*b",
+    "vars": {
+     "a": {
+      "type": "csv",
+      "file": "data/lab/b1/summary.csv",
+      "where": [
+       [
+        "case",
+        "==",
+        "fixed"
+       ]
+      ],
+      "col": "energy_loss"
+     },
+     "b": {
+      "type": "csv",
+      "file": "data/lab/b1/summary.csv",
+      "where": [
+       [
+        "case",
+        "==",
+        "baseline"
+       ]
+      ],
+      "col": "energy_loss"
+     }
+    }
+   }
+  },
+  {
+   "id": "B2-02a",
+   "entry": "B2-02",
+   "desc": "E/Q < 1 on every valid row of all five sweeps",
+   "loc": {
+    "type": "expr",
+    "expr": "max(a,b,c,d,e) < 1",
+    "vars": {
+     "a": {
+      "type": "csv_agg",
+      "file": "data/lab/b2_mfls_branch.csv",
+      "agg": "max",
+      "col": "E_over_Q",
+      "where": [
+       [
+        "valid",
+        "==",
+        "1"
+       ]
+      ]
+     },
+     "b": {
+      "type": "csv_agg",
+      "file": "data/lab/b2_refine.csv",
+      "agg": "max",
+      "col": "E_over_Q",
+      "where": [
+       [
+        "valid",
+        "==",
+        "1"
+       ]
+      ]
+     },
+     "c": {
+      "type": "csv_agg",
+      "file": "data/lab/b2_lowp.csv",
+      "agg": "max",
+      "col": "E_over_Q",
+      "where": [
+       [
+        "valid",
+        "==",
+        "1"
+       ]
+      ]
+     },
+     "d": {
+      "type": "csv_agg",
+      "file": "data/lab/b2_subnormal.csv",
+      "agg": "max",
+      "col": "E_over_Q",
+      "where": [
+       [
+        "valid",
+        "==",
+        "1"
+       ]
+      ]
+     },
+     "e": {
+      "type": "csv_agg",
+      "file": "data/lab/b2_prec.csv",
+      "agg": "max",
+      "col": "E_over_Q",
+      "where": [
+       [
+        "valid",
+        "==",
+        "1"
+       ]
+      ]
+     }
+    }
+   }
+  },
+  {
+   "id": "B2-02b",
+   "entry": "B2-02",
+   "desc": "E/Q > omega on every valid row of all five sweeps",
+   "loc": {
+    "type": "expr",
+    "expr": "min(a,b,c,d,e) > 0",
+    "vars": {
+     "a": {
+      "type": "csv_agg",
+      "file": "data/lab/b2_mfls_branch.csv",
+      "agg": "min",
+      "col_expr": "E_over_Q - omega",
+      "where": [
+       [
+        "valid",
+        "==",
+        "1"
+       ]
+      ]
+     },
+     "b": {
+      "type": "csv_agg",
+      "file": "data/lab/b2_refine.csv",
+      "agg": "min",
+      "col_expr": "E_over_Q - omega",
+      "where": [
+       [
+        "valid",
+        "==",
+        "1"
+       ]
+      ]
+     },
+     "c": {
+      "type": "csv_agg",
+      "file": "data/lab/b2_lowp.csv",
+      "agg": "min",
+      "col_expr": "E_over_Q - omega",
+      "where": [
+       [
+        "valid",
+        "==",
+        "1"
+       ]
+      ]
+     },
+     "d": {
+      "type": "csv_agg",
+      "file": "data/lab/b2_subnormal.csv",
+      "agg": "min",
+      "col_expr": "E_over_Q - omega",
+      "where": [
+       [
+        "valid",
+        "==",
+        "1"
+       ]
+      ]
+     },
+     "e": {
+      "type": "csv_agg",
+      "file": "data/lab/b2_prec.csv",
+      "agg": "min",
+      "col_expr": "E_over_Q - omega",
+      "where": [
+       [
+        "valid",
+        "==",
+        "1"
+       ]
+      ]
+     }
+    }
+   }
+  },
+  {
+   "id": "B2-03a",
+   "entry": "B2-03",
+   "desc": "no valid row in [0.22,0.95] (branch, refine, prec) has a smaller 1-E/Q than the exact-end value",
+   "loc": {
+    "type": "expr",
+    "expr": "min(a,b,c) >= 1-x-1e-15",
+    "vars": {
+     "a": {
+      "type": "csv_agg",
+      "file": "data/lab/b2_mfls_branch.csv",
+      "agg": "min",
+      "col_expr": "1 - E_over_Q",
+      "where": [
+       [
+        "valid",
+        "==",
+        "1"
+       ],
+       [
+        "omega",
+        ">=",
+        "0.22"
+       ],
+       [
+        "omega",
+        "<=",
+        "0.95"
+       ]
+      ]
+     },
+     "b": {
+      "type": "csv_agg",
+      "file": "data/lab/b2_refine.csv",
+      "agg": "min",
+      "col_expr": "1 - E_over_Q",
+      "where": [
+       [
+        "valid",
+        "==",
+        "1"
+       ],
+       [
+        "omega",
+        ">=",
+        "0.22"
+       ],
+       [
+        "omega",
+        "<=",
+        "0.95"
+       ]
+      ]
+     },
+     "c": {
+      "type": "csv_agg",
+      "file": "data/lab/b2_prec.csv",
+      "agg": "min",
+      "col_expr": "1 - E_over_Q",
+      "where": [
+       [
+        "valid",
+        "==",
+        "1"
+       ],
+       [
+        "omega",
+        ">=",
+        "0.22"
+       ],
+       [
+        "omega",
+        "<=",
+        "0.95"
+       ]
+      ]
+     },
+     "x": {
+      "type": "csv",
+      "file": "data/lab/b2_prec.csv",
+      "where": [
+       [
+        "tag",
+        "==",
+        "endpoint_0.95"
+       ],
+       [
+        "setting",
+        "==",
+        "base"
+       ]
+      ],
+      "col": "E_over_Q"
+     }
+    }
+   }
+  },
+  {
+   "id": "B2-04a",
+   "entry": "B2-04",
+   "desc": "computed dQ/domega < 0 on every valid row of all five sweeps",
+   "loc": {
+    "type": "expr",
+    "expr": "max(a,b,c,d,e) < 0",
+    "vars": {
+     "a": {
+      "type": "csv_agg",
+      "file": "data/lab/b2_mfls_branch.csv",
+      "agg": "max",
+      "col": "dQ_domega_local",
+      "where": [
+       [
+        "valid",
+        "==",
+        "1"
+       ]
+      ]
+     },
+     "b": {
+      "type": "csv_agg",
+      "file": "data/lab/b2_refine.csv",
+      "agg": "max",
+      "col": "dQ_domega_local",
+      "where": [
+       [
+        "valid",
+        "==",
+        "1"
+       ]
+      ]
+     },
+     "c": {
+      "type": "csv_agg",
+      "file": "data/lab/b2_lowp.csv",
+      "agg": "max",
+      "col": "dQ_domega_local",
+      "where": [
+       [
+        "valid",
+        "==",
+        "1"
+       ]
+      ]
+     },
+     "d": {
+      "type": "csv_agg",
+      "file": "data/lab/b2_subnormal.csv",
+      "agg": "max",
+      "col": "dQ_domega_local",
+      "where": [
+       [
+        "valid",
+        "==",
+        "1"
+       ]
+      ]
+     },
+     "e": {
+      "type": "csv_agg",
+      "file": "data/lab/b2_prec.csv",
+      "agg": "max",
+      "col": "dQ_domega",
+      "where": [
+       [
+        "valid",
+        "==",
+        "1"
+       ]
+      ]
+     }
+    }
+   }
+  },
+  {
+   "id": "B2-05a",
+   "entry": "B2-05",
+   "desc": "the loosely converged row is flagged invalid",
+   "loc": {
+    "type": "expr",
+    "expr": "v == 0",
+    "vars": {
+     "v": {
+      "type": "csv",
+      "file": "data/lab/b2_convergence.csv",
+      "where": [
+       [
+        "p",
+        "==",
+        "1.0000e-40"
+       ],
+       [
+        "setting",
+        "==",
+        "btol1e-6"
+       ]
+      ],
+      "col": "valid"
+     }
+    }
+   }
+  },
+  {
+   "id": "B2-13a",
+   "entry": "B2-13",
+   "desc": "omega strictly increases with sigma0 over the valid lowp rows (monotone continuation)",
+   "loc": {
+    "type": "csv_agg",
+    "file": "data/lab/b2_lowp.csv",
+    "agg": "strictly_increasing",
+    "sort": "sigma0",
+    "col_expr": "omega",
+    "where": [
+     [
+      "valid",
+      "==",
+      "1"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "B2-15a",
+   "entry": "B2-15",
+   "desc": "|sqrt(2) C/sqrt(Q) - 1| strictly increases with omega (i.e. shrinks as omega decreases) over the valid lowp rows",
+   "loc": {
+    "type": "csv_agg",
+    "file": "data/lab/b2_lowp.csv",
+    "agg": "strictly_increasing",
+    "sort": "omega",
+    "col_expr": "abs(sqrt(2)*C_sigma/sqrt(Q) - 1)",
+    "where": [
+     [
+      "valid",
+      "==",
+      "1"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "C1A-05a",
+   "entry": "C1A-05",
+   "desc": "every b5 row has |V1| > 1e-3 while |dev| < 1e-15 (ratio blind, residual not)",
+   "loc": {
+    "type": "expr",
+    "expr": "(a > 1e-3) and (b < 1e-15)",
+    "vars": {
+     "a": {
+      "type": "csv_agg",
+      "file": "data/lab/c1_virial/nonsolution_controls.csv",
+      "agg": "minabs",
+      "col": "V1",
+      "where": [
+       [
+        "control",
+        "startswith",
+        "b5"
+       ]
+      ]
+     },
+     "b": {
+      "type": "csv_agg",
+      "file": "data/lab/c1_virial/nonsolution_controls.csv",
+      "agg": "maxabs",
+      "col": "dev",
+      "where": [
+       [
+        "control",
+        "startswith",
+        "b5"
+       ]
+      ]
+     }
+    }
+   }
+  },
+  {
+   "id": "C1A-10a",
+   "entry": "C1A-10",
+   "desc": "at omega=0.45 the 3R/4 flux and the Gauss source integral are within 3e-12 relative of C_flux",
+   "loc": {
+    "type": "expr",
+    "expr": "(abs(q/c-1) <= 3e-12) and (abs(s/c-1) <= 3e-12)",
+    "vars": {
+     "c": {
+      "type": "csv",
+      "file": "data/lab/c1_virial/family.csv",
+      "where": [
+       [
+        "omega",
+        "==",
+        "0.450000"
+       ]
+      ],
+      "col": "C_flux"
+     },
+     "q": {
+      "type": "csv",
+      "file": "data/lab/c1_virial/family.csv",
+      "where": [
+       [
+        "omega",
+        "==",
+        "0.450000"
+       ]
+      ],
+      "col": "C_flux_3q"
+     },
+     "s": {
+      "type": "csv",
+      "file": "data/lab/c1_virial/family.csv",
+      "where": [
+       [
+        "omega",
+        "==",
+        "0.450000"
+       ]
+      ],
+      "col": "C_src"
+     }
+    }
+   }
+  },
+  {
+   "id": "B6C-02a",
+   "entry": "B6C-02",
+   "desc": "every a3 row passes and the G_r52/R0=36 row is the a3 maximum",
+   "loc": {
+    "type": "expr",
+    "expr": "(n == 0) and (m == v)",
+    "vars": {
+     "n": {
+      "type": "csv_agg",
+      "file": "data/lab/b6c/verdict.csv",
+      "agg": "count",
+      "where": [
+       [
+        "test",
+        "==",
+        "a3"
+       ],
+       [
+        "pass_",
+        "!=",
+        "True"
+       ]
+      ]
+     },
+     "m": {
+      "type": "csv_agg",
+      "file": "data/lab/b6c/verdict.csv",
+      "agg": "maxabs",
+      "col": "value",
+      "where": [
+       [
+        "test",
+        "==",
+        "a3"
+       ]
+      ]
+     },
+     "v": {
+      "type": "csv",
+      "file": "data/lab/b6c/verdict.csv",
+      "where": [
+       [
+        "test",
+        "==",
+        "a3"
+       ],
+       [
+        "grid",
+        "==",
+        "G_r52"
+       ],
+       [
+        "R0",
+        "==",
+        "36"
+       ]
+      ],
+      "col": "value"
+     }
+    }
+   }
+  },
+  {
+   "id": "B6C-05a",
+   "entry": "B6C-05",
+   "desc": "all two-body configs hit the cap: 133 rows, max iterations 5000, none converged",
+   "loc": {
+    "type": "expr",
+    "expr": "(n == 133) and (mx == 5000) and (nc == 0)",
+    "vars": {
+     "n": {
+      "type": "csv_agg",
+      "file": "data/lab/b6c/configs.csv",
+      "agg": "count"
+     },
+     "mx": {
+      "type": "csv_agg",
+      "file": "data/lab/b6c/configs.csv",
+      "agg": "max",
+      "col": "solver_iters"
+     },
+     "nc": {
+      "type": "csv_agg",
+      "file": "data/lab/b6c/configs.csv",
+      "agg": "count",
+      "where": [
+       [
+        "solver_conv",
+        "!=",
+        "0"
+       ]
+      ]
+     }
+    }
+   }
+  },
+  {
+   "id": "J1R-12a",
+   "entry": "J1R-12",
+   "desc": "replay.log line 14 carries the unconditional guard message",
+   "loc": {
+    "type": "regex",
+    "file": "benchmarks/j1/reviews/replication/codex-on-antigravity/replay.log",
+    "line": 14,
+    "pattern": "All hard Stage 0 FROZEN v0\\.2 guards PASSED",
+    "count": true
+   }
+  },
+  {
+   "id": "B6C-03a",
+   "entry": "B6C-03",
+   "desc": "the scored grids in verdict.csv are exactly six (G_z100 absent)",
+   "loc": {
+    "type": "expr",
+    "expr": "(n == 18) and (z == 0)",
+    "vars": {
+     "n": {
+      "type": "csv_agg",
+      "file": "data/lab/b6c/verdict.csv",
+      "agg": "count",
+      "where": [
+       [
+        "test",
+        "==",
+        "b"
+       ]
+      ]
+     },
+     "z": {
+      "type": "csv_agg",
+      "file": "data/lab/b6c/verdict.csv",
+      "agg": "count",
+      "where": [
+       [
+        "grid",
+        "==",
+        "G_z100"
+       ]
+      ]
+     }
+    }
+   }
+  },
+  {
+   "id": "B6C-01a",
+   "entry": "B6C-01",
+   "desc": "original, parameterized-copy and B6-archived two-body outputs have identical SHA-256, equal to the hash recorded in hashes.txt:8",
+   "loc": {
+    "type": "sha256_equal",
+    "files": [
+     "data/lab/b6c/raw/guard_original.txt",
+     "data/lab/b6c/raw/guard_param_full.txt",
+     "research/track-b/B6-derived-vs-assumed/raw_outputs/e7_two_body.out.txt"
+    ],
+    "record": {
+     "file": "data/lab/b6c/raw/hashes.txt",
+     "line": 8
+    }
+   }
+  },
+  {
+   "id": "B6C-04a",
+   "entry": "B6C-04",
+   "desc": "the test-(c) threshold T equals 0.02 at R0 = 24, 30, 36",
+   "loc": {
+    "type": "expr",
+    "expr": "a == 0.02 and b == 0.02 and c == 0.02",
+    "vars": {
+     "a": {
+      "type": "regex",
+      "file": "data/lab/b6c/analyze_stdout.txt",
+      "line": 47,
+      "pattern": "^\\s+\\d+\\s+\\S+\\s+\\S+\\s+\\S+\\s+(\\S+)\\s*$"
+     },
+     "b": {
+      "type": "regex",
+      "file": "data/lab/b6c/analyze_stdout.txt",
+      "line": 48,
+      "pattern": "^\\s+\\d+\\s+\\S+\\s+\\S+\\s+\\S+\\s+(\\S+)\\s*$"
+     },
+     "c": {
+      "type": "regex",
+      "file": "data/lab/b6c/analyze_stdout.txt",
+      "line": 49,
+      "pattern": "^\\s+\\d+\\s+\\S+\\s+\\S+\\s+\\S+\\s+(\\S+)\\s*$"
+     }
+    }
+   }
+  },
+  {
+   "id": "B6C-06a",
+   "entry": "B6C-06",
+   "desc": "p_observed is NA for E_int_Q, D1_Q, D1_Q_over_Fcorr, F_corr at all four R0 (16 of 16 rows)",
+   "loc": {
+    "type": "expr",
+    "expr": "n == 16 and k == 16",
+    "vars": {
+     "n": {
+      "type": "csv_agg",
+      "file": "data/lab/b6c/convergence_h.csv",
+      "agg": "count",
+      "where": [
+       [
+        "quantity",
+        "in",
+        [
+         "E_int_Q",
+         "D1_Q",
+         "D1_Q_over_Fcorr",
+         "F_corr"
+        ]
+       ],
+       [
+        "p_observed",
+        "==",
+        "NA"
+       ]
+      ]
+     },
+     "k": {
+      "type": "csv_agg",
+      "file": "data/lab/b6c/convergence_h.csv",
+      "agg": "count",
+      "where": [
+       [
+        "quantity",
+        "in",
+        [
+         "E_int_Q",
+         "D1_Q",
+         "D1_Q_over_Fcorr",
+         "F_corr"
+        ]
+       ]
+      ]
+     }
+    }
+   }
+  },
+  {
+   "id": "B6C-10a",
+   "entry": "B6C-10",
+   "desc": "six scored grids at R0 = 24 in test (c), all with a positive offset",
+   "loc": {
+    "type": "expr",
+    "expr": "n == 6 and lo > 0",
+    "vars": {
+     "n": {
+      "type": "csv_agg",
+      "file": "data/lab/b6c/verdict.csv",
+      "agg": "count",
+      "where": [
+       [
+        "test",
+        "==",
+        "c"
+       ],
+       [
+        "R0",
+        "==",
+        "24"
+       ]
+      ]
+     },
+     "lo": {
+      "type": "csv_agg",
+      "file": "data/lab/b6c/verdict.csv",
+      "agg": "min",
+      "col": "value",
+      "where": [
+       [
+        "test",
+        "==",
+        "c"
+       ],
+       [
+        "R0",
+        "==",
+        "24"
+       ]
+      ]
+     }
+    }
+   }
+  },
+  {
+   "id": "B6C-12a",
+   "entry": "B6C-12",
+   "desc": "the grids with Lrho>=64 and Lz=80 in configs.csv are exactly G_ref, G_h32, G_h16, G_r80",
+   "loc": {
+    "type": "expr",
+    "expr": "x == 0 and y == 0 and z == 0 and w > 0",
+    "vars": {
+     "x": {
+      "type": "csv_agg",
+      "file": "data/lab/b6c/configs.csv",
+      "agg": "count",
+      "where": [
+       [
+        "Lrho",
+        ">=",
+        "64"
+       ],
+       [
+        "Lz",
+        "==",
+        "80"
+       ],
+       [
+        "grid",
+        "notin",
+        [
+         "G_ref",
+         "G_h32",
+         "G_h16",
+         "G_r80"
+        ]
+       ]
+      ]
+     },
+     "y": {
+      "type": "csv_agg",
+      "file": "data/lab/b6c/configs.csv",
+      "agg": "count",
+      "where": [
+       [
+        "grid",
+        "in",
+        [
+         "G_ref",
+         "G_h32",
+         "G_h16",
+         "G_r80"
+        ]
+       ],
+       [
+        "Lrho",
+        "<",
+        "64"
+       ]
+      ]
+     },
+     "z": {
+      "type": "csv_agg",
+      "file": "data/lab/b6c/configs.csv",
+      "agg": "count",
+      "where": [
+       [
+        "grid",
+        "in",
+        [
+         "G_ref",
+         "G_h32",
+         "G_h16",
+         "G_r80"
+        ]
+       ],
+       [
+        "Lz",
+        "!=",
+        "80"
+       ]
+      ]
+     },
+     "w": {
+      "type": "csv_agg",
+      "file": "data/lab/b6c/configs.csv",
+      "agg": "count",
+      "where": [
+       [
+        "grid",
+        "in",
+        [
+         "G_ref",
+         "G_h32",
+         "G_h16",
+         "G_r80"
+        ]
+       ]
+      ]
+     }
+    }
+   }
+  },
+  {
+   "id": "B6C-12b",
+   "entry": "B6C-12",
+   "desc": "test (c) fails exactly at G_r52 and G_z60, R0 = 36, and nowhere else among scored points",
+   "loc": {
+    "type": "expr",
+    "expr": "n == 2 and a == 1 and b == 1",
+    "vars": {
+     "n": {
+      "type": "csv_agg",
+      "file": "data/lab/b6c/verdict.csv",
+      "agg": "count",
+      "where": [
+       [
+        "test",
+        "==",
+        "c"
+       ],
+       [
+        "pass_",
+        "==",
+        "False"
+       ]
+      ]
+     },
+     "a": {
+      "type": "csv_agg",
+      "file": "data/lab/b6c/verdict.csv",
+      "agg": "count",
+      "where": [
+       [
+        "test",
+        "==",
+        "c"
+       ],
+       [
+        "pass_",
+        "==",
+        "False"
+       ],
+       [
+        "grid",
+        "==",
+        "G_r52"
+       ],
+       [
+        "R0",
+        "==",
+        "36"
+       ]
+      ]
+     },
+     "b": {
+      "type": "csv_agg",
+      "file": "data/lab/b6c/verdict.csv",
+      "agg": "count",
+      "where": [
+       [
+        "test",
+        "==",
+        "c"
+       ],
+       [
+        "pass_",
+        "==",
+        "False"
+       ],
+       [
+        "grid",
+        "==",
+        "G_z60"
+       ],
+       [
+        "R0",
+        "==",
+        "36"
+       ]
+      ]
+     }
+    }
+   }
+  },
+  {
+   "id": "C1A-10a",
+   "entry": "C1A-10",
+   "desc": "all omega >= 0.45 rows of family.csv are at h = 0.01 (finest grid)",
+   "loc": {
+    "type": "expr",
+    "expr": "n == 4 and k == 4",
+    "vars": {
+     "n": {
+      "type": "csv_agg",
+      "file": "data/lab/c1_virial/family.csv",
+      "agg": "count",
+      "where": [
+       [
+        "omega",
+        ">=",
+        "0.45"
+       ]
+      ]
+     },
+     "k": {
+      "type": "csv_agg",
+      "file": "data/lab/c1_virial/family.csv",
+      "agg": "count",
+      "where": [
+       [
+        "omega",
+        ">=",
+        "0.45"
+       ],
+       [
+        "h",
+        "==",
+        "0.01000"
+       ]
+      ]
+     }
+    }
+   }
+  }
+ ]
+}

@@ -1,0 +1,8 @@
+python3 benchmarks/j2/generate_fixtures.py --verify
+VERIFIED OK (optimize=0): 203 manifest entries & 18 committed CSVs match bit-for-bit (manifest sha256=41af16aaa90385c2ad54ca83ca0bdcd435616e1223dd08acd96f304ac0a29991)
+python3 -O benchmarks/j2/generate_fixtures.py --verify
+VERIFIED OK (optimize=1): 203 manifest entries & 18 committed CSVs match bit-for-bit (manifest sha256=41af16aaa90385c2ad54ca83ca0bdcd435616e1223dd08acd96f304ac0a29991)
+python3 benchmarks/j2/generate_fixtures.py --self-test-corrupt
+NEGATIVE CONTROL PASS (optimize=0): corrupted copy rejected -> paired_N0200_rep000.csv: SHA-256 9560b2134af8a9819a4a5aad28005953d6865dfb3b36398c726e29ce618585b3 != 98c0f63c5ded9ec7824f536db68aa50d6fb3acfdef4122ed4f953f40676bbd42
+python3 -O benchmarks/j2/generate_fixtures.py --self-test-corrupt
+NEGATIVE CONTROL PASS (optimize=1): corrupted copy rejected -> paired_N0200_rep000.csv: SHA-256 9560b2134af8a9819a4a5aad28005953d6865dfb3b36398c726e29ce618585b3 != 98c0f63c5ded9ec7824f536db68aa50d6fb3acfdef4122ed4f953f40676bbd42

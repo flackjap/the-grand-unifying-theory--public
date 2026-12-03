@@ -1,0 +1,44 @@
+g++ -O3 -std=c++17 -Wall -Wextra -Wno-unused-variable -Wno-unused-but-set-variable -Wno-unused-parameter sim/replay_f1_h1_i1_fixed_tqli.cpp -o sim/replay_f1_h1_i1_fixed_tqli
+./sim/replay_f1_h1_i1_fixed_tqli --check --no-write
+=== [1/3] Replaying Phase F1 (seed 2026112201ULL, N_big=500, N_ens=10) ===
+  F1: c_eff old=4.201100 vs fixed=4.201100 | p_raw old=1.849188 vs fixed=1.849188 | boost_diff old=0.00e+00 vs fixed=0.00e+00 | max|dS|=0.000e+00
+  F1 solver stats OLD: calls=434, r0_breaks=0, r0_false_skips=0, iter>80=0, max_res=4.068e-15, max_ortho=4.657e-15
+  F1 solver stats FIX: calls=434, r0_breaks=0, max_iter=9, max_res=4.068e-15, max_ortho=4.657e-15
+
+=== [2/3] Replaying Phase H1 (seed 2026112208ULL, H1-3: 7 spacetimes, N=360, N_sub=162, M=48) ===
+  H1: dS_SY/d(RV) old=+0.015860 vs fixed=+0.015860 | dS_raw/d(RV) old=-0.105718 vs fixed=-0.105718 | max|dS|=0.000e+00
+  H1 solver stats OLD: calls=2352, r0_breaks=0, r0_false_skips=0, iter>80=0, max_res=3.628e-15, max_ortho=4.143e-15
+  H1 solver stats FIX: calls=2352, r0_breaks=0, max_iter=9, max_res=3.628e-15, max_ortho=4.143e-15
+
+=== [3/3] Replaying Phase I1 (seed 2026112209ULL: I1-1, I1-2A isolation, I1-2B) ===
+  I1-1 m=0.0 | dS_SY(dS-AdS) old=+0.107677 vs fix=+0.107677 | dS_raw old=+0.813944 vs fix=+0.813944
+  I1-1 m=2.5 | dS_SY(dS-AdS) old=+0.058959 vs fix=+0.058959 | dS_raw old=+0.440533 vs fix=+0.440533
+  I1-1 m=5.0 | dS_SY(dS-AdS) old=+0.064626 vs fix=+0.064626 | dS_raw old=+0.124326 vs fix=+0.124326
+  I1-2A gap=0.01 | I_raw old=0.26882 fix=0.26882 | ArmA(old+mis)=+0.17947(neg=7) | ArmB(fix+mis)=+0.17947(neg=7) | ArmC1(fix+matAvg)=+0.17169(neg=0) | ArmC2(fix+matGeo)=+0.17408(neg=0)
+  I1-2A gap=0.05 | I_raw old=0.19360 fix=0.19360 | ArmA(old+mis)=-0.00554(neg=6) | ArmB(fix+mis)=-0.00554(neg=6) | ArmC1(fix+matAvg)=+0.11534(neg=0) | ArmC2(fix+matGeo)=+0.11618(neg=0)
+  I1-2A gap=0.12 | I_raw old=0.12784 fix=0.12784 | ArmA(old+mis)=+0.05137(neg=6) | ArmB(fix+mis)=+0.05273(neg=6) | ArmC1(fix+matAvg)=+0.06244(neg=0) | ArmC2(fix+matGeo)=+0.06355(neg=0)
+  I1-2A gap=0.24 | I_raw old=0.09509 fix=0.09509 | ArmA(old+mis)=+0.08412(neg=4) | ArmB(fix+mis)=+0.08412(neg=4) | ArmC1(fix+matAvg)=+0.03737(neg=0) | ArmC2(fix+matGeo)=+0.03729(neg=0)
+  I1-2B AdS_2 (H=1.40) | I_raw(m=0) old=0.17832 fix=0.17832 | I_raw(m=3) old=0.15831 fix=0.15831
+  I1-2B Flat M_2 (H=0) | I_raw(m=0) old=0.18225 fix=0.18225 | I_raw(m=3) old=0.15470 fix=0.15470
+  I1-2B dS_2  (H=1.40) | I_raw(m=0) old=0.20387 fix=0.20387 | I_raw(m=3) old=0.16905 fix=0.16905
+  I1 solver stats OLD: calls=5120, r0_breaks=0, r0_false_skips=4, iter>80=0, max_res=7.176e-01, max_ortho=3.476e-15
+  I1 solver stats FIX: calls=7424, r0_breaks=0, max_iter=13, max_res=3.815e-15, max_ortho=3.476e-15
+REPLAY REGRESSION CHECKS: 82 passed, 0 failed
+./sim/replay_f1_h1_i1_fixed_tqli --self-test-boundaries
+[Boundary Self-Test] Verifying discriminating single-field display-boundary controls...
+  [PASS] Known-good baseline passes 82/82 -> 82 passed, 0 failed (expected 0)
+  [PASS] Sub-rounding perturbation preserving "4.201" passes 82/82 -> 82 passed, 0 failed (expected 0)
+  [PASS] Mutate ONLY f1_c_old (%.3f: "4.202" != "4.201") -> 81 passed, 1 failed (expected 1)
+  [PASS] Mutate ONLY h1_ssy_old[0] (%.4f: "2.2056" != "2.2055") -> 81 passed, 1 failed (expected 1)
+  [PASS] Mutate ONLY h1_slope_sy_old (%+.4f: "+0.0160" != "+0.0159") -> 81 passed, 1 failed (expected 1)
+  [PASS] Mutate ONLY f1_rest_old (%.10f last-digit shift) -> 81 passed, 1 failed (expected 1)
+  [PASS] Mutate ONLY f1_boost_diff_old (%.2e: "1.00e-12" != "0.00e+00") -> 81 passed, 1 failed (expected 1)
+  [PASS] Mutate ONLY i1_2a_armA[0] (%.4f: "0.1796" != "0.1795") -> 81 passed, 1 failed (expected 1)
+  [PASS] Mutate I1-2A gap=0.05 ArmA=ArmB (%.4f: "-0.0056" != "-0.0055") -> 80 passed, 2 failed (expected 2)
+  [PASS] Mutate ONLY i1_2a_negC1_total (0 -> 1 invariant) -> 81 passed, 1 failed (expected 1)
+  [PASS] Mutate ONLY f1_sraw_old[0] to NaN -> 81 passed, 1 failed (expected 1)
+BOUNDARY SELF-TEST SUMMARY: 11/11 discriminating controls passed
+[Negative Control] Starting from verified 82/82 passing baseline and mutating ONLY f1_c_old (4.201 -> 4.202)...
+  [FAIL] Orig F1 c_eff | formatted="4.202" expected="4.201" (raw=4.2015500000000001)
+REPLAY REGRESSION CHECKS: 81 passed, 1 failed
+[PASS] --self-test-fail exited with status 1 on single-field boundary corruption (1/82 failed) as required.
