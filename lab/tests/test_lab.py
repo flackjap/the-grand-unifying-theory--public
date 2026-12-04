@@ -23,7 +23,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
 import unittest.mock  # noqa: E402
 
-from gutlab import advisor, decisions, integrate, paths, report, workspace  # noqa: E402
+from gutlab import advisor, cli, decisions, disclosure, integrate, paths, records, report, workspace  # noqa: E402
 from gutlab.policy import PolicyError  # noqa: E402
 from gutlab.loop import Lab  # noqa: E402
 from gutlab.policy import load  # noqa: E402
@@ -850,6 +850,198 @@ class AdvisorTests(unittest.TestCase):
         self.st.end_run(rid, "COMPLETED", "")
         sci = report.deterministic_scientific(self.st, self.day)
         self.assertIn("deterministic fallback", sci)
+
+
+class HandoverDisclosureTests(unittest.TestCase):
+    """Owner authorization 2026-12-03: fail-closed advisor handover, review records (OD-003) and the
+    task scratch area (OD-002)."""
+
+    def setUp(self):
+        self.lab = fresh_lab()
+        (paths.LAB_HOME / "decisions.json").unlink(missing_ok=True)
+        self.pol = test_policy()
+        self.cfg = {"advisor": {}}
+        self.st = self.lab.state
+        self.day = advisor.local_day(self.cfg)
+        self.rid = f"run-hd-{time.time_ns()}"
+        self.st.start_run(self.rid, self.day, False, "x")
+        self.st.end_run(self.rid, "COMPLETED", "")
+
+    def _task(self, files: dict, title="T", result=None, review=None):
+        sha = ext_commit(files, "lab task")
+        tid = f"thd-{time.time_ns() % 10**9}"
+        patch = "".join(f"diff --git a/{p} b/{p}\n" for p in files)
+        (paths.WORKSPACES / tid).mkdir(parents=True, exist_ok=True)
+        (paths.WORKSPACES / tid / "patch.diff").write_text(patch)
+        self.st.upsert_task(tid, run_id=self.rid, track="B", title=title, status="DONE", step="DONE",
+                            spec={}, author="claude", reviewer="codex", context_set="public-main",
+                            commit_sha=sha, patch_sha="p" * 64, result=result or {"summary": "s"},
+                            review=review or {"verdict": "accept", "summary": "ok", "findings": [],
+                                              "_reviewer": "codex", "_independence": "cross-provider"})
+        return tid, sha
+
+    def _manifest(self):
+        return json.loads(origin_show("main:docs/research/daily-reports/LATEST.json"))
+
+    # -- the filter itself ---------------------------------------------------
+    def test_self_test_passes_and_missing_allowlist_fails_closed(self):
+        rules = disclosure.rules_from(self.pol)
+        self.assertIsNotNone(rules)
+        self.assertEqual(disclosure.self_test(rules), [])
+        p = test_policy()
+        del p.data["disclosure"]
+        self.assertIsNone(disclosure.rules_from(p))
+        ok, why = advisor.handoff_certifiable(p)
+        self.assertFalse(ok)
+        with self.assertRaises(RuntimeError):  # READY is refused outright
+            advisor.publish(p, self.cfg, self.st, self.day, "# r\n", "lab-noallow", "READY", "#\n", "{}\n")
+
+    def test_reference_extraction(self):
+        refs = disclosure.references("See `sim/lab/b1/run.py`, ./data/lab/x/ and https://arxiv.org/abs/1805.11929.")
+        self.assertEqual(refs, ["sim/lab/b1/run.py", "data/lab/x"])
+
+    # -- evidence --------------------------------------------------------------
+    def test_mixed_scope_indirect_and_unlisted_evidence_withheld(self):
+        tid, _ = self._task({
+            "research/hd/clean.md": "A clean result. Inputs in research/hd/inputs/.\n",
+            "research/hd/inputs/a.csv": "x,y\n1,2\n",
+            "research/hd/mixed.log": "make verify: 30 passed\nVERIFIED OK for the frozen J2 fixtures\n",
+            "research/hd/points.md": "Full log: research/hd/mixed.log\n",
+            "research/hd/points2.md": "See research/hd/points.md\n",
+            "research/hd/dir.md": "Everything is in research/hd/\n",
+            "research/hd/never.md": "Compare benchmarks/j2/fixtures/x.csv\n",
+            "lab/notes.md": "not allowlisted\n",
+        })
+        man = advisor.publish(self.pol, self.cfg, self.st, self.day, "# r\n", "lab-hd-ev", "READY", "#\n", "{}\n")
+        listed = {e["path"] for e in man["evidence"]}
+        self.assertEqual(listed, {"research/hd/clean.md", "research/hd/inputs/a.csv"})
+        # mixed, points, points2, dir and never are withheld; lab/notes.md is not a writable path, so it is
+        # never even a candidate
+        self.assertEqual(man["disclosure"]["evidence_withheld"], 5)
+        text = origin_show("main:docs/research/daily-reports/LATEST.json")
+        for p in ("mixed.log", "points.md", "never.md", "lab/notes.md"):
+            self.assertNotIn(p, text)   # withheld artifacts are counted, never named
+        self.assertEqual(man["disclosure"]["self_test"], "passed")
+
+    def test_reference_exempt_governance_text(self):
+        ext_commit({"docs/standards/STD.md": "Benchmarks J1 and J2 are scoped elsewhere.\n"}, "std")
+        self._task({"research/hd2/a.md": "Classified per docs/standards/STD.md\n"})
+        man = advisor.publish(self.pol, self.cfg, self.st, self.day, "# r\n", "lab-hd-ex", "READY", "#\n", "{}\n")
+        self.assertIn("research/hd2/a.md", {e["path"] for e in man["evidence"]})
+        p = test_policy()
+        p.data["disclosure"]["reference_exempt"] = []
+        man = advisor.publish(p, self.cfg, self.st, self.day, "# r\n", "lab-hd-ex2", "READY", "#\n", "{}\n")
+        self.assertNotIn("research/hd2/a.md", {e["path"] for e in man["evidence"]})
+
+    # -- report and deterministic fallback -------------------------------------
+    def test_report_with_indirect_restricted_reference_is_not_ready(self):
+        self._task({"research/hd3/mixed.log": "J2 stage0 verified\n"})
+        with self.assertRaises(RuntimeError):
+            advisor.publish(self.pol, self.cfg, self.st, self.day, "# r\nsee research/hd3/mixed.log\n",
+                            "lab-hd-rep", "READY", "#\n", "{}\n")
+        man = cli.publish_day(self.pol, self.cfg, self.st, self.day,
+                              "## Scientific summary\nsee research/hd3/mixed.log\n", True, "lab-hd-rep2")
+        self.assertEqual(man["narrative"], "deterministic")   # narrative failed; fallback used
+        body = origin_show(f"main:{man['report_path']}")
+        self.assertNotIn("research/hd3/mixed.log", body)
+
+    def test_deterministic_fallback_is_complete_and_screened_per_section(self):
+        long = "Conclusion: " + "the bound holds only at the endpoint. " * 150 + "FINAL CAVEAT: box-dependent."
+        self._task({"research/hd4/a.md": "ok\n"}, title="Clean task",
+                   result={"summary": long, "claims": [{"statement": "E/Q<1", "kind": "NUMERICAL_OBSERVATION",
+                                                         "evidence": "cmd", "scope": "sampled points only",
+                                                         "confidence": "high"}],
+                           "negative_results": ["TEST 2 bound fails at max excursion"],
+                           "open_questions": ["stability not established"]},
+                   review={"verdict": "accept", "summary": "fine", "_reviewer": "codex",
+                           "_independence": "cross-provider",
+                           "findings": [{"id": "R1", "severity": "minor", "target": "t", "finding": "state scope",
+                                         "evidence": "e", "confidence": "high", "requested_action": "add caveat"}]})
+        self._task({"research/hd5/a.md": "ok\n"}, title="Leaky task", result={"summary": "mentions J2 results"})
+        screen = advisor.disclosure_screen(self.pol)
+        text, withheld = report.deterministic_sections(self.st, self.day, screen)
+        self.assertEqual(withheld, 1)
+        self.assertGreater(len(long), 3000)
+        for needle in (long, "sampled points only", "TEST 2 bound fails", "stability not established",
+                       "add caveat", "FINAL CAVEAT"):
+            self.assertIn(needle, text)
+        self.assertNotIn("J2", text)
+        self.assertNotIn("Leaky task", text)
+        man = cli.publish_day(self.pol, self.cfg, self.st, self.day, "", False, "lab-hd-fb")
+        self.assertEqual(man["status"], "INCOMPLETE")          # conclusions are missing: not READY
+        self.assertFalse(man["ready_for_review"])
+        self.assertEqual(man["disclosure"]["report_sections_withheld"], 1)
+
+    def test_uncertifiable_handoff_publishes_incomplete_with_no_evidence(self):
+        self._task({"research/hd6/a.md": "ok\n"})
+        p = test_policy()
+        del p.data["disclosure"]
+        man = cli.publish_day(p, self.cfg, self.st, self.day, "## Scientific summary\nok\n", True, "lab-hd-nc")
+        self.assertEqual(man["status"], "INCOMPLETE")
+        self.assertEqual(man["evidence"], [])
+
+    # -- review records (OD-003) -----------------------------------------------
+    def _review_invocation(self, tid, rev, review, provider="codex"):
+        ld = TMP / f"inv-{tid}-{rev}-{time.time_ns()}"
+        ld.mkdir()
+        (ld / "outcome.json").write_text(json.dumps({"structured": review, "model": "m1", "session_id": "s1"}))
+        (ld / "cmd.json").write_text(json.dumps({"cwd": str(paths.WORKSPACES / tid / f"review-r{rev}-abc123")}))
+        (paths.WORKSPACES / tid / f"patch-check-r{rev}.json").write_text(json.dumps({"sha": f"{rev}" * 64}))
+        iid = self.st.start_invocation(self.rid, tid, "reviewer", provider, "m1", str(ld))
+        self.st.set_invocation(iid, status="OK", session_id="s1", ended=time.time())
+        return iid
+
+    def test_review_records_verbatim_append_only_attested_and_authorized(self):
+        tid, sha = self._task({"research/hd7/a.md": "ok\n"})
+        self.st.upsert_task(tid, patch_sha="1" * 64, pr_url="https://example.invalid/pr/1")
+        rv0 = {"verdict": "revise", "summary": "needs work", "findings": []}
+        rv1 = {"verdict": "accept", "summary": "fixed; reran research/hd7/a.md", "findings": []}
+        self._review_invocation(tid, 0, rv0)
+        i1 = self._review_invocation(tid, 1, rv1)
+        p = test_policy()
+        p.data["authority"]["publish_review_records"] = False
+        with self.assertRaises(PolicyError):
+            advisor.publish_review_records(p, self.st)
+        done, att = advisor.publish_review_records(self.pol, self.st, [tid])
+        self.assertEqual(len(done), 2)
+        self.assertEqual(att, [])
+        rec = json.loads(origin_show(f"main:docs/research/review-records/{tid}/r1-codex-inv{i1}.json"))
+        self.assertEqual(rec["review"], rv1)                 # verbatim
+        self.assertTrue(rec["integrated_revision"])
+        self.assertEqual(rec["commit_sha"], sha)
+        self.assertEqual(rec["independence"], "cross-provider")
+        old = json.loads(origin_show(f"main:docs/research/review-records/{tid}/r0-codex-inv{i1 - 1}.json"))
+        self.assertFalse(old["integrated_revision"])
+        self.assertIsNone(old["commit_sha"])
+        self.assertEqual(advisor.publish_review_records(self.pol, self.st, [tid])[0], [])  # append-only
+        # a review that quotes restricted material becomes an attestation, never a partial copy
+        i2 = self._review_invocation(tid, 1, {"verdict": "accept", "summary": "ran the J2 fixture check",
+                                              "findings": []})
+        done, att = advisor.publish_review_records(self.pol, self.st, [tid])
+        self.assertEqual(done, att)
+        body = origin_show(f"main:docs/research/review-records/{tid}/r1-codex-inv{i2}.json")
+        self.assertNotIn("J2", body)
+        a = json.loads(body)
+        self.assertIsNone(a["review"])
+        self.assertEqual(a["verdict"], "accept")
+        self.assertEqual(len(a["withheld_record_sha256"]), 64)
+
+    def test_records_are_immutable_for_agent_patches(self):
+        self.assertEqual(self.pol.classify_path("docs/research/review-records/t/r0.json"), "immutable")
+
+    # -- task scratch (OD-002) -------------------------------------------------
+    def test_scratch_is_never_in_the_patch_and_rejected_if_forced(self):
+        ws = paths.WORKSPACES / f"ws-scratch-{time.time_ns()}"
+        workspace.make_snapshot(self.pol, "public-main", ws)
+        d = workspace.scratch_dir(ws)
+        (d / "tmp" / "intermediate.dat").write_text("1\n")
+        (ws / "research" / "kept.md").write_text("result\n")
+        patch, names = workspace.extract_patch(ws)
+        self.assertEqual(names, ["research/kept.md"])
+        forced = "diff --git a/data/lab/scratch/x b/data/lab/scratch/x\nnew file mode 100644\n"
+        chk = workspace.check_patch(self.pol, forced, ["data/lab/scratch/x"], ["data/lab/**"])
+        self.assertFalse(chk.ok)
+        self.assertTrue(any("scratch" in p for p in chk.problems))
 
 
 class PinnedPythonTests(unittest.TestCase):

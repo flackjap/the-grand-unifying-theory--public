@@ -1,6 +1,6 @@
-# Research-lab authorization policy (v0.4, for owner approval)
+# Research-lab authorization policy (v0.5, for owner approval)
 
-**Status:** v0.1 approved by the owner 2026-11-29 (sha `36e2cc8d…`). v0.2 PROPOSED the same day for the GPT-6.2 advisor integration: it turns on `unattended_scheduling` and `publish_reports_to_main` and widens the daily window to 8 h. v0.2 approved 2026-11-29 (sha `23d69301…`). v0.3 (approved, sha `a8c35eee…`) turned on `delegated_merge`. v0.4 PROPOSED: `publish_public_snapshot`, a daily snapshot to the public repository. Nothing below is active until the owner both
+**Status:** v0.1 approved by the owner 2026-11-29 (sha `36e2cc8d…`). v0.2 PROPOSED the same day for the GPT-6.2 advisor integration: it turns on `unattended_scheduling` and `publish_reports_to_main` and widens the daily window to 8 h. v0.2 approved 2026-11-29 (sha `23d69301…`). v0.3 (approved, sha `a8c35eee…`) turned on `delegated_merge`. v0.4 (approved, sha `e6261ddf…`) turned on `publish_public_snapshot`, a daily snapshot to the public repository. v0.5 PROPOSED (owner authorization 2026-12-03): `publish_review_records` for owner decision OD-003, the immutable path `docs/research/review-records/**`, and the `[disclosure]` allowlist for the fail-closed advisor handover (§5c). Nothing below is active until the owner both
 1. merges this document and `policy.toml` (both are owner-only paths), and
 2. runs `lab/labctl approve-policy` in an interactive terminal, which records the SHA-256 of the approved `policy.toml`.
 
@@ -33,9 +33,11 @@ Also never allowed, at any authority level: force pushes, history rewrites, dele
 
 | Class | Paths | Rule |
 |---|---|---|
-| Immutable | frozen specs, J2 fixtures and generator, `benchmarks/*/submissions/**`, `docs/Faza_*.md`, v1.0 dossier, `docs/gpt6/**`, `docs/reviews/001-*`, `disclosed/**` | Any change rejects the whole patch |
+| Immutable | frozen specs, J2 fixtures and generator, `benchmarks/*/submissions/**`, `docs/Faza_*.md`, v1.0 dossier, `docs/gpt6/**`, `docs/reviews/001-*`, `disclosed/**`, the advisor-exchange files (daily reports, steering, owner-decision register) and `docs/research/review-records/**` | Any change rejects the whole patch |
 | Owner-only | `AGENTS.md`, `CLAUDE.md`, `GEMINI.md`, `lab/policy/**`, `lab/gutlab/**`, `lab/sandbox/**`, `benchmarks/STAGE1_HANDOFF.md`, `benchmarks/*/STAGE*`, `docs/standards/**`, the cross-model protocol, `Makefile`, verification sources, `.github/**`, `README.md` | Lab may *propose* in a PR; never merged by delegated authority |
 | Writable | `research/**`, `publication/**`, `reports/daily/**`, `benchmarks/j1/reviews/**`, `docs/en/**`, `docs/lab/**`, `sim/lab/**`, `data/lab/**`, `figures/lab/**` | Allowed when inside the task's declared scope |
+
+**Task scratch (owner decision OD-002, option a, 2026-12-03).** Every task workspace has a sanctioned scratch area, `data/lab/scratch/`, exposed to agents as `$LAB_SCRATCH`, with `$TMPDIR` inside it. It lies within the writable roots, is excluded from every patch by runner-owned metadata (and any patch path under it is rejected), so nothing in it is ever integrated or cited as evidence. Writes there are not scope violations; writes anywhere else outside `scope_paths` still are. There is no retrospective waiver: tasks already rejected on write scope, such as B6b r1, stay rejected, and a redo is a new task.
 
 ## 4. Delegated merge policy (`authority.delegated_merge = true` in v0.3)
 
@@ -79,7 +81,7 @@ These are ceilings, not targets. The run also stops when the backlog has nothing
 
 The contract is [`docs/research/ADVISOR_CONTRACT.md`](../../docs/research/ADVISOR_CONTRACT.md).
 
-- The runner may fast-forward `main` with **only** its daily report, `LATEST.json` and the owner-decision register. The allowed paths are a code constant, checked on every commit before the push. It never force-pushes, and it rebuilds on the new tip if `main` moved.
+- The runner may fast-forward `main` with **only** its daily report, `LATEST.json`, the owner-decision register and (with `publish_review_records`, §5c) review records. The allowed paths are a code constant, checked on every commit before the push. It never force-pushes, and it rebuilds on the new tip if `main` moved.
 - Agents can never write those paths, nor `docs/research/steering/**`: they are immutable for agent patches.
 - Advisor guidance is read only from `docs/research/steering/` on `main`. It must match a published report (date, run id, cited `report_ref`) or it is rejected. It is screened deterministically before any model sees it: restricted or protected markers mean quarantine unread, and authority-shaped text is flagged and has no effect. This screening is keyword-based defense in depth, **not a guarantee of blindness**. The binding controls are the enforced workspace and context isolation, together with the advisor's own commitment not to transmit protected information.
 - Steering files are excluded from every worker workspace.
@@ -95,6 +97,20 @@ After each daily report, the runner pushes a snapshot of `main` to `flackjap/the
 - It is committed with the owner's GitHub noreply identity, which is checked before the push, and pushed fast-forward only.
 - The public repository is untrusted. The exporter builds on public `main` only if every commit there is one of its own snapshots; any other commit (a web edit, a collaborator push) stops the export for the owner to inspect. Git hooks are disabled in the public clone.
 - The lab never reads the public repository's content, issues, PRs or comments, and nothing flows back from it.
+
+## 5c. Fail-closed advisor handover and review records (v0.5; owner authorization 2026-12-03)
+
+**Disclosure filter.** Everything handed to the advisor must be independently safe to disclose. The runner (`lab/gutlab/disclosure.py`) enforces, before anything is committed or listed:
+- *Allowlist.* The manifest may list as evidence only paths matching `[disclosure].advisor_evidence` and none of `[disclosure].never`. Without an approved `[disclosure]` section nothing is listed and no handoff is READY.
+- *Whole-artifact content screen.* Each artifact is read at its exact ref and screened for secret-shaped strings, protected-submission markers and restricted-benchmark markers. A mixed-scope artifact is withheld as a whole, never partially redacted. Binary or undecodable content cannot be screened and is withheld.
+- *Indirect references.* Paths named inside an artifact (and inside the report, the register and each review record) are followed to `max_reference_depth` levels. A named file is screened like the artifact. A named directory may hold no `never` path at any depth, and each file directly inside it is screened. Any failure withholds the referring artifact; so does exceeding the per-artifact scan budget. `reference_exempt` lists governance and standards text that names benchmarks without containing their material; it may be referred to, and is never listed as evidence.
+- *Deterministic fallback.* When the reporter narrative is unavailable or fails the screen, the fallback summary carries each task's recorded results and reviews complete (no truncation, every caveat and finding). Each task section is screened separately; a failing section is replaced as a whole by a neutral notice, and the handoff is then INCOMPLETE, not READY.
+- *Self-test before READY.* The filter must reject built-in mixed-scope, indirect-reference and fallback-report samples (`labctl disclosure-selftest`) or the handoff is INCOMPLETE. The publisher refuses READY if the report fails the screen.
+- Withheld evidence is counted, not named. Reasons are neutral codes; restricted content is never echoed into shared records.
+
+**Review records (`authority.publish_review_records`, owner decision OD-003 option A).** For every completed review of a task whose work reached the repository, the runner commits a verbatim record to `docs/research/review-records/<task_id>/` from its own local logs: reviewer provider, model and session, the reviewed revision (patch SHA-256, and for the integrated revision the task commit and PR), the verdict and the structured review verbatim. Records are append-only, immutable to agents, and screened like evidence. A record that fails the screen is replaced by a sanitized attestation (metadata, verdict, finding count, SHA-256 of the withheld record), never a partial copy. Records are provenance only: they promote no claim. Claims-register status changes require a reviewed lab PR. `labctl publish-review-records` backfills records for already integrated tasks.
+
+This is defense in depth. The binding controls remain workspace and context isolation and the advisor's own commitments. No earlier violation is waived retrospectively.
 
 ## 6. Providers and quota
 

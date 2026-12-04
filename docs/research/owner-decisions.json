@@ -48,10 +48,15 @@
       "C2 reference verification"
     ],
     "id": "OD-002",
-    "status": "OPEN",
+    "status": "RESOLVED",
     "needs_policy_change": false,
     "opened": "2026-12-03",
-    "resolution": null
+    "resolution": {
+      "choice": "(a) Sanction a per-task scratch subdirectory inside the task's own scope (e.g. data/lab/<task>/scratch/, excluded from the PR), with no retrospective waiver for past rejections",
+      "note": "Owner authorization 2026-12-03: option (a), no retrospective waiver.",
+      "by": "owner",
+      "at": "2026-12-04T10:31:08"
+    }
   },
   "OD-003": {
     "question": "How should cross-provider review verdicts for lab PRs be recorded in the repository, so that claims-register entries can move from UNREVIEWED to REVIEWED-SAME-PROVIDER or REVIEWED-CROSS-PROVIDER?",
@@ -76,9 +81,14 @@
       "D2 drafting with entries explicitly marked UNREVIEWED"
     ],
     "id": "OD-003",
-    "status": "OPEN",
+    "status": "RESOLVED",
     "needs_policy_change": false,
     "opened": "2026-12-03",
-    "resolution": null
+    "resolution": {
+      "choice": "A: The operator or runner commits each completed review verbatim (reviewer provider, model, session, reviewed commit SHA, verdict, findings) as a file next to the reviewed artifact, both going forward and as a verbatim backfill for PRs #40–#44 and #48. The register is then updated by a reviewed lab PR.",
+      "note": "Owner authorization 2026-12-03: option A, subject to existing disclosure safeguards; no automatic status upgrades.",
+      "by": "owner",
+      "at": "2026-12-04T10:31:30"
+    }
   }
 }

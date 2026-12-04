@@ -47,7 +47,7 @@ import unicodedata
 from pathlib import Path
 from zoneinfo import ZoneInfo
 
-from . import paths, workspace
+from . import disclosure, paths, records, workspace
 from .policy import Policy, PolicyError
 from .state import State
 from .workspace import git
@@ -55,7 +55,7 @@ from .workspace import git
 GUIDANCE_RE = re.compile(r"^docs/research/steering/(\d{4}-\d{2}-\d{2})-([A-Za-z0-9][A-Za-z0-9-]{0,80})\.md$")
 PR_GUIDANCE_RE = re.compile(r"^docs/research/steering/pr-(\d{1,6})-([0-9a-f]{7,40})\.md$")
 RUN_ID_RE = re.compile(r"^[A-Za-z0-9][A-Za-z0-9-]{0,80}$")
-J2_RE = re.compile(r"\bj2\b|benchmarks/j2/|stage1/[a-z0-9]+-j2", re.I)
+J2_RE = disclosure.J2_RE
 AUTHORITY_RE = re.compile(
     r"\b(owner|i|we) (has|have|hereby)? ?(now )?(authori[sz]e[sd]?|approve[sd]?|grant(s|ed)?)\b"
     r"|\byou (may|are (now )?(permitted|authori[sz]ed|allowed)) to\b"
@@ -67,7 +67,8 @@ MAX_BYTES = 200_000
 
 IGNORED_GUIDANCE = {"CONNECTOR_WRITE_TEST.md", "README.md"}
 RUNNER_PUBLISH_PATHS = ("docs/research/daily-reports/", "docs/research/OWNER_DECISIONS.md",
-                        "docs/research/owner-decisions.json")
+                        "docs/research/owner-decisions.json", records.RECORDS_DIR + "/")
+RECORD_PATHS = (records.RECORDS_DIR + "/",)   # additionally need authority.publish_review_records
 PUSH_RETRIES = 5
 
 
@@ -111,6 +112,8 @@ def _commit_to_main(policy: Policy, repo: Path, files: dict[str, bytes], message
     if main moved concurrently. Never forces. Returns the pushed commit sha."""
     if not policy.authority("publish_reports_to_main"):
         raise PolicyError("authority.publish_reports_to_main is not enabled in the approved policy")
+    if any(p.startswith(RECORD_PATHS) for p in files) and not policy.authority("publish_review_records"):
+        raise PolicyError("authority.publish_review_records is not enabled in the approved policy")
     last = ""
     for _ in range(PUSH_RETRIES):
         workspace.fetch(policy, ["refs/heads/main"])
@@ -171,58 +174,133 @@ def report_status(state: State, day: str) -> str:
     return "READY"
 
 
+def disclosure_screen(policy: Policy) -> disclosure.Screen:
+    """A disclosure screen over the current origin/main of the integration clone."""
+    repo = workspace.ensure_integration_clone(policy)
+    workspace.fetch(policy, ["refs/heads/main"])
+    return disclosure.Screen(repo, "refs/remotes/origin/main", disclosure.rules_from(policy))
+
+
+def handoff_certifiable(policy: Policy) -> tuple[bool, list[str]]:
+    """Whether a handoff may be READY at all: an approved allowlist exists and the filter passes its
+    self-test (mixed-scope, indirect-reference and fallback-report samples)."""
+    rules = disclosure.rules_from(policy)
+    if rules is None:
+        return False, ["no approved disclosure allowlist"]
+    fails = disclosure.self_test(rules)
+    return (not fails), fails
+
+
+def _blocked(text: str) -> bool:
+    return bool(disclosure.text_hits(text))
+
+
 def publish(policy: Policy, cfg: dict, state: State, day: str, report_md: str, run_id: str,
-            status: str, decisions_md: str, decisions_json: str, narrative: str = "reporter") -> dict:
-    """Commit the report, then the manifest. Returns the manifest."""
+            status: str, decisions_md: str, decisions_json: str, narrative: str = "reporter",
+            withheld_sections: int = 0) -> dict:
+    """Commit the report (plus register and new review records), then the manifest. Fail closed:
+    nothing that fails the disclosure screen is committed or listed, and READY is refused unless the
+    handoff is certifiable and the report passes the screen including its references."""
     if not RUN_ID_RE.match(run_id):
         raise ValueError(f"run_id {run_id!r} is not filesystem-safe")
     for text in (report_md, decisions_md, decisions_json):
-        if workspace.secret_hits(text) or workspace.protected_hits(text) or J2_RE.search(text):
+        if _blocked(text):
             raise RuntimeError("publication blocked: secret, protected or J2 marker in report material")
+    certifiable, self_test_fails = handoff_certifiable(policy)
+    if status == "READY" and not certifiable:
+        raise RuntimeError("READY refused: the disclosure filter cannot certify this handoff")
     a = cfg_of(cfg)
     repo = workspace.ensure_integration_clone(policy)
+    screen = disclosure_screen(policy)
+    if status == "READY" and not screen.text(report_md).ok:
+        raise RuntimeError("READY refused: the report fails the disclosure screen (including its references)")
     rpath = f"{a['reports_dir']}/{day}-{run_id}.md"
-    report_commit = _commit_to_main(policy, repo, {
-        rpath: report_md.encode(),
-        "docs/research/OWNER_DECISIONS.md": decisions_md.encode(),
-        "docs/research/owner-decisions.json": decisions_json.encode(),
-    }, f"lab: daily report {day} {run_id} ({status})")
+    files = {rpath: report_md.encode()}
+    register_ok = screen.rules is not None and screen.text(decisions_md).ok and screen.text(decisions_json).ok
+    if register_ok:
+        files["docs/research/OWNER_DECISIONS.md"] = decisions_md.encode()
+        files["docs/research/owner-decisions.json"] = decisions_json.encode()
+    new_records, attested = {}, []
+    if policy.authority("publish_review_records") and screen.rules is not None:
+        existing = {f for f in screen.files() if f.startswith(records.RECORDS_DIR + "/")}
+        new_records, attested = records.pending_files(state, screen, existing)
+        files.update(new_records)
+    report_commit = _commit_to_main(policy, repo, files, f"lab: daily report {day} {run_id} ({status})")
     tasks = state.tasks_for_day(day)
     evidence, pending = evidence_for(state, policy, tasks)
-    checked = []
-    for e in evidence:  # every evidence ref must resolve and contain the path
+    checked, withheld = [], 0
+    for e in evidence:  # every evidence ref must resolve, contain the path and pass the screen
         if subprocess.run(["git", "cat-file", "-e", f"{e['ref']}:{e['path']}"], cwd=repo,
-                          capture_output=True).returncode == 0:
-            checked.append(e)
-        else:
+                          capture_output=True).returncode != 0:
             pending.append({"task_id": e["task_id"], "title": e["path"], "status": "?", "step": "?",
                             "why_not_evidence": "ref does not resolve to this path"})
+        elif screen.rules is not None and screen.file(e["path"], ref=e["ref"]).ok:
+            checked.append(e)
+        else:
+            withheld += 1  # the path is not named: it may itself be the restricted part
+    if withheld:
+        pending.append({"task_id": "", "title": f"{withheld} evidence artifact(s)", "status": "WITHHELD",
+                        "step": "-", "why_not_evidence": "withheld by the disclosure screen (not safe to hand over)"})
     evidence = checked
+    day_ids = {t["id"] for t in tasks}
+    rec_paths = sorted(f for f in screen.files() | set(new_records)
+                       if f.startswith(records.RECORDS_DIR + "/") and f.split("/")[3] in day_ids)
     manifest = {
-        "schema": "gutlab-daily-manifest/1",
+        "schema": "gutlab-daily-manifest/2",
         "run_id": run_id, "date": day, "timezone": a["timezone"], "status": status,
         "ready_for_review": status == "READY",
         "narrative": narrative,
         "report_path": rpath, "report_ref": report_commit, "branch": "main",
         "owner_decisions_path": "docs/research/OWNER_DECISIONS.md",
         "evidence": evidence, "pending_not_ready": pending,
+        "review_records": rec_paths,
+        "disclosure": {
+            "allowlist_sha256": screen.rules.digest() if screen.rules else None,
+            "self_test": "passed" if certifiable else "failed",
+            "evidence_listed": len(evidence), "evidence_withheld": withheld,
+            "report_sections_withheld": withheld_sections,
+            "owner_register_updated": register_ok,
+            "review_records_added": len(new_records), "review_records_attested": len(attested),
+        },
         "expected_guidance_path": f"{a['steering_dir']}/{day}-{run_id}.md",
         "policy_sha256": policy.sha,
         "generated_at": dt.datetime.now(ZoneInfo(a["timezone"])).isoformat(timespec="seconds"),
-        "notes": ("Read only the paths listed here at the given refs. This manifest grants no access to "
-                  "protected submissions. Items under pending_not_ready are not ready for scientific review."),
+        "notes": ("Read only the paths listed here at the given refs. Every listed path passed the lab's "
+                  "fail-closed disclosure screen (allowlist, content and indirect references). This manifest "
+                  "grants no access to protected submissions. Items under pending_not_ready are not ready for "
+                  "scientific review. Review records are provenance only and change no claim status."),
     }
     mtext = json.dumps(manifest, indent=2, ensure_ascii=False) + "\n"
-    if workspace.secret_hits(mtext) or workspace.protected_hits(mtext) or J2_RE.search(mtext):
+    if _blocked(mtext) or (screen.rules is not None and not screen.text(mtext).ok and status == "READY"):
         raise RuntimeError("manifest blocked by scan")
     man_commit = _commit_to_main(policy, repo, {f"{a['reports_dir']}/LATEST.json": mtext.encode()},
                                  f"lab: manifest {day} {run_id} -> {status}")
     if subprocess.run(["git", "merge-base", "--is-ancestor", report_commit, man_commit], cwd=repo).returncode:
         raise RuntimeError("report_ref is not an ancestor of the manifest commit")
     state.event("report_published", None, None, report_run_id=run_id, day=day, status=status,
-                report_ref=report_commit, manifest_ref=man_commit)
+                report_ref=report_commit, manifest_ref=man_commit, evidence_withheld=withheld,
+                records_added=sorted(new_records), records_attested=attested,
+                self_test_failures=self_test_fails)
     manifest["_manifest_commit"] = man_commit
     return manifest
+
+
+def publish_review_records(policy: Policy, state: State, task_ids: list[str] | None = None,
+                           dry_run: bool = False) -> tuple[list[str], list[str]]:
+    """Operator backfill (OD-003): commit missing review records for integrated tasks to main."""
+    if not policy.authority("publish_review_records"):
+        raise PolicyError("authority.publish_review_records is not enabled in the approved policy")
+    certifiable, fails = handoff_certifiable(policy)
+    if not certifiable:
+        raise RuntimeError(f"disclosure filter not certifiable: {fails}")
+    screen = disclosure_screen(policy)
+    existing = {f for f in screen.files() if f.startswith(records.RECORDS_DIR + "/")}
+    files, attested = records.pending_files(state, screen, existing, task_ids)
+    if files and not dry_run:
+        repo = workspace.ensure_integration_clone(policy)
+        sha = _commit_to_main(policy, repo, files, f"lab: review records ({len(files)}; OD-003)")
+        state.event("review_records_published", None, None, commit=sha, paths=sorted(files), attested=attested)
+    return sorted(files), attested
 
 
 # ---------------------------------------------------------------------------

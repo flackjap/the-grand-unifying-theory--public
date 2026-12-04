@@ -171,7 +171,7 @@ def make_snapshot(policy: Policy, context_set: str, dest: Path, base_ref: str = 
     subprocess.run(["/usr/bin/git", "init", "-q", "--bare", str(gd)], check=True, capture_output=True,
                    env={"PATH": "/usr/bin:/bin", "GIT_CONFIG_GLOBAL": "/dev/null", "GIT_CONFIG_NOSYSTEM": "1"})
     (gd / "info").mkdir(exist_ok=True)
-    (gd / "info" / "exclude").write_text("/.lab/\n/.git\n")
+    (gd / "info" / "exclude").write_text(f"/.lab/\n/.git\n/{SCRATCH_REL}/\n")
     _wsgit(dest, "config", "core.bare", "false")
     _wsgit(dest, "add", "-A", "-f", "--", ".", ":(exclude).lab")
     _wsgit(dest, "commit", "-q", "--no-verify", "-m", f"snapshot {context_set} base {base_sha}")
@@ -179,10 +179,24 @@ def make_snapshot(policy: Policy, context_set: str, dest: Path, base_ref: str = 
     return Snapshot(dest, base_sha, extras, tree)
 
 
+# Owner decision OD-002 (option a, 2026-12-03): every task workspace has a sanctioned scratch area
+# for intermediate files, inside the writable research roots. It is excluded from the patch, so its
+# contents are never integrated, and writes there are not scope violations.
+SCRATCH_REL = "data/lab/scratch"
+
+
+def scratch_dir(ws: Path) -> Path:
+    d = Path(ws) / SCRATCH_REL
+    (d / "tmp").mkdir(parents=True, exist_ok=True)
+    return d
+
+
 def extract_patch(ws: Path) -> tuple[str, list[str]]:
     """Patch of the worker's changes, computed with runner-owned metadata. The path list is
     derived from the patch TEXT (what would actually be applied), not from a separate query."""
-    _wsgit(ws, "add", "-A", "--", ".")   # .lab excluded via runner-owned info/exclude
+    # .lab and the task scratch area are excluded via runner-owned info/exclude; a scratch path that
+    # still reaches the patch is rejected by check_patch.
+    _wsgit(ws, "add", "-A", "--", ".")
     patch = _wsgit(ws, "diff", "--cached", "--binary", "--no-renames", "--no-ext-diff", "--no-textconv",
                    "--full-index", "HEAD")
     return patch, patch_paths(patch)
@@ -253,6 +267,9 @@ def check_patch(policy: Policy, patch: str, names: list[str], allowed_globs: lis
     if len(patch.encode()) > m["max_patch_bytes"]:
         problems.append("patch too large")
     for n in names:
+        if n == SCRATCH_REL or n.startswith(SCRATCH_REL + "/"):
+            problems.append(f"{n}: task scratch content is never integrated")
+            continue
         c = policy.classify_path(n)
         classes[n] = c
         if c != "writable":

@@ -19,7 +19,7 @@ from pathlib import Path
 import uuid
 from zoneinfo import ZoneInfo
 
-from . import advisor, decisions, paths, providers, report, sandbox, workspace
+from . import advisor, decisions, disclosure, paths, providers, report, sandbox, workspace
 from .policy import PolicyError, approve, load, load_config
 from .state import State
 
@@ -123,24 +123,47 @@ def cmd_publish_public(a):
 
 
 def publish_day(pol, cfg, st, day: str, sci: str, reporter_ok: bool, run_id: str | None = None) -> dict:
+    """Compose and publish the day's handoff, failing closed (owner authorization 2026-12-03):
+    READY only if the disclosure filter is certifiable (approved allowlist, passing self-test) and the
+    whole report, including every path it names, passes the screen. Otherwise the narrative falls
+    back to the screened deterministic summary, then to a withheld notice, and READY drops to
+    INCOMPLETE."""
     run_id = run_id or f"lab-{dt.datetime.now():%Y%m%d-%H%M}-{uuid.uuid4().hex[:4]}"
     status = advisor.report_status(st, day)
+    certifiable, fails = advisor.handoff_certifiable(pol)
+    screen = advisor.disclosure_screen(pol) if certifiable else None
+    if not certifiable:
+        st.event("handoff_not_certifiable", None, None, report_run_id=run_id, failures=fails)
+        if status == "READY":
+            status = "INCOMPLETE"
+
+    def clean(text: str) -> bool:
+        return not disclosure.text_hits(text) and (screen is None or screen.text(text).ok)
+
+    narrative, withheld = ("reporter" if reporter_ok else "deterministic"), 0
     md = report.compose(st, day, sci, run_id, status)
-    blocked = lambda t: workspace.secret_hits(t) or workspace.protected_hits(t) or advisor.J2_RE.search(t)  # noqa: E731
-    if blocked(md) and reporter_ok:  # narrative failed the scan: fall back to the deterministic summary
-        st.event("report_narrative_withheld", None, None, report_run_id=run_id)
-        reporter_ok = False
-        md = report.compose(st, day, report.deterministic_scientific(st, day), run_id, status)
-    if blocked(md):
+    if not (reporter_ok and clean(md)):
+        if reporter_ok:  # the narrative failed the screen: fall back to the deterministic summary
+            st.event("report_narrative_withheld", None, None, report_run_id=run_id)
+        narrative = "deterministic"
+        fb, withheld = report.deterministic_sections(st, day, screen)
+        if withheld and status == "READY":
+            status = "INCOMPLETE"   # conclusions are missing from the handoff
+        md = report.compose(st, day, fb, run_id, status)
+    if not clean(md):
         st.event("report_scientific_withheld", None, None, report_run_id=run_id)
         status = "INCOMPLETE" if status == "READY" else status
         md = report.compose(st, day, "## Scientific summary\n\n(withheld: the scientific section failed the "
-                            "publication scan; the owner has the local copy)\n", run_id, status)
+                            "disclosure screen; the owner has the local copy)\n", run_id, status)
+        if not clean(md):  # the operational section names something unsafe: publish a bare notice
+            md = (f"# Daily research report — {day}\n\n- run_id: `{run_id}`\n- status: **{status}**\n\n"
+                  "(withheld: the report failed the disclosure screen; the owner has the local copy)\n")
     (paths.REPORTS / f"{day}-{run_id}.md").write_text(md)
     man = advisor.publish(pol, cfg, st, day, md, run_id, status, decisions.render_md(), decisions.render_json(),
-                          narrative="reporter" if reporter_ok else "deterministic")
+                          narrative=narrative, withheld_sections=withheld)
     print(f"published {man['report_path']} @ {man['report_ref'][:12]}; LATEST.json -> {status} "
-          f"@ {man['_manifest_commit'][:12]}")
+          f"@ {man['_manifest_commit'][:12]}; evidence {man['disclosure']['evidence_listed']} listed / "
+          f"{man['disclosure']['evidence_withheld']} withheld; review records +{man['disclosure']['review_records_added']}")
     return man
 
 
@@ -446,6 +469,23 @@ def cmd_requeue_verification(a):
     return 0
 
 
+def cmd_publish_review_records(a):
+    """Operator (owner decision OD-003): commit missing verbatim review records for integrated tasks.
+    Records failing the disclosure screen are committed as sanitized attestations instead."""
+    pol = load(require_approved=True)
+    done, attested = advisor.publish_review_records(pol, State(), a.task or None, dry_run=a.dry_run)
+    for p in done:
+        print(f"{'would add' if a.dry_run else 'added'} {p}{'  (attestation)' if p in attested else ''}")
+    print(f"{len(done)} record(s){' (dry run, nothing committed)' if a.dry_run else ''}; {len(attested)} attested")
+
+
+def cmd_disclosure_selftest(a):
+    pol = load(require_approved=True)
+    ok, fails = advisor.handoff_certifiable(pol)
+    print("disclosure filter: " + ("certifiable (self-test passed)" if ok else f"NOT certifiable: {fails}"))
+    return 0 if ok else 1
+
+
 def cmd_set_reviewer(a):
     """Operator (on owner instruction): choose which provider reviews a task next. Only tasks
     still awaiting review; a cross-provider requirement is never relaxed."""
@@ -551,6 +591,11 @@ def main(argv=None):
     p = sub.add_parser("pin-home"); p.add_argument("provider", choices=["claude", "codex", "antigravity"]); p.set_defaults(f=cmd_pin_home)
     p = sub.add_parser("requeue-verification", help="operator: retry verification of accepted work whose checks were killed")
     p.add_argument("task_id"); p.set_defaults(f=cmd_requeue_verification)
+    p = sub.add_parser("publish-review-records", help="operator: commit verbatim review records (OD-003)")
+    p.add_argument("--task", action="append"); p.add_argument("--dry-run", action="store_true")
+    p.set_defaults(f=cmd_publish_review_records)
+    sub.add_parser("disclosure-selftest", help="check the advisor-handover disclosure filter").set_defaults(
+        f=cmd_disclosure_selftest)
     p = sub.add_parser("set-reviewer", help="operator: choose the provider for a task's next review")
     p.add_argument("task_id"); p.add_argument("provider", choices=["claude", "codex", "antigravity"])
     p.set_defaults(f=cmd_set_reviewer)

@@ -2,29 +2,9 @@
 
 Maintained by the research lab. Decisions are resolved only by the owner through the lab's authorization mechanism (`labctl decide`, or a policy change approved with `labctl approve-policy`). A pending decision blocks only the work listed under it.
 
-## Open (2)
+## Open (0)
 
-### OD-002: Should each lab task get a sanctioned, scoped scratch location for intermediate files, so that transient outputs no longer cause write-scope rejections of otherwise reviewed work?
-
-- **Significance:** B6b was rejected solely on the write-scope criterion, and its scientific content was not adjudicated. Without a clear scratch policy, the same failure mode can recur in any numerical task and waste scarce cross-provider review calls.
-- **Options:** (a) Sanction a per-task scratch subdirectory inside the task's own scope (e.g. data/lab/<task>/scratch/, excluded from the PR), with no retrospective waiver for past rejections; (b) Keep the current rule: any write outside scope_paths rejects the task; planners must list scratch paths explicitly in scope_paths; (c) Runner-provided ephemeral scratch location that is never integrated, configured by the operator
-- **Recommended:** (a) (Option (a) keeps write scope fully auditable and inside the repository's allowed roots. It needs no change to verification code and matches the advisor's recommendation. Option (b) works but depends on every planner anticipating scratch paths. Option (c) requires runner changes. No retrospective waiver keeps B6b's rejection on record as it stands.)
-- **Blocks:** B6b redo (combined scalar-plus-tensor exchange)
-- **Can continue meanwhile:** D1 claims register; A1 re-run (J1.1 Stage 3); B6c independent control; C2 reference verification
-- **Needs a policy change:** no
-- Opened 2026-12-03
-
-### OD-003: How should cross-provider review verdicts for lab PRs be recorded in the repository, so that claims-register entries can move from UNREVIEWED to REVIEWED-SAME-PROVIDER or REVIEWED-CROSS-PROVIDER?
-
-- **Significance:** D1 (PR #48) sets every one of its roughly 150 entries to UNREVIEWED. Its status rule requires a committed review record that accepts the exact cited revision, and none exists in the repository for B1, B2, C1a, B6, B6c or the J1.1 review (the C1a r2 Antigravity review and the B1/B2/A2 cross-provider reviews exist only in runner or PR records). The publication rule requires at least REVIEWED-SAME-PROVIDER for any article claim and REVIEWED-CROSS-PROVIDER for headline claims. Without a recording mechanism, the 2026-12-12 technical report and article cannot cite any lab result, and C1A-13 and C1A-14 cannot leave CONTESTED even though a third-provider adjudication reportedly happened. Agents have no GitHub access and cannot retrieve those records themselves.
-- **Options:** A: The operator or runner commits each completed review verbatim (reviewer provider, model, session, reviewed commit SHA, verdict, findings) as a file next to the reviewed artifact, both going forward and as a verbatim backfill for PRs #40–#44 and #48. The register is then updated by a reviewed lab PR.; B: Forward-only. New reviews are committed as files, and past artifacts get fresh committed re-reviews by lab tasks, which costs reviewer quota before the deadline.; C: Allow the register to cite PR review records by PR number and commit SHA without committing them, accepting that the snapshot cannot verify them.; D: Keep the current rule unchanged. Publication drafts then carry only UNREVIEWED or clearly marked provisional claims.
-- **Recommended:** A (Option A preserves exact provenance, is verifiable from the repository alone, costs no research quota and does not reclassify any claim: the register update itself remains a reviewed lab PR. B duplicates reviews that already exist and consumes scarce Codex and Antigravity quota needed for new evidence. C leaves statuses unverifiable in the snapshot the lab and advisor actually inspect. D is honest but leaves the milestone deliverables without citable reviewed claims.)
-- **Blocks:** D2 technical report citing reviewed claims; D3 popular article citing reviewed claims; Register status upgrades for B1, B2, C1a (including resolution of C1A-13/C1A-14 CONTESTED), B6, B6c and the J1.1 review entries
-- **Can continue meanwhile:** B6d two-centre boundary and converged-solver control (planned now); B3 three-dimensional existence validation and other new Track B evidence; Track C literature and reference verification; D2 drafting with entries explicitly marked UNREVIEWED
-- **Needs a policy change:** no
-- Opened 2026-12-03
-
-## Resolved (1)
+## Resolved (3)
 
 ### OD-001: Lab integration verification `make replay-check` is being killed (exit -15) on the runner. It failed integration of B1 (t1129-875b0f) and A2 (t1129-e273f6), even though make verify and make stage0-verify passed. During planning, `replay_f1_h1_i1_fixed_tqli --check --no-write` alone ran about 500 s in the foreground and then until a background time limit (up to 10 more minutes) without finishing, so its true run time is unmeasured. How should integration verification handle this check?
 
@@ -35,4 +15,24 @@ Maintained by the research lab. Decisions are resolved only by the owner through
 - **Can continue meanwhile:** Authoring and same-session review of research artifacts; Planning and derivation work in all authorized tracks
 - **Needs a policy change:** no
 - Opened 2026-11-30; resolved 2026-12-01T01:50:35: **(a) Raise the runner's timeout for replay-check, after first measuring its full run time on the runner** ()
+
+### OD-002: Should each lab task get a sanctioned, scoped scratch location for intermediate files, so that transient outputs no longer cause write-scope rejections of otherwise reviewed work?
+
+- **Significance:** B6b was rejected solely on the write-scope criterion, and its scientific content was not adjudicated. Without a clear scratch policy, the same failure mode can recur in any numerical task and waste scarce cross-provider review calls.
+- **Options:** (a) Sanction a per-task scratch subdirectory inside the task's own scope (e.g. data/lab/<task>/scratch/, excluded from the PR), with no retrospective waiver for past rejections; (b) Keep the current rule: any write outside scope_paths rejects the task; planners must list scratch paths explicitly in scope_paths; (c) Runner-provided ephemeral scratch location that is never integrated, configured by the operator
+- **Recommended:** (a) (Option (a) keeps write scope fully auditable and inside the repository's allowed roots. It needs no change to verification code and matches the advisor's recommendation. Option (b) works but depends on every planner anticipating scratch paths. Option (c) requires runner changes. No retrospective waiver keeps B6b's rejection on record as it stands.)
+- **Blocks:** B6b redo (combined scalar-plus-tensor exchange)
+- **Can continue meanwhile:** D1 claims register; A1 re-run (J1.1 Stage 3); B6c independent control; C2 reference verification
+- **Needs a policy change:** no
+- Opened 2026-12-03; resolved 2026-12-04T10:31:08: **(a) Sanction a per-task scratch subdirectory inside the task's own scope (e.g. data/lab/<task>/scratch/, excluded from the PR), with no retrospective waiver for past rejections** (Owner authorization 2026-12-03: option (a), no retrospective waiver.)
+
+### OD-003: How should cross-provider review verdicts for lab PRs be recorded in the repository, so that claims-register entries can move from UNREVIEWED to REVIEWED-SAME-PROVIDER or REVIEWED-CROSS-PROVIDER?
+
+- **Significance:** D1 (PR #48) sets every one of its roughly 150 entries to UNREVIEWED. Its status rule requires a committed review record that accepts the exact cited revision, and none exists in the repository for B1, B2, C1a, B6, B6c or the J1.1 review (the C1a r2 Antigravity review and the B1/B2/A2 cross-provider reviews exist only in runner or PR records). The publication rule requires at least REVIEWED-SAME-PROVIDER for any article claim and REVIEWED-CROSS-PROVIDER for headline claims. Without a recording mechanism, the 2026-12-12 technical report and article cannot cite any lab result, and C1A-13 and C1A-14 cannot leave CONTESTED even though a third-provider adjudication reportedly happened. Agents have no GitHub access and cannot retrieve those records themselves.
+- **Options:** A: The operator or runner commits each completed review verbatim (reviewer provider, model, session, reviewed commit SHA, verdict, findings) as a file next to the reviewed artifact, both going forward and as a verbatim backfill for PRs #40–#44 and #48. The register is then updated by a reviewed lab PR.; B: Forward-only. New reviews are committed as files, and past artifacts get fresh committed re-reviews by lab tasks, which costs reviewer quota before the deadline.; C: Allow the register to cite PR review records by PR number and commit SHA without committing them, accepting that the snapshot cannot verify them.; D: Keep the current rule unchanged. Publication drafts then carry only UNREVIEWED or clearly marked provisional claims.
+- **Recommended:** A (Option A preserves exact provenance, is verifiable from the repository alone, costs no research quota and does not reclassify any claim: the register update itself remains a reviewed lab PR. B duplicates reviews that already exist and consumes scarce Codex and Antigravity quota needed for new evidence. C leaves statuses unverifiable in the snapshot the lab and advisor actually inspect. D is honest but leaves the milestone deliverables without citable reviewed claims.)
+- **Blocks:** D2 technical report citing reviewed claims; D3 popular article citing reviewed claims; Register status upgrades for B1, B2, C1a (including resolution of C1A-13/C1A-14 CONTESTED), B6, B6c and the J1.1 review entries
+- **Can continue meanwhile:** B6d two-centre boundary and converged-solver control (planned now); B3 three-dimensional existence validation and other new Track B evidence; Track C literature and reference verification; D2 drafting with entries explicitly marked UNREVIEWED
+- **Needs a policy change:** no
+- Opened 2026-12-03; resolved 2026-12-04T10:31:30: **A: The operator or runner commits each completed review verbatim (reviewer provider, model, session, reviewed commit SHA, verdict, findings) as a file next to the reviewed artifact, both going forward and as a verbatim backfill for PRs #40–#44 and #48. The register is then updated by a reviewed lab PR.** (Owner authorization 2026-12-03: option A, subject to existing disclosure safeguards; no automatic status upgrades.)
 

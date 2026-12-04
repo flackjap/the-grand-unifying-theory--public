@@ -116,21 +116,66 @@ def day_payload(state: State, day: str) -> dict:
             "invocations": inv, "events": events, "runs": runs, "providers": provs}
 
 
-def deterministic_scientific(state: State, day: str) -> str:
-    """Fallback when the Claude reporter is unavailable: facts from the day's structured results,
-    with no narrative or interpretation added."""
+WITHHELD_SECTION = ("(withheld: this task's section failed the disclosure screen; nothing from it is shown. "
+                    "The owner has the local copy.)")
+
+
+def _task_section(t: dict) -> str:
+    """One task's recorded results, complete. Nothing is truncated and no caveat is dropped."""
+    res = t.get("result") or {}
+    rv = t.get("review") or {}
+    L = [f"### {t['title']}",
+         f"- status {t['status']} / {t['step']}; author {t['author']}; review: "
+         + (f"{rv.get('verdict')} by {rv.get('_reviewer', '?')} ({rv.get('_independence', '')})" if rv else "none yet"),
+         "", "Author summary:", "", res.get("summary") or "(no result)", ""]
+    claims = res.get("claims") or []
+    if claims:
+        L.append("Claims as recorded by the author (kind; scope; confidence; evidence):")
+        for c in claims:
+            L.append(f"- {c.get('kind', '?')}: {c.get('statement', '')} — scope: {c.get('scope', '')}; "
+                     f"confidence: {c.get('confidence', '')}; evidence: {c.get('evidence', '')}")
+        L.append("")
+    for title, key in (("Negative results", "negative_results"), ("Open questions", "open_questions")):
+        if res.get(key):
+            L += [f"{title}:"] + [f"- {x}" for x in res[key]] + [""]
+    if res.get("blocker"):
+        L += [f"Blocker: {res['blocker']}", ""]
+    if rv:
+        L += ["Reviewer summary:", "", rv.get("summary") or "(none)", ""]
+        fs = rv.get("findings") or []
+        if fs:
+            L.append("Reviewer findings (severity; target; requested action):")
+            for f in fs:
+                L.append(f"- [{f.get('severity', '?')}] {f.get('id', '')} {f.get('target', '')}: {f.get('finding', '')} "
+                         f"Evidence: {f.get('evidence', '')} Requested: {f.get('requested_action', '')} "
+                         f"(confidence {f.get('confidence', '')})")
+            L.append("")
+    return "\n".join(L)
+
+
+def deterministic_sections(state: State, day: str, screen=None) -> tuple[str, int]:
+    """Fallback when the Claude reporter is unavailable: the day's structured results and reviews,
+    complete and uninterpreted. With a disclosure `screen`, each task section is screened on its own
+    (content and references); a failing section is replaced as a whole by a neutral notice. Returns
+    (text, number of withheld sections)."""
     L = ["## Scientific summary (deterministic fallback; no reporter narrative)", "",
-         "The model reporter was unavailable. Below are the day's task results as recorded, with their "
-         "review state. Nothing here has been interpreted further.", ""]
+         "The model reporter was unavailable. Below are the day's task results and reviews as recorded, "
+         "complete and without further interpretation. Claims carry the author's own kind, scope and "
+         "confidence; none is promoted by appearing here.", ""]
+    withheld = 0
     for t in state.tasks_for_day(day):
         if t["status"] == "REJECTED":
             continue
-        res = t.get("result") or {}
-        rv = t.get("review") or {}
-        L += [f"### {t['title']}", f"- status {t['status']} / {t['step']}; author {t['author']}; review: "
-              + (f"{rv.get('verdict')} ({rv.get('_independence', '')})" if rv else "none yet"),
-              "", (res.get("summary") or "(no result)")[:3000], ""]
-    return "\n".join(L) + "\n"
+        sec = _task_section(t)
+        if screen is not None and not screen.text(sec).ok:
+            withheld += 1
+            sec = f"### A task section was withheld\n\n{WITHHELD_SECTION}\n"
+        L += [sec, ""]
+    return "\n".join(L) + "\n", withheld
+
+
+def deterministic_scientific(state: State, day: str) -> str:
+    return deterministic_sections(state, day)[0]
 
 
 def scientific_from(struct: dict) -> str:

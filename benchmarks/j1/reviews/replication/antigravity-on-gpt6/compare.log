@@ -1,0 +1,35 @@
+INDEPENDENT ZERO-DEPENDENCY VERIFICATION & COMPARISON REPORT
+Target: disclosed/j1.1/gpt6 (commit 16213052738933cfff6d5c4096721b4ad0020dcc)
+========================================================================
+[PASS] 1. MANIFEST.json: 39/39 submission_files + 7/7 authorized_context SHA-256 MATCH
+[PASS] 2. Exact rational O_h algebra, 2304 products, 2D commutant, C_4v, 10 orbits (57 ops): EXACT SPAN MATCH
+[PASS] 3. Perturbation signs (684/684) & O_h covariance (114/114, indep_max=7.022e-16, sub_max=8.121e-16)
+[PASS] 4. All 51 models (2,241 spectra rows, 49 mode_counts, 18 controls, nonlocal_foil): max|d(omega^2)|=8.882e-15 (<1e-12), ctrl_diff=1.554e-15 (<1e-12), indep_guard_res=1.704e-15, ortho=1.142e-15
+[PASS] 5. Fits (492/492 from indep spectra: max_z=1.998e-15, max_ci=1.754e-14, max_c=2.887e-15) & Anisotropy (144/144 from indep fits: max_diff=4.219e-15, all <1e-12)
+       [FINDING] Non-z=2 fit rows with nominal 95% CI outside [0.90, 1.10]: 9 rows (models: ['divergence_mix']; all had velocity_applicable=True: 9 rows)
+[PASS] 6. Conservation (all 147/147 rows independently integrated: sub_max=1.828e-13, indep_max=3.641e-13 <= 1e-6, gen_res=1.838e-19, inv_res=6.583e-16)
+[PASS] 7. Ritz truncation (20/20 rows independently verified via parity-split tridiagonal solver, max_diff=3.694e-14 < 1e-12)
+[CONSISTENCY-ONLY] 8. Committed logs (not re-executed via NumPy): eigensolver_diagnostics.csv (4,879 rows, max_res=1.087e-15, max_ortho=1.542e-15 < 1e-11), guard_self_test.json (6/6), verification.json (PASS)
+------------------------------------------------------------------------
+ADVERSARIAL DIAGNOSTICS
+  [REALIZED NORM SWEEP] massive_basis (3 seeds x 10 momenta):
+    ||dA||_2/eps     : min=0.01562 (s3301, L8 [111]) .. max=0.07617 (s3301, X [100])
+    ||dB||_2/eps     : min=0.01485 (s3301, L8 [111]) .. max=0.12912 (s2207, L32 [100])
+  [REALIZED NORM SWEEP] derivative_basis (3 seeds x 10 momenta):
+    ||dA||_2/eps     : min=0.01562 (s3301, L8 [111]) .. max=0.07617 (s3301, X [100])
+    ||dB||_2/eps*ell : min=0.00690 (s1103, L8 [111]) .. max=0.04213 (s2207, L32 [100])
+  [BZ STABILITY CHECK] All 43 stable_Gamma=True models on 35-point irreducible BZ octant: min_omega2 = 0.000e+00 (>=0)
+------------------------------------------------------------------------
+COUNTEREXAMPLE / LOOPHOLE VERIFICATIONS (ATTEMPTS A-D COMPUTED; E-F ANALYTIC ONLY)
+  [ATTEMPT A — T-breaking q-p] Exact skew-adjoint O_h commutant dim = 0 (0); full commutant dim = 2 (2: P_E, P_T); 10x10 symplectic det identity & nilpotent softening ||(Omega M)^2||_F=0.0e+00 verified.
+  [ATTEMPT B — Auxiliary fields] Exact C_4v B1/B2 multiplicity in A_1g=(0,0) & T_1u=(0,0); exact commutant dims: A_1g+E_g+T_2g=3, T_1u+E_g+T_2g=3; Hom(E_g,E_g)=1, Hom(T_2g,T_2g)=1, Hom(E_g,T_2g)=0; 2E_g+2T_2g witness soft count=5 (5).
+  [ATTEMPT C — A_2g + A_2u] Verified exact O_h 1D irreps: C_4v([100]) = B1 + B2 (exact 2 gapless z=1 modes), C_3v([111]) = A2 + A1 (NOT E; fails continuum spin-2).
+    B_X at Gamma (0,0,0)  : omega^2 = [8.0, 8.0, 8.0, 8.0, 8.0]
+    B_X at X_x (pi,0,0)   : omega^2 = [-0.0, 0.0, 1.333333, 2.0, 2.0]
+    B_X at X_y (0,pi,0)   : omega^2 = [-0.0, 0.0, 1.333333, 2.0, 2.0]
+    B_X at X_z (0,0,pi)   : omega^2 = [0.0, 0.0, 1.333333, 2.0, 2.0]
+    B_X at M (pi,pi,0)    : omega^2 = [24.666667, 26.0, 26.0, 26.0, 28.0]
+    B_X at R (pi,pi,pi)   : omega^2 = [66.0, 66.0, 68.0, 68.0, 68.0]
+  [ATTEMPT D — X-point valley in C_regular] O_h cov err=8.39e-15; C_4v at X_x={'A1': [1.333333], 'B1': [-0.0], 'B2': [0.0], 'E': [2.0, 2.0]}; near-X_x z=0.999928 (c=sqrt(8)). Isolates B1+B2 locally at X_x, but O_h forces 3 valleys = 6 global modes.
+========================================================================
+ALL INDEPENDENT VERIFICATION CHECKS COMPLETED SUCCESSFULLY in 7.088 s

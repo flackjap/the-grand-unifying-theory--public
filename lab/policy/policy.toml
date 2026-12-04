@@ -8,7 +8,7 @@
 # Changes to this file reach main only through owner-merged PRs (path is in
 # [paths].owner_only). See lab/policy/POLICY.md for the human-readable version.
 
-version = "0.4"
+version = "0.5"
 
 [authority]
 # Owner activation switches. Recorded only by owner approval of this file.
@@ -19,6 +19,8 @@ publish_public_snapshot = true   # owner 2026-11-29: daily history-free snapshot
                                  # (tools/release/export_public.py: scan-gated, noreply identity, fast-forward only)
 publish_reports_to_main = true   # runner may fast-forward main with ONLY its daily report, LATEST.json and
                                  # the owner-decision register (lab/gutlab/advisor.py RUNNER_PUBLISH_PATHS)
+publish_review_records  = true   # owner decision OD-003 (option A, 2026-12-03): runner also commits verbatim review
+                                 # records to docs/research/review-records/ (disclosure-screened; append-only)
 
 [gates]
 # Work families the runner must refuse regardless of what any plan says.
@@ -82,6 +84,7 @@ immutable = [
   "docs/research/steering/**",
   "docs/research/OWNER_DECISIONS.md",
   "docs/research/owner-decisions.json",
+  "docs/research/review-records/**",   # OD-003: written only by the runner, never by agent patches
 ]
 owner_only = [
   "AGENTS.md", "CLAUDE.md", "GEMINI.md",
@@ -109,6 +112,25 @@ writable = [
   "data/lab/**",
   "figures/lab/**",
 ]
+
+# ---------------------------------------------------------------------------
+# Advisor-handover disclosure (owner authorization 2026-12-03). Fail closed: without this section
+# nothing is handed over as evidence and no handoff is READY. See lab/gutlab/disclosure.py.
+# ---------------------------------------------------------------------------
+[disclosure]
+# The only paths the manifest may list as evidence (each is also content- and reference-screened).
+advisor_evidence = [
+  "research/**", "publication/**", "reports/daily/**", "docs/lab/**", "sim/lab/**", "data/lab/**",
+  "figures/lab/**", "benchmarks/j1/reviews/**", "docs/research/review-records/**",
+]
+# Never handed over, and an artifact that refers to them is withheld.
+never = ["benchmarks/j2/**", "benchmarks/*/submissions/**"]
+# Governance and standards text that names benchmarks without containing their material. It may be
+# referred to without a content screen, and it is never itself listed as evidence.
+reference_exempt = ["docs/standards/**", "AGENTS.md", "CLAUDE.md", "GEMINI.md"]
+max_reference_depth = 2          # levels of indirect references followed
+max_scan_files = 400             # per handed-over artifact; exceeding it withholds the artifact
+max_scan_bytes = 8_000_000
 
 # ---------------------------------------------------------------------------
 # Delegated merge (INACTIVE until authority.delegated_merge = true).

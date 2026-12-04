@@ -172,6 +172,10 @@ class Lab:
             iid = self.state.start_invocation(self.run_id, task_id, role, provider, model, log_dir)
             with sandbox.EgressProxy(allow, deny, log_dir / "egress.jsonl") as px:
                 env = sandbox.worker_env(p.home(), ws, px.port, p.path_dirs(), p.env_extra())
+                if role != "smoke":  # OD-002: sanctioned task scratch (never integrated); temp files go there
+                    scratch = workspace.scratch_dir(ws)
+                    env["LAB_SCRATCH"] = str(scratch)
+                    env["TMPDIR"] = str(scratch / "tmp")
                 prof = sandbox.profile(ws, p.home(), px.port, read_only=p.read_only_paths())
                 cmd = p.command(prompt, schema, ws, role, out_dir)
                 tmo = self.cfg["invocation"]["timeout_minutes"] * 60

@@ -1,0 +1,103 @@
+### B4S-R1-02 / D5c: fixed-wall discrete continuation (b4s_spectral fw w h R)
+# S_dir: direct solve of the discrete K_0 X1 = -G Phi (as in r1 'd5').  dQdisc_dw_fixed_wall_d*: central difference of
+# Q_disc = 2 w 4 pi h sum a_i^2 along the discrete family with the sigma ghost rule s_{N+1}=cw, s_{N+2}=2cw-s_N (cw fixed),
+# steps 1e-5 and 1e-4.  X1fw = -(sqrt2 da/dw, 0, ds/dw) of that family; its residual in K_0 X = -G Phi incl. the last W row.
+# dQ_dw_sigma_inf, dC_dw_sigma_inf: sigma(inf)=1 family (step 1e-5).  dQ_dR, dC_dR: box-radius derivatives at fixed w,
+# sigma(inf)=1 (R +- h).  S_R_approx = Q'/(1 + w C'/R) (large-box approximation; with r1's step 1e-4 and with 1e-5);
+# S_R_with_box_terms = [Q'(1-C_L) + Q_L C']/[1 - C_L + w C'/R] (continuum-box scaling expression incl. box-radius terms).
+# The residual columns are rounding-level and run-specific (they differ between runs; REPORT §2.6, §5.2).
+omega,h,r_max,N,base_wall_resid,fw_newton_res_max,S_dir,dQdisc_dw_fixed_wall_d1e-5,rel_vs_S_dir,dQdisc_dw_fixed_wall_d1e-4,rel_vs_S_dir,S_from_X1fw,X1fw_rel_resid_all_rows,X1fw_resid_last_W_row,dQ_dw_sigma_inf_dw1e-5,dC_dw_sigma_inf_dw1e-5,dQ_dR,dC_dR,S_R_approx_dw1e-4,rel_S_dir_vs_approx_dw1e-4,S_R_approx_dw1e-5,rel_S_dir_vs_approx_dw1e-5,S_R_with_box_terms,rel_S_dir_vs_box_terms
+0.300,0.200,40.0,199,2.80e-13,3.32e-13,-1480.362517,-1480.362524,4.184e-09,-1480.363098,3.924e-07,-1480.362521,1.270e-08,7.401e-10,-1170.193422,-27.936317,-5.187e-12,4.441e-13,-1480.362886,-2.488e-07,-1480.362491,1.749e-08,-1480.362491,1.749e-08
+0.300,0.100,40.0,399,1.05e-12,1.15e-12,-1480.362372,-1480.362381,5.856e-09,-1480.362954,3.926e-07,-1480.362378,3.032e-08,2.961e-09,-1170.193403,-27.936310,6.439e-10,-5.080e-11,-1480.362771,-2.691e-07,-1480.362371,7.714e-10,-1480.362371,7.695e-10
+0.300,0.200,60.0,299,5.48e-13,6.51e-13,-1360.186442,-1360.186447,3.520e-09,-1360.186887,3.277e-07,-1360.186444,1.834e-08,7.401e-10,-1170.193430,-27.936316,5.826e-12,-8.527e-13,-1360.186762,-2.351e-07,-1360.186419,1.657e-08,-1360.186419,1.657e-08
+0.300,0.100,60.0,599,2.49e-12,2.49e-12,-1360.186342,-1360.186347,3.456e-09,-1360.186788,3.279e-07,-1360.186345,6.961e-08,5.921e-09,-1170.193386,-27.936312,-4.140e-10,5.421e-11,-1360.186691,-2.566e-07,-1360.186336,4.829e-09,-1360.186336,4.830e-09
+0.300,0.200,80.0,399,6.81e-13,9.47e-13,-1307.129925,-1307.129926,9.477e-10,-1307.130318,3.011e-07,-1307.129924,2.753e-08,1.924e-08,-1170.193438,-27.936315,3.540e-10,-6.256e-11,-1307.130229,-2.330e-07,-1307.129911,1.054e-08,-1307.129911,1.054e-08
+0.474,0.200,40.0,199,6.46e-13,6.66e-13,-321.994560,-321.994561,1.257e-09,-321.994601,1.279e-07,-321.994560,1.207e-08,2.072e-08,-281.482302,-10.617436,1.990e-12,-5.507e-13,-321.994601,-1.269e-07,-321.994568,-2.352e-08,-321.994568,-2.352e-08
+0.474,0.100,40.0,399,2.31e-12,2.07e-12,-321.994329,-321.994329,4.628e-10,-321.994370,1.284e-07,-321.994329,5.659e-08,4.145e-08,-281.482124,-10.617428,-2.603e-10,3.233e-11,-321.994362,-1.052e-07,-321.994329,-5.855e-10,-321.994329,-5.803e-10
+0.474,0.200,60.0,299,6.48e-13,6.81e-13,-307.254079,-307.254080,5.678e-09,-307.254114,1.163e-07,-307.254080,2.229e-08,1.998e-08,-281.482303,-10.617435,2.487e-13,-1.599e-13,-307.254112,-1.074e-07,-307.254081,-6.454e-09,-307.254081,-6.454e-09
+0.474,0.100,60.0,599,2.13e-12,2.66e-12,-307.253865,-307.253861,-1.301e-08,-307.253900,1.141e-07,-307.253861,9.300e-08,2.961e-09,-281.482126,-10.617427,-1.750e-10,-3.499e-11,-307.253896,-9.996e-08,-307.253865,-1.944e-09,-307.253865,-1.934e-09
+0.474,0.200,80.0,399,9.47e-13,8.88e-13,-300.378612,-300.378613,4.235e-09,-300.378645,1.116e-07,-300.378613,3.547e-08,2.368e-08,-281.482304,-10.617435,6.239e-10,-3.595e-11,-300.378643,-1.050e-07,-300.378612,-3.104e-09,-300.378612,-3.125e-09
+0.700,0.200,40.0,199,3.26e-13,5.18e-13,-105.120929,-105.120929,-2.737e-09,-105.120934,4.756e-08,-105.120929,2.162e-08,2.146e-08,-95.350025,-5.311391,-1.714e-12,-5.329e-13,-105.120953,-2.226e-07,-105.120949,-1.832e-07,-105.120949,-1.832e-07
+0.700,0.100,40.0,399,2.43e-12,2.31e-12,-105.120968,-105.120967,-6.578e-09,-105.120973,4.793e-08,-105.120967,6.902e-08,4.145e-08,-95.350031,-5.311399,2.454e-10,-9.276e-11,-105.120974,-5.580e-08,-105.120970,-2.048e-08,-105.120970,-2.049e-08
+0.700,0.200,60.0,299,5.92e-13,6.07e-13,-101.648808,-101.648807,-1.743e-09,-101.648812,4.546e-08,-101.648807,3.212e-08,2.294e-08,-95.350025,-5.311391,5.457e-11,-3.478e-11,-101.648823,-1.551e-07,-101.648819,-1.100e-07,-101.648819,-1.100e-07
+0.700,0.100,60.0,599,2.31e-12,3.49e-12,-101.648833,-101.648834,1.349e-08,-101.648837,4.518e-08,-101.648834,1.195e-07,6.157e-17,-95.350033,-5.311396,-1.226e-10,4.277e-11,-101.648838,-4.912e-08,-101.648834,-1.585e-08,-101.648834,-1.585e-08
+0.700,0.200,80.0,399,9.18e-13,8.88e-13,-99.997362,-99.997363,1.098e-08,-99.997366,4.356e-08,-99.997363,4.773e-08,1.469e-17,-95.350021,-5.311394,5.307e-11,-4.889e-11,-99.997374,-1.234e-07,-99.997369,-7.154e-08,-99.997369,-7.154e-08
+0.900,0.200,40.0,199,4.35e-13,5.01e-13,-78.873362,-78.873362,1.825e-09,-78.873373,1.441e-07,-78.873362,2.835e-08,1.036e-08,-69.979027,-5.011880,1.950e-08,1.783e-09,-78.873374,-1.516e-07,-78.873362,-5.739e-09,-78.873362,-7.362e-09
+0.900,0.100,40.0,399,1.82e-12,2.15e-12,-78.873509,-78.873509,6.751e-09,-78.873520,1.454e-07,-78.873510,9.462e-08,4.737e-08,-69.979142,-5.011887,1.952e-08,1.772e-09,-78.873517,-1.073e-07,-78.873508,1.408e-08,-78.873508,1.246e-08
+0.900,0.200,60.0,299,6.12e-13,6.56e-13,-75.667577,-75.667577,-5.411e-09,-75.667586,1.236e-07,-75.667577,3.703e-08,1.036e-08,-69.979030,-5.011878,2.918e-12,-2.593e-12,-75.667587,-1.340e-07,-75.667579,-2.868e-08,-75.667579,-2.868e-08
+0.900,0.100,60.0,599,2.49e-12,2.33e-12,-75.667710,-75.667712,2.343e-08,-75.667719,1.214e-07,-75.667712,1.712e-07,4.622e-17,-69.979144,-5.011884,3.013e-10,-1.607e-10,-75.667718,-1.077e-07,-75.667711,-1.033e-08,-75.667711,-1.034e-08
+0.900,0.200,80.0,399,8.59e-13,9.47e-13,-74.160464,-74.160465,8.137e-09,-74.160473,1.157e-07,-74.160465,6.763e-08,2.072e-08,-69.979031,-5.011878,-1.582e-10,1.862e-11,-74.160473,-1.210e-07,-74.160467,-3.559e-08,-74.160467,-3.558e-08
+# r3 regression assertions on this run (sanity bounds, not pre-registered): 20 rows; S_dir < 0;
+# |rel(fixed-wall slope, step 1e-5) vs S_dir| <= 1e-6; X1fw relative residual <= 1e-5; last-W-row residual <= 1e-5;
+# fixed-wall Newton residual <= 1e-10.  Maxima of this run are printed (they are run-specific).
+this run: rows=20 max|rel| step1e-5=2.343e-08 step1e-4=3.926e-07 ; max X1fw rel resid=1.712e-07 ; max last-W-row resid=4.737e-08 at (w,h,R)=(0.900,0.100,40.0) ; max fw Newton resid=3.49e-12 ; max S_dir=-74.160464
+  CHECK OK   fixed-wall continuation: 20 rows within the regression bounds
+### B4S-R1-01 / B4S-R2-01: analyzer gate (expected: archived inputs accepted, every corruption rejected with exit 2
+### and NO output published; --validate writes nothing in either case)
+POS archived inputs (full analysis) | exit=0 (expected 0) | outputs published=yes (expected yes) | temp files left=0 | first problem: none
+  CHECK OK   POS archived inputs (full analysis)
+  CHECK OK   POS verdicts.csv byte-identical to archive
+  CHECK OK   POS controls.txt byte-identical to archive
+POS archived inputs (--validate) | exit=0 (expected 0) | outputs published=no (expected no) | temp files left=0 | first problem: none
+  CHECK OK   POS archived inputs (--validate)
+NEG all omega=0.300 rows removed from spectrum_summary.csv (r1 reviewer's control) | exit=2 (expected 2) | outputs published=no (expected no) | temp files left=0 | first problem: spectrum_summary.csv: 12 expected key(s) missing, e.g. [(0.3, 0, 0.1, 40.0), (0.3, 0, 0.1, 60.0), (0.3, 0, 0.2, 40.0), (0.3, 0, 0.2, 60.0)]
+  CHECK OK   NEG all omega=0.300 rows removed from spectrum_summary.csv (r1 reviewer's control)
+NEG one spectrum_summary.csv row duplicated | exit=2 (expected 2) | outputs published=no (expected no) | temp files left=0 | first problem: spectrum_summary.csv: 1 duplicated key(s), e.g. [(0.3, 0, 0.2, 40.0)]
+  CHECK OK   NEG one spectrum_summary.csv row duplicated
+NEG one supplementary row removed | exit=2 (expected 2) | outputs published=no (expected no) | temp files left=0 | first problem: spectrum_supplementary_h005.csv: 1 expected key(s) missing, e.g. [(0.3, 0, 0.05, 40.0)]
+  CHECK OK   NEG one supplementary row removed
+NEG one background row removed | exit=2 (expected 2) | outputs published=no (expected no) | temp files left=0 | first problem: background.csv: 1 expected key(s) missing, e.g. [(0.3, 0.2, 40.0)]
+  CHECK OK   NEG one background row removed
+NEG one top_eigenvalues row removed | exit=2 (expected 2) | outputs published=no (expected no) | temp files left=0 | first problem: top_eigenvalues.csv: 1 expected key(s) missing, e.g. [(0.3, 0, 0.2, 40.0, '0')]
+  CHECK OK   NEG one top_eigenvalues row removed
+NEG C4 seed-3 line removed from raw controls | exit=2 (expected 2) | outputs published=no (expected no) | temp files left=0 | first problem: raw C4 lines do not match the complete pre-registered settings: missing [('mfls', 0.474, 0, 0.2, 40.0, 199, 3, 2000.0, 0.01)], unexpected []
+  CHECK OK   NEG C4 seed-3 line removed from raw controls
+NEG omega=0.300 rows removed (--validate) | exit=2 (expected 2) | outputs published=no (expected no) | temp files left=0 | first problem: spectrum_summary.csv: 12 expected key(s) missing, e.g. [(0.3, 0, 0.1, 40.0), (0.3, 0, 0.1, 60.0), (0.3, 0, 0.2, 40.0), (0.3, 0, 0.2, 60.0)]
+  CHECK OK   NEG omega=0.300 rows removed (--validate)
+NEG r3 M-FLS C4 settings T=2000.0 dt=0.0100 replaced by T=20.0 dt=0.1000 (r2 reviewer's case) | exit=2 (expected 2) | outputs published=no (expected no) | temp files left=0 | first problem: raw C4 lines do not match the complete pre-registered settings: missing [('mfls', 0.474, 0, 0.2, 40.0, 199, 1, 2000.0, 0.01), ('mfls', 0.474, 0, 0.2, 40.0, 199, 2, 2000.0, 0.01), ('mfls', 0.474, 0, 0.
+  CHECK OK   NEG r3 M-FLS C4 settings T=2000.0 dt=0.0100 replaced by T=20.0 dt=0.1000 (r2 reviewer's case)
+NEG r3 column zero2_abs removed from spectrum_summary.csv, all keys kept (r2 reviewer's case) | exit=2 (expected 2) | outputs published=no (expected no) | temp files left=0 | first problem: spectrum_summary.csv: column header differs from the expected schema (missing ['zero2_abs'], unexpected [])
+  CHECK OK   NEG r3 column zero2_abs removed from spectrum_summary.csv, all keys kept (r2 reviewer's case)
+NEG r3 column zero2_abs removed (--validate) | exit=2 (expected 2) | outputs published=no (expected no) | temp files left=0 | first problem: spectrum_summary.csv: column header differs from the expected schema (missing ['zero2_abs'], unexpected [])
+  CHECK OK   NEG r3 column zero2_abs removed (--validate)
+NEG r3 column third_abs removed from the supplementary file | exit=2 (expected 2) | outputs published=no (expected no) | temp files left=0 | first problem: spectrum_supplementary_h005.csv: column header differs from the expected schema (missing ['third_abs'], unexpected [])
+  CHECK OK   NEG r3 column third_abs removed from the supplementary file
+NEG r3 background.csv column Q renamed | exit=2 (expected 2) | outputs published=no (expected no) | temp files left=0 | first problem: background.csv: column header differs from the expected schema (missing ['Q'], unexpected ['Qx'])
+  CHECK OK   NEG r3 background.csv column Q renamed
+NEG r3 last top_eigenvalues row truncated by one field | exit=2 (expected 2) | outputs published=no (expected no) | temp files left=0 | first problem: top_eigenvalues.csv row 481: field count differs from the header
+  CHECK OK   NEG r3 last top_eigenvalues row truncated by one field
+NEG r3 KG C4 time step dt=0.0020 replaced by 0.0100 | exit=2 (expected 2) | outputs published=no (expected no) | temp files left=0 | first problem: raw C4 lines do not match the complete pre-registered settings: missing [('kg', 0.0, 0, 0.1, 40.0, 399, 1, 6.0, 0.002)], unexpected [('kg', 0.0, 0, 0.1, 40.0, 399, 1, 6.0, 0.01)]
+  CHECK OK   NEG r3 KG C4 time step dt=0.0020 replaced by 0.0100
+NEG r3 C3 line (h=0.1, r_max=60) with wrong N | exit=2 (expected 2) | outputs published=no (expected no) | temp files left=0 | first problem: raw C3 lines do not match the complete pre-registered settings: missing [(0.1, 60.0, 599, 0), (0.1, 60.0, 599, 1)], unexpected [(0.1, 60.0, 399, 0), (0.1, 60.0, 399, 1)]
+  CHECK OK   NEG r3 C3 line (h=0.1, r_max=60) with wrong N
+NEG r3 C3 l=0 line with non-finite rel_diff | exit=2 (expected 2) | outputs published=no (expected no) | temp files left=0 | first problem: raw C3 l=0 line without finite rel_diff: C3 KG h=0.200 r_max=40.0 N=199 l=0 phi0_shoot=4.3373876802 newton_res=7.99e-15 m
+  CHECK OK   NEG r3 C3 l=0 line with non-finite rel_diff
+NEG r3 assembly failure: corrupted COPY of the B2 file (non-numeric omega in a valid row) | exit=2 (expected 2) | outputs published=no (expected no) | temp files left=0 | first problem: B4S ANALYZER ASSEMBLY FAILED (ValueError: could not convert string to float: 'x'); nothing written
+  CHECK OK   NEG r3 assembly failure: corrupted COPY of the B2 file (non-numeric omega in a valid row)
+### B4S-R1-01: run_all.sh with an injected job failure (B4S_OMEGAS=0.30; the job's output path is a directory)
+# expected: exit 1, 'background job(s) failed', nothing assembled in the output directory
+run_all.sh exit=1 | ERROR: 1 background job(s) failed; no output assembled (build dir kept: sim/lab/b4s/build_r2/fi_build) | files in output dir: 0
+  CHECK OK   run_all.sh job-failure injection rejected
+### B4S-R1-03 / B4S-R2-04: C4 masking control on the archived seed-1 trajectory (omega=0.474, l=0, h=0.2, r_max=40, T=2000)
+# Stylized: a hypothetical extra component eps*exp(gamma t), orthogonal to the archived trajectory, added in quadrature to
+# the archived norm; the least-squares slope of log||y|| on [T/2, T] is refitted.  Tests the inference from a total-norm
+# fit, not whether the sampled matrix has such a mode.  The grid below has 12 (gamma, eps) pairs; statements about it
+# apply to those 12 pairs only.  Expected (archive): base slope 6.816876e-04; (1e-3, 0.1) log-norm change 4.237e-08.
+archived fit on [T/2,T] (1001 samples): slope=6.816876e-04 ; T=2000 ; 1/T=5.000e-04 ; log_norm(T)=7.8399
+gamma,eps,gamma*T,max_abs_change_log_norm_in_window,refitted_slope,slope_change
+1e-03,1e-01,2.0,4.237e-08,6.816876e-04,1.931e-11
+1e-03,1e+00,2.0,4.237e-06,6.816895e-04,1.931e-09
+1e-03,1e+01,2.0,4.235e-04,6.818805e-04,1.930e-07
+1e-03,1e+02,2.0,4.067e-02,6.998698e-04,1.818e-05
+2e-03,1e-01,4.0,2.311e-06,6.816894e-04,1.888e-09
+2e-03,1e+00,4.0,2.310e-04,6.818763e-04,1.887e-07
+2e-03,1e+01,4.0,2.259e-02,7.002060e-04,1.852e-05
+2e-03,1e+02,4.0,8.633e-01,1.397435e-03,7.157e-04
+5e-03,1e-01,10.0,2.804e-01,8.477018e-04,1.660e-04
+5e-03,1e+00,10.0,2.167e+00,2.822832e-03,2.141e-03
+5e-03,1e+01,10.0,4.463e+00,4.830419e-03,4.149e-03
+5e-03,1e+02,10.0,6.765e+00,4.997984e-03,4.316e-03
+# r3: outside the 12-pair grid, the r2 reviewer case gamma*T=2, eps=1e3 (not part of the grid):
+1e-03,1e+03,2.0,1.124e+00,9.542528e-04,2.726e-04
+  CHECK OK   masking control: base slope and the (1e-3, 0.1) log-norm change reproduce the archived values
+SUMMARY: 24 checks, 0 failed

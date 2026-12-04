@@ -20,6 +20,7 @@ The runner commits **directly to `main`**, fast-forward only, touching only thes
 
 - `docs/research/daily-reports/<date>-<run_id>.md`: the sanitized daily report.
 - `docs/research/OWNER_DECISIONS.md` and `docs/research/owner-decisions.json`: the owner-decision register.
+- `docs/research/review-records/<task_id>/*.json`: verbatim review records (owner decision OD-003), in the same commit as the report.
 - `docs/research/daily-reports/LATEST.json`: the manifest. It goes in a **separate, later commit**.
 
 Order: the report and register are committed and pushed first. Then the manifest is committed on top. So `report_ref` always resolves to a commit that already contains the completed report, and that commit is an ancestor of the manifest commit. If anyone commits to `main` in between, the runner rebuilds its commit on the new tip. It never force-pushes, rebases or rewrites history.
@@ -30,18 +31,22 @@ Order: the report and register are committed and pushed first. Then the manifest
 |---|---|
 | `run_id` | Unique, `[A-Za-z0-9-]` (e.g. `lab-20261129-1730-ab12`). |
 | `date` | `YYYY-MM-DD`, Europe/Belgrade. |
-| `status` | One of `READY`, `COMPLETED_WITH_ERRORS`, `INCOMPLETE` (scientific section withheld by the publication scan), `IN_PROGRESS`, `NO_RESEARCH_RUN`. |
-| `narrative` | `reporter` (Claude reporter narrative) or `deterministic` (fallback built from recorded task results when the reporter is unavailable; no interpretation added). |
+| `status` | One of `READY`, `COMPLETED_WITH_ERRORS`, `INCOMPLETE` (the disclosure filter withheld part of the scientific content, or could not certify the handoff), `IN_PROGRESS`, `NO_RESEARCH_RUN`. |
+| `narrative` | `reporter` (Claude reporter narrative) or `deterministic` (fallback built from recorded task results and reviews when the reporter is unavailable or its narrative fails the screen; complete, never truncated, no interpretation added). |
 | `ready_for_review` | `true` only when `status` is `READY`. |
 | `report_path` | Repository-relative path of the report. |
 | `report_ref` | Immutable commit SHA containing the completed report. |
-| `evidence` | `[{path, ref, task_id, branch, pr, review}]`. Only committed artifacts with an accepting independent review, each verified to exist at `ref`. |
-| `pending_not_ready` | Work that exists but is **not** ready for scientific review (unreviewed, uncommitted, or awaiting cross-provider review). |
+| `evidence` | `[{path, ref, task_id, branch, pr, review}]`. Only committed artifacts with an accepting independent review, each verified to exist at `ref` and to pass the disclosure screen (allowlist, whole-artifact content, indirect references). |
+| `pending_not_ready` | Work that exists but is **not** ready for scientific review (unreviewed, uncommitted, or awaiting cross-provider review). Artifacts withheld by the disclosure screen appear only as a count, never by path. |
+| `review_records` | Paths of the review records for the day's tasks (provenance only; they change no claim status). |
+| `disclosure` | Filter provenance: allowlist hash, self-test result, counts of listed and withheld evidence, withheld report sections, whether the register was updated, review records added or attested. |
 | `owner_decisions_path` | Path of the owner-decision register. |
 | `expected_guidance_path` | Where the lab will look for the review of this run. |
 | `policy_sha256`, `generated_at`, `notes` | Provenance. |
 
-**What GPT-6.2 reads:** `LATEST.json` on `main`, then the listed `report_path` at `report_ref` and the listed `evidence` paths at their refs. No branch enumeration or repository search is needed. The manifest is not authorization to access protected submissions.
+**Disclosure (owner authorization 2026-12-03).** The handoff fails closed. Everything listed has passed the lab's disclosure filter (lab policy §5c): an owner-approved allowlist, a whole-artifact content screen (mixed-scope artifacts are withheld whole, never partially redacted), and a check of every repository path the artifact names. `READY` requires the filter's built-in self-test to pass. Paths the lab did not list may not have been screened; this includes the targets of references into owner-approved governance and standards text.
+
+**What GPT-6.2 reads:** `LATEST.json` on `main`, then the listed `report_path` at `report_ref`, the listed `evidence` paths at their refs, and the listed `review_records`. No branch enumeration or repository search is needed. The manifest is not authorization to access protected submissions.
 
 ## 2. Advisor → lab: guidance
 

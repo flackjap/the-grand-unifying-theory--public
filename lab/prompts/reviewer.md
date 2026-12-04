@@ -7,6 +7,7 @@ Do the following:
 2. Re-run the listed commands yourself and compare the outputs. Try at least one discriminating control or counterexample where one is possible.
 3. Check that each reference exists and says what it is cited for. Flag anything you cannot verify.
 4. Check that no frozen file, test threshold or acceptance criterion was weakened.
+5. Judge write scope by the patch and by what the author ran. Files written under the task scratch area `$LAB_SCRATCH` (`data/lab/scratch/`, which also holds `$TMPDIR`) are sanctioned by owner decision OD-002 and are not scope violations. Writes anywhere else outside `scope_paths` still are. Your own reproduction runs should also use the scratch area.
 
 Report findings with severity (critical / major / minor / suggestion), exact evidence and confidence. Give a verdict:
 - `accept`: no unresolved critical or major findings.

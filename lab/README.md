@@ -50,6 +50,8 @@ cd lab
 ./labctl advisor-sync                # import new GPT-6.2 guidance from main (screened)
 ./labctl publish-report [--llm]      # publish today's report, then LATEST.json, to main
 ./labctl publish-public              # push a scan-gated, history-free snapshot of main to the public repo
+./labctl disclosure-selftest         # check the fail-closed advisor-handover filter (policy §5c)
+./labctl publish-review-records [--task TID] [--dry-run]  # operator: commit verbatim review records (OD-003)
 ./labctl decision list|add FILE.json # owner-decision register (OD-NNN)
 ./labctl decide OD-NNN --choice X    # OWNER: interactive, records an owner decision
 ./labctl pause | resume | stop       # idle at next checkpoint / continue / kill worker group and checkpoint
@@ -63,7 +65,8 @@ cd lab
 ./labctl set-claude-token            # OWNER: store `claude setup-token` output in the keychain
 ./labctl login codex|antigravity     # OWNER: one-time sign-in of the lab identity
 ./labctl launchd install|uninstall   # refused unless authority.unattended_scheduling = true
-python3 -m unittest -v tests.test_lab    # 54 tests incl. stop/resume, crash recovery, advisor exchange, merges, public export, killed checks
+python3 -m unittest -v tests.test_lab    # 64 tests incl. stop/resume, crash recovery, advisor exchange, merges, public export, killed checks,
+                                         # handover disclosure (mixed-scope, indirect references, fallback), review records, task scratch
 ```
 
 ## Public snapshot
