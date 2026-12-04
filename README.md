@@ -30,6 +30,8 @@
 
 There is no derived theory here, no experimental confirmation and no new prediction that has been demonstrated. What exists is a set of explicit models. Some recover a piece of known physics under stated assumptions. Several fail gravitational tests or recover the desired behavior only by inheriting assumptions from established physics. No model here is presented as a replacement for general relativity. One claim in the project's own record was publicly withdrawn after an audit. Since the end of November 2026 the lab has also been re-checking its own earlier results, and the first of those checks are [summarized below](#do-the-earlier-results-survive-a-second-look). Every result is scoped to the model and the assumptions it was obtained with, and research records are provisional unless the [claims register](publication/2026-12/CLAIMS_REGISTER.md) says otherwise. The project starts from a belief that things in nature are simple, or are born from simple rules. That is a belief and not a finding, and nothing here proves it.
 
+**Is the hypothesis still worth investigating?** Read the [scientific advisor's assessment (4 December 2026)](docs/research/SCIENTIFIC_ADVISOR_ASSESSMENT_2026-12-04.md) for a qualitative evaluation of the project's progress, the viability of its research directions, the major unresolved challenges and the milestones that would strengthen the case. This is a dated AI advisory opinion, not a scientific result or human peer review.
+
 ---
 
 ## The question most of us walk past
