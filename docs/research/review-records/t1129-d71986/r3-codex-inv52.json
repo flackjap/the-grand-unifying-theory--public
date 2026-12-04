@@ -1,0 +1,128 @@
+{
+  "schema": "gutlab-review-record/1",
+  "task_id": "t1129-d71986",
+  "task_title": "B2: Independent dense-branch check of E/Q and dQ/dω criteria for the M-FLS radial soliton family",
+  "track": "B",
+  "task_author_provider": "claude",
+  "reviewer_provider": "codex",
+  "reviewer_model": "default",
+  "reviewer_session": "01a23085-7aa1-7130-94db-1cc96f806f90",
+  "invocation_id": 52,
+  "reviewed_at": "2026-12-01T08:33:03+01:00",
+  "independence": "cross-provider",
+  "revision": 3,
+  "reviewed_patch_sha256": "f545280c87e3ebb25255a4ddb49d6f1200846c7a1b7b3b6f8598a46ce38edd6d",
+  "integrated_revision": true,
+  "commit_sha": "b747093680275bfa88089836aa5687253e3b5e78",
+  "pr": "https://github.com/flackjap/the-grand-unifying-theory/pull/42",
+  "verdict": "accept",
+  "review": {
+    "verdict": "accept",
+    "summary": "NUMERICAL_OBSERVATION — The B2 pipeline reproduced all 13 archived outputs byte for byte. The six source rows agree within 0.0401%, and all 880 valid rows in the five reported sweeps have computed E/Q < 1 and dQ/dω < 0. DERIVATION — The corrected large-charge normalization and the stated limitations of the stability criteria hold for the nodeless radial M-FLS model. OPEN_QUESTION — The exact low-frequency limit, the behavior between samples, and orbital stability of the coupled system remain unresolved. The patch adds files only under the three authorized paths and leaves frozen files, verification code, and acceptance criteria intact.",
+    "findings": [
+      {
+        "id": "B2-R3-01",
+        "severity": "minor",
+        "target": "Research note §5.3 and S18, b2_mfls_branch.cpp prec output",
+        "finding": "NUMERICAL_OBSERVATION — The archived precision sweep omits both virial ratios, and the phrase ‘all valid points’ in S18 also covers convergence controls if read literally.",
+        "evidence": "A scratch build that added only two output columns found maximum virial residuals of 1.37e-9 and 2.59e-9 across the 86 valid prec rows, including the highest-frequency point. The archived convergence CSV has a flag-valid thr1e-3 row at p = 1e-40 with residuals of 1.84e-4 and 3.37e-4.",
+        "confidence": "high",
+        "requested_action": "Archive the prec virial columns and state explicitly which sweeps the 2.6e-9 bound covers."
+      },
+      {
+        "id": "B2-R3-02",
+        "severity": "minor",
+        "target": "Research note §5.8 and author result on the conditional gap bounds",
+        "finding": "CONDITIONAL_CONSTRUCTION — The formal inequalities should use conservatively rounded thresholds and carry the frequency-chain coverage premise into the frequency-domain conclusions.",
+        "evidence": "At the largest tested error margins the unrounded local threshold is 183.799361468816, so the author result’s literal K < 183.8 is slightly too permissive. The note’s K < 183 is safe. The coverage derivation explicitly assumes increasing ω(p), which can be supplied by the separate turning-point test under its own Lipschitz premise. The author result also uses conflicting inequality directions for the printing allowance in ln p.",
+        "confidence": "high",
+        "requested_action": "Use K < 183 consistently in formal claims, state the monotonicity premise wherever the frequency-domain bounds are invoked, and describe 5.1e-7 as a sufficient upper bound for ln p printing error."
+      },
+      {
+        "id": "B2-R3-03",
+        "severity": "minor",
+        "target": "Research note §4 D2 and §5.4 comparison table",
+        "finding": "DERIVATION — Two displayed expressions have sign or normalization slips. The derived identity and the tabulated relative deviations remain correct.",
+        "evidence": "For σ = 1 − C/R, the boundary term is −4πC δC/R and vanishes in the limit. The low-frequency table labels its column Eω (= Cω), but the exact virial gives Eω = 4πCω. The normalized relative deviations agree.",
+        "confidence": "high",
+        "requested_action": "Correct the boundary-term sign and label the table column as a shared relative deviation."
+      }
+    ],
+    "reproduced": [
+      {
+        "cmd": "TMPDIR=<workspace scratch>/tmp sh sim/lab/b2_run_all.sh",
+        "matched": true,
+        "notes": "Exit 0 in a scratch copy. All 13 outputs matched the supplied r3 archive by recursive diff. The r2 snapshot and pre-run hashes were unavailable for a direct historical comparison."
+      },
+      {
+        "cmd": "python3 -I sim/lab/b2_analyze.py data/lab | cmp - data/lab/b2_summary.txt",
+        "matched": true,
+        "notes": "Byte-identical summary. Independent CSV checks recovered the source-table tolerance, valid-row extrema and the six strictly shrinking low-frequency deviations."
+      },
+      {
+        "cmd": "sim/lab/build/b2_mfls_branch conv",
+        "matched": true,
+        "notes": "The pipeline rerun reproduced the negative control at p = 1e-40. Loose bisection gave dQ/dω = +1.518e6 and valid=0. Base settings gave −5.500e6 and valid=1."
+      },
+      {
+        "cmd": "make verify",
+        "matched": true,
+        "notes": "Exit 0. 30 passed, 0 failed."
+      },
+      {
+        "cmd": "make replay-check",
+        "matched": true,
+        "notes": "Exit 0. 82 passed, 0 failed. Boundary controls passed 11/11, and the deliberate single-field failure exited 1 as required."
+      },
+      {
+        "cmd": "PATH=/opt/homebrew/bin:$PATH make stage0-verify",
+        "matched": true,
+        "notes": "Exit 0. VERIFIED OK at optimize=0 and 1 for 203 manifest entries and 18 CSVs. Both corruption controls rejected the altered copy."
+      }
+    ],
+    "claim_dispositions": [
+      {
+        "statement": "DERIVATION — The Levin–Rubakov box estimate gives C/√Q = 1/√2 in B2 units and the corresponding large-charge coefficients.",
+        "disposition": "supported",
+        "notes": "Independently minimizing πQ/R + 2πR gives C = R = √(Q/2). The box ground-state moment gives R_rms ω = √(π²/3 − 1/2). These are results within the stated approximation. [Levin and Rubakov, arXiv:1010.0030, Eqs. (4)–(10)](https://arxiv.org/pdf/1010.0030)"
+      },
+      {
+        "statement": "DERIVATION — The printed Loiko–Perapechka–Shnir coefficient differs from the converted Levin–Rubakov estimate by √2.",
+        "disposition": "supported",
+        "notes": "Their printed definitions give X = σ, Y = √2 f, Q_LPS = 2Q_B2 and E_LPS = 2E_B2, with C unchanged. The comparison establishes the discrepancy between the printed formulas. Author intent remains open. [Loiko, Perapechka and Shnir, arXiv:1805.11929, §II](https://arxiv.org/html/1805.11929)"
+      },
+      {
+        "statement": "NUMERICAL_OBSERVATION — The 31 valid lowp rows approach the normalized box estimates over the sampled range.",
+        "disposition": "supported",
+        "notes": "The lowest lowp row gives C/√Q = 0.689381914, Qω² = 19.245105 and Eω = 38.004051. All six absolute relative deviations decrease across the sweep."
+      },
+      {
+        "statement": "HYPOTHESIS / OPEN_QUESTION — The leading correction scales as √ω, and the exact limiting coefficients remain open.",
+        "disposition": "supported_with_caveats",
+        "notes": "The finite-sample exponents and penetration estimate motivate the hypothesis. The exact exponent and coefficients remain undetermined for the radial ODE branch."
+      },
+      {
+        "statement": "DERIVATION / CONDITIONAL_CONSTRUCTION — The revised gap widths and outer points support full-interval exclusion under the stated regularity, error and Lipschitz premises.",
+        "disposition": "supported_with_caveats",
+        "notes": "The endpoint-envelope lemma and width inflation by 2ε are correct. A smooth bump inside the archived gap (0.499646386014, 0.501413277440) demonstrates the need for between-sample control. With δQ = B′ and δE = ωB′ − B, the perturbation preserves every tabulated value and the derivative identity while changing Q′ inside the gap. This tests inference from finite data without claiming an additional ODE branch."
+      },
+      {
+        "statement": "NUMERICAL_OBSERVATION — E/Q < 1 and the computed slope is negative at all 880 valid rows, including the runs targeting 0.22 and 0.95.",
+        "disposition": "supported",
+        "notes": "The largest computed E/Q is 0.999989123004424 and the least negative slope is −68.80095598. The highest-frequency row is the rtol 1e-12 prec run at p = 30000. The interval endpoint locations are numerical approximations."
+      },
+      {
+        "statement": "DERIVATION — The energetic and VK-type criteria do not establish orbital stability for the coupled massless-σ system.",
+        "disposition": "supported",
+        "notes": "The energy comparison excludes complete dispersal into free charged quanta under the stated asymptotic premise. The GSS phase-space hypotheses remain unverified for M-FLS. I retrieved GSS Theorems 2–3, the original VK journal abstract confirming linear scope, and Cazenave–Lions §IV confirming orbital stability for the Choquard ground-state orbit. I checked Shatah and Lee–Pang at abstract level and Lieb at abstract level for minimizing-solution existence and uniqueness. Reed–Simon VII.12 is stated for bounded self-adjoint operators, and D6 uses its own resolvent argument. The original FLS check was limited to the APS abstract. [GSS](https://www.dipmat.univpm.it/~demeio/public/Onde%20e%20stabilit%C3%A0/Grillakis_Shatah_Strauss_1987.pdf) [VK](https://radiophysics.unn.ru/issues/1973/7/1020) [Cazenave–Lions](https://scispace.com/pdf/orbital-stability-of-standing-waves-for-some-nonlinear-1ez9s8vpv5.pdf) [FLS](https://journals.aps.org/prd/abstract/10.1103/PhysRevD.13.2739)"
+      },
+      {
+        "statement": "NUMERICAL_OBSERVATION — The r3 solver is unchanged from r2 and regenerates the twelve r2 data files byte for byte.",
+        "disposition": "not_checked",
+        "notes": "The supplied diff is cumulative and the prior snapshot and hashes are absent. Current-snapshot reproducibility passed for all twelve data outputs and the summary."
+      }
+    ],
+    "independence_note": "I independently re-derived the radial virials, first-law identity, local E(Q) concavity, free-dispersal bound, formal Schrödinger–Newton coefficients, spatial Hessian factors and Weyl-sequence argument, fixed-p Wronskian uniqueness, large-charge normalization, and Lipschitz gap bound. I independently compared regenerated CSVs with the historical table, checked the validity and sign counts, tested a between-sample counterexample, and instrumented a scratch solver to print the omitted virials. The pipeline and repository checks ran with Apple clang 21.0.0 and Python 3.14.8. The snapshot has no Git metadata, so these runs attest to the supplied snapshot. The exact PR head still requires verification before merge."
+  },
+  "note": "Recorded verbatim by the lab runner from its local invocation log, under owner decision OD-003 (option A). This record is provenance only. It does not change the status of any claim; claims-register updates require a reviewed lab PR."
+}

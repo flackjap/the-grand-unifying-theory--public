@@ -1,0 +1,207 @@
+{
+  "schema": "gutlab-review-record/1",
+  "task_id": "t1203-57304c",
+  "task_title": "B4s: Linearized spectral stability of the M-FLS radial soliton in the l=0,1,2 angular sectors (B2 OQ1/OQ5/OQ9; ladder X3/X4, spectral criterion)",
+  "track": "B",
+  "task_author_provider": "claude",
+  "reviewer_provider": "antigravity",
+  "reviewer_model": "gemini-4-neon-high",
+  "reviewer_session": "6f06565f-2441-4ec3-8e21-69397e9d9955",
+  "invocation_id": 87,
+  "reviewed_at": "2026-12-03T14:14:14+01:00",
+  "independence": "cross-provider",
+  "revision": 0,
+  "reviewed_patch_sha256": "d77745f324c33ffb054a46cbe3492cf36ce20e503acbefe76f2729f346cb2393",
+  "integrated_revision": false,
+  "commit_sha": null,
+  "pr": null,
+  "verdict": "revise",
+  "review": {
+    "claim_dispositions": [
+      {
+        "disposition": "supported",
+        "notes": "Independently re-derived D1, D2, and D4 from docs/Faza_A_B_Mikrodinamicki_Model_MFLS_E7.md lines 95-101 and 127-130 (all signs, sqrt(2) rescaling, 2*sqrt(2)*sigma0*f coupling, +/-2*omega gyroscopic terms, l(l+1)/r^2 centrifugal term, and (-1)^(l+1) origin parity verified). Additionally verified numerically against a standalone full nonlinear lab-frame radial M-FLS PDE integrator at omega=0.90, l=0: the linearized eigenmode matches nonlinear evolution to 1.27e-5 relative over T=100 (dt=0.002), whereas flipping the sign of G degrades agreement to 3.30 (330,000x worse) and halving K_UW shifts |lambda_3| from 0.04301 to 0.05293.",
+        "statement": "The linearization about psi=f e^{-i omega t}, sigma=sigma0 in co-rotating variables U=sqrt2 u, V=sqrt2 v, W=w is X''+G X'+K X=0 with K_l = [[D_l+sigma0^2-omega^2,0,2sqrt2 sigma0 f],[0,D_l+sigma0^2-omega^2,0],[2sqrt2 sigma0 f,0,D_l+2f^2]], D_l=-d^2/dr^2+l(l+1)/r^2 acting on rho=r*field, G_UV=+2omega=-G_VU; each l decouples and is m-independent."
+      },
+      {
+        "disposition": "supported",
+        "notes": "Independently re-derived via block determinant det(lambda I - A) = det(lambda^2 I + lambda G + K) and transposition using K = K^T, G = -G^T real. Holds exactly for the discretized matrices because boundary ghosts in buildD modify only diagonal entries.",
+        "statement": "The spectrum is invariant under lambda -> -lambda and lambda -> conj(lambda) for symmetric K and skew G (continuum formally; discrete matrices exactly)."
+      },
+      {
+        "disposition": "supported_with_caveats",
+        "notes": "Major caveat (Finding B4S-01): the formal algebraic calculation is correct when boundary terms vanish, and the discrete Jordan chain does have length 2 at all four sampled omega values. However, the stated finite-dimensional identity (solvability scalar equals dQ/domega) is FALSE on B4s's actual discrete Dirichlet-box operator K_0: the background uses harmonic exterior BC s'(r_max)=1 so partial_omega s(r_max) = -C'(omega) != 0 violates the perturbation's Dirichlet BC rho_W(r_max)=0. Independent direct solves of K_0 X_1^Dir = -G Phi show <Phi, Phi + G X_1^Dir> differs from dQ/domega (at fixed sigma(inf)=1) by 10.3%-26.5% at r_max=40 (-1480.4 vs -1170.2 at omega=0.30) and 6.6%-16.2% at r_max=60 (shrinking as O(1/r_max)). In the continuum on R^3, partial_omega sigma_0 ~ -C'(omega)/r is not in L^2(R^3), so D5 also requires an explicit function-space/formal premise (analogous to D7's P2).",
+        "statement": "The l=0 phase-mode Jordan chain at lambda=0 has length exactly 2 iff dQ/domega != 0 (the solvability scalar equals dQ/domega)."
+      },
+      {
+        "disposition": "supported",
+        "notes": "Independently verified both via the author's conserved Hermitian energy E(t) and directly via the quadratic root formula for lambda^2 ||X_0||^2 + i b lambda + <X_0, K X_0> = 0 (b real from skew G, <X_0, K X_0> >= 0 from symmetric K >= 0), which forces lambda in iR.",
+        "statement": "If K_l >= 0 then sector l has no eigenvalue off the imaginary axis (conserved energy argument)."
+      },
+      {
+        "disposition": "supported",
+        "notes": "Independently re-derived D7a, D7b, and D7c step-by-step. All signs check out: sigma_0' > 0, sigma_0(0) < omega (with omega in (0,1) implied by exponential decay of f), f' < 0 on (0, inf); T_U = sqrt(2) r f' < 0, T_W = r sigma_0' > 0, c = 2*sqrt(2)*sigma_0*f > 0, so -c T_U T_W > 0 in the exact pointwise Picone identity (T a)(-(T a)'') = T^2 a'^2 + a^2 T(-T'') - (T^2 a a')'. Real symmetry implies Hermitian positivity on complex vectors. Properly labelled CONDITIONAL_CONSTRUCTION with P2 left explicit and unverified, and not used for verdicts.",
+        "statement": "Under premises P1 (smooth nodeless decaying solution, sigma0(0)>0) and P2 (vanishing boundary terms in the function space), f'<0 and sigma0'>0, K_1 >= 0 with kernel spanned by the translation mode, and K_l > 0 for l>=2; hence no off-axis eigenvalues with finite-energy eigenvectors in l>=1."
+      },
+      {
+        "disposition": "supported",
+        "notes": "Audited all 48 rows of spectrum_summary.csv, 12 rows of spectrum_supplementary_h005.csv, and 480 rows of top_eigenvalues.csv in Python: max_re = 1.320615e-7 (verdict), 3.621616e-7 (supplementary), max Re outside |lambda|<1e-5 in top_eigenvalues.csv = 1.283034e-13. Reproduced representative settings with b4s_spectral and independently confirmed zero growing modes (max Re <= 1.08e-14) across all 12 (omega, l) cells in a standalone 2nd-order finite-difference solver and at r_max=80.",
+        "statement": "No eigenvalue with Re(lambda) >= 1e-3 occurs at any of the 48 pre-registered settings or 12 supplementary runs; max Re lambda = 1.32e-7 (verdict settings) and 3.6e-7 (h=0.05), always in the l=0 zero cluster; outside the cluster Re <= 1.3e-13 in the verdict settings."
+      },
+      {
+        "disposition": "supported",
+        "notes": "Re-ran sim/lab/b4s/b4s_analyze.py on the archived CSVs and reproduced verdicts.csv (identical ignoring CRLF/LF) and controls.txt (exact match), and independently verified all 12 verdict rows in Python. Author properly adhered to the pre-registered decision rule without post-hoc modification.",
+        "statement": "Binding pre-registered verdict for all 12 (omega,l) cells: INCONCLUSIVE, caused by the pre-registered strict/tolerance disagreement clause firing on rounding-level increases; the tolerance reading alone meets NO RESOLVED GROWING MODE in all 12 cells (non-binding); no cell meets GROWING."
+      },
+      {
+        "disposition": "supported",
+        "notes": "Independently reproduced exact serial values: spec 0.70 0 0.2 40 gave 1.694683e-8 (vs 5.736531e-8 archived parallel), spec 0.474 2 0.2 40 gave 1.199298e-14 (vs 2.160045e-14 archived parallel), and all physics-level columns matched bit-for-bit. Also tested and confirmed the author's threading hypothesis: setting VECLIB_MAXIMUM_THREADS=1 makes serial and 4-way parallel runs bit-identical.",
+        "statement": "Rounding-level eigenvalue real parts (1e-14 to 1e-7) are not bit-reproducible between the archived 4-job parallel run and serial re-runs (e.g. omega=0.70,l=0,(0.2,40): 5.74e-8 archived vs 1.69e-8 serial); serial re-runs are identical to each other; physics-level columns unchanged. Individual binding verdicts may flip INCONCLUSIVE<->NO RESOLVED on rerun, never to GROWING."
+      },
+      {
+        "disposition": "supported",
+        "notes": "Verified across all 60 rows of spectrum_summary.csv and spectrum_supplementary_h005.csv (l=1 minK in [4.861e-5, 3.412e-4], l=2 minK in [9.202e-3, 2.073e-2], l=0 n_neg_K_below_m1e-8 = 1 everywhere with minK in [-0.17493, -0.04686]) and reproduced via dsyev on representative runs.",
+        "statement": "Discrete K_1 and K_2 are positive definite at every setting (min eigenvalue 4.9e-5..3.4e-4 for l=1, 9.2e-3..2.1e-2 for l=2); K_0 has exactly one eigenvalue below -1e-8 (-0.047, -0.116, -0.175, -0.101 at the four omegas)."
+      },
+      {
+        "disposition": "supported",
+        "notes": "Verified across all 60 runs: max c1_neg_abs = 1.834e-12 (3.411e-13 over 48 verdict runs), max c1_neg_rel = 3.747e-14 (1.206e-14 over 48 verdict runs), max c1_conj = 0.000e+00. Reproduced on representative settings.",
+        "statement": "C1: max distance of the computed spectrum to its -lambda image <= 1.8e-12 absolute (<= 3.7e-14 relative to spectral radius) over 60 runs; conjugation deviation exactly 0."
+      },
+      {
+        "disposition": "supported_with_caveats",
+        "notes": "All quoted numbers verified across all 20 l=0 and 20 l=1 rows: max l=0 symmode_resid_all = 5.280e-13; max z1/sqrt(eps||A||_1) = 1.8683 (real in 9/20, imaginary in 11/20); l=1 translation pair imaginary, h-independent, shrinking by ~1.85 from r_max=40 to 60. Minor caveat (Finding B4S-03d): REPORT §2.6 states the discrete l=1 translation mode holds up to O(h^4), whereas the measured interior residual symmode_resid_rlt_half scales as O(h^(5/2)) (ratio 5.66 = 2^(5/2) per halving) because O(h^4) derivative error divided by h^2 near r=0 gives O(h^2) at O(1) nodes in the l2 norm.",
+        "statement": "C2: the l=0 phase vector is a discrete kernel vector to <= 5.3e-13; the zero pair has |lambda| <= 1.9 sqrt(eps||A||_1) with no r_max trend (rounding-split 2-Jordan block); the l=1 translation pair is purely imaginary, h-independent, |lambda| 1.0e-2..3.7e-3 at r_max=40 and 5.7e-3..2.0e-3 at r_max=60."
+      },
+      {
+        "disposition": "supported",
+        "notes": "Properly labelled HYPOTHESIS with low confidence given two box sizes. Independently strengthened by reviewer's r_max=80 run (|lambda_T| = 2.6418e-3 at omega=0.474 and 1.2940e-3 at omega=0.90, giving 60->80 exponents -1.513 and -1.503), matching a Rayleigh-quotient derivation min K_1 ~ C^2 / (||T||^2 r_max^3) => |lambda_T| ~ r_max^(-3/2).",
+        "statement": "The l=1 translation-mode lift is a box effect that vanishes as r_max -> infinity."
+      },
+      {
+        "disposition": "supported_with_caveats",
+        "notes": "Re-ran all three C3 settings and reproduced every digit bit-for-bit (rel_diff = 6.330e-15, 5.329e-15, 2.948e-15). Caveat (Finding B4S-05, suggestion): as specified by TASK.json, C3 tests omega=0, G=0, single-field only and does not test gyroscopic or inter-field coupling; reviewer's independent 1-node excited M-FLS soliton control (omega=0.668694, G != 0) confirmed the 3-field companion pipeline detects a genuine complex-quartet instability lambda = 0.012643 +/- 0.145955 i, cross-checked by full nonlinear lab-frame M-FLS PDE evolution.",
+        "statement": "C3: for the static cubic Klein-Gordon ground state, the dgeev companion pipeline reproduces sqrt(-mu_min) from dsyev to <= 6.3e-15 relative at three settings (e.g. 3.916422701950 at h=0.1)."
+      },
+      {
+        "disposition": "supported_with_caveats",
+        "notes": "Re-ran all 6 C4 commands and reproduced every number bit-for-bit; verified timeseries norm ratios 1.9636 (500->1000) and 2.0374 (1000->2000) from c4_timeseries_w0474_l0_seed1.csv. Minor caveat (Finding B4S-03b): REPORT §5.3 line 309 cites C4's serial spectral_maxRe = 1.4e-14 without flagging that the verdict table (§5.2 line 223) has 2.7e-14 from the parallel archived run for that same setting.",
+        "statement": "C4: at omega=0.474, l=0, (h,r_max)=(0.2,40), RK4 from random data over T=2000 gives log-norm slopes 6.72-6.82e-4 on [T/2,T] (3 seeds), with norm ratios 1.96 (500->1000) and 2.04 (1000->2000), i.e. linear-in-t Jordan growth, not exponential; resolvable rates only >~ 1/T = 5e-4. Supplementary l=1,2 slopes ~1e-6; KG time-domain rate 3.91640 vs spectral 3.916423."
+      },
+      {
+        "disposition": "supported",
+        "notes": "Verified directly against data/lab/b2_refine.csv (nearest valid rows match REPORT §6 exactly) and reproduced bg 0.47403 0.1 40 bit-for-bit (Q=63.11519925, E=43.65771584, f0=0.46942414, sigma0=0.14221243 vs B2 63.11520, 43.65772, 0.469424, 0.142212). Neither result is upgraded.",
+        "statement": "Own-solver dQ/domega (-1170.19, -281.48, -95.350, -69.979) agrees in sign with B2's local slopes at the nearest valid samples at all four omegas; this is consistent with the absence of resolved l=0 growth, and neither result upgrades the other."
+      },
+      {
+        "disposition": "supported_with_caveats",
+        "notes": "Properly labelled HYPOTHESIS with low confidence. Reviewer independently computed its eigenvector at r_max=40 (97.9% localized in r<20, field weight U=0.306, V=0.560, W=0.134) and checked r_max=80: at r_max=80 the lowest massless W box mode drops below it to |lambda|=0.03921 (near pi/80=0.03927), while this localized mode remains at |lambda|=0.04309 as the 5th smallest eigenvalue. Because it lies above the massless W continuum threshold (lambda=0) with 13.4% W-weight, in the continuum it is a candidate quasinormal resonance embedded in the W continuum rather than a discrete bound state.",
+        "statement": "At omega=0.90 the third-smallest l=0 |lambda| is 0.0430, the same at both box sizes and below the psi-continuum edge 1-omega; it is an internal oscillation mode on the imaginary axis."
+      },
+      {
+        "disposition": "supported",
+        "notes": "Independently retrieved full ar5iv HTML of arXiv:1805.11929 (Loiko, Perapechka, Shnir 2018, Phys. Rev. D 98, 045018) and verified §II and Figs. 2-3: their classical-stability statement rests solely on E < mQ and the single-branch / no-cusp E(Q) curve, with no linear perturbation spectrum or time evolution computed. Also verified arXiv:2503.04657 (Zhang, Li, Xie, Zhou 2025) and Kapitula-Kevrekidis-Sandstede (2004) bibliographic accuracy.",
+        "statement": "Loiko-Perapechka-Shnir (2018) base their classical-stability statement for the massless-sigma FLS model on the E vs mQ comparison and the branch structure; they compute no perturbation spectrum or time evolution."
+      },
+      {
+        "disposition": "supported",
+        "notes": "Accurately states standard scope boundaries per neutrality standard N3 and §2.2.",
+        "statement": "Absence of resolved growing modes is a necessary condition only; nonlinear, orbital and asymptotic stability are not established; the Dirichlet box cannot resolve the massless continuum near lambda=0."
+      },
+      {
+        "disposition": "supported",
+        "notes": "Appropriate epistemic restraint; no novelty claim is made.",
+        "statement": "Whether D7 or this per-l spectral computation is novel for FLS-type models is unknown."
+      }
+    ],
+    "findings": [
+      {
+        "confidence": "high",
+        "evidence": "In REPORT.md §2.6 (lines 115-121), §9 S6, and AUTHOR_RESULT.json claim #3 (scope: 'M-FLS l=0 sector, finite-dimensional statement assuming a 1-dim kernel'), D5 claims differentiating the background equations gives X_1 = -(sqrt(2) d_w f, 0, d_w sigma_0) solving K X_1 = -G Phi, yielding solvability scalar <Phi, Phi + G X_1> = dQ/domega so the Jordan block has length 2 iff dQ/domega != 0. However, in B4s's finite-dimensional discretization, the background imposes the harmonic exterior BC s'(r_max)=1 (fixing sigma(inf)=1), so d_w s(r_max) = -C'(omega) != 0 violates the perturbation's Dirichlet BC rho_W(r_max)=0. Solving K_0^Dir X_1^Dir = -G Phi directly on B4s's discrete matrix (h=0.2) yields <Phi, Phi + G X_1^Dir> = -1480.36 vs dQ/dw = -1170.19 (-26.5%) at (R=40, w=0.30); -321.99 vs -281.48 (-14.4%) at (R=40, w=0.474); -105.12 vs -95.35 (-10.3%) at (R=40, w=0.70); -78.87 vs -69.98 (-12.7%) at (R=40, w=0.90); and at R=60: -16.2%, -9.2%, -6.6%, -8.1% (shrinking as O(1/r_max)). Furthermore, in the continuum on R^3, d_w sigma_0(r) ~ -C'(omega)/r is not in L^2(R^3) (only dot-H^1), so D5 lacks an explicit function-space/formal premise (unlike D7's P2).",
+        "finding": "D5 (l=0 phase-mode Jordan chain and dQ/domega link) conflates the formal continuum/fixed-sigma(inf) calculation with the finite-dimensional Dirichlet-box operator: the claimed identity <Phi, Phi + G X_1> = dQ/domega fails by 10%-27% at r_max=40 (7%-16% at r_max=60) on B4s's actual discrete matrix K_0, and omits the d_w sigma_0 not-in-L^2 premise in the continuum.",
+        "id": "B4S-01",
+        "requested_action": "Revise REPORT.md §2.6 (D5), §9 (S6), and AUTHOR_RESULT.json claim #3 to separate: (i) the formal continuum calculation (explicitly stating the dot-H^1/vanishing-boundary-term premise since d_w sigma_0 ~ -C'/r is not in L^2), and (ii) the finite-dimensional Dirichlet-box operator, where X_1^Dir satisfies rho_W(r_max)=0 and the exact solvability scalar is (dQ/domega)|_{sigma(r_max)=const}, which differs from (dQ/domega)|_{sigma(inf)=1} by O(1/r_max) (10%-27% at r_max=40, still strongly negative at all four sampled omega, so the discrete Jordan block still has length 2). Also qualify line 121 ('Consequence for a continuous family of finite matrices') accordingly.",
+        "severity": "major",
+        "target": "research/track-b/B4s-linear-spectral/REPORT.md §2.6 (lines 114-121), §9 S6; .lab/AUTHOR_RESULT.json claim #3"
+      },
+      {
+        "confidence": "high",
+        "evidence": "sim/lab/b4s/run_all.sh line 5 states 'each job is deterministic (fixed seeds, no data-dependent threading in the program itself)', contradicting REPORT.md §5.2/§10 which documents non-bit-reproducibility between the 4-job parallel run and serial re-runs. Reviewer tested VECLIB_MAXIMUM_THREADS=1 on macOS Accelerate: both serial and 4-way parallel runs of spec 0.70 0 0.2 40 and spec 0.474 2 0.2 40 became bit-identical (1.694683e-08 and 1.199298e-14). Regarding the author's question in notes_for_reviewer #1: the strict-vs-tolerance disagreement clause in §1.1 was an over-conservative pre-registration choice because ||A||_1 scales as h^-2, so the rounding floor eps_mach*||A||_1 necessarily increases ~4x upon halving h (making NO RESOLVED almost unreachable for a spectrally stable operator). However, the author's refusal to alter the pre-registered rule post-hoc was scientifically correct and strictly required by TASK.json.",
+        "finding": "Misleading determinism comment in run_all.sh contradicts REPORT §5.2/§10; Accelerate threading non-determinism is fixable with VECLIB_MAXIMUM_THREADS=1. Pre-registered strict-reading disagreement clause was structurally biased toward INCONCLUSIVE under h-refinement, though correctly kept unchanged post-hoc.",
+        "id": "B4S-02",
+        "requested_action": "Do NOT change the pre-registered decision rule or re-interpret the archived verdicts post-hoc. Update the stale determinism comment in sim/lab/b4s/run_all.sh line 5 to match REPORT.md §5.2/§10 (and note in REPORT §5.2/§10 that VECLIB_MAXIMUM_THREADS=1 restores bit-reproducibility across serial and parallel runs on Apple Accelerate, without overwriting archived verdicts unless an explicit fresh pre-registered run is authorized).",
+        "severity": "minor",
+        "target": "sim/lab/b4s/run_all.sh (line 5); research/track-b/B4s-linear-spectral/REPORT.md §1.1, §5.2, §10"
+      },
+      {
+        "confidence": "high",
+        "evidence": "(a) Python audit of data/lab/b4s/spectrum_summary.csv: l=1,2 spurious_floor ranges from 1.247e-14 to 1.706e-13 (not '9e-15 to 1.7e-13'; ~9e-15 occurs in max_re, not spurious_floor = max|Re lambda|). (b) REPORT.md line 309 quotes 'same-setting spectral max Re lambda = 1.4e-14' from C4's serial run while §5.2 line 223 lists '2.7e-14' (2.681e-14) from the parallel run for that exact setting (0.474, l=0, 0.2, 40) without noting the link to §5.2's parallel-vs-serial note. (c) docs/Faza_A_B_Mikrodinamicki_Model_MFLS_E7.md lines 95-101 contain the Euler-Lagrange equations; lines 105-110 are the energy functional (REPORT line 62 cites lines 99-106). (d) controls.txt symmode_resid_rlt_half for l=1 drops by 5.66x = 2^(5/2) per halving of h (e.g. w=0.30, R=40: 6.902e-6 -> 1.211e-6 -> 2.137e-7), which is O(h^(5/2)) in the l2 norm rather than O(h^4) (because O(h^4) derivative error multiplied by D_1 ~ O(h^-2) at O(1) near-origin nodes yields O(h^2)/h^(-1/2) = O(h^(5/2))). (e) b4s_analyze.py line 2 docstring omits the required second CLI argument <raw> (line 9 reads sys.argv[2]); b4s_spectral.cpp line 528 comments about a 3-point average not actually applied.",
+        "finding": "Five minor numerical, citation-line, and code-documentation inconsistencies in REPORT.md, b4s_analyze.py, and b4s_spectral.cpp.",
+        "id": "B4S-03",
+        "requested_action": "Fix in REPORT.md: (a) line 249 spurious_floor range to 1.2e-14..1.7e-13; (b) line 309 add a parenthetical noting 1.4e-14 is the serial C4 run vs 2.7e-14 in the archived parallel table (§5.2); (c) line 62/369 source Euler-Lagrange line range to 95-101; (d) §2.6 line 117 clarify that pointwise interior truncation is O(h^4) while the measured l2 interior residual scales as O(h^(5/2)). Fix the usage docstring in b4s_analyze.py line 2 and remove the stale smoothing comment in b4s_spectral.cpp line 528.",
+        "severity": "minor",
+        "target": "research/track-b/B4s-linear-spectral/REPORT.md (lines 62, 117, 249, 309, 369); sim/lab/b4s/b4s_analyze.py (line 2); sim/lab/b4s/b4s_spectral.cpp (line 528)"
+      },
+      {
+        "confidence": "high",
+        "evidence": "AUTHOR_RESULT.json negative_results and REPORT.md §10 note that make verify, make replay-check, and make stage0-verify were not run in the author's session. Reviewer independently ran all three on this snapshot (Apple clang 21.0.0, Python 3.14.8): make verify -> 30 passed, 0 failed; make replay-check -> 82 passed, 0 failed + 11/11 boundary self-tests + negative control pass; make stage0-verify -> VERIFIED OK (optimize=0 and 1, manifest sha256=41af16aa...) + negative control pass.",
+        "finding": "Mandatory AGENTS.md repository verification checks (make verify, make replay-check, make stage0-verify) were deferred by the author; independently verified passing by reviewer.",
+        "id": "B4S-04",
+        "requested_action": "Run make verify, make replay-check, and make stage0-verify on the final PR head commit after revisions and paste their summaries plus toolchain versions into the PR description per AGENTS.md before requesting merge.",
+        "severity": "minor",
+        "target": "research/track-b/B4s-linear-spectral/REPORT.md §10; PR checklist"
+      },
+      {
+        "confidence": "high",
+        "evidence": "C3 tests a single-field static KG model (omega=0, G=0, nf=1) per TASK.json, and C4 reuses the same linear (K, G) matrices, so neither author control independently tests the signs/factors of G and K_UW against the nonlinear M-FLS PDE or checks detection of a G != 0 instability. Reviewer independently verified both: (i) full nonlinear lab-frame M-FLS evolution of the w=0.90, l=0 localized mode (lambda = +/- 0.04301286 i) agrees with linear theory to 1.27e-5 relative over T=100 (dt=0.002), while flipping G -> -G degrades error to 3.30; (ii) a 1-node excited M-FLS soliton at p=1.0 (w=0.668694) yields a genuine 3-field gyroscopic oscillatory instability lambda = 0.012643 +/- 0.145955 i detected by companion dgeev and confirmed by nonlinear lab-frame growth (amp(25)/amp(0)=1.398 vs exp(Re*25)=1.372). Also, at r_max=80, the w=0.90, l=0 mode sits at |lambda|=0.04309 above the lowest W box mode (0.03921) with 13.4% W-weight (97.9% localized in r<20 at r_max=40), confirming it lies inside the massless W continuum (candidate quasinormal resonance rather than true bound state).",
+        "finding": "Methodological observation: C3 only exercises G=0 single-field matrices (as requested by TASK.json), and the w=0.90, l=0 mode at |lambda|=0.0430 is embedded in the massless W continuum (verified at r_max=80).",
+        "id": "B4S-05",
+        "requested_action": "Optional suggestion: note in §5.3/§8 that the w=0.90, l=0 mode at |lambda|=0.0430 lies above the massless W continuum threshold (lambda=0) and would therefore be a quasinormal resonance rather than an isolated bound state in infinite volume if it couples to W. No code change required for C3 (already satisfies TASK.json and verified by reviewer's gyroscopic controls).",
+        "severity": "suggestion",
+        "target": "research/track-b/B4s-linear-spectral/REPORT.md §5.3, §8"
+      }
+    ],
+    "independence_note": "Independently re-derived all analytic steps from scratch (D1-D4 linearization and angular decomposition, D3 spectral symmetry, D5 Jordan chain and boundary-condition analysis, D6 energy bound via both conserved energy and direct quadratic-root formula, D7a-c monotonicity and pointwise Picone identity with all signs verified, plus an analytic Rayleigh-quotient derivation of the l=1 r_max^(-3/2) box scaling). Re-compiled and re-ran b4s_spectral.cpp (all C3 settings, all 6 C4 runs, bg 0.47403, and 6 representative spec settings), re-ran b4s_analyze.py, audited every CSV and report table with an independent Python script, tested VECLIB_MAXIMUM_THREADS=1 determinism across serial and 4-way parallel runs, and executed make verify, make replay-check, and make stage0-verify. Built and ran four standalone discriminating C++ controls not present in the author's code: (1) direct full nonlinear lab-frame M-FLS PDE evolution vs linearized eigenmode at omega=0.90, l=0 plus wrong-sign G and wrong-factor K_UW counterexamples; (2) a genuine 3-field gyroscopic (G != 0) unstable positive control on the 1-node excited M-FLS soliton (omega=0.668694), verified against nonlinear lab-frame PDE growth; (3) an independent 2nd-order finite-difference solver across all 12 (omega, l) cells plus a larger-box r_max=80 check; and (4) direct finite-dimensional Dirichlet-box solves of K_0^Dir X_1^Dir = -G Phi to test D5's solvability scalar against dQ/domega. Independently retrieved arXiv:1805.11929 (ar5iv full HTML) and verified arXiv:2503.04657 and Kapitula-Kevrekidis-Sandstede (2004).",
+    "reproduced": [
+      {
+        "cmd": "g++ -O2 -std=c++17 sim/lab/b4s/b4s_spectral.cpp -o sim/lab/b4s/build_rev/b4s_spectral -framework Accelerate && ./sim/lab/b4s/build_rev/b4s_spectral c3 {0.2 40, 0.1 40, 0.1 60}",
+        "matched": true,
+        "notes": "All 6 C3 lines (l=0,1 at three settings) reproduced bit-for-bit: rel_diff = 6.330e-15, 5.329e-15, 2.948e-15."
+      },
+      {
+        "cmd": "./sim/lab/b4s/build_rev/b4s_spectral c4 mfls 0.474 {0,1,2} 0.2 40 2000 0.01 {1,2,3} && c4 kg 0 0 0.1 40 6 0.002 1",
+        "matched": true,
+        "notes": "All 6 C4 lines reproduced bit-for-bit (fitted_growth[T/2,T] = 6.816876e-4, 6.721652e-4, 6.789616e-4 for l=0 seeds 1-3; 6.677271e-7 for l=1; -4.716109e-7 for l=2; 3.916400e+00 for KG)."
+      },
+      {
+        "cmd": "./sim/lab/b4s/build_rev/b4s_spectral bg 0.47403 0.1 40 && spec {0.30 0 0.2/0.1 40, 0.70 0 0.2 40, 0.90 0 0.2 40, 0.474 1/2 0.2 40}",
+        "matched": true,
+        "notes": "bg 0.47403 matched bit-for-bit; physics-level spectral columns matched bit-for-bit across all 6 settings; rounding-level max_re matched the author's documented serial re-runs (1.694683e-8 for w=0.70 l=0; 1.199298e-14 for w=0.474 l=2) vs archived parallel run. VECLIB_MAXIMUM_THREADS=1 made serial and 4-way parallel runs bit-identical."
+      },
+      {
+        "cmd": "python3 -I sim/lab/b4s/b4s_analyze.py <copy_of_data/lab/b4s> <extracted_raw_c3_c4>",
+        "matched": true,
+        "notes": "Reproduced verdicts.csv (exact content match, CRLF vs LF line endings only) and controls.txt (byte-for-byte exact match)."
+      },
+      {
+        "cmd": "python3 -I sim/lab/b4s/build_rev/audit_csv.py (independent full CSV & B2 comparison audit)",
+        "matched": true,
+        "notes": "Verified all aggregate statistics, verdict arithmetic, B2 dQ/domega nearest-valid values, C1/C2/C4 numbers, and background convergence; caught minor l=1,2 spurious_floor min mismatch (1.247e-14 actual vs 9e-15 in REPORT line 249)."
+      },
+      {
+        "cmd": "Independent C++ discriminating controls (rev_controls.cpp & rev_controls2.cpp, deleted after run)",
+        "matched": true,
+        "notes": "Confirmed: (1) nonlinear lab-frame M-FLS PDE matches linearized w=0.90 l=0 internal mode to 1.27e-5 over T=100 (dt=0.002), while G->-G gives 3.30 error; (2) 1-node excited M-FLS soliton (w=0.668694) shows genuine G!=0 oscillatory instability lambda=0.012643+/-0.145955i confirmed by nonlinear growth; (3) independent 2nd-order FD gives max Re <= 1.08e-14 across all 12 cells; (4) r_max=80 confirms l=1 r_max^(-3/2) scaling (-1.51/-1.50) and w=0.90 l=0 mode at 0.04309 above W box mode 0.03921; (5) D5 discrete Dirichlet solvability scalar differs from dQ/domega by 10.3%-26.5% at R=40 and 6.6%-16.2% at R=60 (Finding B4S-01)."
+      },
+      {
+        "cmd": "make verify && make replay-check && make stage0-verify (binaries cleaned afterward)",
+        "matched": true,
+        "notes": "All three mandatory repo checks exited 0: make verify 30 passed / 0 failed; make replay-check 82 passed / 0 failed + 11/11 boundary self-tests + negative control pass; make stage0-verify VERIFIED OK (optimize=0 and 1) + negative control pass."
+      }
+    ],
+    "summary": "Verdict: revise (one easily fixable major finding in derivation D5 plus minor documentation/hygiene cleanups; core numerical spectral results, controls C1-C4, derivations D1-D4/D6/D7a-c, B2 comparison, N3 scope discipline, and honest adherence to the pre-registered decision rule are all sound and independently verified).\n\nWhat passed independent scrutiny:\n- Linearization (D1, D2, D4), spectral symmetry (D3), energy bound (D6), and the conditional Picone positivity argument for l>=1 (D7a-c) were re-derived from scratch with all signs and factors verified. A standalone nonlinear lab-frame radial M-FLS PDE test confirmed D1/D2/build_mfls to 1.27e-5 relative (while flipping G -> -G degraded agreement by >3e5x), and a 1-node excited M-FLS soliton provided a genuine G != 0 oscillatory instability positive control (lambda = 0.012643 +/- 0.145955 i) confirmed in both dgeev and nonlinear evolution.\n- All C3 and C4 runs, bg 0.47403, and analyzer outputs reproduced bit-for-bit; an independent 2nd-order finite-difference solver across all 12 (omega, l) cells and an r_max=80 check confirmed no growing modes (max Re <= 1.08e-14 in 2nd-order FD) and confirmed the l=1 translation mode r_max^(-3/2) scaling.\n- Governance, scope_paths, file-count/size limits, code independence, references (including independent retrieval of arXiv:1805.11929), and mandatory repo checks (make verify, make replay-check, make stage0-verify, run by reviewer) all pass. The author properly kept the pre-registered decision rule unchanged post-hoc even though the self-added strict-reading disagreement clause made all 12 binding verdicts INCONCLUSIVE due to h^-2 rounding-floor growth.\n\nWhy revise (1 major, 3 minor, 1 suggestion):\n- [MAJOR B4S-01] D5 (REPORT.md §2.6, §9 S6, claim #3) claims as a finite-dimensional derivation that the l=0 phase-mode Jordan solvability scalar equals dQ/domega (via X_1 = -(sqrt(2) d_w f, 0, d_w sigma_0)). On B4s's actual discrete Dirichlet-box matrix K_0, d_w s(r_max) = -C'(omega) != 0 violates the Dirichlet perturbation BC rho_W(r_max)=0; direct computation shows the discrete solvability scalar differs from dQ/domega (at fixed sigma(inf)=1) by 10.3%-26.5% at r_max=40 and 6.6%-16.2% at r_max=60 (it equals (dQ/dw)|_{sigma(r_max)=const}, still negative, converging to dQ/dw as O(1/r_max)). In the continuum, d_w sigma_0 ~ -C'/r is not in L^2(R^3), so D5 also omits its formal/dot-H^1 premise.\n- [MINOR B4S-02..04] Update stale determinism comment in run_all.sh (and note VECLIB_MAXIMUM_THREADS=1 restores bit-reproducibility), fix minor report/docstring slips (spurious_floor min 1.25e-14 vs 9e-15, C4 serial 1.4e-14 vs table 2.7e-14 cross-ref, Faza_A_B lines 95-101, l=1 O(h^(5/2)) interior residual scaling, b4s_analyze.py usage docstring), and run make verify / replay-check / stage0-verify on the final PR head.",
+    "verdict": "revise"
+  },
+  "note": "Recorded verbatim by the lab runner from its local invocation log, under owner decision OD-003 (option A). This record is provenance only. It does not change the status of any claim; claims-register updates require a reviewed lab PR.",
+  "revision_note": "This review is of an earlier revision whose patch is not the integrated one; the integrated revision has its own record."
+}

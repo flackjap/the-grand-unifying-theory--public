@@ -1,0 +1,247 @@
+{
+  "schema": "gutlab-review-record/1",
+  "task_id": "t1129-d71986",
+  "task_title": "B2: Independent dense-branch check of E/Q and dQ/dω criteria for the M-FLS radial soliton family",
+  "track": "B",
+  "task_author_provider": "claude",
+  "reviewer_provider": "codex",
+  "reviewer_model": "default",
+  "reviewer_session": "01a22c24-1765-7220-83cd-a216eb26ce74",
+  "invocation_id": 42,
+  "reviewed_at": "2026-11-30T12:08:11+01:00",
+  "independence": "cross-provider",
+  "revision": 1,
+  "reviewed_patch_sha256": "2b586111f0e64f2eab88cfb48787bd1d66a7d70a98068717627cfa9106b8bb12",
+  "integrated_revision": false,
+  "commit_sha": null,
+  "pr": null,
+  "verdict": "revise",
+  "review": {
+    "verdict": "revise",
+    "summary": "NUMERICAL_OBSERVATION — All 12 B2 outputs reproduced byte for byte. The six source rows agree within 0.04005%, and all 649 valid branch and refinement evaluations in [0.22, 0.95] give E/Q < 1 and negative finite-difference slopes. DERIVATION — The conditional exclusion of crossings and turning points over the full interval needs additional premises. Orbital stability for the coupled M-FLS system remains an OPEN_QUESTION. The patch changes no frozen file, acceptance criterion, or verification threshold.",
+    "findings": [
+      {
+        "id": "B2-R1-01",
+        "severity": "major",
+        "target": "B2_MFLS_BRANCH_CRITERIA.md §§5.8, 6–7 and S16; b2_analyze.py §4",
+        "finding": "DERIVATION — The conditional exclusion covers gaps between the selected samples only, and it requires bounds on the true endpoint values of the quantities being tested. The manuscript also uses finite-difference slopes as exact premises for the local no-cusp and concavity conclusions.",
+        "evidence": "The analyzer filters to [0.22, 0.95] before pairing adjacent rows. The first and last retained refinement frequencies are 0.220103817582 and 0.949904546970. A smooth perturbation supported in either omitted strip can preserve every analyzed gap and still change an interval conclusion. The endpoint slopes used in the bound are centered secants, with no certified error bounds. My endpoint runs gave slopes of approximately −3076.95 and −82.5814 and E/Q of 0.376374 and 0.982567, respectively. These are numerical checks at the endpoints.",
+        "confidence": "high",
+        "requested_action": "Restrict the conditional claim to the analyzed gaps or include both endpoints. State the regular-branch, true endpoint-value or error-bound, and Lipschitz premises explicitly. Describe the cusp and concavity evidence as numerical unless the exact derivative premises are established."
+      },
+      {
+        "id": "B2-R1-02",
+        "severity": "minor",
+        "target": "B2_MFLS_BRANCH_CRITERIA.md §5.7",
+        "finding": "NUMERICAL_OBSERVATION — The stated slope precision is broader than the convergence evidence.",
+        "evidence": "The tighter-cut branch already shows a maximum relative slope change of 4.15e−7 over common valid rows. My independent stencil calculation at p = 1e−300 and 1e−312, changing rtol from 1e−11 to 1e−12, the cut from 1e−6 to 3e−7, and the log step from 1e−3 to 3e−4, changed the slopes by about 1.3e−4 and 1.0e−4 relative. All cuts passed and both signs stayed negative.",
+        "confidence": "high",
+        "requested_action": "Tie each precision estimate to the tested parameter range and settings. Report the deep low-frequency sign separately from its numerical precision."
+      },
+      {
+        "id": "B2-R1-03",
+        "severity": "minor",
+        "target": "B2_MFLS_BRANCH_CRITERIA.md D6 and §7",
+        "finding": "DERIVATION — D6 omits a factor of two in the complex-field blocks of the literal Hessian. The phase-only kernel condition also needs an explicit radial or symmetry-reduced scope.",
+        "evidence": "For ordinary real L² coordinates, the diagonal blocks of the second variation are 2L, 2L, and −Δ+2f², where L=−Δ+σ²−ω². The real-field off-diagonal entry is 4σf. The scalar block still gives the stated Weyl sequence. In the full translation-invariant phase space, differentiating the translated critical points gives three additional kernel directions for a nontrivial localized profile, assuming those derivatives belong to the operator domain.",
+        "confidence": "high",
+        "requested_action": "Specify the Hessian normalization. Distinguish the radial phase-only spectral question from the full-space question with translations included."
+      },
+      {
+        "id": "B2-R1-04",
+        "severity": "minor",
+        "target": "B2_MFLS_BRANCH_CRITERIA.md §§2, 4 and 7",
+        "finding": "MODEL_ASSUMPTION — The adopted positive charge agrees with the task and legacy executable. The historical prose uses the opposite sign.",
+        "evidence": "For ψ = f exp(−iωt), Im(ψ*∂tψ) = −ωf². Historical §3.2 prints +2 Im in dimensionless units, whereas sim/e7_radial.cpp:304 and its dynamical charge density at line 390 use the positive charge convention adopted by B2. D2 and its slope sign are consistent with B2's convention.",
+        "confidence": "high",
+        "requested_action": "State the adopted charge convention explicitly and identify the historical sign discrepancy in the living note."
+      },
+      {
+        "id": "B2-R1-05",
+        "severity": "minor",
+        "target": "B2_MFLS_BRANCH_CRITERIA.md §§3 and 5.6",
+        "finding": "NUMERICAL_OBSERVATION — Two method details misstate the controls.",
+        "evidence": "For N=20,000, scan samples are spaced by 5e−5 of the actual window. The stated fraction is 2.5e−4. Also, the literal command `b2_mfls_branch point 3e4` returned `cut_ok=0` with `f_cut_rel=1.119e−6`, so the quoted upper tail fraction includes a point that missed the requested cut.",
+        "confidence": "high",
+        "requested_action": "Correct the scan spacing and qualify the tail-fraction range by central cut status."
+      }
+    ],
+    "reproduced": [
+      {
+        "cmd": "sh sim/lab/b2_run_all.sh",
+        "matched": true,
+        "notes": "Exit 0 with Apple clang 21.0.0 and a workspace-local TMPDIR. All 12 outputs matched the supplied archive byte for byte. This reran all solver modes, including 17 scans, and reproduced the loose-shooting false positive of +1.517856e6 with invalid cuts."
+      },
+      {
+        "cmd": "python3.14 -I sim/lab/b2_analyze.py sim/lab/build/review-b2/archive",
+        "matched": true,
+        "notes": "Output matched the archived summary. I independently checked valid row counts, sampled signs, identity residuals, and scan counts from the CSVs."
+      },
+      {
+        "cmd": "python3.14 -I sim/lab/build/review-b2/stencil_control.py",
+        "matched": true,
+        "notes": "The additional control used separate point solves and computed the slopes independently from their output. Both endpoint checks and the deepest low-frequency checks retained negative slopes under tighter settings."
+      },
+      {
+        "cmd": "clang++ -O2 -std=c++17 sim/e7_radial.cpp -o sim/lab/build/review-b2/e7_radial && sim/lab/build/review-b2/e7_radial",
+        "matched": true,
+        "notes": "The five historical slope entries reproduced as backward secants at the table's displayed precision."
+      },
+      {
+        "cmd": "git apply --reverse --check .lab/PATCH.diff",
+        "matched": true,
+        "notes": "Passed after regeneration. An earlier check ran while two files were being rewritten and failed transiently. All 17 patch paths are within scope."
+      },
+      {
+        "cmd": "make verify",
+        "matched": true,
+        "notes": "Exit 0 in the isolated snapshot copy, with 30 passed and 0 failed."
+      },
+      {
+        "cmd": "make replay-check",
+        "matched": true,
+        "notes": "Exit 0 in the isolated snapshot copy. The full check passed 82/82, the boundary controls passed 11/11, and the single-field corruption control returned the required status 1 with exactly one failed assertion."
+      },
+      {
+        "cmd": "make stage0-verify with default Python 3.9.6",
+        "matched": false,
+        "notes": "Exit 2. Python 3.9.6 rejected the unchanged generator's Path | None type annotation."
+      },
+      {
+        "cmd": "make stage0-verify with Python 3.14.8 first on PATH",
+        "matched": true,
+        "notes": "Exit 0. Both optimization modes verified 203 manifest entries and 18 CSVs, and both corruption controls rejected the changed copy."
+      },
+      {
+        "cmd": "Author's r0 baseline and deleted chk.py",
+        "matched": false,
+        "notes": "The r0 solver and deleted script were absent from the permitted snapshot. The current solver, archive, and surviving analysis were independently checked."
+      }
+    ],
+    "claim_dispositions": [
+      {
+        "statement": "The six source rows match within tolerance.",
+        "disposition": "supported",
+        "notes": "NUMERICAL_OBSERVATION — Maximum relative discrepancy 4.005e−4. Three discrepancies exceed half a printed unit, and their cause remains unidentified."
+      },
+      {
+        "statement": "The historical slopes are backward secants and differ from local estimates by up to 53%.",
+        "disposition": "supported",
+        "notes": "NUMERICAL_OBSERVATION — The legacy executable reproduces the secants and their signs."
+      },
+      {
+        "statement": "E/Q < 1 at valid sampled points.",
+        "disposition": "supported",
+        "notes": "NUMERICAL_OBSERVATION — The minimum margin in the refined target interval is 0.017467."
+      },
+      {
+        "statement": "The sampled slope estimates are negative and non-monotone in frequency.",
+        "disposition": "supported",
+        "notes": "NUMERICAL_OBSERVATION — The least-negative estimate in the target interval is −68.801 near 0.87053. The alternate grid stencil agrees within the reported tolerance."
+      },
+      {
+        "statement": "The stated Lipschitz premise excludes crossings and turning points throughout [0.22, 0.95].",
+        "disposition": "unsupported",
+        "notes": "CONDITIONAL_CONSTRUCTION — The gap formula is sound for exact endpoints. The calculation omits both endpoint strips and substitutes finite-difference estimates for exact derivatives."
+      },
+      {
+        "statement": "There is at most one nodeless exponentially decaying solution at fixed p and positive frequency.",
+        "disposition": "supported",
+        "notes": "DERIVATION — The origin expansion, strict comparison and Wronskian contradiction check out. Folds in normalized frequency remain possible under this result."
+      },
+      {
+        "statement": "One UNDER→OVER transition was detected in each of 17 windows.",
+        "disposition": "supported",
+        "notes": "NUMERICAL_OBSERVATION — Each scan had 20,000 evaluations and zero unclassified outcomes."
+      },
+      {
+        "statement": "The scan detects no turn or cusp at valid samples.",
+        "disposition": "supported_with_caveats",
+        "notes": "NUMERICAL_OBSERVATION — The sample ordering and finite-difference signs reproduce. A local analytic no-cusp inference requires the exact nonzero derivative and branch regularity."
+      },
+      {
+        "statement": "The branch has sampled solutions below the historical lowest frequency.",
+        "disposition": "supported",
+        "notes": "NUMERICAL_OBSERVATION — The lowp and subnormal sweeps reach about 0.00263689 and 0.00253645, respectively."
+      },
+      {
+        "statement": "Frequency tends to zero logarithmically and the slope diverges as σ(0) tends to zero.",
+        "disposition": "supported_with_caveats",
+        "notes": "HYPOTHESIS — The finite sweep is consistent with these trends. The limits and constants remain open."
+      },
+      {
+        "statement": "The LPS normalization gives Q_LPS=2Q_B2 and E_LPS=2E_B2, with C unchanged.",
+        "disposition": "supported",
+        "notes": "DERIVATION — Eqs. (6)–(8) and (10) give the stated map. The finite-sample ratio C/√Q_B2≈0.689 leaves its limiting value open. [Loiko, Perapechka and Shnir, Phys. Rev. D 98, 045018 (2018)](https://arxiv.org/html/1805.11929)"
+      },
+      {
+        "statement": "The three virial identities hold to the reported sampled precision.",
+        "disposition": "supported",
+        "notes": "DERIVATION and NUMERICAL_OBSERVATION — Multiplying each field equation by its field and varying the spatial scale recover the identities with the stated boundary terms. The CSV residual maxima reproduced."
+      },
+      {
+        "statement": "The identity dE/dω=ω dQ/dω and its residuals reproduce.",
+        "disposition": "supported",
+        "notes": "DERIVATION and NUMERICAL_OBSERVATION — Fixed vacuum and a differentiable family of critical points give the identity. The target-interval residual is about 4.20e−8, and the derivative-step control reproduces."
+      },
+      {
+        "statement": "Concavity and intra-family subadditivity follow under the named premises.",
+        "disposition": "supported_with_caveats",
+        "notes": "CONDITIONAL_CONSTRUCTION — The argument works when the branch derivatives are exact and the stated extension to zero charge holds."
+      },
+      {
+        "statement": "E<Q excludes complete dispersal into free charged quanta under the stated premises.",
+        "disposition": "supported",
+        "notes": "DERIVATION — Conservation, unit vacuum mass, and a vanishing asymptotic interaction term give the bound. Partial decay and other bound states remain possible under this argument."
+      },
+      {
+        "statement": "The weak-field expansion yields T=N/3 and the stated leading charge, binding and slope.",
+        "disposition": "supported",
+        "notes": "DERIVATION — The integral and scaling identities give T/N=1/3. The slope requires the stated term-by-term differentiability premise. The SN numerical control reproduced."
+      },
+      {
+        "statement": "The spatial L² spectrum contains [0,∞).",
+        "disposition": "supported_with_caveats",
+        "notes": "DERIVATION — The scalar-slot Weyl sequence works with the corrected Hessian factors. [Reed and Simon, Functional Analysis (1980), Thm. VII.12 and §VIII.3](https://djvu.online/file/UBTVnOK64NlqI)"
+      },
+      {
+        "statement": "GSS gives a conditional orbital-stability criterion, and the original VK result concerns linear stability.",
+        "disposition": "supported",
+        "notes": "ESTABLISHED — GSS Theorem 3 and Eqs. (2.20)–(2.21) give the nondegenerate sign criterion under Assumptions 1–3. The VK journal abstract confirms linear perturbation theory for the principal mode in the saturating model. The VK full text timed out and remains unverified. The graph paper's §2 gives the stated special case. [GSS, J. Funct. Anal. 74, 160–197 (1987)](https://www.dipmat.univpm.it/~demeio/public/Onde%20e%20stabilit%C3%A0/Grillakis_Shatah_Strauss_1987.pdf) [VK, 1973 journal abstract](https://radiophysics.unn.ru/issues/1973/7/1020) [Agostinho, Correia and Tavares, arXiv:2506.23166, §2](https://arxiv.org/html/2506.23166v1)"
+      },
+      {
+        "statement": "The sampled VK-type sign provides no established sufficiency theorem for M-FLS.",
+        "disposition": "supported",
+        "notes": "OPEN_QUESTION — The radial phase-space spectral hypotheses are unverified. A full-space analysis must account for translations."
+      },
+      {
+        "statement": "Stability for all ω in (0,1) remains undetermined.",
+        "disposition": "supported",
+        "notes": "OPEN_QUESTION — B2 evaluates energetic and slope criteria for sampled stationary radial configurations, with a formal high-frequency expansion."
+      },
+      {
+        "statement": "Loose shooting gives a spurious positive slope, and the new validity flags catch it.",
+        "disposition": "supported",
+        "notes": "NUMERICAL_OBSERVATION — At p=1e−40 the loose slope was +1.517856e6 versus −5.500480e6 at base settings. The loose row failed all three cuts."
+      },
+      {
+        "statement": "The convergence suite establishes the stated precision.",
+        "disposition": "supported_with_caveats",
+        "notes": "NUMERICAL_OBSERVATION — The convergence table and target-interval tighter-cut comparison reproduced. The deep low-frequency control supports the sign with lower precision."
+      },
+      {
+        "statement": "Transfer of Choquard orbital stability to M-FLS remains open.",
+        "disposition": "supported",
+        "notes": "ESTABLISHED and OPEN_QUESTION — Theorems IV.1–IV.2 concern the fixed-mass Choquard minimizer orbit under the Choquard evolution. [Cazenave and Lions, Commun. Math. Phys. 85, 549–561 (1982), §IV](https://scispace.com/pdf/orbital-stability-of-standing-waves-for-some-nonlinear-1ez9s8vpv5.pdf)"
+      },
+      {
+        "statement": "The B2 radial equations are the potential-free LPS equations under the stated rescaling.",
+        "disposition": "supported",
+        "notes": "DERIVATION — Eq. (8) agrees at m=1, μ=0, X=σ and Y=√2f. The report makes no novelty claim. [Loiko, Perapechka and Shnir, Phys. Rev. D 98, 045018 (2018)](https://arxiv.org/html/1805.11929)"
+      }
+    ],
+    "independence_note": "I independently re-derived the scaling and tail factors, virial identities, stationary-action identity, local concavity and conditional subadditivity, dispersal bound, formal weak-field coefficients, spatial Hessian, and fixed-p Wronskian argument. I reran the B2 and legacy solvers, computed separate stencil and endpoint controls, and ran the three repository checks in an isolated copy of the sanitized snapshot. That snapshot lacked Git metadata, so these results cannot attest to an exact PR head. I retrieved the LPS, GSS, Cazenave–Lions and Reed–Simon passages, checked the FLS, VK, Shatah and Lieb publisher or journal abstracts, and verified Lee–Pang bibliographic metadata. Full texts beyond those retrieval levels remain unverified. [Friedberg–Lee–Sirlin](https://journals.aps.org/prd/abstract/10.1103/PhysRevD.13.2739) [Shatah](https://link.springer.com/article/10.1007/BF01208779) [Lieb](https://onlinelibrary.wiley.com/doi/10.1002/sapm197757293) [Lee–Pang metadata](https://cir.nii.ac.jp/crid/1363388845315600256)"
+  },
+  "note": "Recorded verbatim by the lab runner from its local invocation log, under owner decision OD-003 (option A). This record is provenance only. It does not change the status of any claim; claims-register updates require a reviewed lab PR.",
+  "revision_note": "This review is of an earlier revision whose patch is not the integrated one; the integrated revision has its own record."
+}

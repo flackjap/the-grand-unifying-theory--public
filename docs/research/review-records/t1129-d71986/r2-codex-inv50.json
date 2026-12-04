@@ -1,0 +1,139 @@
+{
+  "schema": "gutlab-review-record/1",
+  "task_id": "t1129-d71986",
+  "task_title": "B2: Independent dense-branch check of E/Q and dQ/dω criteria for the M-FLS radial soliton family",
+  "track": "B",
+  "task_author_provider": "claude",
+  "reviewer_provider": "codex",
+  "reviewer_model": "default",
+  "reviewer_session": "01a23070-8e37-74f0-bff9-ff884807826c",
+  "invocation_id": 50,
+  "reviewed_at": "2026-12-01T08:10:12+01:00",
+  "independence": "cross-provider",
+  "revision": 2,
+  "reviewed_patch_sha256": "275c777285a2f8c492704d320565de1aa1f64da9384251b72a4a1fe5c5624f92",
+  "integrated_revision": false,
+  "commit_sha": null,
+  "pr": null,
+  "verdict": "revise",
+  "review": {
+    "verdict": "revise",
+    "summary": "The radial computation reproduced byte for byte, including the six source rows, both interval-end solves, and the convergence controls. The computed E/Q and slope signs are supported at the valid sample points. The low-frequency interpretation needs revision because the note carries a factor-of-√2 normalization mismatch from the cited literature into its comparison with the data. Continuous-interval signs and orbital stability remain open for this radial M-FLS family.",
+    "findings": [
+      {
+        "id": "B2-R2-01",
+        "severity": "major",
+        "target": "B2_MFLS_BRANCH_CRITERIA.md §5.4, statement S23, and open question 4",
+        "finding": "DERIVATION. The note correctly translates the formula as printed by Loiko, Perapechka and Shnir, but that formula carries over the coefficient from Levin and Rubakov without translating their charge normalization. As a result, the note compares its low-frequency data with 1 where the underlying large-charge argument predicts 1/√2 in B2 units.",
+        "evidence": "Levin and Rubakov use a real kinetic term with coefficient 1/2. With V=0, h=1, vacuum value 1, and fields (σ,ψ), their energy and charge are B2's. Their Eqs. (4)–(10) minimize E(R)=πQ/R+2πR and give C/√Q=1/√2 in that approximation. The note's verified map Q_LPS=2Q_B2 with C unchanged converts the original prediction to C≈√Q_LPS/2. LPS §II instead prints C=√(Q_LPS/2) while citing that argument. The lowest archived lowp row gives C/√Q_B2=0.689382, within 2.51% of the original prediction and 31.06% below the literal LPS-implied target. The same row gives Qω²=19.2451 and Eω=38.0041, compared with the original approximation's 2π² and 4π². [Levin and Rubakov, Q-balls with scalar charges, Mod. Phys. Lett. A 26, 409–413 (2011), arXiv:1010.0030](https://arxiv.org/pdf/1010.0030), [Loiko, Perapechka and Shnir, Phys. Rev. D 98, 045018 (2018), §II](https://arxiv.org/html/1805.11929#S2)",
+        "confidence": "high",
+        "requested_action": "Distinguish the literal LPS formula from the prediction obtained by consistently normalizing its cited argument. Compare the existing data with 1/√2 and describe the agreement as finite-sample evidence for the large-charge approximation. Keep the exact limit open."
+      },
+      {
+        "id": "B2-R2-02",
+        "severity": "minor",
+        "target": "B2_MFLS_BRANCH_CRITERIA.md §5.8 and the author result's conditional interval claim",
+        "finding": "CONDITIONAL_CONSTRUCTION. The Lipschitz lemma is correct for exact endpoints. The numerical thresholds use computed frequency gaps, while P-err specifies frequency positions only as exact 'to the same order'. That wording leaves the permitted error in the gap widths and the exact endpoint coverage ambiguous.",
+        "evidence": "In b2_analyze.py, h is the difference of the archived computed frequencies. The proof requires an upper bound on the true width. With endpoint errors bounded by ε_i and ε_{i+1}, that upper bound is h+ε_i+ε_{i+1}. The lower base frequency is 0.219999999999999, so the computed lower bracketing margin is only about 10⁻¹⁵. The archived endpoints alone cannot establish coverage under an unspecified position error.",
+        "confidence": "high",
+        "requested_action": "State explicitly that exact abscissas and coverage are premises for the displayed thresholds, or use explicit position-error margins with an outer point on each side. Keep exact interval coverage conditional."
+      },
+      {
+        "id": "B2-R2-03",
+        "severity": "minor",
+        "target": "B2_MFLS_BRANCH_CRITERIA.md §2 and §6 A2/A9",
+        "finding": "NUMERICAL_OBSERVATION. The widest advertised frequency range includes a base solve that missed its requested cut. A2 and A9 use 'every sampled point' where the report's main inference uses valid samples.",
+        "evidence": "At p=30000 and ω≈0.99997, b2_prec.csv records f_cut_rel≈1.119×10⁻⁶ against the requested 10⁻⁶ cut, with cut_ok=0 and valid=0 at base settings. One precision variation is valid there. Section 3 and A4 already disclose these statuses.",
+        "confidence": "high",
+        "requested_action": "Use 'every valid sampled point' in the criterion conclusions and identify the setting that supports the uppermost quoted frequency. Label results from failed cuts as raw outputs."
+      }
+    ],
+    "reproduced": [
+      {
+        "cmd": "clang++ -O2 -std=c++17 -Wall sim/lab/b2_mfls_branch.cpp -o sim/lab/build/b2_mfls_branch && sim/lab/build/b2_mfls_branch prec",
+        "matched": true,
+        "notes": "Standalone output matched b2_prec.csv byte for byte. There were 86 valid rows out of 90. The two base endpoint rows gave slopes −3076.949938 and −82.581428, with E/Q of 0.376373524 and 0.982567427."
+      },
+      {
+        "cmd": "python3 -I sim/lab/b2_analyze.py data/lab",
+        "matched": true,
+        "notes": "Output matched b2_summary.txt. The maximum source-table relative deviation was 4.005×10⁻⁴. The refine-grid relative thermodynamic residual was at most 4.198×10⁻⁸. The subnormal control reached 1.983×10⁻⁵."
+      },
+      {
+        "cmd": "sh sim/lab/b2_run_all.sh",
+        "matched": true,
+        "notes": "Two isolated runs regenerated all 13 archived files byte for byte, including the precision table, convergence sweep, diagnostics, and 17 scans. The runs used Apple clang 21.0.0 with Python 3.9.6 and 3.14.8 respectively. The earlier revision's hash comparison remains unverified because its hashes were unavailable."
+      },
+      {
+        "cmd": "sim/lab/build/repro/sim/lab/build/b2_mfls_branch refine 3 --rtol 2e-12 --thr 4e-7 --delta 0.0007",
+        "matched": true,
+        "notes": "Additional control with a different tolerance, cut, and stencil. At the interior point ω≈0.45110017, the computed slope was −327.54532 and E/Q was 0.66891689. All three computed slopes were negative and all three E/Q values were below 1."
+      },
+      {
+        "cmd": "make verify",
+        "matched": true,
+        "notes": "30 passed, 0 failed in the isolated snapshot copy."
+      },
+      {
+        "cmd": "make replay-check",
+        "matched": true,
+        "notes": "82 passed, 0 failed. Boundary control 11/11. The single-field corruption returned status 1 with exactly one failed assertion, as required."
+      },
+      {
+        "cmd": "make stage0-verify",
+        "matched": false,
+        "notes": "The initial run under system Python 3.9.6 failed on the unchanged generator's Path | None annotation."
+      },
+      {
+        "cmd": "PATH=/opt/homebrew/bin:$PATH make stage0-verify",
+        "matched": true,
+        "notes": "Python 3.14.8 verified 203 manifest entries and 18 CSVs bit for bit at optimize=0 and 1. Both corruption controls passed. Manifest SHA-256 was 41af16aaa90385c2ad54ca83ca0bdcd435616e1223dd08acd96f304ac0a29991."
+      },
+      {
+        "cmd": "git apply --reverse --check .lab/PATCH.diff",
+        "matched": true,
+        "notes": "The reverse applicability check passed. All 18 patch paths were within scope. The diff changes no frozen file, repository verification code, test threshold, or acceptance criterion."
+      }
+    ],
+    "claim_dispositions": [
+      {
+        "statement": "NUMERICAL_OBSERVATION. E/Q is below 1 and the computed slopes are negative at the valid samples in the requested interval and at both target-frequency solves.",
+        "disposition": "supported",
+        "notes": "Reproduced the 74 coarse and 575 refined in-range sample counts and both endpoint results. The minimum computed binding margin among those samples is 0.017433."
+      },
+      {
+        "statement": "NUMERICAL_OBSERVATION. The endpoint pools, coarse and refined gap statistics, regional slope sensitivities, tail fractions, and scan spacing match the note.",
+        "disposition": "supported",
+        "notes": "The analyzer and tables reproduced exactly. The regional sensitivities describe the tested variations, and the scans cover 17 fixed p values at the reported resolution. The deepest sensitivity is about 1.1×10⁻⁴. Its cause remains open."
+      },
+      {
+        "statement": "CONDITIONAL_CONSTRUCTION. The refined gap analysis can exclude sign changes, a frequency fold, or an E/Q=1 crossing on the target interval.",
+        "disposition": "supported_with_caveats",
+        "notes": "The pointwise Lipschitz argument works given the regularity, error, and Lipschitz premises and adequate bounds on exact gap geometry. The reported coarse global threshold of 0.268 is specific to that sufficient test. See B2-R2-02."
+      },
+      {
+        "statement": "DERIVATION. The charge convention, stationary identities, local concavity formulas, spatial Hessian, and fixed-p uniqueness argument hold under their stated premises.",
+        "disposition": "supported",
+        "notes": "The Hessian has the factors 2 and 4 as stated. The receding test functions establish the stated spatial L² spectral inclusion. Phase and translation derivatives yield the indicated kernel directions. The Wronskian comparison excludes two positive exponentially decaying solutions at the same p. A fold across different p values remains open."
+      },
+      {
+        "statement": "DERIVATION. The original large-charge scalar-charge argument predicts C/√Q_B2→1.",
+        "disposition": "unsupported",
+        "notes": "The literal LPS expression gives 1 under its printed definitions. The primary argument cited by LPS gives 1/√2 after consistent normalization. The archived data are consistent with the latter approximation at the lowest tested frequencies."
+      },
+      {
+        "statement": "OPEN_QUESTION. The VK-type sign has no demonstrated sufficiency for orbital stability of this coupled M-FLS branch in the submitted work.",
+        "disposition": "supported",
+        "notes": "I checked the original GSS Assumptions 1–3 and Theorem 2, the graph-NLS restatement §2 and Theorem 2.1, and the VK journal abstract's linear-perturbation scope. Cazenave–Lions §IV, Theorems IV.1–IV.2 concern the Choquard equation. These sources support the note's distinction between criterion evidence and a stability theorem for M-FLS. [GSS primary text](https://www.academia.edu/32372437/Stability_Theory_of_Solitary_Waves_in_the_Presence_of_Symmetry_I), [Agostinho–Correia–Tavares](https://arxiv.org/html/2506.23166v1#S2), [VK journal abstract](https://radiophysics.unn.ru/issues/1973/7/1020), [Cazenave–Lions primary text](https://scispace.com/pdf/orbital-stability-of-standing-waves-for-some-nonlinear-1ez9s8vpv5.pdf)"
+      },
+      {
+        "statement": "The remaining background references support the limited uses identified in the note.",
+        "disposition": "supported_with_caveats",
+        "notes": "I checked the Friedberg–Lee–Sirlin historical attribution and Shatah's scope from their publisher abstracts, Lieb's bibliographic record and abstract, Lee–Pang's publication metadata, and the Reed–Simon theorem text. Reed–Simon VII.12 states the bounded-operator version. D6 supplies its own resolvent proof for the unbounded operator. VK and Shatah full texts and the Lee–Pang body were unverified in this session. [FLS](https://journals.aps.org/prd/abstract/10.1103/PhysRevD.13.2739), [Shatah](https://link.springer.com/article/10.1007/BF01208779), [Lieb](https://onlinelibrary.wiley.com/doi/10.1002/sapm197757293), [Lee–Pang](https://www.sciencedirect.com/science/article/pii/0370157392900647), [Reed–Simon](https://djvu.online/file/UBTVnOK64NlqI)"
+      }
+    ],
+    "independence_note": "I independently re-derived the scaling and tail quadratures, virials and branch identity, free-field energy bound, formal weak-field coefficients, Hessian and symmetry directions, fixed-p Wronskian comparison, and the normalization of the original large-charge argument. I rebuilt the submitted solver, regenerated the archive twice, ran a distinct tolerance and stencil control, and reran the unchanged repository targets in an isolated copy of the authorized snapshot. The snapshot lacks Git metadata, so these results carry no exact PR-head attestation. The findings concern the stated radial M-FLS model and its numerical regime."
+  },
+  "note": "Recorded verbatim by the lab runner from its local invocation log, under owner decision OD-003 (option A). This record is provenance only. It does not change the status of any claim; claims-register updates require a reviewed lab PR.",
+  "revision_note": "This review is of an earlier revision whose patch is not the integrated one; the integrated revision has its own record."
+}

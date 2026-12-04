@@ -1,0 +1,123 @@
+{
+  "schema": "gutlab-review-record/1",
+  "task_id": "t1129-f80d09",
+  "task_title": "C1a: Derivation audit, counterexample search and literature positioning of the M-FLS virial identity 4πC/E = 1 (M_g = M_i)",
+  "track": "C",
+  "task_author_provider": "claude",
+  "reviewer_provider": "codex",
+  "reviewer_model": "default",
+  "reviewer_session": "01a2309d-d698-7822-b719-efd972107f77",
+  "invocation_id": 55,
+  "reviewed_at": "2026-12-01T08:59:39+01:00",
+  "independence": "cross-provider",
+  "revision": 1,
+  "reviewed_patch_sha256": "40c5bcf6c621dfe79e2a71e3b7195c2646f43d149b228fb5c98339d63e153c3a",
+  "integrated_revision": false,
+  "commit_sha": null,
+  "pr": null,
+  "verdict": "revise",
+  "review": {
+    "verdict": "revise",
+    "summary": "DERIVATION: The boxed identity E = 4πCσ∞ holds for the stationary, undeformed classical M-FLS model under the memo’s sufficient fall-off and regularity premises. Spherical symmetry is unnecessary. NUMERICAL_OBSERVATION (`sh sim/lab/c1_virial/run_all.sh`): The family, convergence tables, historical output, and controls reproduced byte-for-byte. The two deformed stress-trace formulas have sign errors that require correction. The corresponding integrated control results survive.",
+    "findings": [
+      {
+        "id": "R1",
+        "severity": "major",
+        "target": "AUDIT.md §3.1 and §3.2",
+        "finding": "DERIVATION: The on-shell trace has the opposite deformation sign in both sections, using the memo’s mostly-plus metric and canonical tensor.",
+        "evidence": "For a potential V in this classical two-field model, the field equations give T = −½□σ² − □|ψ|² + σ∂σV + 2Re(ψ*∂ψ*V) − 4V. Thus the trace corrections are −2α_b|ψ|² and −m_σ²φ(1+φ), respectively, if the complex derivative term is counted only once. Counting both complex field components with the kinetic normalization in §2.6 instead gives the trace identity T = −½□σ² − □|ψ|² − σ∂σV − 2Re(ψ*∂ψ*V) − 4V only with reversed equation-of-motion signs. Direct substitution of the memo’s equations gives T = −½□σ² − □|ψ|² + 2α_b|ψ|² and T = −½□σ² − □|ψ|² + m_σ²φ(1+φ). With E = −∫T, those signs agree with the integrated results.",
+        "confidence": "high",
+        "requested_action": "Correct both local trace formulas and show the substitutions. Retain the independently reproduced integrated identities E − 4πC = 2α_b I_f² and Σ = E − 2I_m."
+      },
+      {
+        "id": "R2",
+        "severity": "minor",
+        "target": ".lab/AUTHOR_RESULT.json convergence claim and AUDIT.md §4",
+        "finding": "NUMERICAL_OBSERVATION (`sh sim/lab/c1_virial/run_all.sh`): The data show fourth-order refinement through h = 0.02. The last refinement does not consistently show a factor of 16.",
+        "evidence": "At ω = 0.75, convergence.csv gives absolute deviations 7.500e−9, 4.682e−10, 2.825e−11, and 4.937e−12 for h = 0.08, 0.04, 0.02, and 0.01. The successive ratios are approximately 16.0, 16.6, and 5.7. The requested three-resolution trend is present.",
+        "confidence": "high",
+        "requested_action": "Scope the fourth-order claim to the first three resolutions and report the finest-grid deviations separately."
+      },
+      {
+        "id": "R3",
+        "severity": "minor",
+        "target": "AUDIT.md §2.6, §6, and §10",
+        "finding": "ESTABLISHED: The Giulini theorem statement should include symmetry of the tensor and the stationary hyperplane setting. Original-source coverage is partial.",
+        "evidence": "I retrieved Giulini’s Theorem 1 and Eqs. (17)–(20), Einstein–Fokker’s Eq. (5a), Loiko–Perapechka–Shnir’s Eqs. (1), (6)–(8), (10) and §III, Deruelle’s §§VI, VIII, IX.C, and the scalar-charge term in Gibbons–Kallosh–Kol’s abstract and Eq. (2). R1 and R2 full texts did not resolve in review. R4 was checked against the APS abstract and metadata. [Giulini](https://arxiv.org/pdf/1808.09320) [Einstein–Fokker](https://myweb.rz.uni-augsburg.de/~eckern/adp/history/einstein-papers/1914_44_321-328.pdf) [Loiko–Perapechka–Shnir](https://arxiv.org/html/1805.11929) [Deruelle](https://arxiv.org/pdf/1104.4608) [Gibbons–Kallosh–Kol](https://arxiv.org/html/hep-th/9607108) [Friedberg–Lee–Sirlin](https://journals.aps.org/prd/abstract/10.1103/PhysRevD.13.2739)",
+        "confidence": "high",
+        "requested_action": "Include symmetry in the theorem summary, list R5 Eq. (7) for energy, and record independent source retrieval separately from the author’s session flags."
+      },
+      {
+        "id": "R4",
+        "severity": "minor",
+        "target": "Task review provenance and pre-merge verification",
+        "finding": "The cross-provider review is complete for this snapshot. The task’s separately specified fresh-Claude review and the exact-head merge gates remain outstanding.",
+        "evidence": "This review was performed by Codex. `git rev-parse HEAD` exited 128 because the snapshot has no Git repository. `git apply --reverse --check .lab/PATCH.diff` passed, and all 16 patch entries are within the three scope paths. The submitted patch changes no frozen files, thresholds, or acceptance criteria.",
+        "confidence": "high",
+        "requested_action": "Record this review as Codex cross-provider evidence and retain the fresh-Claude and exact-head checks as outstanding."
+      }
+    ],
+    "reproduced": [
+      {
+        "cmd": "sh sim/lab/c1_virial/run_all.sh",
+        "matched": true,
+        "notes": "NUMERICAL_OBSERVATION: Exit 0. All regenerated artifacts matched the applied patch. Five spherical family members at ω = 0.30–0.90 gave |4πC/E−1| below 5e−12. At h = 0.01 the α_b = 0.01 control agreed with the corrected formula within 3.265e−12. The six tuned b5 Gaussian trials matched the ratio to floating-point precision with relative ψ residuals from 0.13 to 3.1. Compiler cache warnings appeared and the build completed."
+      },
+      {
+        "cmd": "shasum -a 256 -c data/lab/c1_virial/SHA256SUMS.txt",
+        "matched": true,
+        "notes": "All 15 input and output hashes passed before and after the rerun. The manifest's plain-text compiler version produced one malformed-line warning."
+      },
+      {
+        "cmd": "git apply --reverse --check .lab/PATCH.diff",
+        "matched": true,
+        "notes": "Exit 0 after regeneration. The rerun preserved the exact applied patch."
+      },
+      {
+        "cmd": "make verify; make replay-check; make stage0-verify",
+        "matched": false,
+        "notes": "Exact-head verification remains unfulfilled. These commands were not run because the sanitized snapshot has no Git head to verify."
+      }
+    ],
+    "claim_dispositions": [
+      {
+        "statement": "DERIVATION: Identities 1–3 give E = 4πCσ∞ for stationary, undeformed classical M-FLS in three spatial dimensions.",
+        "disposition": "supported",
+        "notes": "Multiplication fixes I_Q = I_grad f + I_int. Fixed-frequency scaling gives I_grad σ = 2I_grad f. Gauss and φ-multiplication give 4πCσ∞ = 2I_int + 2I_grad σ. The finite-ball defect is −2πC²/R while the stated dilation’s first-variation flux is +4πC²/R at leading order. Both vanish."
+      },
+      {
+        "statement": "DERIVATION: The same identity follows from the on-shell trace and Laue, without spherical symmetry.",
+        "disposition": "supported",
+        "notes": "The local undeformed trace-source formula has the correct factor σ∞ and both negative derivative terms. The integrated stress proof works for complex spatial profiles, including spinning configurations conditional on existence and sufficient fall-off. The numerical trace comparison covers σ∞ = 1 on the spherical branch."
+      },
+      {
+        "statement": "DERIVATION: The bare-mass and massive-σ deformations obey the integrated relations and local traces stated in §3.",
+        "disposition": "supported_with_caveats",
+        "notes": "The integrated relations, α_b radial rescaling, corrected TEST 1B ratios, and η = 0.0318089 agree with independent calculations and the rerun. Both displayed local deformation traces are incorrect. Pure Yukawa matching is a finite-radius approximation in the massive control."
+      },
+      {
+        "statement": "NUMERICAL_OBSERVATION: The ratio detects the listed b1–b4 perturbations and can give false positives for b5.",
+        "disposition": "supported",
+        "notes": "`sh sim/lab/c1_virial/run_all.sh` reproduced both outcomes. The algebraic bookkeeping relation explains cancellation among residuals. The historical diagnostic is sensitive to shooting and quadrature inconsistency and inherits the continuum identity on accurately solved stationary profiles."
+      },
+      {
+        "statement": "NUMERICAL_OBSERVATION: The family and radius checks reproduce, with clean fourth-order convergence throughout the stated step range.",
+        "disposition": "supported_with_caveats",
+        "notes": "`sh sim/lab/c1_virial/run_all.sh` reproduced the tables. The first three resolutions show the fourth-order trend. The finest step shows departures from that trend."
+      },
+      {
+        "statement": "DERIVATION: The finite-radius time-dependent virial identity, d > 2 continuation, and fixed-charge first law hold under the stated premises.",
+        "disposition": "supported_with_caveats",
+        "notes": "Both finite-radius surface signs and the d-dependent coefficient check out. The dimensional exclusion concerns nontrivial solutions. The fixed-charge derivative requires a differentiable admissible branch on which the fixed-Q variation can be taken. The homogeneity step applies to the scale-invariant model."
+      },
+      {
+        "statement": "DERIVATION: The result is a model-specific application of Laue and classical scale invariance. OPEN_QUESTION: Prior publication of the explicit M-FLS relation.",
+        "disposition": "supported_with_caveats",
+        "notes": "The retrieved primary sources support the scoped analogies and Deruelle’s constant-density example and normalization argument. The search leaves priority unresolved. The result concerns the specified classical M-FLS model."
+      }
+    ],
+    "independence_note": "I independently re-derived the profile multiplication, dilation and Pohozaev fluxes, Gauss identity, undeformed and deformed traces, bare-mass mapping, finite-radius tensor virial identity, and dimensional coefficient. As an additional DERIVATION control within undeformed classical M-FLS, take smooth nonstationary initial data ψ = 0, ∂tψ = exp(−r²), σ = 1, ∂tσ = 0. At that instant E = (π/2)^(3/2) and the spatial σ flux is zero. This shows that the instantaneous identity cannot extend to arbitrary nonstationary data, while leaving the time-averaged question open. I rebuilt and reran the supplied numerical and historical solvers, checked the regenerated outputs against the applied patch, and retrieved primary sources independently. Superseded authoring attempts lacked reproducible artifacts. Exact-head checks were unavailable in this snapshot."
+  },
+  "note": "Recorded verbatim by the lab runner from its local invocation log, under owner decision OD-003 (option A). This record is provenance only. It does not change the status of any claim; claims-register updates require a reviewed lab PR.",
+  "revision_note": "This review is of an earlier revision whose patch is not the integrated one; the integrated revision has its own record."
+}

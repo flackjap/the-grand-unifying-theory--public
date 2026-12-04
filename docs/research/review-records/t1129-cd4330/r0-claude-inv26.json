@@ -1,0 +1,197 @@
+{
+  "schema": "gutlab-review-record/1",
+  "task_id": "t1129-cd4330",
+  "task_title": "B6: Derived-vs-assumed interactions audit for the M-FLS soliton model and its effective-metric and rotation extensions",
+  "track": "B",
+  "task_author_provider": "claude",
+  "reviewer_provider": "claude",
+  "reviewer_model": "claude-opus-5-5",
+  "reviewer_session": "79241718-1a09-431b-8d8c-50aef32a4389",
+  "invocation_id": 26,
+  "reviewed_at": "2026-11-29T16:07:17+01:00",
+  "independence": "same-provider",
+  "revision": 0,
+  "reviewed_patch_sha256": "77142dba7549c695e236302783a815f4af91c854e853688ab796534aa86fee12",
+  "integrated_revision": false,
+  "commit_sha": null,
+  "pr": null,
+  "verdict": "revise",
+  "review": {
+    "verdict": "revise",
+    "summary": "The B6 audit is thorough and well scoped. Its line citations are accurate and it stays within its write scope. Every code-path citation I spot-checked matches the snapshot: tb:328-357, tb:403-408, tb:489-516, tb:528-544, tb:736-742, tb:790-800, tb:172/231/449, rad:250, rad:301, rad:456-471, c1:277-303, c1:350-375, c1:484-514, c1:559, c1:611, c2:213, c2:225, c2:237-245, c2:266-268, c2:306-308, c2:418-433, c2:448-449, c2:463-537. Both falsifiable questions are answered with code evidence. Q1: the tensor coupling is set by convention or hand-set (G_eff = 1/(4π) hard-coded, eps = 1e-2, r_g = 0.18 and 1, '4G=1' cancels). Q2: inserted analytic expressions are correctly identified. They include the prescribed C1 metrics, the Schwarzschild metric inserted as 'nonlinear spin-2', the literal 0.0 for tangential acceleration, the inherited GEM probe laws, the α_b mapping formula, J = m_φQ and the exterior stress tail. All four simulations reproduce the author's raw outputs byte for byte, and the tail script and CSV generator reproduce. The patch touches only research/track-b/B6-derived-vs-assumed/**, and the hashes of the sources and the standards file match. One interpretive error needs fixing before acceptance. The audit presents 'the on-grid part of the TEST 3A force fits R^-2.225, not R^-2' as a negative result (author negative_results; AUDIT AB-02/I-1 'Flag'). My discriminating control shows this is what an exact 1/R² monopole force gives when the plane integral is truncated at the box edge (R^-2.255). The on-grid part itself matches the exact-monopole truncated prediction to 0.3–1% at R = 24–36. So the inserted tail is a correct truncation correction, and the on-grid data support the 1/R² law rather than undercut it. The remaining findings are minor.",
+    "findings": [
+      {
+        "id": "F1",
+        "severity": "major",
+        "target": "AUTHOR_RESULT negative_results bullet 5; AUDIT.md §2.1 AB-02 'Flag', §4 I-1 'Matters?', §5.2 item 2; CLAIMS_TABLE.csv AB-02 notes; claims[2]",
+        "finding": "The audit's reading of the TEST 3A/3B exterior tail is wrong in one important way. It states that 'the on-grid part alone does not show R^-2 (fit R^-2.225)' and that the box 'convergence' depends on the inserted term, and lists this as a negative result. It never compares against the right baseline: a truncated midplane integral of an exact 1/R² monopole-pair force does not scale as R^-2 either. Computed with the same truncation (Lr = 63.75, C = 2.018), the exact-monopole on-grid part fits R^-2.255, against the observed R^-2.225. The observed on-grid part matches that prediction to 1.0076, 1.0033 and 1.0107 at R = 24, 30, 36 (1.026 at R = 44). The TEST 3B on-grid values 0.792/0.860/0.901 track the monopole expectations 0.766/0.851/0.898. So the on-grid computation is consistent with a Newtonian 1/R² force inside the box. The tail is a correct analytic truncation correction for ρ > Lr, which the audit itself rates 'Derivable: Yes'. The arithmetic (2.7–19.7%) is right. Presenting R^-2.225 as a negative result is misleading and could wrongly lower belief in AB-02.",
+        "evidence": "Re-derived the tb:407 tail by hand from σ = 1 − C_A/r_A − C_B/r_B on z = 0: ∫_{Lr}^∞ 2πρ·½(σ_z² − σ_ρ²)dρ = (π/2)[(C_A²+C_B²)a/w0² − (C_A+C_B)²/w0]. It matches the code, and its Lr→0 limit gives full/F_N = 0.999995 = (4πC/E)². Control script .lab/tmp/revscripts/ctrl.py (python3 -I) output: 'pure-monopole on-grid (truncated at Lr) fit exponent: 2.2548'; 'observed on-grid fit exponent: 2.2246'; obs_raw/mono_raw at R = 24/30/36/44 = 1.0076/1.0033/1.0107/1.0259; for Lr = 39.75/51.75/63.75, mono on-grid/F_N = 0.7662/0.8510/0.8978 vs obs 0.7916/0.8602/0.9008.",
+        "confidence": "high",
+        "requested_action": "Remove or rewrite negative_results bullet 5 and the AB-02/I-1 flag. Add the exact-monopole truncated baseline (exponent ≈ 2.25 and the per-R ratios) and state that the on-grid part agrees with it at about 1% for R = 24–36. Re-classify the tail as a COMPUTATIONAL truncation correction derived from the model's exterior solution. Keep the remaining caveat: the reported F_z depends on the assumed monopole exterior beyond the box, as do the Robin BCs. Update §5.2 item 2 to match."
+      },
+      {
+        "id": "F2",
+        "severity": "minor",
+        "target": "AUDIT.md OQ-7; AUTHOR_RESULT commands_run c1 summary",
+        "finding": "The audit compares the fitted deflection prefactor 0.9367 directly with the GR value 0.72. The fit has exponent b^-1.0661 while the GR reference has b^-1, so the prefactors are not comparable. At b ≈ 20, 0.9367·20^-1.066 ≈ 0.0384 vs 0.72/20 = 0.036 (≈7%, consistent with the reported ratios). The prefactor comparison overstates the discrepancy.",
+        "evidence": "c1 raw output line 41: 'Delta_theta_inf(b) = 0.9367 * b^(-1.0661) [GR exact: 0.7200 * b^(-1.0000)]'; c1:592-595.",
+        "confidence": "high",
+        "requested_action": "Drop the prefactor comparison, or report the ratio at a common b (or with the exponent fixed at −1)."
+      },
+      {
+        "id": "F3",
+        "severity": "minor",
+        "target": "AUDIT.md C1-01, AB-13 (and claims[1] DERIVATION wording)",
+        "finding": "Two analytic results are labelled DERIVATION under their stated premises, but the audit did not re-check either: the 'Theorem C1' scalar no-go (C1:73-88) and the α_b rescaling map (rad:457-464). The DERIVATION label without that caveat can be read as the audit endorsing their correctness. AB-13 partly says this ('correct only if the mapping is correct'); C1-01 does not.",
+        "evidence": "AUDIT §2.2 C1-01 role 'DERIVED under its stated premises' with no re-derivation recorded; NUMERICAL_CHECKS contains no check of C1:73-88.",
+        "confidence": "medium",
+        "requested_action": "Annotate both as 'DERIVATION as stated in source; steps not independently re-derived in B6', or re-derive them."
+      },
+      {
+        "id": "F4",
+        "severity": "suggestion",
+        "target": "REFERENCES.md entry 2",
+        "finding": "The Friedberg–Lee–Sirlin 1976 record was retrievable in this review session (APS abstract page: title, authors, PRD 13 issue 10, p. 2739, 1976). verified: false is conservative and acceptable. It could be upgraded in a future session that retrieves it.",
+        "evidence": "WebFetch https://journals.aps.org/prd/abstract/10.1103/PhysRevD.13.2739 returned matching metadata.",
+        "confidence": "high",
+        "requested_action": "Optional: re-retrieve and set verified: true. Also note that only the start page was confirmed, not the end page 2761."
+      },
+      {
+        "id": "F5",
+        "severity": "suggestion",
+        "target": "make_claims_csv.py / CLAIMS_TABLE.csv",
+        "finding": "Running the generator gives CRLF line endings (csv.writer default), while the committed CSV has LF. The content is identical after normalization, but the file is not byte-reproducible.",
+        "evidence": "Regenerated in a scratch copy: cmp differs at char 78 line 1; content equal after replacing \\r\\n (36 CRLF vs 0).",
+        "confidence": "high",
+        "requested_action": "Pass lineterminator='\\n' to csv.writer, or note the normalization."
+      }
+    ],
+    "reproduced": [
+      {
+        "cmd": "for f in e7_radial c1_light_metric c2_rotation_fd e7_two_body; do g++ -O3 -std=c++17 sim/$f.cpp -o .lab/tmp/rev/$f; done  (Apple clang 21.0.0, clang-2100.3.34.2)",
+        "matched": true,
+        "notes": "All four compiled. Only the xcrun cache sandbox warnings appeared, as the author reported."
+      },
+      {
+        "cmd": "/usr/bin/time -p .lab/tmp/rev/e7_radial",
+        "matched": true,
+        "notes": "0.57 s wall; output byte-identical (cmp) to raw_outputs/e7_radial.out.txt."
+      },
+      {
+        "cmd": "/usr/bin/time -p .lab/tmp/rev/c1_light_metric",
+        "matched": true,
+        "notes": "17.23 s wall; byte-identical to raw_outputs/c1.out.txt (offset 0.9252, fit 0.9367 b^-1.0661)."
+      },
+      {
+        "cmd": "/usr/bin/time -p .lab/tmp/rev/c2_rotation_fd",
+        "matched": true,
+        "notes": "15.24 s wall; byte-identical to raw_outputs/c2.out.txt."
+      },
+      {
+        "cmd": "/usr/bin/time -p .lab/tmp/rev/e7_two_body",
+        "matched": true,
+        "notes": "46.98 s wall; byte-identical to raw_outputs/e7_two_body.out.txt. Confirms the unreported E_int(m_s=0.15) = +1.856 and +0.086 at R = 12, 16, and aA/aA_1PN = 1.0111, aB/aB_1PN = 1.0092."
+      },
+      {
+        "cmd": "cd research/track-b/B6-derived-vs-assumed && python3 -I tail_correction.py",
+        "matched": true,
+        "notes": "Byte-identical to raw_outputs/tail_correction.out.txt."
+      },
+      {
+        "cmd": "python3 -I .lab/tmp/revscripts/ctrl.py  (reviewer's discriminating control: exact-monopole truncated midplane force)",
+        "matched": false,
+        "notes": "Control contradicts the audit's reading, not its arithmetic. A truncated exact 1/R² force fits R^-2.255 vs the observed on-grid R^-2.225, and the on-grid/monopole ratio is 1.003–1.011 for R = 24–36. See F1."
+      },
+      {
+        "cmd": "cp make_claims_csv.py .lab/tmp/gen/ && cd .lab/tmp/gen && python3 -I make_claims_csv.py",
+        "matched": true,
+        "notes": "35 rows; content identical to the committed CSV up to CRLF/LF line endings (F5). My own csv.DictReader check: no row missing report/code refs, no DERIVED row without premises."
+      },
+      {
+        "cmd": "shasum -a 256 sim/{e7_radial,e7_two_body,c1_light_metric,c2_rotation_fd}.cpp docs/Faza_{A_B,C1,C2}_*.md docs/standards/MODEL_ASSUMPTIONS_AND_NEUTRALITY.md",
+        "matched": true,
+        "notes": "All eight hashes match NUMERICAL_CHECKS.md §1, so the frozen sources and the standard are unmodified."
+      }
+    ],
+    "claim_dispositions": [
+      {
+        "statement": "Tensor-sector coupling K_h / G_eff^(h) is not fixed by scalar-sector equations; defined at C1:126, cancels in c1:295-303, hand-set r_g at c1:559/c1:611, hard-coded G_eff=1/(4π) at c2:225/c2:268, eps=1e-2 at c2:418 (MODEL_ASSUMPTION)",
+        "disposition": "supported",
+        "notes": "Every cited line checked. No equation in AB:70-76 or the C1/C2 reports links K_h to K_σ."
+      },
+      {
+        "statement": "Scalar G_eff = c_s^4/(4πK_σ) derived in form from P1–P6; SI value imposed by calibration K_σ = c^4/(4πG)",
+        "disposition": "supported",
+        "notes": "AB:155-172 and rad:451 output 4πC/E = 1.000000 confirmed."
+      },
+      {
+        "statement": "TEST 3A/3B reported F_z includes analytic exterior tail (tb:403-408) of 2.7–19.7%; on-grid part fits R^-2.225; TEST 3B on-grid 0.792→0.860→0.901",
+        "disposition": "supported_with_caveats",
+        "notes": "The arithmetic and the tail formula are correct (re-derived by hand). The implied negative interpretation is not supported: an exact 1/R² force truncated at the same Lr gives R^-2.255, and the on-grid part agrees with that to about 1% (F1)."
+      },
+      {
+        "statement": "E_int(R) is computed without inserted exterior formula (Green identity tb:375) but is the energy of an imposed trial state",
+        "disposition": "supported",
+        "notes": "tb:328-357 and tb:375 confirmed; σ relaxed, ψ unrelaxed."
+      },
+      {
+        "statement": "TEST 4 evolves only the stated PDEs; inserted elements are initial data, Robin BCs, estimators; universality ~0.2%",
+        "disposition": "supported",
+        "notes": "tb:528-544 matches AB:243; tb:489-516 confirmed; output shows 1.0111 vs 1.0092."
+      },
+      {
+        "statement": "All C1 light-bending/Shapiro numbers come from prescribed metrics with hand-set r_g = 0.18; Shapiro uses flat offset 0.9252",
+        "disposition": "supported",
+        "notes": "c1:350-375, c1:559-576 confirmed; offset printed in output."
+      },
+      {
+        "statement": "All C1 perihelion numbers come from prescribed metrics with r_g = 1; 'nonlinear spin-2' is inserted Schwarzschild isotropic metric",
+        "disposition": "supported",
+        "notes": "c1:484-514, c1:611 confirmed."
+      },
+      {
+        "statement": "C1-1B M_g/M_i = 1 and γ = +1 are algebraic functions of ∫T00 and ∫Tii (h not solved, G cancels); 1e-8 Laue level uses analytic tail",
+        "disposition": "supported",
+        "notes": "c1:289-303 confirmed."
+      },
+      {
+        "statement": "C2-3 tangential acceleration 0.000000 is a hard-coded literal",
+        "disposition": "supported",
+        "notes": "c2:448-449 prints the literal 0.0."
+      },
+      {
+        "statement": "C2 probe laws inherited from linearized GR; Φ from scalar σ; clock-effect G-independence holds only under G_tensor = G_scalar",
+        "disposition": "supported",
+        "notes": "c2:428, c2:468-469, c2:504-511, c2:531 confirmed. dT_exact = 4πJ/E assumes the same G for Φ and A."
+      },
+      {
+        "statement": "J_z = m_φQ assigned by formula; σ_odd = 0 and A_even = 0 by construction",
+        "disposition": "supported",
+        "notes": "c2:213 confirmed. σ_odd depends on m_φ only via m_φ²; the A source at c2:268 is linear in m_φ."
+      },
+      {
+        "statement": "C2 A_φ solution moved 1.3–15% from the inserted dipole guess",
+        "disposition": "supported_with_caveats",
+        "notes": "The guess formula at c2:242-243 includes a +16 softening, and the arithmetic is consistent. The solver residual is not printed, so convergence is not established (the author notes this as OQ-4)."
+      },
+      {
+        "statement": "C1 prose says σ is replaced (C1:126) but code retains σ in binding, T_μν source and Φ",
+        "disposition": "supported",
+        "notes": "C1:126 'Zamenimo skalar σ' vs c1:278-283, c2:202, c2:428."
+      },
+      {
+        "statement": "E_int first-order insensitive to s_bg rescaling (HYPOTHESIS, untested)",
+        "disposition": "not_checked",
+        "notes": "Correctly labelled HYPOTHESIS with low confidence; not tested by the author or by me."
+      },
+      {
+        "statement": "References: Deser 1970 (verified), Heeck–Sokhashvili 2023 (verified), Will 2014 (verified, record only), FLS 1976 (unverified), Laue 1911 (unverified)",
+        "disposition": "supported",
+        "notes": "I retrieved Deser (arXiv gr-qc/0411023: GRG 1:9-18, 1970), Heeck–Sokhashvili (arXiv 2303.09566: EPJC 83, 526) and Will (arXiv 1403.7377: LRR 17, 4). I also retrieved FLS 1976 (APS: PRD 13, 2739, 1976). Laue not checked; it is not load-bearing."
+      }
+    ],
+    "independence_note": "I did not write this audit. Independently, I compiled and re-ran all four simulations unmodified and confirmed byte-identical outputs with cmp. I re-ran the author's tail_correction.py and regenerated the CSV in a scratch copy. I checked the source hashes. I re-read every code region the audit relies on for Q1 and Q2 and the corresponding report lines in AB, C1 and C2. I re-derived the exterior stress-tail formula at tb:407 by hand from a two-monopole superposition. I wrote and ran my own discriminating control (.lab/tmp/revscripts/ctrl.py) comparing the observed on-grid force with an exact truncated 1/R² monopole force; this produced F1. I retrieved four of the five references myself. All my scratch files are under .lab/tmp/, and I wrote nothing under research/ or anywhere in the repository tree."
+  },
+  "note": "Recorded verbatim by the lab runner from its local invocation log, under owner decision OD-003 (option A). This record is provenance only. It does not change the status of any claim; claims-register updates require a reviewed lab PR.",
+  "revision_note": "This review is of an earlier revision whose patch is not the integrated one; the integrated revision has its own record."
+}

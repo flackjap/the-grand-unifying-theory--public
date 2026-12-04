@@ -1,0 +1,153 @@
+{
+  "schema": "gutlab-review-record/1",
+  "task_id": "t1129-cd4330",
+  "task_title": "B6: Derived-vs-assumed interactions audit for the M-FLS soliton model and its effective-metric and rotation extensions",
+  "track": "B",
+  "task_author_provider": "claude",
+  "reviewer_provider": "claude",
+  "reviewer_model": "claude-opus-5-5",
+  "reviewer_session": "9921107b-13ec-4a8d-b29b-9574188e3036",
+  "invocation_id": 28,
+  "reviewed_at": "2026-11-29T16:16:38+01:00",
+  "independence": "same-provider",
+  "revision": 1,
+  "reviewed_patch_sha256": "1456699e157235884f5e846e654f3b15199263cae66f9d99a999bb0454ddb65f",
+  "integrated_revision": true,
+  "commit_sha": "01e9e4f933a673cad8bfb73a22266bcd911efd10",
+  "pr": "https://github.com/flackjap/the-grand-unifying-theory/pull/21",
+  "verdict": "accept",
+  "review": {
+    "verdict": "accept",
+    "summary": "Revision r1 of the B6 audit holds up under independent checks. I rebuilt all four simulations from unmodified sources and their stdout matches the recorded raw outputs byte for byte. tail_correction.py and the CSV generator also reproduce exactly. All eight source hashes match NUMERICAL_CHECKS §1. The patch writes only inside research/track-b/B6-derived-vs-assumed/**, and no frozen file, simulation source, standards document, threshold or acceptance criterion is touched.\n\nThe r1 core change is the withdrawal of the r0 negative reading of the TEST 3A/3B stress force. I checked it independently. I derived the midplane T_zz integral for two superposed monopoles by hand. I then summed it by direct midpoint quadrature on the code's own cell-centred grid, which does not use the author's `tail` function. Both confirm that the inserted term at tb:403-408 is the exact ρ>Lr complement of the monopole-pair force. This holds for unequal C too: the full-plane value is exactly −4πC_AC_B/R². Both also confirm the truncated-monopole baseline numbers. The corrected reading (on-grid data consistent with 1/R² inside the box; the tail is a COMPUTATIONAL truncation correction) is therefore right.\n\nLine spot-checks all matched the cited code and report lines. They cover tb:381-408 and tb:723-745; c2:213, 225, 237-245, 266-268, 300-308, 418-449 and 45/121/147; c1:276-303, 348-372, 484-514, 559-578 and 611; and rad:298-301 and 448-472. They confirm both key answers. Q1: the tensor coupling is set by hand or convention, not by the scalar sector. Q2: the C1 metrics are prescribed with hand-set r_g, the 'nonlinear spin-2' row is the Schwarzschild metric, the tangential acceleration is a hard-coded literal 0.0, and J is assigned by formula.\n\nAll four arXiv/APS references I fetched match their bibliographic entries. The remaining issues are minor bookkeeping and wording; none is critical or major.",
+    "findings": [
+      {
+        "id": "R1-F1",
+        "severity": "minor",
+        "target": "REFERENCES.md entries 1, 3, 5; AUDIT.md row C1-11; AUTHOR_RESULT references[]",
+        "finding": "The verified flags disagree across artifacts. REFERENCES.md marks Deser, Heeck–Sokhashvili and Will as verified: true, and its header says 'retrieved in this session (2026-11-29)'. AUDIT C1-11 says 'Deser 1970, verified in-session'. The author's structured result marks the same three works verified: false, because r1 did not re-retrieve them.",
+        "evidence": "REFERENCES.md table rows 1, 3, 5 vs AUTHOR_RESULT.json references[0], [2], [4]. In this review session I fetched arxiv.org/abs/gr-qc/0411023 (Deser, GRG 1:9-18, 1970, DOI 10.1007/BF00759198), arxiv.org/abs/2303.09566 (Heeck & Sokhashvili, EPJC 83, 526, 2023), arxiv.org/abs/1403.7377 (Will, LRR 17, 4, 2014) and the APS page for PRD 13, 2739. All bibliographic data in REFERENCES.md are correct.",
+        "confidence": "high",
+        "requested_action": "Harmonize the flags. Either state in REFERENCES.md that true means 'retrieved during the B6 task (r0 or r1), with the date', or align the structured result with the file. No content change is needed, since the citations are correct."
+      },
+      {
+        "id": "R1-F2",
+        "severity": "suggestion",
+        "target": "AUDIT.md AB-02 / I-1 / §4 Q2 answer; AUTHOR_RESULT claim 3",
+        "finding": "The new control is not fully independent of the monopole premise. The midplane σ inside the box is shaped by Robin BCs that presuppose the 1/r far field (K1). Agreement with the truncated-monopole baseline therefore shows consistency with the Gauss-law exterior, not an independent emergence test. The observed/baseline ratio also rises at the largest separation (1.0259 at R=44, against about 1.003–1.011 for R=24–36), and this is not discussed. A related point: E_int's Green-identity energy (tb:375) implicitly assumes the on-grid σ is the infinite-domain solution, so the K1 caveat applies to E_int too, not only to F_z.",
+        "evidence": "tail_correction.out.txt CONTROL table: 1.0076, 1.0033, 1.0107, 1.0259 at R=24, 30, 36, 44. AUDIT AB-01 note says 'The E_int number itself needs no exterior tail term (Green identity)'. tb:375 uses ∫(1−σ)ψ²σ, which equals the field energy only up to a dropped boundary term ∮(σ−1)∂_nσ.",
+        "confidence": "medium",
+        "requested_action": "Optionally replace 'support 1/R²' with 'consistent with the monopole-pair 1/R² force (given K1)'. Note the R=44 rise as unexplained, and add one sentence that the Green-identity E_int also relies on the K1 infinite-domain extension."
+      },
+      {
+        "id": "R1-F3",
+        "severity": "suggestion",
+        "target": "AUDIT.md C1-08, C1-11 (statement type ESTABLISHED)",
+        "finding": "The ESTABLISHED label for 'consistent spin-2 self-coupling gives β=1 / the Einstein nonlinearities' cites Deser 1970 without a section or equation number. The abstract I retrieved supports the general statement ('derives the nonlinear interactions of Einstein ... from the conserved currents of their initial linear gauge invariance'). It does not mention β_PPN specifically.",
+        "evidence": "WebFetch of arxiv.org/abs/gr-qc/0411023 in this session.",
+        "confidence": "medium",
+        "requested_action": "Either add the section or equation location, or reword to 'ESTABLISHED (literature, Deser 1970: Einstein nonlinearities from self-coupling); β=1 is the standard PPN consequence of the Schwarzschild metric'."
+      }
+    ],
+    "reproduced": [
+      {
+        "cmd": "g++ -O3 -std=c++17 sim/{e7_radial,c1_light_metric,c2_rotation_fd,e7_two_body}.cpp -o .lab/tmp/revbuild/<name>; run each > .lab/tmp/revbuild/<x>.out; cmp against research/track-b/B6-derived-vs-assumed/raw_outputs/<x>.out.txt",
+        "matched": true,
+        "notes": "Toolchain: Apple clang 21.0.0 (only the harmless xcrun cache warning). All four outputs are byte-identical (e7_radial, c1, c2, e7_two_body MATCH). Total wall time about 91 s. Exit codes were not checked separately, but all outputs are complete and match."
+      },
+      {
+        "cmd": "cd research/track-b/B6-derived-vs-assumed && python3 -I tail_correction.py | cmp - raw_outputs/tail_correction.out.txt",
+        "matched": true,
+        "notes": "TAIL MATCH (Python 3.14)."
+      },
+      {
+        "cmd": "python3 -I -c '<independent midpoint quadrature of T_zz = ½(σ_z²−σ_ρ²) for σ=1−C_A/r_A−C_B/r_B on the cell-centred midplane grid, ρ_i=(i+0.5)h, i<Nr−1>'",
+        "matched": true,
+        "notes": "Discriminating control written without the author's tail(). The on-grid monopole integral equals tail(R,0)−tail(R,Lr) to 5 digits: −0.08287, −0.05105, −0.03387, −0.02111 at R=24, 30, 36, 44. Grid sum plus inserted tail gives the full-plane value to 1e-6. For unequal C (2.018, 3.5) the full plane equals −4πC_AC_B/R² exactly. This confirms the tb:403-408 formula and the r1 baseline."
+      },
+      {
+        "cmd": "cp make_claims_csv.py .lab/tmp/csvregen/ && (cd .lab/tmp/csvregen && python3 -I make_claims_csv.py) && cmp .lab/tmp/csvregen/CLAIMS_TABLE.csv research/track-b/B6-derived-vs-assumed/CLAIMS_TABLE.csv",
+        "matched": true,
+        "notes": "35 rows, 0 CR characters, byte-identical. DictReader check: no row with an empty report_ref, code_ref, role or statement_type, and no DERIVED row without premises."
+      },
+      {
+        "cmd": "shasum -a 256 sim/{e7_radial,e7_two_body,c1_light_metric,c2_rotation_fd}.cpp docs/Faza_{A_B,C1,C2}_*.md docs/standards/MODEL_ASSUMPTIONS_AND_NEUTRALITY.md",
+        "matched": true,
+        "notes": "All eight hashes equal NUMERICAL_CHECKS §1."
+      }
+    ],
+    "claim_dispositions": [
+      {
+        "statement": "Tensor-sector coupling K_h / G_eff^(h) is not fixed by scalar-sector equations; defined at C1:126, cancels in c1:295-303, hand-set r_g at c1:559/611, hard-coded G_eff=1/(4π) at c2:225/268, eps=1e-2 at c2:418",
+        "disposition": "supported",
+        "notes": "I read every cited line. C1:126 defines K_h; c2:225 comment and c2:268 source factor 8 (=16πG·2 with G=1/4π); c2:418 eps; c1:559 r_g=0.18; c1:611 r_g=1.0. No equation links K_h to K_σ."
+      },
+      {
+        "statement": "Scalar G_eff form DERIVED from P1–P6; SI value IMPOSED by calibration",
+        "disposition": "supported",
+        "notes": "rad:451 prints 4πC/E, reproduced byte-exact. I did not independently re-derive the AB:134-171 virial steps."
+      },
+      {
+        "statement": "TEST 3A/3B F_z includes the analytic exterior truncation correction (2.7–19.7%); the on-grid part matches the exact truncated monopole-pair baseline to about 1% at R=24–36",
+        "disposition": "supported_with_caveats",
+        "notes": "Formula and baseline confirmed independently by quadrature. Caveats (R1-F2): the agreement is conditional on the K1 monopole Robin BC, and the 2.6% at R=44 is unexplained."
+      },
+      {
+        "statement": "E_int(R) computed via the Green identity (tb:375) with no inserted exterior formula; energy of an imposed trial state",
+        "disposition": "supported_with_caveats",
+        "notes": "tb:375 confirmed. The Green identity implicitly assumes the infinite-domain σ, so it shares the K1 premise (R1-F2)."
+      },
+      {
+        "statement": "TEST 4 evolves only the stated PDEs; dynamical universality at ~0.2%",
+        "disposition": "supported_with_caveats",
+        "notes": "e7_two_body output reproduced byte-exact, including the 1.0111/1.0092 ratios. I did not re-read tb:528-544 line by line in this review; I relied on output match and the prior review."
+      },
+      {
+        "statement": "All C1 light-bending, Shapiro and perihelion numbers come from prescribed metrics with hand-set r_g; 'nonlinear spin-2' = Schwarzschild isotropic",
+        "disposition": "supported",
+        "notes": "c1:350-372 (prescribed φ=r_g/sqrt(r²+4)), c1:505-512 (Schwarzschild isotropic), c1:559, c1:611 verified."
+      },
+      {
+        "statement": "C1-1B M_g/M_i=1 and γ=+1 are algebraic functions of ∫T00 and ∫Tii; h is not solved; G cancels",
+        "disposition": "supported",
+        "notes": "c1:295-303 verified: mg_mi=(T00+Tii)/T00, γ=(T00−Tii/3)/(T00+Tii)."
+      },
+      {
+        "statement": "Theorem C1 and the α_b map are labelled DERIVATION as stated in source, not re-derived",
+        "disposition": "supported",
+        "notes": "Annotation present. I read the α_b map sketch at rad:456-464 and it is internally coherent, but I did not fully re-derive it."
+      },
+      {
+        "statement": "C2-3 tangential acceleration is a hard-coded literal; clock-effect G-independence requires G_tensor=G_scalar",
+        "disposition": "supported",
+        "notes": "c2:448-449 prints a literal 0.0. c2:428 Φ comes from σ and c2:432 A from A_φ, both scaled by eps. The clock-effect ratio depends on G_A/G_Φ."
+      },
+      {
+        "statement": "C1 prose says σ is replaced but the code retains σ; the combined σ+h interaction is not computed",
+        "disposition": "supported",
+        "notes": "C1:126 'Zamenimo skalar σ' vs c1:278-283 (σ terms in T00/Tii) and c2:428."
+      },
+      {
+        "statement": "J_z=±90.000 is formula output (J=m_φQ, c2:213)",
+        "disposition": "supported",
+        "notes": "c2:213 verified."
+      },
+      {
+        "statement": "σ_odd≡0 is guaranteed by construction (solver depends on m_φ only via m²)",
+        "disposition": "supported",
+        "notes": "c2:45, 121, 147 use m2. The initial guess branches only on m_φ==0 (c2:55)."
+      },
+      {
+        "statement": "E_int may be insensitive at first order to s_bg (HYPOTHESIS)",
+        "disposition": "not_checked",
+        "notes": "Correctly labelled HYPOTHESIS with low confidence; untested by the author or by me."
+      },
+      {
+        "statement": "Reference bibliographic data (Deser 1970, FLS 1976, Heeck–Sokhashvili 2023, Will 2014)",
+        "disposition": "supported_with_caveats",
+        "notes": "All four retrieved in this review session and matching. The verified flags are inconsistent across artifacts (R1-F1). Laue 1911 remains unverified and is correctly flagged false and non-load-bearing."
+      }
+    ],
+    "independence_note": "Here is what I re-ran myself rather than taking from the author:\n- **Simulations:** I recompiled and re-ran all four simulation programs from the unmodified sources into .lab/tmp/revbuild and compared stdout byte for byte with the recorded raw outputs. All four matched.\n- **Helper scripts:** I re-ran tail_correction.py (output matched) and regenerated the CSV in a scratch copy under .lab/tmp/csvregen (byte-identical). I did not write anything into the audit directory.\n- **Hashes:** I recomputed the hashes of all eight source files.\n- **Tail formula:** I derived the midplane T_zz integral for two superposed monopoles analytically, using T_zz = ½(σ_z²−σ_ρ²) per tb:397. I then wrote my own midpoint quadrature on the code's cell-centred grid, without the author's `tail` function. Both confirm the inserted formula at tb:403-408 and the r1 baseline, including the unequal-C case.\n- **Line checks:** I read the cited code and report lines directly: tb:240-250, 370-410, 723-745; c2:45, 121, 147, 208-270, 300-310, 414-452; c1:276-305, 348-372, 484-514, 555-578, 605-613; rad:296-302, 448-472; C1:124-201; C2:100-159.\n- **References:** I fetched the arXiv abstract pages for gr-qc/0411023, 2303.09566 and 1403.7377, and the APS abstract page for PRD 13, 2739, all in this session.\n\nWhat I did not do:\n- I did not independently re-derive Theorem C1, the virial identities at AB:134-171, or every one of the 35 rows. Some rows (e.g. AB-07 to AB-10 and the TEST 4 line ranges) were checked only through output agreement and spot reads.\n- I did not run make verify, make replay-check or make stage0-verify. They are outside this audit-only patch and were not requested.\n\nThis review was done by the same provider (Claude) as the author, which TASK.json permits for this internal audit."
+  },
+  "note": "Recorded verbatim by the lab runner from its local invocation log, under owner decision OD-003 (option A). This record is provenance only. It does not change the status of any claim; claims-register updates require a reviewed lab PR."
+}

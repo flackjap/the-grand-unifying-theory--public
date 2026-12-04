@@ -1,0 +1,143 @@
+{
+  "schema": "gutlab-review-record/1",
+  "task_id": "t1203-57304c",
+  "task_title": "B4s: Linearized spectral stability of the M-FLS radial soliton in the l=0,1,2 angular sectors (B2 OQ1/OQ5/OQ9; ladder X3/X4, spectral criterion)",
+  "track": "B",
+  "task_author_provider": "claude",
+  "reviewer_provider": "antigravity",
+  "reviewer_model": "gemini-4-neon-high",
+  "reviewer_session": "e5892cc3-d553-458b-ba8e-a0d2b5f710f6",
+  "invocation_id": 95,
+  "reviewed_at": "2026-12-04T10:13:10+01:00",
+  "independence": "cross-provider",
+  "revision": 3,
+  "reviewed_patch_sha256": "4917a15c5b4c4f20052e696823409b520eb2b7671e61336b0f287ab2c8d0276f",
+  "integrated_revision": true,
+  "commit_sha": "1689e2c71a528e7c29bc7603729701993ed39fdf",
+  "pr": "https://github.com/flackjap/the-grand-unifying-theory/pull/50",
+  "verdict": "accept",
+  "review": {
+    "claim_dispositions": [
+      {
+        "disposition": "supported",
+        "notes": "Independently verified from data/lab/b4s/spectrum_summary.csv and verdicts.csv (0 mismatches across all 12 cells; max_re_verdict=1.320615e-7, max_re_supp=3.621616e-7), re-ran representative b4s_spectral modes, and confirmed independently with a from-scratch 2nd-order finite-difference solver at omega=0.474 and 0.900 (l=0,1,2).",
+        "statement": "All 12 binding pre-registered verdicts are INCONCLUSIVE, all tolerance-only readings are NO RESOLVED GROWING MODE, and no cell is GROWING. Max Re λ is 1.320615e-7 in the 48 verdict settings."
+      },
+      {
+        "disposition": "supported",
+        "notes": "Verified by running a non-destructive copy of run_r2_checks.sh (SUMMARY: 24 checks, 0 failed, exit 0; byte-identical verdicts.csv and controls.txt on archived inputs) plus 7 extra adversarial tests on b4s_analyze.py (reordered columns, C4 fitted_growth=nan, non-numeric symmode_resid_all, duplicate C3 line, omega=inf, missing B2 column all exited 2 with zero files or temp files created). Minor suggestion B4S-R3-03 notes that trailing diagnostic fields on C4 lines not used by the analyzer are not checked by C4_RE.",
+        "statement": "The r3 analyzer rejects inputs with a wrong column schema, with C3/C4 lines whose complete settings differ from the pre-registered ones (including the reviewer's T=20, dt=0.1 substitution), and with assembly failures. In each case it exits 2 and publishes no output or temporary file. On the archived inputs it reproduces verdicts.csv and controls.txt byte-for-byte."
+      },
+      {
+        "disposition": "supported",
+        "notes": "Independently re-derived from the companion operator (X,Y) -> (Y, -KX - GY) using range(K) = (ker K)^perp and skew-symmetry of G (<Phi, G Phi> = 0). Scope is properly restricted to finite symmetric matrices. Minor exposition ordering note in B4S-R3-02.",
+        "statement": "For finite real symmetric K with ker K = span Φ, the l=0 phase Jordan chain has length exactly 2 iff S=⟨Φ,Φ+GX1⟩≠0."
+      },
+      {
+        "disposition": "supported",
+        "notes": "Independently re-derived: differentiating M2 at fixed sigma_0(inf)=1 gives X1^inf = -(sqrt(2) d_w f, 0, d_w sigma_0), S^inf = dQ/dw|_{sigma(inf)=1}, and d_w sigma_0 ~ -C'(w)/r implies (X1^inf)_W is in H^1_dot \\ L^2(R^3) when C'(w) != 0, obstructing admissibility as a velocity in H^1_dot x L^2 regardless of S^inf. Checked C'(w) in [-27.94, -5.01] across all 20 rows of r2_checks.txt.",
+        "statement": "In the continuum, ⟨Φ,Φ+GX1∞⟩ = dQ/dω|σ(∞)=1 is only a formal projection. With W position in Ḣ¹ and velocity in L², the next chain vector needs velocity X1, whose W part has a 1/r tail and is not in L² when C'(ω)≠0. The r0–r2 continuum multiplicity statement is therefore withdrawn."
+      },
+      {
+        "disposition": "supported",
+        "notes": "Appropriately classified as OPEN_QUESTION (REPORT §2.6 D5a, S6g, §8 OQ 5) following withdrawal of the r0–r2 continuum multiplicity claim.",
+        "statement": "The continuum Jordan-chain structure and zero-eigenvalue multiplicity of the l=0 phase mode with a massless partner field are not established."
+      },
+      {
+        "disposition": "supported",
+        "notes": "Independently re-derived D6 (energy conservation for real skew G and Hermitian K >= 0), D7a (monotonicity f'<0, sigma_0'>0, sigma_0(0)<omega), and D7b (Picone factorization on the translation mode T_U = sqrt(2) r f' < 0, T_W = r sigma_0' > 0 giving -c T_U T_W > 0). Properly classified as CONDITIONAL_CONSTRUCTION with P2 unverified and scoped strictly to the four sampled omega and l in {1,2}.",
+        "statement": "Under P1–P2, at the four sampled ω and for l=1,2, D6 and D7b imply no off-axis eigenvalues with finite-quadratic-form eigenvectors. No claim is made for unsampled ω or for l≥3."
+      },
+      {
+        "disposition": "supported",
+        "notes": "Independently verified from archived c4_timeseries_w0474_l0_seed1.csv (||y(1000)||/||y(500)|| = 1.9636, ||y(2000)||/||y(1000)|| = 2.0374) and by re-running b4s_spectral c4 mfls 0.474 0 0.2 40 2000 0.01 1 (fitted_growth[T/2,T]=6.816876e-4, timeseries byte-identical to archive). Properly distinguishes [NUM] observations from [DER] pure-exponential exclusion and withdraws any growth-rate bound claim.",
+        "statement": "C4 seed 1 at ω=0.474, l=0: norm ratios 1.96 and 2.04, fitted slopes 6.82, 6.72 and 6.79e-4 for seeds 1–3. These ratios distinguish the series from a single pure exponential, and the series is consistent with dominant linear-in-time growth. C4 is not a growth-rate bound."
+      },
+      {
+        "disposition": "supported",
+        "notes": "Reproduced verbatim in our independent run of run_r2_checks.sh (identical masking table across all 12 tested pairs plus (1e-3, 1e3) -> slope change 2.726e-4). Statement is properly scoped to the tested grid plus one extra case.",
+        "statement": "On the 12 tested masking pairs, the fitted slope changes by at least 1e-4 only for (2e-3, 1e2) and for all four γ=5e-3 pairs. The out-of-grid reviewer case (1e-3, 1e3) gives 2.726e-4."
+      },
+      {
+        "disposition": "supported",
+        "notes": "Independently verified D5c (exact fixed-wall discrete identity via odd-reflection ghost equivalence s_{N+1}=cw, s_{N+2}=2cw-s_N) and re-ran all 20 settings via run_r2_checks.sh: max|rel| step 1e-5 = 2.343e-8, step 1e-4 = 3.924e-7, max X1fw rel resid = 1.712e-7, max last-W-row resid = 1.273e-7 at (0.700, 0.100, 40.0). Our 1.273e-7 directly confirms the report's statement that the earlier <1e-7 run maxima are run-specific and not universal bounds.",
+        "statement": "The fixed-wall continuation matches S_dir to ≤2.4e-8 at step 1e-5 (run maximum 2.343e-8). The X1fw last-W-row residual has run maximum 4.737e-8 in the r2 and r3 runs (8.882e-8 in the reviewer's run). These values are run-specific, and r2's printed ≤2.3e-8, ≤3.9e-7 and ≤1.7e-7 were truncations, not bounds."
+      },
+      {
+        "disposition": "supported",
+        "notes": "Standard linear-vs-nonlinear stability distinction, consistent with neutrality standard §2.2 and REPORT §7.",
+        "statement": "Absence of resolved growing modes does not establish nonlinear, orbital or asymptotic stability."
+      }
+    ],
+    "findings": [
+      {
+        "confidence": "high",
+        "evidence": "Independent audit of data/lab/b4s/{spectrum_summary.csv,spectrum_supplementary_h005.csv,controls.txt,r2_checks.txt} vs REPORT.md: (1) C1 60-run maxima are c1_neg_abs=1.834e-12 and c1_neg_rel=3.747e-14 (controls.txt:97), reported as '<= 1.8e-12' and '<= 3.7e-14' at REPORT.md:31, :362, :538 (S16); 48-run maxima are 3.411e-13 and 1.206e-14, reported as '<= 3.4e-13' and '<= 1.2e-14' at :361. (2) C2 l=0 phase-mode max symmode_resid_all is 5.280e-13 (spectrum_summary.csv:40), reported as '<= 5.3e-13' at :367 but '<= 5e-13' at Headline 4 (:32). (3) C3 max rel_diff is 6.330e-15 (controls.txt:145), reported as '<= 6.3e-15' in S19 (:541). (4) §6 table (:457, :459) writes '<= 1.3e-7' for 1.320615e-7 and '<= 7.8e-8' for 7.811810e-8. (5) S6c / :201 writes '<= 1.8e-7' for max |rel_S_dir_vs_approx_dw1e-5| = 1.832e-7 (r2_checks.txt:20).",
+        "finding": "Several archived summary inequalities in REPORT.md still round to nearest rather than outward when paired with '<=', unlike the r3 D5c bounds corrected under B4S-R2-05. None affects any scientific conclusion, threshold, or verdict (all are 1–5% formatting truncations orders of magnitude below 1e-3).",
+        "id": "B4S-R3-01",
+        "requested_action": "No revision required before acceptance; if REPORT.md is edited later, round these '<=' summary values outward (e.g. <= 1.9e-12, <= 3.8e-14, <= 3.5e-13, <= 1.3e-14, <= 5.3e-13, <= 6.4e-15, <= 1.4e-7, <= 7.9e-8, <= 1.9e-7).",
+        "severity": "minor",
+        "target": "research/track-b/B4s-linear-spectral/REPORT.md:31-32,201,361-362,457,459,525,538,541"
+      },
+      {
+        "confidence": "high",
+        "evidence": "(1) docs/Faza_A_B_Mikrodinamicki_Model_MFLS_E7.md has '## 3.1.' at line 65, Lagrangian at lines 69–76, and '## 3.2.' at line 91 (Euler–Lagrange at lines 95–101); REPORT.md:77 attributes both to '§3.2' (whereas §11 correctly cites '§3.1–3.3'). (2) REPORT.md:139 states 'The right-hand side is orthogonal to Phi, so X_1 exists, unique modulo Phi' before stating the one-dimensional kernel premise 'If ker K is spanned by Phi' on line 140 (the premise is correctly included in the conclusion on line 142 and in AUTHOR_RESULT.json).",
+        "finding": "Two minor citation/exposition slips in REPORT.md: §2.1 attributes lines 69–76 of the A–B source report to §3.2 instead of §3.1, and §2.6 states existence/uniqueness of X_1 modulo Phi one sentence before introducing the ker K = span(Phi) premise.",
+        "id": "B4S-R3-02",
+        "requested_action": "Optional editorial cleanup if the report is edited again; does not affect mathematical correctness or scope.",
+        "severity": "minor",
+        "target": "research/track-b/B4s-linear-spectral/REPORT.md:77,139-140"
+      },
+      {
+        "confidence": "high",
+        "evidence": "Adversarial test replacing 'spectral_maxRe_same_setting=1.433793e-14' with 'spectral_maxRe_same_setting=nan' in raw controls exited 0 and published controls.txt with the corrupted token, because C4_RE at b4s_analyze.py:174-175 stops after 'fitted_growth[0,T]=(\\\\S+)'. All pre-registered C4 settings and fitted slopes are validated as claimed in REPORT.md §14.",
+        "finding": "b4s_analyze.py C4_RE validates all pre-registered C4 settings and both fitted_growth values, but does not parse or check finiteness of the trailing diagnostic fields (log_norm(0), log_norm(T), spectral_maxRe_same_setting, resolvable_rate_scale_1/T) echoed into controls.txt.",
+        "id": "B4S-R3-03",
+        "requested_action": "Optional future hardening: extend C4_RE to match and check finiteness of all trailing numeric diagnostics on C4 lines.",
+        "severity": "suggestion",
+        "target": "sim/lab/b4s/b4s_analyze.py:174-207"
+      }
+    ],
+    "independence_note": "Independently re-derived every analytic step (D1 linearization, D2 gyroscopic/Hamiltonian equivalence and similarity, D3 finite-matrix spectral symmetry, D4 angular decomposition and 4th-order parity stencil, D5 finite-matrix Jordan chain, D5a formal projection and H^1_dot \\ L^2 velocity-space obstruction, D5c exact discrete fixed-wall ghost identity, continuum-box scaling formula with Q_L/C_L, D6 energy positivity, D7a monotonicity, and D7b Picone factorization). Independently audited all archived CSVs and verdicts from scratch in Python, ran 7 additional adversarial corruption tests against b4s_analyze.py, executed a non-destructive copy of run_r2_checks.sh (24/24 checks passed; our run confirmed run-specificity of the last-W-row residual at 1.273e-7), compiled and re-ran representative b4s_spectral modes (c3, c4 mfls/kg with byte-identical seed-1 trajectory, spec, mode, d5), built and ran an independent 2nd-order finite-difference M-FLS solver at omega=0.474 and 0.900 (l=0,1,2) plus an analytically checkable G!=0 coupled 3-field (U,V,W) positive control exhibiting complex quartets (rel_diff <= 6.7e-15), retrieved arXiv:1805.11929 full text on ar5iv to verify S23 directly alongside bibliographic checks of all other references, and independently ran make verify, make replay-check, and PATH=/opt/homebrew/bin:$PATH make stage0-verify (all exit 0).",
+    "reproduced": [
+      {
+        "cmd": "make verify",
+        "matched": true,
+        "notes": "Exit 0; SUMMARY: 30 passed, 0 failed. Toolchain: Apple clang 21.0.0 (clang-2100.3.34.2), Python 3.14.8."
+      },
+      {
+        "cmd": "make replay-check",
+        "matched": true,
+        "notes": "Exit 0; REPLAY REGRESSION CHECKS: 82 passed, 0 failed; BOUNDARY SELF-TEST SUMMARY: 11/11 discriminating controls passed; --self-test-fail exited 1 as required."
+      },
+      {
+        "cmd": "PATH=/opt/homebrew/bin:$PATH make stage0-verify",
+        "matched": true,
+        "notes": "Exit 0; VERIFIED OK (optimize=0 and optimize=1), 203 manifest entries & 18 committed CSVs bit-for-bit, manifest sha256=41af16aaa90385c2ad54ca83ca0bdcd435616e1223dd08acd96f304ac0a29991; both NEGATIVE CONTROL PASS."
+      },
+      {
+        "cmd": "Non-destructive copy of sh sim/lab/b4s/run_r2_checks.sh (output redirected to scratch)",
+        "matched": true,
+        "notes": "Exit 0; SUMMARY: 24 checks, 0 failed; verdicts.csv and controls.txt byte-identical to archive on archived inputs; masking table (12 pairs + (1e-3,1e3) -> 2.726e-4) identical; fixed-wall maxima: max|rel| step 1e-5=2.343e-8, step 1e-4=3.924e-7, max X1fw rel resid=1.712e-7, max last-W-row resid=1.273e-7 at (0.700,0.100,40.0) (confirming run-specificity), max fw Newton resid=3.49e-12."
+      },
+      {
+        "cmd": "VECLIB_MAXIMUM_THREADS=1 b4s_spectral c3/c4/spec/mode/d5 on representative settings",
+        "matched": true,
+        "notes": "Exit 0; C3 rel_diff=6.330e-15 (h=0.2,R=40) and 5.329e-15 (h=0.1,R=40); C4 mfls seed 1 slope=6.816876e-4 with timeseries byte-identical to archive; C4 kg slope=3.916400 vs 3.916423; spec physics columns (minK, n_neg_K_below_m1e-8, third_abs, bg_Q, bg_C, symmode_resid) and mode 0.90 0 0.2 80 0.0430 and d5 0.30 0.2 40 all matched archive."
+      },
+      {
+        "cmd": "Independent 2nd-order FD M-FLS solver + G!=0 coupled 3-field positive control (rev_independent.cpp, deleted after run)",
+        "matched": true,
+        "notes": "Exit 0; independent 2nd-order discretization at omega=0.474 and 0.900 (h=0.2, R=40, l=0,1,2) reproduced Q, C, n_neg_K=(1,0,0), minK, l=0 0.0430i mode, lifted l=1 translation mode, and max_re << 1e-3. Coupled G!=0 3-field positive control reproduced exact analytic complex-quartet eigenvalues to 6.675e-15 and 3.616e-15 relative error."
+      },
+      {
+        "cmd": "Adversarial CSV/analyzer audit script (7 extra corruption cases + full verdict recomputation, deleted after run)",
+        "matched": true,
+        "notes": "Exit 0; 0 verdict mismatches across all 12 cells; 6/7 adversarial corruptions rejected with exit 2 and zero output/temp files written (reordered columns, C4 fitted_growth=nan, symmode_resid_all=abc, duplicate C3 line, omega=inf, missing B2 column); trailing C4 diagnostic spectral_maxRe_same_setting=nan accepted (logged as suggestion B4S-R3-03)."
+      }
+    ],
+    "summary": "Accept B4s revision r3. All five r2 review findings (B4S-R2-01 through B4S-R2-05) are cleanly resolved, no critical or major issues remain, and governance/write-discipline/pre-registration rules are strictly respected (15 text files inside scope_paths, zero frozen files touched, pre-registered rule and archived r0 verdicts unchanged). Every mathematical derivation (D1–D7, including the finite-matrix Jordan chain, formal continuum projection with velocity-space obstruction, exact discrete fixed-wall identity D5c, and conditional Picone positivity D7b–c) was independently re-derived and verified. Numerical results, controls (C1–C4, 24/24 r2/r3 checks), and all three mandatory repository checks (make verify, make replay-check, make stage0-verify) reproduced cleanly, supplemented by an independent 2nd-order FD M-FLS cross-check and a G!=0 coupled 3-field positive control. References are accurate and honestly marked verified/unverified (arXiv:1805.11929 full text independently confirmed for S23). Two minor polish items (inward-rounded '<=' summary digits from earlier archived sections; a §3.1/§3.2 line citation typo and sentence ordering of the 1D-kernel premise) and one optional analyzer suggestion are recorded without blocking acceptance.",
+    "verdict": "accept"
+  },
+  "note": "Recorded verbatim by the lab runner from its local invocation log, under owner decision OD-003 (option A). This record is provenance only. It does not change the status of any claim; claims-register updates require a reviewed lab PR."
+}

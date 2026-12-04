@@ -1,0 +1,157 @@
+{
+  "schema": "gutlab-review-record/1",
+  "task_id": "t1203-57304c",
+  "task_title": "B4s: Linearized spectral stability of the M-FLS radial soliton in the l=0,1,2 angular sectors (B2 OQ1/OQ5/OQ9; ladder X3/X4, spectral criterion)",
+  "track": "B",
+  "task_author_provider": "claude",
+  "reviewer_provider": "codex",
+  "reviewer_model": "default",
+  "reviewer_session": "01a23fda-7795-7df2-b4dc-33ffd2577850",
+  "invocation_id": 90,
+  "reviewed_at": "2026-12-04T08:00:11+01:00",
+  "independence": "cross-provider",
+  "revision": 1,
+  "reviewed_patch_sha256": "6bbfac50b31f4b43900cfca836a72e5d0f490c2cd175f92ad2b8108929b430d4",
+  "integrated_revision": false,
+  "commit_sha": null,
+  "pr": null,
+  "verdict": "revise",
+  "review": {
+    "verdict": "revise",
+    "summary": "NUMERICAL_OBSERVATION — The independent rerun reproduced all 12 binding INCONCLUSIVE verdicts for the sampled M-FLS Dirichlet boxes. The largest real part across the 48 verdict settings was 1.320615e-7, below the fixed 1e-3 threshold. All three repository checks passed on the snapshot. The reproduction pipeline can silently drop an entire frequency, the finite-box scaling argument overstates its exactness, and C4 does not establish the claimed growth-rate bound.",
+    "findings": [
+      {
+        "id": "B4S-R1-01",
+        "severity": "major",
+        "target": "sim/lab/b4s/run_all.sh:33 and sim/lab/b4s/b4s_analyze.py:30",
+        "finding": "NUMERICAL_OBSERVATION — The reproduction pipeline can exit successfully with incomplete coverage of the preregistered M-FLS settings.",
+        "evidence": "The script uses a bare wait for the frequency jobs. The analyzer derives its expected cells from the rows present. I removed every omega=0.300 row from a scratch copy of spectrum_summary.csv and ran the analyzer. It exited 0 and wrote nine verdicts. The committed archive and the complete independent rerun each contain all 12.",
+        "confidence": "high",
+        "requested_action": "Check each background job's exit status and validate the full, unique set of expected keys before writing results. Retain the current thresholds and archived verdicts."
+      },
+      {
+        "id": "B4S-R1-02",
+        "severity": "major",
+        "target": "REPORT.md §2.6 D5b, §6 and S6c",
+        "finding": "DERIVATION — The exact fixed-wall charge derivative and the large-box scaling approximation are still conflated in the turning-point argument.",
+        "evidence": "Under the stated scaling, the outer wall moves from R to R/λ. At fixed physical R the normalized finite-box functions depend on both x=ω/σ∞ and L=σ∞R. Differentiating σ(R)=σ∞−C(x,L)/R then yields the fixed-wall slope [Q_x(1−C_L)+Q_L C_x]/[1−C_L+ω C_x/R] at σ∞=1. The reported formula drops the box-radius derivatives. Section 2.6 later uses that approximation to locate exact zeros of S_dir for the discrete family. A separate fixed-wall continuation at (ω,h,R)=(0.474,0.2,40) gave −321.9945598 with a 1e-5 frequency step, consistent with the direct discrete scalar −321.994560.",
+        "confidence": "high",
+        "requested_action": "State the exact relation to the derivative of the fixed-wall discrete family and label the scaling expression as a large-box approximation. Remove the exact discrete turning-point inference from the physical-family slope. State the length-two Jordan result for the exactly converged discrete problem, with the computed residuals as numerical evidence."
+      },
+      {
+        "id": "B4S-R1-03",
+        "severity": "major",
+        "target": "REPORT.md §5.3 C4 and §9 S20",
+        "finding": "DERIVATION — A finite-time fit to the total perturbation norm supplies no upper bound on exponential growth rates without a lower bound on excitation or observability of the growing mode.",
+        "evidence": "The seed-1 trajectory reproduced byte for byte. As a masking control, I added an orthogonal component of amplitude 0.1 exp(0.001 t) in quadrature to the archived norm. Its rate is twice 1/T, yet it changed the fitted-window log norm by at most 4.24e-8. This tests the inference from a total-norm fit, independently of whether the sampled M-FLS matrix has such a mode.",
+        "confidence": "high",
+        "requested_action": "Report C4 as a finite-time consistency check for the sampled initial data. State 1/T as a nominal sensitivity scale conditional on sufficient mode excitation. Keep the trajectory, fits and spectral verdicts."
+      },
+      {
+        "id": "B4S-R1-04",
+        "severity": "minor",
+        "target": "REPORT.md §§2.4, 5.2, 7 and 10",
+        "finding": "DERIVATION — Several statements exceed the scope of the proof or the test that supports them.",
+        "evidence": "D3's determinant proof applies to finite matrices. Section 7's parenthetical nonlinear-instability inference introduces no nonlinear-flow hypotheses. The r1 threading comparison checks the first nine printed fields at two settings. The independent pinned run matched those fields and reproduced the verdicts, with some roundoff-level differences elsewhere.",
+        "confidence": "high",
+        "requested_action": "Limit the determinant proof to finite matrices, keep the instability inference at the discretized linear level, and describe the pinned-thread comparison using the settings and fields actually compared."
+      },
+      {
+        "id": "B4S-R1-05",
+        "severity": "minor",
+        "target": "REPORT.md §11 and .lab/AUTHOR_RESULT.json references",
+        "finding": "OPEN_QUESTION — The original VK slope equation was unavailable in this review. The cited prior-review file is absent from the sanitized snapshot.",
+        "evidence": "The publisher record confirms Vakhitov and Kolokolov's title and pagination, and the journal abstract confirms a linear perturbation criterion. The issue PDF was inaccessible. The remaining external references support their stated uses at the level cited. The snapshot has no .lab/REVIEW.json. [VK publisher record](https://link.springer.com/article/10.1007/BF01031343) [VK journal abstract](https://radiophysics.unn.ru/issues/1973/7/1020)",
+        "confidence": "high",
+        "requested_action": "Keep the VK comparison explicitly attributed to B2's measured slope signs. Identify the retrieval session for the Zhang reference consistently and cite review history only where its provenance is available."
+      }
+    ],
+    "reproduced": [
+      {
+        "cmd": "VECLIB_MAXIMUM_THREADS=1 sh sim/lab/b4s/run_all.sh",
+        "matched": true,
+        "notes": "NUMERICAL_OBSERVATION — Exit 0 in a scratch copy. All 48 verdict runs and 12 supplementary runs completed. All binding verdicts matched. The supplementary maximum was 3.610958e-7 versus the archived 3.621616e-7. C1 maximum absolute deviation was 1.834e-12, C3 maximum relative error was 6.330e-15, and the C4 seed-1 CSV matched byte for byte."
+      },
+      {
+        "cmd": "sh sim/lab/b4s/run_r1_checks.sh",
+        "matched": true,
+        "notes": "NUMERICAL_OBSERVATION — The 20 slope checks matched, with maximum relative discrepancy 2.6913e-7 against the scaling prediction. All four mode diagnostics matched. The two serial/concurrent comparisons matched in the printed fields. Three archive lines differed in roundoff-level residual or near-zero Hessian columns."
+      },
+      {
+        "cmd": "g++ -O2 -std=c++17 control.cpp -o control -framework Accelerate && ./control",
+        "matched": true,
+        "notes": "NUMERICAL_OBSERVATION — Reviewer scratch harness. For K=diag(−1,1) and G_12=−G_21=2, the companion solver gave 0.485868271757 for the positive root of λ⁴+4λ²−1=0, with absolute error 1.11e-16. A separate fixed-wall continuation reproduced the D5 scalar. At ω=0.474, the lifted translation mode had core overlap above 0.999 with the analytic translation direction at both box sizes."
+      },
+      {
+        "cmd": "awk -F, 'NR==1 || $1!=\"0.300\"' data/lab/b4s/spectrum_summary.csv > \"$scratch/spectrum_summary.csv\"; python3.14 -I sim/lab/b4s/b4s_analyze.py \"$scratch\" \"$scratch/controls.txt\"",
+        "matched": false,
+        "notes": "NUMERICAL_OBSERVATION — Negative control with the other inputs copied to scratch. A complete-grid validator should reject this input. The analyzer returned 0 and produced nine verdicts."
+      },
+      {
+        "cmd": "make verify",
+        "matched": true,
+        "notes": "NUMERICAL_OBSERVATION — Exit 0, 30 passed and 0 failed, with Apple clang 21.0.0."
+      },
+      {
+        "cmd": "make replay-check",
+        "matched": true,
+        "notes": "NUMERICAL_OBSERVATION — Exit 0, 82 passed and 0 failed, 11/11 boundary controls passed, and the deliberate single-field corruption exited 1 as required."
+      },
+      {
+        "cmd": "make stage0-verify",
+        "matched": false,
+        "notes": "NUMERICAL_OBSERVATION — The initial attempt exited 2 because the default Python 3.9.6 could not evaluate the frozen verifier's Path | None annotation."
+      },
+      {
+        "cmd": "PATH=/opt/homebrew/bin:$PATH make stage0-verify",
+        "matched": true,
+        "notes": "NUMERICAL_OBSERVATION — Exit 0 with Python 3.14.8. Both optimization modes verified 203 manifest entries and 18 committed CSVs. Both corruption controls passed."
+      },
+      {
+        "cmd": "git apply --reverse --check .lab/PATCH.diff",
+        "matched": true,
+        "notes": "NUMERICAL_OBSERVATION — The supplied patch matches the applied files. Its 13 additions are scoped regular text files under 1 MB each. No frozen file, verification code or task threshold was changed by the patch."
+      }
+    ],
+    "claim_dispositions": [
+      {
+        "statement": "DERIVATION — D1–D4 give the co-rotating gyroscopic equations and decoupled angular sectors.",
+        "disposition": "supported_with_caveats",
+        "notes": "The factors, signs, canonical transformation and centrifugal term check out. The spectral symmetry determinant argument is finite-dimensional. DLMF Eqs. 14.30.6 and 14.30.10–12 support the harmonic identities. [NIST DLMF §14.30](https://dlmf.nist.gov/14.30)"
+      },
+      {
+        "statement": "NUMERICAL_OBSERVATION — The Dirichlet phase scalar differs from the fixed-vacuum slope by 4.9–26.5% across the 20 settings.",
+        "disposition": "supported",
+        "notes": "The r1 sweep and the separate fixed-wall continuation support the distinction. The exact discrete turning-point claim remains unsupported by the approximate scaling formula."
+      },
+      {
+        "statement": "DERIVATION — The formal continuum phase pairing gives the fixed-vacuum charge slope. D6–D7 give an energy obstruction to growing eigenmodes under their stated positivity and domain premises.",
+        "disposition": "supported_with_caveats",
+        "notes": "The pairing, the gyroscopic energy identity and the translation ground-state transform check out. The non-L² tail requires C′≠0. The continuum conclusion remains conditional on the function-space premises and concerns finite-energy eigenmodes."
+      },
+      {
+        "statement": "NUMERICAL_OBSERVATION — No sampled setting reaches the growth threshold. All 12 binding verdicts are INCONCLUSIVE, and the l=0 observations are consistent with B2's negative sampled slopes.",
+        "disposition": "supported",
+        "notes": "Reproduced with both box sizes and both binding grid resolutions. The tolerance-only output remains non-binding. The result concerns the sampled linearized M-FLS model."
+      },
+      {
+        "statement": "NUMERICAL_OBSERVATION — C4 excludes growth above approximately 1/T.",
+        "disposition": "unsupported",
+        "notes": "The trajectory and fitted slopes reproduced. The masking control demonstrates why the fit alone cannot exclude an insufficiently excited mode."
+      },
+      {
+        "statement": "HYPOTHESIS — The ω=0.90, l=0 feature near 0.043i corresponds to an infinite-volume resonance.",
+        "disposition": "supported_with_caveats",
+        "notes": "The changing field weights and positive box energy reproduced. The infinite-volume identification and width remain open."
+      },
+      {
+        "statement": "ESTABLISHED — The cited literature supports the historical and methodological context assigned to it.",
+        "disposition": "supported_with_caveats",
+        "notes": "Loiko, Perapechka and Shnir, Phys. Rev. D 98, 045018 (2018), §II and Figs. 2–3, support the energetic and branch reading. Zhang et al., arXiv:2503.04657v2, §III, Eqs. 27–36 and 48–51, derive FLS scattering equations. Grillakis, Shatah and Strauss, J. Funct. Anal. 74 (1987), §2, Theorems 2–3, supply orbital-stability context. The publisher abstract confirms the context of Kapitula, Kevrekidis and Sandstede, Physica D 195 (2004), pp. 263–282. No applicability theorem for this massless M-FLS problem was verified. [Loiko et al.](https://arxiv.org/pdf/1805.11929) [Zhang et al.](https://arxiv.org/html/2503.04657) [Grillakis et al.](https://www.sciencedirect.com/science/article/pii/0022123687900449) [Kapitula et al.](https://www.sciencedirect.com/science/article/abs/pii/S0167278904001642)"
+      }
+    ],
+    "independence_note": "I re-derived the linearization, angular reduction, Hamiltonian structure, phase and translation identities, finite-wall scaling dependence, and energy and positivity arguments from the public M-FLS equations. I rebuilt and ran the full spectral suite and r1 diagnostics in scratch, compared the archives and B2 inputs, and added gyroscopic, fixed-wall, masking and missing-frequency controls. I ran the repository checks on the sanitized snapshot, which has no PR head SHA. I removed my scratch outputs and preserved the supplied archive."
+  },
+  "note": "Recorded verbatim by the lab runner from its local invocation log, under owner decision OD-003 (option A). This record is provenance only. It does not change the status of any claim; claims-register updates require a reviewed lab PR.",
+  "revision_note": "This review is of an earlier revision whose patch is not the integrated one; the integrated revision has its own record."
+}

@@ -1,0 +1,249 @@
+{
+  "schema": "gutlab-review-record/1",
+  "task_id": "t1130-15b529",
+  "task_title": "B6c: Two-body scalar force in the M-FLS model: independent grid/box convergence and force-vs-energy-derivative consistency",
+  "track": "B",
+  "task_author_provider": "claude",
+  "reviewer_provider": "claude",
+  "reviewer_model": "claude-opus-5-5",
+  "reviewer_session": "3b0dd509-6574-477c-9693-06ca6f75fbf3",
+  "invocation_id": 48,
+  "reviewed_at": "2026-11-30T14:25:53+01:00",
+  "independence": "same-provider",
+  "revision": 0,
+  "reviewed_patch_sha256": "e86272e3fd39027976bf599e2d76e59a3e58c85b090f5c8c98d06f551bad86b8",
+  "integrated_revision": true,
+  "commit_sha": "81777a0357842fb649a27868512b99735ceb9ea3",
+  "pr": "https://github.com/flackjap/the-grand-unifying-theory/pull/44",
+  "verdict": "accept",
+  "review": {
+    "verdict": "accept",
+    "summary": "I reproduced the B6c work independently and it holds up. I rebuilt both the original sim/e7_two_body.cpp and the parameterized copy. The original's stdout is byte-identical to the B6 archive and to the author's guard file (SHA-256 7707ad90…), and the copy in mode `full` is byte-identical to the original. A fresh G_r52 sweep matches the author's raw file in every column except wall time. I re-ran analyze.py, pinning_check.py, exchange_estimate.py and report_tables.py on copies of the raw data, and every output was byte-identical. I also wrote my own parser, separate from analyze.py, which recomputes F_raw/F_mono_trunc, F_corr/F_N, D1/F_corr and D2/F_corr straight from the raw ROW lines. It matches every reported number, including both test-(b)/(c) failures and the (a3) margin of 0.007 percentage points. Pre-registration integrity checks out: the first 117 lines of the current PLAN.md hash exactly to the recorded freeze hash 52d6937b…. So §1–§8 (thresholds, run matrix, E_int definitions, scoring domain) are unchanged and amendments A1–A4 are purely appended. No frozen file, threshold or verification code was touched, and every file in the patch is inside scope_paths. The verdicts (a) PASS, (b) FAIL and (c) FAIL are computed exactly as pre-registered. Negative results are reported prominently, and the N3 scoping is careful throughout.\n\nI also ran a discriminating control the author did not run: a scratch copy with max_iter raised 8×, so that SOR actually reaches tol = 1e-11. Its effect on the forces is tiny (under 0.013%), and on D1 it is −0.07% to −0.17% at R0 = 30 and 36. So the solver cap does not explain the R0 = 36 test-(c) failure (at L_ρ = 52, D1/F_corr − 1 goes from −3.72% to −3.89%). This supports the author's box/boundary-condition HYPOTHESIS over the solver-cap one.\n\nThe same control shows that the (a) PASS depends on the capped solver. With a converged solver, (a3) at G_r52, R0 = 36 becomes 2.0065%, above the 2% threshold. The verdict is still formally correct for the implementation the task fixes. The author disclosed the narrow margin, but the dependence on the solver should be stated. My other points are minor: wording about how independent the energy-derivative check is, one range that drops its L_z = 80 condition, the drop-order deviation from the task text, and the derivation sketch being incomplete. Net: accept, with minor revisions recommended.",
+    "findings": [
+      {
+        "id": "F1",
+        "severity": "minor",
+        "target": "REPORT.md §7 Test (a) verdict; AUTHOR_RESULT claim 'Test (a) PASSES'",
+        "finding": "The (a) PASS depends on the capped σ-solver. At G_r52, R0 = 36, (a3) passes by 0.007 percentage points. With the SOR run to its own tolerance (tol = 1e-11), F_corr/F_N − 1 rises to 2.0065%, which fails (a3). The pre-registered verdict is still formally correct, because the task fixes the code as implemented (max_iter = 5000), but the PASS is not robust to solver convergence.",
+        "evidence": "Reviewer scratch copy (.lab/tmp/rv/ctl.cpp; the only change is that max_iter comes from the MAXIT environment variable). Command: MAXIT=40000 ./ctl sweep CTL_r52_36 52 80 0.25 36 0. The solver converged (16502 iterations, residual 9.997e-12). F_ext moved from −0.04027431 to −0.04027934 and E1 from 25.3592173 to 25.3591521. F_corr/F_N − 1 went from 1.9932% to 2.0065%.",
+        "confidence": "high",
+        "requested_action": "Add a note to the (a) verdict and the summary: (a3) at G_r52, R0 = 36 exceeds 2% once the σ solve is converged (reviewer control), so the (a) PASS is marginal and depends on the solver. Do not change the pre-registered verdict."
+      },
+      {
+        "id": "F2",
+        "severity": "suggestion",
+        "target": "REPORT.md §6.4 V2/OQ1, §7 candidate-cause list, HYPOTHESIS H3",
+        "finding": "The author left the size of the solver-cap effect unknown. My control measured it at h = 0.25. Forces change by under 0.013%. D1 changes by −0.07% (G_ref, R0 = 30), −0.13% (G_ref, R0 = 36) and −0.17% (G_r52, R0 = 36). Absolute E_int^Q shifts by about −0.8e-3 to −1.3e-3 (about 0.06–0.09%). So the cap is not a material cause of the R0 = 36 test-(c) failure (−3.72% becomes −3.89% at G_r52), which supports HYPOTHESIS B3. H3 (h = 0.16) is still untested.",
+        "evidence": "MAXIT=40000 ./ctl sweep CTL_ref 64 80 0.25 29,31,35,37 0 and CTL_r52 52 80 0.25 35,37 0. All solves converged (13202–18628 iterations). Compared using .lab/tmp/rv/ctlcmp.py against data/lab/b6c/raw/G_ref.txt and G_r52.txt.",
+        "confidence": "high",
+        "requested_action": "Optionally add these numbers as a reviewer-supplied NUMERICAL_OBSERVATION, with the command, and demote the solver cap in the test-(c) candidate-cause ordering at R0 = 30–36 for h = 0.25. Keep OQ1 open for h = 0.16."
+      },
+      {
+        "id": "F3",
+        "severity": "minor",
+        "target": "REPORT.md §0 and §7 I1; AUTHOR_RESULT summary ('independent support for the size of the tail correction')",
+        "finding": "−dE_int/dR does not use the analytic tail formula, but it is not independent of an exterior-monopole assumption. The σ energy is computed through the Green identity, ∫(1−σ)σ|ψ|² (tb:375), on a domain whose Robin boundary condition (tb:286–297) imposes an origin-centred monopole exterior. That implicitly includes the exterior field energy of that monopole. Both estimators therefore rest on monopole-exterior assumptions, in different forms: two-centre in the tail, origin-centred in the boundary condition.",
+        "evidence": "Code inspection, tb:286–297 and tb:375–410. With ∇²σ = 2|ψ|²σ, ½∫_box|∇σ|² = ∫(1−σ)σ|ψ|² − ½∮(1−σ)∂_nσ, and the Robin boundary condition sets ∂_nσ = (1−σ)/r on the box faces.",
+        "confidence": "medium",
+        "requested_action": "Reword to 'independent of the analytic tail formula (but not of the monopole Robin boundary condition)'."
+      },
+      {
+        "id": "F4",
+        "severity": "minor",
+        "target": "AUTHOR_RESULT summary: 'agrees with F_corr (0.98–1.016) … for Lρ ≥ 64'",
+        "finding": "The range omits the L_z = 80 condition stated in REPORT I1. G_z60 also has L_ρ = 64, and its R0 = 36 value is D1/F_corr = 0.9761.",
+        "evidence": "force_table.csv, G_z60, R0 = 36: D1_Q_over_Fcorr = 0.9761 (my independent parser gives −2.391%).",
+        "confidence": "high",
+        "requested_action": "Add 'and L_z = 80' to the summary range, consistent with REPORT §7 I1."
+      },
+      {
+        "id": "F5",
+        "severity": "suggestion",
+        "target": "PLAN.md §4 drop order and A2",
+        "finding": "The task's drop order is L_ρ = 80 first, then R = 20, then the second L_z value. The PLAN put the author-added extra grid G_z100 ahead of G_r80 and dropped it under A2. This is defensible, because G_z100 is beyond the task's minimum matrix and the order was pre-registered before any run, but it departs from the task's literal text.",
+        "evidence": "TASK.json failure_criteria item 4; PLAN.md §4 budget paragraph; A2 item 1.",
+        "confidence": "high",
+        "requested_action": "State explicitly in REPORT §8 that the drop order extended the task's order by putting the optional extra G_z100 first."
+      },
+      {
+        "id": "F6",
+        "severity": "suggestion",
+        "target": "PLAN §3 / REPORT §4 P2 (DERIVATION sketch)",
+        "finding": "I re-derived the sketch and find it sound in outline. The static stress of Ω = E − ωQ matches the T_zz in tb:397–399. The ∂_sΩ term vanishes at first order because the per-body charge Q is exactly independent of s, and ∂E/∂ω_ad − ω_ad ∂Q/∂ω_ad = 0. Two terms are left implicit: −(dω_ad/dR)·ΔQ, which is overlap order and covered by the 'overlap neglected' premise, and the box-boundary flux terms, which are covered by the 'infinite domain' premise.",
+        "evidence": "Reviewer's own derivation from tb:321–414. For example, d/dR[E − ω_ad(Q − 2Q1)] = d/dR[E − ω̄Q]|_{ω̄ = ω_ad} − (dω_ad/dR)ΔQ.",
+        "confidence": "medium",
+        "requested_action": "Optionally write out the −(dω_ad/dR)ΔQ term and the boundary-flux term explicitly. The DERIVATION label (sketch, medium confidence) is appropriate."
+      },
+      {
+        "id": "F7",
+        "severity": "suggestion",
+        "target": "REPORT §6.2 S3 / exchange_estimate.py",
+        "finding": "The implied exchange force uses −dE_x/dR ≈ −k·E_x with a local exponential decay rate. That is a modelling step, not a pure numerical observation.",
+        "evidence": "exchange_estimate_stdout.txt: '-dE_x/dR ~ -k*E_x'.",
+        "confidence": "high",
+        "requested_action": "Note the exponential-decay assumption within the S3 statement."
+      }
+    ],
+    "reproduced": [
+      {
+        "cmd": "shasum -a 256 sim/e7_two_body.cpp sim/lab/b6c/*.cpp sim/lab/b6c/*.py docs/Faza_A_B_Mikrodinamicki_Model_MFLS_E7.md",
+        "matched": true,
+        "notes": "All hashes match data/lab/b6c/raw/hashes.txt. The original is c4cf1997…b5e, so it is unmodified."
+      },
+      {
+        "cmd": "diff -u sim/e7_two_body.cpp sim/lab/b6c/e7_two_body_param.cpp (compared with data/lab/b6c/raw/source_diff.patch, ignoring the header lines)",
+        "matched": true,
+        "notes": "Identical. The changes are diagnostics and dispatch only; the solver call keeps 5000/1e-11, and the original F_ext statement is untouched."
+      },
+      {
+        "cmd": "g++ -O3 -std=c++17 sim/e7_two_body.cpp -o orig; ./orig > g_orig.txt; cmp against research/track-b/B6-derived-vs-assumed/raw_outputs/e7_two_body.out.txt and data/lab/b6c/raw/guard_param_full.txt",
+        "matched": true,
+        "notes": "Byte-identical, exit 0, 336 s wall (machine under load)."
+      },
+      {
+        "cmd": "g++ -O3 -std=c++17 -Wall sim/lab/b6c/e7_two_body_param.cpp -o param; ./param full > g_param.txt; cmp g_param.txt g_orig.txt",
+        "matched": true,
+        "notes": "Byte-identical, exit 0, 338 s. The reproduction guard reproduces."
+      },
+      {
+        "cmd": "./param sweep G_r52 52 80 0.25 18,19,20,21,22,23,24,25,26,28,29,30,31,32,34,35,36,37,38 0; compare columns 1–31 with data/lab/b6c/raw/G_r52.txt",
+        "matched": true,
+        "notes": "Identical in every numeric column; only wall_s differs. Exit 0, 178.5 s."
+      },
+      {
+        "cmd": "python3 -I sim/lab/b6c/analyze.py (run in a scratch copy of data/lab/b6c/raw)",
+        "matched": true,
+        "notes": "configs.csv, force_table.csv, convergence_h.csv, verdict.csv, timing.csv, posthoc_box_extrapolation.csv and the stdout are all byte-identical. Verdicts: (a) PASS, (b) FAIL (G_r52, R0 = 36, +2.504%), (c) FAIL (G_r52, R0 = 36, −3.716%; G_z60, R0 = 36, −2.391%)."
+      },
+      {
+        "cmd": "python3 -I sim/lab/b6c/pinning_check.py; exchange_estimate.py; report_tables.py (scratch copy)",
+        "matched": true,
+        "notes": "All three outputs are byte-identical to the committed files."
+      },
+      {
+        "cmd": "python3 -I .lab/tmp/rv/indep.py data/lab/b6c/raw/G_*.txt (reviewer's own parser)",
+        "matched": true,
+        "notes": "Recomputes Fraw/Fmono, Fcorr/FN, D1/Fcorr, D2/Fcorr and D1/Fraw from the raw ROW lines; all match REPORT Tables 1–2. F_raw + analytic tail equals F_ext to ≤ 8e-17. E_int^Q on G_ref reproduces the original TEST 3A values at R = 20, 24, 30, 36."
+      },
+      {
+        "cmd": "head -n 117 research/track-b/B6c-two-body-force-convergence/PLAN.md | perl -pe 'chomp if eof' | shasum -a 256",
+        "matched": true,
+        "notes": "Gives 52d6937b…, the recorded freeze hash. The pre-registered content, including the thresholds, is unchanged and the amendments are append-only."
+      },
+      {
+        "cmd": "MAXIT=40000 ./ctl sweep CTL_ref 64 80 0.25 29,31,35,37 0; MAXIT=40000 ./ctl sweep CTL_r52 52 80 0.25 35,37 0; MAXIT=40000 ./ctl sweep CTL_r52_36 52 80 0.25 36 0 (discriminating solver-cap control, reviewer scratch copy)",
+        "matched": false,
+        "notes": "This is a new control, so there is nothing to match against; it tests author OQ1. The solver converges (tol 1e-11 within 13–19k iterations). Forces change by < 0.013%. D1 changes by −0.07% / −0.13% (G_ref, R0 = 30 / 36) and −0.17% (G_r52, R0 = 36). E_int^Q shifts by about −1e-3. The (c) failure persists (−3.89%). (a3) at G_r52, R0 = 36 becomes 2.0065%, above the threshold (finding F1)."
+      }
+    ],
+    "claim_dispositions": [
+      {
+        "statement": "The parameterized copy in mode `full` reproduces the original stdout byte-for-byte, and both match the B6 archive.",
+        "disposition": "supported",
+        "notes": "I re-ran it: rebuilt both binaries, both outputs byte-identical to each other and to the archive."
+      },
+      {
+        "statement": "MODEL_ASSUMPTION: ψ is a fixed adiabatic superposition and only σ is relaxed, so exact F = −dE_int/dR is not expected.",
+        "disposition": "supported",
+        "notes": "Matches tb:321–357; stated in PLAN §3 before any results."
+      },
+      {
+        "statement": "DERIVATION P2: via the Noether identity, the midplane stress equals the rigid-translation derivative of Ω, and −dE^Q/dR differs by a first-order-vanishing ansatz term.",
+        "disposition": "supported_with_caveats",
+        "notes": "Sound in outline when I re-derived it. Two terms are implicit: −(dω_ad/dR)ΔQ (overlap order) and the finite-box boundary flux (excluded by premise). It is a sketch, so medium confidence is appropriate."
+      },
+      {
+        "statement": "Test (a) PASSES against the pre-registered thresholds.",
+        "disposition": "supported_with_caveats",
+        "notes": "Computed correctly for the implementation as fixed. But with a converged σ solver, (a3) at G_r52, R0 = 36 becomes 2.0065% and fails (F1)."
+      },
+      {
+        "statement": "Test (b) FAILS: +2.504% at L_ρ = 52, R0 = 36; other scored points ≤ 1.20%.",
+        "disposition": "supported",
+        "notes": "Reproduced by my own parser."
+      },
+      {
+        "statement": "Test (c) FAILS: −3.72% (L_ρ = 52, R0 = 36) and −2.39% (L_z = 60, R0 = 36); others between −1.86% and +1.58%.",
+        "disposition": "supported",
+        "notes": "Reproduced. My solver-cap control makes the L_ρ = 52 point −3.89%, so the failure is not a solver artifact."
+      },
+      {
+        "statement": "At R0 = 36 both discrepancies shrink monotonically with L_ρ, and F_corr and D1 converge from opposite sides.",
+        "disposition": "supported",
+        "notes": "Reproduced from the raw data."
+      },
+      {
+        "statement": "Post-hoc three-point box extrapolation limits.",
+        "disposition": "supported_with_caveats",
+        "notes": "The arithmetic is reproduced (byte-identical CSV). The fit has zero residual degrees of freedom and is correctly labelled post-hoc and low confidence."
+      },
+      {
+        "statement": "HYPOTHESIS: the large-R failures come from finite-box / origin-centred Robin boundary-condition effects, not from grid spacing or the tail term.",
+        "disposition": "supported_with_caveats",
+        "notes": "Remains a hypothesis. My control rules out the solver cap as the main cause at h = 0.25 (≤ 0.17% in D1), which strengthens it. A boundary-condition replacement test was not run."
+      },
+      {
+        "statement": "The R0 = 24 offset D1/F_corr − 1 = +1.10 to +1.58% is h-independent and not removed by ΔR-Richardson.",
+        "disposition": "supported",
+        "notes": "Reproduced."
+      },
+      {
+        "statement": "Overlap charge ΔQ values; the fixed-Q correction contributes 16.8% / 1.0% / −0.06% of F_corr to D1 at R = 24 / 30 / 36.",
+        "disposition": "supported",
+        "notes": "I recomputed it independently from configs.csv: 0.1679, 0.0101, −0.0006."
+      },
+      {
+        "statement": "Exchange part E_x and its implied force, 14.5% / 2.9% / 0.16% of F.",
+        "disposition": "supported_with_caveats",
+        "notes": "Output reproduced. The implied force assumes exponential decay (F7)."
+      },
+      {
+        "statement": "HYPOTHESIS: the R0 ≤ 24 offset comes from short-range ψ-overlap effects of the constrained ansatz.",
+        "disposition": "supported_with_caveats",
+        "notes": "Plausible and correctly labelled as a hypothesis; the components were not separated."
+      },
+      {
+        "statement": "The uncorrected TEST 3B-form E_int gives D1_raw/F_corr = 0.33–0.34, 0.84–0.85 and 0.97–0.99 at R0 = 20 / 24 / 30.",
+        "disposition": "supported",
+        "notes": "Matches force_table.csv, which I regenerated byte-identically."
+      },
+      {
+        "statement": "CONDITIONAL_CONSTRUCTION: the TEST 3B-form E_int is not a fixed-charge interaction energy for R ≲ 30.",
+        "disposition": "supported",
+        "notes": "The conditional framing is appropriate."
+      },
+      {
+        "statement": "The SOR hits max_iter = 5000 without reaching tol in all 140 solves; the original was also capped.",
+        "disposition": "supported",
+        "notes": "Verified from the solver columns, and the guard identity implies the same numerics in the original. My control quantifies the effect: E_int bias about −1e-3, force bias < 0.013%."
+      },
+      {
+        "statement": "The observed h-order is undefined for E_int^Q, D1 and F_corr; the Richardson estimates use p = 2.",
+        "disposition": "supported",
+        "notes": "convergence_h.csv regenerated byte-identically."
+      },
+      {
+        "statement": "HYPOTHESIS H3: the non-asymptotic h-behaviour is dominated by the capped SOR.",
+        "disposition": "supported_with_caveats",
+        "notes": "Untested at h = 0.16. At h = 0.25 the cap affects D1 by only about 0.1%, so H3 needs a substantially larger effect at h = 0.16. Low confidence is appropriate."
+      },
+      {
+        "statement": "A displaced single soliton has a harmonic box potential, k = −3.851e-5 (G_ref), etc.",
+        "disposition": "supported",
+        "notes": "pinning_check output reproduced byte-identically."
+      },
+      {
+        "statement": "(4πC_1d/E_1d)² = 1.000000 for S1.",
+        "disposition": "supported",
+        "notes": "Reproduced in analyze_stdout."
+      },
+      {
+        "statement": "CONDITIONAL_CONSTRUCTION I1: for L_ρ ≥ 64 and L_z = 80, F_corr is within 1% of F_N, within 1.1% of the monopole control and within 1.9% of D1; D1 supports the size of the tail correction.",
+        "disposition": "supported_with_caveats",
+        "notes": "The numbers check out (max 0.93%, 1.09%, 1.86%). Calling the tail support 'independent' should be qualified (F3), and the summary drops the L_z = 80 condition (F4)."
+      }
+    ],
+    "independence_note": "I did not write the work under review. I independently:\n- verified the source hashes and the source diff;\n- rebuilt the original and parameterized binaries myself and re-ran the full reproduction guard, which was byte-identical to the original output and to the B6 archive;\n- re-ran a complete pre-registered sweep (G_r52), which matched the author's raw file in every numeric column;\n- re-ran all four analysis scripts on copies of the raw data, with byte-identical outputs;\n- wrote my own parser (.lab/tmp/rv/indep.py) that recomputes every pass/fail metric directly from the raw ROW lines;\n- verified the pre-registration freeze hash by reconstructing the frozen PLAN prefix;\n- recomputed the fixed-Q contribution fractions;\n- re-derived the stress-tensor/Noether and envelope argument from the code (tb:254–414);\n- designed and ran a new discriminating control, the solver cap raised to 40000 iterations so that SOR converges, on G_ref (R = 29, 31, 35, 37) and G_r52 (R = 35, 36, 37).\n\nThat control showed the test-(c) failure is not a solver artifact, and that the narrow (a3) pass depends on the solver. All scratch work was done in .lab/tmp (TMPDIR). Binaries were deleted, and no file in the repository or in scope_paths was modified. I did not consult any external literature; the author cites none, and the repository references were checked by reading or hashing the files."
+  },
+  "note": "Recorded verbatim by the lab runner from its local invocation log, under owner decision OD-003 (option A). This record is provenance only. It does not change the status of any claim; claims-register updates require a reviewed lab PR."
+}

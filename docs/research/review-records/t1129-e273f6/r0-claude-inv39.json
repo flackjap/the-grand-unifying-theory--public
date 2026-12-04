@@ -1,0 +1,174 @@
+{
+  "schema": "gutlab-review-record/1",
+  "task_id": "t1129-e273f6",
+  "task_title": "A2: Stage 3 adversarial review of the Antigravity J1.1 submission (by Codex)",
+  "track": "A",
+  "task_author_provider": "codex",
+  "reviewer_provider": "claude",
+  "reviewer_model": "claude-opus-5-5",
+  "reviewer_session": "c8c1863d-b704-4788-a945-422ac0cb45d5",
+  "invocation_id": 39,
+  "reviewed_at": "2026-11-30T10:46:06+01:00",
+  "independence": "cross-provider",
+  "revision": 0,
+  "reviewed_patch_sha256": "214f94f1cf1ac473dadd7ca25594abac455251123c5ab7354a923eaceeffa411",
+  "integrated_revision": true,
+  "commit_sha": "5be6a2a588f3685c2b1fe0b4ceb309b20c839d4d",
+  "pr": "https://github.com/flackjap/the-grand-unifying-theory/pull/41",
+  "verdict": "accept",
+  "review": {
+    "verdict": "accept",
+    "summary": "The Codex Stage 3 review of the Antigravity J1.1 submission holds up. Its central conclusion is that NO-GO PROVEN FOR CLASS C is not supported under frozen spec §6 and that the evidence supports only PARTIAL. I reproduced the decisive pieces independently:\n- The cubic scalar stencil G_* = Σ_i k̂_i² E_ii is O_h-invariant. Its kernel contains B1 and B2 at [100]. It lies outside the {G_i, T} constraint module (rank 4→5 at generic k) and is independent of G_sc and T at mixed momenta. So Theorem 1C's four-algebra exhaustion fails at operator level.\n- The reduced Theorem 1B rank bound (≥3 off-axis in the closed traceless sector with positive inertia) survives. In 600 sampled PSD forms satisfying the axial conditions the minimum rank was 4–5, and the submission's R2-D extremal point gives exactly 3. The repeated-irrep and singular-auxiliary gaps are correctly reported as proof gaps, not counterexamples.\n- The Theorem 2 closed form, the Theorem 1A signs, and the R2-D trace being in the magnetic kernel (not 'gapped by a mass') all check out.\n\nThe documented replay reproduced byte-for-byte: exit 0, 16 deterministic files SAME, summary.json differing only in wall_time_sec. The author's audit.py output is identical to the committed log, and make stage0-verify passed. The patch only adds files inside scope_paths, and no frozen file, threshold or criterion was touched. The one cited reference (arXiv:1601.08235v1) exists and supports its stated use.\n\nThe problems are all minor:\n- One of the review's sub-findings is factually wrong. Conservation failure does abort the run (j1_benchmark.cpp:39-60), which my control confirmed.\n- One line reference is off.\n- Positive sub-results carry 'critical' labels.\n- The markdown does not record the exact commands behind its NUMERICAL_OBSERVATIONs.\n- The review does not explain why it chose PARTIAL over FAIL (candidate) or INCOMPLETE / UNRESOLVED.\n\nNone of these changes the verdict.",
+    "findings": [
+      {
+        "id": "R1",
+        "severity": "minor",
+        "target": "benchmarks/j1/reviews/codex-on-antigravity.md, J1-E row ('Conservation failures set CSV flags (module4_controls.hpp 375–378, 447–449) and the driver prints unconditional guard success (j1_benchmark.cpp 153–163)')",
+        "finding": "This sub-finding is factually incorrect. The driver enforces conservation as a hard guard before it prints the success line. all_guards_ok includes (s4.max_energy_drift <= 1e-6) && (s4.max_constraint_drift <= 1e-6), and on failure the program writes '[FATAL] One or more hard Stage 0 verification guards failed!' and returns 1. The success message at line 162 is reachable only after that check.",
+        "evidence": "disclosed/j1.1/antigravity/src/j1_benchmark.cpp:39-60 (all_guards_ok; `if (!all_guards_ok) { ... return 1; }`). Discriminating control: in a scratch copy, changing `(s4.max_energy_drift <= 1e-6)` to `<= 1e-9` and rebuilding with `clang++ -std=c++17 -O3 -Isrc src/j1_benchmark.cpp -framework Accelerate` produced '[FATAL] One or more hard Stage 0 verification guards failed!' and exit=1.",
+        "confidence": "high",
+        "requested_action": "Withdraw or correct the J1-E conservation-enforcement sub-finding. State that conservation drift is a hard guard via all_guards_ok, with nonzero exit on failure."
+      },
+      {
+        "id": "R2",
+        "severity": "minor",
+        "target": "codex-on-antigravity.md, bullet '1A, minor' ('The statement at REPORT line 104 requires that quadratic qualification')",
+        "finding": "Wrong line reference. The 'unbounded below in the thermodynamic limit' statement is Theorem 1A item 3 at REPORT line 101. Line 104 is the proof step 'At k=(k,0,0) ... sets a1=a3=a5=0'.",
+        "evidence": "`grep -n 'unbounded below' disclosed/j1.1/antigravity/REPORT.md` → line 101. Read of REPORT.md line 104 shows the a1=a3=a5=0 step.",
+        "confidence": "high",
+        "requested_action": "Change the reference to REPORT line 101 (and line 17 in the executive summary, if intended)."
+      },
+      {
+        "id": "R3",
+        "severity": "minor",
+        "target": "codex-on-antigravity.md, '1B, critical' first bullet and '1C, critical' first bullet",
+        "finding": "The 'critical' severity label is attached to bullets whose content is a positive confirmation: the narrower rank bound holds, and the canonical algebras give z=1,1,2,3. Readers may take those confirmed sub-results as critical defects. The critical defects are in the second 1B and 1C bullets (proof gaps and the omitted G_* stencil).",
+        "evidence": "Patch lines for codex-on-antigravity.md: '- **1B, critical — DERIVATION.** A narrower bound holds on a closed traceless quadrupolar sector...' and '- **1C, critical — DERIVATION.** At nonzero momentum the scalar and vector contractions ... This establishes the scaling for the specified harmonic operators.'",
+        "confidence": "high",
+        "requested_action": "Label the confirmed sub-results as 'no finding' or 'supported (scoped)'. Keep 'critical' only on the gap bullets."
+      },
+      {
+        "id": "R4",
+        "severity": "minor",
+        "target": "codex-on-antigravity.md 'HANDOFF §4 and replay' paragraph; replication/audit.log",
+        "finding": "The review's NUMERICAL_OBSERVATIONs do not include the exact commands in the report, as the neutrality and classification rules require. audit.log does not record its invocation. The audit depends on a replay directory that was deleted, and the recreation step is documented only in AUTHOR_RESULT. The stage-0 retry relied on a machine-specific PATH shim to /opt/homebrew/bin/python3.14 and a TMPDIR override that appear only in AUTHOR_RESULT.",
+        "evidence": "codex-on-antigravity.md never states `./run.sh`, the cp/audit.py invocation, or the PATH/TMPDIR retry command. audit.log begins directly with 'L=8: analytic [100] ...'. AUTHOR_RESULT notes_for_reviewer: 'The replay copy and temporary toolchain setup were removed after verification.'",
+        "confidence": "high",
+        "requested_action": "Add a 'Commands' block to the review (or a COMMANDS.md in the replication directory) with the exact commands, working directories and interpreter versions, including how to recreate replay/ before running audit.py."
+      },
+      {
+        "id": "R5",
+        "severity": "suggestion",
+        "target": "codex-on-antigravity.md verdict paragraph",
+        "finding": "Frozen §6 lists PARTIAL, FAIL (candidate) and INCOMPLETE / UNRESOLVED without defining them. The review asserts PARTIAL without explaining why FAIL (candidate) (all four exhibited canonical candidates fail) or INCOMPLETE / UNRESOLVED (class proof incomplete) is less apt.",
+        "evidence": "STAGE0_SPEC_v0.2.md §6 last bullet. Review: '**DERIVATION — verdict.** Frozen §6 supports **PARTIAL**.'",
+        "confidence": "medium",
+        "requested_action": "Add one or two sentences justifying PARTIAL against the other two non-pass labels, without amending the spec."
+      },
+      {
+        "id": "R6",
+        "severity": "suggestion",
+        "target": "replication/codex-on-antigravity/audit.py (final loop)",
+        "finding": "The byte-comparison loop prints 'DIFFER' without failing, so exit 0 does not by itself certify that the replay matched. The committed log shows all MATCH, and I independently confirmed equality with cmp, so the result is unaffected.",
+        "evidence": "audit.py: `status = \"MATCH\" if regenerated.read_bytes() == original.read_bytes() else \"DIFFER\"; print(status, original.name)` with no assert.",
+        "confidence": "high",
+        "requested_action": "Make a mismatch fail with a nonzero exit, or state in the review that equality is established from the log lines rather than from the exit code."
+      },
+      {
+        "id": "R7",
+        "severity": "suggestion",
+        "target": "codex-on-antigravity.md (literature check)",
+        "finding": "The review checks only Rasmussen–You–Xu. The submission tags the four-phase rank-2 classification as [F] and cites other works (Xu 2006; Xu–Hořava 2010; Pretko 2017; Gu–Wen). Its ledger cites 'Pretko 2017, PRB 95, 115139' (REPORT line 39), while its reference list gives Pretko PRB 96, 035119 and PRD 96, 024051 (line 313). The review does not note this or check the other references. I did not verify these other references either.",
+        "evidence": "disclosed/j1.1/antigravity/REPORT.md lines 39 and 309–316.",
+        "confidence": "medium",
+        "requested_action": "Either check the submission's other cited references or state explicitly that they were not verified."
+      }
+    ],
+    "reproduced": [
+      {
+        "cmd": "cp -R disclosed/j1.1/antigravity <scope>/_reviewer_tmp/replay && (cd <scope>/_reviewer_tmp/replay && ./run.sh)",
+        "matched": true,
+        "notes": "exit=0. Apple clang 21.0.0 (clang-2100.3.34.2), Darwin 25.6.0 arm64, python3 = 3.14.8 (the author's run.sh used 3.9.6). Exact-rational check PASS: full_diffeo=1, tdiff=3, scalar_charge=3, 9D_Oh_invariants=15. Scratch directory removed afterwards."
+      },
+      {
+        "cmd": "for f in disclosed/j1.1/antigravity/data/*; do cmp -s $f replay/data/$(basename $f); done; python3 -c '<summary.json key diff>'",
+        "matched": true,
+        "notes": "All 16 deterministic CSV/JSON files byte-identical. summary.json differs only in wall_time_sec (frozen 1.61 s vs replay 9.26 s). run_timing.log differs as expected."
+      },
+      {
+        "cmd": "python3 benchmarks/j1/reviews/replication/codex-on-antigravity/audit.py disclosed/j1.1/antigravity/data <replay>/data",
+        "matched": true,
+        "notes": "exit=0. Output byte-identical to the committed audit.log (excluding its trailing 'exit=0' line)."
+      },
+      {
+        "cmd": "TMPDIR=<scope>/_reviewer_tmp/tmp/ make stage0-verify",
+        "matched": true,
+        "notes": "exit=0 under the default python3 3.14.8. VERIFIED OK at optimize=0 and 1 (manifest sha256 41af16aa…), with both NEGATIVE CONTROL PASS lines, identical to stage0-retry.log."
+      },
+      {
+        "cmd": "python3 -I _reviewer_tmp/reviewer_checks.py (pure-stdlib Fraction ranks and Jacobi eigenvalues)",
+        "matched": true,
+        "notes": "G_* outside the {G_i,T} module: rank{Gvec,T}=4, rank{Gvec,T,G*}=5 at (1,2,0), (1,2,3) and (1/3,5/7,2/11). rank{G*,Gsc}=2 and rank{G*,T}=2 at unequal mixed k. G*·B1 = G*·B2 = 0 at [100]. Theorem 1B reduced sector: the axial conditions leave a 7-dimensional a-space. Q_xy,xy vanishes identically at k_z=0, so the PSD-forced row vanishing reduces it to 6 dimensions. Of the sampled forms, 600 were PSD with minimum rank 4 at k_z=0 directions and 5 generic; the R2-D point (a2=.5, a6=-.5, a4=1, a9=2) gives rank 3 at [110] and [111]. R2-D magnetic form annihilates the trace at generic k. Theorem 2: report form equals the review form 2ε/(g+√(g²−ε²)) (0.10025126 at ε=0.1). V_EH signs: TT +0.5, transverse trace −0.5, h_TL −1/6."
+      },
+      {
+        "cmd": "control: scratch copy with `(s4.max_energy_drift <= 1e-9)` in src/j1_benchmark.cpp, rebuilt and run",
+        "matched": false,
+        "notes": "Discriminating control against the review's J1-E claim of 'unconditional guard success'. The binary printed '[FATAL] One or more hard Stage 0 verification guards failed!' and exited 1, contradicting that claim (finding R1)."
+      }
+    ],
+    "claim_dispositions": [
+      {
+        "statement": "The Gaussian rank obstruction survives for the closed traceless quadrupolar sector with positive constant inertia and PSD degree-two stiffness.",
+        "disposition": "supported",
+        "notes": "I re-derived it. Reflection parity confines diagonal–shear cross terms to k_ik_j. The axial spin-1 zero makes the xy shear diagonal ∝ k_z² (verified exactly zero at k_z=0 across the constrained basis). PSD then kills the row. The E_g block Σ k_i²(h_jj−h_kk)² has rank 2 when two components are nonzero, and the T2g block DCD has rank ≥1. Numerical sampling found no member below rank 3, and the submission's R2-D saturates 3. Scope is limited to the sector and assumptions stated (DERIVATION, N3-scoped)."
+      },
+      {
+        "statement": "The submitted proofs do not establish the class-wide no-go.",
+        "disposition": "supported",
+        "notes": "Theorem 1C: the omitted O_h-invariant integer electric stencil G_* was verified by exact rank computation to lie outside the canonical constraint modules, with both axial quadrupolar polarizations in its kernel. That suffices to refute the exhaustion claim at REPORT lines 135–144. Theorem 1B: the repeated-irrep (noncommuting PSD multiplicity matrices) and singular-auxiliary gaps are valid proof gaps. The class definition's 'even' symbol versus the O(k¹) blocks in step 2 is a genuine inconsistency. No passing counterexample is claimed, which is the correct scoping."
+      },
+      {
+        "statement": "The documented replay exited 0. All CSVs and deterministic JSON content matched, with only wall time differing in summary.json.",
+        "disposition": "supported",
+        "notes": "Independently re-run with python3 3.14.8 instead of 3.9.6: exit 0, 16 files byte-identical, summary.json differs only in wall_time_sec."
+      },
+      {
+        "statement": "Stage 0 fixture verification and both corruption controls passed on retry.",
+        "disposition": "supported",
+        "notes": "make stage0-verify exited 0 with identical VERIFIED OK and NEGATIVE CONTROL PASS lines. I did not reproduce the 3.9.6 failure, but the traceback in stage0.log (PEP 604 `Path | None` at generate_fixtures.py:222) is consistent with Python <3.10."
+      },
+      {
+        "statement": "Negative result: the gauge-breaking proxy for R2-A/B/C only rescales M_q and preserves its kernel by construction.",
+        "disposition": "supported",
+        "notes": "module3_tier2.hpp:223-230: `Mq[idx] *= (1.0 + sw_renorm * kh2)`."
+      },
+      {
+        "statement": "J1-A: in R2-D the trace is called 'gapped by a mass' but the penalty is added only to electric stiffness, and the magnetic form annihilates the trace.",
+        "disposition": "supported",
+        "notes": "module3_tier2.hpp:177-179 and 205-215, plus my check that M_q(R2-D)·(1,1,1,0,0,0)=0 at generic k. The trace is a zero-frequency mode, not a gapped one."
+      },
+      {
+        "statement": "J1-B1 minor: REPORT line 219 says n=1..4 at every size while the code uses three samples at L=8.",
+        "disposition": "supported",
+        "notes": "module3_tier2.hpp:330 `std::min(4, L / 2 - 1)` gives 3 at L=8."
+      },
+      {
+        "statement": "J1-E minor: the driver prints unconditional guard success despite conservation failures only setting CSV flags.",
+        "disposition": "unsupported",
+        "notes": "Contradicted by j1_benchmark.cpp:39-60 and by the discriminating control (exit 1). See finding R1."
+      },
+      {
+        "statement": "Negative result: the trace-only and rank-one cluster calculations do not match the cubic rank-2 microscopic operators to the implemented Tier 2 stiffnesses.",
+        "disposition": "supported_with_caveats",
+        "notes": "The key step checks out: cos(A_xx−A_yy) at one site shifts E_xx and E_yy and therefore changes Δ_x^+E_xx in the vector Gauss law. Tier 2 stencils are supplied directly at module3_tier2.hpp:182-215. I did not attempt a full matching analysis."
+      },
+      {
+        "statement": "Rasmussen, You and Xu, arXiv:1601.08235v1 (2016), Eqs. (9)–(17), (20)–(22), §III Table 1 support the canonical constructions under rotational restrictions.",
+        "disposition": "supported",
+        "notes": "Retrieved abs and HTML this session. Single version v1 (29 Jan 2016). Eq. (9) ∂_iE_ij=0 with ω~k²; Eqs. (14)–(17) traceless addition with ω~k³; Eqs. (20)–(22) ∂_i∂_jE_ij=0 with ω~k. Table 1 is in §III and lists rotationally invariant gauge transformations, and §III states that rotational invariance is required."
+      }
+    ],
+    "independence_note": "I did not author the work under review and did not rely on the author's logs for any conclusion I state as verified. I re-ran everything in a scratch directory inside scope, which I deleted afterwards:\n- the submission's documented ./run.sh on a fresh copy of disclosed/j1.1/antigravity (exit 0);\n- my own cmp-based byte comparison of all output files, plus a key-level diff of summary.json;\n- the author's audit.py (log matched);\n- make stage0-verify (exit 0, both corruption controls).\n\nI also wrote and ran a separate pure-stdlib script. It does exact Fraction rank computations for the G_* stencil against the G_sc, G_i and T constraint modules. It builds the nine O_h degree-2 invariants as defined at REPORT lines 77–78, imposes the [100] axial conditions on the traceless sector, and runs PSD-filtered random sampling of the 1B rank bound. It also checks the R2-D trace kernel, the Theorem 2 closed form and the Theorem 1A signs of V_EH.\n\nI ran a discriminating control that tightened the conservation threshold in a scratch copy of the C++ driver; it refuted one of the review's sub-findings. I read every code line the review cites (module3_tier2.hpp, module4_controls.hpp, j1_benchmark.cpp, linalg_guard.hpp) and the cited REPORT lines, and retrieved arXiv:1601.08235 abs and HTML.\n\nI confirmed the patch adds only the 9 in-scope files. Because the snapshot has no git metadata, I could not hash-verify the frozen files against their freeze commits; I checked only that the patch does not touch them.\n\nNot independently done:\n- a full proof or refutation of Theorem 1B for repeated irreps;\n- any analysis of the spectra or deconfinement of a G_*-constrained model;\n- verification of the submission's references other than Rasmussen–You–Xu;\n- reproduction of the author's Python 3.9.6 failure (my default interpreter is 3.14.8)."
+  },
+  "note": "Recorded verbatim by the lab runner from its local invocation log, under owner decision OD-003 (option A). This record is provenance only. It does not change the status of any claim; claims-register updates require a reviewed lab PR."
+}

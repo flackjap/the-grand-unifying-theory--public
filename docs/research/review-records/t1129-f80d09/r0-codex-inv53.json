@@ -1,0 +1,166 @@
+{
+  "schema": "gutlab-review-record/1",
+  "task_id": "t1129-f80d09",
+  "task_title": "C1a: Derivation audit, counterexample search and literature positioning of the M-FLS virial identity 4πC/E = 1 (M_g = M_i)",
+  "track": "C",
+  "task_author_provider": "claude",
+  "reviewer_provider": "codex",
+  "reviewer_model": "default",
+  "reviewer_session": "01a2308f-bfba-7501-b474-208d59052c11",
+  "invocation_id": 53,
+  "reviewed_at": "2026-12-01T08:44:16+01:00",
+  "independence": "cross-provider",
+  "revision": 0,
+  "reviewed_patch_sha256": "469e5c24da7c75feb65ccdf552f52a18e6769091032a23eecea662e1accd44ae",
+  "integrated_revision": false,
+  "commit_sha": null,
+  "pr": null,
+  "verdict": "revise",
+  "review": {
+    "verdict": "revise",
+    "summary": "DERIVATION — The boxed identity survives for regular stationary massless M-FLS solutions with vanishing boundary terms in 3+1 dimensions. Spherical symmetry is unnecessary. NUMERICAL_OBSERVATION — The full run matched the supplied hashes and reproduced both required negative controls. A separate Gaussian control passed the ratio at machine precision while failing the virial identities by 0.208. The memo needs to correct its premise claims, trace-source algebra, and interpretation of the numerical diagnostic. These findings concern the classical M-FLS model only.",
+    "findings": [
+      {
+        "id": "F1",
+        "severity": "major",
+        "target": "AUDIT.md §§3.3 and 5, claim 9",
+        "finding": "DERIVATION — The charge-to-energy ratio is a consistency check with false positives in the spherical M-FLS trial class. The tested controls establish sensitivity to particular perturbations, while the ratio alone cannot certify that a profile solves the equations.",
+        "evidence": "NUMERICAL_OBSERVATION — In a scratch copy of the control solver I kept the Gaussian and its σ profile fixed and set ω² = [4πC_flux − (E − ω_old² I_f²)]/I_f². Running `./control controls data/lab/c1_virial | rg review_gaussian` gave ω = 0.781546, 4πC/E − 1 = −1.1102e−16 and V1 ≈ V2 ≈ −0.208 for amplitude 0.20 and width 2.5. The residuals cancel in the ratio. A Gaussian also fails the ψ equation asymptotically because Δf/f grows quadratically while σ² − ω² tends to a constant.",
+        "confidence": "high",
+        "requested_action": "Scope the discrimination claim to the listed cases and document the tuned counterexample. Distinguish the two virial residuals and the σ-equation residual from the single combined ratio."
+      },
+      {
+        "id": "F2",
+        "severity": "major",
+        "target": "AUDIT.md §§1, 2.1–2.4, 3.4–3.5 and 4, AUTHOR_RESULT premises",
+        "finding": "DERIVATION — The proof supports sufficient boundary decay. The stated necessity of the specific P5 fall-off and the blanket necessity language exceed what the steps establish.",
+        "evidence": "For the spherical M-FLS tail in §4, at ω = 0.3 the memo itself derives f proportional to r^5.8 exp(−κr), which violates P5 as written if κ is the spectral decay rate. The surface estimates also need derivative decay or an argument from the field equations. In the nonspherical proof, ∇σ = O(r⁻²) alone does not justify differentiating the O(r⁻²) remainder to obtain the stated flux and leading finite-ball coefficient. The dimension formula divides by d−2 and uses a decaying massless exterior. In §3.4 the unregularized second energy moment diverges for a nonzero Coulomb tail, since T00 is asymptotic to C²/(2r⁴).",
+        "confidence": "high",
+        "requested_action": "State sufficient differentiated fall-off or directly state the required flux limits. Use a decay exponent below the spectral rate if keeping exponential bounds. Treat stationarity as sufficient for the proof, restrict the dimension formula to d>2, and formulate the time-dependent virial argument with a finite-radius cutoff and explicit limits."
+      },
+      {
+        "id": "F3",
+        "severity": "major",
+        "target": "AUDIT.md §2.6, trace sourcing and first law",
+        "finding": "DERIVATION — The local trace-source equation has two sign errors and omits the asymptotic-field factor. The integrated Laue proof survives because the discrepancy consists of derivative terms and a normalization factor.",
+        "evidence": "With φ = s − σ and s = σ∞, the memo's correct canonical trace gives s□σ = −T^μ_μ + □|ψ|² + ½□φ². The memo instead uses two minus signs and claims equality directly for □σ. The fixed-Q derivative is ∂E/∂s = 4πC for differentiable massless branches, including the bare-mass deformation. In physical units the conjugate is 4πKσCσ. Multiplying by s yields E in the homogeneous case, so historical line 55's equality with s∂E/∂s requires s = 1 as written. A fixed massive potential centered at σ = 1 does not supply a finite-energy branch with freely varying s.",
+        "confidence": "high",
+        "requested_action": "Correct the local rearrangement and the historical normalization comparison. Scope the first-law result to admissible differentiable branches and the Nordström comparison to the integrated charge."
+      },
+      {
+        "id": "F4",
+        "severity": "minor",
+        "target": "AUDIT.md §§1, 3.2 and 5, sim/lab/c1_virial/README.md",
+        "finding": "DERIVATION — Several conventions and numerical qualifications need to be explicit.",
+        "evidence": "The historical §3.2 charge uses +Im(ψ*∂tψ) with exp(−iωt), giving the negative of the audit's Q. The audit's positive convention is consistent with ∂ωLω and should be declared. The historical shooting exits include a sign crossing and a turn-up, which do not bound f′ or guarantee negligible f boundary terms on arbitrary trajectories. Pure Yukawa matching is a finite-radius approximation when the source extends beyond R. The relative decay rates of the ψ source and the Yukawa mode determine the leading massive tail, although the vanishing Coulomb flux remains the relevant conclusion.",
+        "confidence": "high",
+        "requested_action": "Declare the charge convention and qualify the historical stopping rule and massive exterior matching. Use ‘to the reported numerical tolerance’ for the Gaussian σ solve and the residual comparison."
+      },
+      {
+        "id": "F5",
+        "severity": "minor",
+        "target": "AUDIT.md §§6 and 8–10, AUTHOR_RESULT reference and claim labels",
+        "finding": "ESTABLISHED — The retrieved sources support the Laue theorem and the trace-sourcing precedent. The memo needs exact locators, narrower attribution, and consistent claim labels.",
+        "evidence": "Giulini, arXiv:1808.09320, §1.5, Eqs. (17)–(20) and Theorem 1 verifies the stationary conserved-stress result. Einstein and Fokker, Ann. Phys. 349 (1914), Eq. (5a) verifies curvature sourcing by the matter trace. Deruelle, arXiv:1104.4608, §VI and Eqs. (9.18)–(9.19), supplies the mass argument and its normalization. Loiko, Perapechka and Shnir, arXiv:1805.11929, Eqs. (1), (6), (8), (10) and §III support the normalization, tail and spinning examples. Gibbons, Kallosh and Kol, hep-th/9607108, supports the first-law analogy in its abstract. I located Derrick's publisher record and Laue's Wiley record, and retrieved the Friedberg–Lee–Sirlin APS abstract. I did not independently verify equation-level content for those three originals. [Giulini](https://arxiv.org/pdf/1808.09320), [Einstein and Fokker](https://myweb.rz.uni-augsburg.de/~eckern/adp/history/einstein-papers/1914_44_321-328.pdf), [Deruelle](https://arxiv.org/pdf/1104.4608), [Loiko et al.](https://arxiv.org/html/1805.11929), [Gibbons et al.](https://arxiv.org/abs/hep-th/9607108), [Derrick](https://doi.org/10.1063/1.1704233), [Laue](https://doi.org/10.1002/andp.19113400808), [Friedberg et al.](https://doi.org/10.1103/PhysRevD.13.2739)",
+        "confidence": "high",
+        "requested_action": "Use the verified equation-level sources for content claims and qualify abstract-only evidence. Classify the spinning identity as a conditional construction or derivation under the stated premises, with numerical confirmation as an open question. Label the positioning claim and explicitly associate numerical claims with their commands and scope."
+      },
+      {
+        "id": "F6",
+        "severity": "minor",
+        "target": "AUDIT.md §12 and integration verification",
+        "finding": "OPEN_QUESTION — This Codex review provides independent cross-provider evidence against the Claude-authored work. The separately specified fresh-Claude review and exact-head PR verification remain outstanding.",
+        "evidence": "The sanitized snapshot has no Git metadata. The supplied patch contains 15 additions, all in the three authorized scope paths. Its file list contains no historical files, frozen fixtures, thresholds, or verification code.",
+        "confidence": "high",
+        "requested_action": "Record this review and its provider accurately. Retain the fresh-Claude review requirement if still applicable, and run the three project gates on a clean PR head before integration."
+      }
+    ],
+    "reproduced": [
+      {
+        "cmd": "sh sim/lab/c1_virial/run_all.sh",
+        "matched": true,
+        "notes": "NUMERICAL_OBSERVATION — Exit 0 in an isolated in-scope copy of the four inputs. The regenerated SHA256SUMS.txt was byte-identical, covering all ten outputs. Apple clang 21.0.0, arm64-apple-darwin25.6.0. The compiler printed xcrun cache-permission diagnostics and completed."
+      },
+      {
+        "cmd": "c++ -O3 -std=c++17 sim/e7_radial.cpp -o sim/lab/c1_virial/build/e7_radial_ref && ./sim/lab/c1_virial/build/e7_radial_ref | shasum -a 256",
+        "matched": true,
+        "notes": "NUMERICAL_OBSERVATION — Historical stdout matched the recorded digest, including ten 1.000000 ratios and TEST 1B."
+      },
+      {
+        "cmd": "./sim/lab/c1_virial/build/c1_virial debug x 0.66",
+        "matched": true,
+        "notes": "NUMERICAL_OBSERVATION — With the supplied final source, E = 25.64579058 and Q = 30.51183063 match the reported initial run at its stated precision."
+      },
+      {
+        "cmd": "./sim/lab/c1_virial/build/c1_virial convergence data/lab/c1_virial",
+        "matched": true,
+        "notes": "NUMERICAL_OBSERVATION — The final-source convergence file matched its digest. The superseded solver version and deleted patch_w.py were unavailable, so their reported historical invocations could not be reproduced."
+      },
+      {
+        "cmd": "./control controls data/lab/c1_virial | rg review_gaussian",
+        "matched": true,
+        "notes": "NUMERICAL_OBSERVATION — Extra scratch control confirmed the derived false positive using the tuning formula in F1. Six Gaussian cases passed the ratio within 2.3e−16 while individual virial residuals remained nonzero."
+      },
+      {
+        "cmd": "python3 -c 'import numpy, scipy'",
+        "matched": true,
+        "notes": "NUMERICAL_OBSERVATION — Reproduced the reported exit 1 with ModuleNotFoundError for NumPy on Python 3.9.6."
+      }
+    ],
+    "claim_dispositions": [
+      {
+        "statement": "DERIVATION — Identities 1–3 and 4πCσ∞ = E for stationary massless classical M-FLS.",
+        "disposition": "supported_with_caveats",
+        "notes": "The ψ multiplication, finite-ball Pohozaev and Gauss plus φ multiplication reproduce the equality with adequate boundary control. The asymptotic Pohozaev defect is −2πC²/R and the first variation of Lω gives +4πC²/R in the chosen dilation convention."
+      },
+      {
+        "statement": "DERIVATION — Spherical symmetry is unnecessary and σ∞ = 1 fixes the normalization.",
+        "disposition": "supported",
+        "notes": "The vector Pohozaev identity and the Laue argument apply to a complex spatial profile with the required fall-off. The spinning identity and the factor 8π in the cited normalization follow conditionally on the same premises."
+      },
+      {
+        "statement": "DERIVATION — Every stated premise, including exact exponential decay and a single stationary phase, is necessary.",
+        "disposition": "unsupported",
+        "notes": "Specific decay rates are stronger than the boundary requirements. The proof uses a stationary sector, while the audit gives no necessity theorem excluding every time-dependent configuration. The dimensional continuation is conditional for d>2."
+      },
+      {
+        "statement": "DERIVATION — Laue plus the on-shell trace proves the equality, with an analogous first-law derivation.",
+        "disposition": "supported_with_caveats",
+        "notes": "The integrated trace and homogeneous branch arguments work. Correct the local source formula and scope the fixed-Q response as in F3."
+      },
+      {
+        "statement": "DERIVATION and NUMERICAL_OBSERVATION — The bare-mass deformation breaks the ratio and TEST 1B omits a mapping factor.",
+        "disposition": "supported",
+        "notes": "The mapping gives I_f² = Î_f²/(1−α_b)^(3/2) and E−4πC = 2α_b I_f² at σ∞ = 1. The rerun gave 0.9562192792, 0.9871271397 and η = 0.03180890 at the two historical reference frequencies."
+      },
+      {
+        "statement": "DERIVATION and NUMERICAL_OBSERVATION — The massive σ control loses Coulomb flux and satisfies Σ = E−2I_m.",
+        "disposition": "supported_with_caveats",
+        "notes": "The source integral relation follows by φ multiplication and Pohozaev and was reproduced at the tested masses. Qualify the pure Yukawa tail and distinguish the source integral from an asymptotic charge."
+      },
+      {
+        "statement": "NUMERICAL_OBSERVATION — The independent spherical solver reproduces the frequency family, convergence and broken-premise controls.",
+        "disposition": "supported",
+        "notes": "The five finite-radius flux ratios at h = 0.01 differ from unity by less than 5e−12. Step refinement and radius variation reproduced. Flux and fit estimates use the same solved profile and imposed exterior normalization."
+      },
+      {
+        "statement": "DERIVATION — The historical printed ratio checks implementation consistency and the diagnostic separates solutions from non-solutions.",
+        "disposition": "supported_with_caveats",
+        "notes": "The consistency interpretation stands for accurately integrated decaying solutions. The claim of general separation is false by the Gaussian control. A finite shooting trajectory still carries ψ boundary terms."
+      },
+      {
+        "statement": "DERIVATION — The M-FLS result is a model-specific reformulation of Laue plus the canonical trace identity, with novelty unknown.",
+        "disposition": "supported_with_caveats",
+        "notes": "The classification is justified by the derivation. The retrieved FLS paper supports the normalization and conditional spinning application. A search of that paper alone cannot establish novelty."
+      },
+      {
+        "statement": "OPEN_QUESTION — The result extends to time-dependent states and has been confirmed numerically for spinning states.",
+        "disposition": "not_checked",
+        "notes": "The author posed these as open questions. The formal time-dependent moment requires the boundary treatment in F2."
+      }
+    ],
+    "independence_note": "I independently derived the ψ multiplication, the finite-radius weighted Pohozaev identity and Derrick flux, Gauss and φ multiplication, the canonical trace and Laue argument, the fixed-Q boundary derivative, the bare-mass rescaling, and the massive source-integral relation. I reran the final-source solver and historical executable, compared hashes, and constructed the tuned Gaussian control. This is a Codex review of Claude-authored work. The superseded source and patch helper were absent, and exact-head project gates could not be verified from the sanitized snapshot."
+  },
+  "note": "Recorded verbatim by the lab runner from its local invocation log, under owner decision OD-003 (option A). This record is provenance only. It does not change the status of any claim; claims-register updates require a reviewed lab PR.",
+  "revision_note": "This review is of an earlier revision whose patch is not the integrated one; the integrated revision has its own record."
+}
