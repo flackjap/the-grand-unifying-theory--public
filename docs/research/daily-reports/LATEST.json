@@ -1,29 +1,22 @@
 {
   "schema": "gutlab-daily-manifest/2",
-  "run_id": "lab-20261205-0852-2be7",
-  "date": "2026-12-05",
+  "run_id": "lab-20261206-0931-a4b9",
+  "date": "2026-12-06",
   "timezone": "Europe/Belgrade",
   "status": "COMPLETED_WITH_ERRORS",
   "ready_for_review": false,
   "narrative": "deterministic",
-  "report_path": "docs/research/daily-reports/2026-12-05-lab-20261205-0852-2be7.md",
-  "report_ref": "0d5d4c2f98b5f4e3236f15e8edc5f2edadc6f839",
+  "report_path": "docs/research/daily-reports/2026-12-06-lab-20261206-0931-a4b9.md",
+  "report_ref": "481e6f0ecd88a5390e42cd3046d63b79a13a0aeb",
   "branch": "main",
   "owner_decisions_path": "docs/research/OWNER_DECISIONS.md",
   "evidence": [],
   "pending_not_ready": [
     {
-      "task_id": "t1205-e2cc5c",
-      "title": "D1 r2: Exact-revision review-status update of the publication claims register from committed review records, plus seeding of B4s r3 entries",
-      "status": "DEFERRED",
-      "step": "AUTHORED",
-      "why_not_evidence": "not committed"
-    },
-    {
       "task_id": "t1205-1d74d1",
       "title": "B4k: Finite-matrix Hamiltonian-Krein index count for the l=0 sector of the discretized M-FLS soliton linearization, with certified inertia, box scaling and a discriminating excited-state control (B4s ",
-      "status": "DEFERRED",
-      "step": "PLANNED",
+      "status": "FAILED",
+      "step": "AUTHORING",
       "why_not_evidence": "not committed"
     }
   ],
@@ -33,13 +26,13 @@
     "self_test": "passed",
     "evidence_listed": 0,
     "evidence_withheld": 0,
-    "report_sections_withheld": 1,
+    "report_sections_withheld": 0,
     "owner_register_updated": true,
     "review_records_added": 0,
     "review_records_attested": 0
   },
-  "expected_guidance_path": "docs/research/steering/2026-12-05-lab-20261205-0852-2be7.md",
+  "expected_guidance_path": "docs/research/steering/2026-12-06-lab-20261206-0931-a4b9.md",
   "policy_sha256": "5655d35fc3feb5affcaf5668b6521bc041a03f9c7d9887fbe802991be88335f1",
-  "generated_at": "2026-12-05T08:52:16+01:00",
+  "generated_at": "2026-12-06T09:31:39+01:00",
   "notes": "Read only the paths listed here at the given refs. Every listed path passed the lab's fail-closed disclosure screen (allowlist, content and indirect references). This manifest grants no access to protected submissions. Items under pending_not_ready are not ready for scientific review. Review records are provenance only and change no claim status."
 }
