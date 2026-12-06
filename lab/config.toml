@@ -18,7 +18,7 @@ steering_dir = "docs/research/steering"
 timezone = "Europe/Belgrade"
 
 [invocation]
-timeout_minutes = 45
+timeout_minutes = 60             # raised from 45 (owner approval 2026-12-06); the approved policy ceiling is 60
 retries = 1
 stall_minutes = 20             # no output for this long -> treated as hung, killed, marked TIMEOUT
 
