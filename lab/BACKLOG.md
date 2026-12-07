@@ -1,8 +1,31 @@
-# Authorized research backlog — sprint 2026-11-30 → 2026-12-12
+# Authorized research backlog — 2026-11-30 → 2026-12-31
 
 > Planning input for the coordinator. Authority comes from the approved policy (`lab/policy/policy.toml`); this list can **narrow** that authority but never extends it. Each item states its question, its falsifiable objective and its default allocation. Priorities: **P0** blocks the milestone, **P1** is high, **P2** is normal. Items are candidates, not quotas: skip anything that would not change what we believe.
 >
 > The publication deadline never changes how a claim is classified.
+
+## Timeline (owner-approved 2026-12-06)
+
+The owner approved this revised timeline on the scientific advisor's recommendation. It replaces the single 2026-12-12 deadline.
+
+| Date | Milestone |
+|---|---|
+| 2026-12-12 | Internal scientific assessment and initial publication drafts (D1–D3). |
+| 2026-12-21 | Target scientific evidence cutoff. After this date, plan new research only to resolve a review finding or a reproduction gap in a claim the drafts already make. |
+| 2026-12-28 | Independent publication review. |
+| 2026-12-31 | Provisional public release. Preparing it is drafting work; the release itself remains an owner decision. |
+
+The extra time is for scientific quality, not for a wider scope. It authorizes no new direction. Track Q and Track L stay post-milestone.
+
+## Current priorities (owner-approved advisor recommendations, 2026-12-06)
+
+1. **B4k.** Diagnose the operational failure and resume (see the B4k row below).
+2. **Prefer mathematical stability analysis to broad numerical sweeps.** A sweep has to answer a stated question that a derivation cannot.
+3. **B6d.** Continue the two-body force convergence investigation (see the B6d row below).
+4. **Review provenance and the claims register (D1).** Cite the committed review records. A status is upgraded only when an exact-revision review supports it.
+5. **D2 and D3 in parallel with research.** Use claim-ID placeholders. Never describe a claim as reviewed unless the register says so.
+6. **Keep capacity for coordination and reporting.** Do not plan work that would use up the day's or the week's budget before the reporter runs.
+7. **Separate operational failures from negative scientific findings.** A timeout, rate limit, tool or provider failure, scope rejection or oversized task is an operational failure. It is recorded as such and never reported as evidence for or against a claim. A negative scientific finding needs a completed computation or derivation that meets its preregistered criteria.
 
 ## Track A — Mathematical foundations: J1.1 Stage 3 (owner-authorized 2026-11-29)
 
@@ -31,6 +54,8 @@ Sources: `docs/Faza_A_B_*.md`, `sim/e7_radial.cpp`, `sim/e7_two_body.cpp`, `docs
 | B4 | P1 | **X4 symmetry-breaking stability (finite-time).** Apply ℓ=1, 2 deformations and random-phase perturbations to the B1/B3 soliton in 3D. Record the perturbation class, amplitude and observation time. Success and failure conditions must be stated before running. | codex (alternative implementation) | claude |
 | B5 | P2 | **C2 toroidal vortex.** List which results rest on the axisymmetric reduction. Run one bounded non-axisymmetric perturbation test, or record it as infeasible within budget. | claude | antigravity |
 | B6 | P2 | **"Derived vs assumed interactions" audit** for A–B / C1 / C2: which inter-soliton forces come from the field equations, and which from imposed sectors (e.g. the C1 spin-2 sector)? | antigravity (original analysis) | claude |
+| B4k | P0 | **Finite-matrix Hamiltonian–Krein index count, l=0 sector (B4s OQ5).** On 2026-12-06, two 45-minute author invocations timed out without a result. That was an operational failure, not a scientific finding. The author started long background eigen/inertia jobs over the full frequency × box ladder, polled them, and ran the full repository checks inside its own invocation. Re-plan it as **size-bounded steps that each fit in one invocation**: (1) the preregistration and the finite-dimensional DERIVATION of the count; (2) the certified inertia of K_0 at the B4s settings for one ω, with its controls; (3) the remaining ω values and the larger r_max. The preregistered criteria and verdict categories (INDEX-ZERO-PROVEN, INDEX-MISMATCH, UNCERTIFIED) are unchanged. Use `$LAB_SCRATCH` for intermediates. | claude | codex or antigravity |
+| B6d | P1 | **Two-body scalar force: converged-solver and two-centre exterior-boundary controls (B6c open questions).** Two earlier attempts were rejected. Keep a fixed writable scope, put intermediates in `$LAB_SCRATCH`, preregister the acceptance criteria, and use a small pilot before any ladder. | claude | codex or antigravity |
 | B7 | P2 | **Spontaneous formation (X5) scoping.** Literature review on Q-ball and oscillon formation from generic initial data, and whether a bounded experiment is meaningful here. Scoping only; any experiment needs an explicit task. | claude | — |
 
 ## Track C — Literature and novelty
@@ -41,7 +66,7 @@ Sources: `docs/Faza_A_B_*.md`, `sim/e7_radial.cpp`, `sim/e7_two_body.cpp`, `docs
 | C2 | P1 | Verify every reference cited in the publication drafts. Each must exist and support the claim it is cited for. | claude | antigravity |
 | C3 | P2 | Literature map for "matter as excitations of space" (Clifford, Wheeler geons, analogue gravity, emergent gravity programs), with honest positioning. | antigravity | claude |
 
-## Track D — Communication and publication (deliverables due 2026-12-12, provisional)
+## Track D — Communication and publication (initial drafts 2026-12-12; evidence cutoff 2026-12-21; release candidate for the 2026-12-28 review)
 
 | ID | P | Question / objective | Author | Reviewer |
 |---|---|---|---|---|
@@ -53,7 +78,7 @@ Sources: `docs/Faza_A_B_*.md`, `sim/e7_radial.cpp`, `sim/e7_two_body.cpp`, `docs
 | D6 | P2 | Neutrality-standard register entries for C1, D/E, F, G, H, I2 and GPT-6 M1, M3–M6, M8–M12 (descriptive, source-cited). Note: edits to `docs/standards/**` are owner-merged. | claude | codex |
 | D7 | P2 | Research explorer English localization (`repo-dak.2`, blocked on D5). | claude | — |
 
-## Long-term roadmap (after the 2026-12-12 milestone; not schedulable in this sprint)
+## Long-term roadmap (after the 2026-12-31 provisional release; not schedulable before it)
 
 ### Track Q — Quantum foundations: deterministic dynamics and emergent quantum statistics
 

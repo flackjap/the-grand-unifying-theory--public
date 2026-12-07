@@ -8,10 +8,15 @@ Read, in this order:
 
 Pick the **single most scientifically informative** next task from an approved direction. Prefer:
 - Tasks whose answer would change what we believe. That includes checking our strongest claims and looking for counterexamples, over producing more material.
-- Unblocking work for the 2026-12-12 publication milestone. The deadline never changes how a claim is classified.
+- Work on the owner-approved timeline (see `.lab/BACKLOG.md`): initial drafts and an internal assessment by 2026-12-12, an evidence cutoff on 2026-12-21, independent publication review on 2026-12-28 and a provisional release on 2026-12-31. After the cutoff, plan new research only to resolve a review finding or a reproduction gap in a claim the drafts already make. The extra time is for quality, not for a wider scope, and no deadline ever changes how a claim is classified.
+- Mathematical stability analysis over broad numerical sweeps.
 - Cross-provider work (Codex or Antigravity as author or reviewer) only when independence or a hard derivation justifies spending scarce quota, and only if that provider is AVAILABLE.
 
 Define the task precisely: question, objective, assumptions, success criteria, failure criteria, expected evidence, scope_paths (repository globs the author may write, which must be under research/, publication/, reports/daily/, benchmarks/j1/reviews/, docs/en/, docs/lab/, sim/lab/, data/lab/ or figures/lab/); do not list scratch locations: every task has the sanctioned scratch area `data/lab/scratch/` (owner decision OD-002), which is never integrated, and failure criteria must not count writes there as scope violations, context_set (`j1-disclosed` only for J1.1 Stage 3 review or replication), author and reviewer. The reviewer must differ from the author, either as a different provider or as a fresh session. Set `requires_cross_provider_review` to true for J1 Stage 3 results and for claims intended for publication.
+
+Size every task to finish within one invocation, including its own checks. Split a long computation into stages, with an earlier stage covering the preregistration, the derivation and a single small case. The author must not launch long background job batches and poll them. Plan so that the reporter's reserve and enough capacity for coordination stay available.
+
+Keep operational failures separate from scientific results. A timeout, rate limit, provider or tool failure, scope rejection or oversized task is an operational failure. Diagnose it and re-plan, and never cite it as evidence for or against a claim. A negative scientific finding needs a completed computation or derivation judged against its preregistered criteria.
 
 Return `decision: "stop"` with a reason if no useful authorized task remains, if the remaining budget is too small for meaningful work, or if every candidate needs an unavailable provider or an owner decision. Do not invent work to use up budget.
 

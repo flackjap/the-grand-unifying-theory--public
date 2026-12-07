@@ -1,0 +1,2045 @@
+{
+ "_doc": "D1 r2 value map for the B4S entries (B4s r3 seeding). Same spec semantics as value_map.json; check_register.py merges both files. Data specs read data/lab/b4s/*; quotes are verbatim on the cited lines.",
+ "entries": [
+  {
+   "entry": "B4S-01",
+   "values": [
+    {
+     "token": "12",
+     "kind": "data",
+     "loc": {
+      "type": "csv_agg",
+      "file": "data/lab/b4s/verdicts.csv",
+      "agg": "count",
+      "where": [
+       [
+        "verdict_preregistered",
+        "==",
+        "INCONCLUSIVE"
+       ]
+      ]
+     }
+    },
+    {
+     "token": "0.30",
+     "kind": "quote",
+     "file": "research/track-b/B4s-linear-spectral/REPORT.md",
+     "lines": [
+      48,
+      48
+     ],
+     "text": "0.30,0.474,0.70,0.90"
+    },
+    {
+     "token": "0.474",
+     "kind": "quote",
+     "file": "research/track-b/B4s-linear-spectral/REPORT.md",
+     "lines": [
+      48,
+      48
+     ],
+     "text": "0.30,0.474,0.70,0.90"
+    },
+    {
+     "token": "0.70",
+     "kind": "quote",
+     "file": "research/track-b/B4s-linear-spectral/REPORT.md",
+     "lines": [
+      48,
+      48
+     ],
+     "text": "0.30,0.474,0.70,0.90"
+    },
+    {
+     "token": "0.90",
+     "kind": "quote",
+     "file": "research/track-b/B4s-linear-spectral/REPORT.md",
+     "lines": [
+      48,
+      48
+     ],
+     "text": "0.30,0.474,0.70,0.90"
+    },
+    {
+     "token": "0.2",
+     "kind": "quote",
+     "file": "research/track-b/B4s-linear-spectral/REPORT.md",
+     "lines": [
+      60,
+      60
+     ],
+     "text": "(0.2, 40)"
+    },
+    {
+     "token": "0.1",
+     "kind": "quote",
+     "file": "research/track-b/B4s-linear-spectral/REPORT.md",
+     "lines": [
+      60,
+      60
+     ],
+     "text": "(0.1, 40)"
+    },
+    {
+     "token": "1e-6",
+     "kind": "quote",
+     "file": "research/track-b/B4s-linear-spectral/REPORT.md",
+     "lines": [
+      63,
+      63
+     ],
+     "text": "absolute tolerance 1e-6"
+    }
+   ]
+  },
+  {
+   "entry": "B4S-02",
+   "values": [
+    {
+     "token": "12",
+     "kind": "data",
+     "loc": {
+      "type": "csv_agg",
+      "file": "data/lab/b4s/verdicts.csv",
+      "agg": "count",
+      "where": [
+       [
+        "verdict_tolerance_reading_only",
+        "==",
+        "NO RESOLVED GROWING MODE"
+       ]
+      ]
+     }
+    },
+    {
+     "token": "1e-3",
+     "kind": "quote",
+     "file": "research/track-b/B4s-linear-spectral/REPORT.md",
+     "lines": [
+      56,
+      56
+     ],
+     "text": "Re(lambda) >= 1e-3"
+    },
+    {
+     "token": "1e-6",
+     "kind": "quote",
+     "file": "research/track-b/B4s-linear-spectral/REPORT.md",
+     "lines": [
+      63,
+      63
+     ],
+     "text": "absolute tolerance 1e-6"
+    }
+   ]
+  },
+  {
+   "entry": "B4S-03",
+   "values": [
+    {
+     "token": "48",
+     "kind": "data",
+     "loc": {
+      "type": "csv_agg",
+      "file": "data/lab/b4s/spectrum_summary.csv",
+      "agg": "count"
+     }
+    },
+    {
+     "token": "1.320615e-7",
+     "kind": "data",
+     "loc": {
+      "type": "expr",
+      "expr": "max(a, b, c, d)",
+      "vars": {
+       "a": {
+        "type": "csv_agg",
+        "file": "data/lab/b4s/verdicts.csv",
+        "agg": "max",
+        "col": "max_re_h02_R40"
+       },
+       "b": {
+        "type": "csv_agg",
+        "file": "data/lab/b4s/verdicts.csv",
+        "agg": "max",
+        "col": "max_re_h01_R40"
+       },
+       "c": {
+        "type": "csv_agg",
+        "file": "data/lab/b4s/verdicts.csv",
+        "agg": "max",
+        "col": "max_re_h02_R60"
+       },
+       "d": {
+        "type": "csv_agg",
+        "file": "data/lab/b4s/verdicts.csv",
+        "agg": "max",
+        "col": "max_re_h01_R60"
+       }
+      }
+     }
+    },
+    {
+     "token": "0.30",
+     "kind": "data",
+     "loc": {
+      "type": "csv_agg",
+      "file": "data/lab/b4s/spectrum_summary.csv",
+      "agg": "argmax",
+      "col": "max_re",
+      "key": "omega"
+     }
+    },
+    {
+     "token": "0.1",
+     "kind": "data",
+     "loc": {
+      "type": "csv_agg",
+      "file": "data/lab/b4s/spectrum_summary.csv",
+      "agg": "argmax",
+      "col": "max_re",
+      "key": "h"
+     }
+    },
+    {
+     "token": "60",
+     "kind": "data",
+     "loc": {
+      "type": "csv_agg",
+      "file": "data/lab/b4s/spectrum_summary.csv",
+      "agg": "argmax",
+      "col": "max_re",
+      "key": "r_max"
+     }
+    },
+    {
+     "token": "1e-3",
+     "kind": "quote",
+     "file": "research/track-b/B4s-linear-spectral/REPORT.md",
+     "lines": [
+      56,
+      56
+     ],
+     "text": "Re(lambda) >= 1e-3"
+    }
+   ]
+  },
+  {
+   "entry": "B4S-04",
+   "values": [
+    {
+     "token": "12",
+     "kind": "data",
+     "loc": {
+      "type": "csv_agg",
+      "file": "data/lab/b4s/spectrum_supplementary_h005.csv",
+      "agg": "count"
+     }
+    },
+    {
+     "token": "0.05",
+     "kind": "data",
+     "loc": {
+      "type": "csv_agg",
+      "file": "data/lab/b4s/spectrum_supplementary_h005.csv",
+      "agg": "max",
+      "col": "h"
+     }
+    },
+    {
+     "token": "40",
+     "kind": "data",
+     "loc": {
+      "type": "csv_agg",
+      "file": "data/lab/b4s/spectrum_supplementary_h005.csv",
+      "agg": "max",
+      "col": "r_max"
+     }
+    },
+    {
+     "token": "3.621616e-7",
+     "kind": "data",
+     "loc": {
+      "type": "csv_agg",
+      "file": "data/lab/b4s/spectrum_supplementary_h005.csv",
+      "agg": "max",
+      "col": "max_re"
+     }
+    },
+    {
+     "token": "0.30",
+     "kind": "data",
+     "loc": {
+      "type": "csv_agg",
+      "file": "data/lab/b4s/spectrum_supplementary_h005.csv",
+      "agg": "argmax",
+      "col": "max_re",
+      "key": "omega"
+     }
+    },
+    {
+     "token": "1e-3",
+     "kind": "quote",
+     "file": "research/track-b/B4s-linear-spectral/REPORT.md",
+     "lines": [
+      56,
+      56
+     ],
+     "text": "Re(lambda) >= 1e-3"
+    },
+    {
+     "token": "2.76e3",
+     "kind": "data",
+     "loc": {
+      "type": "expr",
+      "expr": "1e-3 / m",
+      "vars": {
+       "m": {
+        "type": "csv_agg",
+        "file": "data/lab/b4s/spectrum_supplementary_h005.csv",
+        "agg": "max",
+        "col": "max_re"
+       }
+      }
+     }
+    },
+    {
+     "token": "7.57e3",
+     "kind": "data",
+     "loc": {
+      "type": "expr",
+      "expr": "1e-3 / m",
+      "vars": {
+       "m": {
+        "type": "csv_agg",
+        "file": "data/lab/b4s/spectrum_summary.csv",
+        "agg": "max",
+        "col": "max_re"
+       }
+      }
+     }
+    }
+   ]
+  },
+  {
+   "entry": "B4S-05",
+   "values": [
+    {
+     "token": "48",
+     "kind": "data",
+     "loc": {
+      "type": "csv_agg",
+      "file": "data/lab/b4s/spectrum_summary.csv",
+      "agg": "count",
+      "where": []
+     }
+    },
+    {
+     "token": "32",
+     "kind": "data",
+     "loc": {
+      "type": "csv_agg",
+      "file": "data/lab/b4s/spectrum_summary.csv",
+      "agg": "count",
+      "where": [
+       [
+        "l",
+        "in",
+        [
+         "1",
+         "2"
+        ]
+       ],
+       [
+        "minK",
+        ">",
+        "0"
+       ]
+      ]
+     }
+    },
+    {
+     "token": "4.861231e-5",
+     "kind": "data",
+     "loc": {
+      "type": "csv_agg",
+      "file": "data/lab/b4s/spectrum_summary.csv",
+      "agg": "min",
+      "col": "minK",
+      "where": [
+       [
+        "l",
+        "==",
+        "1"
+       ]
+      ]
+     }
+    },
+    {
+     "token": "0.70",
+     "kind": "data",
+     "loc": {
+      "type": "csv_agg",
+      "file": "data/lab/b4s/spectrum_summary.csv",
+      "agg": "argmin",
+      "col": "minK",
+      "key": "omega",
+      "where": [
+       [
+        "l",
+        "==",
+        "1"
+       ]
+      ]
+     }
+    },
+    {
+     "token": "0.1",
+     "kind": "data",
+     "loc": {
+      "type": "csv_agg",
+      "file": "data/lab/b4s/spectrum_summary.csv",
+      "agg": "argmin",
+      "col": "minK",
+      "key": "h",
+      "where": [
+       [
+        "l",
+        "==",
+        "1"
+       ]
+      ]
+     }
+    },
+    {
+     "token": "60",
+     "kind": "data",
+     "loc": {
+      "type": "csv_agg",
+      "file": "data/lab/b4s/spectrum_summary.csv",
+      "agg": "argmin",
+      "col": "minK",
+      "key": "r_max",
+      "where": [
+       [
+        "l",
+        "==",
+        "1"
+       ]
+      ]
+     }
+    },
+    {
+     "token": "3.411522e-4",
+     "kind": "data",
+     "loc": {
+      "type": "csv_agg",
+      "file": "data/lab/b4s/spectrum_summary.csv",
+      "agg": "max",
+      "col": "minK",
+      "where": [
+       [
+        "l",
+        "==",
+        "1"
+       ]
+      ]
+     }
+    },
+    {
+     "token": "9.202458e-3",
+     "kind": "data",
+     "loc": {
+      "type": "csv_agg",
+      "file": "data/lab/b4s/spectrum_summary.csv",
+      "agg": "min",
+      "col": "minK",
+      "where": [
+       [
+        "l",
+        "==",
+        "2"
+       ]
+      ]
+     }
+    },
+    {
+     "token": "2.072520e-2",
+     "kind": "data",
+     "loc": {
+      "type": "csv_agg",
+      "file": "data/lab/b4s/spectrum_summary.csv",
+      "agg": "max",
+      "col": "minK",
+      "where": [
+       [
+        "l",
+        "==",
+        "2"
+       ]
+      ]
+     }
+    },
+    {
+     "token": "-1e-8",
+     "kind": "quote",
+     "file": "research/track-b/B4s-linear-spectral/REPORT.md",
+     "lines": [
+      537,
+      537
+     ],
+     "text": "<-10^{-8}"
+    },
+    {
+     "token": "16",
+     "kind": "data",
+     "loc": {
+      "type": "csv_agg",
+      "file": "data/lab/b4s/spectrum_summary.csv",
+      "agg": "count",
+      "where": [
+       [
+        "l",
+        "==",
+        "0"
+       ],
+       [
+        "n_neg_K_below_m1e-8",
+        "==",
+        "1"
+       ]
+      ]
+     }
+    },
+    {
+     "token": "-0.1749314",
+     "kind": "data",
+     "loc": {
+      "type": "csv_agg",
+      "file": "data/lab/b4s/spectrum_summary.csv",
+      "agg": "min",
+      "col": "minK",
+      "where": [
+       [
+        "l",
+        "==",
+        "0"
+       ]
+      ]
+     }
+    },
+    {
+     "token": "-0.04686320",
+     "kind": "data",
+     "loc": {
+      "type": "csv_agg",
+      "file": "data/lab/b4s/spectrum_summary.csv",
+      "agg": "max",
+      "col": "minK",
+      "where": [
+       [
+        "l",
+        "==",
+        "0"
+       ]
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "entry": "B4S-06",
+   "values": [
+    {
+     "token": "2",
+     "kind": "data",
+     "loc": {
+      "type": "regex",
+      "file": "data/lab/b4s/r2_checks.txt",
+      "line": 43,
+      "pattern": "\\| exit=(\\d+) \\(expected 2\\)"
+     }
+    },
+    {
+     "token": "20",
+     "kind": "quote",
+     "file": "data/lab/b4s/r2_checks.txt",
+     "lines": [
+      57,
+      57
+     ],
+     "text": "by T=20.0"
+    },
+    {
+     "token": "0.1",
+     "kind": "quote",
+     "file": "data/lab/b4s/r2_checks.txt",
+     "lines": [
+      57,
+      57
+     ],
+     "text": "dt=0.1000"
+    },
+    {
+     "token": "0",
+     "kind": "data",
+     "loc": {
+      "type": "regex",
+      "file": "data/lab/b4s/r2_checks.txt",
+      "line": 37,
+      "pattern": "\\| exit=(\\d+) \\(expected 0\\)"
+     }
+    },
+    {
+     "token": "0",
+     "kind": "data",
+     "loc": {
+      "type": "regex",
+      "file": "data/lab/b4s/r2_checks.txt",
+      "line": 103,
+      "pattern": "SUMMARY: \\d+ checks, (\\d+) failed"
+     }
+    },
+    {
+     "token": "24",
+     "kind": "data",
+     "loc": {
+      "type": "regex",
+      "file": "data/lab/b4s/r2_checks.txt",
+      "line": 103,
+      "pattern": "SUMMARY: (\\d+) checks"
+     }
+    }
+   ]
+  },
+  {
+   "entry": "B4S-08",
+   "values": [
+    {
+     "token": "20",
+     "kind": "data",
+     "loc": {
+      "type": "regex",
+      "file": "data/lab/b4s/r2_checks.txt",
+      "line": 33,
+      "pattern": "rows=(\\d+)"
+     }
+    }
+   ]
+  },
+  {
+   "entry": "B4S-10",
+   "values": [
+    {
+     "token": "0.474",
+     "kind": "quote",
+     "file": "data/lab/b4s/controls.txt",
+     "lines": [
+      152,
+      152
+     ],
+     "text": "omega=0.474"
+    },
+    {
+     "token": "0.2",
+     "kind": "quote",
+     "file": "data/lab/b4s/controls.txt",
+     "lines": [
+      152,
+      152
+     ],
+     "text": "h=0.200"
+    },
+    {
+     "token": "40",
+     "kind": "quote",
+     "file": "data/lab/b4s/controls.txt",
+     "lines": [
+      152,
+      152
+     ],
+     "text": "r_max=40.0"
+    },
+    {
+     "token": "0.01",
+     "kind": "quote",
+     "file": "data/lab/b4s/controls.txt",
+     "lines": [
+      152,
+      152
+     ],
+     "text": "dt=0.0100"
+    },
+    {
+     "token": "2e3",
+     "kind": "quote",
+     "file": "data/lab/b4s/controls.txt",
+     "lines": [
+      152,
+      152
+     ],
+     "text": "T=2000.0"
+    },
+    {
+     "token": "2e3",
+     "kind": "quote",
+     "file": "research/track-b/B4s-linear-spectral/REPORT.md",
+     "lines": [
+      431,
+      431
+     ],
+     "text": "y(2000)"
+    },
+    {
+     "token": "1000",
+     "kind": "quote",
+     "count": 2,
+     "file": "research/track-b/B4s-linear-spectral/REPORT.md",
+     "lines": [
+      431,
+      431
+     ],
+     "text": "y(1000)"
+    },
+    {
+     "token": "500",
+     "kind": "quote",
+     "file": "research/track-b/B4s-linear-spectral/REPORT.md",
+     "lines": [
+      431,
+      431
+     ],
+     "text": "y(500)"
+    },
+    {
+     "token": "6.82e-4",
+     "kind": "data",
+     "loc": {
+      "type": "regex",
+      "file": "data/lab/b4s/controls.txt",
+      "line": 152,
+      "pattern": "seed=1 .*fitted_growth\\[T/2,T\\]=([0-9.e+-]+)"
+     }
+    },
+    {
+     "token": "6.72e-4",
+     "kind": "data",
+     "loc": {
+      "type": "regex",
+      "file": "data/lab/b4s/controls.txt",
+      "line": 153,
+      "pattern": "seed=2 .*fitted_growth\\[T/2,T\\]=([0-9.e+-]+)"
+     }
+    },
+    {
+     "token": "6.79e-4",
+     "kind": "data",
+     "loc": {
+      "type": "regex",
+      "file": "data/lab/b4s/controls.txt",
+      "line": 154,
+      "pattern": "seed=3 .*fitted_growth\\[T/2,T\\]=([0-9.e+-]+)"
+     }
+    },
+    {
+     "token": "1.96",
+     "kind": "data",
+     "loc": {
+      "type": "expr",
+      "expr": "2.718281828459045 ** (b - a)",
+      "vars": {
+       "a": {
+        "type": "csv",
+        "file": "data/lab/b4s/c4_timeseries_w0474_l0_seed1.csv",
+        "where": [
+         [
+          "t",
+          "==",
+          "500.0000"
+         ]
+        ],
+        "col": "log_norm"
+       },
+       "b": {
+        "type": "csv",
+        "file": "data/lab/b4s/c4_timeseries_w0474_l0_seed1.csv",
+        "where": [
+         [
+          "t",
+          "==",
+          "1000.0000"
+         ]
+        ],
+        "col": "log_norm"
+       }
+      }
+     }
+    },
+    {
+     "token": "2.04",
+     "kind": "data",
+     "loc": {
+      "type": "expr",
+      "expr": "2.718281828459045 ** (b - a)",
+      "vars": {
+       "a": {
+        "type": "csv",
+        "file": "data/lab/b4s/c4_timeseries_w0474_l0_seed1.csv",
+        "where": [
+         [
+          "t",
+          "==",
+          "1000.0000"
+         ]
+        ],
+        "col": "log_norm"
+       },
+       "b": {
+        "type": "csv",
+        "file": "data/lab/b4s/c4_timeseries_w0474_l0_seed1.csv",
+        "where": [
+         [
+          "t",
+          "==",
+          "2000.0000"
+         ]
+        ],
+        "col": "log_norm"
+       }
+      }
+     }
+    }
+   ]
+  },
+  {
+   "entry": "B4S-11",
+   "values": [
+    {
+     "token": "12",
+     "kind": "data",
+     "loc": {
+      "type": "csv_agg",
+      "file": "data/lab/b4s/r2_checks.txt",
+      "lines": [
+       87,
+       99
+      ],
+      "agg": "count"
+     }
+    },
+    {
+     "token": "1e-4",
+     "kind": "const",
+     "why": "classification threshold of the statement itself ('changes by at least 1e-4'); its application to the data is verified by assertion B4S-11a"
+    },
+    {
+     "token": "2e-03",
+     "kind": "quote",
+     "file": "data/lab/b4s/r2_checks.txt",
+     "lines": [
+      87,
+      101
+     ],
+     "text": "2e-03,1e+02"
+    },
+    {
+     "token": "1e+02",
+     "kind": "quote",
+     "file": "data/lab/b4s/r2_checks.txt",
+     "lines": [
+      87,
+      101
+     ],
+     "text": "2e-03,1e+02"
+    },
+    {
+     "token": "5e-03",
+     "kind": "quote",
+     "file": "data/lab/b4s/r2_checks.txt",
+     "lines": [
+      87,
+      101
+     ],
+     "text": "5e-03,1e-01"
+    },
+    {
+     "token": "1e-03",
+     "kind": "quote",
+     "file": "data/lab/b4s/r2_checks.txt",
+     "lines": [
+      101,
+      101
+     ],
+     "text": "1e-03,1e+03"
+    },
+    {
+     "token": "1e+03",
+     "kind": "quote",
+     "file": "data/lab/b4s/r2_checks.txt",
+     "lines": [
+      101,
+      101
+     ],
+     "text": "1e-03,1e+03"
+    },
+    {
+     "token": "2.726e-4",
+     "kind": "data",
+     "loc": {
+      "type": "regex",
+      "file": "data/lab/b4s/r2_checks.txt",
+      "line": 101,
+      "pattern": "^1e-03,1e\\+03,[^,]*,[^,]*,[^,]*,([0-9.e+-]+)$"
+     }
+    }
+   ]
+  },
+  {
+   "entry": "B4S-12",
+   "values": [
+    {
+     "token": "20",
+     "kind": "data",
+     "loc": {
+      "type": "regex",
+      "file": "data/lab/b4s/r2_checks.txt",
+      "line": 33,
+      "pattern": "rows=(\\d+)"
+     },
+     "count": 2
+    },
+    {
+     "token": "1e-5",
+     "kind": "quote",
+     "file": "data/lab/b4s/r2_checks.txt",
+     "lines": [
+      4,
+      4
+     ],
+     "text": "steps 1e-5"
+    },
+    {
+     "token": "2.343e-8",
+     "kind": "data",
+     "loc": {
+      "type": "regex",
+      "file": "data/lab/b4s/r2_checks.txt",
+      "line": 33,
+      "pattern": "step1e-5=([0-9.e+-]+)"
+     }
+    },
+    {
+     "token": "2.4e-8",
+     "kind": "upper",
+     "loc": {
+      "type": "regex",
+      "file": "data/lab/b4s/r2_checks.txt",
+      "line": 33,
+      "pattern": "step1e-5=([0-9.e+-]+)"
+     }
+    },
+    {
+     "token": "4.737e-8",
+     "kind": "data",
+     "loc": {
+      "type": "regex",
+      "file": "data/lab/b4s/r2_checks.txt",
+      "line": 33,
+      "pattern": "last-W-row resid=([0-9.e+-]+)"
+     }
+    },
+    {
+     "token": "8.882e-8",
+     "kind": "quote",
+     "file": "research/track-b/B4s-linear-spectral/REPORT.md",
+     "lines": [
+      527,
+      527
+     ],
+     "text": "8.882\\times10^{-8}"
+    },
+    {
+     "token": "2.3e-8",
+     "kind": "quote",
+     "file": "research/track-b/B4s-linear-spectral/REPORT.md",
+     "lines": [
+      817,
+      817
+     ],
+     "text": "\\le2.3\\times10^{-8}"
+    },
+    {
+     "token": "3.9e-7",
+     "kind": "quote",
+     "file": "research/track-b/B4s-linear-spectral/REPORT.md",
+     "lines": [
+      817,
+      817
+     ],
+     "text": "\\le3.9\\times10^{-7}"
+    },
+    {
+     "token": "1.7e-7",
+     "kind": "quote",
+     "file": "research/track-b/B4s-linear-spectral/REPORT.md",
+     "lines": [
+      817,
+      817
+     ],
+     "text": "\\le1.7\\times10^{-7}"
+    }
+   ]
+  },
+  {
+   "entry": "B4S-17",
+   "values": [
+    {
+     "token": "1.85",
+     "kind": "quote",
+     "file": "research/track-b/B4s-linear-spectral/REPORT.md",
+     "lines": [
+      407,
+      407
+     ],
+     "text": "about 1.85 from"
+    },
+    {
+     "token": "40",
+     "kind": "quote",
+     "file": "research/track-b/B4s-linear-spectral/REPORT.md",
+     "lines": [
+      407,
+      407
+     ],
+     "text": "r_{\\max}=40$ to 60"
+    },
+    {
+     "token": "60",
+     "kind": "quote",
+     "file": "research/track-b/B4s-linear-spectral/REPORT.md",
+     "lines": [
+      407,
+      407
+     ],
+     "text": "r_{\\max}=40$ to 60"
+    },
+    {
+     "token": "1.84",
+     "kind": "data",
+     "loc": {
+      "type": "csv_pair_ratio",
+      "file": "data/lab/b4s/spectrum_summary.csv",
+      "where": [
+       [
+        "l",
+        "==",
+        "1"
+       ]
+      ],
+      "key": [
+       "omega",
+       "h"
+      ],
+      "pivot": "r_max",
+      "num": "40.0",
+      "den": "60.0",
+      "col": "zero1_abs",
+      "groups": 8,
+      "agg": "min"
+     }
+    },
+    {
+     "token": "1.87",
+     "kind": "data",
+     "loc": {
+      "type": "csv_pair_ratio",
+      "file": "data/lab/b4s/spectrum_summary.csv",
+      "where": [
+       [
+        "l",
+        "==",
+        "1"
+       ]
+      ],
+      "key": [
+       "omega",
+       "h"
+      ],
+      "pivot": "r_max",
+      "num": "40.0",
+      "den": "60.0",
+      "col": "zero1_abs",
+      "groups": 8,
+      "agg": "max"
+     }
+    }
+   ]
+  },
+  {
+   "entry": "B4S-18",
+   "values": [
+    {
+     "token": "0.90",
+     "kind": "quote",
+     "file": "research/track-b/B4s-linear-spectral/REPORT.md",
+     "lines": [
+      551,
+      551
+     ],
+     "text": "\\omega=0.90"
+    },
+    {
+     "token": "0.043",
+     "kind": "quote",
+     "file": "research/track-b/B4s-linear-spectral/REPORT.md",
+     "lines": [
+      551,
+      551
+     ],
+     "text": "0.043i"
+    }
+   ]
+  },
+  {
+   "entry": "B4S-25",
+   "values": [
+    {
+     "token": "0.90",
+     "kind": "quote",
+     "file": "research/track-b/B4s-linear-spectral/REPORT.md",
+     "lines": [
+      503,
+      503
+     ],
+     "text": "\\omega=0.90"
+    },
+    {
+     "token": "0.043",
+     "kind": "quote",
+     "file": "research/track-b/B4s-linear-spectral/REPORT.md",
+     "lines": [
+      503,
+      503
+     ],
+     "text": "0.043i"
+    }
+   ]
+  },
+  {
+   "entry": "B4S-35",
+   "values": [
+    {
+     "token": "0.90",
+     "kind": "quote",
+     "file": "research/track-b/B4s-linear-spectral/REPORT.md",
+     "lines": [
+      551,
+      551
+     ],
+     "text": "\\omega=0.90"
+    },
+    {
+     "token": "0.043",
+     "kind": "quote",
+     "file": "research/track-b/B4s-linear-spectral/REPORT.md",
+     "lines": [
+      551,
+      551
+     ],
+     "text": "0.043i"
+    }
+   ]
+  },
+  {
+   "entry": "B4S-37",
+   "values": [
+    {
+     "token": "48",
+     "kind": "data",
+     "loc": {
+      "type": "csv_agg",
+      "file": "data/lab/b4s/spectrum_summary.csv",
+      "agg": "count"
+     }
+    },
+    {
+     "token": "3.411e-13",
+     "kind": "data",
+     "loc": {
+      "type": "csv_agg",
+      "file": "data/lab/b4s/spectrum_summary.csv",
+      "agg": "max",
+      "col": "c1_neg_abs",
+      "where": []
+     }
+    },
+    {
+     "token": "1.206e-14",
+     "kind": "data",
+     "loc": {
+      "type": "csv_agg",
+      "file": "data/lab/b4s/spectrum_summary.csv",
+      "agg": "max",
+      "col": "c1_neg_rel",
+      "where": []
+     }
+    },
+    {
+     "token": "12",
+     "kind": "data",
+     "loc": {
+      "type": "csv_agg",
+      "file": "data/lab/b4s/spectrum_supplementary_h005.csv",
+      "agg": "count"
+     }
+    },
+    {
+     "token": "1.834e-12",
+     "kind": "data",
+     "loc": {
+      "type": "expr",
+      "expr": "max(x, y)",
+      "vars": {
+       "x": {
+        "type": "csv_agg",
+        "file": "data/lab/b4s/spectrum_summary.csv",
+        "agg": "max",
+        "col": "c1_neg_abs",
+        "where": []
+       },
+       "y": {
+        "type": "csv_agg",
+        "file": "data/lab/b4s/spectrum_supplementary_h005.csv",
+        "agg": "max",
+        "col": "c1_neg_abs",
+        "where": []
+       }
+      }
+     }
+    },
+    {
+     "token": "3.747e-14",
+     "kind": "data",
+     "loc": {
+      "type": "expr",
+      "expr": "max(x, y)",
+      "vars": {
+       "x": {
+        "type": "csv_agg",
+        "file": "data/lab/b4s/spectrum_summary.csv",
+        "agg": "max",
+        "col": "c1_neg_rel",
+        "where": []
+       },
+       "y": {
+        "type": "csv_agg",
+        "file": "data/lab/b4s/spectrum_supplementary_h005.csv",
+        "agg": "max",
+        "col": "c1_neg_rel",
+        "where": []
+       }
+      }
+     }
+    },
+    {
+     "token": "0",
+     "kind": "data",
+     "loc": {
+      "type": "expr",
+      "expr": "max(x, y)",
+      "vars": {
+       "x": {
+        "type": "csv_agg",
+        "file": "data/lab/b4s/spectrum_summary.csv",
+        "agg": "max",
+        "col": "c1_conj",
+        "where": []
+       },
+       "y": {
+        "type": "csv_agg",
+        "file": "data/lab/b4s/spectrum_supplementary_h005.csv",
+        "agg": "max",
+        "col": "c1_conj",
+        "where": []
+       }
+      }
+     }
+    },
+    {
+     "token": "3.4e-13",
+     "kind": "quote",
+     "file": "research/track-b/B4s-linear-spectral/REPORT.md",
+     "lines": [
+      361,
+      361
+     ],
+     "text": "\\le3.4\\times10^{-13}"
+    },
+    {
+     "token": "1.2e-14",
+     "kind": "quote",
+     "file": "research/track-b/B4s-linear-spectral/REPORT.md",
+     "lines": [
+      361,
+      361
+     ],
+     "text": "\\le1.2\\times10^{-14}"
+    },
+    {
+     "token": "1.8e-12",
+     "kind": "quote",
+     "file": "research/track-b/B4s-linear-spectral/REPORT.md",
+     "lines": [
+      362,
+      362
+     ],
+     "text": "\\le1.8\\times10^{-12}"
+    },
+    {
+     "token": "3.7e-14",
+     "kind": "quote",
+     "file": "research/track-b/B4s-linear-spectral/REPORT.md",
+     "lines": [
+      362,
+      362
+     ],
+     "text": "\\le3.7\\times10^{-14}"
+    },
+    {
+     "token": "60",
+     "kind": "data",
+     "loc": {
+      "type": "expr",
+      "expr": "a + b",
+      "vars": {
+       "a": {
+        "type": "csv_agg",
+        "file": "data/lab/b4s/spectrum_summary.csv",
+        "agg": "count"
+       },
+       "b": {
+        "type": "csv_agg",
+        "file": "data/lab/b4s/spectrum_supplementary_h005.csv",
+        "agg": "count"
+       }
+      }
+     }
+    }
+   ]
+  },
+  {
+   "entry": "B4S-38",
+   "values": [
+    {
+     "token": "6.330e-15",
+     "kind": "data",
+     "loc": {
+      "type": "regex",
+      "file": "data/lab/b4s/controls.txt",
+      "lines": [
+       145,
+       150
+      ],
+      "pattern": "rel_diff=([0-9.]+e[-+][0-9]+)",
+      "agg": "max"
+     }
+    },
+    {
+     "token": "1e-3",
+     "kind": "quote",
+     "file": "research/track-b/B4s-linear-spectral/REPORT.md",
+     "lines": [
+      421,
+      421
+     ],
+     "text": "required: $10^{-3}$"
+    },
+    {
+     "token": "3.480e-14",
+     "kind": "data",
+     "loc": {
+      "type": "regex",
+      "file": "data/lab/b4s/controls.txt",
+      "lines": [
+       145,
+       150
+      ],
+      "pattern": " l=1 .*?pipeline_maxRe\\(dgeev\\)=([0-9.]+e[-+][0-9]+)",
+      "agg": "max"
+     }
+    },
+    {
+     "token": "6.3e-15",
+     "kind": "quote",
+     "file": "research/track-b/B4s-linear-spectral/REPORT.md",
+     "lines": [
+      541,
+      541
+     ],
+     "text": "6.3e-15"
+    }
+   ]
+  },
+  {
+   "entry": "B4S-39",
+   "values": [
+    {
+     "token": "0.1",
+     "kind": "quote",
+     "file": "data/lab/b4s/controls.txt",
+     "lines": [
+      30,
+      30
+     ],
+     "text": "(h=0.1,r_max=60)",
+     "count": 2
+    },
+    {
+     "token": "60",
+     "kind": "quote",
+     "file": "data/lab/b4s/controls.txt",
+     "lines": [
+      30,
+      30
+     ],
+     "text": "(h=0.1,r_max=60)",
+     "count": 2
+    },
+    {
+     "token": "-1170.19",
+     "kind": "data",
+     "loc": {
+      "type": "csv",
+      "file": "data/lab/b4s/background.csv",
+      "col": "dQ_domega_same_grid",
+      "where": [
+       [
+        "omega",
+        "==",
+        "0.300000"
+       ],
+       [
+        "h",
+        "==",
+        "0.1000"
+       ],
+       [
+        "r_max",
+        "==",
+        "60.0"
+       ]
+      ]
+     }
+    },
+    {
+     "token": "-281.48",
+     "kind": "data",
+     "loc": {
+      "type": "csv",
+      "file": "data/lab/b4s/background.csv",
+      "col": "dQ_domega_same_grid",
+      "where": [
+       [
+        "omega",
+        "==",
+        "0.474000"
+       ],
+       [
+        "h",
+        "==",
+        "0.1000"
+       ],
+       [
+        "r_max",
+        "==",
+        "60.0"
+       ]
+      ]
+     }
+    },
+    {
+     "token": "-95.350",
+     "kind": "data",
+     "loc": {
+      "type": "csv",
+      "file": "data/lab/b4s/background.csv",
+      "col": "dQ_domega_same_grid",
+      "where": [
+       [
+        "omega",
+        "==",
+        "0.700000"
+       ],
+       [
+        "h",
+        "==",
+        "0.1000"
+       ],
+       [
+        "r_max",
+        "==",
+        "60.0"
+       ]
+      ]
+     }
+    },
+    {
+     "token": "-69.979",
+     "kind": "data",
+     "loc": {
+      "type": "csv",
+      "file": "data/lab/b4s/background.csv",
+      "col": "dQ_domega_same_grid",
+      "where": [
+       [
+        "omega",
+        "==",
+        "0.900000"
+       ],
+       [
+        "h",
+        "==",
+        "0.1000"
+       ],
+       [
+        "r_max",
+        "==",
+        "60.0"
+       ]
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "entry": "B4S-40",
+   "values": [
+    {
+     "token": "0.90",
+     "kind": "quote",
+     "file": "research/track-b/B4s-linear-spectral/REPORT.md",
+     "lines": [
+      382,
+      382
+     ],
+     "text": "mode 0.90 0 h r_max 0.0430"
+    },
+    {
+     "token": "0.043",
+     "kind": "quote",
+     "file": "research/track-b/B4s-linear-spectral/REPORT.md",
+     "lines": [
+      382,
+      382
+     ],
+     "text": "mode 0.90 0 h r_max 0.0430"
+    },
+    {
+     "token": "2.915e-2",
+     "kind": "data",
+     "loc": {
+      "type": "csv_agg",
+      "file": "data/lab/b4s/r1_checks.txt",
+      "agg": "min",
+      "col": "energy_mu2_plus_xKx",
+      "where": [],
+      "lines": [
+       24,
+       28
+      ]
+     }
+    },
+    {
+     "token": "3.752e-2",
+     "kind": "data",
+     "loc": {
+      "type": "csv_agg",
+      "file": "data/lab/b4s/r1_checks.txt",
+      "agg": "max",
+      "col": "energy_mu2_plus_xKx",
+      "where": [],
+      "lines": [
+       24,
+       28
+      ]
+     }
+    }
+   ]
+  }
+ ],
+ "assertions": [
+  {
+   "id": "B4S-01a",
+   "entry": "B4S-01",
+   "desc": "exactly 12 verdict cells; in every one the strict reading shows an increase and the 1e-6-tolerance reading does not",
+   "loc": {
+    "type": "expr",
+    "expr": "n == 12 and k == 12",
+    "vars": {
+     "n": {
+      "type": "csv_agg",
+      "file": "data/lab/b4s/verdicts.csv",
+      "agg": "count"
+     },
+     "k": {
+      "type": "csv_agg",
+      "file": "data/lab/b4s/verdicts.csv",
+      "agg": "count",
+      "where": [
+       [
+        "increase_strict",
+        "==",
+        "1"
+       ],
+       [
+        "increase_tol1e6",
+        "==",
+        "0"
+       ],
+       [
+        "verdict_preregistered",
+        "==",
+        "INCONCLUSIVE"
+       ]
+      ]
+     }
+    }
+   }
+  },
+  {
+   "id": "B4S-02a",
+   "entry": "B4S-02",
+   "desc": "every cell: finest setting below threshold, no tolerance-level increase, GROWING test failed",
+   "loc": {
+    "type": "expr",
+    "expr": "k == 12",
+    "vars": {
+     "k": {
+      "type": "csv_agg",
+      "file": "data/lab/b4s/verdicts.csv",
+      "agg": "count",
+      "where": [
+       [
+        "finest_below_thr",
+        "==",
+        "1"
+       ],
+       [
+        "increase_tol1e6",
+        "==",
+        "0"
+       ],
+       [
+        "growing_test",
+        "==",
+        "0"
+       ]
+      ]
+     }
+    }
+   }
+  },
+  {
+   "id": "B4S-03a",
+   "entry": "B4S-03",
+   "desc": "the maximum read from the 48 per-setting spectra equals the maximum read from the verdict table, and lies below the 1e-3 threshold",
+   "loc": {
+    "type": "expr",
+    "expr": "s == max(a, b, c, d) and s < 1e-3",
+    "vars": {
+     "s": {
+      "type": "csv_agg",
+      "file": "data/lab/b4s/spectrum_summary.csv",
+      "agg": "max",
+      "col": "max_re"
+     },
+     "a": {
+      "type": "csv_agg",
+      "file": "data/lab/b4s/verdicts.csv",
+      "agg": "max",
+      "col": "max_re_h02_R40"
+     },
+     "b": {
+      "type": "csv_agg",
+      "file": "data/lab/b4s/verdicts.csv",
+      "agg": "max",
+      "col": "max_re_h01_R40"
+     },
+     "c": {
+      "type": "csv_agg",
+      "file": "data/lab/b4s/verdicts.csv",
+      "agg": "max",
+      "col": "max_re_h02_R60"
+     },
+     "d": {
+      "type": "csv_agg",
+      "file": "data/lab/b4s/verdicts.csv",
+      "agg": "max",
+      "col": "max_re_h01_R60"
+     }
+    }
+   }
+  },
+  {
+   "id": "B4S-04a",
+   "entry": "B4S-04",
+   "desc": "at the verdict and the supplementary maximum the max-Re eigenvalue is real and its modulus equals one of the two smallest moduli (relative 1e-6)",
+   "loc": {
+    "type": "expr",
+    "expr": "i1 == 0 and i2 == 0 and min(abs(m1 - z1), abs(m1 - y1)) <= 1e-6 * m1 and min(abs(m2 - z2), abs(m2 - y2)) <= 1e-6 * m2",
+    "vars": {
+     "m1": {
+      "type": "csv_agg",
+      "file": "data/lab/b4s/spectrum_summary.csv",
+      "agg": "max",
+      "col": "max_re"
+     },
+     "i1": {
+      "type": "csv_agg",
+      "file": "data/lab/b4s/spectrum_summary.csv",
+      "agg": "argmax",
+      "col": "max_re",
+      "key": "im_at_max_re"
+     },
+     "z1": {
+      "type": "csv_agg",
+      "file": "data/lab/b4s/spectrum_summary.csv",
+      "agg": "argmax",
+      "col": "max_re",
+      "key": "zero1_abs"
+     },
+     "y1": {
+      "type": "csv_agg",
+      "file": "data/lab/b4s/spectrum_summary.csv",
+      "agg": "argmax",
+      "col": "max_re",
+      "key": "zero2_abs"
+     },
+     "m2": {
+      "type": "csv_agg",
+      "file": "data/lab/b4s/spectrum_supplementary_h005.csv",
+      "agg": "max",
+      "col": "max_re"
+     },
+     "i2": {
+      "type": "csv_agg",
+      "file": "data/lab/b4s/spectrum_supplementary_h005.csv",
+      "agg": "argmax",
+      "col": "max_re",
+      "key": "im_at_max_re"
+     },
+     "z2": {
+      "type": "csv_agg",
+      "file": "data/lab/b4s/spectrum_supplementary_h005.csv",
+      "agg": "argmax",
+      "col": "max_re",
+      "key": "zero1_abs"
+     },
+     "y2": {
+      "type": "csv_agg",
+      "file": "data/lab/b4s/spectrum_supplementary_h005.csv",
+      "agg": "argmax",
+      "col": "max_re",
+      "key": "zero2_abs"
+     }
+    }
+   }
+  },
+  {
+   "id": "B4S-04b",
+   "entry": "B4S-04",
+   "desc": "the supplementary runs all have h = 0.05 and r_max = 40",
+   "loc": {
+    "type": "expr",
+    "expr": "n == 12",
+    "vars": {
+     "n": {
+      "type": "csv_agg",
+      "file": "data/lab/b4s/spectrum_supplementary_h005.csv",
+      "agg": "count",
+      "where": [
+       [
+        "h",
+        "==",
+        "0.050"
+       ],
+       [
+        "r_max",
+        "==",
+        "40.0"
+       ]
+      ]
+     }
+    }
+   }
+  },
+  {
+   "id": "B4S-05a",
+   "entry": "B4S-05",
+   "desc": "l=1,2: no K eigenvalue below -1e-8 at any of the 32 settings; l=0: exactly one at all 16",
+   "loc": {
+    "type": "expr",
+    "expr": "p == 32 and z == 16 and t == 48",
+    "vars": {
+     "p": {
+      "type": "csv_agg",
+      "file": "data/lab/b4s/spectrum_summary.csv",
+      "agg": "count",
+      "where": [
+       [
+        "l",
+        "in",
+        [
+         "1",
+         "2"
+        ]
+       ],
+       [
+        "n_neg_K_below_m1e-8",
+        "==",
+        "0"
+       ],
+       [
+        "n_neg_K",
+        "==",
+        "0"
+       ]
+      ]
+     },
+     "z": {
+      "type": "csv_agg",
+      "file": "data/lab/b4s/spectrum_summary.csv",
+      "agg": "count",
+      "where": [
+       [
+        "l",
+        "==",
+        "0"
+       ],
+       [
+        "n_neg_K_below_m1e-8",
+        "==",
+        "1"
+       ]
+      ]
+     },
+     "t": {
+      "type": "csv_agg",
+      "file": "data/lab/b4s/spectrum_summary.csv",
+      "agg": "count"
+     }
+    }
+   }
+  },
+  {
+   "id": "B4S-06a",
+   "entry": "B4S-06",
+   "desc": "every corruption case (17 NEG lines) exited 2 with no output published and no temporary file left, and the summary reports 0 failed",
+   "loc": {
+    "type": "expr",
+    "expr": "n == 17 and k == n and f == 0",
+    "vars": {
+     "n": {
+      "type": "regex",
+      "file": "data/lab/b4s/r2_checks.txt",
+      "pattern": "^NEG ",
+      "count": true
+     },
+     "k": {
+      "type": "regex",
+      "file": "data/lab/b4s/r2_checks.txt",
+      "pattern": "^NEG .*\\| exit=2 \\(expected 2\\) \\| outputs published=no \\(expected no\\) \\| temp files left=0",
+      "count": true
+     },
+     "f": {
+      "type": "regex",
+      "file": "data/lab/b4s/r2_checks.txt",
+      "line": 103,
+      "pattern": "SUMMARY: \\d+ checks, (\\d+) failed"
+     }
+    }
+   }
+  },
+  {
+   "id": "B4S-11a",
+   "entry": "B4S-11",
+   "desc": "on the 12 grid pairs exactly five change the slope by >= 1e-4: (2e-03, 1e+02) and the four gamma = 5e-03 pairs",
+   "loc": {
+    "type": "expr",
+    "expr": "a == 5 and b == 4 and c == 1",
+    "vars": {
+     "a": {
+      "type": "csv_agg",
+      "file": "data/lab/b4s/r2_checks.txt",
+      "lines": [
+       87,
+       99
+      ],
+      "agg": "count",
+      "where": [
+       [
+        "slope_change",
+        ">=",
+        "1e-4"
+       ]
+      ]
+     },
+     "b": {
+      "type": "csv_agg",
+      "file": "data/lab/b4s/r2_checks.txt",
+      "lines": [
+       87,
+       99
+      ],
+      "agg": "count",
+      "where": [
+       [
+        "gamma",
+        "==",
+        "5e-03"
+       ],
+       [
+        "slope_change",
+        ">=",
+        "1e-4"
+       ]
+      ]
+     },
+     "c": {
+      "type": "csv_agg",
+      "file": "data/lab/b4s/r2_checks.txt",
+      "lines": [
+       87,
+       99
+      ],
+      "agg": "count",
+      "where": [
+       [
+        "gamma",
+        "==",
+        "2e-03"
+       ],
+       [
+        "eps",
+        "==",
+        "1e+02"
+       ],
+       [
+        "slope_change",
+        ">=",
+        "1e-4"
+       ]
+      ]
+     }
+    }
+   }
+  },
+  {
+   "id": "B4S-38a",
+   "entry": "B4S-38",
+   "desc": "C3 has exactly three l=0 lines, each with a finite rel_diff",
+   "loc": {
+    "type": "expr",
+    "expr": "(n == 3) * 1.0",
+    "vars": {
+     "n": {
+      "type": "regex",
+      "file": "data/lab/b4s/controls.txt",
+      "lines": [
+       145,
+       150
+      ],
+      "pattern": " l=0 .*rel_diff=[0-9.]+e[-+][0-9]+",
+      "count": true
+     }
+    }
+   }
+  },
+  {
+   "id": "B4S-39a",
+   "entry": "B4S-39",
+   "desc": "every B4s dQ/domega in background.csv is negative",
+   "loc": {
+    "type": "expr",
+    "expr": "(m < 0) * 1.0",
+    "vars": {
+     "m": {
+      "type": "csv_agg",
+      "file": "data/lab/b4s/background.csv",
+      "agg": "max",
+      "col": "dQ_domega_same_grid",
+      "where": []
+     }
+    }
+   }
+  },
+  {
+   "id": "B4S-39b",
+   "entry": "B4S-39",
+   "desc": "all eight B2 local dQ/domega values at the nearest valid points are negative",
+   "loc": {
+    "type": "expr",
+    "expr": "((n == 8) and (m < 0)) * 1.0",
+    "vars": {
+     "n": {
+      "type": "regex",
+      "file": "data/lab/b4s/controls.txt",
+      "lines": [
+       30,
+       33
+      ],
+      "pattern": "dQ/domega_local=(-?[0-9.]+)",
+      "count": true
+     },
+     "m": {
+      "type": "regex",
+      "file": "data/lab/b4s/controls.txt",
+      "lines": [
+       30,
+       33
+      ],
+      "pattern": "dQ/domega_local=(-?[0-9.]+)",
+      "agg": "max"
+     }
+    }
+   }
+  },
+  {
+   "id": "B4S-40a",
+   "entry": "B4S-40",
+   "desc": "the energy form is positive at all four box settings of the omega=0.90 l=0 mode",
+   "loc": {
+    "type": "expr",
+    "expr": "(n == 4) * 1.0",
+    "vars": {
+     "n": {
+      "type": "csv_agg",
+      "file": "data/lab/b4s/r1_checks.txt",
+      "lines": [
+       24,
+       28
+      ],
+      "agg": "count",
+      "where": [
+       [
+        "energy_mu2_plus_xKx",
+        ">",
+        "0"
+       ],
+       [
+        "omega",
+        "==",
+        "0.900"
+       ],
+       [
+        "l",
+        "==",
+        "0"
+       ]
+      ]
+     }
+    }
+   }
+  }
+ ]
+}

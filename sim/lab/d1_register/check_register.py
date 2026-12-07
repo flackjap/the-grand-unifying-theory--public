@@ -52,6 +52,50 @@ Negative controls (each must make the script exit 1):
   --retag ENTRY KIND       change ENTRY's kind cell in memory (e.g. an
                            OPEN_QUESTION to NUMERICAL_OBSERVATION; R7 must catch it).
 
+  (r2) R10  Status rule. The register's 'D1 r2 status rule' block must hash to the value
+            recorded in review_mapping_r2.json, so the rule cannot change silently.
+  (r2) R11  Review-record mapping. The checker reads every committed review record under
+            docs/research/review-records/, the mapping file review_mapping_r2.json and the r1
+            baseline r1_status_baseline.json. Per artifact it checks: the task's records;
+            the cited revision (header/revision-log label, or the unique integrated record);
+            the accepting record (accept, integrated, same task, same revision); the
+            commit_sha/pr cross-check against the cited merge line; and the hash checks
+            that the artifact is unchanged since review, where any exist. Per entry it
+            derives the status allowed by rules (a)-(j) and fails if the register status
+            differs, whether above or below. Mapping quotes must be verbatim substrings of
+            the cited disposition statements, disposition values must match the record,
+            caveats must appear in the register's r2 mapping table, and every mapped entry
+            must have a row there that names the record, revision, commit prefix,
+            dispositions and quotes.
+  (r2) R12  Baseline. No r1 entry may be deleted or change kind, and RETRACTED stays
+            RETRACTED. Before/after counts per status and per artifact are printed.
+
+  r2 negative controls (each must exit 1):
+  --promote ENTRY STATUS       set ENTRY's status in memory (R11 must catch any status
+                               above the rule outcome)
+  --drop-record TASK           ignore all records of TASK in memory (promoted entries then
+                               have no supporting record)
+  --cited-revision FAMILY N    override the artifact's cited revision in memory (the
+                               accepting record's revision then differs)
+  --tamper-rule                change one word of the status-rule block in memory
+  --drop-caveat ENTRY          remove ENTRY's caveat text from the register mapping row in
+                               memory
+  --drop-unlabelled ENTRY      (r2 revision) remove ENTRY's row from the table of artifacts
+                               without a revision label, in memory
+  --inject-map ENTRY INDEX     (r2 revision) add a full 'supported' mapping of ENTRY to
+                               disposition INDEX in memory (used with a RETRACTED entry, or
+                               with a negative INDEX)
+  --brief                      do not print per-token 'ok' lines (used for control logs)
+
+  r2 revision (after the cross-provider review of r2; findings D1-R2-02, -05, -06):
+    - Entries of an artifact without a revision label (B1, B6c, J1R) must each have exactly one
+      row in the register section UNLAB_HEADING stating UNLABELLED_FMT, and their r2 mapping-table
+      rows must say UNLABELLED_SHORT (rule text 'Cited revision').
+    - Disposition indices must be non-negative integers; a RETRACTED entry may not carry
+      disposition mappings.
+    - New locator 'csv_pair_ratio' (ratio of one column between two rows of each group, then
+      min/max over groups), used for the B4S-17 translation-mode ratio.
+
 Usage (from repository root):
   python3 -I sim/lab/d1_register/check_register.py [--log FILE]
 """
@@ -73,8 +117,14 @@ STATUSES = {'UNREVIEWED', 'REVIEWED-SAME-PROVIDER', 'REVIEWED-CROSS-PROVIDER',
             'RETRACTED', 'UNREVIEWED · CONTESTED', 'REVIEWED-SAME-PROVIDER · CONTESTED',
             'REVIEWED-CROSS-PROVIDER · CONTESTED'}
 # coverage-table row label -> register ID prefix
-FAMILIES = {'B1': 'B1-', 'B2': 'B2-', 'C1a': 'C1A-', 'B6': 'B6-', 'B6c': 'B6C-', 'J1R': 'J1R-'}
-VALUE_MAP = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'value_map.json')
+FAMILIES = {'B1': 'B1-', 'B2': 'B2-', 'C1a': 'C1A-', 'B6': 'B6-', 'B6c': 'B6C-', 'J1R': 'J1R-',
+            'B4s': 'B4S-'}
+HERE = os.path.dirname(os.path.abspath(__file__))
+VALUE_MAP = os.path.join(HERE, 'value_map.json')
+VALUE_MAP_R2 = os.path.join(HERE, 'value_map_r2.json')        # r2: B4S entries
+MAPPING = os.path.join(HERE, 'review_mapping_r2.json')         # r2: review mapping
+BASELINE = os.path.join(HERE, 'r1_status_baseline.json')       # r2: r1 statuses
+RANK = {'UNREVIEWED': 0, 'REVIEWED-SAME-PROVIDER': 1, 'REVIEWED-CROSS-PROVIDER': 2}
 
 FILES_READ = {}
 
@@ -122,18 +172,18 @@ def parse_meta(text):
     return meta
 
 
-ID_RE = re.compile(r'\b((?:B1|B2|C1A|B6C|B6|J1R)-)(\d+)\b')
+ID_RE = re.compile(r'\b((?:B1|B2|C1A|B6C|B6|J1R|B4S)-)(\d+)\b')
 
 
 def expand_ids(cell):
     """Entry IDs named in a coverage-table cell; 'X-a … X-b' denotes a range."""
     cell = re.sub(r'`[^`]*`', ' ', cell)
     out = []
-    for m in re.finditer(r'\b((?:B1|B2|C1A|B6C|B6|J1R)-)(\d+)\s*(?:…|\.\.\.)\s*\1(\d+)\b', cell):
+    for m in re.finditer(r'\b((?:B1|B2|C1A|B6C|B6|J1R|B4S)-)(\d+)\s*(?:…|\.\.\.)\s*\1(\d+)\b', cell):
         lo, hi = int(m.group(2)), int(m.group(3))
         width = len(m.group(2))
         out += ['%s%0*d' % (m.group(1), width, k) for k in range(lo, hi + 1)]
-    cell = re.sub(r'\b((?:B1|B2|C1A|B6C|B6|J1R)-)(\d+)\s*(?:…|\.\.\.)\s*\1(\d+)\b', ' ', cell)
+    cell = re.sub(r'\b((?:B1|B2|C1A|B6C|B6|J1R|B4S)-)(\d+)\s*(?:…|\.\.\.)\s*\1(\d+)\b', ' ', cell)
     out += [m.group(1) + m.group(2) for m in ID_RE.finditer(cell)]
     return out
 
@@ -324,8 +374,10 @@ def token_value(tok):
 
 
 # ---------------------------------------------------------------- data access
-def load_csv(path):
+def load_csv(path, span=None):
     text = rd(path)
+    if span:  # r2: a CSV block embedded in a text file, lines span[0]..span[1] (1-based, inclusive)
+        text = '\n'.join(text.split('\n')[span[0] - 1:span[1]])
     lines = [l for l in text.split('\n') if l and not l.startswith('#')]
     return list(csv.DictReader(lines))
 
@@ -366,12 +418,12 @@ def row_expr(expr, row):
 def get_value(loc):
     t = loc['type']
     if t == 'csv':
-        rows = [r for r in load_csv(loc['file']) if all(cond_ok(r, c) for c in loc.get('where', []))]
+        rows = [r for r in load_csv(loc['file'], loc.get('lines')) if all(cond_ok(r, c) for c in loc.get('where', []))]
         if len(rows) != 1:
             raise ValueError('csv locator matched %d rows: %r' % (len(rows), loc))
         return float(rows[0][loc['col']])
     if t == 'csv_agg':
-        rows = [r for r in load_csv(loc['file']) if all(cond_ok(r, c) for c in loc.get('where', []))]
+        rows = [r for r in load_csv(loc['file'], loc.get('lines')) if all(cond_ok(r, c) for c in loc.get('where', []))]
         agg = loc['agg']
         if agg == 'count':
             return float(len(rows))
@@ -389,10 +441,11 @@ def get_value(loc):
             if len(vals) < 2:
                 raise ValueError('monotonicity needs >= 2 rows: %r' % loc)
             return 1.0 if all(b > a for a, b in zip(vals, vals[1:])) else 0.0
-        if agg == 'argmax':
+        if agg in ('argmax', 'argmin'):
             if not rows:
                 raise ValueError('empty aggregate: %r' % loc)
-            best = max(rows, key=lambda r: float(r[loc['col']]))
+            pick = max if agg == 'argmax' else min
+            best = pick(rows, key=lambda r: float(r[loc['col']]))
             return float(best[loc['key']])
         if 'col_expr' in loc:
             vals = [row_expr(loc['col_expr'], r) for r in rows]
@@ -402,6 +455,24 @@ def get_value(loc):
             raise ValueError('empty aggregate: %r' % loc)
         return {'min': min(vals), 'max': max(vals), 'maxabs': max(abs(v) for v in vals),
                 'minabs': min(abs(v) for v in vals), 'sum': sum(vals)}[agg]
+    if t == 'csv_pair_ratio':
+        # r2 revision: rows grouped by the `key` columns; within each group the ratio
+        # col(pivot == num) / col(pivot == den) is formed (each must match exactly one row);
+        # the aggregate (min/max) over all groups is returned. Every group must be complete.
+        rows = [r for r in load_csv(loc['file'], loc.get('lines')) if all(cond_ok(r, c) for c in loc.get('where', []))]
+        groups = {}
+        for r in rows:
+            groups.setdefault(tuple(r[k] for k in loc['key']), []).append(r)
+        ratios = []
+        for g, rs in sorted(groups.items()):
+            num = [r for r in rs if r[loc['pivot']] == loc['num']]
+            den = [r for r in rs if r[loc['pivot']] == loc['den']]
+            if len(num) != 1 or len(den) != 1:
+                raise ValueError('csv_pair_ratio group %r has %d/%d rows' % (g, len(num), len(den)))
+            ratios.append(float(num[0][loc['col']]) / float(den[0][loc['col']]))
+        if len(ratios) != loc.get('groups', len(ratios)) or not ratios:
+            raise ValueError('csv_pair_ratio: %d groups, expected %r' % (len(ratios), loc.get('groups')))
+        return {'min': min(ratios), 'max': max(ratios)}[loc['agg']]
     if t == 'regex':
         text = rd(loc['file'])
         if 'line' in loc:
@@ -654,6 +725,405 @@ def check(register_text, vmap, corrupt=None, inject=None, replace=None, retag=No
     return failures
 
 
+# ---------------------------------------------------------------- r2: review-record mapping (R10-R12)
+RULE_RE = re.compile(r'<!-- D1-R2-STATUS-RULE-BEGIN -->\n(.*?)<!-- D1-R2-STATUS-RULE-END -->', re.S)
+MAP_HEADING = '### Per-entry notes, r2: review mapping'
+# r2 revision (finding D1-R2-02): per-entry statement for artifacts without a revision label
+UNLAB_HEADING = '### Per-entry notes, r2: artifacts without a revision label'
+UNLABELLED_SHORT = 'artifact unlabelled'
+UNLABELLED_FMT = 'the artifact carries no revision label; cited revision r%s = the unique integrated record `%s`'
+OK_VALUES = ('supported', 'supported_with_caveats')
+
+
+def load_records(mapping, drop_task=None):
+    """{task_id: {relpath: record}} for every committed review record."""
+    base = os.path.join(ROOT, mapping['records_dir'])
+    out = {}
+    for task in sorted(os.listdir(base)):
+        d = os.path.join(base, task)
+        if not os.path.isdir(d):
+            continue
+        for fn in sorted(os.listdir(d)):
+            if not fn.endswith('.json'):
+                continue
+            rel = '%s/%s' % (task, fn)
+            rec = json.loads(rd('%s/%s' % (mapping['records_dir'], rel)))
+            if drop_task and rec.get('task_id') == drop_task:
+                continue
+            out.setdefault(rec.get('task_id'), {})[rel] = rec
+    return out
+
+
+def file_sha(path):
+    rd(path)
+    return FILES_READ[path]
+
+
+def unchanged_checks(fam, a, acc_text, log):
+    """Rule (h). Returns (problems, summary)."""
+    probs, done = [], []
+    for c in a.get('unchanged_checks', []):
+        t = c['type']
+        if t == 'sums_file':
+            n = 0
+            for line in rd(c['file']).split('\n'):
+                m = re.match(r'^([0-9a-f]{64})\s+(\S+)$', line.strip())
+                if not m:
+                    continue
+                n += 1
+                if file_sha(m.group(2)) != m.group(1):
+                    probs.append('%s: %s differs from %s' % (fam, m.group(2), c['file']))
+            if n == 0:
+                probs.append('%s: no hash lines in %s' % (fam, c['file']))
+            done.append('%d files vs %s' % (n, c['file']))
+        elif t == 'sha_block':
+            lo, hi = c['lines']
+            n = 0
+            for line in rd(c['file']).split('\n')[lo - 1:hi]:
+                m = re.match(r'^([0-9a-f]{64})\s+(\S+)$', line.strip())
+                if m:
+                    n += 1
+                    if file_sha(m.group(2)) != m.group(1):
+                        probs.append('%s: %s differs from %s:%d-%d' % (fam, m.group(2), c['file'], lo, hi))
+            if n == 0:
+                probs.append('%s: no hash lines in %s:%d-%d' % (fam, c['file'], lo, hi))
+            done.append('%d files vs %s:%d-%d' % (n, c['file'], lo, hi))
+        elif t == 'quoted_hash':
+            if c['sha256'] not in acc_text:
+                probs.append('%s: hash %s not quoted in the accepting record' % (fam, c['sha256'][:12]))
+            if file_sha(c['file']) != c['sha256']:
+                probs.append('%s: %s differs from the hash quoted in the record' % (fam, c['file']))
+            done.append('%s vs record-quoted hash' % c['file'])
+        elif t == 'head_lines_hash':
+            if c['sha256_prefix'] not in acc_text:
+                probs.append('%s: prefix %s not quoted in the accepting record' % (fam, c['sha256_prefix']))
+            lines = rd(c['file']).split('\n')[:c['lines']]
+            h = hashlib.sha256(('\n'.join(lines) + '\n').encode('utf-8')).hexdigest()
+            if not h.startswith(c['sha256_prefix']):
+                probs.append('%s: first %d lines of %s hash to %s, not %s' % (fam, c['lines'], c['file'], h[:8], c['sha256_prefix']))
+            done.append('first %d lines of %s vs record-quoted prefix' % (c['lines'], c['file']))
+        else:
+            probs.append('%s: unknown unchanged-check type %r' % (fam, t))
+    summary = ('verified (' + '; '.join(done) + '); artifact prose unverified') if done else 'unverified'
+    return probs, summary
+
+
+def artifact_states(mapping, records, cited_override, log):
+    """Per artifact: accepting-record validity (rules a, b, e, h). Returns (states, failures)."""
+    failures, states = [], {}
+    known = set(a['task_id'] for a in mapping['artifacts'].values()) | set(mapping.get('other_records', {}))
+    for task in records:
+        if task not in known:
+            failures.append('review records of task %s are not accounted for in the mapping file' % task)
+    for fam, a in mapping['artifacts'].items():
+        recs = records.get(a['task_id'], {})
+        st = {'ok': False, 'withheld': False, 'level': None, 'record': None, 'rev': None,
+              'commit': None, 'reason': '', 'unchanged': 'unverified'}
+        integrated = sorted(p for p, r in recs.items() if r.get('integrated_revision') is True)
+        lab = a.get('revision_label')
+        if fam in cited_override:
+            cited = cited_override[fam]
+            log('NEGATIVE CONTROL: cited revision of %s overridden to r%d' % (fam, cited))
+        elif lab:
+            line = rd(lab['file']).split('\n')[lab['line'] - 1]
+            if lab['text'] not in line:
+                failures.append('%s: revision label %r not found at %s:%d' % (fam, lab['text'], lab['file'], lab['line']))
+            cited = lab['value']
+        elif len(integrated) == 1:
+            cited = recs[integrated[0]].get('revision')
+        else:
+            cited = None
+            st['reason'] = 'no revision label and %d integrated records' % len(integrated)
+        acc = a.get('accepting_record')
+        r = recs.get(acc)
+        why = []
+        if r is None:
+            why.append('accepting record %s absent' % acc)
+        else:
+            if r.get('task_id') != a['task_id']:
+                why.append('record task %s differs' % r.get('task_id'))
+            if r.get('verdict') != 'accept':
+                why.append('verdict %s' % r.get('verdict'))
+            if r.get('integrated_revision') is not True:
+                why.append('not the integrated revision')
+            if cited is None or r.get('revision') != cited:
+                why.append('record revision r%s differs from cited revision r%s' % (r.get('revision'), cited))
+            if r.get('independence') not in ('cross-provider', 'same-provider'):
+                why.append('independence %r' % r.get('independence'))
+            mr = a.get('merge_record')
+            if mr:
+                line = rd(mr['file']).split('\n')[mr['line'] - 1]
+                m = re.search(r'pull/(\d+) @ ([0-9a-f]{7,40})', line)
+                if not m:
+                    why.append('no "PR @ sha" in merge line %s:%d' % (mr['file'], mr['line']))
+                else:
+                    if not str(r.get('pr') or '').endswith('/pull/' + m.group(1)):
+                        why.append('PR #%s in merge line differs from record pr %s' % (m.group(1), r.get('pr')))
+                    if not str(r.get('commit_sha') or '').startswith(m.group(2)):
+                        why.append('merge-line SHA %s differs from record commit_sha' % m.group(2))
+                    st['merge'] = 'PR #%s @ %s matches record (%s:%d)' % (m.group(1), m.group(2), mr['file'], mr['line'])
+            else:
+                st['merge'] = 'no merge line in the repository'
+            acc_text = rd('%s/%s' % (mapping['records_dir'], acc))
+            probs, st['unchanged'] = unchanged_checks(fam, a, acc_text, log)
+            why += probs
+            st['withheld'] = r.get('review') is None
+            st['record'], st['rev'], st['commit'] = acc, r.get('revision'), r.get('commit_sha')
+            st['level'] = 'REVIEWED-CROSS-PROVIDER' if r.get('independence') == 'cross-provider' else 'REVIEWED-SAME-PROVIDER'
+        st['cited'], st['unlabelled'] = cited, (not lab and fam not in cited_override)
+        if why:
+            st['reason'] = '; '.join(why)
+        else:
+            st['ok'] = True
+        states[fam] = st
+        log('artifact %-4s task %s cited r%s | accepting %s | %s%s | merge: %s | unchanged since review: %s'
+            % (fam, a['task_id'], cited, acc, ('OK ' + st['level']) if st['ok'] else 'NOT VALID (' + st['reason'] + ')',
+               ' | review text WITHHELD' if st['withheld'] else '', st.get('merge', '-'), st['unchanged']))
+    return states, failures
+
+
+def family_of(eid, mapping):
+    for fam, a in mapping['artifacts'].items():
+        if eid.startswith(a['prefix']):
+            return fam
+    return None
+
+
+def derive(eid, base, st, e):
+    """Status allowed by rules (a)-(j), given the r1 status `base`."""
+    if base == 'RETRACTED':
+        return 'RETRACTED', 'rule (f)'
+    if st is None or not st['ok']:
+        return base, 'no valid accepting record'
+    if st['withheld']:
+        return base, 'rule (e): review text withheld'
+    if e is None:
+        return base, 'unmapped'
+    vals = [m[1] for m in e['maps']]
+    if 'unsupported' in vals:
+        return 'UNREVIEWED · CONTESTED', 'rule (d): unsupported disposition'
+    if not vals or e['coverage'] != 'full':
+        return base, 'rule (d): coverage %s' % e['coverage']
+    if any(v not in OK_VALUES for v in vals):
+        return base, 'rule (d): %s' % ','.join(v for v in vals if v not in OK_VALUES)
+    if 'CONTESTED' in base and not e.get('adjudicates'):
+        return st['level'] + ' · CONTESTED', 'rule (g): contest not adjudicated'
+    return st['level'], 'rules (a)-(c)' + (' and (g)' if 'CONTESTED' in base else '')
+
+
+def map_table_rows(text):
+    """r2 mapping table rows {ID: cells} after MAP_HEADING, up to the next heading."""
+    i = text.find(MAP_HEADING)
+    rows = {}
+    if i < 0:
+        return None
+    for line in text[i + len(MAP_HEADING):].split('\n'):
+        if line.startswith('#'):
+            break
+        if not line.startswith('| '):
+            continue
+        cells = [c.strip() for c in split_row(line)]
+        if len(cells) == 5 and re.match(r'^[A-Z0-9]+-\d+$', cells[0]):
+            rows.setdefault(cells[0], []).append(cells)
+    return rows
+
+
+def unlabelled_rows(text):
+    """r2 revision: rows {ID: [note, ...]} of the two-column table after UNLAB_HEADING, up to the next heading."""
+    i = text.find(UNLAB_HEADING)
+    if i < 0:
+        return None
+    rows = {}
+    for line in text[i + len(UNLAB_HEADING):].split('\n'):
+        if line.startswith('#'):
+            break
+        if not line.startswith('| '):
+            continue
+        cells = [c.strip() for c in split_row(line)]
+        if len(cells) == 2 and re.match(r'^[A-Z0-9]+-\d+$', cells[0]):
+            rows.setdefault(cells[0], []).append(cells[1])
+    return rows
+
+
+def check_reviews(text, mapping, baseline, records, cited_override, log):
+    failures = []
+    # R10: status rule hash
+    m = RULE_RE.search(text)
+    if not m:
+        failures.append('status-rule block not found in the register')
+    else:
+        h = hashlib.sha256(m.group(1).encode('utf-8')).hexdigest()
+        if h != mapping['status_rule_sha256']:
+            failures.append('status-rule block hash %s differs from the recorded %s (rule changed without a recorded amendment)'
+                            % (h[:16], mapping['status_rule_sha256'][:16]))
+        else:
+            log('status rule: hash %s matches the value recorded before any r2 status change' % h[:16])
+    meta = parse_meta(text)
+    base_entries = baseline['entries']
+    # R12: baseline integrity
+    for i, (kind, status) in base_entries.items():
+        if i not in meta:
+            failures.append('r1 entry %s is missing from the register (deletion)' % i)
+            continue
+        if meta[i][0] != kind:
+            failures.append('%s: kind changed from r1 %s to %s' % (i, kind, meta[i][0]))
+        if status == 'RETRACTED' and meta[i][2] != 'RETRACTED':
+            failures.append('%s: RETRACTED in r1 but now %s (rule f)' % (i, meta[i][2]))
+    states, f2 = artifact_states(mapping, records, cited_override, log)
+    failures += f2
+    emap = mapping['entries']
+    # validate mapping entries against the records
+    for eid, e in emap.items():
+        if eid not in meta:
+            failures.append('mapping names absent entry %s' % eid)
+            continue
+        fam = family_of(eid, mapping)
+        st = states.get(fam)
+        rec = None
+        if st and st['record']:
+            rec = records.get(mapping['artifacts'][fam]['task_id'], {}).get(st['record'])
+        disps = ((rec or {}).get('review') or {}).get('claim_dispositions') or []
+        if e['maps'] and not disps:
+            failures.append('%s: mapped to dispositions, but the accepting record has none available' % eid)
+        for idx, val, quote in e['maps']:
+            if not isinstance(idx, int) or idx < 0:   # r2 revision (finding D1-R2-06): no negative indexing
+                failures.append('%s: disposition index %r is not a non-negative integer' % (eid, idx))
+                continue
+            if idx >= len(disps):
+                if disps:
+                    failures.append('%s: disposition [%d] does not exist' % (eid, idx))
+                continue
+            if disps[idx]['disposition'] != val:
+                failures.append('%s: disposition [%d] is %r in the record, mapping says %r' % (eid, idx, disps[idx]['disposition'], val))
+            if quote not in disps[idx]['statement']:
+                failures.append('%s: quote not found in the statement of disposition [%d]: %r' % (eid, idx, quote[:60]))
+        if e.get('adjudicates') and not any(e['adjudicates'] in disps[i]['statement'] for i, _, _ in e['maps'] if isinstance(i, int) and 0 <= i < len(disps)):
+            failures.append('%s: adjudication quote not found in a mapped disposition statement' % eid)
+        if e['coverage'] == 'full' and any(v == 'supported_with_caveats' for _, v, _ in e['maps']) and not e.get('caveat'):
+            failures.append('%s: supported_with_caveats mapping without a carried caveat (rule c)' % eid)
+    # derive statuses (rule i: equality)
+    rows = map_table_rows(text)
+    if rows is None:
+        failures.append('register lacks the section %r' % MAP_HEADING)
+        rows = {}
+    derived = {}
+    for eid, (kind, scope, status) in meta.items():
+        base = base_entries.get(eid, [kind, None])[1]
+        if base is None:   # new in r2: starts UNREVIEWED unless withdrawn
+            base = 'RETRACTED' if status == 'RETRACTED' else 'UNREVIEWED'
+        fam = family_of(eid, mapping)
+        want, why = derive(eid, base, states.get(fam), emap.get(eid))
+        derived[eid] = (base, want, why)
+        if status != want:
+            rel = 'EXCEEDS' if (RANK.get(status.split(' · ')[0], 0) > RANK.get(want.split(' · ')[0], 0)
+                                or ('CONTESTED' in want and 'CONTESTED' not in status)) else 'differs from'
+            failures.append('%s: status %r %s the rule outcome %r (%s)' % (eid, status, rel, want, why))
+        # r2 revision (finding D1-R2-06): a withdrawn entry (r1 or new) may not carry disposition mappings,
+        # so that marking a new entry RETRACTED cannot hide a mapped claim (rule f)
+        if (status == 'RETRACTED' or base == 'RETRACTED') and emap.get(eid, {}).get('maps'):
+            failures.append('%s: RETRACTED entry has disposition mappings in the mapping file (rule f)' % eid)
+    # register mapping table must carry every mapping (record path, revision, commit prefix, dispositions, quotes)
+    for eid, e in emap.items():
+        if eid not in meta:
+            continue
+        fam = family_of(eid, mapping)
+        st = states.get(fam) or {}
+        r = rows.get(eid)
+        if not r:
+            failures.append('%s: no row in the register r2 mapping table' % eid)
+            continue
+        if len(r) > 1:
+            failures.append('%s: %d rows in the register r2 mapping table' % (eid, len(r)))
+        cells = r[0]
+        base, want, _ = derived[eid]
+        trans = '%s → %s' % ('—' if eid not in base_entries else base, meta[eid][2])
+        if cells[1] != trans:
+            failures.append('%s: mapping-table status cell %r, expected %r' % (eid, cells[1], trans))
+        a = mapping['artifacts'][fam]
+        for need in (a['accepting_record'], 'r%s' % st.get('rev'), (st.get('commit') or '????????')[:7]):
+            if need not in cells[2]:
+                failures.append('%s: mapping-table record cell lacks %r' % (eid, need))
+        if st.get('unlabelled') and UNLABELLED_SHORT not in cells[2]:   # r2 revision (finding D1-R2-02)
+            failures.append('%s: mapping-table record cell lacks %r (artifact has no revision label)' % (eid, UNLABELLED_SHORT))
+        for idx, val, quote in e['maps']:
+            if '[%d] %s' % (idx, val) not in cells[3] or quote not in cells[3]:
+                failures.append('%s: mapping-table disposition cell lacks "[%d] %s" or its quote' % (eid, idx, val))
+        if not cells[4].startswith(e['coverage']):
+            failures.append('%s: mapping-table coverage cell does not start with %r' % (eid, e['coverage']))
+        if e.get('caveat') and e['caveat'] not in cells[4]:
+            failures.append('%s: caveat not carried into the register mapping row (rule c)' % eid)
+    for eid in rows:
+        if eid not in emap:
+            failures.append('%s: row in the register r2 mapping table but not in the mapping file' % eid)
+    # r2 revision (finding D1-R2-02): rule text 'Cited revision' requires each entry of an artifact without a
+    # revision label to state that the artifact carries no label. One row per entry in UNLAB_HEADING.
+    urows = unlabelled_rows(text)
+    if urows is None:
+        failures.append('register lacks the section %r' % UNLAB_HEADING)
+        urows = {}
+    n_unlab = 0
+    for eid in meta:
+        fam = family_of(eid, mapping)
+        st = states.get(fam) or {}
+        r = urows.get(eid, [])
+        if st.get('unlabelled'):
+            n_unlab += 1
+            need = UNLABELLED_FMT % (st.get('cited'), mapping['artifacts'][fam]['accepting_record'])
+            if len(r) != 1:
+                failures.append('%s: %d rows in %r, expected 1 (artifact has no revision label)' % (eid, len(r), UNLAB_HEADING))
+            elif need not in r[0]:
+                failures.append('%s: unlabelled-artifact row lacks %r' % (eid, need))
+        elif r:
+            failures.append('%s: row in %r, but its artifact has a revision label' % (eid, UNLAB_HEADING))
+    for eid in urows:
+        if eid not in meta:
+            failures.append('%s: row in %r names an absent entry' % (eid, UNLAB_HEADING))
+    log('unlabelled-artifact statements: %d entries checked' % n_unlab)
+    # per-record disposition -> entries summary
+    for fam, st in states.items():
+        if not st['record']:
+            continue
+        rec = records.get(mapping['artifacts'][fam]['task_id'], {}).get(st['record'])
+        disps = ((rec or {}).get('review') or {}).get('claim_dispositions') or []
+        parts = []
+        for i, d in enumerate(disps):
+            full = [k for k, e in emap.items() if e['coverage'] == 'full' and any(x[0] == i for x in e['maps']) and family_of(k, mapping) == fam]
+            part = [k for k, e in emap.items() if e['coverage'] != 'full' and any(x[0] == i for x in e['maps']) and family_of(k, mapping) == fam]
+            parts.append('[%d] %s -> %s%s' % (i, d['disposition'], ','.join(full) or 'no full mapping',
+                                               (' (partial: %s)' % ','.join(part)) if part else ''))
+        if parts:
+            log('dispositions %s: %s' % (st['record'], ' | '.join(parts)))
+    # before / after counts
+    order = ['UNREVIEWED', 'UNREVIEWED · CONTESTED', 'REVIEWED-SAME-PROVIDER', 'REVIEWED-SAME-PROVIDER · CONTESTED',
+             'REVIEWED-CROSS-PROVIDER', 'REVIEWED-CROSS-PROVIDER · CONTESTED', 'RETRACTED']
+    def counts(pairs):
+        c = {}
+        for eid, s in pairs:
+            fam = family_of(eid, mapping) or '?'
+            c.setdefault(fam, {}).setdefault(s, 0)
+            c[fam][s] += 1
+            c.setdefault('ALL', {}).setdefault(s, 0)
+            c['ALL'][s] += 1
+        return c
+    before = counts((i, s) for i, (k, s) in base_entries.items())
+    after = counts((i, v[2]) for i, v in meta.items())
+    log('STATUS COUNTS before (r1 baseline, %d entries) -> after (this register, %d entries)' % (len(base_entries), len(meta)))
+    log('| Artifact | ' + ' | '.join(order) + ' | total |')
+    for fam in list(mapping['artifacts']) + ['ALL']:
+        b, a_ = before.get(fam, {}), after.get(fam, {})
+        line = ('| %s | ' % fam + ' | '.join('%d → %d' % (b.get(s, 0), a_.get(s, 0)) for s in order)
+                + ' | %d → %d |' % (sum(b.values()), sum(a_.values())))
+        log(line)
+        # r2 revision: the counts table quoted in the register header must equal the checker's output
+        if '\n' + line + '\n' not in text:
+            failures.append('register header does not quote the current counts line %r' % line)
+    changed = sorted(eid for eid, (b, w, _) in derived.items() if eid in base_entries and meta[eid][2] != base_entries[eid][1])
+    log('status changes vs r1: %d (%s)' % (len(changed), ', '.join(changed)))
+    if 'The %d r1 entries whose status changed are' % len(changed) not in text:
+        failures.append('register header does not state the current number of status changes (%d)' % len(changed))
+    return failures
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('--corrupt', help='ENTRY:TOKEN negative control')
@@ -663,18 +1133,86 @@ def main():
     ap.add_argument('--retag', nargs=2, metavar=('ENTRY', 'KIND'),
                     help='negative control: change the kind cell of ENTRY in memory')
     ap.add_argument('--log', help='write the full log to this file as well')
+    ap.add_argument('--promote', nargs=2, metavar=('ENTRY', 'STATUS'),
+                    help='r2 negative control: set ENTRY status in memory')
+    ap.add_argument('--drop-record', metavar='TASK', help='r2 negative control: ignore the records of TASK')
+    ap.add_argument('--cited-revision', nargs=2, metavar=('FAMILY', 'N'),
+                    help='r2 negative control: override the cited revision of FAMILY')
+    ap.add_argument('--tamper-rule', action='store_true', help='r2 negative control: alter the status-rule block')
+    ap.add_argument('--drop-caveat', metavar='ENTRY', help='r2 negative control: drop ENTRY caveat from its mapping row')
+    ap.add_argument('--drop-unlabelled', metavar='ENTRY',
+                    help='r2 negative control: remove ENTRY row from the unlabelled-artifact table in memory')
+    ap.add_argument('--inject-map', nargs=2, metavar=('ENTRY', 'INDEX'),
+                    help='r2 negative control: add a full "supported" mapping of ENTRY to disposition INDEX in memory')
+    ap.add_argument('--brief', action='store_true', help="do not print per-token 'ok' lines")
     args = ap.parse_args()
     out = []
 
     def log(msg):
+        if args.brief and msg.startswith('  ok  '):
+            return
         out.append(msg)
         print(msg)
 
     reg_text = rd(os.path.relpath(REGISTER, ROOT))
     with open(VALUE_MAP, encoding='utf-8') as fh:
         vmap = json.load(fh)
-    failures = check(reg_text, vmap, corrupt=args.corrupt, inject=args.inject,
-                     replace=args.replace, retag=args.retag, log=log)
+    with open(VALUE_MAP_R2, encoding='utf-8') as fh:   # r2: specs for the B4S entries
+        vmap2 = json.load(fh)
+    vmap['entries'] += vmap2['entries']
+    vmap['assertions'] += vmap2['assertions']
+    with open(MAPPING, encoding='utf-8') as fh:
+        mapping = json.load(fh)
+    with open(BASELINE, encoding='utf-8') as fh:
+        baseline = json.load(fh)
+    pre = []
+    if args.promote:
+        pe, ps = args.promote
+        lines = reg_text.split('\n')
+        hit = False
+        for i, l in enumerate(lines):
+            if l.startswith('| %s |' % pe):
+                cells = split_row(l)
+                if len(cells) == 7:
+                    old = cells[5].strip()
+                    cells[5] = ' %s ' % ps
+                    lines[i] = '|' + '|'.join(cells) + '|'
+                    log('NEGATIVE CONTROL: %s status %s -> %s (only R11 can catch it)' % (pe, old, ps))
+                    hit = True
+        if not hit:
+            pre.append('promote target %s not found' % pe)
+        reg_text = '\n'.join(lines)
+    if args.tamper_rule:
+        reg_text = reg_text.replace('are never promoted and stay', 'are rarely promoted and stay', 1)
+        log('NEGATIVE CONTROL: status-rule text altered in memory (only R10 can catch it)')
+    if args.drop_caveat:
+        cav = mapping['entries'].get(args.drop_caveat, {}).get('caveat')
+        if not cav:
+            pre.append('drop-caveat target %s has no caveat' % args.drop_caveat)
+        else:
+            reg_text = '\n'.join(l.replace(cav, 'caveat omitted') if l.startswith('| %s |' % args.drop_caveat) else l
+                                 for l in reg_text.split('\n'))
+            log('NEGATIVE CONTROL: caveat of %s removed from its register mapping row (only R11 can catch it)' % args.drop_caveat)
+    if args.drop_unlabelled:
+        lines = reg_text.split('\n')
+        keep = [l for l in lines if not (l.startswith('| %s |' % args.drop_unlabelled) and len(split_row(l)) == 2)]
+        if len(keep) == len(lines):
+            pre.append('drop-unlabelled target %s not found' % args.drop_unlabelled)
+        reg_text = '\n'.join(keep)
+        log('NEGATIVE CONTROL: unlabelled-artifact row of %s removed in memory (only R11 can catch it)' % args.drop_unlabelled)
+    if args.inject_map:
+        ie, ii = args.inject_map[0], int(args.inject_map[1])
+        mapping['entries'][ie] = {'maps': [[ii, 'supported', '']], 'coverage': 'full', 'why': 'negative control'}
+        log('NEGATIVE CONTROL: %s mapped in memory to disposition [%d] with full coverage (only R11 can catch it)' % (ie, ii))
+    if args.drop_record:
+        log('NEGATIVE CONTROL: records of task %s ignored (only R11 can catch it)' % args.drop_record)
+    cited_override = {}
+    if args.cited_revision:
+        cited_override[args.cited_revision[0]] = int(args.cited_revision[1])
+    failures = pre + check(reg_text, vmap, corrupt=args.corrupt, inject=args.inject,
+                           replace=args.replace, retag=args.retag, log=log)
+    records = load_records(mapping, drop_task=args.drop_record)
+    failures += check_reviews(reg_text, mapping, baseline, records, cited_override, log)
     log('files read (SHA-256):')
     for p in sorted(FILES_READ):
         log('  %s  %s' % (FILES_READ[p], p))

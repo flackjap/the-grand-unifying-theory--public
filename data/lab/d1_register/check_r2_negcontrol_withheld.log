@@ -1,0 +1,133 @@
+NEGATIVE CONTROL: B1-01 status UNREVIEWED -> REVIEWED-CROSS-PROVIDER (only R11 can catch it)
+entries=196 numeric_tokens=431 data_checks=261 bound_checks=9 quote_checks=140 declared_consts=4 assertions=36 reference_keys=4
+kinds: CONDITIONAL_CONSTRUCTION=6, DERIVATION=55, ESTABLISHED=1, HYPOTHESIS=8, MODEL_ASSUMPTION=7, NUMERICAL_OBSERVATION=71, OPEN_QUESTION=48
+statuses: RETRACTED=23, REVIEWED-CROSS-PROVIDER=28, REVIEWED-SAME-PROVIDER=16, UNREVIEWED=127, UNREVIEWED · CONTESTED=2
+status rule: hash 2bf92c72b003ecd1 matches the value recorded before any r2 status change
+artifact B1   task t1129-875b0f cited r0 | accepting t1129-875b0f/r0-claude-inv32.json | OK REVIEWED-CROSS-PROVIDER | review text WITHHELD | merge: PR #40 @ 232ea2f56cb6 matches record (docs/research/daily-reports/2026-12-02-lab-20261202-0859-5fff.md:191) | unchanged since review: unverified
+artifact B2   task t1129-d71986 cited r3 | accepting t1129-d71986/r3-codex-inv52.json | OK REVIEWED-CROSS-PROVIDER | merge: PR #42 @ b74709368027 matches record (docs/research/daily-reports/2026-12-02-lab-20261202-0859-5fff.md:195) | unchanged since review: unverified
+artifact C1a  task t1129-f80d09 cited r2 | accepting t1129-f80d09/r2-antigravity-inv62.json | OK REVIEWED-CROSS-PROVIDER | merge: PR #43 @ 4c63a3920c15 matches record (docs/research/daily-reports/2026-12-02-lab-20261202-0859-5fff.md:197) | unchanged since review: verified (16 files vs data/lab/c1_virial/SHA256SUMS.txt; data/lab/c1_virial/trace_deformed.csv vs record-quoted hash); artifact prose unverified
+artifact B6   task t1129-cd4330 cited r1 | accepting t1129-cd4330/r1-claude-inv28.json | OK REVIEWED-SAME-PROVIDER | merge: PR #21 @ 01e9e4f933a6 matches record (docs/research/daily-reports/2026-11-29-lab-20261129-1654-44c7.md:134) | unchanged since review: verified (8 files vs research/track-b/B6-derived-vs-assumed/NUMERICAL_CHECKS.md:17-24); artifact prose unverified
+artifact B6c  task t1130-15b529 cited r0 | accepting t1130-15b529/r0-claude-inv48.json | OK REVIEWED-SAME-PROVIDER | merge: PR #44 @ 81777a035784 matches record (docs/research/daily-reports/2026-12-02-lab-20261202-0859-5fff.md:201) | unchanged since review: verified (10 files vs data/lab/b6c/raw/hashes.txt; first 117 lines of research/track-b/B6c-two-body-force-convergence/PLAN.md vs record-quoted prefix); artifact prose unverified
+artifact J1R  task t1129-e273f6 cited r0 | accepting t1129-e273f6/r0-claude-inv39.json | OK REVIEWED-CROSS-PROVIDER | merge: PR #41 @ 5be6a2a588f3 matches record (docs/research/daily-reports/2026-12-02-lab-20261202-0859-5fff.md:193) | unchanged since review: unverified
+artifact B4s  task t1203-57304c cited r3 | accepting t1203-57304c/r3-antigravity-inv95.json | OK REVIEWED-CROSS-PROVIDER | merge: PR #50 @ 1689e2c71a52 matches record (docs/research/daily-reports/2026-12-04-lab-20261204-1121-e5b8.md:73) | unchanged since review: unverified
+unlabelled-artifact statements: 56 entries checked
+dispositions t1129-d71986/r3-codex-inv52.json: [0] supported -> B2-43 | [1] supported -> B2-15,B2-43 | [2] supported -> B2-15 | [3] supported_with_caveats -> B2-16 (partial: B2-25) | [4] supported_with_caveats -> no full mapping (partial: B2-19) | [5] supported -> no full mapping (partial: B2-02,B2-04,B2-18) | [6] supported -> B2-17 (partial: B2-18,B2-08,B2-42) | [7] not_checked -> no full mapping
+dispositions t1129-f80d09/r2-antigravity-inv62.json: [0] supported -> C1A-02 | [1] supported -> C1A-13,C1A-24 (partial: C1A-12) | [2] supported -> no full mapping | [3] supported -> C1A-04 (partial: C1A-03) | [4] supported -> C1A-01,C1A-02 (partial: C1A-14,C1A-15) | [5] supported -> no full mapping | [6] supported -> C1A-02 | [7] supported -> C1A-19,C1A-21,C1A-23,C1A-24 (partial: C1A-20)
+dispositions t1129-cd4330/r1-claude-inv28.json: [0] supported -> B6-02 (partial: B6-01) | [1] supported -> B6-06 | [2] supported_with_caveats -> B6-05 | [3] supported_with_caveats -> B6-05 | [4] supported_with_caveats -> B6-05 | [5] supported -> B6-03 | [6] supported -> no full mapping (partial: B6-01) | [7] supported -> no full mapping (partial: B6-07,B6-22) | [8] supported -> no full mapping (partial: B6-04) | [9] supported -> B6-09 | [10] supported -> B6-08 | [11] supported -> no full mapping | [12] not_checked -> no full mapping | [13] supported_with_caveats -> no full mapping (partial: B6-21)
+dispositions t1130-15b529/r0-claude-inv48.json: [0] supported -> B6C-01 | [1] supported -> B6C-14 | [2] supported_with_caveats -> no full mapping | [3] supported_with_caveats -> B6C-02 | [4] supported -> no full mapping (partial: B6C-03) | [5] supported -> B6C-12 (partial: B6C-04) | [6] supported -> no full mapping | [7] supported_with_caveats -> B6C-09 | [8] supported_with_caveats -> B6C-08 | [9] supported -> no full mapping (partial: B6C-10) | [10] supported -> no full mapping | [11] supported_with_caveats -> no full mapping | [12] supported_with_caveats -> B6C-11 | [13] supported -> B6C-13 | [14] supported -> B6C-13 | [15] supported -> B6C-05 | [16] supported -> no full mapping (partial: B6C-06) | [17] supported_with_caveats -> B6C-07 | [18] supported -> no full mapping | [19] supported -> no full mapping | [20] supported_with_caveats -> B6C-12
+dispositions t1129-e273f6/r0-claude-inv39.json: [0] supported -> J1R-03 | [1] supported -> no full mapping (partial: J1R-04,J1R-06,J1R-01) | [2] supported -> J1R-09 (partial: J1R-01,J1R-15) | [3] supported -> no full mapping (partial: J1R-16) | [4] supported -> no full mapping (partial: J1R-11) | [5] supported -> no full mapping | [6] supported -> J1R-09 | [7] unsupported -> J1R-12 | [8] supported_with_caveats -> J1R-14 | [9] supported -> no full mapping
+dispositions t1203-57304c/r3-antigravity-inv95.json: [0] supported -> B4S-01,B4S-02,B4S-03 | [1] supported -> B4S-06 | [2] supported -> B4S-07 | [3] supported -> B4S-08 | [4] supported -> B4S-24 | [5] supported -> B4S-09 | [6] supported -> B4S-10 | [7] supported -> B4S-11 | [8] supported -> B4S-12 | [9] supported -> B4S-13
+STATUS COUNTS before (r1 baseline, 155 entries) -> after (this register, 196 entries)
+| Artifact | UNREVIEWED | UNREVIEWED · CONTESTED | REVIEWED-SAME-PROVIDER | REVIEWED-SAME-PROVIDER · CONTESTED | REVIEWED-CROSS-PROVIDER | REVIEWED-CROSS-PROVIDER · CONTESTED | RETRACTED | total |
+| B1 | 19 → 18 | 0 → 0 | 0 → 0 | 0 → 0 | 0 → 1 | 0 → 0 | 0 → 0 | 19 → 19 |
+| B2 | 33 → 29 | 0 → 0 | 0 → 0 | 0 → 0 | 0 → 4 | 0 → 0 | 10 → 10 | 43 → 43 |
+| C1a | 24 → 17 | 2 → 1 | 0 → 0 | 0 → 0 | 0 → 8 | 0 → 0 | 7 → 7 | 33 → 33 |
+| B6 | 21 → 15 | 0 → 0 | 0 → 6 | 0 → 0 | 0 → 0 | 0 → 0 | 2 → 2 | 23 → 23 |
+| B6c | 19 → 9 | 0 → 0 | 0 → 10 | 0 → 0 | 0 → 0 | 0 → 0 | 0 → 0 | 19 → 19 |
+| J1R | 17 → 14 | 1 → 1 | 0 → 0 | 0 → 0 | 0 → 3 | 0 → 0 | 0 → 0 | 18 → 18 |
+| B4s | 0 → 25 | 0 → 0 | 0 → 0 | 0 → 0 | 0 → 12 | 0 → 0 | 0 → 4 | 0 → 41 |
+| ALL | 133 → 127 | 3 → 2 | 0 → 16 | 0 → 0 | 0 → 28 | 0 → 0 | 19 → 23 | 155 → 196 |
+status changes vs r1: 32 (B1-01, B2-15, B2-16, B2-17, B2-43, B6-02, B6-03, B6-05, B6-06, B6-08, B6-09, B6C-01, B6C-02, B6C-05, B6C-07, B6C-08, B6C-09, B6C-11, B6C-12, B6C-13, B6C-14, C1A-01, C1A-02, C1A-04, C1A-13, C1A-19, C1A-21, C1A-23, C1A-24, J1R-03, J1R-09, J1R-14)
+files read (SHA-256):
+  057f201e4b072150b687ccc925a7a9e6d9b72d5fb5df4e642b72be6dde754e90  benchmarks/j1/reviews/codex-on-antigravity.md
+  7fe98d99fd48273d63b06405fd0b02f4917b8b1174d5dce8af64878ffb504860  benchmarks/j1/reviews/replication/codex-on-antigravity/audit.log
+  f08bafa782b6b977116c483b2a9c8a976d9f16cf42564df418fed7bb0a20c73c  benchmarks/j1/reviews/replication/codex-on-antigravity/rational.log
+  c670ed6509b51519627d9e0ec9c81841bc3c33f9822e7af3e0de7d1d1f885cb6  benchmarks/j1/reviews/replication/codex-on-antigravity/replay.log
+  aecef93c1bd3fa869af7e8e2acee411442322c4edb78b7e233de8a22af87c1cb  benchmarks/j1/reviews/replication/codex-on-antigravity/stage0-retry.log
+  ce5448bf19eee623f61d12201e6b214a1923c69a669a193fa8e197bd48987717  benchmarks/j1/reviews/replication/codex-on-antigravity/stage0.log
+  ca4fd31d6932d1731c4604cb3f53e86bc0ecc0a57e5d2c710caea56459a2f4f4  data/lab/b1/comparison.csv
+  de42c25286ee5c7f6bf48944bac9a69faaf0361d26f61f2fdc98dfa8636b68ec  data/lab/b1/original.txt
+  17ece87af7ece5f69233365ba1663e0c4c8ee90382df35ae6303be7a5e7631e0  data/lab/b1/summary.csv
+  492a4d8f272c5eae5e1adfa7aba62c47753a69d724bfa06ec80b3b38aa0b0faf  data/lab/b1/timeseries.csv
+  9dcc4c071516be82c55a72cffc21074374f82478afbf828e516a0b1b7ab9046c  data/lab/b2_convergence.csv
+  3b9cb22289371ab59ff45a45628b907527c43bf000dcf0b03d497db7ffbb1ded  data/lab/b2_lowp.csv
+  b05d1b0b4bc61e23d4deb3e7a96fb30be41dfc95cb376fd6b5dc97ddf49368b6  data/lab/b2_mfls_branch.csv
+  3b07df9b893206860767a193b2e0a87937deb037a5710e6fbb95dc6107dcc1ac  data/lab/b2_prec.csv
+  842f0c2225d392e8b6bcd7a16f930668967615a5087dc4968ffbb973b16580b7  data/lab/b2_refine.csv
+  2442bd04cd1fa03f40c3fb0c8bba108c535ae7023c8f69e4325d09d30b4e545b  data/lab/b2_sn_limit.txt
+  ab30e1067ccf6bf63dd24b6b9d15b957ceecc8f3e44ff9f3e280416fe2d66180  data/lab/b2_subnormal.csv
+  feb9e3a7586017b85c17c209c8f965494caeb795fe9b4e9c1a47449c455866b8  data/lab/b2_summary.txt
+  f2855f5c60259a03370739983d5ad2068915b18c7515796c60e2d9757285bea3  data/lab/b4s/background.csv
+  271f0b778098b440044d353f4866445fd6dbf2a6f9264d34e0b17b5d2dc2ac76  data/lab/b4s/c4_timeseries_w0474_l0_seed1.csv
+  f95df3d34f7b4c563b50396b8dee0a7761813a60461a6dd75ed0b4f512685b50  data/lab/b4s/controls.txt
+  e8e4149a73717ce7bf1a648a7bf7bed5b51bdbf96997ce7176b284f94b578acf  data/lab/b4s/r1_checks.txt
+  90ee5ffa37f4442214b67b237be57da4ae4758b88b8aa92ba929a3f9630e0e62  data/lab/b4s/r2_checks.txt
+  aedfbb3c17eec876145ff2ff8a0ffa1d6274a336aabbc9f93d5720a6a6f5e73c  data/lab/b4s/spectrum_summary.csv
+  617b6cacc06cc28a58f4c5a0dd97d9d682969b79eca7908448f195f06db2966f  data/lab/b4s/spectrum_supplementary_h005.csv
+  7fdf3be8f11073aded83c94cdd0f7edbf69a0b1e9a576aee7e1c9195c3c0d449  data/lab/b4s/verdicts.csv
+  585ab4621757c23191053782c4b3b401b9a8e666054a3c3850cff087feaab8d0  data/lab/b6c/analyze_stdout.txt
+  167d9dc537bb231b0a6488aebd5b3eda5d87fc12599900df91d84172097bb692  data/lab/b6c/configs.csv
+  35d552bbb8ecc09bb2014a8ebb02e531c6c7478f414c79f049d63b6f16f1a842  data/lab/b6c/convergence_h.csv
+  b4bc6a22c3faa029864e8ed25e5275a4717dc16932914cedec1784cfccf2c7a7  data/lab/b6c/posthoc_box_extrapolation.csv
+  7707ad90bedfc6aa821c09c867284fabc889b650591d46936e6bac637391a9fc  data/lab/b6c/raw/guard_original.txt
+  7707ad90bedfc6aa821c09c867284fabc889b650591d46936e6bac637391a9fc  data/lab/b6c/raw/guard_param_full.txt
+  3d2515399a0549ab7ad86ba43279476a37225582c8a26480ca8b6908f8b8da05  data/lab/b6c/raw/hashes.txt
+  92426b037d9402da2c9080b3777b9b33e14efece2c4fffb72b0bc79399646634  data/lab/b6c/verdict.csv
+  0a391d87848b7eaa8a47531fc2e44aee181c7b90dc5936afa3ee00e865c8f159  data/lab/c1_virial/SHA256SUMS.txt
+  518de4f79ced61ee9450da26dfa623b29f2ba6d1e197b44cbe61194edba63174  data/lab/c1_virial/alpha_b_control.csv
+  31778d68e087197851b0ab7dcaa96c010b7fb81176f53383c2979e7065cb3c01  data/lab/c1_virial/boundary_term.csv
+  aab1fbd24aec609a2d92d2abc7c4256c67892453151ce284565f831fb4678606  data/lab/c1_virial/compare_report_table.csv
+  8bf23c9e2cdb00c0297518a795f25b86189ec53980ec409fdee3fd715e993776  data/lab/c1_virial/convergence.csv
+  de42c25286ee5c7f6bf48944bac9a69faaf0361d26f61f2fdc98dfa8636b68ec  data/lab/c1_virial/e7_radial_reference_output.txt
+  a90d22afb10d868d5d6a8d3e6c73d29c2be675d676d245097f5423ff3495a1fc  data/lab/c1_virial/family.csv
+  89d3875d623f2249acd6114ec6e7a85be438c8dfef69898d4b389baf12168d5b  data/lab/c1_virial/msigma_control.csv
+  24e0a136505377be6235d0452641e208f818cd82d34b7165d41f6194efb10773  data/lab/c1_virial/nonsolution_controls.csv
+  034f52256324ed21ed819d744abd4ec460aea6c89b0383d3afdcf3d4650060f3  data/lab/c1_virial/psi_tail.csv
+  6c04e58c6251b8d1ca9104d148d2a8b94d9c664abbdfa678c8b4ee08cacf80ef  data/lab/c1_virial/run_log.txt
+  f54f676f56005475f83aaf0089f7f68c01780a4d64ab1bd8f9471f23fd4e37b6  data/lab/c1_virial/trace_deformed.csv
+  3a5a3760d211a9276213526ce82cb283d02a1da8e757b71237d1cd2e2c7cd336  data/lab/c1_virial/trace_local.csv
+  25777b646e2299504b146f9d122ac75b14b3dd79233d45981d24761293b02fb8  docs/Faza_A_B_Mikrodinamicki_Model_MFLS_E7.md
+  392f2601128baf6a6608aa7d705efab947930cc2a98fb1d536df86e154e9a346  docs/Faza_C1_Efektivna_Metrika_i_Svetlost.md
+  021b51ba4d2ea01e4bf59bf0d6a938f50579f960304af33ffb8683b722c466fa  docs/Faza_C2_Rotacija_i_Gravitomagnetizam.md
+  02b6acb307a1de4ce8dc9ce7d52c3bf209ae86569ab8c2eedf0ac0831fff5e0a  docs/research/daily-reports/2026-11-29-lab-20261129-1654-44c7.md
+  a85fb1ece0f65d46035ea6b421665d09ff98b764989059e28a6d6fa512d5825a  docs/research/daily-reports/2026-12-02-lab-20261202-0859-5fff.md
+  99a13700efe6673fed9eac7ec6365beb0e754854edb086af1d594ee6175dabb3  docs/research/daily-reports/2026-12-04-lab-20261204-1121-e5b8.md
+  b32f7b5dbb2c74c890691847ea6828fd7ee47bf4a219757f00fb4b1b93195b31  docs/research/review-records/t1129-875b0f/r0-claude-inv32.json
+  a025ad8306f32afea2da55d3f35adc3184b6053e2fec3fea40bf9148dad9460e  docs/research/review-records/t1129-cd4330/r0-claude-inv26.json
+  0027e5ebd275369bb37af82c0a8e72d84c1a649b2907f6127ef5728477357d67  docs/research/review-records/t1129-cd4330/r1-claude-inv28.json
+  fadfc95c4e6c27adc2f5639c1b528a3715e3ad6d67ce6bd1d87983045b6077a7  docs/research/review-records/t1129-d71986/r0-codex-inv40.json
+  631aa4676428641b53a51d95e92130ea2f0209dcace321ffa9d145148a9bd483  docs/research/review-records/t1129-d71986/r1-codex-inv42.json
+  976872a127b91d935189224128fecf9007b00096b1708aa7c7e87d13cfa2c94b  docs/research/review-records/t1129-d71986/r2-codex-inv50.json
+  3ccdb5529b2791f4441165620441fe1eccd6aedacff79460c4bb1f6b82d3f6ba  docs/research/review-records/t1129-d71986/r3-codex-inv52.json
+  82eeb706d53dedb8a195d53b2a001dc6844e0fe44e173b92a32f788071c1667c  docs/research/review-records/t1129-e273f6/r0-claude-inv39.json
+  9b6917350d882723255f6ab6fb81f89e4fead4fa7e5cc6b926c7ca1f2b126fb1  docs/research/review-records/t1129-f80d09/r0-codex-inv53.json
+  25d685caa109d97abf21e01b8560a20e3661e1d7daef4a1c57cf61d88384023a  docs/research/review-records/t1129-f80d09/r1-codex-inv55.json
+  6cd2519558e55fbf92847a114089388ffc55ccae62de91e7f68cd9895c899096  docs/research/review-records/t1129-f80d09/r2-antigravity-inv62.json
+  1011e8d247e9eaa0c12d008efd48430c661c4be6bf8d4e06c4665aca9d036a03  docs/research/review-records/t1130-15b529/r0-claude-inv48.json
+  84c3fbc99d6027ed558a34c129de7f11685058d2c38198d0235eef0b30381bb1  docs/research/review-records/t1203-57304c/r0-antigravity-inv87.json
+  4502fba6edd4f04a11c182881e06c6c1de5fb7b237ee2f56de2edb81e63a289f  docs/research/review-records/t1203-57304c/r1-codex-inv90.json
+  c40baa044ef01328732be0b233633f269983c0d53da6fcb4d20fefd25bc36ad9  docs/research/review-records/t1203-57304c/r2-codex-inv93.json
+  17eee5eed4a016927d5a043d84e81551917190747139f47574b4317a4f0b1838  docs/research/review-records/t1203-57304c/r3-antigravity-inv95.json
+  06880e38413b1bb98b42fa21992505740ca49b98213297f2a4e92b332aed6f40  docs/research/review-records/t1203-e87cf1/r0-antigravity-inv70.json
+  94494f7b4dada1d50d80172fa8dcb9fb6fff2318460d7e0e1dbd62692b368d58  docs/research/review-records/t1203-e87cf1/r1-antigravity-inv72.json
+  570b1f2e0ce362006503fe1df414e6b4485e5393aabdc1d65f46824f30aa00c4  docs/research/review-records/t1204-53ede3/r0-claude-inv99.json
+  d512f570fa9cf1258ed5238817391e6cf21f33a028b42c4865995f87f1a9c561  docs/research/review-records/t1204-53ede3/r1-claude-inv101.json
+  cf3a01cc07e010e5421130d3d42499a40e11f00a26113cf73283bad4ba1b1bf8  docs/standards/MODEL_ASSUMPTIONS_AND_NEUTRALITY.md
+  2e936eed4021b35a589a2edee7373488c0c7ee69fdab52f95798bf995e11a898  publication/2026-12/CLAIMS_REGISTER.md
+  6ca7825b4eb96805be40e269dc0f23f645917910d8d22c73ef6a0bdb9b96836f  publication/2026-12/REFERENCES.md
+  801fce5b7cd0240a7c231429d3a8c6500db332114f6015dbd3b4fa99c270b796  research/track-b/B1-e7-reproduction/REPORT.md
+  e1274aa7ebf3aa13409a280e7f11b4a6fbbc854e52aefd2b35926cecbb7c2ce5  research/track-b/B2_MFLS_BRANCH_CRITERIA.md
+  cd1317914f612c444614968332d85ed2589503e3072e5997ef477827318df059  research/track-b/B4s-linear-spectral/REPORT.md
+  53527702eb1b6e49d9834fcfb466e3f65a67d9b99d0a034b465e9ffb51417ca4  research/track-b/B6-derived-vs-assumed/AUDIT.md
+  8d0f4bd19f06928d11844ee5a2ed0d9571c7fb3d62a94ad1c7d55b174559af34  research/track-b/B6-derived-vs-assumed/NUMERICAL_CHECKS.md
+  7707ad90bedfc6aa821c09c867284fabc889b650591d46936e6bac637391a9fc  research/track-b/B6-derived-vs-assumed/raw_outputs/e7_two_body.out.txt
+  ba57f911d762d941040e907b56744b47267b7d51478567d7e721b0f15985b2cf  research/track-b/B6-derived-vs-assumed/raw_outputs/tail_correction.out.txt
+  1f97ef83d858652a8230bfaf577666892a4e232071a0c57483f9ac716b55e136  research/track-b/B6c-two-body-force-convergence/PLAN.md
+  2cd2f6c05d01b078b0be30bd9e02a5383c093bab0a6380fc7b2ab9940ed31ae0  research/track-b/B6c-two-body-force-convergence/REPORT.md
+  ab82df0f7753a8228246b016c240f077b59d7f595b05eeb49db534f9dd83797b  research/track-c/C1-virial-identity/AUDIT.md
+  3eabe996bb69b92a97e8776cfd187a7b00bb42be4ff4563b8e9baceccfae3b77  sim/c1_light_metric.cpp
+  2050b40badf976a55046964ed04f253db282be127d06cd5cb5f7109182db35a2  sim/c2_rotation_fd.cpp
+  52234e530cee0fedf5e5c3a2415db8125b31bdfd5e294f6f7993c742b0a46e66  sim/e7_radial.cpp
+  c4cf1997df1e8a9ffb350c4b5a6ad8f586ed062dd1bcae4d12d8f97ae2b71b5e  sim/e7_two_body.cpp
+  aa2e95b9e10cebbca2443c62124b3b37d9cdbb2dda9d2663ef55190e40a478fc  sim/lab/b6c/analyze.py
+  cc94f4578372706b1a5c175c1dc47dba076a242f6ac0bc3d4dbed08d3a30a868  sim/lab/b6c/e7_two_body_param.cpp
+  a4605bb7b540d94964e589fe9eaf887c68a4c09ab8eaf4e8461e5c09c33e8698  sim/lab/b6c/exchange_estimate.py
+  d58a924d845c1150f105490cdad6a5c43b18a7a496a045a7788125dd2e6b2f9e  sim/lab/b6c/pinning_check.py
+  3d520066615ba95ffdf65447e05fd467df33672353d5118b93c7c80c3d96aae8  sim/lab/b6c/report_tables.py
+  dbfcd182613cb177649d2cb3ed612d706efb323780a1902a835275e5b0156f3f  sim/lab/c1_virial/c1_virial.cpp
+  d775b21b2cec792bc212cdd04c68aa8ba2c51b4f192a630a0cf5c9566d780e5f  sim/lab/c1_virial/run_all.sh
+FAIL: B1-01: status 'REVIEWED-CROSS-PROVIDER' EXCEEDS the rule outcome 'UNREVIEWED' (rule (e): review text withheld)
+FAIL: register header does not quote the current counts line '| B1 | 19 → 18 | 0 → 0 | 0 → 0 | 0 → 0 | 0 → 1 | 0 → 0 | 0 → 0 | 19 → 19 |'
+FAIL: register header does not quote the current counts line '| ALL | 133 → 127 | 3 → 2 | 0 → 16 | 0 → 0 | 0 → 28 | 0 → 0 | 19 → 23 | 155 → 196 |'
+FAIL: register header does not state the current number of status changes (32)
+RESULT: FAIL (4 problems)

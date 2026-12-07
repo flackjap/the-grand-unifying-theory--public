@@ -43,3 +43,91 @@ Limits: the check verifies numbers, the listed assertions, the coverage table, t
 - that a result absent from both the register and the coverage table exists in an artifact;
 - which occurrence of a repeated token a spec refers to. The specs for a token are checked independently, and only their total count is matched;
 - numbers in the seeding note, the coverage table or the provenance notes. Only the 7-column entry table is parsed for numbers.
+
+## r2 (D1 r2, 2026-12-07): review-status mapping
+
+r2 adds three inputs and three checks. Value specs for the new B4S entries are in `value_map_r2.json` (same semantics; merged with `value_map.json`). `load_csv` can also read a CSV block embedded in a text file (`"lines": [first, last]`), and `csv_agg` adds an `argmin` aggregate.
+
+Inputs:
+- `review_mapping_r2.json`. It holds the SHA-256 of the register's status-rule block, and per artifact: the ID prefix, task, cited-revision source (header label, or none), accepting record, merge-line location and the unchanged-since-review checks. Per entry it holds the mapped dispositions as `[index, value, verbatim quote of the statement]`, the coverage (`full`, `partial`, `partial: notes-only`, `partial: finding`, `partial: finding-only`), the justification, and the carried caveat where a disposition is `supported_with_caveats`.
+- `r1_status_baseline.json`. It holds the kind and status of each of the 155 r1 entries, generated once from the unmodified r1 register (SHA-256 in the file) before any r2 change.
+- The committed records under `docs/research/review-records/`. They are read only.
+
+Checks:
+- **R10.** The text between `<!-- D1-R2-STATUS-RULE-BEGIN -->` and `<!-- D1-R2-STATUS-RULE-END -->` must hash to the recorded value.
+- **R11.** Per artifact the checker:
+  - finds the cited revision: the header label, or, where there is none, the unique record with `integrated_revision: true`;
+  - requires an accepting record (same task, `verdict: accept`, integrated, matching revision);
+  - cross-checks its PR number and commit prefix against the daily-report merge line, which is used as an identity check only;
+  - runs the unchanged-since-review checks: SHA lists, hash blocks, record-quoted hashes and the hash of a prefix of the pre-registration file.
+
+  Per entry it then:
+  - validates every quote, disposition value and adjudication quote against the record;
+  - derives the status from rules (a)–(h);
+  - fails if the register's status differs (`EXCEEDS` if higher);
+  - requires one row per mapping entry in the register's "Per-entry notes, r2: review mapping" table, with the record path, revision, commit prefix, `[i] value` plus quote, the coverage word and the carried caveat.
+- **R12.** No r1 entry may be deleted, no kind may change, and no `RETRACTED` entry may change status.
+
+The output adds a per-record disposition → entries summary, the before/after status counts per artifact (quoted in the register) and the list of status changes.
+
+Usage:
+
+```sh
+python3 -I sim/lab/d1_register/check_register.py --brief --log data/lab/d1_register/check_pass_r2.log
+# r2 negative controls (each must exit 1)
+python3 -I sim/lab/d1_register/check_register.py --brief --drop-record t1130-15b529 --log data/lab/d1_register/check_r2_negcontrol_norecord.log
+python3 -I sim/lab/d1_register/check_register.py --brief --cited-revision B2 2 --log data/lab/d1_register/check_r2_negcontrol_revision.log
+python3 -I sim/lab/d1_register/check_register.py --brief --promote J1R-12 REVIEWED-CROSS-PROVIDER --log data/lab/d1_register/check_r2_negcontrol_unsupported.log
+python3 -I sim/lab/d1_register/check_register.py --brief --promote B2-19 REVIEWED-CROSS-PROVIDER --log data/lab/d1_register/check_r2_negcontrol_finding.log
+python3 -I sim/lab/d1_register/check_register.py --brief --promote B1-01 REVIEWED-CROSS-PROVIDER --log data/lab/d1_register/check_r2_negcontrol_withheld.log
+python3 -I sim/lab/d1_register/check_register.py --brief --promote B2-41 REVIEWED-CROSS-PROVIDER --log data/lab/d1_register/check_r2_negcontrol_retracted.log
+python3 -I sim/lab/d1_register/check_register.py --brief --tamper-rule --log data/lab/d1_register/check_r2_negcontrol_tamper.log
+python3 -I sim/lab/d1_register/check_register.py --brief --drop-caveat B2-16 --log data/lab/d1_register/check_r2_negcontrol_dropcaveat.log
+python3 -I sim/lab/d1_register/check_register.py --brief --replace B4S-04 '2.76e3' '2.76e4' --log data/lab/d1_register/check_r2_negcontrol_b4s_margin.log
+```
+
+Each control does the following:
+- **norecord**, task control (i): a promotion with no supporting record. The B6c records are ignored, so the ten promoted B6C entries have no accepting record.
+- **revision**, task control (ii): a promotion against a record whose revision differs from the cited one. B2's cited revision is forced to r2, while the accepting record is r3.
+- **unsupported**, task control (iii): J1R-12 is mapped to an `unsupported` disposition, but its status is set to REVIEWED.
+- **finding**: the promotion of a `partial: finding` entry.
+- **withheld**: the promotion of an entry whose accepting record has withheld text (rule e).
+- **retracted**: the promotion of a `RETRACTED` entry (rules f and R12).
+- **tamper**: a one-word change to the status-rule block (R10).
+- **dropcaveat**: a `supported_with_caveats` caveat is dropped from the register mapping row (rule c).
+- **b4s_margin**: the B4s margin is changed to the "four orders of magnitude" that the report claims, and the data comparison rejects it.
+
+`--promote` and `--drop-caveat` change the register text in memory only. `--drop-record` and `--cited-revision` change only what the checker reads. Nothing is modified on disk.
+
+The r1 controls listed above still exit 1 on the r2 register. Their r1 logs are kept and were not regenerated. The r2 re-run was done in scratch and is not committed. `--brief` suppresses the per-token "ok" lines, so that each log stays under 40 KB.
+
+### r2 revision (2026-12-07, after the cross-provider review of r2)
+
+Changes, by review finding:
+- D1-R2-01: J1R-04 and J1R-06 are `partial: notes-only` in `review_mapping_r2.json` and `UNREVIEWED` in the register. 31 r1 entries change status.
+- D1-R2-02: every entry of an artifact without a revision label (B1, B6c, J1R) must have exactly one row in the register table "Per-entry notes, r2: artifacts without a revision label", naming the unique integrated record. Its mapping-table rows must say "artifact unlabelled". New control `--drop-unlabelled`.
+- D1-R2-04: C1A-24 is amended in its row and is now also mapped to disposition `[1]` of the C1a r2 record.
+- D1-R2-05: new locator `csv_pair_ratio` checks the B4S-17 ratio range 1.84 to 1.87 against `data/lab/b4s/spectrum_summary.csv`. `SHA256SUMS.txt` in `data/lab/d1_register/` now lists the current files of both r1 and r2, and the separate `SHA256SUMS_r2.txt` is dropped. The r1 register digest (`1bed6dc1…`) stays recorded in `r1_status_baseline.json`.
+- D1-R2-06: disposition indices must be non-negative integers, and a `RETRACTED` entry may not carry disposition mappings. New control `--inject-map`. Entries B4S-36 … B4S-41 are added with value specs and four assertions.
+- The checker also fails if the counts table quoted in the register header, or the stated number of status changes, differs from its output.
+
+```bash
+python3 -I sim/lab/d1_register/check_register.py --brief --drop-unlabelled J1R-04 --log data/lab/d1_register/check_r2_negcontrol_unlabelled.log
+# run in scratch only (logs not committed, to keep the file count within the task limit):
+python3 -I sim/lab/d1_register/check_register.py --brief --inject-map B4S-33 0     # RETRACTED entry mapped: exit 1
+python3 -I sim/lab/d1_register/check_register.py --brief --inject-map J1R-08 -1    # negative disposition index: exit 1
+```
+
+The pass log and the nine r2 control logs were regenerated, because the register they read has changed. The r1 logs were not regenerated.
+
+r2 limits:
+- **Coverage is the author's judgement.** The checker verifies that quotes, values and indices exist in the records and that statuses follow from the declared coverage. It does not verify that a disposition statement really covers a claim. The reviewer should read the justifications.
+- **Timing.** The status-rule hash shows that the rule has not changed since the hash was recorded. Without Git history it cannot prove that the rule was written before the statuses changed. The ordering is stated in the register and was kept in this session.
+- **Unchanged since review** is checked only where hashes exist: C1a data, the B6 audited sources, and the B6c raw files plus the PLAN prefix. For B2, J1R and B4s it is reported as unverified.
+
+Repository checks run for r2 on 2026-12-07. Summary lines only; full outputs stayed in scratch and are not committed, and the r1 `make_*.log` files were not regenerated:
+- `make verify`: exit 0; `SUMMARY: 30 passed, 0 failed`.
+- `make stage0-verify`: exit 0. Both verification passes (plain and `-O`) report `VERIFIED OK`, and both corruption self-tests report `NEGATIVE CONTROL PASS`. The output is not reproduced because it names a closed benchmark.
+- `make replay-check`: exit 0; `REPLAY REGRESSION CHECKS: 82 passed, 0 failed`. Its `--self-test-fail` sub-step exits 1 on single-field corruption, as required.
+
+Re-run for the r2 revision on 2026-12-07, with the same summary lines: `make verify` exit 0, `SUMMARY: 30 passed, 0 failed`; `make replay-check` exit 0, `REPLAY REGRESSION CHECKS: 82 passed, 0 failed`, `BOUNDARY SELF-TEST SUMMARY: 11/11 discriminating controls passed`, `--self-test-fail` exits 1 as required; `make stage0-verify` exit 0, `VERIFIED OK` at both optimization levels and both corruption self-tests `NEGATIVE CONTROL PASS`. The compiled binaries were removed afterwards.

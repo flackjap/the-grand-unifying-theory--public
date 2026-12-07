@@ -1,0 +1,74 @@
+Negative controls for check_section3.py (D2 r2). Scratch: data/lab/scratch/d2_negctl
+Each control must exit non-zero AND report its expected rule code.
+
+N1 unknown ID
+  command: python3 -I sim/lab/d2_report/check_section3.py --report data/lab/scratch/d2_negctl/N01/TECHNICAL_REPORT.md
+  exit code: 1   failing rules: R1,R8   expected: R1   -> OK (fails as expected)
+  first R1 message: FAIL R1: unknown register ID B1-93; line 56 of Section 3: - **[NUMERICAL_OBSERVATION]** Negative result: the historical core-cha
+
+N2 status mismatch
+  command: python3 -I sim/lab/d2_report/check_section3.py --report data/lab/scratch/d2_negctl/N02/TECHNICAL_REPORT.md
+  exit code: 1   failing rules: R2   expected: R2   -> OK (fails as expected)
+  first R2 message: FAIL R2: status mismatch for B4S-05: quoted 'REVIEWED-CROSS-PROVIDER', register 'UNREVIEWED'; line 45 of Section 3: | X3 (spectral, $l=0$) | **[NUMERICAL_OBSERVATION]** Binding pre-regis
+
+N3 retracted claim asserted
+  command: python3 -I sim/lab/d2_report/check_section3.py --report data/lab/scratch/d2_negctl/N03/TECHNICAL_REPORT.md
+  exit code: 1   failing rules: R3   expected: R3   -> OK (fails as expected)
+  first R3 message: FAIL R3: RETRACTED entry cited without '(RETRACTED, not asserted)'; line 81 of Section 3: - **[DERIVATION]** Energetic criterion: if $\sigma\ge1$ implies $E_\ps
+
+N4 numeric mismatch
+  command: python3 -I sim/lab/d2_report/check_section3.py --report data/lab/scratch/d2_negctl/N04/TECHNICAL_REPORT.md
+  exit code: 1   failing rules: R10   expected: R10   -> OK (fails as expected)
+  first R10 message: FAIL R10: B4S-03 max Re (verdicts): quoted 1.320715e-7, data 1.320615e-07
+
+N5 unlabeled substantive sentence
+  command: python3 -I sim/lab/d2_report/check_section3.py --report data/lab/scratch/d2_negctl/N05/TECHNICAL_REPORT.md
+  exit code: 1   failing rules: R5   expected: R5   -> OK (fails as expected)
+  first R5 message: FAIL R5: expected exactly one label, found 0; line 54 of Section 3: - From the unmodified archived code, `TEST 1` reproduces all 59 numeri
+
+N6 kind mismatch
+  command: python3 -I sim/lab/d2_report/check_section3.py --report data/lab/scratch/d2_negctl/N06/TECHNICAL_REPORT.md
+  exit code: 1   failing rules: R2   expected: R2   -> OK (fails as expected)
+  first R2 message: FAIL R2: kind mismatch for B2-14: quoted NUMERICAL_OBSERVATION, register HYPOTHESIS; line 77 of Section 3: - **[HYPOTHESIS]** $\tilde\omega\to0$ as $\sigma(0)\to0$, roughly like
+
+N7 'reviewed' on an UNREVIEWED entry
+  command: python3 -I sim/lab/d2_report/check_section3.py --report data/lab/scratch/d2_negctl/N07/TECHNICAL_REPORT.md
+  exit code: 1   failing rules: R4   expected: R4   -> OK (fails as expected)
+  first R4 message: FAIL R4: unit citing an UNREVIEWED entry uses the word 'reviewed'; line 96 of Section 3: - **[NUMERICAL_OBSERVATION]** At all 32 $l=1,2$ verdict settings the s
+
+N8 stability overclaim
+  command: python3 -I sim/lab/d2_report/check_section3.py --report data/lab/scratch/d2_negctl/N08/TECHNICAL_REPORT.md
+  exit code: 1   failing rules: R9   expected: R9   -> OK (fails as expected)
+  first R9 message: FAIL R9: unqualified stability phrase '\\bis stable\\b'; line 93 of Section 3: - **[NUMERICAL_OBSERVATION]** Over the 48 verdict settings the largest
+
+N9 retracted entry not listed
+  command: python3 -I sim/lab/d2_report/check_section3.py --report data/lab/scratch/d2_negctl/N09/TECHNICAL_REPORT.md
+  exit code: 1   failing rules: R8   expected: R8   -> OK (fails as expected)
+  first R8 message: FAIL R8: RETRACTED entries not listed: ['B2-36']
+
+N10 uncited substantive sentence
+  command: python3 -I sim/lab/d2_report/check_section3.py --report data/lab/scratch/d2_negctl/N10/TECHNICAL_REPORT.md
+  exit code: 1   failing rules: R6   expected: R6   -> OK (fails as expected)
+  first R6 message: FAIL R6: substantive unit without register or U-row citation; line 55 of Section 3: - **[NUMERICAL_OBSERVATION]** `TEST 2` evolves the member with $\tilde
+
+N11 outline outside Section 3 edited
+  command: python3 -I sim/lab/d2_report/check_section3.py --report data/lab/scratch/d2_negctl/N11/TECHNICAL_REPORT.md
+  exit code: 1   failing rules: S0   expected: S0   -> OK (fails as expected)
+  first S0 message: FAIL S0: text outside Section 3 differs from the pre-task outline (sha cbbe9afec508130b19fa9b49c6e5ec88347fc085fe2861cdf0f30e4ff4ac23c1)
+
+N12 register status changed (mutated register copy)
+  command: python3 -I sim/lab/d2_report/check_section3.py --register data/lab/scratch/d2_negctl/N12/CLAIMS_REGISTER.md
+  exit code: 1   failing rules: R2   expected: R2   -> OK (fails as expected)
+  first R2 message: FAIL R2: status mismatch for B4S-05: quoted 'UNREVIEWED', register 'REVIEWED-SAME-PROVIDER'; line 45 of Section 3: | X3 (spectral, $l=0$) | **[NUMERICAL_OBSERVATION]** Binding pre-regis
+
+N13 label inconsistent with cited kind
+  command: python3 -I sim/lab/d2_report/check_section3.py --report data/lab/scratch/d2_negctl/N13/TECHNICAL_REPORT.md
+  exit code: 1   failing rules: R7   expected: R7   -> OK (fails as expected)
+  first R7 message: FAIL R7: label NUMERICAL_OBSERVATION matches no cited kind ['HYPOTHESIS']; line 77 of Section 3: - **[NUMERICAL_OBSERVATION]** $\tilde\omega\to0$ as $\sigma(0)\to0$, r
+
+N14 corrupted data file (mutated data root copy)
+  command: python3 -I sim/lab/d2_report/check_section3.py --root data/lab/scratch/d2_negctl/N14
+  exit code: 1   failing rules: R10   expected: R10   -> OK (fails as expected)
+  first R10 message: FAIL R10: B4S-03 max Re (verdicts): quoted 1.320615e-7, data 1.420615e-07
+
+SUMMARY: 14 controls, 14 failed as expected, 0 did not

@@ -1,0 +1,98 @@
+check_section3.py (D2 r2)
+report    publication/2026-12/TECHNICAL_REPORT.md  sha256 6477047450498fb1247fdd3d65bf7b85c346c3a69ac7f6ffad020dd2ce9ccd3c
+register  publication/2026-12/CLAIMS_REGISTER.md  sha256 2e936eed4021b35a589a2edee7373488c0c7ee69fdab52f95798bf995e11a898
+value map sim/lab/d2_report/value_map.json  sha256 3c4bb180fb6b7afe588d334c3a0bf4661d404696f3df58e046317da55d7a7964
+data root .
+register entries parsed: 196
+S0 outline outside Section 3 unchanged apart from one header note: OK
+statement units: 126
+unregistered rows: 15 (U-1, U-2, U-3, U-4, U-5, U-6, U-7, U-A1, U-A2, U-A3, U-A4, U-A5, U-A6, U-A7, U-A8)
+register citations: 148 (distinct IDs: 103)
+R8 all 14 RETRACTED B1/B2/B4S entries listed: OK
+R8 all 21 required entries cited: OK
+R10 B1-01 cells                  quoted 59               data 59.0                     mode eq        OK
+R10 B1-01 eta                    quoted 0.0315           data 0.0315                   mode round     OK
+R10 B1-02 omega                  quoted 0.47403          data 0.47403                  mode round     OK
+R10 B1-02 period                 quoted 13.255           data 13.255                   mode round     OK
+R10 B1-03 q0                     quoted 69.5861          data 69.5861                  mode round     OK
+R10 B1-03 q160                   quoted 69.5842          data 69.5842                  mode round     OK
+R10 B1-03 difference             quoted 0.0021           data 0.0021                   mode round     OK
+R10 B1-03 tolerance              quoted 0.00055          data 0.00055                  mode round     OK
+R10 B1-04 endpoint (archived)    quoted 0.00273          data 0.0027304303589455797    mode round     OK
+R10 B1-04 endpoint (regen)       quoted −0.002679        data -0.0026792040132524      mode round     OK
+R10 B1-05 max (archived)         quoted 0.00517          data 0.0051734469958882884    mode round     OK
+R10 B1-05 max (regen)            quoted 0.005139         data 0.005138972346910194     mode round     OK
+R10 B1-06 total pct              quoted 0.14190          data 0.1418955794069455       mode round     OK
+R10 B1-07 excess pct             quoted 2.1623           data 2.162285565194645        mode round     OK
+R10 B1-07 excess                 quoted 3.0662           data 3.066200000000002        mode round     OK
+R10 B1-08 box 40->80             quoted 3.39e-3          data 0.003388348400001462     mode round     OK
+R10 B1-08 box 80->160            quoted 1.87e-2          data 0.01874750500000033      mode round     OK
+R10 B1-08 half step              quoted 1.06e-3          data 0.0010593152999973654    mode round     OK
+R10 B1-08 fixed boundary         quoted 3.0e-6           data 3.04049999755307e-06     mode round     OK
+R10 B1-09 refinement 1           quoted 1.29e-5          data 1.291451085954319e-05    mode round     OK
+R10 B1-09 refinement 2           quoted 4.76e-6          data 4.764890654588693e-06    mode round     OK
+R10 B1-10 zero amplitude         quoted 1.84e-8          data 1.8378675757578007e-08   mode round     OK
+R10 B2-01 max rel dev            quoted 4.005e-4         data 0.0004005                mode round     OK
+R10 B2-02 valid rows             quoted 880              data 880.0                    mode eq        OK
+R10 B2-02 omega min              quoted 0.0025364        data 0.002536446483793        mode round     OK
+R10 B2-02 omega max              quoted 0.99997          data 0.999967369952378        mode round     OK
+R10 B2-02 max E/Q                quoted 0.9999891        data 0.999989123004424        mode round     OK
+R10 B2-03 margin at 0.95         quoted 0.017433         data 0.017432573066502033     mode round     OK
+R10 B2-04 least negative         quoted −68.80           data -68.80095598             mode round     OK
+R10 B2-04 end 0.22               quoted −3076.95         data -3076.9499382            mode round     OK
+R10 B2-04 end 0.95               quoted −82.58           data -82.581428389            mode round     OK
+R10 B2-12 secant deviation       quoted 53.2             data 53.157374147535016       mode round     OK
+R10 B2-13 lowp lowest            quoted 0.002636893336   data 0.002636893336           mode round     OK
+R10 B2-13 subnormal lowest       quoted 0.0025364        data 0.002536446485           mode round     OK
+R10 B2-15 C/sqrtQ                quoted 0.689382         data 0.6893819144241761       mode round     OK
+R10 B2-15 pct below 1/sqrt2      quoted 2.51             data 2.506674696660172        mode round     OK
+R10 B2-15 pct below 1            quoted 31.06            data 31.061808557582392       mode round     OK
+R10 B2-15 lowp valid rows        quoted 31               data 31.0                     mode eq        OK
+R10 B2-20 K_max coarse           quoted 0.210            data 0.21                     mode round     OK
+R10 U-A2 distinct frequencies    quoted 772              data 772.0                    mode eq        OK
+R10 B4S-01 INCONCLUSIVE cells    quoted 12               data 12.0                     mode eq        OK
+R10 B4S-02 tolerance-only cells  quoted 12               data 12.0                     mode eq        OK
+R10 B4S-03 max Re (verdicts)     quoted 1.320615e-7      data 1.320615e-07             mode round     OK
+R10 B4S-03 max Re (spectra)      quoted 1.320615e-7      data 1.320615e-07             mode round     OK
+R10 B4S-04 supplementary max     quoted 3.621616e-7      data 3.621616e-07             mode round     OK
+R10 B4S-04 margin verdict        quoted 7.57e3           data 7572.229605146088        mode round     OK
+R10 B4S-04 margin supplementary  quoted 2.76e3           data 2761.1983158899234       mode round     OK
+R10 B4S-05 l=1,2 settings with minK>0 quoted 32               data 32.0                     mode eq        OK
+R10 B4S-05 minK1 low             quoted 4.861231e-5      data 4.861231e-05             mode round     OK
+R10 B4S-05 minK1 high            quoted 3.411522e-4      data 0.0003411522             mode round     OK
+R10 B4S-05 minK2 low             quoted 9.202458e-3      data 0.009202458              mode round     OK
+R10 B4S-05 minK2 high            quoted 2.072520e-2      data 0.0207252                mode round     OK
+R10 B4S-05 K0 one negative       quoted 16               data 16.0                     mode eq        OK
+R10 B4S-05 K0 most negative      quoted −0.1749314       data -0.1749314               mode round     OK
+R10 B4S-05 K0 least negative     quoted −0.04686320      data -0.0468632               mode round     OK
+R10 B4S-10 C4 seed 1             quoted 6.82e-4          data 0.0006816876             mode round     OK
+R10 B4S-10 C4 seed 2             quoted 6.72e-4          data 0.0006721652             mode round     OK
+R10 B4S-10 C4 seed 3             quoted 6.79e-4          data 0.0006789616             mode round     OK
+R10 B4S-10 ratio 500->1000       quoted 1.96             data 1.963611836023934        mode round     OK
+R10 B4S-10 ratio 1000->2000      quoted 2.04             data 2.037368424876535        mode round     OK
+R10 B4S-12 fixed-wall max        quoted 2.343e-8         data 2.343e-08                mode round     OK
+R10 B4S-37 C1 abs max (60 runs)  quoted 1.834e-12        data 1.834e-12                mode upper     OK
+R10 B4S-38 C3 rel diff max       quoted 6.330e-15        data 6.33e-15                 mode upper     OK
+R10 B4S-39 dQ/domega 0.30        quoted −1170.19         data -1170.193682             mode round     OK
+R10 B4S-39 dQ/domega 0.474       quoted −281.48          data -281.482151              mode round     OK
+R10 B4S-39 dQ/domega 0.70        quoted −95.350          data -95.350032               mode round     OK
+R10 B4S-39 dQ/domega 0.90        quoted −69.979          data -69.979148               mode round     OK
+R10 values checked: 67, agreeing: 67
+data files read (sha256):
+  ca4fd31d6932d1731c4604cb3f53e86bc0ecc0a57e5d2c710caea56459a2f4f4  data/lab/b1/comparison.csv
+  de42c25286ee5c7f6bf48944bac9a69faaf0361d26f61f2fdc98dfa8636b68ec  data/lab/b1/original.txt
+  17ece87af7ece5f69233365ba1663e0c4c8ee90382df35ae6303be7a5e7631e0  data/lab/b1/summary.csv
+  3b9cb22289371ab59ff45a45628b907527c43bf000dcf0b03d497db7ffbb1ded  data/lab/b2_lowp.csv
+  b05d1b0b4bc61e23d4deb3e7a96fb30be41dfc95cb376fd6b5dc97ddf49368b6  data/lab/b2_mfls_branch.csv
+  3b07df9b893206860767a193b2e0a87937deb037a5710e6fbb95dc6107dcc1ac  data/lab/b2_prec.csv
+  842f0c2225d392e8b6bcd7a16f930668967615a5087dc4968ffbb973b16580b7  data/lab/b2_refine.csv
+  ab30e1067ccf6bf63dd24b6b9d15b957ceecc8f3e44ff9f3e280416fe2d66180  data/lab/b2_subnormal.csv
+  feb9e3a7586017b85c17c209c8f965494caeb795fe9b4e9c1a47449c455866b8  data/lab/b2_summary.txt
+  f2855f5c60259a03370739983d5ad2068915b18c7515796c60e2d9757285bea3  data/lab/b4s/background.csv
+  271f0b778098b440044d353f4866445fd6dbf2a6f9264d34e0b17b5d2dc2ac76  data/lab/b4s/c4_timeseries_w0474_l0_seed1.csv
+  f95df3d34f7b4c563b50396b8dee0a7761813a60461a6dd75ed0b4f512685b50  data/lab/b4s/controls.txt
+  90ee5ffa37f4442214b67b237be57da4ae4758b88b8aa92ba929a3f9630e0e62  data/lab/b4s/r2_checks.txt
+  aedfbb3c17eec876145ff2ff8a0ffa1d6274a336aabbc9f93d5720a6a6f5e73c  data/lab/b4s/spectrum_summary.csv
+  617b6cacc06cc28a58f4c5a0dd97d9d682969b79eca7908448f195f06db2966f  data/lab/b4s/spectrum_supplementary_h005.csv
+  7fdf3be8f11073aded83c94cdd0f7edbf69a0b1e9a576aee7e1c9195c3c0d449  data/lab/b4s/verdicts.csv
+RESULT: PASS (0 failures)
