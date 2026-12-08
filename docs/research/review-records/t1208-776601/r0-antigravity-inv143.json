@@ -1,0 +1,181 @@
+{
+  "schema": "gutlab-review-record/1",
+  "task_id": "t1208-776601",
+  "task_title": "B4k step 1 of 3 (r2, size-bounded): preregistration, finite-dimensional Hamiltonian–Krein count derivation for the discrete l=0 M-FLS gyroscopic linearization, a discriminating synthetic-matrix contro",
+  "track": "B",
+  "task_author_provider": "claude",
+  "reviewer_provider": "antigravity",
+  "reviewer_model": "gemini-4-neon-high",
+  "reviewer_session": "6279aff0-7614-45d1-ad5c-dccb6ae2f6da",
+  "invocation_id": 143,
+  "reviewed_at": "2026-12-08T09:48:01+01:00",
+  "independence": "cross-provider",
+  "revision": 0,
+  "reviewed_patch_sha256": "66beeb5977706fae07d4a675512c8b48a95c77c5c8dc9fa66d71dfa8fe92dc36",
+  "integrated_revision": true,
+  "commit_sha": "e773d148baea2920e1aa50fbf9ce78a80519804e",
+  "pr": "https://github.com/flackjap/the-grand-unifying-theory/pull/58",
+  "verdict": "accept",
+  "review": {
+    "claim_dispositions": [
+      {
+        "disposition": "supported",
+        "notes": "Independently verified Lemmas 1–5 and the proof of Theorem T line-by-line, including arbitrary Jordan blocks on and off the imaginary axis, sign convention S = <Phi, Phi + G X1>, and 2x2 / 3x3 / 4x4 exact analytical edge cases (Hamiltonian-Hopf 2-Jordan block at +-i, S=0 counterexample, negative-Krein imaginary pair with S<0).",
+        "statement": "Theorem T: for finite real K=K^T, G=-G^T with ker K = span Phi and S=<Phi,Phi+G X1> != 0 (K X1 = -G Phi), k_r + 2k_c + 2k_i^- = n(K) - [S<0], where k_i^- = sum_{mu>0} n(E|G(i mu)) for the energy form E = diag(K,I)."
+      },
+      {
+        "disposition": "supported",
+        "notes": "Independently verified ker A = span(Phi,0), solvability of K X1 = -G Phi via skew-symmetry of G and symmetry of K, termination of the Jordan chain at length 2 iff S != 0, independence of S under X1 -> X1 + c Phi, and the exact Gram matrix diag(0,S).",
+        "statement": "Under (Ker) and (C), the generalized kernel of the companion matrix is span{(Phi,0),(X1,Phi)}: a single Jordan block of length exactly 2, with energy-form Gram matrix diag(0,S)."
+      },
+      {
+        "disposition": "supported",
+        "notes": "Independently verified det A = det K for Corollary T0 (giving G(0)=0 and count = n(K)), and for Corollary T1 verified that count 0 implies E|_{G(i mu)} is positive definite, which via Lemma 2 with lambda = mu' = i mu rules out any nontrivial Jordan chain at i mu != 0.",
+        "statement": "Corollary T0: nonsingular K gives k_r+2k_c+2k_i^- = n(K). Corollary T1: if the count is 0, all eigenvalues are imaginary and every nonzero eigenvalue is semisimple with an E-positive-definite eigenspace."
+      },
+      {
+        "disposition": "supported",
+        "notes": "Re-ran run_step1.sh into scratch; synthetic_control.csv reproduced byte-for-byte with 0 diff, and an independent Python audit of the CSV confirmed all counts (240 MATCH, 0 MISMATCH, 0 ambiguous, S>0=230, S<0=10, P=0=61, P=1 real=63, k_c>=1=63, W1/W2/W3 mismatches 240/10/230).",
+        "statement": "Preregistered synthetic control batch A: 240 cases (n=4..40, fixed seeds), 240 MATCH, 0 MISMATCH, 0 ambiguous. Coverage is sufficient (S>0: 230, S<0: 10, P=0: 61, P=1 real pair: 63, k_c>=1: 63). Wrong rules W1/W2/W3 mismatch in 240/10/230 cases, so the control is discriminating. Result: PASS."
+      },
+      {
+        "disposition": "supported",
+        "notes": "Reproduced byte-for-byte in scratch and independently verified against synthetic_control.csv (240 MATCH, 1 premise rejection, 64 cases with n=1, S<0, P=0, 29 cases with P=2, k_c=1, and 1 case with P=2, k_i^-=1). Properly segregated as post-hoc and excluded from the binding pass rule.",
+        "statement": "Post-hoc supplementary batch B: 240/240 MATCH. It includes 64 B4s-like cases (n=1, S<0, count 0), 29 cases where P=2 is realized by a complex quartet, and 1 case where P=2 is realized by a negative-Krein imaginary pair."
+      },
+      {
+        "disposition": "supported",
+        "notes": "Reproduced k0_export_w0474_h02_r40.txt and inertia_w0474_h02_r40.txt byte-for-byte. Additionally implemented an independent Cholesky-Crout exact rational LDL^T script in scratch that confirmed n(K_UW -/+ tau I, K_UW) = (1,1,1) and n(K_VV - tau I, K_VV, K_VV + tau I) = (1,1,0) and explicitly verified L D L^T == M entry-by-entry in exact rational arithmetic for all six matrices.",
+        "statement": "At (0.474,0.2,40), l=0, the B4s-assembled K_0 is exactly K_UW (+) K_VV. Exact rational LDL^T gives n(K_UW)=1 with the same inertia at K_UW +- 1e-8 I. K_VV has exactly one eigenvalue in (-1e-8,1e-8), and all its others exceed 1e-8."
+      },
+      {
+        "disposition": "supported",
+        "notes": "Confirmed by both reproduced certify_inertia.py and independent Cholesky-Crout exact LDL^T + exact reconstruction: K_VV has n_neg=1, z=0, so K_0^fl has n_neg=2, z=0, giving count 2 by Corollary T0. Independent dgeev + Krein check on exported (K_0^fl, G) further observed exactly 1 negative-Krein imaginary pair (at +-3.187e-7 i) and 596 positive-Krein imaginary pairs.",
+        "statement": "The unprojected floating-point K_0 at this setting has exact inertia n_neg=2, z=0 (its near-kernel eigenvalue is strictly negative). By Corollary T0, the floating pair (K_0^fl, G) therefore has k_r+2k_c+2k_i^-=2."
+      },
+      {
+        "disposition": "supported_with_caveats",
+        "notes": "Independently re-derived (K_VV + delta)a = 0, ||delta||_2 <= ||delta||_F <= sqrt(2)|r|/|a| = eta (exact tight constant is 2/sqrt(3) < sqrt(2)), exact rationality of K~_0, and Weyl's inequality giving lambda_1(K~_VV)=0 and lambda_k(K~_VV) > tau/2 > 0 for k>=2. Independently verified ||delta||_F = 5.982e-13 <= eta = 6.434e-13 <= tau/2 in exact rationals. Minor caveat: in AUTHOR_RESULT.json this combined claim is tagged DERIVATION alone (whereas REPORT.md K9 accurately tags it DER + NUM (exact)).",
+        "statement": "Exact-kernel target: eta = sqrt(2)|K_VV a|/|a| = 6.4e-13 <= tau/2 is certified exactly. The rank-2 symmetric correction delta (||delta||_2 <= eta) together with Weyl's inequality gives n(K~_0)=1 and ker K~_0 = span(0,a,0) exactly."
+      },
+      {
+        "disposition": "supported",
+        "notes": "Independently solved K_UW (x_U, x_W) = (-G_UV a, 0) using our independent exact LDL^T factors, confirmed zero exact residual across all 398 rows (and hence full 597-dimensional K~_0 X1 = -G Phi since X1_V = 0), and verified exact sign S < 0, S = -64.05878236478, 8*pi*h*S = -321.994560120 matching stored B4s S_dir = -321.994560 to 3.732e-10 relative (factor 8*pi*h verified directly against sim/lab/b4s/b4s_spectral.cpp lines 576, 590).",
+        "statement": "S for the target is an exact rational and is negative (~ -64.05878). 8*pi*h*S = -321.994560 matches the stored B4s S_dir to 3.7e-10 relative."
+      },
+      {
+        "disposition": "supported",
+        "notes": "Follows rigorously from Theorem T, Corollary T1, and the certified rational properties of (K~_0, G). Scoped properly to the specific rational target pair at (0.474,0.2,40) only. Independent double-precision dgeev on (K~_0, G) also observed 0 off-axis modes (max|Re|=3.06e-14) and 0 negative-Krein pairs.",
+        "statement": "For the exact-kernel target pair (K~_0, G) at (0.474,0.2,40): k_r+2k_c+2k_i^- = 1-1 = 0. All its companion eigenvalues are imaginary, and the nonzero ones are semisimple and E-definite."
+      },
+      {
+        "disposition": "supported",
+        "notes": "Independently re-derived both lambda^2 S + mu_1 |a|^2 = 0 and the leading-order energy E ~ 2 mu_1 |a|^2 < 0. Independently computed exact Rayleigh quotient rq = -2.369622e-13 giving |lambda| ~ 3.130561e-7. Independent dgeev on exported (K_0^fl, G) directly found a negative-Krein imaginary pair at +-3.1873e-7 i with E = -4.8289e-13 (vs stored B4s 3.211e-7 i and 2*rq*|X|^2 ~ -4.74e-13).",
+        "statement": "A first-order splitting estimate predicts that the zero cluster of the floating K_0 is an imaginary negative-Krein pair with |lambda| ~ 3.13e-7. The stored B4s dgeev cluster is +-3.21e-7 i."
+      },
+      {
+        "disposition": "supported",
+        "notes": "Appropriately classified as HYPOTHESIS with low confidence and narrow scope. Consistent with our independent dgeev comparison: projecting K_0^fl -> K~_0 reduced the zero-cluster split from 3.187e-7 to 1.031e-8 (factor ~31).",
+        "statement": "At this setting, the zero-cluster split in B4s is dominated by the rounding of the assembled matrix rather than by dgeev backward error."
+      },
+      {
+        "disposition": "supported",
+        "notes": "Reproduced identically. Checked data/lab/b4s/spectrum_summary.csv line 14 (minK = -1.156455e-01) vs export dsyev_minK = -1.156455101e-01: |Delta| = 1.01e-8 > 1e-8, whereas %.6e print resolution for ~0.115 is 5e-8. PREREG.md hash unchanged (a6b83cfb...85c3ff); binding rule enforced honestly without post-hoc modification.",
+        "statement": "Binding preregistered verdict at (0.474,0.2,40): UNCERTIFIED. The cause is the preregistered re-assembly check |dsyev minK - stored| <= 1e-8, which failed with Delta=1.01e-8. That tolerance was below the stored %.6e print resolution (5e-8)."
+      },
+      {
+        "disposition": "supported",
+        "notes": "Reproduced identically and clearly segregated as NONBINDING in both code output and report. At print resolution (5e-8 for minK, 5e-10 for minK3), all checks pass and the preregistered mapping gives INDEX-ZERO-PROVEN.",
+        "statement": "A non-binding reading with print-resolution tolerances passes every check and would map to INDEX-ZERO-PROVEN. It is not the verdict."
+      },
+      {
+        "disposition": "supported",
+        "notes": "Verified via web search that Bronski-Johnson-Kapitula (CMP 327, 2014, 521-550, arXiv:1207.3764, doi:10.1007/s00220-014-1949-5) and Kapitula-Promislow (Springer AMS 185, 2013) exist with exact cited metadata; appropriately no theorem number is claimed from unparsed/unretrieved texts and novelty is not claimed.",
+        "statement": "Whether Theorem T coincides with a stated theorem in Bronski-Johnson-Kapitula 2014 or Kapitula-Promislow 2013 is unknown. Novelty is not claimed."
+      },
+      {
+        "disposition": "supported",
+        "notes": "No continuum statement is made anywhere in the patch; B4S-23 and B4S-24 remain explicitly open.",
+        "statement": "The continuum l=0 count and the phase-mode multiplicity remain open (B4S-23, B4S-24)."
+      }
+    ],
+    "findings": [
+      {
+        "confidence": "high",
+        "evidence": "PREREG.md §P3.2 sets |dsyev minK - stored| <= 1e-8, whereas data/lab/b4s/spectrum_summary.csv prints minK=-1.156455e-01 in %.6e format (rounding half-ULP = 5e-8). This run's dsyev_minK=-1.156455101e-01 rounds to the exact stored string yet fails by 1.01e-8, forcing binding verdict UNCERTIFIED despite all exact certification steps P3.3-P3.5 succeeding. Author self-reported this transparently as Deviation D1 without altering PREREG.md.",
+        "finding": "Preregistered minK consistency tolerance (1e-8) was finer than the stored %.6e print resolution (5e-8), causing the binding verdict to be UNCERTIFIED.",
+        "id": "B4K-R0-01",
+        "requested_action": "No change required for step 1 (do not alter PREREG.md post hoc). For step 2 preregistration, set re-assembly consistency tolerances to at least the stored print resolution (e.g., 1 ULP of %.6e plus solver backward error) or compare against bit-exact exported matrices.",
+        "severity": "minor",
+        "target": "research/track-b/B4k-krein-index/PREREG.md §P3.2; research/track-b/B4k-krein-index/REPORT.md §5, §8 D1"
+      },
+      {
+        "confidence": "high",
+        "evidence": "REPORT.md line 104 writes: 'Group the nonzero eigenvalues. For Re lambda > 0, put W_lambda = G(lambda) (+) G(-conj(lambda)).' If read as ranging only over lambda in sigma(A) with Re lambda > 0, it does not explicitly state beforehand why every nu in sigma(A) with Re nu < 0 has -conj(nu) in sigma(A). Reading it as ranging over all lambda with Re lambda > 0 and W_lambda != {0} makes the partition cover all off-axis eigenvalues before Lemma 4 proves dim G(-conj(lambda)) = dim G(lambda).",
+        "finding": "Minor wording ambiguity in the off-axis block indexing of Theorem T's proof.",
+        "id": "B4K-R0-02",
+        "requested_action": "Optionally clarify in a future revision or step-2 reuse that W_lambda is formed for each lambda with Re lambda > 0 such that G(lambda) (+) G(-conj(lambda)) != {0} (or note that the characteristic polynomial det(lambda^2 I + lambda G + K) is real and even in lambda, so spectrum symmetry under lambda -> -conj(lambda) already holds).",
+        "severity": "suggestion",
+        "target": "research/track-b/B4k-krein-index/REPORT.md §2.3 (line 104)"
+      },
+      {
+        "confidence": "high",
+        "evidence": "certify_inertia.py lines 208-221 check K_UW x == rhs (testing one linear solve on unshifted K_UW), but do not explicitly check L D L^T == M on the six factorized matrices. Independently re-running all six factorizations with a Cholesky-Crout implementation and verifying exact entry-by-entry reconstruction L D L^T == M passed with zero discrepancy.",
+        "finding": "certify_inertia.py does not include an explicit exact reconstruction assertion L D L^T == M for the six banded LDL^T factorizations.",
+        "id": "B4K-R0-03",
+        "requested_action": "For step 2, consider adding an explicit exact L D L^T == M verification inside certify_inertia.py (or as a fast banded check) so the certificate is self-checking against any factorization bug.",
+        "severity": "suggestion",
+        "target": "sim/lab/b4k/certify_inertia.py (ldl_band)"
+      },
+      {
+        "confidence": "high",
+        "evidence": "sim/lab/b4k/synthetic_control.cpp lines 135-140 check |re| in (1e-9, 1e-6) for both signs of re, but check im_band (1e-9 < |im| < 1e-6) only inside 'else if (re > 0)'. Also PREREG §P2 specifies premise rejection cond(K') > 1e6, while eigenvalues d_k are drawn from [-2,-0.2] U [0.2,3], so cond(K') <= 15 always (vacuous guard). Neither affects any of the 480 cases run.",
+        "finding": "Minor asymmetries in synthetic_control.cpp ambiguity checking (im_band only for re > 0) and vacuous cond(K') > 1e6 guard.",
+        "id": "B4K-R0-04",
+        "requested_action": "Optional cleanup if synthetic_control.cpp is reused in step 2: check im_band for |re| >= 1e-6 regardless of sign of re.",
+        "severity": "suggestion",
+        "target": "sim/lab/b4k/synthetic_control.cpp (lines 69, 91, 135-140)"
+      },
+      {
+        "confidence": "high",
+        "evidence": "AUTHOR_RESULT.json claim #8 (line 55-56) classifies the statement 'eta = sqrt(2)|K_VV a|/|a| = 6.4e-13 <= tau/2 is certified exactly. The rank-2 symmetric correction delta (||delta||_2 <= eta) together with Weyl's inequality gives n(K~_0)=1 and ker K~_0 = span(0,a,0) exactly' as DERIVATION, whereas REPORT.md claim table K9 (line 275) more accurately labels it 'DER + NUM (exact)'.",
+        "finding": "Slight label simplification in AUTHOR_RESULT.json claim #8 (DERIVATION vs DER + NUM in REPORT.md K9).",
+        "id": "B4K-R0-05",
+        "requested_action": "No action required; REPORT.md K9 is already accurately labelled.",
+        "severity": "minor",
+        "target": ".lab/AUTHOR_RESULT.json (claim #8)"
+      }
+    ],
+    "independence_note": "Independently verified every step of the mathematical derivation (Lemmas 1–5, Theorem T, Corollaries T0 & T1, Remarks, the rank-2 projection norm bound ||delta||_2 <= ||delta||_F <= sqrt(2)|r|/|a|, Weyl's inequality, exact rationality of K~_0, validity of X1 for K~_0, the 8*pi*h scaling against sim/lab/b4s/b4s_spectral.cpp, and the first-order zero-cluster splitting and energy formulas). Independently re-ran sh sim/lab/b4k/run_step1.sh into data/lab/scratch/ and confirmed byte-for-byte identity of synthetic_control.csv, k0_export_w0474_h02_r40.txt, inertia_w0474_h02_r40.txt, and summary.txt (excluding the RUNTIME line), plus SHA256SUMS.txt and PREREG.md SHA256. Wrote and executed an independent Python exact-rational Cholesky-Crout LDL^T script (data/lab/scratch/independent_verify.py) that re-computed all six inertias, explicitly reconstructed L D L^T == M entry-by-entry in exact arithmetic with zero discrepancy, re-computed delta, ||delta||_F, eta, X1 (zero residual), S, and the Rayleigh quotient. Constructed and verified three discriminating edge cases not tested by the author's synthetic control: (1) a 3x3 gyroscopic pencil with a non-semisimple 2x2 Jordan block at +-i (Hamiltonian-Hopf), confirming Theorem T holds with Jordan blocks on iR; (2) an S=0 counterexample with a 4-Jordan block at 0, confirming necessity of premise (C); (3) a 4x4 pencil with n(K)=3, S=-3<0, and a negative-Krein imaginary pair. Wrote and ran an independent C++ LAPACK dgeev + Krein-signature verifier (data/lab/scratch/check_krein_exported.cpp) directly on the exported (K_0^fl, G) and projected (K~_0, G), confirming that K_0^fl has exactly 1 negative-Krein pair (at +-3.187e-7 i, E=-4.829e-13) and 596 positive-Krein pairs, while K~_0 has 0 negative-Krein pairs and a 31x smaller zero cluster (1.031e-8). Independently verified all three literature references (Bronski-Johnson-Kapitula 2014 including DOI 10.1007/s00220-014-1949-5, Horn & Johnson 2013 Thm 4.3.1 & 4.5.8, Kapitula & Promislow 2013) via web search, and audited PATCH.diff for scope and frozen-file compliance (11 new files, all inside scope_paths, 0 existing files modified).",
+    "reproduced": [
+      {
+        "cmd": "B4K_OUT=data/lab/scratch/review_b4k_out B4K_BUILD=data/lab/scratch/review_b4k_build sh sim/lab/b4k/run_step1.sh",
+        "matched": true,
+        "notes": "Exit 0 in 38s. synthetic_control.csv, k0_export_w0474_h02_r40.txt, inertia_w0474_h02_r40.txt, and summary.txt (excluding RUNTIME) matched committed files byte-for-byte (0 diff). VERDICT: UNCERTIFIED; batch A 240/240 MATCH PASS; batch B 240/240 MATCH PASS; P=0 certified for exact-kernel target."
+      },
+      {
+        "cmd": "(cd data/lab/b4k && shasum -a 256 -c SHA256SUMS.txt) && shasum -a 256 research/track-b/B4k-krein-index/PREREG.md",
+        "matched": true,
+        "notes": "All 4 data files OK; PREREG.md SHA256 = a6b83cfb160abb4f6300a8a5441b4ca2b89c1cf4eabdb1de0ddf85909b85c3ff matches AUTHOR_RESULT.json and REPORT.md."
+      },
+      {
+        "cmd": "python3 -I data/lab/scratch/independent_verify.py",
+        "matched": true,
+        "notes": "Independent Cholesky-Crout exact rational LDL^T + exact entry-by-entry L D L^T == M reconstruction passed for all 6 matrices (K_UW -tau/0/+tau: n_neg=1,1,1; K_VV -tau/0/+tau: n_neg=1,1,0). Independently verified ||delta||_F=5.982e-13 <= eta=6.434e-13 <= tau/2, zero-residual X1, exact S=-64.05878236478 (8*pi*h*S=-321.994560120), rq=-2.369622e-13, plus 3 discriminating edge cases (Hamiltonian-Hopf Jordan-2 block at +-i, S=0 4-Jordan block at 0, n=3 S<0 negative-Krein pair)."
+      },
+      {
+        "cmd": "g++ -O2 -std=c++17 data/lab/scratch/check_krein_exported.cpp -o data/lab/scratch/check_krein_exported -framework Accelerate && VECLIB_MAXIMUM_THREADS=1 OMP_NUM_THREADS=1 data/lab/scratch/check_krein_exported",
+        "matched": true,
+        "notes": "Independent dgeev + Krein signature check on exported (K_0^fl, G): 597 imaginary pairs, max|Re|=1.434e-14, exactly 1 negative-Krein pair at +-3.1873e-7 i (E=-4.8289e-13) and 596 positive-Krein pairs (minPosKap=5.864e-6). On double-precision projected (K~_0, G): 0 negative-Krein pairs, max|Re|=3.063e-14, zero-cluster split shrinks to 1.031e-8."
+      },
+      {
+        "cmd": "python3 -I -c \"<csv audit of data/lab/b4k/synthetic_control.csv>\"",
+        "matched": true,
+        "notes": "All batch A and batch B counts in REPORT.md §3 and AUTHOR_RESULT.json verified exactly against the 480 CSV rows."
+      }
+    ],
+    "summary": "Accept. The B4k step 1 submission is mathematically sound, self-contained, bit-for-bit reproducible, properly scoped under N3, and exemplary in its adherence to preregistration governance. Theorem T (k_r + 2k_c + 2k_i^- = n(K) - [S<0]), Lemmas 1–5, Corollaries T0 & T1, and the exact-kernel projection error bound all hold under independent re-derivation, including with non-semisimple purely imaginary Jordan blocks (verified by an independent Hamiltonian-Hopf test) and failing as required when premise (C) is violated (S=0 counterexample). All six exact rational LDL^T inertias, exact S < 0, and exact-kernel target properties at (0.474, 0.2, 40) were reproduced byte-for-byte and independently confirmed via a separate Cholesky-Crout exact rational factorization with full L D L^T == M entry-by-entry reconstruction, plus an independent dgeev Krein-signature verification of both (K_0^fl, G) and (K~_0, G). The author honestly reported the binding verdict UNCERTIFIED due to their own preregistered minK tolerance (1e-8) being tighter than the stored %.6e print resolution (5e-8), without editing PREREG.md post hoc. All references are real and accurately cited, and PATCH.diff touches only 11 new files strictly within scope_paths. Only minor/suggestion findings remain for step 2.",
+    "verdict": "accept"
+  },
+  "note": "Recorded verbatim by the lab runner from its local invocation log, under owner decision OD-003 (option A). This record is provenance only. It does not change the status of any claim; claims-register updates require a reviewed lab PR."
+}

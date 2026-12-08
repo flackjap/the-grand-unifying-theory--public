@@ -1,0 +1,162 @@
+omega,r_max,check,value,tolerance,result,role
+0.7,40.0,"export: K exactly symmetric, G exactly skew, K in band (C++)","asym=0 nonskew=0 offband=0","0",OK,binding
+0.7,40.0,"K_0 = K_UW (+) K_VV: no U-V or V-W entry","","",OK,binding
+0.7,40.0,"G nonzero only on (U_i,V_i),(V_i,U_i); G_VU = -G_UV exactly","nnz=398","2N",OK,binding
+0.7,40.0,"background vector a has N entries, all > 0 (nodeless)","","",OK,binding
+0.7,40.0,"all six exact LDL^T factorizations without zero pivot","","",OK,binding
+0.7,40.0,"K_UW: n(K-tau I) = n(K) = n(K+tau I) (no eigenvalue in [-tau,tau])","1/1/1","equal",OK,binding
+0.7,40.0,"K_VV: n(K_VV+tau I)=0 and n(K_VV-tau I)=1 (one eigenvalue in (-tau,tau))","0/1","0/1",OK,binding
+0.7,40.0,"eta <= tau/2  (exact: 8|K_VV a|^2 <= tau^2 |a|^2)","8.2671e-15","5e-9",OK,binding
+0.7,40.0,"exact solve: K_UW X1 = -G Phi holds with zero residual","","",OK,binding
+0.7,40.0,"S != 0 (exact)","-2.091314440e+01","!=0",OK,binding
+0.7,40.0,"stored B4s rows found (spectrum_summary, r2_checks S_dir)","","",OK,binding
+0.7,40.0,"|bg_Q - stored| <= 1e-7","4.200e-09","1e-7",OK,binding
+0.7,40.0,"|bg_C - stored| <= 1e-7","3.600e-09","1e-7",OK,binding
+0.7,40.0,"|dsyev minK - stored| <= ulp/2 + 1e-8 (S3, print resolution)","4.270e-08","6.000e-08",OK,binding
+0.7,40.0,"|dsyev minK - stored| <= 1e-8 (step-1 rule, secondary)","4.270e-08","1e-8",FAIL,secondary
+0.7,40.0,"|dsyev minK3 - stored| <= ulp/2 + 1e-8 (S3, print resolution)","1.100e-11","1.050e-08",OK,binding
+0.7,40.0,"|dsyev minK3 - stored| <= 1e-8 (step-1 rule, secondary)","1.100e-11","1e-8",OK,secondary
+0.7,40.0,"|8 pi h S - S_dir(stored)|/|S_dir| <= 1e-6","3.049e-09","1e-6",OK,binding
+0.7,40.0,"synthetic control batch A (pre-registered) PASS","","",OK,binding
+0.7,40.0,"floating-pair rule (a): n(K0fl) odd & nonsingular => dgeev(A) has >=1 eigenvalue with WI==0, WR>0","n(K0fl)=1 nonsingular=True n_posreal=1",">=1 if n odd",PASS,floating-pair-binding
+0.7,40.0,"floating-pair rule (a'): parity of #(WI==0, WR>0) in dgeev(A) = parity of n(K0fl)","n_posreal=1 n(K0fl)=1","equal parity",CONSISTENT,floating-pair-secondary
+0.7,40.0,"floating-pair rule (b): first-order type and magnitude (factor 1.25)","pred REAL 2.3349e-08 / obs REAL 1.6947e-08","type equal, ratio in [0.8,1.25]",MAG-DISAGREE,floating-pair-nonbinding
+0.7,40.0,"floating-pair rule (c): stored split type vs expected","stored REAL expected REAL","equal",AGREE,floating-pair-secondary
+0.9,40.0,"export: K exactly symmetric, G exactly skew, K in band (C++)","asym=0 nonskew=0 offband=0","0",OK,binding
+0.9,40.0,"K_0 = K_UW (+) K_VV: no U-V or V-W entry","","",OK,binding
+0.9,40.0,"G nonzero only on (U_i,V_i),(V_i,U_i); G_VU = -G_UV exactly","nnz=398","2N",OK,binding
+0.9,40.0,"background vector a has N entries, all > 0 (nodeless)","","",OK,binding
+0.9,40.0,"all six exact LDL^T factorizations without zero pivot","","",OK,binding
+0.9,40.0,"K_UW: n(K-tau I) = n(K) = n(K+tau I) (no eigenvalue in [-tau,tau])","1/1/1","equal",OK,binding
+0.9,40.0,"K_VV: n(K_VV+tau I)=0 and n(K_VV-tau I)=1 (one eigenvalue in (-tau,tau))","0/1","0/1",OK,binding
+0.9,40.0,"eta <= tau/2  (exact: 8|K_VV a|^2 <= tau^2 |a|^2)","7.3031e-15","5e-9",OK,binding
+0.9,40.0,"exact solve: K_UW X1 = -G Phi holds with zero residual","","",OK,binding
+0.9,40.0,"S != 0 (exact)","-1.569135677e+01","!=0",OK,binding
+0.9,40.0,"stored B4s rows found (spectrum_summary, r2_checks S_dir)","","",OK,binding
+0.9,40.0,"|bg_Q - stored| <= 1e-7","5.000e-10","1e-7",OK,binding
+0.9,40.0,"|bg_C - stored| <= 1e-7","2.300e-09","1e-7",OK,binding
+0.9,40.0,"|dsyev minK - stored| <= ulp/2 + 1e-8 (S3, print resolution)","3.360e-08","6.000e-08",OK,binding
+0.9,40.0,"|dsyev minK - stored| <= 1e-8 (step-1 rule, secondary)","3.360e-08","1e-8",FAIL,secondary
+0.9,40.0,"|dsyev minK3 - stored| <= ulp/2 + 1e-8 (S3, print resolution)","4.570e-10","1.050e-08",OK,binding
+0.9,40.0,"|dsyev minK3 - stored| <= 1e-8 (step-1 rule, secondary)","4.570e-10","1e-8",OK,secondary
+0.9,40.0,"|8 pi h S - S_dir(stored)|/|S_dir| <= 1e-6","2.101e-09","1e-6",OK,binding
+0.9,40.0,"synthetic control batch A (pre-registered) PASS","","",OK,binding
+0.9,40.0,"floating-pair rule (a): n(K0fl) odd & nonsingular => dgeev(A) has >=1 eigenvalue with WI==0, WR>0","n(K0fl)=1 nonsingular=True n_posreal=1",">=1 if n odd",PASS,floating-pair-binding
+0.9,40.0,"floating-pair rule (a'): parity of #(WI==0, WR>0) in dgeev(A) = parity of n(K0fl)","n_posreal=1 n(K0fl)=1","equal parity",CONSISTENT,floating-pair-secondary
+0.9,40.0,"floating-pair rule (b): first-order type and magnitude (factor 1.25)","pred REAL 1.0155e-08 / obs REAL 3.7739e-08","type equal, ratio in [0.8,1.25]",MAG-DISAGREE,floating-pair-nonbinding
+0.9,40.0,"floating-pair rule (c): stored split type vs expected","stored REAL expected REAL","equal",AGREE,floating-pair-secondary
+0.3,40.0,"export: K exactly symmetric, G exactly skew, K in band (C++)","asym=0 nonskew=0 offband=0","0",OK,binding
+0.3,40.0,"K_0 = K_UW (+) K_VV: no U-V or V-W entry","","",OK,binding
+0.3,40.0,"G nonzero only on (U_i,V_i),(V_i,U_i); G_VU = -G_UV exactly","nnz=398","2N",OK,binding
+0.3,40.0,"background vector a has N entries, all > 0 (nodeless)","","",OK,binding
+0.3,40.0,"all six exact LDL^T factorizations without zero pivot","","",OK,binding
+0.3,40.0,"K_UW: n(K-tau I) = n(K) = n(K+tau I) (no eigenvalue in [-tau,tau])","1/1/1","equal",OK,binding
+0.3,40.0,"K_VV: n(K_VV+tau I)=0 and n(K_VV-tau I)=1 (one eigenvalue in (-tau,tau))","0/1","0/1",OK,binding
+0.3,40.0,"eta <= tau/2  (exact: 8|K_VV a|^2 <= tau^2 |a|^2)","3.6436e-14","5e-9",OK,binding
+0.3,40.0,"exact solve: K_UW X1 = -G Phi holds with zero residual","","",OK,binding
+0.3,40.0,"S != 0 (exact)","-2.945087653e+02","!=0",OK,binding
+0.3,40.0,"stored B4s rows found (spectrum_summary, r2_checks S_dir)","","",OK,binding
+0.3,40.0,"|bg_Q - stored| <= 1e-7","1.700e-09","1e-7",OK,binding
+0.3,40.0,"|bg_C - stored| <= 1e-7","4.100e-09","1e-7",OK,binding
+0.3,40.0,"|dsyev minK - stored| <= ulp/2 + 1e-8 (S3, print resolution)","3.920e-09","1.500e-08",OK,binding
+0.3,40.0,"|dsyev minK - stored| <= 1e-8 (step-1 rule, secondary)","3.920e-09","1e-8",OK,secondary
+0.3,40.0,"|dsyev minK3 - stored| <= ulp/2 + 1e-8 (S3, print resolution)","5.300e-11","1.050e-08",OK,binding
+0.3,40.0,"|dsyev minK3 - stored| <= 1e-8 (step-1 rule, secondary)","5.300e-11","1e-8",OK,secondary
+0.3,40.0,"|8 pi h S - S_dir(stored)|/|S_dir| <= 1e-6","2.319e-10","1e-6",OK,binding
+0.3,40.0,"synthetic control batch A (pre-registered) PASS","","",OK,binding
+0.3,40.0,"floating-pair rule (a): n(K0fl) odd & nonsingular => dgeev(A) has >=1 eigenvalue with WI==0, WR>0","n(K0fl)=2 nonsingular=True n_posreal=0",">=1 if n odd",N/A,floating-pair-binding
+0.3,40.0,"floating-pair rule (a'): parity of #(WI==0, WR>0) in dgeev(A) = parity of n(K0fl)","n_posreal=0 n(K0fl)=2","equal parity",CONSISTENT,floating-pair-secondary
+0.3,40.0,"floating-pair rule (b): first-order type and magnitude (factor 1.25)","pred IMAG 4.3433e-08 / obs IMAG 7.8999e-08","type equal, ratio in [0.8,1.25]",MAG-DISAGREE,floating-pair-nonbinding
+0.3,40.0,"floating-pair rule (c): stored split type vs expected","stored IMAG expected IMAG","equal",AGREE,floating-pair-secondary
+0.7,60.0,"export: K exactly symmetric, G exactly skew, K in band (C++)","asym=0 nonskew=0 offband=0","0",OK,binding
+0.7,60.0,"K_0 = K_UW (+) K_VV: no U-V or V-W entry","","",OK,binding
+0.7,60.0,"G nonzero only on (U_i,V_i),(V_i,U_i); G_VU = -G_UV exactly","nnz=598","2N",OK,binding
+0.7,60.0,"background vector a has N entries, all > 0 (nodeless)","","",OK,binding
+0.7,60.0,"all six exact LDL^T factorizations without zero pivot","","",OK,binding
+0.7,60.0,"K_UW: n(K-tau I) = n(K) = n(K+tau I) (no eigenvalue in [-tau,tau])","1/1/1","equal",OK,binding
+0.7,60.0,"K_VV: n(K_VV+tau I)=0 and n(K_VV-tau I)=1 (one eigenvalue in (-tau,tau))","0/1","0/1",OK,binding
+0.7,60.0,"eta <= tau/2  (exact: 8|K_VV a|^2 <= tau^2 |a|^2)","7.6338e-15","5e-9",OK,binding
+0.7,60.0,"exact solve: K_UW X1 = -G Phi holds with zero residual","","",OK,binding
+0.7,60.0,"S != 0 (exact)","-2.022238773e+01","!=0",OK,binding
+0.7,60.0,"stored B4s rows found (spectrum_summary, r2_checks S_dir)","","",OK,binding
+0.7,60.0,"|bg_Q - stored| <= 1e-7","4.200e-09","1e-7",OK,binding
+0.7,60.0,"|bg_C - stored| <= 1e-7","3.700e-09","1e-7",OK,binding
+0.7,60.0,"|dsyev minK - stored| <= ulp/2 + 1e-8 (S3, print resolution)","4.270e-08","6.000e-08",OK,binding
+0.7,60.0,"|dsyev minK - stored| <= 1e-8 (step-1 rule, secondary)","4.270e-08","1e-8",FAIL,secondary
+0.7,60.0,"|dsyev minK3 - stored| <= ulp/2 + 1e-8 (S3, print resolution)","1.500e-11","1.050e-08",OK,binding
+0.7,60.0,"|dsyev minK3 - stored| <= 1e-8 (step-1 rule, secondary)","1.500e-11","1e-8",OK,secondary
+0.7,60.0,"|8 pi h S - S_dir(stored)|/|S_dir| <= 1e-6","4.034e-09","1e-6",OK,binding
+0.7,60.0,"synthetic control batch A (pre-registered) PASS","","",OK,binding
+0.7,60.0,"floating-pair rule (a): n(K0fl) odd & nonsingular => dgeev(A) has >=1 eigenvalue with WI==0, WR>0","n(K0fl)=1 nonsingular=True n_posreal=1",">=1 if n odd",PASS,floating-pair-binding
+0.7,60.0,"floating-pair rule (a'): parity of #(WI==0, WR>0) in dgeev(A) = parity of n(K0fl)","n_posreal=1 n(K0fl)=1","equal parity",CONSISTENT,floating-pair-secondary
+0.7,60.0,"floating-pair rule (b): first-order type and magnitude (factor 1.25)","pred REAL 2.9627e-08 / obs REAL 4.9402e-08","type equal, ratio in [0.8,1.25]",MAG-DISAGREE,floating-pair-nonbinding
+0.7,60.0,"floating-pair rule (c): stored split type vs expected","stored REAL expected REAL","equal",AGREE,floating-pair-secondary
+0.474,60.0,"export: K exactly symmetric, G exactly skew, K in band (C++)","asym=0 nonskew=0 offband=0","0",OK,binding
+0.474,60.0,"K_0 = K_UW (+) K_VV: no U-V or V-W entry","","",OK,binding
+0.474,60.0,"G nonzero only on (U_i,V_i),(V_i,U_i); G_VU = -G_UV exactly","nnz=598","2N",OK,binding
+0.474,60.0,"background vector a has N entries, all > 0 (nodeless)","","",OK,binding
+0.474,60.0,"all six exact LDL^T factorizations without zero pivot","","",OK,binding
+0.474,60.0,"K_UW: n(K-tau I) = n(K) = n(K+tau I) (no eigenvalue in [-tau,tau])","1/1/1","equal",OK,binding
+0.474,60.0,"K_VV: n(K_VV+tau I)=0 and n(K_VV-tau I)=1 (one eigenvalue in (-tau,tau))","0/1","0/1",OK,binding
+0.474,60.0,"eta <= tau/2  (exact: 8|K_VV a|^2 <= tau^2 |a|^2)","6.4295e-13","5e-9",OK,binding
+0.474,60.0,"exact solve: K_UW X1 = -G Phi holds with zero residual","","",OK,binding
+0.474,60.0,"S != 0 (exact)","-6.112625675e+01","!=0",OK,binding
+0.474,60.0,"stored B4s rows found (spectrum_summary, r2_checks S_dir)","","",OK,binding
+0.474,60.0,"|bg_Q - stored| <= 1e-7","4.900e-09","1e-7",OK,binding
+0.474,60.0,"|bg_C - stored| <= 1e-7","4.000e-09","1e-7",OK,binding
+0.474,60.0,"|dsyev minK - stored| <= ulp/2 + 1e-8 (S3, print resolution)","1.010e-08","6.000e-08",OK,binding
+0.474,60.0,"|dsyev minK - stored| <= 1e-8 (step-1 rule, secondary)","1.010e-08","1e-8",FAIL,secondary
+0.474,60.0,"|dsyev minK3 - stored| <= ulp/2 + 1e-8 (S3, print resolution)","2.190e-10","1.050e-08",OK,binding
+0.474,60.0,"|dsyev minK3 - stored| <= 1e-8 (step-1 rule, secondary)","2.190e-10","1e-8",OK,secondary
+0.474,60.0,"|8 pi h S - S_dir(stored)|/|S_dir| <= 1e-6","1.213e-09","1e-6",OK,binding
+0.474,60.0,"synthetic control batch A (pre-registered) PASS","","",OK,binding
+0.474,60.0,"floating-pair rule (a): n(K0fl) odd & nonsingular => dgeev(A) has >=1 eigenvalue with WI==0, WR>0","n(K0fl)=2 nonsingular=True n_posreal=0",">=1 if n odd",N/A,floating-pair-binding
+0.474,60.0,"floating-pair rule (a'): parity of #(WI==0, WR>0) in dgeev(A) = parity of n(K0fl)","n_posreal=0 n(K0fl)=2","equal parity",CONSISTENT,floating-pair-secondary
+0.474,60.0,"floating-pair rule (b): first-order type and magnitude (factor 1.25)","pred IMAG 3.2083e-07 / obs IMAG 3.2225e-07","type equal, ratio in [0.8,1.25]",AGREE,floating-pair-nonbinding
+0.474,60.0,"floating-pair rule (c): stored split type vs expected","stored IMAG expected IMAG","equal",AGREE,floating-pair-secondary
+0.9,60.0,"export: K exactly symmetric, G exactly skew, K in band (C++)","asym=0 nonskew=0 offband=0","0",OK,binding
+0.9,60.0,"K_0 = K_UW (+) K_VV: no U-V or V-W entry","","",OK,binding
+0.9,60.0,"G nonzero only on (U_i,V_i),(V_i,U_i); G_VU = -G_UV exactly","nnz=598","2N",OK,binding
+0.9,60.0,"background vector a has N entries, all > 0 (nodeless)","","",OK,binding
+0.9,60.0,"all six exact LDL^T factorizations without zero pivot","","",OK,binding
+0.9,60.0,"K_UW: n(K-tau I) = n(K) = n(K+tau I) (no eigenvalue in [-tau,tau])","1/1/1","equal",OK,binding
+0.9,60.0,"K_VV: n(K_VV+tau I)=0 and n(K_VV-tau I)=1 (one eigenvalue in (-tau,tau))","0/1","0/1",OK,binding
+0.9,60.0,"eta <= tau/2  (exact: 8|K_VV a|^2 <= tau^2 |a|^2)","7.4639e-13","5e-9",OK,binding
+0.9,60.0,"exact solve: K_UW X1 = -G Phi holds with zero residual","","",OK,binding
+0.9,60.0,"S != 0 (exact)","-1.505358617e+01","!=0",OK,binding
+0.9,60.0,"stored B4s rows found (spectrum_summary, r2_checks S_dir)","","",OK,binding
+0.9,60.0,"|bg_Q - stored| <= 1e-7","3.000e-09","1e-7",OK,binding
+0.9,60.0,"|bg_C - stored| <= 1e-7","4.700e-09","1e-7",OK,binding
+0.9,60.0,"|dsyev minK - stored| <= ulp/2 + 1e-8 (S3, print resolution)","3.340e-08","6.000e-08",OK,binding
+0.9,60.0,"|dsyev minK - stored| <= 1e-8 (step-1 rule, secondary)","3.340e-08","1e-8",FAIL,secondary
+0.9,60.0,"|dsyev minK3 - stored| <= ulp/2 + 1e-8 (S3, print resolution)","4.870e-10","1.050e-08",OK,binding
+0.9,60.0,"|dsyev minK3 - stored| <= 1e-8 (step-1 rule, secondary)","4.870e-10","1e-8",OK,secondary
+0.9,60.0,"|8 pi h S - S_dir(stored)|/|S_dir| <= 1e-6","1.724e-09","1e-6",OK,binding
+0.9,60.0,"synthetic control batch A (pre-registered) PASS","","",OK,binding
+0.9,60.0,"floating-pair rule (a): n(K0fl) odd & nonsingular => dgeev(A) has >=1 eigenvalue with WI==0, WR>0","n(K0fl)=2 nonsingular=True n_posreal=0",">=1 if n odd",N/A,floating-pair-binding
+0.9,60.0,"floating-pair rule (a'): parity of #(WI==0, WR>0) in dgeev(A) = parity of n(K0fl)","n_posreal=0 n(K0fl)=2","equal parity",CONSISTENT,floating-pair-secondary
+0.9,60.0,"floating-pair rule (b): first-order type and magnitude (factor 1.25)","pred IMAG 2.5453e-07 / obs IMAG 2.5381e-07","type equal, ratio in [0.8,1.25]",AGREE,floating-pair-nonbinding
+0.9,60.0,"floating-pair rule (c): stored split type vs expected","stored IMAG expected IMAG","equal",AGREE,floating-pair-secondary
+0.3,60.0,"export: K exactly symmetric, G exactly skew, K in band (C++)","asym=0 nonskew=0 offband=0","0",OK,binding
+0.3,60.0,"K_0 = K_UW (+) K_VV: no U-V or V-W entry","","",OK,binding
+0.3,60.0,"G nonzero only on (U_i,V_i),(V_i,U_i); G_VU = -G_UV exactly","nnz=598","2N",OK,binding
+0.3,60.0,"background vector a has N entries, all > 0 (nodeless)","","",OK,binding
+0.3,60.0,"all six exact LDL^T factorizations without zero pivot","","",OK,binding
+0.3,60.0,"K_UW: n(K-tau I) = n(K) = n(K+tau I) (no eigenvalue in [-tau,tau])","1/1/1","equal",OK,binding
+0.3,60.0,"K_VV: n(K_VV+tau I)=0 and n(K_VV-tau I)=1 (one eigenvalue in (-tau,tau))","0/1","0/1",OK,binding
+0.3,60.0,"eta <= tau/2  (exact: 8|K_VV a|^2 <= tau^2 |a|^2)","3.6585e-14","5e-9",OK,binding
+0.3,60.0,"exact solve: K_UW X1 = -G Phi holds with zero residual","","",OK,binding
+0.3,60.0,"S != 0 (exact)","-2.706004947e+02","!=0",OK,binding
+0.3,60.0,"stored B4s rows found (spectrum_summary, r2_checks S_dir)","","",OK,binding
+0.3,60.0,"|bg_Q - stored| <= 1e-7","1.800e-09","1e-7",OK,binding
+0.3,60.0,"|bg_C - stored| <= 1e-7","4.100e-09","1e-7",OK,binding
+0.3,60.0,"|dsyev minK - stored| <= ulp/2 + 1e-8 (S3, print resolution)","8.600e-10","1.500e-08",OK,binding
+0.3,60.0,"|dsyev minK - stored| <= 1e-8 (step-1 rule, secondary)","8.600e-10","1e-8",OK,secondary
+0.3,60.0,"|dsyev minK3 - stored| <= ulp/2 + 1e-8 (S3, print resolution)","9.500e-11","1.050e-08",OK,binding
+0.3,60.0,"|dsyev minK3 - stored| <= 1e-8 (step-1 rule, secondary)","9.500e-11","1e-8",OK,secondary
+0.3,60.0,"|8 pi h S - S_dir(stored)|/|S_dir| <= 1e-6","1.909e-10","1e-6",OK,binding
+0.3,60.0,"synthetic control batch A (pre-registered) PASS","","",OK,binding
+0.3,60.0,"floating-pair rule (a): n(K0fl) odd & nonsingular => dgeev(A) has >=1 eigenvalue with WI==0, WR>0","n(K0fl)=2 nonsingular=True n_posreal=0",">=1 if n odd",N/A,floating-pair-binding
+0.3,60.0,"floating-pair rule (a'): parity of #(WI==0, WR>0) in dgeev(A) = parity of n(K0fl)","n_posreal=0 n(K0fl)=2","equal parity",CONSISTENT,floating-pair-secondary
+0.3,60.0,"floating-pair rule (b): first-order type and magnitude (factor 1.25)","pred IMAG 4.5396e-08 / obs IMAG 5.9889e-08","type equal, ratio in [0.8,1.25]",MAG-DISAGREE,floating-pair-nonbinding
+0.3,60.0,"floating-pair rule (c): stored split type vs expected","stored IMAG expected IMAG","equal",AGREE,floating-pair-secondary

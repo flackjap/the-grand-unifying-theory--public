@@ -1,0 +1,5 @@
+# PREREG.md frozen at 2026-12-08T12:19:50Z (UTC), before any run of the b6d binary (no cap, including 5000, had been run)
+b622b5ab60d6500b5a14eddd4586e8517af748c8f9c1319db0595b739c24bb2d  research/track-b/B6d-two-body-solver-control/PREREG.md
+# code at freeze (may receive bug fixes later; any change is listed in REPORT.md)
+2f876b865049b993cee92ae9d850b0e8b1166885ff6dd5d979a71a28b558b4a4  sim/lab/b6d/e7_two_body_b6d.cpp
+7db43b69fa88879fb88fe8b22dfec2bf2b634f4a9eefe54e20f56377e6b7bed4  sim/lab/b6d/run_b6d.py

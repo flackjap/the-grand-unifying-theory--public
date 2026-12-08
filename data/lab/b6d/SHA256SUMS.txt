@@ -1,0 +1,10 @@
+b622b5ab60d6500b5a14eddd4586e8517af748c8f9c1319db0595b739c24bb2d  research/track-b/B6d-two-body-solver-control/PREREG.md
+a0da5645737c99f47b020a7835c15ed34a3c671928ec8f796c5cd99042a0c513  research/track-b/B6d-two-body-solver-control/PREREG.sha256.txt
+b3e34d3b010a2a08080752859453a0e5587d479aa1602ce0d3dd7bfd46f873eb  research/track-b/B6d-two-body-solver-control/REPORT.md
+2f876b865049b993cee92ae9d850b0e8b1166885ff6dd5d979a71a28b558b4a4  sim/lab/b6d/e7_two_body_b6d.cpp
+5dd683666275efadba74d852351a4e1bc7dfa8371bfd48fd43019c2597a240d2  sim/lab/b6d/run_b6d.py
+a66c1e53888e106e97fd9c3620f9391866b9859605960eda3187cdcaf001f1d5  sim/lab/b6d/DIFF_NOTE.md
+0cc102d607548eccc150aa81bc0e9cb172cdbc728c771c388a60cfb9c71afc31  data/lab/b6d/ladder.csv
+0822ff3c36ae91e8cd99a2ee2aaa7fd71b77bc60d710f8f1c91d10e05be7989e  data/lab/b6d/reguard.csv
+859787ed2f42b554646df1c3a99087d2ee74c800c034c65af2020ddb8363c0ab  data/lab/b6d/verdict.csv
+2baf5f4c23d747c2ad083db73c091d1e8b587a064b808ff9f7bb863113e3ddef  data/lab/b6d/timing.csv

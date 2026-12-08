@@ -1,38 +1,372 @@
 {
   "schema": "gutlab-daily-manifest/2",
-  "run_id": "lab-20261206-0931-a4b9",
-  "date": "2026-12-06",
+  "run_id": "lab-20261208-1350-26b7",
+  "date": "2026-12-08",
   "timezone": "Europe/Belgrade",
-  "status": "COMPLETED_WITH_ERRORS",
-  "ready_for_review": false,
-  "narrative": "deterministic",
-  "report_path": "docs/research/daily-reports/2026-12-06-lab-20261206-0931-a4b9.md",
-  "report_ref": "481e6f0ecd88a5390e42cd3046d63b79a13a0aeb",
+  "status": "READY",
+  "ready_for_review": true,
+  "narrative": "reporter",
+  "report_path": "docs/research/daily-reports/2026-12-08-lab-20261208-1350-26b7.md",
+  "report_ref": "f8c5947268478d4a2156416c084d8bdd473c9c08",
   "branch": "main",
   "owner_decisions_path": "docs/research/OWNER_DECISIONS.md",
-  "evidence": [],
-  "pending_not_ready": [
+  "evidence": [
     {
-      "task_id": "t1205-1d74d1",
-      "title": "B4k: Finite-matrix Hamiltonian-Krein index count for the l=0 sector of the discretized M-FLS soliton linearization, with certified inertia, box scaling and a discriminating excited-state control (B4s ",
-      "status": "FAILED",
-      "step": "AUTHORING",
-      "why_not_evidence": "not committed"
+      "path": "data/lab/b4k/SHA256SUMS.txt",
+      "ref": "e773d148baea2920e1aa50fbf9ce78a80519804e",
+      "task_id": "t1208-776601",
+      "branch": "lab/t1208-776601",
+      "pr": "https://github.com/flackjap/the-grand-unifying-theory/pull/58",
+      "review": "cross-provider"
+    },
+    {
+      "path": "data/lab/b4k/inertia_w0474_h02_r40.txt",
+      "ref": "e773d148baea2920e1aa50fbf9ce78a80519804e",
+      "task_id": "t1208-776601",
+      "branch": "lab/t1208-776601",
+      "pr": "https://github.com/flackjap/the-grand-unifying-theory/pull/58",
+      "review": "cross-provider"
+    },
+    {
+      "path": "data/lab/b4k/k0_export_w0474_h02_r40.txt",
+      "ref": "e773d148baea2920e1aa50fbf9ce78a80519804e",
+      "task_id": "t1208-776601",
+      "branch": "lab/t1208-776601",
+      "pr": "https://github.com/flackjap/the-grand-unifying-theory/pull/58",
+      "review": "cross-provider"
+    },
+    {
+      "path": "data/lab/b4k/summary.txt",
+      "ref": "e773d148baea2920e1aa50fbf9ce78a80519804e",
+      "task_id": "t1208-776601",
+      "branch": "lab/t1208-776601",
+      "pr": "https://github.com/flackjap/the-grand-unifying-theory/pull/58",
+      "review": "cross-provider"
+    },
+    {
+      "path": "data/lab/b4k/synthetic_control.csv",
+      "ref": "e773d148baea2920e1aa50fbf9ce78a80519804e",
+      "task_id": "t1208-776601",
+      "branch": "lab/t1208-776601",
+      "pr": "https://github.com/flackjap/the-grand-unifying-theory/pull/58",
+      "review": "cross-provider"
+    },
+    {
+      "path": "research/track-b/B4k-krein-index/PREREG.md",
+      "ref": "e773d148baea2920e1aa50fbf9ce78a80519804e",
+      "task_id": "t1208-776601",
+      "branch": "lab/t1208-776601",
+      "pr": "https://github.com/flackjap/the-grand-unifying-theory/pull/58",
+      "review": "cross-provider"
+    },
+    {
+      "path": "research/track-b/B4k-krein-index/REPORT.md",
+      "ref": "e773d148baea2920e1aa50fbf9ce78a80519804e",
+      "task_id": "t1208-776601",
+      "branch": "lab/t1208-776601",
+      "pr": "https://github.com/flackjap/the-grand-unifying-theory/pull/58",
+      "review": "cross-provider"
+    },
+    {
+      "path": "sim/lab/b4k/certify_inertia.py",
+      "ref": "e773d148baea2920e1aa50fbf9ce78a80519804e",
+      "task_id": "t1208-776601",
+      "branch": "lab/t1208-776601",
+      "pr": "https://github.com/flackjap/the-grand-unifying-theory/pull/58",
+      "review": "cross-provider"
+    },
+    {
+      "path": "sim/lab/b4k/export_k0.cpp",
+      "ref": "e773d148baea2920e1aa50fbf9ce78a80519804e",
+      "task_id": "t1208-776601",
+      "branch": "lab/t1208-776601",
+      "pr": "https://github.com/flackjap/the-grand-unifying-theory/pull/58",
+      "review": "cross-provider"
+    },
+    {
+      "path": "sim/lab/b4k/run_step1.sh",
+      "ref": "e773d148baea2920e1aa50fbf9ce78a80519804e",
+      "task_id": "t1208-776601",
+      "branch": "lab/t1208-776601",
+      "pr": "https://github.com/flackjap/the-grand-unifying-theory/pull/58",
+      "review": "cross-provider"
+    },
+    {
+      "path": "sim/lab/b4k/synthetic_control.cpp",
+      "ref": "e773d148baea2920e1aa50fbf9ce78a80519804e",
+      "task_id": "t1208-776601",
+      "branch": "lab/t1208-776601",
+      "pr": "https://github.com/flackjap/the-grand-unifying-theory/pull/58",
+      "review": "cross-provider"
+    },
+    {
+      "path": "data/lab/b4k/step2/SHA256SUMS.txt",
+      "ref": "41b45bffcd71b33fe9dc338050ed7acc79bf18ea",
+      "task_id": "t1208-9b10a8",
+      "branch": "lab/t1208-9b10a8",
+      "pr": "https://github.com/flackjap/the-grand-unifying-theory/pull/59",
+      "review": "cross-provider"
+    },
+    {
+      "path": "data/lab/b4k/step2/bracket.csv",
+      "ref": "41b45bffcd71b33fe9dc338050ed7acc79bf18ea",
+      "task_id": "t1208-9b10a8",
+      "branch": "lab/t1208-9b10a8",
+      "pr": "https://github.com/flackjap/the-grand-unifying-theory/pull/59",
+      "review": "cross-provider"
+    },
+    {
+      "path": "data/lab/b4k/step2/checks.csv",
+      "ref": "41b45bffcd71b33fe9dc338050ed7acc79bf18ea",
+      "task_id": "t1208-9b10a8",
+      "branch": "lab/t1208-9b10a8",
+      "pr": "https://github.com/flackjap/the-grand-unifying-theory/pull/59",
+      "review": "cross-provider"
+    },
+    {
+      "path": "data/lab/b4k/step2/results.csv",
+      "ref": "41b45bffcd71b33fe9dc338050ed7acc79bf18ea",
+      "task_id": "t1208-9b10a8",
+      "branch": "lab/t1208-9b10a8",
+      "pr": "https://github.com/flackjap/the-grand-unifying-theory/pull/59",
+      "review": "cross-provider"
+    },
+    {
+      "path": "data/lab/b4k/step2/summary.txt",
+      "ref": "41b45bffcd71b33fe9dc338050ed7acc79bf18ea",
+      "task_id": "t1208-9b10a8",
+      "branch": "lab/t1208-9b10a8",
+      "pr": "https://github.com/flackjap/the-grand-unifying-theory/pull/59",
+      "review": "cross-provider"
+    },
+    {
+      "path": "research/track-b/B4k-krein-index/PREREG_STEP2.md",
+      "ref": "41b45bffcd71b33fe9dc338050ed7acc79bf18ea",
+      "task_id": "t1208-9b10a8",
+      "branch": "lab/t1208-9b10a8",
+      "pr": "https://github.com/flackjap/the-grand-unifying-theory/pull/59",
+      "review": "cross-provider"
+    },
+    {
+      "path": "research/track-b/B4k-krein-index/REPORT_STEP2.md",
+      "ref": "41b45bffcd71b33fe9dc338050ed7acc79bf18ea",
+      "task_id": "t1208-9b10a8",
+      "branch": "lab/t1208-9b10a8",
+      "pr": "https://github.com/flackjap/the-grand-unifying-theory/pull/59",
+      "review": "cross-provider"
+    },
+    {
+      "path": "sim/lab/b4k/certify_step2.py",
+      "ref": "41b45bffcd71b33fe9dc338050ed7acc79bf18ea",
+      "task_id": "t1208-9b10a8",
+      "branch": "lab/t1208-9b10a8",
+      "pr": "https://github.com/flackjap/the-grand-unifying-theory/pull/59",
+      "review": "cross-provider"
+    },
+    {
+      "path": "sim/lab/b4k/floating_split.cpp",
+      "ref": "41b45bffcd71b33fe9dc338050ed7acc79bf18ea",
+      "task_id": "t1208-9b10a8",
+      "branch": "lab/t1208-9b10a8",
+      "pr": "https://github.com/flackjap/the-grand-unifying-theory/pull/59",
+      "review": "cross-provider"
+    },
+    {
+      "path": "sim/lab/b4k/run_step2.sh",
+      "ref": "41b45bffcd71b33fe9dc338050ed7acc79bf18ea",
+      "task_id": "t1208-9b10a8",
+      "branch": "lab/t1208-9b10a8",
+      "pr": "https://github.com/flackjap/the-grand-unifying-theory/pull/59",
+      "review": "cross-provider"
+    },
+    {
+      "path": "data/lab/b4k/step3/SHA256SUMS.txt",
+      "ref": "5c58ef1e8a5a43c5bcc77b170bf443af2f7763cc",
+      "task_id": "t1208-147b11",
+      "branch": "lab/t1208-147b11",
+      "pr": "https://github.com/flackjap/the-grand-unifying-theory/pull/60",
+      "review": "cross-provider"
+    },
+    {
+      "path": "data/lab/b4k/step3/bracket.csv",
+      "ref": "5c58ef1e8a5a43c5bcc77b170bf443af2f7763cc",
+      "task_id": "t1208-147b11",
+      "branch": "lab/t1208-147b11",
+      "pr": "https://github.com/flackjap/the-grand-unifying-theory/pull/60",
+      "review": "cross-provider"
+    },
+    {
+      "path": "data/lab/b4k/step3/checks.csv",
+      "ref": "5c58ef1e8a5a43c5bcc77b170bf443af2f7763cc",
+      "task_id": "t1208-147b11",
+      "branch": "lab/t1208-147b11",
+      "pr": "https://github.com/flackjap/the-grand-unifying-theory/pull/60",
+      "review": "cross-provider"
+    },
+    {
+      "path": "data/lab/b4k/step3/results.csv",
+      "ref": "5c58ef1e8a5a43c5bcc77b170bf443af2f7763cc",
+      "task_id": "t1208-147b11",
+      "branch": "lab/t1208-147b11",
+      "pr": "https://github.com/flackjap/the-grand-unifying-theory/pull/60",
+      "review": "cross-provider"
+    },
+    {
+      "path": "data/lab/b4k/step3/summary.txt",
+      "ref": "5c58ef1e8a5a43c5bcc77b170bf443af2f7763cc",
+      "task_id": "t1208-147b11",
+      "branch": "lab/t1208-147b11",
+      "pr": "https://github.com/flackjap/the-grand-unifying-theory/pull/60",
+      "review": "cross-provider"
+    },
+    {
+      "path": "research/track-b/B4k-krein-index/PREREG_STEP3.md",
+      "ref": "5c58ef1e8a5a43c5bcc77b170bf443af2f7763cc",
+      "task_id": "t1208-147b11",
+      "branch": "lab/t1208-147b11",
+      "pr": "https://github.com/flackjap/the-grand-unifying-theory/pull/60",
+      "review": "cross-provider"
+    },
+    {
+      "path": "research/track-b/B4k-krein-index/REPORT_STEP3.md",
+      "ref": "5c58ef1e8a5a43c5bcc77b170bf443af2f7763cc",
+      "task_id": "t1208-147b11",
+      "branch": "lab/t1208-147b11",
+      "pr": "https://github.com/flackjap/the-grand-unifying-theory/pull/60",
+      "review": "cross-provider"
+    },
+    {
+      "path": "sim/lab/b4k/certify_step3.py",
+      "ref": "5c58ef1e8a5a43c5bcc77b170bf443af2f7763cc",
+      "task_id": "t1208-147b11",
+      "branch": "lab/t1208-147b11",
+      "pr": "https://github.com/flackjap/the-grand-unifying-theory/pull/60",
+      "review": "cross-provider"
+    },
+    {
+      "path": "sim/lab/b4k/run_step3.sh",
+      "ref": "5c58ef1e8a5a43c5bcc77b170bf443af2f7763cc",
+      "task_id": "t1208-147b11",
+      "branch": "lab/t1208-147b11",
+      "pr": "https://github.com/flackjap/the-grand-unifying-theory/pull/60",
+      "review": "cross-provider"
+    },
+    {
+      "path": "data/lab/b6d/SHA256SUMS.txt",
+      "ref": "0d09c0d1f48ca1ae2fc40dd2dace43066bd132b4",
+      "task_id": "t1208-2a9e35",
+      "branch": "lab/t1208-2a9e35",
+      "pr": "https://github.com/flackjap/the-grand-unifying-theory/pull/61",
+      "review": "same-provider fresh session"
+    },
+    {
+      "path": "data/lab/b6d/ladder.csv",
+      "ref": "0d09c0d1f48ca1ae2fc40dd2dace43066bd132b4",
+      "task_id": "t1208-2a9e35",
+      "branch": "lab/t1208-2a9e35",
+      "pr": "https://github.com/flackjap/the-grand-unifying-theory/pull/61",
+      "review": "same-provider fresh session"
+    },
+    {
+      "path": "data/lab/b6d/reguard.csv",
+      "ref": "0d09c0d1f48ca1ae2fc40dd2dace43066bd132b4",
+      "task_id": "t1208-2a9e35",
+      "branch": "lab/t1208-2a9e35",
+      "pr": "https://github.com/flackjap/the-grand-unifying-theory/pull/61",
+      "review": "same-provider fresh session"
+    },
+    {
+      "path": "data/lab/b6d/timing.csv",
+      "ref": "0d09c0d1f48ca1ae2fc40dd2dace43066bd132b4",
+      "task_id": "t1208-2a9e35",
+      "branch": "lab/t1208-2a9e35",
+      "pr": "https://github.com/flackjap/the-grand-unifying-theory/pull/61",
+      "review": "same-provider fresh session"
+    },
+    {
+      "path": "data/lab/b6d/verdict.csv",
+      "ref": "0d09c0d1f48ca1ae2fc40dd2dace43066bd132b4",
+      "task_id": "t1208-2a9e35",
+      "branch": "lab/t1208-2a9e35",
+      "pr": "https://github.com/flackjap/the-grand-unifying-theory/pull/61",
+      "review": "same-provider fresh session"
+    },
+    {
+      "path": "research/track-b/B6d-two-body-solver-control/PREREG.md",
+      "ref": "0d09c0d1f48ca1ae2fc40dd2dace43066bd132b4",
+      "task_id": "t1208-2a9e35",
+      "branch": "lab/t1208-2a9e35",
+      "pr": "https://github.com/flackjap/the-grand-unifying-theory/pull/61",
+      "review": "same-provider fresh session"
+    },
+    {
+      "path": "research/track-b/B6d-two-body-solver-control/PREREG.sha256.txt",
+      "ref": "0d09c0d1f48ca1ae2fc40dd2dace43066bd132b4",
+      "task_id": "t1208-2a9e35",
+      "branch": "lab/t1208-2a9e35",
+      "pr": "https://github.com/flackjap/the-grand-unifying-theory/pull/61",
+      "review": "same-provider fresh session"
+    },
+    {
+      "path": "sim/lab/b6d/DIFF_NOTE.md",
+      "ref": "0d09c0d1f48ca1ae2fc40dd2dace43066bd132b4",
+      "task_id": "t1208-2a9e35",
+      "branch": "lab/t1208-2a9e35",
+      "pr": "https://github.com/flackjap/the-grand-unifying-theory/pull/61",
+      "review": "same-provider fresh session"
+    },
+    {
+      "path": "sim/lab/b6d/e7_two_body_b6d.cpp",
+      "ref": "0d09c0d1f48ca1ae2fc40dd2dace43066bd132b4",
+      "task_id": "t1208-2a9e35",
+      "branch": "lab/t1208-2a9e35",
+      "pr": "https://github.com/flackjap/the-grand-unifying-theory/pull/61",
+      "review": "same-provider fresh session"
+    },
+    {
+      "path": "sim/lab/b6d/run_b6d.py",
+      "ref": "0d09c0d1f48ca1ae2fc40dd2dace43066bd132b4",
+      "task_id": "t1208-2a9e35",
+      "branch": "lab/t1208-2a9e35",
+      "pr": "https://github.com/flackjap/the-grand-unifying-theory/pull/61",
+      "review": "same-provider fresh session"
     }
   ],
-  "review_records": [],
+  "pending_not_ready": [
+    {
+      "task_id": "t1208-cb1519",
+      "title": "B4k→B4s consistency audit (size-bounded): re-read every B4s l=0 statement in technical-report §3.6 and the claims register against B4k steps 1–3a, classify each as CONSISTENT / NEEDS-QUALIFICATION / C",
+      "status": "DEFERRED",
+      "step": "AUTHORED",
+      "why_not_evidence": "not committed"
+    },
+    {
+      "task_id": "",
+      "title": "1 evidence artifact(s)",
+      "status": "WITHHELD",
+      "step": "-",
+      "why_not_evidence": "withheld by the disclosure screen (not safe to hand over)"
+    }
+  ],
+  "review_records": [
+    "docs/research/review-records/t1208-147b11/r0-antigravity-inv151.json",
+    "docs/research/review-records/t1208-2a9e35/r0-claude-inv156.json",
+    "docs/research/review-records/t1208-776601/r0-antigravity-inv143.json",
+    "docs/research/review-records/t1208-9b10a8/r0-antigravity-inv146.json",
+    "docs/research/review-records/t1208-9b10a8/r1-antigravity-inv148.json"
+  ],
   "disclosure": {
     "allowlist_sha256": "2546d7b9ab91461f1cafb8b22c3c8650b4c239ab847e01ec477271c9efb41de4",
     "self_test": "passed",
-    "evidence_listed": 0,
-    "evidence_withheld": 0,
+    "evidence_listed": 40,
+    "evidence_withheld": 1,
     "report_sections_withheld": 0,
     "owner_register_updated": true,
-    "review_records_added": 0,
-    "review_records_attested": 0
+    "review_records_added": 8,
+    "review_records_attested": 3
   },
-  "expected_guidance_path": "docs/research/steering/2026-12-06-lab-20261206-0931-a4b9.md",
+  "expected_guidance_path": "docs/research/steering/2026-12-08-lab-20261208-1350-26b7.md",
   "policy_sha256": "5655d35fc3feb5affcaf5668b6521bc041a03f9c7d9887fbe802991be88335f1",
-  "generated_at": "2026-12-06T09:31:39+01:00",
+  "generated_at": "2026-12-08T13:50:33+01:00",
   "notes": "Read only the paths listed here at the given refs. Every listed path passed the lab's fail-closed disclosure screen (allowlist, content and indirect references). This manifest grants no access to protected submissions. Items under pending_not_ready are not ready for scientific review. Review records are provenance only and change no claim status."
 }

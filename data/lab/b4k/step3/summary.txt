@@ -1,0 +1,46 @@
+B4k step 3a (PREREG_STEP3.md): l=0, h=0.1; settings #1 (0.474,40) pilot, #2 (0.30,40), #3 (0.90,40), #4 (0.70,40) [N=399], #5 (0.474,60) [N=599, conditional on the pilot gate]; verdicts pre-registered and binding
+step-1 setting (0.474,0.2,40): NOT re-adjudicated, stays UNCERTIFIED ; step-2 verdicts final, not re-adjudicated
+PREREG_STEP3 SHA256 741d20cdc08a0b423c1a5dcb71c714d3bc3794274266f8d14ce0a3b03a059b47 = frozen value: UNCHANGED
+GATE G1 (Bareiss vs step-1 ldl_band/ldl_solve, seed 20261209, 240 random banded rational matrices): compared=221 zero-pivot-agree=19 mismatches=0 n_neg values seen=33 schur signs seen=[-1, 1] -> PASS
+GATE G2 export SHA256 6fd0584b9fe66355 vs step-2 6fd0584b9fe66355 -> MATCH
+GATE G2 (bit-for-bit regression on step-2 setting (0.70,0.2,40), 23 binding cells): mismatches=none ; secondary 8 cells: mismatches=none -> PASS
+PILOT #1 (0.474,0.1,40) certification wall time t_p=79.0 s ; decision at elapsed t_dec=129 s ; projected N=599 time T599 = 1.25 * t_p * (599/399)^3.5 = 409 s ; t_dec + T599 = 538 s vs bound 1080 s -> GO
+SETTING #1 omega=0.474 h=0.1 r_max=40 N=399: n(K_UW -tau,0,+tau)=1/1/1 n(K_VV -tau,0,+tau)=1/0/0 eta=3.003e-14 S=-1.281174726e+02 (sign -1) 8pihS=-321.994329 S_dir_rel=1.51e-09 P=0 failed=[] -> VERDICT INDEX-ZERO-PROVEN
+  CONSISTENCY minK d=2.770e-08 tol=6.000e-08 ; minK3 d=4.540e-10 tol=1.050e-08 ; step-1 rule (1e-8, secondary): minK FAIL minK3 OK ; bgQ d=2.0e-10 bgC d=2.3e-09
+  FLOATING n(K0fl)=1 nonsingular=True mu1=7.8110e-15 pred=REAL |lam|~5.6838e-08 ; dgeev(A) cluster IMAG (+1.1847e-13+3.0126e-08i, +1.1847e-13-3.0126e-08i) |lam|=3.0126e-08 ratio=0.5300 n_posreal=0 ; dgeev(A^T) IMAG n_posreal=0 ; rule(a)=FAIL rule(a')=FAIL(a') rule(b)=TYPE-DISAGREE [info-only (n odd or uncertified)] ; stored=IMAG (stored n_neg_K=1) (c: vs expected DISAGREE, vs this dgeev AGREE)
+  PRESTATED OUTCOME (PREREG_STEP3 S0.4): (ii) n odd, no positive real dgeev eigenvalue: RULE (a) FAIL ; cert wall 78.7 s
+SETTING #2 omega=0.300 h=0.1 r_max=40 N=399: n(K_UW -tau,0,+tau)=1/1/1 n(K_VV -tau,0,+tau)=1/0/0 eta=2.472e-14 S=-5.890174728e+02 (sign -1) 8pihS=-1480.362372 S_dir_rel=1.93e-10 P=0 failed=[] -> VERDICT INDEX-ZERO-PROVEN
+  CONSISTENCY minK d=9.600e-10 tol=1.500e-08 ; minK3 d=3.350e-10 tol=1.050e-08 ; step-1 rule (1e-8, secondary): minK OK minK3 OK ; bgQ d=3.1e-09 bgC d=5.0e-09
+  FLOATING n(K0fl)=1 nonsingular=True mu1=8.3231e-15 pred=REAL |lam|~5.5737e-08 ; dgeev(A) cluster IMAG (+3.9517e-14-1.5138e-07i, +3.9517e-14+1.5138e-07i) |lam|=1.5138e-07 ratio=2.7160 n_posreal=0 ; dgeev(A^T) REAL n_posreal=1 ; rule(a)=FAIL rule(a')=FAIL(a') rule(b)=TYPE-DISAGREE [info-only (n odd or uncertified)] ; stored=IMAG (stored n_neg_K=1) (c: vs expected DISAGREE, vs this dgeev AGREE)
+  PRESTATED OUTCOME (PREREG_STEP3 S0.4): (ii) n odd, no positive real dgeev eigenvalue: RULE (a) FAIL ; cert wall 85.6 s
+SETTING #3 omega=0.900 h=0.1 r_max=40 N=399: n(K_UW -tau,0,+tau)=1/1/1 n(K_VV -tau,0,+tau)=1/0/0 eta=3.345e-14 S=-3.138277196e+01 (sign -1) 8pihS=-78.873509 S_dir_rel=4.25e-09 P=0 failed=[] -> VERDICT INDEX-ZERO-PROVEN
+  CONSISTENCY minK d=3.740e-08 tol=6.000e-08 ; minK3 d=7.200e-11 tol=1.050e-08 ; step-1 rule (1e-8, secondary): minK FAIL minK3 OK ; bgQ d=2.9e-09 bgC d=4.6e-09
+  FLOATING n(K0fl)=1 nonsingular=True mu1=8.7585e-15 pred=REAL |lam|~3.7013e-08 ; dgeev(A) cluster IMAG (-2.0798e-14+5.6142e-08i, -2.0798e-14-5.6142e-08i) |lam|=5.6142e-08 ratio=1.5168 n_posreal=0 ; dgeev(A^T) IMAG n_posreal=0 ; rule(a)=FAIL rule(a')=FAIL(a') rule(b)=TYPE-DISAGREE [info-only (n odd or uncertified)] ; stored=IMAG (stored n_neg_K=1) (c: vs expected DISAGREE, vs this dgeev AGREE)
+  PRESTATED OUTCOME (PREREG_STEP3 S0.4): (ii) n odd, no positive real dgeev eigenvalue: RULE (a) FAIL ; cert wall 80.4 s
+SETTING #4 omega=0.700 h=0.1 r_max=40 N=399: n(K_UW -tau,0,+tau)=1/1/1 n(K_VV -tau,0,+tau)=1/0/0 eta=2.859e-14 S=-4.182630411e+01 (sign -1) 8pihS=-105.120968 S_dir_rel=2.10e-09 P=0 failed=[] -> VERDICT INDEX-ZERO-PROVEN
+  CONSISTENCY minK d=2.600e-08 tol=6.000e-08 ; minK3 d=1.380e-10 tol=1.050e-08 ; step-1 rule (1e-8, secondary): minK FAIL minK3 OK ; bgQ d=3.3e-09 bgC d=2.0e-10
+  FLOATING n(K0fl)=1 nonsingular=True mu1=7.9553e-15 pred=REAL |lam|~5.3446e-08 ; dgeev(A) cluster REAL (-9.0741e-08+0.0000e+00i, +9.0741e-08+0.0000e+00i) |lam|=9.0741e-08 ratio=1.6978 n_posreal=1 ; dgeev(A^T) IMAG n_posreal=0 ; rule(a)=PASS rule(a')=CONSISTENT rule(b)=MAG-DISAGREE [info-only (n odd or uncertified)] ; stored=REAL (stored n_neg_K=2) (c: vs expected AGREE, vs this dgeev AGREE)
+  PRESTATED OUTCOME (PREREG_STEP3 S0.4): (i') n odd: stored dsyev n_neg_K=2 unreliable ; cert wall 87.6 s
+SETTING #5 omega=0.474 h=0.1 r_max=60 N=599: n(K_UW -tau,0,+tau)=1/1/1 n(K_VV -tau,0,+tau)=1/0/0 eta=3.131e-14 S=-1.222524284e+02 (sign -1) 8pihS=-307.253865 S_dir_rel=4.37e-10 P=0 failed=[] -> VERDICT INDEX-ZERO-PROVEN
+  CONSISTENCY minK d=2.770e-08 tol=6.000e-08 ; minK3 d=4.460e-10 tol=1.050e-08 ; step-1 rule (1e-8, secondary): minK FAIL minK3 OK ; bgQ d=3.0e-10 bgC d=2.3e-09
+  FLOATING n(K0fl)=1 nonsingular=True mu1=8.8338e-15 pred=REAL |lam|~6.1877e-08 ; dgeev(A) cluster IMAG (+6.0194e-14+1.2239e-07i, +6.0194e-14-1.2239e-07i) |lam|=1.2239e-07 ratio=1.9780 n_posreal=0 ; dgeev(A^T) IMAG n_posreal=0 ; rule(a)=FAIL rule(a')=FAIL(a') rule(b)=TYPE-DISAGREE [info-only (n odd or uncertified)] ; stored=IMAG (stored n_neg_K=2) (c: vs expected DISAGREE, vs this dgeev AGREE)
+  PRESTATED OUTCOME (PREREG_STEP3 S0.4): n/a ; cert wall 340.3 s
+VERDICT TALLY: INDEX-ZERO-PROVEN=5, INDEX-MISMATCH=0, UNCERTIFIED=0 ; of which UNCERTIFIED (NOT RUN, operational)=0
+RULE (a) binding: FAIL=4, PASS=1
+RULE (a') secondary: CONSISTENT=1, FAIL(a')=4
+RULE (b) non-binding: MAG-DISAGREE=1, TYPE-DISAGREE=4
+  RULE (b) even n(K0fl), rule applies: none
+  RULE (b) odd n(K0fl), info only: MAG-DISAGREE=1, TYPE-DISAGREE=4
+RULE (c) stored vs expected: AGREE=1, DISAGREE=4
+RULE (c) stored vs this dgeev: AGREE=5
+DIAG dgeev(A^T) vs dgeev(A) type: DIFFERENT (rounding-sensitive)=2, SAME=3
+PRESTATED OUTCOMES rows 1-4: #1 (ii) n odd, no positive real dgeev eigenvalue: RULE (a) FAIL | #2 (ii) n odd, no positive real dgeev eigenvalue: RULE (a) FAIL | #3 (ii) n odd, no positive real dgeev eigenvalue: RULE (a) FAIL | #4 (i') n odd: stored dsyev n_neg_K=2 unreliable
+PENCIL SELF-TEST (tooling control, review r1 F1): premise violations rejected 4/4
+PENCIL SELF-TEST random valid pencils (seed 20261208): real sign det Q agree 30/30 (signs seen [-1, 1]); imaginary n(Q(i mu)) agree 30/30 (n values seen [1, 2, 3, 4, 5, 6, 7]) -> PASS
+POST-HOC (optional, non-binding; PREREG_STEP3 S7) exact bracket, factor 1.01, end points rounded outward to 12-bit dyadics:
+  BRACKET #1 omega=0.474 r_max=40 real: unique positive real eigenvalue in [5.627226e-08, 5.740731e-08]; dgeev(A) |lambda| = 3.012579e-08 is OUTSIDE (dgeev magnitude off by factor 0.530)
+  BRACKET #2 omega=0.300 r_max=40 real: unique positive real eigenvalue in [5.518086e-08, 5.630136e-08]; dgeev(A) |lambda| = 1.513797e-07 is OUTSIDE (dgeev magnitude off by factor 2.716)
+  BRACKET #3 omega=0.900 r_max=40 real: unique positive real eigenvalue in [3.664172e-08, 3.738387e-08]; dgeev(A) |lambda| = 5.614208e-08 is OUTSIDE (dgeev magnitude off by factor 1.517)
+  BRACKET #4 omega=0.700 r_max=40 real: unique positive real eigenvalue in [5.291076e-08, 5.398761e-08]; dgeev(A) |lambda| = 9.074087e-08 is OUTSIDE (dgeev magnitude off by factor 1.698)
+CERTIFY phase elapsed (from run start) 643 s
+RUNTIME build=2s synthetic=1s gates+export+dgeev+certify(+bracket)=640s total=643s (cap 1200s)

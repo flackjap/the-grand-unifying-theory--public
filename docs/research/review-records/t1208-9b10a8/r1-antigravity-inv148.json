@@ -1,0 +1,173 @@
+{
+  "schema": "gutlab-review-record/1",
+  "task_id": "t1208-9b10a8",
+  "task_title": "B4k step 2 of 3 (size-bounded): certified l=0 Hamiltonian–Krein count at the 7 remaining h=0.2 B4s settings, plus a preregistered test of the floating-pair parity prediction (Corollary T0) against the",
+  "track": "B",
+  "task_author_provider": "claude",
+  "reviewer_provider": "antigravity",
+  "reviewer_model": "gemini-4-neon-high",
+  "reviewer_session": "07f49bdd-3b79-4ad6-87f5-07d00c8c08b5",
+  "invocation_id": 148,
+  "reviewed_at": "2026-12-08T11:27:38+01:00",
+  "independence": "cross-provider",
+  "revision": 1,
+  "reviewed_patch_sha256": "4fcead15f4914a3b9e71ce17ac74ede1b2f143ef9dbd420b2ba59de39e152701",
+  "integrated_revision": true,
+  "commit_sha": "41b45bffcd71b33fe9dc338050ed7acc79bf18ea",
+  "pr": "https://github.com/flackjap/the-grand-unifying-theory/pull/59",
+  "verdict": "accept",
+  "review": {
+    "claim_dispositions": [
+      {
+        "disposition": "supported",
+        "notes": "Independently reproduced via run_step2.sh (scratch run): all 7 export SHA256 hashes match committed SHA256SUMS.txt, checks.csv is byte-identical, and all exact inertias, eta values, and S values in results.csv match identically.",
+        "statement": "At all 7 settings the exported K_UW has exact inertia n=1 with n(K_UW-tau I)=n(K_UW)=n(K_UW+tau I)=1 (tau=1e-8); K_VV has one eigenvalue in (-tau,tau); eta <= 7.5e-13 <= tau/2; S is exact negative with the reported values."
+      },
+      {
+        "disposition": "supported",
+        "notes": "Premises (F), (S), (Ker), and (C) of merged step-1 Theorem T and Corollary T1 hold exactly for all 7 constructed exact-kernel target pairs given the certified inertias, eta <= tau/2, zero-residual solve, and S < 0. Properly scoped to the 7 target pairs.",
+        "statement": "For each exact-kernel target pair (K~_0, G), Theorem T gives k_r + 2k_c + 2k_i^- = 1 - 1 = 0, and Corollary T1 gives purely imaginary spectrum with semisimple E-definite nonzero eigenvalues."
+      },
+      {
+        "disposition": "supported",
+        "notes": "Verified against PREREG_STEP2.md S2-S4 and step-1 PREREG.md P4 verdict logic; reproduced 7/7 INDEX-ZERO-PROVEN in scratch run; step-1 files and data/lab/b4k/SHA256SUMS.txt verified byte-identical.",
+        "statement": "The preregistered binding verdicts are INDEX-ZERO-PROVEN at all 7 settings (0 INDEX-MISMATCH, 0 UNCERTIFIED, 0 NOT RUN); step-1 verdict at (0.474,0.2,40) is not re-adjudicated and stays UNCERTIFIED."
+      },
+      {
+        "disposition": "supported",
+        "notes": "Verified directly from checks.csv and results.csv against archived data/lab/b4s/spectrum_summary.csv: 5/7 settings have minK delta in [1.01e-8, 4.27e-8], all below the 5e-8 half-unit of %.6e with exponent -01. PREREG_STEP2.md SHA256 matches frozen pre-run hash 2ba559f3...6560.",
+        "statement": "Under the step-1 minK tolerance (1e-8), 5 of 7 settings would fail the re-assembly check (delta 1.01e-8 to 4.27e-8, all < 5e-8 print half-unit), so 5 verdicts rely on the prospectively preregistered print-resolution tolerance."
+      },
+      {
+        "disposition": "supported",
+        "notes": "Reproduced identically in scratch run; F4 decoupling of unshifted inertias and nonsingularity flag from shifted factorizations verified both by code audit and by a synthetic zero-pivot control on K_VV - tau I.",
+        "statement": "Unprojected exported K0^fl has exact inertia n=1 at (0.70,40), (0.90,40), (0.70,60), n=2 at the other 4 settings, and is certified nonsingular at all 7."
+      },
+      {
+        "disposition": "supported",
+        "notes": "Reproduced identically in scratch run (floating_split.cpp verified to assemble A identically to b4s_spectral.cpp:266-274); stored B4s rows verified against spectrum_summary.csv.",
+        "statement": "Floating-pair rule (a) binding: 3 PASS, 0 FAIL, 4 N/A; rule (a') consistent 7/7; rule (c) stored split type agrees with exact-parity expectation 7/7."
+      },
+      {
+        "disposition": "supported",
+        "notes": "Reproduced identically in scratch run; summary.txt now properly disaggregates even-n (rule applies: AGREE=2, MAG-DISAGREE=2) and odd-n (info only: MAG-DISAGREE=3) per F4.",
+        "statement": "First-order rule (b): split type agrees 7/7; at 4 even-n settings AGREE=2 and MAG-DISAGREE=2; at 3 odd-n settings (info only) MAG-DISAGREE=3."
+      },
+      {
+        "disposition": "supported",
+        "notes": "Reproduced identically in scratch run; exact outward-rounded ratio intervals strictly verified against full-precision dgeev eigenvalues ([0.718431,0.733130] -> 0.718-0.734; [3.678633,3.754520] -> 3.678-3.755; [1.650405,1.684387] -> 1.650-1.685) and realized bracket width verified in [-1.024%, +1.034%] <= +-1.04%. Additionally verified at w700_r40 with an independent Bareiss implementation (with explicit exact-divisibility assertions) at 1.700391e-8 > |lambda_dgeev|, yielding sign(det Q) = -1.",
+        "statement": "Post hoc, odd settings: unique positive real eigenvalue lambda* certified within +-1.04% of first order; dgeev/lambda* lies in outward-rounded intervals 0.718-0.734, 3.678-3.755, 1.650-1.685."
+      },
+      {
+        "disposition": "supported",
+        "notes": "Reproduced identically in scratch run; Lemma B2 unitary congruence and crossing-direction sign for mu* > 0 independently re-derived and verified; uniqueness and Krein signature explicitly noted as uncertified.",
+        "statement": "Post hoc, even settings: inertia of Q(i mu) drops by 1 across outward-rounded [m_pred/1.01, 1.01*m_pred] at mu > 0, certifying an imaginary eigenvalue i mu* within +-1.04% of first order (uniqueness and Krein sign not certified)."
+      },
+      {
+        "disposition": "supported",
+        "notes": "Independently re-derived Lemmas B1, B2 (including nu'(mu*) = -(mu*^2 |X|^2 + X* K X)/(mu* |X|^2) and sign reversal for mu* < 0, verified numerically on an N=1 control), and B3. Premises (S), (D), and (Gp) are now explicitly stated and fail-closed enforced in check_pencil_premises.",
+        "statement": "Lemmas B1, B2 (congruence/sign identities and crossing direction for mu* > 0, reversing for mu* < 0), and B3 (uniqueness from Corollary T0) under premises (S), (D), and (Gp)."
+      },
+      {
+        "disposition": "supported",
+        "notes": "Reproduced directly via python3 -I sim/lab/b4k/certify_step2.py selftest (4/4 rejected, 30/30 real and 30/30 imag PASS); realification [[A,-B],[B,A]] verified mathematically; additionally tested 12x2 adversarial premise-violation cases and 50 random banded matrices against step-1 Fraction LDL with 100% agreement.",
+        "statement": "Pencil self-test: 4/4 premise violations rejected; 30/30 real and 30/30 imaginary random valid pencils agree with independent exact routes."
+      },
+      {
+        "disposition": "supported",
+        "notes": "Follows deductively from certified n(K0^fl)=1, Lemma B3, exact brackets, and Theorem T / Corollary T1 for the exact-kernel target pairs, properly scoped to this run's finite matrices (noting archived (0.70,40) is not certified).",
+        "statement": "At the 3 odd settings, the tiny positive real parts correspond to a genuine real pair +-lambda* of the rounded assembled matrices (due to positive near-kernel eigenvalue of K_VV^fl), absent from the exact-kernel target pairs."
+      },
+      {
+        "disposition": "supported_with_caveats",
+        "notes": "Properly classified as HYPOTHESIS (medium confidence). All cited numerical bounds were independently verified (|lambda_hi^2| <= 2.103e-15 on the 5 MAG-DISAGREE settings; max |lambda_dgeev^2 - lambda_pred^2| = 4.355e-15 <= 4.4e-15; max |lambda_A^2 - lambda_AT^2| = 1.590e-15 <= 1.6e-15), while remaining untested with a structure-preserving eigensolver as acknowledged.",
+        "statement": "On these matrices, dgeev's zero-cluster magnitude is rounding-dominated when exact |lambda*^2| <= 2.1e-15 (with |lambda_dgeev^2 - lambda_pred^2| <= 4.4e-15 and A vs A^T differing by up to 1.6e-15 in lambda^2)."
+      },
+      {
+        "disposition": "supported_with_caveats",
+        "notes": "Properly classified as HYPOTHESIS (medium confidence). Verified that this run's cluster and minK2 agree with spectrum_summary.csv to all printed digits at 5 settings and differ at (0.70,40) and (0.30,40); archived matrices are not stored so direct comparison is impossible.",
+        "statement": "Archived B4s matrices at (0.70,40) and (0.30,40) were not bit-identical to this run's."
+      },
+      {
+        "disposition": "supported",
+        "notes": "Independently confirmed by an additional full reproduction in scratch (total 435 s): all 7 export hashes and synthetic_control.csv hash are identical, checks.csv is byte-identical, and results.csv, bracket.csv, and summary.txt match in every non-timing cell/line.",
+        "statement": "Exports were bit-identical across executions; preregistered outputs agree in every non-timing cell, and checks.csv is byte-identical."
+      },
+      {
+        "disposition": "supported",
+        "notes": "Properly classified as OPEN_QUESTION, preserving N3 scope boundaries and making no novelty claim for Theorem T.",
+        "statement": "Not established here: continuum l=0 count, h=0.1 settings, uniqueness and Krein sign of even-case crossing, and novelty of Theorem T."
+      }
+    ],
+    "findings": [
+      {
+        "confidence": "high",
+        "evidence": "research/track-b/B4k-krein-index/REPORT_STEP2.md §8 D3 (line 260 / diff line 646) states 'Run 3 at 09:46 UTC, the final run whose outputs are committed: total **387 s**', whereas §8 D8 (diff lines 669-675) states 'Run 4 (r1) ... total **379 s** ... The committed outputs are those of run 4', §9 reports 379 s, and data/lab/b4k/step2/summary.txt reports total=379s.",
+        "finding": "Stale round-0 sentence in REPORT_STEP2.md §8 D3 still describes Run 3 (387 s) as 'the final run whose outputs are committed', though §8 D8, §9, and summary.txt accurately record that Run 4 (379 s) produced the committed outputs.",
+        "id": "R1-M1",
+        "requested_action": "Optional editorial cleanup if the report is edited again: qualify D3 as '(round-0 final run; superseded by run 4 in D8)'. Non-blocking.",
+        "severity": "minor",
+        "target": "research/track-b/B4k-krein-index/REPORT_STEP2.md §8 D3"
+      },
+      {
+        "confidence": "high",
+        "evidence": "sim/lab/b4k/certify_step2.py (diff line 1342) formats the bracket statement as 'OUTSIDE (dgeev magnitude off by factor %.3f)' % (mobs / mpred), appearing in data/lab/b4k/step2/bracket.csv and summary.txt as 0.726, 3.716, 1.667. That point value is dgeev/pred_mag, whereas the rigorous certified ratio dgeev/lambda* is an interval (0.718-0.734, 3.678-3.755, 1.650-1.685, properly reported in REPORT_STEP2.md).",
+        "finding": "In bracket.csv and summary.txt, the free-text statement field prints 'dgeev magnitude off by factor <mobs/mpred>', which uses the first-order prediction denominator rather than the certified bracket interval for dgeev/lambda*.",
+        "id": "R1-S1",
+        "requested_action": "If touched in a future step, print 'dgeev/pred_mag = %.3f' or the outward-rounded certified interval [dgeev/lam_hi, dgeev/lam_lo] in bracket_summary. Non-blocking because REPORT_STEP2.md already reports the outward-rounded certified intervals.",
+        "severity": "suggestion",
+        "target": "sim/lab/b4k/certify_step2.py (bracket_summary) and data/lab/b4k/step2/{bracket.csv,summary.txt}"
+      },
+      {
+        "confidence": "high",
+        "evidence": "sim/lab/b4k/certify_step2.py (diff line 1524) maps rule_b_status == 'info-only (n odd or uncertified)' to the summary.txt label 'odd n(K0fl), info only'. On the 7 step-2 settings n(K0fl) is certified at all 7 (4 even, 3 odd), so the label is accurate here, but an uncertified setting would be mislabelled if this code is reused in step 3.",
+        "finding": "Disaggregated RULE (b) summary label collapses 'n odd or uncertified' under the heading 'odd n(K0fl), info only'.",
+        "id": "R1-S2",
+        "requested_action": "If reused for step 3, relabel to 'odd or uncertified n(K0fl), info only' (or separate uncertified settings). Non-blocking on step 2.",
+        "severity": "suggestion",
+        "target": "sim/lab/b4k/certify_step2.py (write_outputs)"
+      }
+    ],
+    "independence_note": "Independently re-derived Lemmas B1, B2 (including exact block symmetries, unitary congruence D* Q(i mu) D, and crossing derivative nu'(mu*) = -(mu*^2 |X|^2 + X* K X)/(mu* |X|^2) with sign reversal for mu* < 0), Lemma B3, the realification [[A,-B],[B,A]] used in pencil_selftest, and Bareiss fraction-free banded elimination with lazy row initialization. Independently re-ran the full foreground reproduction pipeline (sh sim/lab/b4k/run_step2.sh, redirected into $LAB_SCRATCH/review_r1/) and verified bit-for-bit hash matches for all 7 exports and synthetic_control.csv, byte-identical checks.csv, and identical non-timing cells/lines across results.csv, bracket.csv, and summary.txt. Independently re-ran pencil_selftest and wrote custom discriminating controls testing 12x2 premise violations of check_pencil_premises, out-of-band/zero-pivot edge cases of bareiss_band_inertia, 50 random banded matrices against step-1 Fraction LDL, Lemma B2 crossing-direction reversal at mu* < 0, F4 decoupling of unshifted inertias under a shifted zero pivot, and all outward-rounded ratio bounds and archive values. Independently implemented Bareiss elimination from scratch with explicit exact-divisibility (% prev == 0) assertions and evaluated the exported w700_r40 matrix at lambda = 1.700391e-8 (above dgeev's 1.694682e-8), directly confirming sign(det Q) = -1. Independently verified all three cited references via web search and re-ran verify, replay-check, and stage0-verify equivalents in scratch.",
+    "reproduced": [
+      {
+        "cmd": "python3 -I sim/lab/b4k/certify_step2.py selftest",
+        "matched": true,
+        "notes": "Exit 0; premise violations rejected 4/4; random valid pencils (seed 20261208) real 30/30 (signs [-1, 1]), imaginary 30/30 (n values [1..7]) -> PASS."
+      },
+      {
+        "cmd": "B4K2_OUT=$LAB_SCRATCH/review_r1/out B4K2_SCRATCH=$LAB_SCRATCH/review_r1/scr sh sim/lab/b4k/run_step2.sh",
+        "matched": true,
+        "notes": "Exit 0 in 435 s (cap 1200 s; build 2s, synthetic 1s, export+dgeev 15s, certify 417s). All 7 export SHA256 hashes and synthetic_control.csv hash match SHA256SUMS.txt bit-for-bit; checks.csv byte-identical; results.csv, bracket.csv, and summary.txt identical in all non-timing cells/lines. VERDICT TALLY INDEX-ZERO-PROVEN=7; RULE (a) PASS=3 N/A=4; (a') CONSISTENT=7; (b) even AGREE=2 MAG-DISAGREE=2, odd MAG-DISAGREE=3; (c) AGREE=7; brackets certified 7/7."
+      },
+      {
+        "cmd": "python3 -I $LAB_SCRATCH/review_r1/audit_checks.py",
+        "matched": true,
+        "notes": "Independent discriminating controls: verified all outward-rounded dgeev/lambda* ratio bounds (0.718-0.734, 3.678-3.755, 1.650-1.685) and realized bracket width [-1.024%, +1.034%]; verified 12x2 premise violations rejected by check_pencil_premises; verified bareiss_band_inertia band/zero-pivot handling and 50/50 match vs step-1 Fraction LDL; confirmed Lemma B2 reversal for mu* < 0 (n: 1->2 across -mu*, 2->1 across +mu*); confirmed F4 decoupling when K_VV - tau I hits a zero pivot (verdict UNCERTIFIED while n_K0fl=1 and rule_a=PASS)."
+      },
+      {
+        "cmd": "python3 -I $LAB_SCRATCH/review_r1/compare_repro.py",
+        "matched": true,
+        "notes": "Exit 0; verified all hashes and file diffs, verified A vs A^T max |lam_A^2 - lam_AT^2| = 1.590e-15 (w700_r40: 1.6947e-8 vs 2.4827e-8), and ran independent Bareiss with explicit exact-divisibility assertions on exported w700_r40 at 1.700391e-8 (> dgeev 1.694682e-8), giving n_neg=200 and sign(det Q)=-1."
+      },
+      {
+        "cmd": "verify_regressions compiled into $LAB_SCRATCH/review_r1/repochecks with Makefile flags and executed",
+        "matched": true,
+        "notes": "Exit 0; SUMMARY: 30 passed, 0 failed."
+      },
+      {
+        "cmd": "replay_f1_h1_i1_fixed_tqli compiled into $LAB_SCRATCH/review_r1/repochecks with Makefile flags: --check --no-write, --self-test-boundaries, --self-test-fail",
+        "matched": true,
+        "notes": "REPLAY REGRESSION CHECKS: 82 passed, 0 failed (exit 0); BOUNDARY SELF-TEST SUMMARY: 11/11 discriminating controls passed (exit 0); --self-test-fail exited 1 as required (81 passed, 1 failed)."
+      },
+      {
+        "cmd": "stage0-verify equivalent (python3 -B and python3 -B -O with --verify and --self-test-corrupt, logs to scratch)",
+        "matched": true,
+        "notes": "stage0-verify: VERIFIED OK, both optimization levels; negative control PASS, both optimization levels (all exit 0)."
+      }
+    ],
+    "summary": "Independent adversarial review of B4k step 2 (revision r1): ACCEPT. All four round-0 findings (F1 major, F2 minor, F3 minor, F4 suggestion) are cleanly and verifiably resolved. Lemmas B1-B3 now state all required premises including block decoupling K = K_UW (+) K_VV and the mu* > 0 sign condition (reversing for mu* < 0), pencil_matrix and bareiss_band_inertia fail closed on premise/band violations, the gating pencil self-test passes and discriminates, outward-rounded ratio bounds and bracket widths are strictly accurate, and unshifted inertias/nonsingularity are decoupled from shifted factorizations. Full foreground reproduction in scratch (435 s, cap 1200 s) reproduced all 7 export hashes and synthetic_control.csv bit-for-bit, byte-identical checks.csv, and identical non-timing cells/lines in results.csv, bracket.csv, and summary.txt. Patch scope (10 text files, no binaries/exports), frozen-file integrity (PREREG_STEP2.md hash 2ba559f3...6560, step-1 and B4s files unchanged), N3 neutrality/claim labeling, reference existence, and all three repository checks (verify, replay-check, stage0-verify) passed. Only one minor stale prose note in REPORT_STEP2.md §8 D3 (still referring to round-0 run 3 as committed, superseded by D8/§9) and two non-blocking suggestions remain.",
+    "verdict": "accept"
+  },
+  "note": "Recorded verbatim by the lab runner from its local invocation log, under owner decision OD-003 (option A). This record is provenance only. It does not change the status of any claim; claims-register updates require a reviewed lab PR."
+}

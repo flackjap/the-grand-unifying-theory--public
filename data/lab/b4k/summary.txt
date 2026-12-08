@@ -1,0 +1,27 @@
+SYNTHETIC batch A(preregistered,binding) cases=240 match=240 mismatch=0 ambiguous=0 premise_rejections=0
+SYNTHETIC batch A(preregistered,binding) coverage: S>0=230 S<0=10 P=0=61 (of which S<0: 1) P=1_real_pair=63 k_c>=1=63 k_i^->=1=0 -> SUFFICIENT
+SYNTHETIC batch A(preregistered,binding) wrong-rule mismatches: W1(n-[S>0])=240 W2(n)=10 W3(n-1)=230 -> DISCRIMINATING
+SYNTHETIC batch A(preregistered,binding) result: PASS
+SYNTHETIC batch B(post-hoc,supplementary) cases=240 match=240 mismatch=0 ambiguous=0 premise_rejections=1
+SYNTHETIC batch B(post-hoc,supplementary) coverage: S>0=24 S<0=216 P=0=64 (of which S<0: 64) P=1_real_pair=93 k_c>=1=32 k_i^->=1=1 -> SUFFICIENT
+SYNTHETIC batch B(post-hoc,supplementary) wrong-rule mismatches: W1(n-[S>0])=240 W2(n)=216 W3(n-1)=24 -> DISCRIMINATING
+SYNTHETIC batch B(post-hoc,supplementary) result: PASS
+INERTIA K_UW -tau I (exact LDL^T): n_neg=1 n_pos=397 n_zero=0  negative-pivot steps=[59]  min|pivot|=5.397e+00  max pivot denominator bits=36168
+INERTIA K_UW        (exact LDL^T): n_neg=1 n_pos=397 n_zero=0  negative-pivot steps=[59]  min|pivot|=5.397e+00  max pivot denominator bits=28760
+INERTIA K_UW +tau I (exact LDL^T): n_neg=1 n_pos=397 n_zero=0  negative-pivot steps=[59]  min|pivot|=5.397e+00  max pivot denominator bits=36168
+INERTIA K_VV -tau I (exact LDL^T): n_neg=1 n_pos=198 n_zero=0  negative-pivot steps=[103]  min|pivot|=2.737e+00  max pivot denominator bits=14604
+INERTIA K_VV        (exact LDL^T): n_neg=1 n_pos=198 n_zero=0  negative-pivot steps=[141]  min|pivot|=3.787e+00  max pivot denominator bits=10899
+INERTIA K_VV +tau I (exact LDL^T): n_neg=0 n_pos=199 n_zero=0  negative-pivot steps=[]  min|pivot|=2.548e+01  max pivot denominator bits=14596
+EXACT S = <Phi,Phi+G X1> (Phi=(0,a,0)): sign -1, value -6.405878236e+01 ; 8*pi*h*S = -321.994560 (B4s S_dir scaling)
+NONBINDING minK/minK3 checks at the print resolution of the stored fields (5.0e-08, 5.0e-10): OK, OK
+NONBINDING Rayleigh quotient a.K_VV a/|a|^2 = -2.3696e-13 (exact rational, rounded); first-order zero-cluster split lambda^2 ~ -mu1|a|^2/S = -9.8004e-14 -> imaginary pair |lambda| ~ 3.1306e-07
+STORED zero1_abs=3.211e-07 zero2_abs=3.211e-07 third_abs=7.831e-02 max_re(all)=2.681e-14 max Re among stored top rows with |lambda|>1e-5 = 1.935e-14
+STORED cluster multiplicity-2 structure: True ; consistent-with-0: True
+PREDICTION (certified steps P3.3-P3.5 only) P = k_r + 2k_c + 2k_i^- for (K~_0, G) = n(K~_0) - n(S) = 1 - 1 = 0
+FAILED CHECKS: |dsyev minK - stored| <= 1e-8
+VERDICT (pre-registered, binding, this setting only): UNCERTIFIED
+NONBINDING reading with print-resolution tolerance for minK/minK3 only: all checks pass; mapping would give INDEX-ZERO-PROVEN (NOT the verdict)
+INFO exact inertia of the UNPROJECTED stored K_0: n_neg = n(K_UW)+n(K_VV) = 1 + 1 = 2 (z=0); not used for the verdict
+INFO |K_VV a| = 2.342e-12  |a| = 5.147211  eta = sqrt2|K_VV a|/|a| = 6.434e-13  tau = 1.0e-08
+INFO S_dir stored = -321.994560 ; relative difference 3.732e-10
+RUNTIME build=2s synthetic=0s export=1s certify=35s total=38s

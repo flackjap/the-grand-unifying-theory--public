@@ -1,0 +1,36 @@
+phase,job,start_utc,wall_s,exit,killed
+build,g++,2026-12-08T12:19:55Z,1.348,0,False
+reguard,single0_0,2026-12-08T12:19:55Z,2.067,0,False
+reguard,two_28,2026-12-08T12:19:55Z,2.066,0,False
+reguard,two_29,2026-12-08T12:19:55Z,2.065,0,False
+reguard,two_30,2026-12-08T12:19:55Z,2.064,0,False
+reguard,two_31,2026-12-08T12:19:57Z,1.56,0,False
+reguard,two_32,2026-12-08T12:19:57Z,1.557,0,False
+reguard,two_34,2026-12-08T12:19:57Z,1.555,0,False
+reguard,two_35,2026-12-08T12:19:57Z,1.553,0,False
+reguard,two_36,2026-12-08T12:19:58Z,1.242,0,False
+reguard,two_37,2026-12-08T12:19:58Z,1.238,0,False
+reguard,two_38,2026-12-08T12:19:58Z,1.236,0,False
+reguard,ALL(command),2026-12-08T12:19:55Z,4.879,0,False
+pilot,two_30,2026-12-08T12:20:08Z,4.562,0,False
+ladder,single0_0,2026-12-08T12:20:21Z,4.505,0,False
+ladder,two_29,2026-12-08T12:20:21Z,5.389,0,False
+ladder,two_30,2026-12-08T12:20:21Z,5.381,0,False
+ladder,two_31,2026-12-08T12:20:21Z,5.377,0,False
+ladder,two_35,2026-12-08T12:20:26Z,4.736,0,False
+ladder,two_36,2026-12-08T12:20:26Z,4.518,0,False
+ladder,two_37,2026-12-08T12:20:26Z,4.517,0,False
+ladder,"ALL(command) nref=1000000 r0=[30, 36]",2026-12-08T12:20:21Z,9.918,0,False
+pilot_gate,N_ref,,1000000,,
+pilot_gate,N_ref_7jobs,,1000000,,
+pilot_gate,decision,,"""GO""",,
+pilot_gate,exit,,0,,
+pilot_gate,n_tol_estimate,,null,,
+pilot_gate,projected_makespan_7,,684.3000000000001,,
+pilot_gate,r0,,"[30, 36]",,
+pilot_gate,rho1_20000,,0.9994994527,,
+pilot_gate,rounds_7,,2,,
+pilot_gate,start_utc,,"""2026-12-08T12:20:08Z""",,
+pilot_gate,tau_s_per_iter,,0.00022810000000000001,,
+pilot_gate,u_20000,,9.997003e-12,,
+pilot_gate,wall_s,,4.562,,

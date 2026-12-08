@@ -1,0 +1,163 @@
+{
+  "schema": "gutlab-review-record/1",
+  "task_id": "t1208-9b10a8",
+  "task_title": "B4k step 2 of 3 (size-bounded): certified l=0 Hamiltonian–Krein count at the 7 remaining h=0.2 B4s settings, plus a preregistered test of the floating-pair parity prediction (Corollary T0) against the",
+  "track": "B",
+  "task_author_provider": "claude",
+  "reviewer_provider": "antigravity",
+  "reviewer_model": "gemini-4-neon-high",
+  "reviewer_session": "6438ca25-78da-472f-a950-58dc02d70b21",
+  "invocation_id": 146,
+  "reviewed_at": "2026-12-08T10:58:09+01:00",
+  "independence": "cross-provider",
+  "revision": 0,
+  "reviewed_patch_sha256": "de11c7deabedd1bfa9c0ee6345695bf5c1ea10e7c4268f4aa0420bb74ed5ed54",
+  "integrated_revision": false,
+  "commit_sha": null,
+  "pr": null,
+  "verdict": "revise",
+  "review": {
+    "claim_dispositions": [
+      {
+        "disposition": "supported",
+        "notes": "Independently reproduced bit-for-bit via B4K2_OUT=... B4K2_SCRATCH=... sh sim/lab/b4k/run_step2.sh: all 7 export SHA256 hashes, checks.csv (bit-identical), and all non-timing cells of results.csv matched identically.",
+        "statement": "At all 7 settings the exported K_UW has exact inertia n=1, with n(K_UW−τI)=n(K_UW)=n(K_UW+τI)=1 (τ=1e-8), so it has no eigenvalue in [−τ,τ]. K_VV has exactly one eigenvalue in (−τ,τ): n(K_VV+τI)=0 and n(K_VV−τI)=1. η ≤ 7.5e-13 ≤ τ/2. S=<Φ,Φ+GX1> is exactly negative. Its values are −20.913 (0.70,40), −15.691 (0.90,40), −294.51 (0.30,40), −20.222 (0.70,60), −61.126 (0.474,60), −15.054 (0.90,60) and −270.60 (0.30,60)."
+      },
+      {
+        "disposition": "supported",
+        "notes": "Premises (F), (S), (Ker), (C) hold exactly for the 7 constructed exact-kernel target pairs from our reproduced exact checks; Theorem T and Corollary T1 derivations from step-1 REPORT.md §2 were verified and correctly applied.",
+        "statement": "For each exact-kernel target pair (K̃0,G), Theorem T gives k_r+2k_c+2k_i^- = 1−1 = 0. By Corollary T1, every eigenvalue of its companion matrix is purely imaginary and the nonzero ones are semisimple and E-definite."
+      },
+      {
+        "disposition": "supported",
+        "notes": "Reproduced identically: VERDICT TALLY INDEX-ZERO-PROVEN=7, INDEX-MISMATCH=0, UNCERTIFIED=0, NOT RUN=0, matching PREREG_STEP2.md §S1-S4 rules and step-1 PREREG.md §P4 mapping.",
+        "statement": "The preregistered binding verdicts are INDEX-ZERO-PROVEN at all 7 settings: 0 INDEX-MISMATCH, 0 UNCERTIFIED, 0 NOT RUN."
+      },
+      {
+        "disposition": "supported",
+        "notes": "Reproduced in checks.csv secondary rows and independently verified against data/lab/b4s/spectrum_summary.csv and sim/lab/b4s/b4s_spectral.cpp:422 (%.6e fields 20-22).",
+        "statement": "Under the step-1 minK tolerance (1e-8), 5 of the 7 settings would fail the re-assembly check, with Δ=1.01e-8 to 4.27e-8. All of these Δ lie below the 5e-8 half-unit of the stored %.6e field. Five INDEX-ZERO-PROVEN verdicts therefore rely on the print-resolution tolerance that the task prescribed and that was preregistered before computing."
+      },
+      {
+        "disposition": "supported",
+        "notes": "Reproduced identically via exact unshifted LDL^T in run_step2.sh (0 zero pivots across all 7 settings).",
+        "statement": "The unprojected exported K0^fl has exact inertia n=1 at (0.70,40), (0.90,40) and (0.70,60) (K_VV^fl near-kernel eigenvalue positive), and n=2 at (0.30,40), (0.30,60), (0.474,60) and (0.90,60). It is nonsingular at all 7."
+      },
+      {
+        "disposition": "supported",
+        "notes": "Reproduced identically in our independent run_step2.sh execution; floating_split.cpp assembly was verified bit-identical to b4s_spectral.cpp companion_eigs() including signed zeros.",
+        "statement": "Floating-pair rule (a) (binding): 3 PASS, 0 FAIL, 4 N/A. At each odd-n setting, dgeev on the same exported companion matrix returns exactly one eigenvalue with WI=0 and WR>0. Rule (a′) (parity) is consistent at 7/7. Rule (c): the stored B4s split type agrees with the exact-parity expectation at 7/7."
+      },
+      {
+        "disposition": "supported",
+        "notes": "Reproduced identically across all 7 rows of results.csv; ratios and classifications verified independently.",
+        "statement": "First-order rule (b): the split type agrees with dgeev at 7/7. The magnitude agrees within the factor 1.25 at only 2/7: (0.474,60) ratio 1.004 and (0.90,60) ratio 0.997. The other 5 are MAG-DISAGREE, with ratios 0.726, 3.716, 1.819, 1.667 and 1.319; two of these, (0.30,40) and (0.30,60), are even-n cases where (b) applies."
+      },
+      {
+        "disposition": "supported_with_caveats",
+        "notes": "All 3 certified intervals and dgeev exclusions were reproduced identically in bracket.csv and further confirmed by our independent divmod-checked Bareiss evaluations directly at dgeev's reported values for (0.90,40) (sign_detQ=+1) and (0.70,40) (sign_detQ=-1). Caveats: (1) Lemma B1 in §5 omits the K = K_UW (+) K_VV premise (which holds and is checked in certify_one for these 3 matrices); (2) outward 12-bit dyadic rounding extends the certified upper endpoints to +1.024%..+1.034% of pred_mag (so 'within ±1.04%', not strictly ±1%); (3) 0.718-0.733 at (0.70,40) is rounded inward to 0.72-0.73.",
+        "statement": "Post hoc and non-binding: at the three odd settings the exact floating companion matrix has exactly one positive real eigenvalue λ*, certified in [2.311572,2.358865]e-8, [1.005174,1.025910]e-8 and [2.932939,2.993329]e-8, i.e. within ±1% of the first-order value. dgeev's reported values (1.6947e-8, 3.7739e-8, 4.9402e-8) are therefore not that eigenvalue: they are off by factors 0.72–0.73, 3.68–3.75 and 1.65–1.68."
+      },
+      {
+        "disposition": "supported_with_caveats",
+        "notes": "All 4 inertia drops (2 -> 1) in bracket.csv were reproduced identically. Caveats: (1) Lemma B2 omits the K = K_UW (+) K_VV premise (which holds for these 4 matrices) and the μ* > 0 condition for the negative-Krein crossing sign; (2) outward 12-bit dyadic rounding extends the intervals to [-1.024%, +1.034%] around pred_mag rather than strictly ±1%.",
+        "statement": "Post hoc: at the four even settings the inertia of Q(iμ) drops by 1 across [m_pred/1.01, 1.01·m_pred]. So the exact floating companion matrix has an imaginary eigenvalue iμ* within ±1% of the first-order value; the net change −1 has the sign of a negative-Krein crossing. Uniqueness and Krein sign are not certified."
+      },
+      {
+        "disposition": "unsupported",
+        "notes": "Lemma B3 is mathematically sound and verified. However, Lemmas B1 and B2 are FALSE as stated at the claimed scope ('Finite gyroscopic pencils with that G pattern'): both omit the essential block-decoupling premise K = K_UW (+) K_VV (K_UV = 0, K_VW = 0). Explicit N=1 counterexamples (K_01 = 3) violate symmetry of J*Q(λ) and reality of D^*Q(iμ)D, and cause pencil_matrix + bareiss_band_inertia to return the wrong determinant sign (+1 vs true -1) and wrong inertia (0 vs true 1). Both lemmas become valid once K = K_UW (+) K_VV (and μ* > 0 for the B2 crossing sign) is added.",
+        "statement": "Lemma B1: for real λ, J·Q(λ) with J=diag(I,−I,I) is symmetric and sign det Q(λ)=(−1)^(N+n(JQ)). Lemma B2: Q(iμ) is unitarily congruent to the real symmetric K−μ²I+M with M_UV=M_VU=−μG_UV. Lemma B3: if K0^fl is nonsingular with n(K0^fl)=1, Corollary T0 forces k_r=1, k_c=k_i^-=0, so there is a unique, simple positive real eigenvalue."
+      },
+      {
+        "disposition": "supported",
+        "notes": "Valid combination of exact n(K0^fl)=1, Lemma B3, reproduced brackets (where K = K_UW (+) K_VV holds), and Theorem T/T1 on the target pairs with ||δ|| <= η <= 8.2671e-15 <= 8.3e-15 at the 3 odd settings; properly scoped to this run's finite matrices with the archived (0.70,40) matrix excluded.",
+        "statement": "At the 3 odd settings, the tiny positive real parts in the B4s tables correspond to a genuine real eigenvalue pair ±λ* (λ*≈1.0–3.0e-8) of the rounded assembled matrices. The pair exists because the near-kernel eigenvalue of K_VV^fl is exactly positive. It is absent from the exact-kernel target pairs (count 0), which differ from the rounded matrices by ||δ||≤8.3e-15."
+      },
+      {
+        "disposition": "supported",
+        "notes": "All cited diagnostics independently verified from reproduced dgeev runs: max |λ^2_dgeev - λ^2_pred| = 4.3545e-15 <= 4.4e-15, exact |λ_pred^2| <= 2.0608e-15 <= 2.1e-15 across the 5 MAG-DISAGREE cases, eps*||A||_1 = 2.97e-14, max |λ_A^2 - λ_AT^2| = 1.5902e-15 <= 1.6e-15. Appropriately classified as HYPOTHESIS with medium confidence.",
+        "statement": "On these matrices, dgeev's zero-cluster magnitude is dominated by rounding when the exact |λ*²| ≲ 2.1e-15. Observed |λ²_dgeev − λ²_pred| ≤ 4.4e-15, compared with ε||A||≈3e-14, and A vs A^T differ by up to 1.6e-15 in λ²."
+      },
+      {
+        "disposition": "supported",
+        "notes": "Verified directly against data/lab/b4s/top_eigenvalues.csv and spectrum_summary.csv: 5 settings match to all printed digits (including 11-digit z0/z1 entries), while (0.70,40) and (0.30,40) differ in both cluster eigenvalues and minK2. Appropriately classified as HYPOTHESIS.",
+        "statement": "The archived B4s matrices at (0.70,40) and (0.30,40) were not bit-identical to this run's. The dgeev cluster and minK2 differ there, while at the other 5 settings both agree with the stored values to all printed digits."
+      },
+      {
+        "disposition": "supported",
+        "notes": "Our independent execution reproduced all 7 k0_export_*.txt SHA256 hashes, synthetic_control.csv SHA256, checks.csv SHA256, and every non-timing cell of results.csv, bracket.csv, and summary.txt bit-for-bit.",
+        "statement": "Exports were bit-identical across 4 executions (pilot plus 3 full runs). dgeev eigenvalue lines were identical, and the preregistered outputs agree in every cell apart from timing."
+      },
+      {
+        "disposition": "supported",
+        "notes": "Accurate enumeration of open questions; novelty of Theorem T is appropriately not claimed.",
+        "statement": "Not established here: the continuum l=0 count, the h=0.1 settings, uniqueness and Krein sign of the even-case crossing, and the novelty of Theorem T."
+      }
+    ],
+    "findings": [
+      {
+        "confidence": "high",
+        "evidence": "Explicit counterexamples executed in Python: (1) For N=1, K=[[1,3,0],[3,1,0],[0,0,1]] (symmetric) and G=[[0,1,0],[-1,0,0],[0,0,0]] (exact stated G pattern) at λ=1: J*Q(1)=[[2,4,0],[-2,-2,0],[0,0,2]] is not symmetric, true det Q(1) = -8 (sign -1), whereas pencil_matrix overwrites entry (1,0) on line 394 (low[(3*i+1, 3*i)] = lam * gu) and bareiss_band_inertia returns sign +1. (2) For N=1, K=[[3,3,0],[3,3,0],[0,0,3]] and same G at μ=1: D^*Q(i)D has off-diagonal entries 3i-1 and -3i-1 (not real), true n(Q(i))=1, whereas pencil_matrix + bareiss_band_inertia returns n=0. Note: all 7 exported B4s matrices DO satisfy K = K_UW (+) K_VV (verified by binding check #2 in certify_one), so the 7 numerical bracket outputs in bracket.csv are unaffected.",
+        "finding": "Lemmas B1 and B2 omit the essential block-decoupling premise K = K_UW (+) K_VV (i.e. K_UV = 0 and K_VW = 0), making both DERIVATION statements false at their stated scope ('finite pencils with the stated G pattern'), and pencil_matrix()/peval() silently drops K_UV entries without checking this precondition.",
+        "id": "F1",
+        "requested_action": "Add the premise K = K_UW (+) K_VV (K_UV = 0, K_VW = 0, already checked in certify_one) to Lemmas B1 and B2 in REPORT_STEP2.md §5, Claim S2-13 in §7, and Claim 10 in AUTHOR_RESULT.json, and assert K_UV = K_VW = 0 and the G pattern inside pencil_matrix() / peval() in sim/lab/b4k/certify_step2.py so standalone calls fail closed if the premise is violated.",
+        "severity": "major",
+        "target": "research/track-b/B4k-krein-index/REPORT_STEP2.md §5 (Lemmas B1-B2), §7 (Claim S2-13), AUTHOR_RESULT.json (Claim 10), sim/lab/b4k/certify_step2.py (pencil_matrix / peval)"
+      },
+      {
+        "confidence": "high",
+        "evidence": "Exact ratios from data/lab/b4k/step2/bracket.csv vs results.csv: (0.70,60) lam_hi/pred_mag = 2.993329/2.962688 = 1.010342 (+1.034%); (0.90,60) lam_hi/pred_mag = 2.571614/2.545296 = 1.010340 (+1.034%), lam_lo/pred_mag = 2.519228/2.545296 = 0.989758 (-1.024%); (0.70,40) lam_hi/pred_mag = 1.010281 (+1.028%). Also at (0.70,40), dgeev/exact = [1.694682/2.358865, 1.694682/2.311572] = [0.7184, 0.7331], correctly printed as 0.718-0.733 in the §5 table but rounded inward to 0.72-0.73 in Headline #4, Claim S2-8, and AUTHOR_RESULT.json.",
+        "finding": "Prose summaries state that the post-hoc brackets certify λ* and μ* 'within ±1% of the first-order value', whereas outward 12-bit dyadic rounding of m_pred/1.01 and 1.01*m_pred yields brackets up to ±1.034% wide; also the (0.70,40) ratio interval 0.718-0.733 is rounded inward to 0.72-0.73 in summary prose.",
+        "id": "F2",
+        "requested_action": "Replace 'within ±1%' with 'within ±1.04% (factor 1.01 rounded outward to 12-bit dyadics)' and use outward-rounded or 3-digit ratio bounds (0.718-0.733 or 0.71-0.74) in Headline #4, §5 reading, Claims S2-8/S2-9, and AUTHOR_RESULT.json.",
+        "severity": "minor",
+        "target": "research/track-b/B4k-krein-index/REPORT_STEP2.md (Headline #4, §5, S2-8, S2-9), AUTHOR_RESULT.json (summary, Claims 8-9)"
+      },
+      {
+        "confidence": "high",
+        "evidence": "Independent differentiation of Q(iμ) = K - μ^2 I + iμ G gives ν'(μ*) = -(μ*^2 |X|^2 + X^* K X)/(μ* |X|^2), which is positive for negative Krein signature (μ*^2 |X|^2 + X^* K X < 0) iff μ* > 0; for μ* < 0 the sign reverses. All 4 tested brackets lie in μ > 0, so the numerical conclusions are unaffected.",
+        "finding": "Lemma B2's crossing-direction remark ('a negative-Krein crossing lowers n(·) by one as μ increases') implicitly assumes μ* > 0 without stating it.",
+        "id": "F3",
+        "requested_action": "Explicitly state 'for μ* > 0' in Lemma B2's derivative and crossing-direction remark.",
+        "severity": "minor",
+        "target": "research/track-b/B4k-krein-index/REPORT_STEP2.md §5 (Lemma B2)"
+      },
+      {
+        "confidence": "high",
+        "evidence": "(1) In certify_step2.py lines 143-146 and 252, nUW and nVV0 are assigned only inside `if allpiv:`, so `nonsing` evaluates to False if any shifted matrix K±τI hits a zero pivot even when both unshifted factorizations succeed. Not triggered in this run (all 6 factorizations succeeded at all 7 settings). (2) In summary.txt line 27, `RULE (b) non-binding: AGREE=2, MAG-DISAGREE=5` pools the 4 even-n settings (where PREREG_STEP2 §S5(b) applies) with the 3 odd-n info-only settings; REPORT_STEP2.md §4 and AUTHOR_RESULT.json disaggregate them transparently.",
+        "finding": "Minor code/reporting polish: `nonsing` in certify_one is unnecessarily coupled to the shifted ±τI factorizations, and summary.txt pools even-n and odd-n info-only rows in the RULE (b) tally line.",
+        "id": "F4",
+        "requested_action": "Decouple unshifted nUW/nVV0 extraction from `allpiv` so `nonsing` depends only on the unshifted factorizations, and optionally split the RULE (b) tally in summary.txt into even-n (non-binding) vs odd-n (info-only).",
+        "severity": "suggestion",
+        "target": "sim/lab/b4k/certify_step2.py (certify_one, write_outputs)"
+      }
+    ],
+    "independence_note": "Independently verified the entire submission from scratch without relying on author logs: (1) Checked patch scope (10 new text files, all inside scope_paths, 0 binaries, 0 exports), step-1 data SHA256 integrity (4/4 OK), PREREG_STEP2.md SHA256 (2ba559f3...), and every line pointer against PREREG.md and sim/lab/b4s/b4s_spectral.cpp. (2) Re-derived Theorem T/T0/T1 usage, Lemmas B1-B3, and the lazy-initialized banded Bareiss identity (proving exactness of row initialization a_ij * D_{k+1} for bandwidth bw); discovered the omitted K = K_UW (+) K_VV premise in Lemmas B1-B2 and constructed explicit N=1 counterexamples. (3) Executed 250 random banded tests comparing bareiss_band_inertia against an independent dense exact Fraction LDL^T (0 mismatches across 250 trials including 49 zero-minor cases plus explicit k=0,1,3,5 zero-minor edge cases); independently verified Lemma B1 against exact 24x24 companion determinants det(λI-A) (18/18 matched) and Lemma B2 against independent exact complex-rational Hermitian Gaussian elimination of Q(iμ) (30/30 matched) on valid K = K_UW (+) K_VV pencils. (4) Wrote an independent divmod-checked Bareiss evaluator (asserting remainder == 0 at every step) and evaluated sign det Q directly at dgeev's reported values on the exported matrices for (0.90,40) (lam=3.773312e-8 -> sign_detQ=+1, strictly above λ*) and (0.70,40) (lam=1.695298e-8 -> sign_detQ=-1, strictly below λ*). (5) Re-ran `sh sim/lab/b4k/run_step2.sh` end-to-end into $LAB_SCRATCH/review_repro/ (exit 0, 412s < 1200s cap), reproducing all 7 k0_export_*.txt SHA256 hashes, synthetic_control.csv SHA256, checks.csv bit-for-bit, and every non-timing cell of results.csv, bracket.csv, and summary.txt. (6) Compiled and ran verify_regressions, replay_f1_h1_i1_fixed_tqli (--check, --self-test-boundaries, --self-test-fail), and stage0-verify (--verify and --self-test-corrupt, std and -O) into scratch; all passed. (7) Verified all 3 references (Bareiss 1968 DOI, Horn & Johnson 2nd ed. ISBN & Thms 4.3.1/4.5.8, LAPACK dgeev WI=0) via web search; author honestly marked them verified=false.",
+    "reproduced": [
+      {
+        "cmd": "B4K2_OUT=\"$LAB_SCRATCH/review_repro/out\" B4K2_SCRATCH=\"$LAB_SCRATCH/review_repro/scr\" sh sim/lab/b4k/run_step2.sh",
+        "matched": true,
+        "notes": "Exited 0 in 412 s (under 1200 s cap). All 7 k0_export_*.txt and synthetic_control.csv matched committed SHA256SUMS.txt bit-for-bit; checks.csv was bit-identical; results.csv (60 non-timing cols x 7 rows), bracket.csv (18 non-timing cols x 7 rows), and summary.txt (all non-timing lines) matched with 0 differences. VERDICT TALLY: INDEX-ZERO-PROVEN=7; RULE (a) PASS=3, N/A=4; (a') CONSISTENT=7; (b) AGREE=2, MAG-DISAGREE=5; (c) AGREE=7; brackets certified 7/7."
+      },
+      {
+        "cmd": "(cd data/lab/b4k && shasum -a 256 -c SHA256SUMS.txt) && shasum -a 256 research/track-b/B4k-krein-index/PREREG_STEP2.md",
+        "matched": true,
+        "notes": "All 4 step-1 data files OK; PREREG_STEP2.md SHA256 = 2ba559f3fd345dfb7f8f541ce6903ebd08bf40d38fed27989b07e7f2f06c6560 matches REPORT_STEP2.md."
+      },
+      {
+        "cmd": "Independent Python controls: B1/B2 counterexamples, 250 random Bareiss vs dense Fraction LDL^T, 18 random 24x24 companion det(λI-A) vs B1, 30 random Hermitian Q(iμ) vs B2, and divmod-checked Bareiss on exported w900_r40 and w700_r40 at dgeev magnitudes",
+        "matched": true,
+        "notes": "Bareiss algorithm and valid-premise Lemmas B1-B2 passed 100% of exact checks (0 mismatches; all divmod remainders 0; w900_r40 at dgeev 3.773312e-8 gave sign_detQ=+1 and w700_r40 at dgeev 1.695298e-8 gave sign_detQ=-1). Explicit N=1 counterexamples confirmed that Lemmas B1-B2 fail as stated when K_UV != 0 (Finding F1)."
+      },
+      {
+        "cmd": "Repository checks compiled into $LAB_SCRATCH/review_repo_checks/: verify_regressions; replay_f1_h1_i1_fixed_tqli (--check --no-write, --self-test-boundaries, --self-test-fail); stage0-verify (standard and -O, verify and corrupt control)",
+        "matched": true,
+        "notes": "verify_regressions: SUMMARY: 30 passed, 0 failed; replay: REPLAY REGRESSION CHECKS: 82 passed, 0 failed, BOUNDARY SELF-TEST SUMMARY: 11/11 discriminating controls passed, --self-test-fail: 81 passed, 1 failed; stage0-verify: VERIFIED OK, both optimization levels; negative control PASS, both optimization levels."
+      }
+    ],
+    "summary": "The preregistered B4k step-2 certification and floating-pair parity test are thoroughly executed, properly scoped under N3, governance-compliant (10 new text files strictly within scope_paths, step-1 and B4s files untouched, PREREG_STEP2.md frozen prior to computation), and bit-for-bit reproducible: our independent run of `sh sim/lab/b4k/run_step2.sh` into scratch (412 s, under the 1200 s cap) reproduced all 7 export SHA256 hashes, `checks.csv`, and every non-timing cell of `results.csv`, `bracket.csv`, and `summary.txt`. The lazy-initialized banded Bareiss algorithm and Lemma B3 are mathematically sound and passed all independent exact-arithmetic cross-checks (including direct divmod-checked evaluations at `dgeev`'s reported values). However, the review found one major fixable derivation/premise defect (F1): Lemmas B1 and B2 in the post-hoc §5 analysis (and Claim S2-13 / Claim 10) omit the essential block-decoupling premise K = K_UW (+) K_VV (K_UV = 0, K_VW = 0), making both lemmas false as stated at their declared scope ('finite pencils with the stated G pattern') and allowing standalone `pencil_matrix`/`peval` to silently overwrite K_UV entries and return wrong signs/inertias on counterexample matrices. Because all 7 exported B4s matrices DO satisfy K = K_UW (+) K_VV (verified in `certify_one`), all 7 numerical verdicts and brackets remain valid; a short revision adding the missing premise, asserting it in `pencil_matrix`/`peval`, and tightening minor prose precision items (F2: ±1.04% vs ±1% and inward-rounded 0.72-0.73; F3: μ* > 0 in B2) will bring this work to acceptance.",
+    "verdict": "revise"
+  },
+  "note": "Recorded verbatim by the lab runner from its local invocation log, under owner decision OD-003 (option A). This record is provenance only. It does not change the status of any claim; claims-register updates require a reviewed lab PR.",
+  "revision_note": "This review is of an earlier revision whose patch is not the integrated one; the integrated revision has its own record."
+}

@@ -1,0 +1,171 @@
+{
+  "schema": "gutlab-review-record/1",
+  "task_id": "t1208-2a9e35",
+  "task_title": "B6d stage 1 (size-bounded): σ-SOR iteration-cap control for the M-FLS two-body force on grid G_ref (B6c OQ1), with preregistration, re-guard, a timed pilot and a discriminating under-convergence contr",
+  "track": "B",
+  "task_author_provider": "claude",
+  "reviewer_provider": "claude",
+  "reviewer_model": "claude-opus-5-5",
+  "reviewer_session": "adfabe32-d663-40a1-a4af-ec389e079d0f",
+  "invocation_id": 156,
+  "reviewed_at": "2026-12-08T13:27:03+01:00",
+  "independence": "same-provider",
+  "revision": 0,
+  "reviewed_patch_sha256": "4d109468dfef6cbd060997cad218e546d6579b4c52647836403d37ebdd8042e4",
+  "integrated_revision": true,
+  "commit_sha": "0d09c0d1f48ca1ae2fc40dd2dace43066bd132b4",
+  "pr": "https://github.com/flackjap/the-grand-unifying-theory/pull/61",
+  "verdict": "accept",
+  "review": {
+    "verdict": "accept",
+    "summary": "I reproduced the B6d stage-1 solver-cap control exactly. I rebuilt the code in a scratch mirror and reran build, reguard, pilot, ladder, collect, analyze and derived. My ladder.csv, reguard.csv and verdict.csv are field-for-field identical to the committed files (wall time excluded). The pilot gave GO with N_ref=1e6, and the ladder finished in 10.7 s with 4 workers, all exits 0.\n\nA separate check of the B6c raw ROW lines shows the cap-5000 re-guard is string-identical in all 30 fields for single0 and the 10 stencil pairs. The PREREG.md hash matches the freeze record, all 10 entries in SHA256SUMS.txt check OK, and the B6c baseline code hashes are unchanged. The patch touches only 11 files, all inside scope_paths.\n\nAs a discriminating control of my own, I re-solved all 7 reference configurations at tolerance 1e-13 (25.7k–28.5k iterations). Every ratio moved by at most 1.3e-5 pp, well inside the author's D3 geometric-tail bound of 7.3e-4 pp, so the 1e-11 reference is converged for these purposes. I also recomputed X1–X3, the deltas, the test outcomes and the control conditions with my own script, reading the CSVs directly rather than calling the driver's functions. Applying the PREREG thresholds by hand gives the same result: R0=30 CAP-NEGLIGIBLE (max |Δ| 0.0734 pp, control discriminating), R0=36 CAP-SMALL (|Δ3| 0.1359 pp), overall CAP-SMALL, and no test flips.\n\nThe implications for B6C-05, B6C-07 and B6C-12 follow the preregistered mapping and are scoped to G_ref at R0 30 and 36. The B6C-12 margins (0.07, 0.013 and 0.06 pp) are correct. The author did not run the repository checks, so I ran them on a scratch copy of the patched snapshot: all three pass. The remaining issues are minor:\n- The analysis driver changed after the runs, and the frozen version is not preserved.\n- One residual-reduction figure is imprecise for single0.\n- The implications claim carries a debatable category label.\n- The report omits a related register caveat (prior finding F1 on G_r52).",
+    "findings": [
+      {
+        "id": "R1",
+        "severity": "minor",
+        "target": "sim/lab/b6d/run_b6d.py; REPORT.md §8 deviation 2; PREREG.sha256.txt",
+        "finding": "The analysis driver was modified after the re-guard, pilot and ladder had run. The checkpoint-equivalence checks and the `derived` subcommand were added. Only the hash of the frozen driver (7db43b69…) is kept, not its content. So the claim that the verdict logic and output were unchanged across driver versions cannot be audited from the committed material.",
+        "evidence": "PREREG.sha256.txt records run_b6d.py 7db43b69…, but the committed run_b6d.py hashes to 5dd68366…. REPORT §8(2) discloses this. I re-derived the verdicts independently (scratch/revtools/indep.py plus the PREREG thresholds applied by hand) and got the same labels, so the verdict itself is not affected.",
+        "confidence": "high",
+        "requested_action": "Optionally add to DIFF_NOTE.md (in scope) a short description or diff of the driver changes between the frozen and final versions, so that a later cross-provider reviewer can audit that the verdict code was not changed."
+      },
+      {
+        "id": "R2",
+        "severity": "minor",
+        "target": "REPORT.md §4.2 D1; AUTHOR_RESULT claim 3",
+        "finding": "The statement that the true residual falls by about 1e3 in both norms from cap 5000 to convergence holds for the six pair solves (about 920–1230×) but not for single0, where it falls by only about 188× in both norms.",
+        "evidence": "ladder.csv single0: res_max 1.205e-7 → 6.395e-10, res_l2 1.431e-4 → 7.59e-7. Pairs: for example R=36, 7.57e-7 → 6.39e-10.",
+        "confidence": "high",
+        "requested_action": "Change the text to 'about 1e3 for pairs and about 2e2 for the single soliton'."
+      },
+      {
+        "id": "R3",
+        "severity": "minor",
+        "target": "AUTHOR_RESULT claim 'Implications (no register edit)…' labelled CONDITIONAL_CONSTRUCTION",
+        "finding": "This item applies a preregistered verdict→implication mapping to the measured verdicts. It is a derived assessment, not a conditional construction in the physics sense. DERIVATION with premises (the verdicts plus the PREREG §3 mapping) would fit the lab's categories better.",
+        "evidence": "The evidence field reads 'Mapping fixed in PREREG.md §3 (CAP-SMALL -> qualify), applied to the verdicts above'.",
+        "confidence": "medium",
+        "requested_action": "Relabel as DERIVATION and list the premises, or note explicitly that the label refers to the B6C-12 construction being qualified."
+      },
+      {
+        "id": "R4",
+        "severity": "suggestion",
+        "target": "REPORT.md §6 and §9",
+        "finding": "The report does not mention the existing register caveat on B6C-02 and B6C-12: a prior same-provider review finding F1 that a converged solver flips test (a3) at G_r52, R0=36 (2.0065%). B6d's G_ref result is directionally consistent with that finding (X1 rises by 0.0107 pp at R0=36 when converged). That is relevant context for how fragile the near-threshold passes are, and for which grids stage 2 should cover first.",
+        "evidence": "CLAIMS_REGISTER.md lines 339 and the B6C-02 review-map row: 'with a converged sigma solver (a3) at G_r52, R0 = 36 becomes 2.0065% and fails (finding F1)'. REPORT.md has no mention of G_r52, F1 or B6C-02.",
+        "confidence": "high",
+        "requested_action": "Add one scoped sentence citing the F1 caveat as context, and consider listing G_r52 explicitly in S2-A or S2-C."
+      },
+      {
+        "id": "R5",
+        "severity": "suggestion",
+        "target": "REPORT.md §8 Repository checks",
+        "finding": "The author did not run the repository checks (to avoid out-of-scope binary writes). I ran them on a scratch copy of the patched snapshot, and all pass. This was not a clean git checkout of the PR head (there is no git in this workspace), so the checks must still be run on the actual PR head before merge, as AGENTS.md requires.",
+        "evidence": "In $LAB_SCRATCH/repocopy: make verify 'SUMMARY: 30 passed, 0 failed'; make replay-check exit 0, 'REPLAY REGRESSION CHECKS: 82 passed, 0 failed', negative controls behave as expected; make stage0-verify exit 0, VERIFIED OK at both optimization levels.",
+        "confidence": "high",
+        "requested_action": "Run the three checks on the PR head before merge and paste the summary lines into the PR."
+      }
+    ],
+    "reproduced": [
+      {
+        "cmd": "cd $LAB_SCRATCH/rev (mirror of sim/lab/b6d plus B6c configs.csv and raw/G_ref.txt); LAB_SCRATCH=$W/scr python3 -I sim/lab/b6d/run_b6d.py build; reguard; pilot; /usr/bin/time -p … ladder --nref 1000000 --r0 30,36; collect",
+        "matched": true,
+        "notes": "build exit 0. Re-guard 5.2 s. Pilot 4.25 s, converged; gate GO with N_ref=1e6 (projected makespan 637 s against the author's 684 s, a machine-load difference). Ladder real 10.70 s, all 7 exits 0, none killed. REGUARD PASS (11 configurations)."
+      },
+      {
+        "cmd": "python3 -I sim/lab/b6d/run_b6d.py analyze / derived (in the scratch mirror); field-by-field compare against the committed data/lab/b6d/{ladder,reguard,verdict}.csv",
+        "matched": true,
+        "notes": "42/42, 11/11 and 32/32 rows, with 0 field differences (wall_s excluded). The derived output matches every number quoted in the report: margins, deltas, ratios 10.92/11.39/4.43 and 8.71/8.70/5.89, tail ≤7.25e-4 pp."
+      },
+      {
+        "cmd": "Independent re-guard: compare B6c data/lab/b6c/raw/G_ref.txt ROW fields 2–31 with the b6d CK fields 3–32 for single0 and R in {28..32, 34..38}",
+        "matched": true,
+        "notes": "String-identical for all 11 configurations, including solver_iters=5000 and solver_res."
+      },
+      {
+        "cmd": "Reviewer control: e7_two_body_b6d one G_ref 64 80 0.25 {single0 0 | two 29,30,31,35,36,37} 1000000 1e-13 …, then python3 -I revtools/indep.py (my own recomputation of X1..X3 from the raw CK lines)",
+        "matched": true,
+        "notes": "With tol 1e-13 (25,702–28,471 iterations), |X_k(tight) − X_k(ref 1e-11)| ≤ 1.27e-5 pp for all k at both R0. That is far below the D3 bound of 7.3e-4 pp, so the reference is converged. My recomputed deltas match the report: R0=30 −0.00468/−0.00428/+0.07343 pp; R0=36 −0.01070/−0.01149/+0.13585 pp. No test flips at any cap."
+      },
+      {
+        "cmd": "shasum -a 256 -c data/lab/b6d/SHA256SUMS.txt; shasum PREREG.md vs PREREG.sha256.txt; shasum sim/lab/b6c/e7_two_body_param.cpp sim/e7_two_body.cpp vs data/lab/b6c/raw/hashes.txt",
+        "matched": true,
+        "notes": "All 10 OK. PREREG b622b5ab… matches the freeze record. B6c baseline hashes are unchanged. The cpp file is unchanged since the freeze (2f876b86…)."
+      },
+      {
+        "cmd": "awk over ladder.csv: res_max(cap 500)/res_max(cap 5000) for the R0=30 solves; res_jac_max/max_update range",
+        "matched": true,
+        "notes": "Ratios 9.63 (single0), 27.4, 28.0 and 28.6, matching '9.6–29×'. res_jac/max_update lies in [0.99828, 0.99967], within 0.2% as claimed."
+      },
+      {
+        "cmd": "Scratch copy of the patched snapshot: make verify; make replay-check; make stage0-verify",
+        "matched": true,
+        "notes": "verify: 30 passed, 0 failed. replay-check: 82 passed, 0 failed, controls as expected, exit 0. stage0-verify: VERIFIED OK, both optimization levels, exit 0. Not run on a git PR head."
+      }
+    ],
+    "claim_dispositions": [
+      {
+        "statement": "At cap 5000 the b6d copy reproduces the B6c G_ref rows to every printed digit; re-guard PASS",
+        "disposition": "supported",
+        "notes": "Reproduced, and checked independently against the B6c raw ROW lines."
+      },
+      {
+        "statement": "Checkpoint values are identical to separately capped runs (42 fields)",
+        "disposition": "supported",
+        "notes": "The equiv_* rows reproduce. The hook is read-only on sigma and is called after the boundary update, before the exit test, which is consistent with a separate run at max_iter=n."
+      },
+      {
+        "statement": "All 7 reference solves reach tol 1e-11 in 15,984–19,210 iterations, rho≈0.99950/0.99952; residual falls ~1e3 from cap 5000",
+        "disposition": "supported_with_caveats",
+        "notes": "Iteration counts and rho are confirmed. The residual falls about 1e3 for pairs but only about 188× for single0 (finding R2)."
+      },
+      {
+        "statement": "Cap-5000 minus reference differences: F_corr/F_N −0.0047/−0.0107 pp, F_raw/F_mono −0.0043/−0.0115 pp, D1/F_corr +0.0734/+0.1359 pp; E_int^Q −0.052%/−0.081%",
+        "disposition": "supported",
+        "notes": "Recomputed independently. The tighter 1e-13 reference changes these by at most 1.3e-5 pp."
+      },
+      {
+        "statement": "Verdicts R0=30 CAP-NEGLIGIBLE, R0=36 CAP-SMALL, overall CAP-SMALL; no test flips; reference converged",
+        "disposition": "supported",
+        "notes": "Same result from the PREREG thresholds applied by hand. The PREREG is no looser than the task: CAP-NEGLIGIBLE additionally requires a discriminating control."
+      },
+      {
+        "statement": "Discriminating control is discriminating (residual 9.6–29×; F_corr/F_N 5× clause; D1/F_corr 0.1 pp clause)",
+        "disposition": "supported",
+        "notes": "Confirmed. The failure of the 5× clause for D1/F_corr (4.4×) is honestly disclosed."
+      },
+      {
+        "statement": "Geometric tail beyond the reference ≤7.3e-4 pp (DERIVATION)",
+        "disposition": "supported",
+        "notes": "The algebra is correct: tail = |Δ| q/(1−q) with q = ρ^(n_ref−5000) ≈ 0.0053. Confirmed empirically by the 1e-13 re-solve (actual remainder ≤1.3e-5 pp)."
+      },
+      {
+        "statement": "Converging moves test (c) away from agreement; G_ref values stay within B6C-12 bounds with margins 0.07/0.013/0.06 pp",
+        "disposition": "supported",
+        "notes": "Converged values 0.930%, 1.0866% and 1.8365%. The margins are correct, and the B6C-12 wording was checked in the register."
+      },
+      {
+        "statement": "Implications: B6C-05 keep with quantification; B6C-07 not addressed; B6C-12 qualify",
+        "disposition": "supported_with_caveats",
+        "notes": "Consistent with the PREREG mapping and properly scoped. The category label is debatable (R3), and the related F1 caveat is not mentioned (R4)."
+      },
+      {
+        "statement": "Post-hoc P1: converged G_ref E_int^Q and D1/F_corr move away from capped h=0.16 and towards capped h=0.32",
+        "disposition": "supported_with_caveats",
+        "notes": "The numbers check against convergence_h.csv. The comparison is between a converged value and capped values on other grids, and it is post-hoc; the report labels it as such."
+      },
+      {
+        "statement": "HYPOTHESIS: the h=0.16 cap bias has the same sign and a larger size than on G_ref",
+        "disposition": "not_checked",
+        "notes": "Correctly labelled HYPOTHESIS with low confidence. It is untested here, and testing it needs G_h16 solves."
+      },
+      {
+        "statement": "Stage-2 runtime projections",
+        "disposition": "supported_with_caveats",
+        "notes": "The arithmetic is consistent with the measured tau and the stated bracketing of 1−ρ scaling. These are projections only."
+      }
+    ],
+    "independence_note": "I did not write this work. I read TASK.json, AGENTS.md, the neutrality standard, PREREG.md, REPORT.md, DIFF_NOTE.md, the full C++ diff against the B6c copy, and the whole driver. I checked by reading the code that the residual formula matches the SOR stencil and that the checkpoint hook is read-only and placed correctly. I reran build, reguard, pilot, ladder, collect, analyze and derived in an isolated scratch mirror, and compared all three output CSVs field by field (identical apart from wall time). I re-did the re-guard comparison directly against the B6c raw ROW lines with shell tools. As my own discriminating control I re-solved all 7 reference configurations at tolerance 1e-13, and I recomputed X1–X3, the deltas, the test outcomes and the verdicts with my own script and the PREREG thresholds. I re-derived the D3 geometric-tail formula, checked the B6C-05, B6C-07 and B6C-12 wording and the B6c thresholds in the register and in data/lab/b6c/verdict.csv, and verified all the hashes. I ran make verify, replay-check and stage0-verify on a scratch copy of the patched snapshot, and record only their summary lines. All my writes went to data/lab/scratch/."
+  },
+  "note": "Recorded verbatim by the lab runner from its local invocation log, under owner decision OD-003 (option A). This record is provenance only. It does not change the status of any claim; claims-register updates require a reviewed lab PR."
+}

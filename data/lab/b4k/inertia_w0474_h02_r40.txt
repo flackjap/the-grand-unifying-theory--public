@@ -1,0 +1,38 @@
+B4k step 1 certification, setting omega=0.47399999999999998 h=0.20000000000000001 r_max=40 (l=0, N=199)
+CHECK export: K exactly symmetric, G exactly skew, K in band (C++) OK
+CHECK K_0 = K_UW (+) K_VV: no U-V or V-W entry                   OK
+CHECK G nonzero only on (U_i,V_i),(V_i,U_i); G_VU = -G_UV exactly OK
+CHECK background vector a has N entries, all > 0 (nodeless)      OK
+INFO K_UW dim 398 bandwidth 4 nnz(lower) 1387 ; K_VV dim 199 bandwidth 2
+INERTIA K_UW -tau I (exact LDL^T): n_neg=1 n_pos=397 n_zero=0  negative-pivot steps=[59]  min|pivot|=5.397e+00  max pivot denominator bits=36168
+INERTIA K_UW        (exact LDL^T): n_neg=1 n_pos=397 n_zero=0  negative-pivot steps=[59]  min|pivot|=5.397e+00  max pivot denominator bits=28760
+INERTIA K_UW +tau I (exact LDL^T): n_neg=1 n_pos=397 n_zero=0  negative-pivot steps=[59]  min|pivot|=5.397e+00  max pivot denominator bits=36168
+INERTIA K_VV -tau I (exact LDL^T): n_neg=1 n_pos=198 n_zero=0  negative-pivot steps=[103]  min|pivot|=2.737e+00  max pivot denominator bits=14604
+INERTIA K_VV        (exact LDL^T): n_neg=1 n_pos=198 n_zero=0  negative-pivot steps=[141]  min|pivot|=3.787e+00  max pivot denominator bits=10899
+INERTIA K_VV +tau I (exact LDL^T): n_neg=0 n_pos=199 n_zero=0  negative-pivot steps=[]  min|pivot|=2.548e+01  max pivot denominator bits=14596
+CHECK all six exact LDL^T factorizations without zero pivot      OK
+CHECK K_UW: n(K-tau I) = n(K) = n(K+tau I) (no eigenvalue in [-tau,tau]) OK
+CHECK K_VV: n(K_VV+tau I)=0 and n(K_VV-tau I)=1 (one eigenvalue in (-tau,tau)) OK
+INFO exact inertia of the UNPROJECTED stored K_0: n_neg = n(K_UW)+n(K_VV) = 1 + 1 = 2 (z=0); not used for the verdict
+CHECK eta <= tau/2  (exact: 8|K_VV a|^2 <= tau^2 |a|^2)          OK
+INFO |K_VV a| = 2.342e-12  |a| = 5.147211  eta = sqrt2|K_VV a|/|a| = 6.434e-13  tau = 1.0e-08
+CHECK exact solve: K_UW X1 = -G Phi holds with zero residual     OK
+CHECK S != 0 (exact)                                             OK
+EXACT S = <Phi,Phi+G X1> (Phi=(0,a,0)): sign -1, value -6.405878236e+01 ; 8*pi*h*S = -321.994560 (B4s S_dir scaling)
+CHECK stored B4s rows found (spectrum_summary, r2_checks S_dir)  OK
+CHECK |bg_Q - stored| <= 1e-7                                    OK
+CHECK |bg_C - stored| <= 1e-7                                    OK
+CHECK |dsyev minK - stored| <= 1e-8                              FAIL
+CHECK |dsyev minK3 - stored| <= 1e-8                             OK
+INFO this run: bg_Q=63.1236470351 bg_C=3.4744865860 minK=-1.156455101e-01 minK2=-2.448347155e-13 minK3=8.014359495e-03 ; stored: 63.12364704 3.47448659 -1.156455e-01 -2.235443e-13 8.014359e-03
+CHECK |8 pi h S - S_dir(stored)|/|S_dir| <= 1e-6                 OK
+INFO S_dir stored = -321.994560 ; relative difference 3.732e-10
+CHECK synthetic control batch A (pre-registered) PASS            OK
+NONBINDING minK/minK3 checks at the print resolution of the stored fields (5.0e-08, 5.0e-10): OK, OK
+NONBINDING Rayleigh quotient a.K_VV a/|a|^2 = -2.3696e-13 (exact rational, rounded); first-order zero-cluster split lambda^2 ~ -mu1|a|^2/S = -9.8004e-14 -> imaginary pair |lambda| ~ 3.1306e-07
+STORED zero1_abs=3.211e-07 zero2_abs=3.211e-07 third_abs=7.831e-02 max_re(all)=2.681e-14 max Re among stored top rows with |lambda|>1e-5 = 1.935e-14
+STORED cluster multiplicity-2 structure: True ; consistent-with-0: True
+PREDICTION (certified steps P3.3-P3.5 only) P = k_r + 2k_c + 2k_i^- for (K~_0, G) = n(K~_0) - n(S) = 1 - 1 = 0
+FAILED CHECKS: |dsyev minK - stored| <= 1e-8
+VERDICT (pre-registered, binding, this setting only): UNCERTIFIED
+NONBINDING reading with print-resolution tolerance for minK/minK3 only: all checks pass; mapping would give INDEX-ZERO-PROVEN (NOT the verdict)

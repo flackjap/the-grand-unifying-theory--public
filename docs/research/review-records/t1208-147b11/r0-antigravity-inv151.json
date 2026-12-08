@@ -1,0 +1,132 @@
+{
+  "schema": "gutlab-review-record/1",
+  "task_id": "t1208-147b11",
+  "task_title": "B4k step 3a (size-bounded): certified l=0 Hamiltonian–Krein count and floating-pair parity test at the four h=0.1, r_max=40 B4s settings (N=399), with a timed pilot that decides whether any N=599 sett",
+  "track": "B",
+  "task_author_provider": "claude",
+  "reviewer_provider": "antigravity",
+  "reviewer_model": "gemini-4-neon-high",
+  "reviewer_session": "ea9bbfdc-9a9a-483e-83aa-02b43e7d7129",
+  "invocation_id": 151,
+  "reviewed_at": "2026-12-08T12:21:16+01:00",
+  "independence": "cross-provider",
+  "revision": 0,
+  "reviewed_patch_sha256": "b8f7efb73c9897156cad3383daad89dd5a8d7353a9f7ee7fba80a25d1c1d9801",
+  "integrated_revision": true,
+  "commit_sha": "5c58ef1e8a5a43c5bcc77b170bf443af2f7763cc",
+  "pr": "https://github.com/flackjap/the-grand-unifying-theory/pull/60",
+  "verdict": "accept",
+  "review": {
+    "claim_dispositions": [
+      {
+        "disposition": "supported",
+        "notes": "Independently reproduced via full replay of run_step3.sh (0 non-timing diffs in results.csv, byte-identical checks.csv, 6/6 bit-identical export SHA256s) and independently cross-checked at setting #1 (0.474,0.1,40) using step-1 Fraction ldl_band/ldl_solve without Bareiss (exact 59,467-bit Fraction equality S_ldl == S_bar, exact inertias 1/0/0 for K_VV and 1 for K_UW, exact zero residual).",
+        "statement": "At all 5 h=0.1 settings (N=399 x4 at r_max=40; N=599 at (0.474,60)): n(K_UW)=1 with no eigenvalue in [-tau,tau]; K_VV has exactly one eigenvalue in (-tau,tau) and it is positive; eta<=3.4e-14; S<0 exactly; P=0. Verdicts: 5 x INDEX-ZERO-PROVEN. At 4/5 settings the verdict relies on the corrected minK tolerance (step-1 1e-8 rule fails, Delta 2.6-3.7e-8 < 6e-8)."
+      },
+      {
+        "disposition": "supported",
+        "notes": "Follows rigorously from step-1 Theorem T and Corollary T1 (re-verified in REPORT.md §2) combined with the independently verified exact inertias, gap checks, eta <= tau/2, and S < 0. Properly scoped to the 5 exact-kernel target pairs.",
+        "statement": "For each exact-kernel target pair, k_r+2k_c+2k_i^- = 0, so the companion spectrum is purely imaginary."
+      },
+      {
+        "disposition": "supported",
+        "notes": "Independently reproduced in full replay of run_step3.sh: exact n(K_0^fl)=1 and nonsingularity certified at all 5 settings; Accelerate dgeev(A) returns n_posreal=0 (IMAG) at #1, #2, #3, #5 (RULE (a) FAIL=4, PASS=1; RULE (a') FAIL=4, CONSISTENT=1) and A vs A^T type flips at #2 and #4. Properly reported as FAIL in the headline.",
+        "statement": "Exact n(K_0^fl)=1 (odd), K_0^fl nonsingular, at all 5 settings. Floating-pair rule (a) binding: FAIL at (0.474,40), (0.30,40), (0.90,40), (0.474,60) (dgeev(A) returns no eigenvalue with WI=0, WR>0); PASS at (0.70,40). Rule (a'): 4 FAIL, 1 consistent. dgeev A vs A^T type differs at 2/5."
+      },
+      {
+        "disposition": "supported_with_caveats",
+        "notes": "Supported for this run's exported matrices and stored CSV comparison (reproduced bit-for-bit against data/lab/b4s/spectrum_summary.csv). Caveat (F2): exact identity of the archived B4s binary matrices with this run's re-assembled matrices is a hypothesis rather than proven (as the author properly notes in REPORT_STEP3.md §5 and S3-10/S3-11, though Headline #2 and AUTHOR_RESULT.json summary state unqualifiedly that the stored dsyev count is right).",
+        "statement": "The preregistered outcome at the three stored odd-n_neg_K/imaginary settings is (ii), a rule (a) FAIL, not (i). The PREREG S9 expectation (i) is falsified. The stored dsyev n_neg_K disagrees with the exact inertia at (0.70,40) and (0.474,60)."
+      },
+      {
+        "disposition": "supported",
+        "notes": "Independently reproduced via run_step3.sh (bracket.csv 0 non-timing diffs, pencil_selftest PASS 4/4 rejections and 60/60 random valid pencils). Exact premises (S), (D), (Gp) of Lemmas B1-B3 verified on all exports; outward-rounded dgeev/exact ratios (0.524-0.536, 2.688-2.744, 1.501-1.533, 1.680-1.715) and +/-1.04% interval width verified numerically (actual [-1.003%, +1.015%]). FAILs remain counted.",
+        "statement": "At the four N=399 settings, the exact floating companion matrix has a positive real eigenvalue in [5.627,5.741]e-8, [5.518,5.630]e-8, [3.664,3.738]e-8 and [5.291,5.399]e-8 respectively. Existence follows from an exact sign change of det Q (Lemma B1, independent of T0); uniqueness follows from B3/T0. At (0.474,40), (0.30,40) and (0.90,40), dgeev's 'no positive real eigenvalue' output is therefore certified false. The FAILs remain counted."
+      },
+      {
+        "disposition": "supported_with_caveats",
+        "notes": "Supported by the absence of a post-hoc bracket at N=599 (PREREG_STEP3 §S7). Caveat (F1): REPORT_STEP3.md:174 (the negative-result N3 sentence) is in tension with this claim by asserting without qualification that Accelerate dgeev misreports the split type of \"these five\" companion matrices.",
+        "statement": "The cause of the rule (a) FAIL at (0.474,0.1,60), N=599, is not established: no exact bracket was run there."
+      },
+      {
+        "disposition": "supported_with_caveats",
+        "notes": "Appropriately classified as HYP (medium confidence). Verified independently that A_eps_normA = 1.185e-13 to 1.186e-13 across all 5 h=0.1 exports and certified lambda*^2 spans [1.34e-15, 3.30e-15] across the 4 N=399 settings (pred^2 = 3.83e-15 at N=599). Caveats: at #4 dgeev(A) did return REAL (only dgeev(A^T) flipped), and reliability of the stored B4s split types relies on the hypothesis that archived and exported matrices match at #1-#3 and #5.",
+        "statement": "dgeev cannot resolve the zero-cluster split type when lambda*^2 (about 1.3-3.3e-15) is far below eps*||A||_1 (1.19e-13). Consequently the stored B4s h=0.1 split types are not reliable descriptions of the assembled matrices."
+      },
+      {
+        "disposition": "supported",
+        "notes": "Independently reproduced G1 (221 compared, 19 zero-pivot-agree, 0 mismatches -> PASS) and G2 (23/23 binding + 8/8 secondary cells + export SHA256 MATCH -> PASS); verified exact integer divisibility (% prev == 0) across 25 edge-case tests (bw in {0,1,2,5,10}, m in {1,2,3,7,15}); verified deliberate sign-flip corruption of bareiss_bordered causes G1 to FAIL (221/221 mismatches); verified exact Fraction equality against step-1 ldl_band/ldl_solve on actual h=0.1 setting #1.",
+        "statement": "The Bareiss route (bordered elimination for S) reproduces step-2 exact quantities bit for bit (G2: 23/23 binding cells and the export SHA256) and agrees with step-1 ldl_band/ldl_solve on 221 random matrices; the comparison detects deliberate corruptions."
+      }
+    ],
+    "findings": [
+      {
+        "confidence": "high",
+        "evidence": "REPORT_STEP3.md:174 states: \"The rule (a) FAILs show that Accelerate dgeev misreports the zero-cluster split type of these five specific rounded companion matrices. At three of them this is certified exactly.\" In data/lab/b4k/step3/results.csv row 4 and checks.csv:135, setting #4 (0.70,0.1,40) has obs_type_A=REAL, n_posreal_A=1, and rule_a=PASS. Furthermore, PREREG_STEP3.md §S5(a), REPORT_STEP3.md:22, :152, Claim S3-8, and AUTHOR_RESULT.json claim 6 explicitly state that the FAIL at #5 (N=599) has no exact tooling evidence and stands without attribution.",
+        "finding": "Inaccurate count and internal attribution tension in the N3 negative-result sentence: REPORT_STEP3.md:174 says dgeev misreports the split type of \"these five\" companion matrices, whereas rule (a) FAILed at four settings (#1, #2, #3, #5) and PASSed at #4 (0.70,40), and attribution of the #5 FAIL to dgeev conflicts with S3-8 and §7:152.",
+        "id": "F1",
+        "requested_action": "In REPORT_STEP3.md:174, revise \"these five specific rounded companion matrices\" to reflect that rule (a) FAILs occur at four of the five matrices (#1, #2, #3, #5), with dgeev's split-type error certified exactly (independently of T0) at three of them (#1-#3) and the cause at #5 (N=599) unestablished without a bracket.",
+        "severity": "minor",
+        "target": "research/track-b/B4k-krein-index/REPORT_STEP3.md:174"
+      },
+      {
+        "confidence": "high",
+        "evidence": "REPORT_STEP3.md:15 states: \"The exact n(K_0^fl) is odd, so the stored dsyev count n_neg_K=1 is *right* there.\" AUTHOR_RESULT.json summary similarly states: \"The stored dsyev count is right there, and the stored and this run's imaginary split type is what is wrong.\" Yet REPORT_STEP3.md:123-124 and Claim Table S3-10/S3-11 explicitly note that the archived B4s binary matrices are not stored and identity with this run's exports is [HYP] (supported by 7-digit agreement of minK2 and dgeev cluster at #1-#3, #5, whereas #4 differs).",
+        "finding": "Headline #2 and AUTHOR_RESULT.json summary omit the archived-matrix identity caveat when stating that the stored dsyev count n_neg_K=1 is \"right\" at rows 1-3, slightly overstating what is established without repeating the [HYP] qualifier already present in §5 and S3-10/S3-11.",
+        "id": "F2",
+        "requested_action": "Qualify Headline #2 (REPORT_STEP3.md:15) to state that the stored dsyev count n_neg_K=1 agrees with the exact inertia of this run's exported matrices (and is therefore right under the hypothesis that the archived matrices match this run's exports, as 7-digit minK2 and dgeev agreement suggests).",
+        "severity": "minor",
+        "target": "research/track-b/B4k-krein-index/REPORT_STEP3.md:15"
+      },
+      {
+        "confidence": "high",
+        "evidence": "In sim/lab/b4k/certify_step3.py:326-330, cert_names omits 'Bareiss-route gating'. Running a discriminating control with gate.json = {\"G1\": false, \"G2\": true} on the regression export produced: verdict=UNCERTIFIED, failed_binding_checks=['Bareiss-route gating controls G1 and G2 PASS (PREREG_STEP3 S2)'], but P_certified=0 instead of None. (In the actual run both G1 and G2 PASSed, and verdict still properly fails closed to UNCERTIFIED.)",
+        "finding": "Edge-case bookkeeping in certify_step3.py: if gating control G1 or G2 fails, verdict properly becomes UNCERTIFIED, but P_certified in results.csv/JSON remains populated rather than None because 'Bareiss-route gating' is omitted from cert_names.",
+        "id": "F3",
+        "requested_action": "Optional code hygiene for step 3b (no re-run needed for step 3a since G1 and G2 both PASSed): include 'Bareiss-route gating' in cert_names so that P_certified is also set to None if a Bareiss gating control fails.",
+        "severity": "minor",
+        "target": "sim/lab/b4k/certify_step3.py:326-330"
+      },
+      {
+        "confidence": "high",
+        "evidence": "(a) Python computation gives 1.25 * (599/399)^3.5 = 5.1820 (rounds to 5.18, not 5.19); certify_step3.py:669 uses the exact formula (409.38 s for t_p=79.0 s), so no calculation is affected. (b) REPORT_STEP3.md:34 states \"dgeev does not resolve the split type at this scale...\" without an inline [HYP] label (though §7:154 and S3-9 label it HYP). (c) Regarding AUTHOR_RESULT.json open_questions[4]: sh sim/lab/b4k/run_step3.sh runs synchronously in a single shell, detaches nothing, uses <=4 workers, finished in 643 s (reproduced in 678 s <= 1200 s), and was not polled; launching via harness non-blocking mode due to a 600 s synchronous tool cap is acceptable as disclosed in D1.",
+        "finding": "Minor polish notes: (a) illustrative factor 5.19 in frozen PREREG_STEP3.md:125 is actually 5.182 (code uses exact formula; do not edit frozen prereg); (b) adding an inline [HYP] tag to Headline #6 (REPORT_STEP3.md:34) would match §7/S3-9; (c) the disclosed non-blocking harness launch of run_step3.sh (D1) is acceptable under the single-command / no-polling rules.",
+        "id": "F4",
+        "requested_action": "Optional polish in REPORT_STEP3.md:34 to add [HYP] inline (leave frozen PREREG_STEP3.md untouched). No action required on D1 execution mode.",
+        "severity": "suggestion",
+        "target": "research/track-b/B4k-krein-index/REPORT_STEP3.md:34"
+      }
+    ],
+    "independence_note": "Independently checked all 9 files in .lab/PATCH.diff against scope_paths and verified 0 existing or frozen files were modified, 0 binaries/symlinks/exports/__pycache__ added, and PREREG_STEP3.md SHA256 matches the frozen hash in run_step3.sh and summary.txt. Independently re-derived the bordered Bareiss elimination algorithm (Sylvester's determinant identity, lazy row/border initialization, common-denominator scaling, Schur complement identity S = |a|^2 - D_{m+1}/D_m, and Jacobi sign-change inertia rule) and audited certify_step3.py and run_step3.sh line by line. Independently verified all 3 references via web search (Bronski-Johnson-Kapitula arXiv:1207.3764, Bareiss 1968 Math. Comp. 22(103) 565-578 DOI 10.1090/S0025-5718-1968-0226829-0, and Horn & Johnson Matrix Analysis 2nd ed. §0.8.5 Schur complement). Independently re-ran the full official script sh sim/lab/b4k/run_step3.sh into $LAB_SCRATCH (678 s <= 1200 s cap) and confirmed 6/6 export SHA256s + synthetic_control.csv SHA256 match bit-for-bit, checks.csv is byte-identical, and results.csv (5 rows) and bracket.csv (4 rows) have 0 non-timing differences. Independently verified setting #1 (0.474,0.1,40, N=399) with the completely independent step-1 Fraction ldl_band + ldl_solve (no Bareiss), obtaining exact inertia agreement (K_VV: 1/0/0, K_UW: 1), exact zero residual K_UW x == rhs, and bit-for-bit exact Fraction equality S_ldl == S_bar (59,467-bit numerator, 59,460-bit denominator). Independently ran exact-divisibility and edge-case tests (25/25 pass for bw in {0,1,2,5,10}, m in {1,2,3,7,15}), a corrupted bareiss_bordered discriminating control against gate1 (221/221 mismatches -> FAIL), a failed-gate (G1=False) discriminating control against certify_step3.py one (verdict forced to UNCERTIFIED), and all three repository checks compiled into scratch.",
+    "reproduced": [
+      {
+        "cmd": "B4K3_OUT=\"$LAB_SCRATCH/review_out\" B4K3_SCRATCH=\"$LAB_SCRATCH/review_run\" sh sim/lab/b4k/run_step3.sh",
+        "matched": true,
+        "notes": "Exit 0 in 678 s (cap 1200 s). Pilot t_p=81.5 s, t_dec=127 s, T599=422 s, 549 <= 1080 -> GO; N=599 cert 373.4 s. VERDICT TALLY: INDEX-ZERO-PROVEN=5; RULE (a) FAIL=4, PASS=1; RULE (a') FAIL=4, CONSISTENT=1; G1 PASS (0/221), G2 PASS (23/23 binding, 8/8 secondary, export SHA match), PENCIL SELF-TEST PASS. All 6 k0_export_*.txt and synthetic_control.csv SHA256s match author's SHA256SUMS.txt bit-for-bit; checks.csv is byte-identical; results.csv (5 rows) and bracket.csv (4 rows) have 0 non-timing diffs."
+      },
+      {
+        "cmd": "python3 -I \"$LAB_SCRATCH/review_compare.py\" (independent step-1 Fraction ldl_band + ldl_solve on actual h=0.1 N=399 setting #1)",
+        "matched": true,
+        "notes": "Completely independent non-Bareiss verification on exported k0_export_w474_r40_h01.txt: step-1 ldl_band gives K_VV (-tau/0/+tau) inertias 1/0/0 and K_UW (0) inertia 1 (wall 114.4 s vs Bareiss 30.9 s), exact residual K_UW x == rhs is True, and exact rational S_ldl == S_bar is True (59,467-bit numerator, 59,460-bit denominator, S=-1.281174725766e+02)."
+      },
+      {
+        "cmd": "python3 -I \"$LAB_SCRATCH/review_audit.py\" (standalone gate1 + exact divisibility/edge-case audit + corrupted bareiss_bordered control + stored B4s/bracket numerical cross-checks)",
+        "matched": true,
+        "notes": "G1 PASS (221 compared, 19 zero-pivot-agree, 0 mismatches, 33 n_neg values, schur signs [-1, 1]); 25/25 edge-case exact-divisibility (% prev == 0) checks PASS; deliberate sign-flip corruption of bareiss_bordered triggers G1 FAIL (221/221 mismatches); outward-rounded bracket ratios and stored B4s rows match REPORT_STEP3.md and PREREG_STEP3.md."
+      },
+      {
+        "cmd": "python3 -I sim/lab/b4k/certify_step3.py one ... bad_gate.json ... (discriminating control with G1=False)",
+        "matched": true,
+        "notes": "Confirmed failed G1 forces verdict=UNCERTIFIED with failed_binding_checks=['Bareiss-route gating controls G1 and G2 PASS (PREREG_STEP3 S2)'], while noting P_certified remained 0 (finding F3)."
+      },
+      {
+        "cmd": "Repository checks compiled into $LAB_SCRATCH/review_repochecks (verify, replay-check, stage0-verify; Apple clang 21.0.0, Python 3.14.8)",
+        "matched": true,
+        "notes": "verify: SUMMARY: 30 passed, 0 failed; replay-check: REPLAY REGRESSION CHECKS: 82 passed, 0 failed, BOUNDARY SELF-TEST SUMMARY: 11/11 discriminating controls passed, --self-test-fail exit 1 (81 passed, 1 failed); stage0-verify: VERIFIED OK, both optimization levels; negative control PASS, both optimization levels."
+      }
+    ],
+    "summary": "Independent adversarial review of B4k step 3a: verdict ACCEPT (no critical or major findings; 3 minor findings and 1 suggestion). All mathematical derivations (bordered Bareiss Schur-complement formula, Jacobi inertia rule, Lemmas B1-B3, Theorem T / Corollaries T0-T1) are sound, all 9 patched files are strictly inside scope_paths with zero modifications to step-1, step-2, B4s, or frozen files, PREREG_STEP3.md is unchanged from its pre-computation SHA256, and all three cited references check out (with unretrieved sources honestly marked verified: false). Full independent replay of sh sim/lab/b4k/run_step3.sh into scratch completed in 678 s (<= 1200 s cap) with 6/6 export SHA256 matches, byte-identical checks.csv, and 0 non-timing differences in results.csv and bracket.csv. An independent non-Bareiss verification using step-1 Fraction ldl_band/ldl_solve on actual h=0.1 N=399 setting #1 confirmed exact 59,467-bit Fraction equality of S and exact inertias. All three repository checks passed on the patched workspace. The 4/5 binding rule (a) FAILs and falsification of the author's pre-stated expectation (i) are reported prominently and honestly. Minor findings are limited to a 1-sentence wording slip in REPORT_STEP3.md:174 (\"these five\" instead of four, and attributing #5 despite S3-8), omitting the archived-matrix identity qualifier in Headline #2 (already stated in §5 and S3-10/S3-11), and P_certified not being cleared to None in certify_step3.py if G1/G2 fails (though verdict fails closed to UNCERTIFIED).",
+    "verdict": "accept"
+  },
+  "note": "Recorded verbatim by the lab runner from its local invocation log, under owner decision OD-003 (option A). This record is provenance only. It does not change the status of any claim; claims-register updates require a reviewed lab PR."
+}
