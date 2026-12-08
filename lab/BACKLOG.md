@@ -27,6 +27,18 @@ The extra time is for scientific quality, not for a wider scope. It authorizes n
 6. **Keep capacity for coordination and reporting.** Do not plan work that would use up the day's or the week's budget before the reporter runs.
 7. **Separate operational failures from negative scientific findings.** A timeout, rate limit, tool or provider failure, scope rejection or oversized task is an operational failure. It is recorded as such and never reported as evidence for or against a claim. A negative scientific finding needs a completed computation or derivation that meets its preregistered criteria.
 
+## Workstream status and order (2026-12-08 assessment; `docs/lab/OPERATIONS_ASSESSMENT_2026-12-08.md`)
+
+| Workstream | Status | Next step | Depends on |
+|---|---|---|---|
+| B4k | Steps 1, 2 and 3a integrated with cross-provider review (PRs #58–#60): 7 h=0.2 settings and the h=0.1, r_max=40 settings INDEX-ZERO-PROVEN; floating-pair rule (a) FAILs at N=599 (0.474, 0.1, 60), unexplained. The B4k→B4s consistency audit (t1208-cb1519) is authored and awaits cross-provider review. | **P0.** Cross-provider review of t1208-cb1519. Then step 3b: h=0.1, r_max=60 at ω ∈ {0.30, 0.70, 0.90}, plus an exact bracket of the N=599 rule (a) failure. | Reviewer capacity only. |
+| B6d | Stage 1 integrated (PR #61): the iteration-cap control on G_ref, with a same-provider fresh-session review. | **P1.** Stage 2: converged solves on G_h16, G_h32 and G_r80 and R0=24 (do the B6C-12 bounds hold?), then the two-centre exterior boundary (B6c OQ2/OQ4). | Nothing. |
+| B6b | r1 rejected (operational scope violation, not a scientific finding). Not yet re-planned. | **P2.** Redo with the scratch area *after* B6d stage 2 gives a converged scalar force. Keep it labelled conditional on the postulated linear tensor sector. Do not add a sector or coupling to obtain agreement. | B6d stage 2. |
+| D1 | r2 integrated (PR #55): status rule machine-enforced; 15 entries REVIEWED-CROSS-PROVIDER, 16 REVIEWED-SAME-PROVIDER, the rest UNREVIEWED. | **P1.** Map B4k and B6d entries and the integrated reviews to the register as they land. Resolve the stale "not reviewed" headers it found (B2, C1a, B4s). | Review records (committed by the runner). |
+| D2 | Section 3 (M-FLS radial soliton) integrated (PR #56), UNREVIEWED as a section. | **P0 for 12-12.** Sections for C1a, B6/B6c/B6d and limitations, one section per task, within the patch limits. | D1 entries. |
+| D3 | Stub only. | **P1.** First full draft before 12-12, with claim-ID placeholders, no claim described as reviewed unless the register says so. | D2 sections for the claims it uses. |
+| C1 / C2 | C1a integrated (2026-11-29). The C1 novelty matrix and C2 reference verification have not started. | **P1.** C1 now, because the drafts make novelty statements. C2 before the 12-21 cutoff, once the drafts' references settle. | Nothing for C1; the drafts for C2. |
+
 ## Track A — Mathematical foundations: J1.1 Stage 3 (owner-authorized 2026-11-29)
 
 Context set: `j1-disclosed`. Protocol: `benchmarks/j1/STAGE2_DISCLOSURE_PROCEDURE.md` §4. Outputs go under `benchmarks/j1/reviews/`. Frozen submissions are never edited.

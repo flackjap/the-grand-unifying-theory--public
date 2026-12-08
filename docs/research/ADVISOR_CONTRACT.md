@@ -14,6 +14,8 @@ This is the exchange between the local research lab (`lab/gutlab`) and the sched
 
 These are execution windows, not targets for consumption. If the lab is late or fails, it publishes its actual status. Two Claude invocations are reserved for the reporter inside the daily ceilings, and research cannot use them. If the reporter is still unavailable, the report is built deterministically.
 
+If publishing fails (for example, GitHub is unreachable), the runner retries with backoff for several minutes. If it still fails, the day's handoff is queued and published at the start of the next run, before research, from the screened deterministic summary. That run's own report then lists the catch-up handoff under "Catch-up handoffs" by path and commit. `LATEST.json` always ends on the newest day. A report may also carry an "Operator note" section: an owner or operator status note that passed the same disclosure screen.
+
 ## 1. Lab → advisor: report and manifest
 
 The runner commits **directly to `main`**, fast-forward only, touching only these paths:

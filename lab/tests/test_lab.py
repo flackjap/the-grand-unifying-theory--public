@@ -980,6 +980,22 @@ class HandoverDisclosureTests(unittest.TestCase):
         self.assertEqual(man["status"], "INCOMPLETE")
         self.assertEqual(man["evidence"], [])
 
+    def test_operator_handoff_note_is_screened_published_once_and_withheld_if_unsafe(self):
+        self._task({"research/hd9/note.md": "ok\n"})
+        paths.ensure_dirs()
+        for f in paths.HANDOFF_NOTES.glob("*.md"):
+            f.unlink()
+        (paths.HANDOFF_NOTES / "a.md").write_text("Interruptions on 12-05 to 12-07 were operational. Corrected.\n")
+        (paths.HANDOFF_NOTES / "b.md").write_text("This note names J2 and must never be published.\n")
+        cli.publish_day(self.pol, self.cfg, self.st, self.day, "## Scientific summary\nok\n", True, "lab-hd-note")
+        text = origin_show(f"main:{self._manifest()['report_path']}")
+        self.assertIn("## Operator note", text)
+        self.assertIn("Interruptions on 12-05 to 12-07 were operational", text)
+        self.assertNotIn("J2", text)
+        self.assertFalse((paths.HANDOFF_NOTES / "a.md").exists())          # published once
+        self.assertTrue((paths.HANDOFF_NOTES / "b.md").exists())           # withheld, stays local
+        (paths.HANDOFF_NOTES / "b.md").unlink()
+
     # -- review records (OD-003) -----------------------------------------------
     def _review_invocation(self, tid, rev, review, provider="codex"):
         ld = TMP / f"inv-{tid}-{rev}-{time.time_ns()}"
@@ -1042,6 +1058,123 @@ class HandoverDisclosureTests(unittest.TestCase):
         chk = workspace.check_patch(self.pol, forced, ["data/lab/scratch/x"], ["data/lab/**"])
         self.assertFalse(chk.ok)
         self.assertTrue(any("scratch" in p for p in chk.problems))
+
+
+SPEC = {"track": "B", "title": "Dry-run: resilience note", "question": "q", "objective": "o",
+        "assumptions": [], "success_criteria": ["s"], "failure_criteria": ["f"],
+        "expected_evidence": ["research/lab-dryrun/NOTE.md"], "scope_paths": ["research/lab-dryrun/**"],
+        "context_set": "public-main", "author": "claude", "reviewer": "codex",
+        "requires_cross_provider_review": False, "integration": "pr", "priority": 1, "beads_id": "",
+        "rationale": "test", "gates_touched": [], "continue_from": ""}
+
+
+class ResilienceTests(unittest.TestCase):
+    """Operational fixes of 2026-12-08: network retry, task-level timeouts, waiting for the coordinator,
+    queued handoffs and checkpoint resumption."""
+
+    def test_transient_network_error_is_retried(self):
+        calls = []
+        real = subprocess.run
+
+        def flaky(cmd, *a, **kw):
+            calls.append(cmd)
+            if len(calls) == 1:
+                return subprocess.CompletedProcess(cmd, 128, "", "ssh: Could not resolve hostname github.com: "
+                                                   "nodename nor servname provided, or not known")
+            return real(cmd, *a, **kw)
+        with unittest.mock.patch.object(workspace, "NET_DELAYS", (0, 0)), \
+                unittest.mock.patch.object(workspace.subprocess, "run", flaky):
+            r = workspace.net_git("--version", cwd=TMP)
+        self.assertEqual(r.returncode, 0)
+        self.assertEqual(len(calls), 2)
+        # a non-network failure is not retried
+        calls.clear()
+        with unittest.mock.patch.object(workspace, "NET_DELAYS", (0, 0)):
+            r = workspace.net_git("no-such-subcommand", cwd=TMP)
+        self.assertNotEqual(r.returncode, 0)
+        self.assertTrue(workspace.is_network_error("fatal: unable to access 'https://github.com/': Could not resolve host"))
+        self.assertFalse(workspace.is_network_error("! [rejected] main -> main (fetch first)"))
+
+    def test_timeout_is_task_level_not_retried_and_provider_stays_available(self):
+        lab = fresh_lab()
+        lab.cfg["invocation"]["timeout_minutes"] = 0.05   # 3 s
+        set_mode("author", "hang")
+        tid = lab.new_task(dict(SPEC))
+        lab.run(max_iterations=1)
+        rows = lab.state.conn.execute("SELECT status FROM invocations WHERE role='author'").fetchall()
+        self.assertEqual([r[0] for r in rows], ["TIMEOUT"])          # no identical re-run
+        self.assertEqual(lab.state.task(tid)["status"], "FAILED")
+        self.assertEqual(lab.state.provider("claude")["state"], "AVAILABLE")   # planning can go on
+
+    def test_coordinator_waits_for_a_reset_inside_the_window(self):
+        lab = fresh_lab()
+        lab.deadline = time.time() + 3 * 3600
+        lab.state.set_provider("claude", "RATE_LIMITED", "test", retry_after=time.time() + 2)
+        self.assertEqual(lab.run(max_iterations=1), "COMPLETED")
+        kinds = [r[0] for r in lab.state.conn.execute("SELECT kind FROM events")]
+        self.assertIn("coordinator_wait", kinds)
+        self.assertEqual(lab.state.conn.execute("SELECT status FROM tasks").fetchone()[0], "DONE")
+
+    def test_coordinator_unavailable_past_the_window_ends_with_the_reason(self):
+        lab = fresh_lab()
+        lab.deadline = time.time() + 600
+        lab.state.set_provider("claude", "RATE_LIMITED", "test", retry_after=time.time() + 7200)
+        self.assertEqual(lab.run(max_iterations=3), "BLOCKER")
+        run = lab.state.conn.execute("SELECT note FROM runs").fetchone()[0]
+        self.assertIn("coordinator provider unavailable", run)
+        self.assertEqual(lab.state.conn.execute("SELECT COUNT(*) FROM invocations").fetchone()[0], 0)
+
+    def test_failed_handoff_is_queued_and_caught_up_next_run(self):
+        st = State(paths.DRY_STATE_DB)
+        paths.PENDING_HANDOFFS.unlink(missing_ok=True)
+        cli.mark_handoff_pending(st, "2026-12-07", "RuntimeError('Could not resolve hostname')")
+        published = []
+
+        def fake_publish(pol, cfg, st_, day, sci, ok, run_id=None):
+            published.append((day, ok))
+            return {"report_path": f"docs/research/daily-reports/{day}-lab-x.md", "report_ref": "a" * 40,
+                    "status": "COMPLETED"}
+        with unittest.mock.patch.object(cli, "publish_day", fake_publish):
+            done = cli.catch_up_handoffs(None, {}, st, today="2026-12-08")
+        self.assertEqual(published, [("2026-12-07", False)])   # deterministic, screened summary
+        self.assertEqual(len(done), 1)
+        self.assertEqual(json.loads(paths.PENDING_HANDOFFS.read_text()), [])
+        sec = cli.catch_up_section(st, time.strftime("%Y-%m-%d"))
+        self.assertIn("2026-12-07", sec)
+        self.assertIn("docs/research/daily-reports/2026-12-07-lab-x.md", sec)
+        # a day that still fails stays queued
+        cli.mark_handoff_pending(st, "2026-12-06", "x")
+        with unittest.mock.patch.object(cli, "publish_day", side_effect=RuntimeError("network")):
+            self.assertEqual(cli.catch_up_handoffs(None, {}, st, today="2026-12-08"), [])
+        self.assertEqual([p["day"] for p in json.loads(paths.PENDING_HANDOFFS.read_text())], ["2026-12-06"])
+        paths.PENDING_HANDOFFS.unlink(missing_ok=True)
+
+    def test_continue_from_starts_from_the_earlier_patch(self):
+        lab = fresh_lab()
+        src = lab.new_task(dict(SPEC))
+        lab.run(max_iterations=1)
+        self.assertEqual(lab.state.task(src)["status"], "DONE")
+        earlier = (paths.WORKSPACES / src / "patch.diff").read_text()
+        lab.state.upsert_task(src, status="REJECTED", outcome="patch violates policy: too many changed files (66)")
+        spec = dict(SPEC, title="Dry-run: continuation", continue_from=src)
+        lab2 = Lab(dry_run=True, policy=test_policy(), state=lab.state, log=lambda *_: None)
+        tid = lab2.new_task(spec)
+        base, note = lab2._continuation(lab2.state.task(tid))
+        self.assertTrue(note["applied"], note)
+        self.assertEqual(base, earlier)
+        self.assertIn("too many changed files", note["outcome"])
+        lab2.run(max_iterations=1)
+        self.assertEqual(lab2.state.task(tid)["status"], "DONE")
+        self.assertIn("task_continuation", [r[0] for r in lab2.state.conn.execute("SELECT kind FROM events")])
+        # an out-of-scope earlier patch is never carried over
+        bad = dict(SPEC, title="Dry-run: other scope", scope_paths=["research/other/**"], continue_from=src)
+        tid3 = lab2.new_task(bad)
+        base, note = lab2._continuation(lab2.state.task(tid3))
+        self.assertIsNone(base)
+        self.assertIn("outside task scope", note["reason"])
+        # unknown ids are ignored
+        base, note = lab2._continuation(dict(lab2.state.task(tid3), spec=dict(bad, continue_from="t0000-000000")))
+        self.assertIsNone(base)
 
 
 class PinnedPythonTests(unittest.TestCase):

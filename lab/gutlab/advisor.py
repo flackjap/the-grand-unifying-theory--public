@@ -123,8 +123,7 @@ def _commit_to_main(policy: Policy, repo: Path, files: dict[str, bytes], message
         bad = [p for p in changed if not p.startswith(RUNNER_PUBLISH_PATHS)]
         if bad:
             raise PolicyError(f"runner commit would change {bad}")
-        r = subprocess.run(["git", "push", "-q", "origin", f"{sha}:refs/heads/main"], cwd=repo,
-                           capture_output=True, text=True)
+        r = workspace.net_git("push", "-q", "origin", f"{sha}:refs/heads/main", cwd=repo)
         if r.returncode == 0:
             workspace.fetch(policy, ["refs/heads/main"])
             return sha

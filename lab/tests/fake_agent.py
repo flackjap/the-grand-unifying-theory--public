@@ -89,7 +89,7 @@ if a.role == "coordinator":
                     "expected_evidence": ["research/lab-dryrun/NOTE.md"], "scope_paths": ["research/lab-dryrun/**"],
                     "context_set": "public-main", "author": "claude", "reviewer": "codex",
                     "requires_cross_provider_review": False, "integration": "pr", "priority": 1, "beads_id": "",
-                    "rationale": "dry run", "gates_touched": []}}
+                    "rationale": "dry run", "gates_touched": [], "continue_from": ""}}
     out["guidance_dispositions"], out["owner_decision_requests"] = [], []
     steer = (lab / "STEERING.md").read_text() if (lab / "STEERING.md").exists() else ""
     if "## NEW:" in steer and "Advisor guidance" in steer:

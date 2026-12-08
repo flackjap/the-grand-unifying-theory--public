@@ -57,6 +57,7 @@ cd lab
 ./labctl pause | resume | stop       # idle at next checkpoint / continue / kill worker group and checkpoint
 ./labctl task-add FILE.json          # queue an explicit task (validated like a coordinator plan)
 ./labctl steer FILE|- [--source gpt62]   # import GPT-6.2 / owner steering notes for the next cycle
+./labctl handoff-note FILE|-          # operator note for the next advisor handoff (screened; withheld if unsafe)
 ./labctl report [--day D] [--llm] [--repo-dir DIR]
 ./labctl set-reviewer TID PROVIDER  # operator: choose the next reviewer (cross-provider rule kept)
 ./labctl provider-reset NAME         # clear a parked provider after a fix (operator)
@@ -65,7 +66,7 @@ cd lab
 ./labctl set-claude-token            # OWNER: store `claude setup-token` output in the keychain
 ./labctl login codex|antigravity     # OWNER: one-time sign-in of the lab identity
 ./labctl launchd install|uninstall   # refused unless authority.unattended_scheduling = true
-python3 -m unittest -v tests.test_lab    # 64 tests incl. stop/resume, crash recovery, advisor exchange, merges, public export, killed checks,
+python3 -m unittest -v tests.test_lab    # 71 tests incl. stop/resume, crash recovery, advisor exchange, merges, public export, killed checks,
                                          # handover disclosure (mixed-scope, indirect references, fallback), review records, task scratch
 ```
 

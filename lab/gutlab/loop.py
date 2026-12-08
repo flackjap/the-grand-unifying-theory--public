@@ -214,6 +214,13 @@ class Lab:
                 return out
             if rr.stopped:
                 raise Stop("stop requested during invocation", kind="STOPPED")
+            if rr.timed_out:
+                # The task outgrew one invocation (2026-12-06: B4k). Re-running the identical work cannot
+                # fit either, and it says nothing about the provider's health: no retry, no provider state.
+                out.provider_state = None
+                self.state.event("invocation_timeout", self.run_id, task_id, provider=provider, role=role,
+                                 seconds=round(rr.seconds))
+                return out
             st = out.provider_state
             if st in ("RATE_LIMITED", "WEEKLY_LIMIT_REACHED", "AUTHENTICATION_REQUIRED", "CONFIGURATION_INVALID"):
                 ra = out.retry_after or (time.time() + (3600 if st == "RATE_LIMITED" else 6 * 3600)
@@ -234,6 +241,30 @@ class Lab:
     # ------------------------------------------------------------------
     # planning
     # ------------------------------------------------------------------
+    COORDINATOR_WAIT_MARGIN_S = 1800   # resume only if at least this much of the window remains
+
+    def wait_for_coordinator(self, sleep=time.sleep):
+        """If the coordinator's provider is limited with a known reset inside the research window, wait
+        for it (honouring stop/pause and the budget) instead of failing planning repeatedly. Otherwise
+        end the run with the actual reason. Never switches the coordinator to another provider."""
+        ok, why = self.provider_allowed("claude")
+        if ok:
+            return
+        st = self.state.provider("claude")
+        ra = st.get("retry_after") if st["state"] in ("RATE_LIMITED", "TEMPORARILY_UNAVAILABLE",
+                                                       "WEEKLY_LIMIT_REACHED") else None
+        end = getattr(self, "deadline", None) or (self.t_start + self.cfg["schedule"]["window_hours"] * 3600)
+        if not ra or ra + self.COORDINATOR_WAIT_MARGIN_S > end:
+            raise Stop(f"coordinator provider unavailable for the rest of the research window: {why}"[:300],
+                       kind="BLOCKER")
+        self.state.event("coordinator_wait", self.run_id, None, until=ra, reason=why[:200])
+        self.log(f"  coordinator unavailable ({why[:120]}); waiting until {time.strftime('%H:%M', time.localtime(ra))}")
+        while time.time() < ra:
+            self.check_controls()
+            self.budget_left()
+            sleep(min(60.0, max(0.0, ra - time.time())))
+        self.provider_allowed("claude")   # flips it back to AVAILABLE once retry_after has passed
+
     def plan(self) -> dict | None:
         ws = paths.WORKSPACES / self.run_id / f"plan-{self.iterations}"
         workspace.make_snapshot(self.policy, "public-main", ws)
@@ -242,6 +273,7 @@ class Lab:
                 advisor.sync_guidance(self.policy, self.cfg, self.state)
             except Exception as e:  # noqa: BLE001
                 self.state.event("guidance_sync_failed", self.run_id, None, error=repr(e)[:300])
+        self.wait_for_coordinator()
         steering, consumed = steering_text()
         out = self.invoke("claude", "coordinator", f"plan-{self.iterations}", ws, "plan",
                           {"STATE.md": self.state_text(), "STEERING.md": steering,
@@ -405,11 +437,59 @@ class Lab:
             workspace.apply_patch(ws, patch)
         return ws
 
+    def _continuation(self, t: dict) -> tuple[str | None, dict]:
+        """Checkpoint resumption for a re-planned task (`continue_from`): start from the earlier attempt's
+        last patch instead of from scratch, when that patch stays inside this task's scope and passes
+        every content rule. Size limits are not required to pass, because trimming is a common reason
+        for the re-plan. The earlier review and outcome are passed along. Nothing is integrated from the
+        earlier task: the new task is authored, checked and reviewed in full."""
+        src_id = str(t["spec"].get("continue_from") or "").strip()
+        note = {"continue_from": src_id, "applied": False}
+        src = self.state.task(src_id) if re.fullmatch(r"t\d{4}-[0-9a-f]{6}", src_id) else None
+        if not src or src["id"] == t["id"] or src["status"] not in ("REJECTED", "FAILED", "BLOCKED"):
+            note["reason"] = "no rejected, failed or blocked task with that id"
+            return None, note
+        note.update(outcome=(src.get("outcome") or "")[:2000], review=src.get("review"),
+                    result_summary=((src.get("result") or {}).get("summary") or "")[:4000])
+        wsdir = paths.WORKSPACES / src_id
+        patch = (wsdir / "patch.diff").read_text() if (wsdir / "patch.diff").exists() else ""
+        if not patch:   # e.g. the author timed out before its patch was extracted
+            cands = sorted(wsdir.glob("author-r*"), key=lambda d: d.stat().st_mtime) if wsdir.exists() else []
+            if cands:
+                try:
+                    patch, _ = workspace.extract_patch(cands[-1])
+                except Exception as e:  # noqa: BLE001
+                    note["reason"] = f"earlier workspace unreadable: {e!r}"[:200]
+                    return None, note
+        if not patch.strip():
+            note["reason"] = "the earlier attempt left no work to continue"
+            return None, note
+        names = workspace.patch_paths(patch)
+        chk = workspace.check_patch(self.policy, patch, names, t["spec"]["scope_paths"])
+        size_only = ("too many changed files", "patch too large")
+        blocking = [p for p in chk.problems if not p.startswith(size_only)]
+        if blocking:
+            note["reason"] = "earlier patch fails this task's rules: " + "; ".join(blocking)[:400]
+            return None, note
+        note["applied"] = True
+        note["message"] = ("The earlier attempt's last patch is already applied in this workspace. Continue from it: "
+                           "keep what is sound, fix what its review or outcome found, and trim it to the patch limits "
+                           "if they were exceeded. Its earlier review is not a review of your work.")
+        self.state.event("task_continuation", self.run_id, t["id"], source=src_id, files=len(names))
+        return patch, note
+
     def author_step(self, tid: str, author: str):
         t = self.state.task(tid)
         self.state.upsert_task(tid, step="AUTHORING", author=author)
-        files = {"TASK.json": t["spec"]}
+        m = self.policy.data["merge"]
+        files = {"TASK.json": t["spec"],
+                 "LIMITS.json": {"max_changed_files": m["max_changed_files"], "max_patch_bytes": m["max_patch_bytes"],
+                                 "invocation_minutes": self.cfg["invocation"]["timeout_minutes"],
+                                 "revision": t["revision"], "max_revisions": self.cfg["max_revisions"]}}
         base_patch = None
+        if not t["revision"] and t["spec"].get("continue_from"):
+            base_patch, note = self._continuation(t)
+            files["CONTINUATION.json"] = note
         if t["revision"] and t["review"]:
             files["REVIEW.json"] = t["review"]
             files["PREVIOUS_RESULT.json"] = t["result"] or {}

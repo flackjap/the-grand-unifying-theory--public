@@ -18,11 +18,35 @@ import stat
 import shutil
 import subprocess
 import tarfile
+import time
 from dataclasses import dataclass
 from pathlib import Path
 
 from . import paths
 from .policy import Policy, PolicyError
+
+
+# Transient network failures (DNS, connection resets, remote hang-ups) are retried with backoff before a
+# network git operation fails. 2026-12-07: one DNS failure at publish time lost a whole daily handoff.
+NETWORK_ERROR_RE = re.compile(
+    r"could not resolve hostname|could not read from remote|connection (timed out|reset|refused|closed)"
+    r"|operation timed out|network is unreachable|temporary failure in name resolution|unable to access"
+    r"|the remote end hung up|early eof|kex_exchange_identification|ssl_error|broken pipe", re.I)
+NET_DELAYS = (15, 30, 60, 120, 240)   # seconds between attempts (about 8 minutes in all)
+
+
+def is_network_error(text: str) -> bool:
+    return bool(NETWORK_ERROR_RE.search(text or ""))
+
+
+def net_git(*args, cwd: Path, env=None) -> subprocess.CompletedProcess:
+    """Run a network git command, retrying transient network failures. Returns the last result."""
+    for delay in (*NET_DELAYS, None):
+        r = subprocess.run(["git", *args], cwd=cwd, check=False, text=True, capture_output=True, env=env)
+        if r.returncode == 0 or delay is None or not is_network_error(r.stderr):
+            return r
+        time.sleep(delay)
+    return r
 
 
 def git(*args, cwd: Path, check=True, capture=True, env=None) -> str:
@@ -61,7 +85,9 @@ def fetch(policy: Policy, refs: list[str]) -> None:
             specs.append(f"+{ref}:refs/remotes/origin/{ref[len('refs/heads/'):]}")
         else:
             specs.append(f"{ref}:{ref}")
-    git("fetch", "--quiet", "--no-tags", "origin", *specs, cwd=repo)
+    r = net_git("fetch", "--quiet", "--no-tags", "origin", *specs, cwd=repo)
+    if r.returncode != 0:
+        raise RuntimeError(f"git fetch --quiet --no-tags failed: {r.stderr.strip()[:400]}")
     assert_clean_refs(policy, repo)
 
 

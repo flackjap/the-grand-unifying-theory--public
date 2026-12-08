@@ -87,14 +87,77 @@ def cmd_daily(a):
         except Exception as e:  # noqa: BLE001 - a missing/odd review must not stop research
             lab.state.event("guidance_sync_failed", None, None, error=repr(e)[:300])
             print(f"guidance sync failed (continuing with the authorized plan): {e!r}")
+        if not a.dry_run:
+            catch_up_handoffs(lab.policy, cfg, lab.state)
         status = lab.run(max_iterations=a.iterations)
         print(f"run finished: {status}")
     finally:
         day = advisor.local_day(cfg)
         sci, ok = make_report(lab, day, use_llm=not a.dry_run)
         if not a.dry_run:
-            publish_day(lab.policy, cfg, lab.state, day, sci, ok)
-            publish_public(lab.policy, cfg, lab.state)
+            try:
+                publish_day(lab.policy, cfg, lab.state, day, sci, ok)
+            except Exception as e:  # noqa: BLE001 - never lose a day's handoff: queue it for the next run
+                mark_handoff_pending(lab.state, day, repr(e))
+                print(f"handoff for {day} NOT published ({e!r:.200}); queued for the next run")
+            try:
+                publish_public(lab.policy, cfg, lab.state)
+            except Exception as e:  # noqa: BLE001
+                lab.state.event("public_snapshot", None, None, ok=False, detail=repr(e)[:300])
+                print(f"public snapshot failed: {e!r:.200}")
+
+
+def _pending() -> list[dict]:
+    try:
+        return json.loads(paths.PENDING_HANDOFFS.read_text())
+    except (OSError, ValueError):
+        return []
+
+
+def mark_handoff_pending(st, day: str, error: str) -> None:
+    items = [p for p in _pending() if p.get("day") != day] + [{"day": day, "error": error[:300],
+                                                               "queued": dt.datetime.now().isoformat(timespec="seconds")}]
+    paths.PENDING_HANDOFFS.write_text(json.dumps(items, indent=1))
+    st.event("handoff_publish_failed", None, None, day=day, error=error[:300])
+
+
+def catch_up_handoffs(pol, cfg, st, today: str | None = None) -> list[dict]:
+    """Publish any earlier day whose handoff failed (oldest first), before today's research, using the
+    screened deterministic summary. Today's handoff, published later, names these in its report.
+    A failure leaves the day queued. Returns the manifests published."""
+    today = today or advisor.local_day(cfg)
+    done, keep = [], []
+    for p in sorted(_pending(), key=lambda p: p["day"]):
+        if p["day"] >= today:
+            keep.append(p)
+            continue
+        try:
+            man = publish_day(pol, cfg, st, p["day"], report.deterministic_scientific(st, p["day"]), False)
+        except Exception as e:  # noqa: BLE001
+            p["error"] = repr(e)[:300]
+            keep.append(p)
+            print(f"catch-up handoff for {p['day']} still failing: {e!r:.200}")
+            continue
+        st.event("handoff_catch_up", None, None, day=p["day"], report_path=man["report_path"],
+                 report_ref=man["report_ref"], status=man["status"])
+        done.append(man)
+    paths.PENDING_HANDOFFS.write_text(json.dumps(keep, indent=1))
+    return done
+
+
+def catch_up_section(st, day: str) -> str:
+    """Report lines for catch-up handoffs published on `day` (paths and refs only)."""
+    rows = st.conn.execute("SELECT data FROM events WHERE kind='handoff_catch_up' AND date(t,'unixepoch','localtime')=?",
+                           (day,)).fetchall()
+    if not rows:
+        return ""
+    lines = ["## Catch-up handoffs", "",
+             "These earlier handoffs failed to publish on their own day and were published at the start of "
+             "today's run, with the screened deterministic summary. Their evidence is listed in their own manifests.", ""]
+    for r in rows:
+        d = json.loads(r["data"])
+        lines.append(f"- {d['day']}: `{d['report_path']}` at `{d['report_ref'][:12]}` ({d['status']})")
+    return "\n".join(lines) + "\n"
 
 
 def publish_public(pol, cfg, st) -> bool:
@@ -141,12 +204,26 @@ def publish_day(pol, cfg, st, day: str, sci: str, reporter_ok: bool, run_id: str
         return not disclosure.text_hits(text) and (screen is None or screen.text(text).ok)
 
     narrative, withheld = ("reporter" if reporter_ok else "deterministic"), 0
+    extra = catch_up_section(st, day)
+    notes = sorted(paths.HANDOFF_NOTES.glob("*.md")) if paths.HANDOFF_NOTES.exists() else []
+    used_notes = []
+    for f in notes:
+        text = f.read_text()
+        if clean(text):
+            extra += ("\n" if extra else "") + "## Operator note\n\n" + text.strip() + "\n"
+            used_notes.append(f)
+        else:   # never published; the owner keeps it
+            st.event("handoff_note_withheld", None, None, note=f.name)
+    if extra and clean(extra):
+        sci = sci.rstrip() + "\n\n" + extra
     md = report.compose(st, day, sci, run_id, status)
     if not (reporter_ok and clean(md)):
         if reporter_ok:  # the narrative failed the screen: fall back to the deterministic summary
             st.event("report_narrative_withheld", None, None, report_run_id=run_id)
         narrative = "deterministic"
         fb, withheld = report.deterministic_sections(st, day, screen)
+        if extra and clean(extra):
+            fb = fb.rstrip() + "\n\n" + extra
         if withheld and status == "READY":
             status = "INCOMPLETE"   # conclusions are missing from the handoff
         md = report.compose(st, day, fb, run_id, status)
@@ -161,6 +238,10 @@ def publish_day(pol, cfg, st, day: str, sci: str, reporter_ok: bool, run_id: str
     (paths.REPORTS / f"{day}-{run_id}.md").write_text(md)
     man = advisor.publish(pol, cfg, st, day, md, run_id, status, decisions.render_md(), decisions.render_json(),
                           narrative=narrative, withheld_sections=withheld)
+    for f in used_notes:   # only after a successful publish; a failed one leaves them queued
+        if f"{f.read_text().strip()[:200]}" in md:
+            paths.HANDOFF_NOTES_DONE.mkdir(parents=True, exist_ok=True)
+            f.rename(paths.HANDOFF_NOTES_DONE / f"{day}-{f.name}")
     print(f"published {man['report_path']} @ {man['report_ref'][:12]}; LATEST.json -> {status} "
           f"@ {man['_manifest_commit'][:12]}; evidence {man['disclosure']['evidence_listed']} listed / "
           f"{man['disclosure']['evidence_withheld']} withheld; review records +{man['disclosure']['review_records_added']}")
@@ -299,6 +380,18 @@ def cmd_steer(a):
     if workspace.secret_hits(text):
         sys.exit("refused: steering note contains a secret-shaped string")
     dest = paths.INBOX / f"{dt.datetime.now():%Y-%m-%d-%H%M%S}-{a.source}.md"
+    dest.write_text(text)
+    print(f"queued {dest}")
+
+
+def cmd_handoff_note(a):
+    """Queue an operator note for the next advisor handoff. It is screened with the report and is
+    published only if clean; otherwise it is withheld and stays local."""
+    paths.ensure_dirs()
+    text = sys.stdin.read() if a.file == "-" else Path(a.file).read_text()
+    if workspace.secret_hits(text) or disclosure.text_hits(text):
+        sys.exit("refused: the note fails the disclosure screen")
+    dest = paths.HANDOFF_NOTES / f"{dt.datetime.now():%Y-%m-%d-%H%M%S}.md"
     dest.write_text(text)
     print(f"queued {dest}")
 
@@ -575,6 +668,8 @@ def main(argv=None):
     sub.add_parser("set-claude-token").set_defaults(f=cmd_set_claude_token)
     p = sub.add_parser("login"); p.add_argument("provider", choices=["claude", "codex", "antigravity"]); p.set_defaults(f=cmd_login)
     p = sub.add_parser("steer"); p.add_argument("file"); p.add_argument("--source", default="gpt62"); p.set_defaults(f=cmd_steer)
+    p = sub.add_parser("handoff-note", help="queue an operator note for the next advisor handoff (screened)")
+    p.add_argument("file"); p.set_defaults(f=cmd_handoff_note)
     p = sub.add_parser("report"); p.add_argument("--day", default=dt.date.today().isoformat())
     p.add_argument("--llm", action="store_true"); p.add_argument("--repo-dir"); p.set_defaults(f=cmd_report)
     p = sub.add_parser("publish-report", help="write and publish the daily report + LATEST.json to main")
