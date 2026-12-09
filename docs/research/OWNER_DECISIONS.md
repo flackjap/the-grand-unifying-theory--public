@@ -4,7 +4,7 @@ Maintained by the research lab. Decisions are resolved only by the owner through
 
 ## Open (0)
 
-## Resolved (3)
+## Resolved (4)
 
 ### OD-001: Lab integration verification `make replay-check` is being killed (exit -15) on the runner. It failed integration of B1 (t1129-875b0f) and A2 (t1129-e273f6), even though make verify and make stage0-verify passed. During planning, `replay_f1_h1_i1_fixed_tqli --check --no-write` alone ran about 500 s in the foreground and then until a background time limit (up to 10 more minutes) without finishing, so its true run time is unmeasured. How should integration verification handle this check?
 
@@ -35,4 +35,14 @@ Maintained by the research lab. Decisions are resolved only by the owner through
 - **Can continue meanwhile:** B6d two-centre boundary and converged-solver control (planned now); B3 three-dimensional existence validation and other new Track B evidence; Track C literature and reference verification; D2 drafting with entries explicitly marked UNREVIEWED
 - **Needs a policy change:** no
 - Opened 2026-12-03; resolved 2026-12-04T10:31:30: **A: The operator or runner commits each completed review verbatim (reviewer provider, model, session, reviewed commit SHA, verdict, findings) as a file next to the reviewed artifact, both going forward and as a verbatim backfill for PRs #40–#44 and #48. The register is then updated by a reviewed lab PR.** (Owner authorization 2026-12-03: option A, subject to existing disclosure safeguards; no automatic status upgrades.)
+
+### OD-004: Should the approved policy's daily ceilings be raised for the milestone period (to 2026-12-31) so that the lab can use its whole research window? Specifically: iterations_per_day 6 to 9, invocations_per_day 30 to 40, and Codex and Antigravity per-provider invocations per day 4 to 6. Claude stays at 26.
+
+- **Significance:** On 2026-12-07 and 2026-12-08 the lab reached the 6-iteration ceiling at about 13:00 and stopped, about three hours before the end of its research window. On 2026-12-08 an authored audit (t1208-cb1519) waited a day because both cross-provider reviewers had used their 4 daily invocations. These two ceilings now limit independently reviewable output more than any other factor.
+- **Options:** (a) Raise all three as proposed, until 2026-12-31, then restore the current values; (b) Raise only the Codex and Antigravity daily ceilings (4 to 6); (c) Raise only iterations_per_day and invocations_per_day; (d) Leave the ceilings unchanged
+- **Recommended:** (a) (The added capacity goes to reviewed science rather than orchestration: on 2026-12-04 to 2026-12-08 planning and reporting took about 4% of invocation time. The Claude ceiling, the reporter reserve, the 60-minute invocation limit, the weekly caps in config and every verification, independence and disclosure rule stay unchanged. The coordinator is told to plan no more cross-provider reviews than the reviewers can do. Option (b) alone removes the review bottleneck but still ends runs at about 13:00; option (c) alone produces more authored work that waits for review. The weekly caps (24 each in the milestone week) still bound total secondary use.)
+- **Blocks:** N; o; t; h; i; n; g;  ; i; s;  ; b; l; o; c; k; e; d;  ; o; u; t; r; i; g; h; t; .;  ; W; i; t; h; o; u; t;  ; t; h; e;  ; c; h; a; n; g; e; ,;  ; e; a; c; h;  ; d; a; y;  ; e; n; d; s;  ; a; t;  ; a; b; o; u; t;  ; 1; 3; :; 0; 0;  ; a; n; d;  ; c; r; o; s; s; -; p; r; o; v; i; d; e; r;  ; r; e; v; i; e; w; s;  ; b; e; y; o; n; d;  ; 8;  ; a;  ; d; a; y;  ; w; a; i; t;  ; u; n; t; i; l;  ; t; h; e;  ; n; e; x; t;  ; d; a; y; .
+- **Can continue meanwhile:** A; l; l;  ; r; e; s; e; a; r; c; h; ,;  ; r; e; v; i; e; w;  ; a; n; d;  ; d; r; a; f; t; i; n; g;  ; c; o; n; t; i; n; u; e; s;  ; w; i; t; h; i; n;  ; t; h; e;  ; c; u; r; r; e; n; t;  ; c; e; i; l; i; n; g; s; .
+- **Needs a policy change:** yes
+- Opened 2026-12-08; resolved 2026-12-08T21:38:00: **(a) Raise all three as proposed, until 2026-12-31, then restore the current values** (…)
 

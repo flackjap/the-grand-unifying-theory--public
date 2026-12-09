@@ -90,5 +90,29 @@
       "by": "owner",
       "at": "2026-12-04T10:31:30"
     }
+  },
+  "OD-004": {
+    "question": "Should the approved policy's daily ceilings be raised for the milestone period (to 2026-12-31) so that the lab can use its whole research window? Specifically: iterations_per_day 6 to 9, invocations_per_day 30 to 40, and Codex and Antigravity per-provider invocations per day 4 to 6. Claude stays at 26.",
+    "significance": "On 2026-12-07 and 2026-12-08 the lab reached the 6-iteration ceiling at about 13:00 and stopped, about three hours before the end of its research window. On 2026-12-08 an authored audit (t1208-cb1519) waited a day because both cross-provider reviewers had used their 4 daily invocations. These two ceilings now limit independently reviewable output more than any other factor.",
+    "options": [
+      "(a) Raise all three as proposed, until 2026-12-31, then restore the current values",
+      "(b) Raise only the Codex and Antigravity daily ceilings (4 to 6)",
+      "(c) Raise only iterations_per_day and invocations_per_day",
+      "(d) Leave the ceilings unchanged"
+    ],
+    "recommended": "(a)",
+    "reasoning": "The added capacity goes to reviewed science rather than orchestration: on 2026-12-04 to 2026-12-08 planning and reporting took about 4% of invocation time. The Claude ceiling, the reporter reserve, the 60-minute invocation limit, the weekly caps in config and every verification, independence and disclosure rule stay unchanged. The coordinator is told to plan no more cross-provider reviews than the reviewers can do. Option (b) alone removes the review bottleneck but still ends runs at about 13:00; option (c) alone produces more authored work that waits for review. The weekly caps (24 each in the milestone week) still bound total secondary use.",
+    "blocks": "Nothing is blocked outright. Without the change, each day ends at about 13:00 and cross-provider reviews beyond 8 a day wait until the next day.",
+    "continues": "All research, review and drafting continues within the current ceilings.",
+    "id": "OD-004",
+    "status": "RESOLVED",
+    "needs_policy_change": true,
+    "opened": "2026-12-08",
+    "resolution": {
+      "choice": "(a) Raise all three as proposed, until 2026-12-31, then restore the current values",
+      "note": "…",
+      "by": "owner",
+      "at": "2026-12-08T21:38:00"
+    }
   }
 }

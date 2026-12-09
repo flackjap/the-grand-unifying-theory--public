@@ -1,6 +1,6 @@
-# Research-lab authorization policy (v0.5, for owner approval)
+# Research-lab authorization policy (v0.6, for owner approval)
 
-**Status:** v0.1 approved by the owner 2026-11-29 (sha `36e2cc8d…`). v0.2 PROPOSED the same day for the GPT-6.2 advisor integration: it turns on `unattended_scheduling` and `publish_reports_to_main` and widens the daily window to 8 h. v0.2 approved 2026-11-29 (sha `23d69301…`). v0.3 (approved, sha `a8c35eee…`) turned on `delegated_merge`. v0.4 (approved, sha `e6261ddf…`) turned on `publish_public_snapshot`, a daily snapshot to the public repository. v0.5 PROPOSED (owner authorization 2026-12-03): `publish_review_records` for owner decision OD-003, the immutable path `docs/research/review-records/**`, and the `[disclosure]` allowlist for the fail-closed advisor handover (§5c). Nothing below is active until the owner both
+**Status:** v0.1 approved by the owner 2026-11-29 (sha `36e2cc8d…`). v0.2 PROPOSED the same day for the GPT-6.2 advisor integration: it turns on `unattended_scheduling` and `publish_reports_to_main` and widens the daily window to 8 h. v0.2 approved 2026-11-29 (sha `23d69301…`). v0.3 (approved, sha `a8c35eee…`) turned on `delegated_merge`. v0.4 (approved, sha `e6261ddf…`) turned on `publish_public_snapshot`, a daily snapshot to the public repository. v0.5 PROPOSED (owner authorization 2026-12-03): `publish_review_records` for owner decision OD-003, the immutable path `docs/research/review-records/**`, and the `[disclosure]` allowlist for the fail-closed advisor handover (§5c); approved 2026-12-04. v0.6 PROPOSED (owner decision OD-004, 2026-12-08): for the milestone period until 2026-12-31, daily ceilings of 9 iterations and 40 invocations (from 6 and 30), and 6 invocations a day each for Codex and Antigravity (from 4). Claude stays at 26. The previous values are to be restored after 2026-12-31. Nothing below is active until the owner both
 1. merges this document and `policy.toml` (both are owner-only paths), and
 2. runs `lab/labctl approve-policy` in an interactive terminal, which records the SHA-256 of the approved `policy.toml`.
 
@@ -72,7 +72,7 @@ Those always wait for the owner. A research record merged this way is still a **
 
 `labctl launchd install` registers a daily launchd job at 08:00 Europe/Belgrade. It runs `labctl daily`:
 1. import advisor guidance;
-2. research until 16:00, within at most 8 h, 6 iterations and 30 invocations;
+2. research until 16:00, within at most 8 h, 9 iterations and 40 invocations (6 and 30 outside the milestone period, OD-004);
 3. write the report and publish it by 18:00.
 
 These are ceilings, not targets. The run also stops when the backlog has nothing useful left, on three consecutive failures, or on any `STOP`. The report is published with the run's actual status even after an error. Before installing the job, the owner should decide on the dedicated worker user (residual risk 1).
@@ -116,10 +116,10 @@ This is defense in depth. The binding controls remain workspace and context isol
 
 - **Subscription auth only, no API keys.** The runner strips `ANTHROPIC_API_KEY`, `OPENAI_API_KEY` and `GEMINI_API_KEY` from worker environments so that a subscription CLI can never silently switch to metered billing. `--max-budget-usd` is not used.
 - Each provider runs under **its own lab identity** (separate HOME / config dir, signed in once by the owner) under `~/gut-lab/homes/<provider>`. The owner's normal Codex memories and sessions, Claude projects and memory, and Antigravity history and knowledge are unreachable.
-- Ceilings per day: Claude 26, Codex 4, Antigravity 4 invocations. Weekly self-caps of 16 each for Codex and Antigravity, with a 25% reserve for high-priority work. These are *estimates*: the CLIs do not expose reliable remaining-quota values to scripts. Provider-reported limit information is recorded only when actually emitted.
+- Ceilings per day: Claude 26, Codex 6, Antigravity 6 invocations (Codex and Antigravity 4 outside the milestone period, OD-004). Weekly self-caps of 16 each for Codex and Antigravity, with a 25% reserve for high-priority work. These are *estimates*: the CLIs do not expose reliable remaining-quota values to scripts. Provider-reported limit information is recorded only when actually emitted.
 - On any limit or authentication error, the provider is parked (RATE_LIMITED / WEEKLY_LIMIT_REACHED / AUTHENTICATION_REQUIRED) until its reset time and is not retried. Tasks are preserved. A task that needs cross-provider independence is **deferred**, never silently reviewed by the same provider.
 - **Antigravity (`agy -p`)**: the owner chose direct headless invocation on 2026-11-29, accepting the risk under Google's consumer terms (Antigravity FAQ: headless mode is "intended for direct scripting and CI workflows"; "wrapping agy inside third-party coding agents or applications … is not supported under consumer plans"). The owner can revoke this by setting `authority.direct_agy = false`, after which Antigravity tasks show MANUAL_EXECUTION_REQUIRED.
-- **Claude**: `claude -p` on a Max subscription draws on the plan's limits. Anthropic's terms describe usage limits as assuming "ordinary, individual usage of Claude Code and the Agent SDK". The 30-invocations/day ceiling is chosen with that in mind.
+- **Claude**: `claude -p` on a Max subscription draws on the plan's limits. Anthropic's terms describe usage limits as assuming "ordinary, individual usage of Claude Code and the Agent SDK". The 30-invocations/day ceiling was chosen with that in mind. The milestone-period raise to 40 (OD-004) adds no Claude invocations: Claude stays at 26.
 - **Codex**: from December 2026, ChatGPT and Codex share one allowance. Codex is capped low to preserve the owner's GPT-6.2 advisory usage.
 
 ## 7. Isolation guarantees (enforced by the OS, tested by `labctl selftest-isolation`)

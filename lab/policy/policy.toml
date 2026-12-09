@@ -8,7 +8,7 @@
 # Changes to this file reach main only through owner-merged PRs (path is in
 # [paths].owner_only). See lab/policy/POLICY.md for the human-readable version.
 
-version = "0.5"
+version = "0.6"
 
 [authority]
 # Owner activation switches. Recorded only by owner approval of this file.
@@ -152,13 +152,13 @@ max_patch_bytes = 2_000_000
 # ---------------------------------------------------------------------------
 [ceilings]
 hours_per_day              = 8
-iterations_per_day         = 6
-invocations_per_day        = 30
+iterations_per_day         = 9    # OD-004 (2026-12-08): raised from 6 until 2026-12-31, then restore 6
+invocations_per_day        = 40   # OD-004: raised from 30 until 2026-12-31, then restore 30
 invocation_timeout_minutes = 60
 max_concurrency            = 2
 max_retries_per_invocation = 1
 max_revisions_per_task     = 3
-per_provider_invocations_per_day = { claude = 26, codex = 4, antigravity = 4 }
+per_provider_invocations_per_day = { claude = 26, codex = 6, antigravity = 6 }   # OD-004: codex/agy 4 -> 6 until 2026-12-31; claude unchanged
 claude_max_budget_usd_per_invocation = 0   # 0 = do not pass --max-budget-usd; subscription auth only, never API key
 
 [egress]

@@ -6,8 +6,8 @@ daily_start = "08:00"          # local time (Europe/Belgrade), launchd start
 research_end = "16:00"         # no new iteration starts after this; the report follows
 report_deadline = "18:00"      # the daily report and LATEST.json are published by this time
 window_hours = 8
-iterations = 6
-invocations = 30
+iterations = 9                 # OD-004 until 2026-12-31 (then 6)
+invocations = 40               # OD-004 until 2026-12-31 (then 30)
 report_reserve = 2             # Claude invocations held back from research for the daily reporter (inside the ceilings)
 concurrency = 1                # start conservative; reviewers may run 2 in parallel later
 
