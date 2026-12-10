@@ -1,0 +1,157 @@
+{
+  "schema": "gutlab-review-record/1",
+  "task_id": "t1210-cbd0bf",
+  "task_title": "B4k→B4s consistency audit, final revision (continue_from t1208-cb1519): resolve the remaining review findings, add publication-safe exact-target / re-export / archived-spectrum wording, and disclose b",
+  "track": "B",
+  "task_author_provider": "claude",
+  "reviewer_provider": "antigravity",
+  "reviewer_model": "gemini-4-neon-high",
+  "reviewer_session": "f7c99e09-0ae6-4f8c-ae39-23db42a1bfb3",
+  "invocation_id": 169,
+  "reviewed_at": "2026-12-10T09:35:01+01:00",
+  "independence": "cross-provider",
+  "revision": 1,
+  "reviewed_patch_sha256": "2b1db88185627dd4df97448aacafdc8e056aa6ae4f32be88171015b063c34dd0",
+  "integrated_revision": true,
+  "commit_sha": "b2b77ff817e866de829723c984ecd5ea99c606e1",
+  "pr": "https://github.com/flackjap/the-grand-unifying-theory/pull/64",
+  "verdict": "accept",
+  "review": {
+    "claim_dispositions": [
+      {
+        "disposition": "supported",
+        "notes": "Independently recomputed from raw data/lab/b4k/step2/results.csv and step3/results.csv in scratch: 3 both ((0.3,0.2,40), (0.3,0.2,60), (0.3,0.1,40)), 9 prospective only, 0 step-1 only, 0 neither; minK3 passes step-1 rule at all 12 rows; no verdict is relabelled.",
+        "statement": "Of the 12 INDEX-ZERO-PROVEN settings, the minK check holds under both the step-1 rule (|ΔminK| ≤ 1e-8) and the prospective rule (half a printed unit + 1e-8) at 3 settings: (0.30,0.2,40), (0.30,0.2,60) and (0.30,0.1,40). It holds under the prospective rule only at the other 9. No setting holds under the step-1 rule only or under neither. minK3 passes the step-1 rule at all 12. No verdict is relabelled."
+      },
+      {
+        "disposition": "supported",
+        "notes": "Independently verified against all 16 l=0 rows of data/lab/b4s/spectrum_summary.csv, the 12 rows of step2/step3 results.csv, and data/lab/b4k/summary.txt (binding step-1 verdict UNCERTIFIED at (0.474,0.2,40)).",
+        "statement": "The 16 B4s l=0 verdict settings split into 12 INDEX-ZERO-PROVEN, 1 UNCERTIFIED (0.474,0.2,40) and 3 untested: (0.30,0.1,60), (0.70,0.1,60), (0.90,0.1,60)."
+      },
+      {
+        "disposition": "supported_with_caveats",
+        "notes": "All §3.6 l=0 lines (l.109–129) and all 41 B4S-* register entries (B4S-01..41, including explicit exclusions) were verified line-by-line against TECHNICAL_REPORT.md, CLAIMS_REGISTER.md, and B4k reports/CSVs; the 0 CONTRADICTED and 6/4 NEEDS-QUALIFICATION counts hold. Minor caveat (F-R1-02): Table 3a-ii omits TECHNICAL_REPORT.md line 198 (U-A6, C4 slopes/ratios at omega=0.474, l=0), which is CONSISTENT and does not change the tallies; minor citation slip on B4S-01 rows (F-R1-03).",
+        "statement": "No l=0 B4s statement in the technical report or the register is CONTRADICTED. Six report locations (lines 63, 112, 113, 115, 150, 197) and four register entries (B4S-04, B4S-05 l=0 part, B4S-14, B4S-23) need qualification. Every other in-scope statement is CONSISTENT."
+      },
+      {
+        "disposition": "supported_with_caveats",
+        "notes": "Block-determinant identity det(A - lambda I) = det(lambda^2 I + lambda G + K), sign change on (0, infinity) for odd n(K), and uniqueness from Corollary T0 when n(K0fl)=1 at the 8 named exports were independently re-derived and verified. Minor caveat (F-R1-01): the prose counterexample at B4S_CONSISTENCY_AUDIT.md:65 omits the smallness condition on G (for K=diag(-1,-4,-9) with G_12=-G_21=g, three positive real roots occur for |g|<=1, whereas |g|>1 leaves only one positive real root).",
+        "statement": "For a nonsingular real symmetric K with odd inertia and skew G, the companion matrix has at least one positive real eigenvalue. Parity does not give uniqueness. Exactly one holds at the 8 re-exports with n(K0fl)=1, and only because the Corollary T0 count equals 1."
+      },
+      {
+        "disposition": "supported",
+        "notes": "Independently checked against B4k REPORT.md Lemma 5 and Corollary T1 plus results.csv S_sign=-1 at all 12 rows: A v_0 = 0, A v_1 = v_0 gives e^{tA} v_1 = v_1 + t v_0, so index zero does not imply boundedness of all linear solutions.",
+        "statement": "At the 12 certified exact targets, zero carries a single Jordan block of length two, so the target linear flow has a solution growing linearly in t (e^{tA}v1 = v1 + t v0). Spectral index zero does not imply that all solutions are bounded."
+      },
+      {
+        "disposition": "supported",
+        "notes": "Independently verified against data/lab/b4k/step2/bracket.csv, step3/bracket.csv, and step3/results.csv: 7 real certified brackets overall in [1.005174e-08, 5.740731e-08] (outward-rounded to [1.005e-8, 5.741e-8] in W5b), 4 rule-(a) FAILs, 3 bracketed and 1 unbracketed ((0.474,0.1,60)) with no attributed cause.",
+        "statement": "Exact brackets establish dgeev split-type errors only at the three bracketed rule-(a) FAIL settings: (0.474,0.1,40), (0.30,0.1,40) and (0.90,0.1,40). The FAIL at (0.474,0.1,60) has no bracket and no attributed cause."
+      },
+      {
+        "disposition": "supported",
+        "notes": "Independently checked minK2_run sign against exact n(K_VV) across all 12 rows of step2/step3 results.csv and the step-1 export in data/lab/b4k/inertia_w0474_h02_r40.txt: exactly 1 disagreement among all 13 exports, at (0.474,0.1,60) (minK2_run = -2.581165295e-13 vs exact n(K_VV) = 0).",
+        "statement": "Of the 13 B4k exports, dsyev's near-kernel sign disagrees with exact inertia at exactly one: (0.474,0.1,60), where minK2_run = −2.581e-13 and exact n(K_VV) = 0. On the step-1 export the sign agrees."
+      },
+      {
+        "disposition": "supported",
+        "notes": "Properly scoped and classified as HYPOTHESIS (since B4s did not archive matrices). Printed minK2 comparisons across all 12 step-2/3a rows and step 1 independently confirm differences at (0.70,0.2,40), (0.30,0.2,40), (0.70,0.1,40), and (0.474,0.2,40), and 7-digit agreement at the other 9.",
+        "statement": "The archived B4s matrices are identical to the B4k re-exports at the settings where B4k assumes it (S3-10/S3-11), and they differ at (0.70,0.2,40), (0.30,0.2,40), (0.70,0.1,40) and the step-1 setting."
+      },
+      {
+        "disposition": "supported",
+        "notes": "Re-ran --self-test (10/10 rejected) and additionally ran 9 independent single-field mutations in scratch against check_row (all 9 caught).",
+        "statement": "The audit script's new mutation self-test rejects 10 of 10 corrupted results.csv rows, including a minK_delta corruption that the previous version missed."
+      },
+      {
+        "disposition": "supported",
+        "notes": "Consistent with B4S-23, B4S-24, B4k REPORT_STEP2.md S2-16, and REPORT_STEP3.md S3-15; no continuum claim is made anywhere in the audit.",
+        "statement": "Whether the continuum l=0 count and Jordan structure for a massless partner field agree with the finite-matrix result is open."
+      }
+    ],
+    "findings": [
+      {
+        "confidence": "high",
+        "evidence": "With K = diag(-1, -4, -9) and skew G having G_{12} = -G_{21} = g (other entries 0), det(lambda^2 I + lambda G + K) = (lambda^2 - 9)(lambda^4 + (g^2 - 5)lambda^2 + 4). Independent check in scratch: g=0.5 gives 3 positive real roots (1.046, 1.912, 3.0) and g=1.0 gives a double root sqrt(2) plus 3.0, whereas g=2.0 (discriminant -15) and g=10.0 (b=+95) give only 1 positive real root (lambda=3.0) and 4 non-real roots.",
+        "finding": "In §1 '(ii) Parity correction', the illustrative n=3 counterexample states that K=diag(-1,-4,-9) 'with nonzero skew G' has three positive real roots. This does not hold for arbitrary nonzero skew G; it requires sufficiently small G (e.g., |g| <= 1 for G_{12}=-G_{21}=g). The parity theorem itself ('at least one positive real eigenvalue', no uniqueness from parity alone) is unaffected.",
+        "id": "F-R1-01",
+        "requested_action": "Optional editorial polish in a future pass: qualify the example as 'with sufficiently small nonzero skew G (e.g., G_{12} = -G_{21} = 0.5)'.",
+        "severity": "minor",
+        "target": "research/track-b/B4k-krein-index/B4S_CONSISTENCY_AUDIT.md:65"
+      },
+      {
+        "confidence": "high",
+        "evidence": "publication/2026-12/TECHNICAL_REPORT.md line 198 is U-A6 ('C4 slopes and seed-one ratios', citing B4S-10 and B4S-11, recomputed from c4_timeseries_w0474_l0_seed1.csv). Table 3a-ii lists U-A4 (l.196) and U-A5 (l.197) but omits l.198, while §4b (l.241) and AUTHOR_RESULT.json state that §3a-ii covers every l=0 B4s statement outside §3.6. All §3.6 lines (l.109–129) and all register entries (B4S-01..41) are fully covered, and U-A6 would classify as CONSISTENT (same as l.121), leaving the 0 CONTRADICTED and 6/4 NEEDS-QUALIFICATION tallies unchanged.",
+        "finding": "Table 3a-ii omits TECHNICAL_REPORT.md line 198 (U-A6, the §3.12 audit row for the l=0 C4 check B4S-10/B4S-11), slightly contradicting the claim that §3a-ii covers every l=0 B4s statement outside §3.6.",
+        "id": "F-R1-02",
+        "requested_action": "Optional editorial polish: add a CONSISTENT row for l.198 (U-A6, as l.121) to Table 3a-ii if the audit is touched again.",
+        "severity": "minor",
+        "target": "research/track-b/B4k-krein-index/B4S_CONSISTENCY_AUDIT.md:157-178,241"
+      },
+      {
+        "confidence": "high",
+        "evidence": "REPORT.md §5 (l.241) explicitly states 'No B4s verdict changes', which supports the B4S-01 row. However, REPORT_STEP2.md S2-15 (l.243), REPORT_STEP3.md S3-14 (l.195), data/lab/b4k/step2/summary.txt line 2, and data/lab/b4k/step3/summary.txt line 2 all state non-re-adjudication of B4k step-1/step-2 verdicts rather than B4s verdicts, and step3/summary.txt line 3 is the PREREG_STEP3 SHA-256 verification line. Non-modification of B4s verdicts in steps 2 and 3a is stated in REPORT_STEP2.md line 4 and REPORT_STEP3.md line 4.",
+        "finding": "On the B4S-01 rows of Tables 3a-i (l.138) and 3b (l.189), the cited step-2/step-3 items (S2-15, S3-14, s2/summary.txt line 2, s3/summary.txt lines 2–3) concern B4k step-1/step-2 verdicts and PREREG hash rather than B4s verdicts.",
+        "id": "F-R1-03",
+        "requested_action": "Optional editorial polish: cite REPORT_STEP2.md header (l.4) and REPORT_STEP3.md header (l.4) alongside REPORT.md §5 (l.241) for non-modification of B4s verdicts.",
+        "severity": "minor",
+        "target": "research/track-b/B4k-krein-index/B4S_CONSISTENCY_AUDIT.md:138,189"
+      },
+      {
+        "confidence": "high",
+        "evidence": "(a) sim/lab/d2_report/check_section3.py line 62 defines FAMILY_RE = r'^(B1|B2|B4S)-\\d{2}$' (enforced under rule R2 at l.336–337), and rule R6 requires a register or U-row citation. (b) An independent mutation probe in scratch showed check_row catches 9/9 extra single-field mutations but allows a contrived joint corruption nVV_unprojected='2', n_K0fl='3' (which violates nVV_plus_tau=0 <= nVV_unprojected <= nVV_minus_tau=1).",
+        "finding": "Two minor hardening notes for future tasks: (a) inserting W1–W6 with new B4k register IDs into TECHNICAL_REPORT.md §3 will also require updating FAMILY_RE in check_section3.py (rule R2) in addition to satisfying R6/R7; (b) adding assert int(r['nVV_unprojected']) in (0, 1) in b4s_l0_audit.py check_row would also block contrived joint inertias corruptions.",
+        "id": "F-R1-04",
+        "requested_action": "Keep in mind during the future authorized register/editorial task that applies W1–W6, and optionally add the range assertion to check_row.",
+        "severity": "suggestion",
+        "target": "research/track-b/B4k-krein-index/B4S_CONSISTENCY_AUDIT.md:255; sim/lab/b4k/audit/b4s_l0_audit.py:470"
+      }
+    ],
+    "independence_note": "Independently verified the patch from scratch without assuming any author claim: (1) re-derived Lemma 1, the companion-matrix block determinant det(A - lambda I) = det(lambda^2 I + lambda G + K), the odd-inertia sign-change argument, the n=3 counterexample behavior across g in {0.5, 1.0, 2.0, 10.0}, the length-two Jordan secular growth e^{tA}v_1 = v_1 + t v_0, and the Corollary T1 energy-sign relation for B4S-40; (2) wrote an independent Python verification script in data/lab/scratch/review_verify.py to recompute the dual-tolerance table, minK/minK2 ranges, S_dir_rel max, strict refinement increases, real bracket bounds, and dsyev-vs-exact near-kernel sign disagreements directly from the committed B4s and B4k CSV/TXT files; (3) ran b4s_l0_audit.py into scratch and diffed byte-for-byte against both committed audit outputs, re-ran --self-test (10/10), and ran 11 additional independent mutation controls in data/lab/scratch/review_mutations.py; (4) checked every line of TECHNICAL_REPORT.md §3, every B4S-01..41 entry of CLAIMS_REGISTER.md, check_section3.py rules R1–R10, and the B4k step-1/2/3 reports; (5) independently retrieved and verified both literature references (Bronski–Johnson–Kapitula 2014 DOI/arXiv and Horn & Johnson 2013 Thm 4.5.8 / ISBN) via web search; (6) independently executed check_section3.py, check_register.py --brief, make verify, make replay-check, make stage0-verify, and make clean (Apple clang 21.0.0, Python 3.14.8).",
+    "reproduced": [
+      {
+        "cmd": "python3 -I sim/lab/b4k/audit/b4s_l0_audit.py --outdir data/lab/scratch/review_r1 && diff -u data/lab/b4k/audit/audit_facts.txt data/lab/scratch/review_r1/audit_facts.txt && diff -u data/lab/b4k/audit/dual_tolerance.csv data/lab/scratch/review_r1/dual_tolerance.csv",
+        "matched": true,
+        "notes": "Exit 0; byte-identical match on both audit_facts.txt (48 lines) and dual_tolerance.csv (12 data rows)."
+      },
+      {
+        "cmd": "python3 -I sim/lab/b4k/audit/b4s_l0_audit.py --self-test",
+        "matched": true,
+        "notes": "Exit 0; 'SELF-TEST: 10/10 corrupted rows rejected'. Additional scratch probe caught 9/9 extra single-field mutations."
+      },
+      {
+        "cmd": "python3 -I sim/lab/d2_report/check_section3.py",
+        "matched": true,
+        "notes": "Exit 0; 'RESULT: PASS (0 failures)' on unchanged TECHNICAL_REPORT.md (126 statement units, 67/67 R10 values OK)."
+      },
+      {
+        "cmd": "python3 -I sim/lab/d1_register/check_register.py --brief",
+        "matched": true,
+        "notes": "Exit 1; 'RESULT: FAIL (6 problems)' — confirmed all 6 are pre-existing unmapped review records of other tasks in sim/lab/d1_register/review_mapping_r2.json, outside scope_paths."
+      },
+      {
+        "cmd": "make verify",
+        "matched": true,
+        "notes": "Exit 0; 'SUMMARY: 30 passed, 0 failed'."
+      },
+      {
+        "cmd": "make replay-check",
+        "matched": true,
+        "notes": "Exit 0; 'REPLAY REGRESSION CHECKS: 82 passed, 0 failed'; 'BOUNDARY SELF-TEST SUMMARY: 11/11 discriminating controls passed'; '--self-test-fail exited with status 1 on single-field boundary corruption (1/82 failed) as required'."
+      },
+      {
+        "cmd": "make stage0-verify",
+        "matched": true,
+        "notes": "Exit 0; stage0-verify: VERIFIED OK, both optimization levels; negative control PASS, both optimization levels."
+      },
+      {
+        "cmd": "make clean",
+        "matched": true,
+        "notes": "Exit 0; removed compiled binaries cleanly."
+      }
+    ],
+    "summary": "Accept. The final revision resolves all seven r0 findings (F1–F7) and maintains sound dispositions for R1–R6, stays strictly within scope_paths (4 files, ~63 KB, no binaries, no frozen/historical files edited, no register statuses promoted, no verdicts relabelled, no B4k recomputations), and satisfies all task success criteria. All mathematical derivations, dual-tolerance figures, three-object separations, single-label discipline, N3 scope wording, literature references, and repository checks (verify, replay-check, stage0-verify, check_section3.py) were independently verified and reproduced. Three minor findings (missing smallness qualifier on G in the illustrative n=3 counterexample, omission of the CONSISTENT row U-A6 at TECHNICAL_REPORT.md:198 from Table 3a-ii, and imprecise step-2/step-3 sub-citations on the B4S-01 row) and one suggestion are recorded; none affects any classification, tally, verdict, or scientific conclusion.",
+    "verdict": "accept"
+  },
+  "note": "Recorded verbatim by the lab runner from its local invocation log, under owner decision OD-003 (option A). This record is provenance only. It does not change the status of any claim; claims-register updates require a reviewed lab PR."
+}

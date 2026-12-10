@@ -1,0 +1,32 @@
+B4k step 3b (PREREG_STEP3B.md): l=0, h=0.1, r_max=60, N=599; settings #1 (0.30), #2 (0.70), #3 (0.90); pre-registered bracket at (0.474,0.1,60); verdicts pre-registered and binding; earlier verdicts not re-adjudicated
+PREREG_STEP3B SHA256 f735b136a5f85cfd5b8238ae500e3f6435f6fef9b43e382a53988f09839e3344 = frozen value: UNCHANGED
+GATE synthetic control batch A: PASS
+GATE G1 (Bareiss vs step-1 ldl_band/ldl_solve, seed 20261209, 240 random banded rational matrices): compared=221 zero-pivot-agree=19 mismatches=0 n_neg values seen=33 schur signs seen=[-1, 1] -> PASS
+GATE G2 export SHA256 6fd0584b9fe66355 vs step-2 6fd0584b9fe66355 -> MATCH
+GATE G2 (bit-for-bit regression on step-2 setting (0.70,0.2,40), 23 binding cells): mismatches=none ; secondary 8 cells: mismatches=none -> PASS
+GATES G1/G2 done at elapsed 20 s: G1 PASS, G2 PASS
+GATE export reproduction (0.474,0.1,60): SHA256 8f842b77c3b486d5 vs step-3a 8f842b77c3b486d5 -> MATCH ; dgeev file SHA256 bd60f38df564a2b8 vs step-3a fa36d167c6766e72 -> DIFFER (secondary)
+PENCIL SELF-TEST (tooling control, review r1 F1): premise violations rejected 4/4
+PENCIL SELF-TEST random valid pencils (seed 20261208): real sign det Q agree 30/30 (signs seen [-1, 1]); imaginary n(Q(i mu)) agree 30/30 (n values seen [1, 2, 3, 4, 5, 6, 7]) -> PASS
+SETTING #1 omega=0.300 h=0.1 r_max=60 N=599: n(K_UW -tau,0,+tau)=1/1/1 n(K_VV -tau,0,+tau)=1/0/0 eta=2.554e-14 S=-5.412009498e+02 (sign -1) 8pihS=-1360.186342 S_dir_rel=2.42e-10 P=0 failed=[] -> VERDICT INDEX-ZERO-PROVEN
+  CONSISTENCY minK d=4.020e-09 tol(prospective)=1.500e-08 -> OK ; step-1 rule (1e-8): minK OK ; minK3 d=2.690e-10 tol=1.050e-08 ; bgQ d=3.3e-09 bgC d=5.0e-09
+  FLOATING n(K0fl)=1 nonsingular=True mu1=7.1182e-15 pred=REAL |lam|~5.3774e-08 ; dgeev(A) cluster REAL (+1.3206e-07+0.0000e+00i, -1.3206e-07+0.0000e+00i) |lam|=1.3206e-07 n_posreal=1 ; dgeev(A^T) REAL n_posreal=1 ; rule(a)=PASS rule(a')=CONSISTENT rule(b)=MAG-DISAGREE [info-only (n odd or uncertified)] ; stored=REAL (stored n_neg_K=1) (c: vs expected AGREE, vs this dgeev AGREE)
+  PRESTATED OUTCOME (PREREG_STEP3B S0.4): (P1) n odd, dgeev has positive real eigenvalue: RULE (a) PASS ; exact n = stored n_neg_K ; cert wall 324.2 s
+SETTING #2 omega=0.700 h=0.1 r_max=60 N=599: n(K_UW -tau,0,+tau)=1/1/1 n(K_VV -tau,0,+tau)=1/0/0 eta=2.841e-14 S=-4.044478543e+01 (sign -1) 8pihS=-101.648833 S_dir_rel=3.66e-09 P=0 failed=[] -> VERDICT INDEX-ZERO-PROVEN
+  CONSISTENCY minK d=2.600e-08 tol(prospective)=6.000e-08 -> OK ; step-1 rule (1e-8): minK FAIL ; minK3 d=1.150e-10 tol=1.050e-08 ; bgQ d=3.4e-09 bgC d=1.0e-10
+  FLOATING n(K0fl)=1 nonsingular=True mu1=6.8827e-15 pred=REAL |lam|~5.0554e-08 ; dgeev(A) cluster REAL (-7.8118e-08+0.0000e+00i, +7.8118e-08+0.0000e+00i) |lam|=7.8118e-08 n_posreal=1 ; dgeev(A^T) IMAG n_posreal=0 ; rule(a)=PASS rule(a')=CONSISTENT rule(b)=MAG-DISAGREE [info-only (n odd or uncertified)] ; stored=REAL (stored n_neg_K=2) (c: vs expected AGREE, vs this dgeev AGREE)
+  PRESTATED OUTCOME (PREREG_STEP3B S0.4): (P1) n odd, dgeev has positive real eigenvalue: RULE (a) PASS ; exact n != stored n_neg_K=2 (stored dsyev count unreliable) ; cert wall 322.8 s
+SETTING #3 omega=0.900 h=0.1 r_max=60 N=599: n(K_UW -tau,0,+tau)=1/1/1 n(K_VV -tau,0,+tau)=1/0/0 eta=3.337e-14 S=-3.010722525e+01 (sign -1) 8pihS=-75.667710 S_dir_rel=1.74e-09 P=0 failed=[] -> VERDICT INDEX-ZERO-PROVEN
+  CONSISTENCY minK d=3.720e-08 tol(prospective)=6.000e-08 -> OK ; step-1 rule (1e-8): minK FAIL ; minK3 d=2.760e-10 tol=1.050e-08 ; bgQ d=6.0e-10 bgC d=2.2e-09
+  FLOATING n(K0fl)=1 nonsingular=True mu1=7.8297e-15 pred=REAL |lam|~3.5729e-08 ; dgeev(A) cluster IMAG (-7.3150e-15+4.6466e-08i, -7.3150e-15-4.6466e-08i) |lam|=4.6466e-08 n_posreal=0 ; dgeev(A^T) IMAG n_posreal=0 ; rule(a)=FAIL rule(a')=FAIL(a') rule(b)=TYPE-DISAGREE [info-only (n odd or uncertified)] ; stored=IMAG (stored n_neg_K=1) (c: vs expected DISAGREE, vs this dgeev AGREE)
+  PRESTATED OUTCOME (PREREG_STEP3B S0.4): (P2) n odd, no positive real dgeev eigenvalue: RULE (a) FAIL ; exact n = stored n_neg_K ; cert wall 259.6 s
+VERDICT TALLY: INDEX-ZERO-PROVEN=3, INDEX-MISMATCH=0, UNCERTIFIED=0 ; of which UNCERTIFIED (NOT RUN, operational)=0
+RULE (a) binding: FAIL=1, PASS=2
+RULE (a') secondary: CONSISTENT=2, FAIL(a')=1
+RULE (b) non-binding: MAG-DISAGREE=2, TYPE-DISAGREE=1
+RULE (c) stored vs expected: AGREE=2, DISAGREE=1
+RULE (c) stored vs this dgeev: AGREE=3
+DIAG dgeev(A^T) vs dgeev(A) type: DIFFERENT (rounding-sensitive)=1, SAME=2
+BRACKET (0.474,0.1,60) [pre-registered, PREREG_STEP3B S5; changes no verdict]: unique positive real eigenvalue in [6.126356e-08, 6.251503e-08]; dgeev(A) |lambda| = 1.223930e-07 is OUTSIDE (dgeev magnitude off by factor 1.978) ; lo/hi n_neg 600/599 sign detQ -1/1 ; seconds 494.7/487.8
+CERTIFY phase elapsed (from run start) 701 s
+RUNTIME build=3s synthetic=1s gates+export+dgeev+certify+bracket=696s total=700s (cap 1200s)

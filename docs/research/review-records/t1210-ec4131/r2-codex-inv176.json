@@ -1,0 +1,173 @@
+{
+  "schema": "gutlab-review-record/1",
+  "task_id": "t1210-ec4131",
+  "task_title": "B6d stage 2a (size-bounded): converged σ-solves on the B6C-12 grid set (G_ref, G_h32, G_h16, G_r80) at R0 ∈ {24, 30, 36}. Do the B6C-12 bounds, the B6c tests (a)/(b)/(c) and the B6C-07 solver-artifact",
+  "track": "B",
+  "task_author_provider": "claude",
+  "reviewer_provider": "codex",
+  "reviewer_model": "default",
+  "reviewer_session": "01a25f63-bf9c-79a3-8447-9644152a5c2a",
+  "invocation_id": 176,
+  "reviewed_at": "2026-12-10T10:58:21+01:00",
+  "independence": "cross-provider",
+  "revision": 2,
+  "reviewed_patch_sha256": "888237f84f501044df14c03e6e695a80eddb67839fababbe3d557b8a2fe42b1c",
+  "integrated_revision": false,
+  "commit_sha": null,
+  "pr": null,
+  "verdict": "revise",
+  "review": {
+    "verdict": "revise",
+    "summary": "NUMERICAL_OBSERVATION. The complete solver rerun reproduced the scientific results. All three B6C-12 bounds hold in the 12 binding cells, none of the 54 binding tests flips, F1 is confirmed on secondary G_r52, and the preregistered four-quantity B6C-07 criterion is NOT-SUPPORTED. These results apply to the constrained in-phase S1+S1 M-FLS configuration on the tested grids with the origin-centred Robin boundary and the specified SOR stopping rule. Revision is required because a skipped gate can certify stale data and a failed pilot can authorize ladder runs.",
+    "findings": [
+      {
+        "id": "R2-01",
+        "severity": "major",
+        "target": "sim/lab/b6d/stage2/run_stage2.py:129–187, 263–273, 312–325, 431–482",
+        "finding": "NUMERICAL_OBSERVATION. A gate attempt skipped for lack of budget can be certified using earlier raw logs and process records in the same scratch directory.",
+        "evidence": "I copied the successful full rerun in scratch, seeded its timing ledger to 1799 s used, and ran gate, collect, and analyze in sequence. Gate exited 3 and printed that it could not pass. Collect exited 0 and printed GATE PASS. Analyze exited 0 and issued all three BOUND-HOLDS verdicts. The receipt readers discard SKIP records and reuse earlier per-job successes. PREREG §3 requires UNCERTIFIED when the gate fails.",
+        "confidence": "high",
+        "requested_action": "Tie raw checkpoints, process records, and the receipt to the same gate attempt. Invalidate an earlier receipt when a new gate is attempted and add a retry control with a previous PASS followed by a budget skip."
+      },
+      {
+        "id": "R2-02",
+        "severity": "major",
+        "target": "sim/lab/b6d/stage2/run_stage2.py:327–409",
+        "finding": "NUMERICAL_OBSERVATION. A failed pilot can supply the projection used to launch the ladder.",
+        "evidence": "With an exit-1 stand-in that emitted no checkpoint or DONE marker, pilot exited 0, recorded pilot_ok=0, and issued PARTIAL-GO from a finite 0.357 s runtime. The next ladder h32 command launched all ten jobs using a 0.6 s projection. The launch path checks for NaN but ignores pilot_ok. PREREG §4 bases the projection on the timed converged single-soliton solve.",
+        "confidence": "high",
+        "requested_action": "Require a successful pilot receipt for either GO or PARTIAL-GO. Make a failed pilot produce a non-authorizing result and test it through an attempted ladder invocation."
+      },
+      {
+        "id": "R2-03",
+        "severity": "minor",
+        "target": "sim/lab/b6d/stage2/run_stage2.py:836–841",
+        "finding": "NUMERICAL_OBSERVATION. The standalone (a2) score implements the preregistered magnitude spread only when all forces are negative.",
+        "evidence": "PREREG §6 specifies max(|F|)/min(|F|)−1. The analyzer takes absolute values after finding the signed extrema. In a scratch R0=24 control with final forces −2, −1, +2, −2, it reported zero spread and no flip. The preregistered spread is 100%, which flips the capped pass to a fail. Every observed force is attractive, so the reported scientific result is unchanged.",
+        "confidence": "high",
+        "requested_action": "Take the extrema of the magnitudes, handle a zero denominator explicitly, and keep (a1) as the separate attraction test."
+      },
+      {
+        "id": "R2-04",
+        "severity": "minor",
+        "target": "REPORT_STAGE2.md §§0, 8, 11 and .lab/AUTHOR_RESULT.json",
+        "finding": "DERIVATION. The report and structured claims contain residual inconsistencies about test membership, the hypothesis under test, and the killed-after-checkpoint control.",
+        "evidence": "Report §11 still lists D2 among omitted (a1) cells, contradicting §6, B6c PLAN §§2 and 5, and sim/lab/b6c/analyze.py:281. Claims Register line 248 names the interaction energy and its derivative, while Stage 2 preregisters a four-quantity criterion. The process-status claim says all three control cases yield NOT-DETERMINED aggregates, although C12 reproduces the baseline verdicts after the final checkpoint. The headline answer table also lacks explicit claim labels.",
+        "confidence": "high",
+        "requested_action": "Align §11 with §6, distinguish the four-quantity verdict from the narrower registered hypothesis, correct the C12 aggregate statement, and label the headline scientific results with their command IDs."
+      }
+    ],
+    "reproduced": [
+      {
+        "cmd": "python3 -I sim/lab/b6d/stage2/run_stage2.py build → gate → collect → pilot → ladder h32, h16_24, h16_30, h16_36, r80, ref_24, r52, z60 → collect → analyze → diag",
+        "matched": true,
+        "notes": "NUMERICAL_OBSERVATION. Fresh scratch paths and B6D2_INVOCATION_LEFT_MIN=20 for secondary runs. Gate passed 9/9 comparisons. Pilot took 17.021 s and projected 218.2 s, giving GO. All eight ladder commands exited 0. Solver compute totaled 183.239 s, with a longest command of 31.148 s. The 53 fresh capped comparisons had zero mismatches. Verdict, summary, h-order and gate files matched byte for byte. All 120 ladder rows and 12 diagnostic rows matched except wall-time fields."
+      },
+      {
+        "cmd": "python3 -I sim/lab/b6d/stage2/controls.py",
+        "matched": true,
+        "notes": "NUMERICAL_OBSERVATION. 29/29 passed in a scratch snapshot copy, including the analyzer-only baseline and the specified fresh-run failure paths."
+      },
+      {
+        "cmd": "run_stage2.py gate → collect → analyze on a copied successful run with 1799 s charged to timing.jsonl",
+        "matched": false,
+        "notes": "NUMERICAL_OBSERVATION. Gate exited 3 without launching. Collect reused the prior PASS and analyze issued scientific verdicts. This retry control exposes a failure path absent from G3."
+      },
+      {
+        "cmd": "run_stage2.py pilot → ladder h32 with B6D2_BIN set to an exit-1 stand-in",
+        "matched": false,
+        "notes": "NUMERICAL_OBSERVATION. Pilot recorded pilot_ok=0 and PARTIAL-GO. The ladder launched ten stand-in processes before returning failure."
+      },
+      {
+        "cmd": "python3.14 -I sim/lab/b6d/stage2/run_stage2.py analyze with four scratch R0=24 force values replaced",
+        "matched": false,
+        "notes": "NUMERICAL_OBSERVATION. With forces −2, −1, +2, −2, the implemented (a2) spread was 0% and the preregistered spread was 100%."
+      },
+      {
+        "cmd": "python3 -c 'g=lambda p:(0.32**p-0.25**p)/(0.25**p-0.16**p); print(g(1e-6),g(8.0))'",
+        "matched": true,
+        "notes": "NUMERICAL_OBSERVATION. Endpoints were 0.5531420514 and 6.3854951126."
+      },
+      {
+        "cmd": "git apply --reverse --check .lab/PATCH.diff and shasum -a 256 checks",
+        "matched": true,
+        "notes": "NUMERICAL_OBSERVATION. Reverse check passed and all 12 listed hashes verified. The preregistration and solver hashes matched the stated values. The 16-file, 288,044-byte text patch contains only authorized additions. It changes no frozen file, solver kernel, or repository verification code."
+      },
+      {
+        "cmd": "make verify",
+        "matched": true,
+        "notes": "NUMERICAL_OBSERVATION. Scratch snapshot copy with Apple clang 21.0.0. Exit 0, 30 passed, 0 failed."
+      },
+      {
+        "cmd": "make replay-check",
+        "matched": true,
+        "notes": "NUMERICAL_OBSERVATION. Scratch snapshot copy with Apple clang 21.0.0. Exit 0, replay 82 passed and 0 failed, boundary controls 11/11, intentional failure 81 passed and 1 failed with the required status."
+      },
+      {
+        "cmd": "make stage0-verify",
+        "matched": false,
+        "notes": "NUMERICAL_OBSERVATION. Initial scratch run exited 2 because the default Python rejected the verifier's union type annotation."
+      },
+      {
+        "cmd": "PATH=/opt/homebrew/bin:$PATH make stage0-verify",
+        "matched": true,
+        "notes": "NUMERICAL_OBSERVATION. Scratch snapshot copy with Python 3.14.8. Exit 0, VERIFIED OK at both optimization levels and both corruption controls passed."
+      }
+    ],
+    "claim_dispositions": [
+      {
+        "statement": "NUMERICAL_OBSERVATION. The six specified invalid gate-receipt cases fail before scoring.",
+        "disposition": "supported",
+        "notes": "C5–C10 reproduced. The stale-receipt counterexample is a separate path that survives these controls."
+      },
+      {
+        "statement": "NUMERICAL_OBSERVATION. The replay stand-ins enforce gate exit status, DONE, and the budget guard.",
+        "disposition": "supported_with_caveats",
+        "notes": "G0–G3 reproduced in fresh scratch. A budget skip after a previous PASS reuses the earlier receipt."
+      },
+      {
+        "statement": "NUMERICAL_OBSERVATION. The monotonic deadlines and remaining-budget controls behave as reported.",
+        "disposition": "supported_with_caveats",
+        "notes": "L2, L3 and P4 reproduced. The reserve depends on cleanup latency. A pilot with a finite failed runtime can still authorize ladder work."
+      },
+      {
+        "statement": "NUMERICAL_OBSERVATION. Job status controls cell eligibility and all three tested cases leave aggregates NOT-DETERMINED.",
+        "disposition": "supported_with_caveats",
+        "notes": "C11–C13 reproduced the tested eligibility outcomes. The aggregate clause is false for C12, where the final-checkpoint exception preserves baseline verdicts."
+      },
+      {
+        "statement": "CONDITIONAL_CONSTRUCTION. The unconverged branch separates flip eligibility from conditional bound estimates.",
+        "disposition": "supported",
+        "notes": "C3 and C14 reproduced. The tail formula follows by summing geometric decay for the observable itself. A field-update contraction estimate leaves that premise unverified. The observed ladder uses no conditional tail verdict."
+      },
+      {
+        "statement": "NUMERICAL_OBSERVATION. A full real-solver rerun reproduces the archived scientific outputs.",
+        "disposition": "supported",
+        "notes": "The fresh rerun matched the required fields and output files. It reused the stage-1 G_ref rows at R0=36 as specified."
+      },
+      {
+        "statement": "NUMERICAL_OBSERVATION. The three bounds hold, no binding test flips, F1 is confirmed, and the four-quantity B6C-07 test is NOT-SUPPORTED.",
+        "disposition": "supported_with_caveats",
+        "notes": "Independent arithmetic gives maxima 0.9346297%, 1.0891861% and 1.8918307%, with all 54 binding tests passing at each checkpoint. F1 crosses from 1.9932041% to 2.0064900% on secondary G_r52. Nine of twelve orders become admissible, with all three corrected-force orders still inadmissible. This is a stopping-rule result on the specified model and grids. The narrower registered energy hypothesis receives evidence about fit admissibility. The fit alone cannot establish which error dominates."
+      },
+      {
+        "statement": "DERIVATION. The order search interval induces the cited ratio interval and excludes the R0=24 corrected-force ratio.",
+        "disposition": "supported",
+        "notes": "For positive h and a single leading power, the ratio equals the quotient of integrals of exp(pt) over the upper and lower adjacent log-h intervals. The log derivative is the difference of the weighted means of t, which is positive. Endpoint bisection is justified. R0=24 gives a monotone sequence with ratio 0.2694767, below the admissible interval."
+      },
+      {
+        "statement": "DERIVATION. Historical (a1) uses F_corr and D1 on all B6c grids at R0=20,24,30,36. D2 is diagnostic.",
+        "disposition": "supported",
+        "notes": "Verified locally in B6c PLAN §§2 and 5 and sim/lab/b6c/analyze.py:21–22,281. Also checked the cited F1 review record, relevant claims-register entries, and stage-1 report D3. The report cites internal sources exclusively."
+      },
+      {
+        "statement": "OPEN_QUESTION. Whether the original r0 make invocations created executables outside scope remains unresolved.",
+        "disposition": "supported_with_caveats",
+        "notes": "The Makefile recipes build those executables if absent or stale. The supplied snapshot establishes neither their r0 pre-run state nor subsequent removal. The r2 commands reported in the receipt use scratch or authorized artifact paths. The author's accidental no-argument replay run ended unsuccessfully in scratch and supplies no verification evidence."
+      }
+    ],
+    "independence_note": "DERIVATION. I independently reconstructed the monopole-control sign and factors, the fixed-charge central difference, the three ratios, both checkpoint test tables for the binding grids, the Richardson estimate, and the fitted-order conditions from the checkpoint CSV and stated premises. NUMERICAL_OBSERVATION. I rebuilt and ran the solver, gate, pilot and all eight ladder commands in a fresh scratch directory, compared archived fields, reran all 29 supplied controls, and added the stale gate, failed pilot and mixed-sign controls. I independently ran the three repository checks on a scratch copy. The sanitized snapshot has no Git metadata, so these runs establish verification of the supplied files. Exact integration-head verification and independent authentication of the original freeze timestamp remain open."
+  },
+  "note": "Recorded verbatim by the lab runner from its local invocation log, under owner decision OD-003 (option A). This record is provenance only. It does not change the status of any claim; claims-register updates require a reviewed lab PR.",
+  "revision_note": "This review is of an earlier revision whose patch is not the integrated one; the integrated revision has its own record."
+}

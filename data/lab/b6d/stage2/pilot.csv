@@ -1,0 +1,18 @@
+item,value
+pilot_start_utc,2026-12-10T08:53:57Z
+pilot_wall_s_tp,16.753
+pilot_killed,0
+pilot_final_n,31424
+pilot_final_converged,1
+formula,T_proj = S*kappa*t_p*sum_c ceil(n_c/4)*N_c/N_h16; S=1.5 kappa=1.5
+proj_h32,n=10 rounds=3 cell_ratio=0.250250 t=28.3 s
+proj_h16_24,n=3 rounds=1 cell_ratio=1.000000 t=37.7 s
+proj_h16_30,n=3 rounds=1 cell_ratio=1.000000 t=37.7 s
+proj_h16_36,n=3 rounds=1 cell_ratio=1.000000 t=37.7 s
+proj_r80,n=10 rounds=3 cell_ratio=0.512288 t=57.9 s
+proj_ref_24,n=3 rounds=1 cell_ratio=0.409830 t=15.4 s
+T_proj_s,214.8
+budget_s,1500.0
+decision,GO
+decision_utc,2026-12-10T08:54:14Z
+compute_used_s_after_pilot,24.4

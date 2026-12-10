@@ -1,0 +1,48 @@
+INPUT sha256 0e3a5fb925139e95ce6bc5e4070ef067b4c834dc75852a2e05d73c18e64dde31  data/lab/b4k/step2/results.csv
+INPUT sha256 6517c9d65e9444e52503eae11a502fc57beb2c5c8b90eddc8ec645a09003fa34  data/lab/b4k/step3/results.csv
+INPUT sha256 755076bfc2c0ba67e5a963c804f1d4e86762f55c94dab90f1648b726551d14b5  data/lab/b4k/step2/bracket.csv
+INPUT sha256 8af0bb156331d04c44205d166d32d80ea025803721200f2be95f627756d2a85b  data/lab/b4k/step3/bracket.csv
+INPUT sha256 f99a50db696923498dc53faad705e793dc09797ef5c90781eb41ffba3b0a88a3  data/lab/b4k/summary.txt
+INPUT sha256 0c085c33435b38a161e12140b818dc45f1d9057a24379970c3a9b2920d4d3f03  data/lab/b4k/inertia_w0474_h02_r40.txt
+INPUT sha256 aedfbb3c17eec876145ff2ff8a0ffa1d6274a336aabbc9f93d5720a6a6f5e73c  data/lab/b4s/spectrum_summary.csv
+INPUT sha256 617b6cacc06cc28a58f4c5a0dd97d9d682969b79eca7908448f195f06db2966f  data/lab/b4s/spectrum_supplementary_h005.csv
+INPUT sha256 7fdf3be8f11073aded83c94cdd0f7edbf69a0b1e9a576aee7e1c9195c3c0d449  data/lab/b4s/verdicts.csv
+DUAL-TOLERANCE 12 INDEX-ZERO-PROVEN settings: both=3 prospective-only=9 step1-only=0 neither=0
+DUAL-TOLERANCE both: (0.3,0.2,40.0); (0.3,0.2,60.0); (0.3,0.1,40.0)
+DUAL-TOLERANCE minK3 step-1 rule FAIL count: 0
+COVERAGE l=0 verdict settings=16 INDEX-ZERO-PROVEN=12 UNCERTIFIED=1 (0.474, 0.2, 40.0) untested=3 [(0.3, 0.1, 60.0), (0.7, 0.1, 60.0), (0.9, 0.1, 60.0)]
+ARCHIVED n_neg_K_below_m1e-8 values over 16 l=0 settings: [('1', 16)] ; strict n_neg_K values: [('1', 7), ('2', 9)]
+ARCHIVED l=0 minK range [-0.1749314, -0.0468632]
+ARCHIVED l=0 minK2 over the 9 settings with strict n_neg_K=2: range [-3.892e-13, -1.043e-15] (min at ('0.900', '0.200', '60.0'), max at ('0.300', '0.200', '40.0'))
+REAL BRACKET (0.7,0.2,40.0): lambda* in [2.311572e-08, 2.358865e-08]
+REAL BRACKET (0.9,0.2,40.0): lambda* in [1.005174e-08, 1.025910e-08]
+REAL BRACKET (0.7,0.2,60.0): lambda* in [2.932939e-08, 2.993329e-08]
+REAL BRACKET (0.474,0.1,40.0): lambda* in [5.627226e-08, 5.740731e-08]
+REAL BRACKET (0.3,0.1,40.0): lambda* in [5.518086e-08, 5.630136e-08]
+REAL BRACKET (0.9,0.1,40.0): lambda* in [3.664172e-08, 3.738387e-08]
+REAL BRACKET (0.7,0.1,40.0): lambda* in [5.291076e-08, 5.398761e-08]
+REAL BRACKETS count=7 overall [min lam_lo, max lam_hi] = [1.005174e-08, 5.740731e-08] (step2/bracket.csv, step3/bracket.csv)
+RULE(a) FAIL settings: [(0.474, 0.1, 40.0), (0.3, 0.1, 40.0), (0.9, 0.1, 40.0), (0.474, 0.1, 60.0)]
+RULE(a) FAIL with exact real bracket (dgeev split type error established): [(0.474, 0.1, 40.0), (0.3, 0.1, 40.0), (0.9, 0.1, 40.0)]
+RULE(a) FAIL without exact bracket (cause not attributed): [(0.474, 0.1, 60.0)]
+ODD n(K0fl) exports (>=1 positive real eigenvalue by parity; exactly one by T0 count=1): 8
+DSYEV near-kernel sign on the EXPORT disagrees with exact inertia at (0.474,0.1,60.0): run minK2=-2.581165295e-13, exact n(K_VV)=0
+DSYEV near-kernel sign on the step-1 EXPORT (0.474,0.2,40): run minK2=-2.448347155e-13, exact n(K_UW)=1 n(K_VV)=1 -> agrees
+DSYEV near-kernel sign disagreements over all 13 exports: 1
+ARCHIVE-vs-EXPORT minK2 (0.7,0.2,40.0): run 1.810413e-14 stored -5.719012e-14 -> DIFFERENT
+ARCHIVE-vs-EXPORT minK2 (0.9,0.2,40.0): run 1.427857e-14 stored 1.427857e-14 -> equal to 7 printed digits
+ARCHIVE-vs-EXPORT minK2 (0.3,0.2,40.0): run -4.727648e-14 stored -1.043394e-15 -> DIFFERENT
+ARCHIVE-vs-EXPORT minK2 (0.7,0.2,60.0): run 2.523148e-14 stored 2.523148e-14 -> equal to 7 printed digits
+ARCHIVE-vs-EXPORT minK2 (0.474,0.2,60.0): run -2.518548e-13 stored -2.518548e-13 -> equal to 7 printed digits
+ARCHIVE-vs-EXPORT minK2 (0.9,0.2,60.0): run -3.892104e-13 stored -3.892104e-13 -> equal to 7 printed digits
+ARCHIVE-vs-EXPORT minK2 (0.3,0.2,60.0): run -1.382826e-14 stored -1.382826e-14 -> equal to 7 printed digits
+ARCHIVE-vs-EXPORT minK2 (0.474,0.1,40.0): run 6.379709e-14 stored 6.379709e-14 -> equal to 7 printed digits
+ARCHIVE-vs-EXPORT minK2 (0.3,0.1,40.0): run 1.816079e-14 stored 1.816079e-14 -> equal to 7 printed digits
+ARCHIVE-vs-EXPORT minK2 (0.9,0.1,40.0): run 1.607287e-14 stored 1.607287e-14 -> equal to 7 printed digits
+ARCHIVE-vs-EXPORT minK2 (0.7,0.1,40.0): run 1.988276e-13 stored -8.916275e-15 -> DIFFERENT
+ARCHIVE-vs-EXPORT minK2 (0.474,0.1,60.0): run -2.581165e-13 stored -2.581165e-13 -> equal to 7 printed digits
+B4S-03 max_re over 48 = 1.320615e-07 at omega=0.300 l=0 h=0.100 r_max=60.0 im_at_max_re=0.000000e+00 zero1_abs=1.320615e-07 zero2_abs=1.320616e-07 B4k-covered=False
+B4S-04 supp max_re=3.621616e-07 im_at_max_re=0.000000e+00 zero1_abs=3.621615e-07 zero2_abs=3.621616e-07 n=12 ; rel|max-z1|=2.761e-07 rel|max-z2|=0.000e+00 (audit tolerance 1e-6 relative)
+B4S-04 margins 1e-3/max: verdict 7572 supplementary 2761
+B4S-14 largest strict increase h0.2->h0.1 = 1.3206145991971e-07 at omega=0.3 l=0 R60 ; vs tolerance 1e-6: True ; vs GROWING 1e-3: True
+B4S-14 positive strict increases: 23 of 24 (omega,l,R) pairs

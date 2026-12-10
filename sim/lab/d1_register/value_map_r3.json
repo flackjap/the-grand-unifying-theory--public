@@ -1,0 +1,2611 @@
+{
+ "_doc": "D1 r3 value map for the B4K and B6D entries. Same spec semantics as value_map.json; check_register.py merges it. Data and bound specs read data/lab/b4k/* and data/lab/b6d/stage2/*; quote specs are verbatim on the cited report lines. r3 revision (review D1-R3-03): CSV-backed outputs are data specs on the committed CSVs; every r3 quote spec must match a standalone number (check_register.py marks them standalone).",
+ "entries": [
+  {
+   "entry": "B4K-01",
+   "values": []
+  },
+  {
+   "entry": "B4K-02",
+   "values": [
+    {
+     "token": "240",
+     "kind": "data",
+     "loc": {
+      "type": "csv_agg",
+      "file": "data/lab/b4k/synthetic_control.csv",
+      "agg": "count",
+      "where": [
+       [
+        "batch",
+        "==",
+        "A"
+       ]
+      ]
+     }
+    },
+    {
+     "token": "240",
+     "kind": "data",
+     "loc": {
+      "type": "csv_agg",
+      "file": "data/lab/b4k/synthetic_control.csv",
+      "agg": "count",
+      "where": [
+       [
+        "batch",
+        "==",
+        "A"
+       ],
+       [
+        "outcome",
+        "==",
+        "MATCH"
+       ]
+      ]
+     }
+    },
+    {
+     "token": "0",
+     "kind": "data",
+     "loc": {
+      "type": "csv_agg",
+      "file": "data/lab/b4k/synthetic_control.csv",
+      "agg": "count",
+      "where": [
+       [
+        "batch",
+        "==",
+        "A"
+       ],
+       [
+        "outcome",
+        "==",
+        "MISMATCH"
+       ]
+      ]
+     }
+    },
+    {
+     "token": "0",
+     "kind": "data",
+     "loc": {
+      "type": "csv_agg",
+      "file": "data/lab/b4k/synthetic_control.csv",
+      "agg": "count",
+      "where": [
+       [
+        "batch",
+        "==",
+        "A"
+       ],
+       [
+        "ambiguous",
+        "!=",
+        "0"
+       ]
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "entry": "B4K-03",
+   "values": [
+    {
+     "token": "0.474",
+     "kind": "quote",
+     "file": "research/track-b/B4k-krein-index/REPORT.md",
+     "lines": [
+      15,
+      22
+     ]
+    },
+    {
+     "token": "0.2",
+     "kind": "quote",
+     "file": "research/track-b/B4k-krein-index/REPORT.md",
+     "lines": [
+      15,
+      22
+     ]
+    },
+    {
+     "token": "40",
+     "kind": "quote",
+     "file": "research/track-b/B4k-krein-index/REPORT.md",
+     "lines": [
+      15,
+      22
+     ]
+    },
+    {
+     "token": "1.01e-8",
+     "kind": "quote",
+     "file": "research/track-b/B4k-krein-index/REPORT.md",
+     "lines": [
+      15,
+      22
+     ],
+     "text": "1.01\\times10^{-8}"
+    },
+    {
+     "token": "5e-8",
+     "kind": "quote",
+     "file": "research/track-b/B4k-krein-index/REPORT.md",
+     "lines": [
+      15,
+      22
+     ],
+     "text": "5\\times10^{-8}"
+    },
+    {
+     "token": "1e-8",
+     "kind": "quote",
+     "file": "research/track-b/B4k-krein-index/REPORT.md",
+     "lines": [
+      174,
+      174
+     ],
+     "text": "$10^{-8}$"
+    }
+   ]
+  },
+  {
+   "entry": "B4K-04",
+   "values": [
+    {
+     "token": "2",
+     "kind": "quote",
+     "file": "research/track-b/B4k-krein-index/REPORT_STEP2.md",
+     "lines": [
+      1,
+      1
+     ]
+    },
+    {
+     "token": "0.2",
+     "kind": "quote",
+     "file": "research/track-b/B4k-krein-index/REPORT_STEP2.md",
+     "lines": [
+      1,
+      1
+     ]
+    },
+    {
+     "token": "1",
+     "kind": "quote",
+     "file": "research/track-b/B4k-krein-index/REPORT_STEP2.md",
+     "lines": [
+      12,
+      20
+     ],
+     "count": 2
+    },
+    {
+     "token": "7",
+     "kind": "data",
+     "count": 2,
+     "loc": {
+      "type": "csv_agg",
+      "file": "data/lab/b4k/step2/results.csv",
+      "agg": "count",
+      "where": [
+       [
+        "verdict",
+        "==",
+        "INDEX-ZERO-PROVEN"
+       ]
+      ]
+     }
+    },
+    {
+     "token": "7",
+     "kind": "data",
+     "count": 2,
+     "loc": {
+      "type": "csv_agg",
+      "file": "data/lab/b4k/step2/results.csv",
+      "agg": "count",
+      "where": []
+     }
+    },
+    {
+     "token": "0",
+     "kind": "data",
+     "loc": {
+      "type": "csv_agg",
+      "file": "data/lab/b4k/step2/results.csv",
+      "agg": "count",
+      "where": [
+       [
+        "verdict",
+        "==",
+        "INDEX-MISMATCH"
+       ]
+      ]
+     }
+    },
+    {
+     "token": "0",
+     "kind": "data",
+     "loc": {
+      "type": "csv_agg",
+      "file": "data/lab/b4k/step2/results.csv",
+      "agg": "count",
+      "where": [
+       [
+        "verdict",
+        "==",
+        "UNCERTIFIED"
+       ]
+      ]
+     }
+    },
+    {
+     "token": "0",
+     "kind": "data",
+     "loc": {
+      "type": "csv_agg",
+      "file": "data/lab/b4k/step2/results.csv",
+      "agg": "count",
+      "where": [
+       [
+        "status",
+        "!=",
+        "RUN"
+       ]
+      ]
+     }
+    },
+    {
+     "token": "5",
+     "kind": "data",
+     "loc": {
+      "type": "csv_agg",
+      "file": "data/lab/b4k/step2/results.csv",
+      "agg": "count",
+      "where": [
+       [
+        "step1rule_minK_ok",
+        "==",
+        "FAIL"
+       ]
+      ]
+     }
+    },
+    {
+     "token": "1e-8",
+     "kind": "quote",
+     "file": "research/track-b/B4k-krein-index/REPORT_STEP2.md",
+     "lines": [
+      20,
+      20
+     ],
+     "count": 2,
+     "text": "$10^{-8}$"
+    }
+   ]
+  },
+  {
+   "entry": "B4K-05",
+   "values": [
+    {
+     "token": "2",
+     "kind": "quote",
+     "file": "research/track-b/B4k-krein-index/REPORT_STEP2.md",
+     "lines": [
+      21,
+      24
+     ],
+     "count": 2
+    },
+    {
+     "token": "3",
+     "kind": "data",
+     "loc": {
+      "type": "csv_agg",
+      "file": "data/lab/b4k/step2/results.csv",
+      "agg": "count",
+      "where": [
+       [
+        "rule_a",
+        "==",
+        "PASS"
+       ]
+      ]
+     }
+    },
+    {
+     "token": "0",
+     "kind": "data",
+     "loc": {
+      "type": "csv_agg",
+      "file": "data/lab/b4k/step2/results.csv",
+      "agg": "count",
+      "where": [
+       [
+        "rule_a",
+        "==",
+        "FAIL"
+       ]
+      ]
+     }
+    },
+    {
+     "token": "4",
+     "kind": "data",
+     "loc": {
+      "type": "csv_agg",
+      "file": "data/lab/b4k/step2/results.csv",
+      "agg": "count",
+      "where": [
+       [
+        "rule_a",
+        "==",
+        "N/A"
+       ]
+      ]
+     }
+    },
+    {
+     "token": "7",
+     "kind": "data",
+     "loc": {
+      "type": "csv_agg",
+      "file": "data/lab/b4k/step2/results.csv",
+      "agg": "count",
+      "where": [
+       [
+        "rule_a_prime",
+        "==",
+        "CONSISTENT"
+       ]
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "entry": "B4K-06",
+   "values": [
+    {
+     "token": "0.1",
+     "kind": "quote",
+     "file": "research/track-b/B4k-krein-index/REPORT_STEP3.md",
+     "lines": [
+      1,
+      1
+     ]
+    },
+    {
+     "token": "1e-8",
+     "kind": "quote",
+     "file": "research/track-b/B4k-krein-index/REPORT_STEP3.md",
+     "lines": [
+      23,
+      30
+     ],
+     "text": "10^{-8}"
+    },
+    {
+     "token": "5",
+     "kind": "data",
+     "loc": {
+      "type": "csv_agg",
+      "file": "data/lab/b4k/step3/results.csv",
+      "agg": "count",
+      "where": [
+       [
+        "verdict",
+        "==",
+        "INDEX-ZERO-PROVEN"
+       ]
+      ]
+     }
+    },
+    {
+     "token": "5",
+     "kind": "data",
+     "loc": {
+      "type": "csv_agg",
+      "file": "data/lab/b4k/step3/results.csv",
+      "agg": "count",
+      "where": []
+     }
+    },
+    {
+     "token": "4",
+     "kind": "data",
+     "loc": {
+      "type": "csv_agg",
+      "file": "data/lab/b4k/step3/results.csv",
+      "agg": "count",
+      "where": [
+       [
+        "step1rule_minK_ok",
+        "==",
+        "FAIL"
+       ]
+      ]
+     }
+    },
+    {
+     "token": "3",
+     "kind": "quote",
+     "file": "research/track-b/B4k-krein-index/REPORT_STEP3.md",
+     "lines": [
+      1,
+      1
+     ],
+     "text": "3a"
+    },
+    {
+     "token": "1",
+     "kind": "quote",
+     "file": "research/track-b/B4k-krein-index/REPORT_STEP3.md",
+     "lines": [
+      30,
+      30
+     ],
+     "text": "step-1"
+    }
+   ]
+  },
+  {
+   "entry": "B4K-07",
+   "values": [
+    {
+     "token": "0.474",
+     "kind": "quote",
+     "file": "research/track-b/B4k-krein-index/REPORT_STEP3.md",
+     "lines": [
+      12,
+      14
+     ],
+     "count": 2
+    },
+    {
+     "token": "40",
+     "kind": "quote",
+     "file": "research/track-b/B4k-krein-index/REPORT_STEP3.md",
+     "lines": [
+      1,
+      1
+     ],
+     "count": 4
+    },
+    {
+     "token": "0.30",
+     "kind": "quote",
+     "file": "research/track-b/B4k-krein-index/REPORT_STEP3.md",
+     "lines": [
+      12,
+      14
+     ]
+    },
+    {
+     "token": "0.90",
+     "kind": "quote",
+     "file": "research/track-b/B4k-krein-index/REPORT_STEP3.md",
+     "lines": [
+      12,
+      14
+     ]
+    },
+    {
+     "token": "60",
+     "kind": "quote",
+     "file": "research/track-b/B4k-krein-index/REPORT_STEP3.md",
+     "lines": [
+      12,
+      14
+     ]
+    },
+    {
+     "token": "0",
+     "kind": "quote",
+     "file": "research/track-b/B4k-krein-index/REPORT_STEP3.md",
+     "lines": [
+      1,
+      1
+     ],
+     "count": 2
+    },
+    {
+     "token": "0.70",
+     "kind": "quote",
+     "file": "research/track-b/B4k-krein-index/REPORT_STEP3.md",
+     "lines": [
+      12,
+      14
+     ]
+    },
+    {
+     "token": "0.1",
+     "kind": "quote",
+     "file": "research/track-b/B4k-krein-index/REPORT_STEP3.md",
+     "lines": [
+      1,
+      1
+     ]
+    },
+    {
+     "token": "3",
+     "kind": "quote",
+     "file": "research/track-b/B4k-krein-index/REPORT_STEP3.md",
+     "lines": [
+      1,
+      1
+     ],
+     "count": 2,
+     "text": "3a"
+    }
+   ]
+  },
+  {
+   "entry": "B4K-08",
+   "values": [
+    {
+     "token": "40",
+     "kind": "quote",
+     "file": "research/track-b/B4k-krein-index/REPORT_STEP3.md",
+     "lines": [
+      1,
+      1
+     ]
+    },
+    {
+     "token": "3",
+     "kind": "quote",
+     "file": "research/track-b/B4k-krein-index/REPORT_STEP3.md",
+     "lines": [
+      1,
+      1
+     ],
+     "text": "3a"
+    },
+    {
+     "token": "1e-8",
+     "kind": "quote",
+     "file": "research/track-b/B4k-krein-index/REPORT_STEP3.md",
+     "lines": [
+      19,
+      20
+     ],
+     "text": "\\times10^{-8}"
+    },
+    {
+     "token": "399",
+     "kind": "data",
+     "loc": {
+      "type": "csv_agg",
+      "file": "data/lab/b4k/step3/bracket.csv",
+      "agg": "max",
+      "col": "N"
+     }
+    },
+    {
+     "token": "5.627",
+     "kind": "data",
+     "loc": {
+      "type": "csv",
+      "file": "data/lab/b4k/step3/bracket.csv",
+      "where": [
+       [
+        "setting",
+        "==",
+        "1"
+       ]
+      ],
+      "col": "lam_lo"
+     },
+     "scale": 100000000.0
+    },
+    {
+     "token": "5.741",
+     "kind": "data",
+     "loc": {
+      "type": "csv",
+      "file": "data/lab/b4k/step3/bracket.csv",
+      "where": [
+       [
+        "setting",
+        "==",
+        "1"
+       ]
+      ],
+      "col": "lam_hi"
+     },
+     "scale": 100000000.0
+    },
+    {
+     "token": "5.518",
+     "kind": "data",
+     "loc": {
+      "type": "csv",
+      "file": "data/lab/b4k/step3/bracket.csv",
+      "where": [
+       [
+        "setting",
+        "==",
+        "2"
+       ]
+      ],
+      "col": "lam_lo"
+     },
+     "scale": 100000000.0
+    },
+    {
+     "token": "5.630",
+     "kind": "data",
+     "loc": {
+      "type": "csv",
+      "file": "data/lab/b4k/step3/bracket.csv",
+      "where": [
+       [
+        "setting",
+        "==",
+        "2"
+       ]
+      ],
+      "col": "lam_hi"
+     },
+     "scale": 100000000.0
+    },
+    {
+     "token": "3.664",
+     "kind": "data",
+     "loc": {
+      "type": "csv",
+      "file": "data/lab/b4k/step3/bracket.csv",
+      "where": [
+       [
+        "setting",
+        "==",
+        "3"
+       ]
+      ],
+      "col": "lam_lo"
+     },
+     "scale": 100000000.0
+    },
+    {
+     "token": "3.738",
+     "kind": "data",
+     "loc": {
+      "type": "csv",
+      "file": "data/lab/b4k/step3/bracket.csv",
+      "where": [
+       [
+        "setting",
+        "==",
+        "3"
+       ]
+      ],
+      "col": "lam_hi"
+     },
+     "scale": 100000000.0
+    },
+    {
+     "token": "5.291",
+     "kind": "data",
+     "loc": {
+      "type": "csv",
+      "file": "data/lab/b4k/step3/bracket.csv",
+      "where": [
+       [
+        "setting",
+        "==",
+        "4"
+       ]
+      ],
+      "col": "lam_lo"
+     },
+     "scale": 100000000.0
+    },
+    {
+     "token": "5.399",
+     "kind": "data",
+     "loc": {
+      "type": "csv",
+      "file": "data/lab/b4k/step3/bracket.csv",
+      "where": [
+       [
+        "setting",
+        "==",
+        "4"
+       ]
+      ],
+      "col": "lam_hi"
+     },
+     "scale": 100000000.0
+    }
+   ]
+  },
+  {
+   "entry": "B4K-09",
+   "values": [
+    {
+     "token": "4.0e-9",
+     "kind": "data",
+     "loc": {
+      "type": "csv",
+      "file": "data/lab/b4k/step3b/results.csv",
+      "where": [
+       [
+        "omega",
+        "==",
+        "0.3"
+       ]
+      ],
+      "col": "minK_delta"
+     }
+    },
+    {
+     "token": "2.60e-8",
+     "kind": "data",
+     "loc": {
+      "type": "csv",
+      "file": "data/lab/b4k/step3b/results.csv",
+      "where": [
+       [
+        "omega",
+        "==",
+        "0.7"
+       ]
+      ],
+      "col": "minK_delta"
+     }
+    },
+    {
+     "token": "3.72e-8",
+     "kind": "data",
+     "loc": {
+      "type": "csv",
+      "file": "data/lab/b4k/step3b/results.csv",
+      "where": [
+       [
+        "omega",
+        "==",
+        "0.9"
+       ]
+      ],
+      "col": "minK_delta"
+     }
+    },
+    {
+     "token": "3",
+     "kind": "quote",
+     "file": "research/track-b/B4k-krein-index/REPORT_STEP3B.md",
+     "lines": [
+      13,
+      13
+     ],
+     "count": 2
+    },
+    {
+     "token": "0.30",
+     "kind": "quote",
+     "file": "research/track-b/B4k-krein-index/REPORT_STEP3B.md",
+     "lines": [
+      13,
+      13
+     ],
+     "count": 2
+    },
+    {
+     "token": "0.1",
+     "kind": "quote",
+     "file": "research/track-b/B4k-krein-index/REPORT_STEP3B.md",
+     "lines": [
+      13,
+      13
+     ],
+     "count": 6
+    },
+    {
+     "token": "60",
+     "kind": "quote",
+     "file": "research/track-b/B4k-krein-index/REPORT_STEP3B.md",
+     "lines": [
+      13,
+      13
+     ],
+     "count": 6
+    },
+    {
+     "token": "0.70",
+     "kind": "quote",
+     "file": "research/track-b/B4k-krein-index/REPORT_STEP3B.md",
+     "lines": [
+      13,
+      13
+     ],
+     "count": 2
+    },
+    {
+     "token": "0.90",
+     "kind": "quote",
+     "file": "research/track-b/B4k-krein-index/REPORT_STEP3B.md",
+     "lines": [
+      13,
+      13
+     ],
+     "count": 2
+    },
+    {
+     "token": "0",
+     "kind": "quote",
+     "file": "research/track-b/B4k-krein-index/REPORT_STEP3B.md",
+     "lines": [
+      13,
+      13
+     ],
+     "count": 3
+    },
+    {
+     "token": "1",
+     "kind": "quote",
+     "file": "research/track-b/B4k-krein-index/REPORT_STEP3B.md",
+     "lines": [
+      13,
+      13
+     ]
+    }
+   ]
+  },
+  {
+   "entry": "B4K-10",
+   "values": [
+    {
+     "token": "0.90",
+     "kind": "quote",
+     "file": "research/track-b/B4k-krein-index/REPORT_STEP3B.md",
+     "lines": [
+      14,
+      14
+     ]
+    },
+    {
+     "token": "0.1",
+     "kind": "quote",
+     "file": "research/track-b/B4k-krein-index/REPORT_STEP3B.md",
+     "lines": [
+      14,
+      14
+     ],
+     "count": 3
+    },
+    {
+     "token": "60",
+     "kind": "quote",
+     "file": "research/track-b/B4k-krein-index/REPORT_STEP3B.md",
+     "lines": [
+      14,
+      14
+     ]
+    },
+    {
+     "token": "0",
+     "kind": "quote",
+     "file": "research/track-b/B4k-krein-index/REPORT_STEP3B.md",
+     "lines": [
+      14,
+      14
+     ],
+     "count": 2
+    },
+    {
+     "token": "1",
+     "kind": "data",
+     "loc": {
+      "type": "csv_agg",
+      "file": "data/lab/b4k/step3b/results.csv",
+      "agg": "count",
+      "where": [
+       [
+        "rule_a",
+        "==",
+        "FAIL"
+       ]
+      ]
+     }
+    },
+    {
+     "token": "2",
+     "kind": "data",
+     "loc": {
+      "type": "csv_agg",
+      "file": "data/lab/b4k/step3b/results.csv",
+      "agg": "count",
+      "where": [
+       [
+        "rule_a",
+        "==",
+        "PASS"
+       ]
+      ]
+     }
+    },
+    {
+     "token": "8",
+     "kind": "data",
+     "loc": {
+      "type": "expr",
+      "expr": "a+b",
+      "vars": {
+       "a": {
+        "type": "csv_agg",
+        "file": "data/lab/b4k/step3/results.csv",
+        "agg": "count",
+        "where": []
+       },
+       "b": {
+        "type": "csv_agg",
+        "file": "data/lab/b4k/step3b/results.csv",
+        "agg": "count",
+        "where": []
+       }
+      }
+     }
+    },
+    {
+     "token": "5",
+     "kind": "data",
+     "loc": {
+      "type": "expr",
+      "expr": "a+b",
+      "vars": {
+       "a": {
+        "type": "csv_agg",
+        "file": "data/lab/b4k/step3/results.csv",
+        "agg": "count",
+        "where": [
+         [
+          "rule_a",
+          "==",
+          "FAIL"
+         ]
+        ]
+       },
+       "b": {
+        "type": "csv_agg",
+        "file": "data/lab/b4k/step3b/results.csv",
+        "agg": "count",
+        "where": [
+         [
+          "rule_a",
+          "==",
+          "FAIL"
+         ]
+        ]
+       }
+      }
+     }
+    },
+    {
+     "token": "3",
+     "kind": "quote",
+     "file": "research/track-b/B4k-krein-index/REPORT_STEP3B.md",
+     "lines": [
+      14,
+      14
+     ],
+     "count": 3
+    },
+    {
+     "token": "3",
+     "kind": "data",
+     "loc": {
+      "type": "expr",
+      "expr": "a+b",
+      "vars": {
+       "a": {
+        "type": "csv_agg",
+        "file": "data/lab/b4k/step3/results.csv",
+        "agg": "count",
+        "where": [
+         [
+          "rule_a",
+          "==",
+          "PASS"
+         ]
+        ]
+       },
+       "b": {
+        "type": "csv_agg",
+        "file": "data/lab/b4k/step3b/results.csv",
+        "agg": "count",
+        "where": [
+         [
+          "rule_a",
+          "==",
+          "PASS"
+         ]
+        ]
+       }
+      }
+     }
+    }
+   ]
+  },
+  {
+   "entry": "B4K-11",
+   "values": [
+    {
+     "token": "0.474",
+     "kind": "quote",
+     "file": "research/track-b/B4k-krein-index/REPORT_STEP3B.md",
+     "lines": [
+      15,
+      15
+     ]
+    },
+    {
+     "token": "0.1",
+     "kind": "quote",
+     "file": "research/track-b/B4k-krein-index/REPORT_STEP3B.md",
+     "lines": [
+      15,
+      15
+     ],
+     "count": 2
+    },
+    {
+     "token": "60",
+     "kind": "quote",
+     "file": "research/track-b/B4k-krein-index/REPORT_STEP3B.md",
+     "lines": [
+      15,
+      15
+     ],
+     "count": 2
+    },
+    {
+     "token": "3",
+     "kind": "quote",
+     "file": "research/track-b/B4k-krein-index/REPORT_STEP3B.md",
+     "lines": [
+      15,
+      15
+     ],
+     "count": 2
+    },
+    {
+     "token": "0.90",
+     "kind": "quote",
+     "file": "research/track-b/B4k-krein-index/REPORT_STEP3B.md",
+     "lines": [
+      15,
+      15
+     ]
+    },
+    {
+     "token": "6.126356e-8",
+     "kind": "data",
+     "loc": {
+      "type": "csv",
+      "file": "data/lab/b4k/step3b/bracket.csv",
+      "where": [
+       [
+        "setting",
+        "==",
+        "B"
+       ]
+      ],
+      "col": "lam_lo"
+     }
+    },
+    {
+     "token": "6.251503e-8",
+     "kind": "data",
+     "loc": {
+      "type": "csv",
+      "file": "data/lab/b4k/step3b/bracket.csv",
+      "where": [
+       [
+        "setting",
+        "==",
+        "B"
+       ]
+      ],
+      "col": "lam_hi"
+     }
+    },
+    {
+     "token": "1.223930e-7",
+     "kind": "data",
+     "loc": {
+      "type": "csv",
+      "file": "data/lab/b4k/step3b/bracket.csv",
+      "where": [
+       [
+        "setting",
+        "==",
+        "B"
+       ]
+      ],
+      "col": "dgeev_mag"
+     }
+    },
+    {
+     "token": "1.978",
+     "kind": "data",
+     "loc": {
+      "type": "expr",
+      "expr": "m/p",
+      "vars": {
+       "m": {
+        "type": "csv",
+        "file": "data/lab/b4k/step3b/bracket.csv",
+        "where": [
+         [
+          "setting",
+          "==",
+          "B"
+         ]
+        ],
+        "col": "dgeev_mag"
+       },
+       "p": {
+        "type": "csv",
+        "file": "data/lab/b4k/step3b/bracket.csv",
+        "where": [
+         [
+          "setting",
+          "==",
+          "B"
+         ]
+        ],
+        "col": "pred_mag"
+       }
+      }
+     }
+    }
+   ]
+  },
+  {
+   "entry": "B4K-12",
+   "values": [
+    {
+     "token": "1",
+     "kind": "quote",
+     "file": "research/track-b/B4k-krein-index/REPORT_STEP3B.md",
+     "lines": [
+      17,
+      17
+     ],
+     "count": 2
+    },
+    {
+     "token": "0.474",
+     "kind": "quote",
+     "file": "research/track-b/B4k-krein-index/REPORT_STEP3B.md",
+     "lines": [
+      17,
+      17
+     ]
+    },
+    {
+     "token": "0.2",
+     "kind": "quote",
+     "file": "research/track-b/B4k-krein-index/REPORT_STEP3B.md",
+     "lines": [
+      17,
+      17
+     ]
+    },
+    {
+     "token": "40",
+     "kind": "quote",
+     "file": "research/track-b/B4k-krein-index/REPORT_STEP3B.md",
+     "lines": [
+      17,
+      17
+     ]
+    },
+    {
+     "token": "0",
+     "kind": "quote",
+     "file": "research/track-b/B4k-krein-index/REPORT_STEP3B.md",
+     "lines": [
+      17,
+      17
+     ]
+    },
+    {
+     "token": "16",
+     "kind": "data",
+     "loc": {
+      "type": "expr",
+      "expr": "1+a+b",
+      "vars": {
+       "a": {
+        "type": "csv_agg",
+        "file": "data/lab/b4k/audit/dual_tolerance.csv",
+        "agg": "count",
+        "where": []
+       },
+       "b": {
+        "type": "csv_agg",
+        "file": "data/lab/b4k/step3b/dual_tolerance.csv",
+        "agg": "count",
+        "where": []
+       }
+      }
+     }
+    },
+    {
+     "token": "15",
+     "kind": "data",
+     "loc": {
+      "type": "expr",
+      "expr": "a+b",
+      "vars": {
+       "a": {
+        "type": "csv_agg",
+        "file": "data/lab/b4k/audit/dual_tolerance.csv",
+        "agg": "count",
+        "where": [
+         [
+          "verdict",
+          "==",
+          "INDEX-ZERO-PROVEN"
+         ]
+        ]
+       },
+       "b": {
+        "type": "csv_agg",
+        "file": "data/lab/b4k/step3b/dual_tolerance.csv",
+        "agg": "count",
+        "where": [
+         [
+          "verdict",
+          "==",
+          "INDEX-ZERO-PROVEN"
+         ]
+        ]
+       }
+      }
+     },
+     "count": 3
+    },
+    {
+     "token": "15",
+     "kind": "data",
+     "loc": {
+      "type": "expr",
+      "expr": "a+b",
+      "vars": {
+       "a": {
+        "type": "csv_agg",
+        "file": "data/lab/b4k/audit/dual_tolerance.csv",
+        "agg": "count",
+        "where": [
+         [
+          "holds_prospective_rule",
+          "==",
+          "yes"
+         ]
+        ]
+       },
+       "b": {
+        "type": "csv_agg",
+        "file": "data/lab/b4k/step3b/dual_tolerance.csv",
+        "agg": "count",
+        "where": [
+         [
+          "holds_prospective_rule",
+          "==",
+          "yes"
+         ]
+        ]
+       }
+      }
+     }
+    },
+    {
+     "token": "4",
+     "kind": "data",
+     "loc": {
+      "type": "expr",
+      "expr": "a+b",
+      "vars": {
+       "a": {
+        "type": "csv_agg",
+        "file": "data/lab/b4k/audit/dual_tolerance.csv",
+        "agg": "count",
+        "where": [
+         [
+          "holds_step1_rule",
+          "==",
+          "yes"
+         ]
+        ]
+       },
+       "b": {
+        "type": "csv_agg",
+        "file": "data/lab/b4k/step3b/dual_tolerance.csv",
+        "agg": "count",
+        "where": [
+         [
+          "holds_step1_rule",
+          "==",
+          "yes"
+         ]
+        ]
+       }
+      }
+     }
+    }
+   ]
+  },
+  {
+   "entry": "B4K-13",
+   "values": [
+    {
+     "token": "12",
+     "kind": "data",
+     "loc": {
+      "type": "csv_agg",
+      "file": "data/lab/b4k/audit/dual_tolerance.csv",
+      "agg": "count"
+     }
+    },
+    {
+     "token": "3",
+     "kind": "data",
+     "loc": {
+      "type": "csv_agg",
+      "file": "data/lab/b4k/audit/dual_tolerance.csv",
+      "agg": "count",
+      "where": [
+       [
+        "reading",
+        "==",
+        "both"
+       ]
+      ]
+     }
+    },
+    {
+     "token": "9",
+     "kind": "data",
+     "loc": {
+      "type": "csv_agg",
+      "file": "data/lab/b4k/audit/dual_tolerance.csv",
+      "agg": "count",
+      "where": [
+       [
+        "reading",
+        "==",
+        "prospective only"
+       ]
+      ]
+     }
+    },
+    {
+     "token": "4.270e-8",
+     "kind": "data",
+     "loc": {
+      "type": "csv_agg",
+      "file": "data/lab/b4k/audit/dual_tolerance.csv",
+      "agg": "max",
+      "col": "minK_delta"
+     }
+    },
+    {
+     "token": "6.0e-8",
+     "kind": "data",
+     "loc": {
+      "type": "csv_agg",
+      "file": "data/lab/b4k/audit/dual_tolerance.csv",
+      "agg": "max",
+      "col": "minK_tol_prosp"
+     }
+    },
+    {
+     "token": "3",
+     "kind": "quote",
+     "file": "research/track-b/B4k-krein-index/B4S_CONSISTENCY_AUDIT.md",
+     "lines": [
+      111,
+      116
+     ]
+    },
+    {
+     "token": "2",
+     "kind": "quote",
+     "file": "research/track-b/B4k-krein-index/B4S_CONSISTENCY_AUDIT.md",
+     "lines": [
+      69,
+      69
+     ],
+     "text": "step-2"
+    },
+    {
+     "token": "1",
+     "kind": "quote",
+     "file": "research/track-b/B4k-krein-index/B4S_CONSISTENCY_AUDIT.md",
+     "lines": [
+      95,
+      95
+     ],
+     "text": "step-1"
+    }
+   ]
+  },
+  {
+   "entry": "B4K-14",
+   "values": [
+    {
+     "token": "0",
+     "kind": "quote",
+     "file": "research/track-b/B4k-krein-index/B4S_CONSISTENCY_AUDIT.md",
+     "lines": [
+      212,
+      215
+     ]
+    },
+    {
+     "token": "6",
+     "kind": "quote",
+     "file": "research/track-b/B4k-krein-index/B4S_CONSISTENCY_AUDIT.md",
+     "lines": [
+      212,
+      215
+     ]
+    },
+    {
+     "token": "4",
+     "kind": "quote",
+     "file": "research/track-b/B4k-krein-index/B4S_CONSISTENCY_AUDIT.md",
+     "lines": [
+      212,
+      215
+     ]
+    }
+   ]
+  },
+  {
+   "entry": "B4K-15",
+   "values": []
+  },
+  {
+   "entry": "B4K-16",
+   "values": [
+    {
+     "token": "0.474",
+     "kind": "quote",
+     "file": "research/track-b/B4k-krein-index/REPORT.md",
+     "lines": [
+      15,
+      15
+     ]
+    },
+    {
+     "token": "0.2",
+     "kind": "quote",
+     "file": "research/track-b/B4k-krein-index/REPORT.md",
+     "lines": [
+      15,
+      15
+     ]
+    },
+    {
+     "token": "40",
+     "kind": "quote",
+     "file": "research/track-b/B4k-krein-index/REPORT.md",
+     "lines": [
+      15,
+      15
+     ]
+    }
+   ]
+  },
+  {
+   "entry": "B4K-17",
+   "values": []
+  },
+  {
+   "entry": "B4K-18",
+   "values": []
+  },
+  {
+   "entry": "B4K-19",
+   "values": [
+    {
+     "token": "0.90",
+     "kind": "quote",
+     "file": "research/track-b/B4k-krein-index/REPORT_STEP3B.md",
+     "lines": [
+      123,
+      123
+     ]
+    },
+    {
+     "token": "0.1",
+     "kind": "quote",
+     "file": "research/track-b/B4k-krein-index/REPORT_STEP3B.md",
+     "lines": [
+      123,
+      123
+     ]
+    },
+    {
+     "token": "60",
+     "kind": "quote",
+     "file": "research/track-b/B4k-krein-index/REPORT_STEP3B.md",
+     "lines": [
+      123,
+      123
+     ]
+    }
+   ]
+  },
+  {
+   "entry": "B4K-20",
+   "values": []
+  },
+  {
+   "entry": "B4K-21",
+   "values": [
+    {
+     "token": "0.1",
+     "kind": "quote",
+     "file": "research/track-b/B4k-krein-index/B4S_CONSISTENCY_AUDIT.md",
+     "lines": [
+      141,
+      143
+     ]
+    }
+   ]
+  },
+  {
+   "entry": "B6D-01",
+   "values": [
+    {
+     "token": "0.25",
+     "kind": "quote",
+     "file": "research/track-b/B6d-two-body-solver-control/REPORT.md",
+     "lines": [
+      7,
+      7
+     ]
+    },
+    {
+     "token": "30",
+     "kind": "quote",
+     "file": "research/track-b/B6d-two-body-solver-control/REPORT.md",
+     "lines": [
+      7,
+      7
+     ]
+    },
+    {
+     "token": "36",
+     "kind": "quote",
+     "file": "research/track-b/B6d-two-body-solver-control/REPORT.md",
+     "lines": [
+      7,
+      7
+     ]
+    },
+    {
+     "token": "1",
+     "kind": "quote",
+     "file": "research/track-b/B6d-two-body-solver-control/REPORT.md",
+     "lines": [
+      1,
+      1
+     ],
+     "text": "stage 1"
+    }
+   ]
+  },
+  {
+   "entry": "B6D-02",
+   "values": [
+    {
+     "token": "5000",
+     "kind": "quote",
+     "file": "research/track-b/B6d-two-body-solver-control/REPORT.md",
+     "lines": [
+      85,
+      89
+     ]
+    },
+    {
+     "token": "30",
+     "kind": "quote",
+     "file": "research/track-b/B6d-two-body-solver-control/REPORT.md",
+     "lines": [
+      85,
+      89
+     ]
+    },
+    {
+     "token": "36",
+     "kind": "quote",
+     "file": "research/track-b/B6d-two-body-solver-control/REPORT.md",
+     "lines": [
+      85,
+      89
+     ]
+    },
+    {
+     "token": "1",
+     "kind": "quote",
+     "file": "research/track-b/B6d-two-body-solver-control/REPORT.md",
+     "lines": [
+      1,
+      1
+     ],
+     "text": "stage 1"
+    },
+    {
+     "token": "-0.0047",
+     "kind": "data",
+     "loc": {
+      "type": "csv",
+      "file": "data/lab/b6d/verdict.csv",
+      "where": [
+       [
+        "R0",
+        "==",
+        "30"
+       ],
+       [
+        "item",
+        "==",
+        "dX1_pp"
+       ],
+       [
+        "cap",
+        "==",
+        "5000"
+       ]
+      ],
+      "col": "value"
+     }
+    },
+    {
+     "token": "-0.0107",
+     "kind": "data",
+     "loc": {
+      "type": "csv",
+      "file": "data/lab/b6d/verdict.csv",
+      "where": [
+       [
+        "R0",
+        "==",
+        "36"
+       ],
+       [
+        "item",
+        "==",
+        "dX1_pp"
+       ],
+       [
+        "cap",
+        "==",
+        "5000"
+       ]
+      ],
+      "col": "value"
+     }
+    },
+    {
+     "token": "-0.0043",
+     "kind": "data",
+     "loc": {
+      "type": "csv",
+      "file": "data/lab/b6d/verdict.csv",
+      "where": [
+       [
+        "R0",
+        "==",
+        "30"
+       ],
+       [
+        "item",
+        "==",
+        "dX2_pp"
+       ],
+       [
+        "cap",
+        "==",
+        "5000"
+       ]
+      ],
+      "col": "value"
+     }
+    },
+    {
+     "token": "-0.0115",
+     "kind": "data",
+     "loc": {
+      "type": "csv",
+      "file": "data/lab/b6d/verdict.csv",
+      "where": [
+       [
+        "R0",
+        "==",
+        "36"
+       ],
+       [
+        "item",
+        "==",
+        "dX2_pp"
+       ],
+       [
+        "cap",
+        "==",
+        "5000"
+       ]
+      ],
+      "col": "value"
+     }
+    },
+    {
+     "token": "+0.0734",
+     "kind": "data",
+     "loc": {
+      "type": "csv",
+      "file": "data/lab/b6d/verdict.csv",
+      "where": [
+       [
+        "R0",
+        "==",
+        "30"
+       ],
+       [
+        "item",
+        "==",
+        "dX3_pp"
+       ],
+       [
+        "cap",
+        "==",
+        "5000"
+       ]
+      ],
+      "col": "value"
+     }
+    },
+    {
+     "token": "+0.1359",
+     "kind": "data",
+     "loc": {
+      "type": "csv",
+      "file": "data/lab/b6d/verdict.csv",
+      "where": [
+       [
+        "R0",
+        "==",
+        "36"
+       ],
+       [
+        "item",
+        "==",
+        "dX3_pp"
+       ],
+       [
+        "cap",
+        "==",
+        "5000"
+       ]
+      ],
+      "col": "value"
+     }
+    }
+   ]
+  },
+  {
+   "entry": "B6D-03",
+   "values": [
+    {
+     "token": "1",
+     "kind": "quote",
+     "file": "research/track-b/B6d-two-body-solver-control/REPORT.md",
+     "lines": [
+      25,
+      25
+     ]
+    }
+   ]
+  },
+  {
+   "entry": "B6D-04",
+   "values": [
+    {
+     "token": "12",
+     "kind": "data",
+     "loc": {
+      "type": "csv_agg",
+      "file": "data/lab/b6d/stage2/verdict.csv",
+      "agg": "count",
+      "where": [
+       [
+        "section",
+        "==",
+        "bound"
+       ],
+       [
+        "item",
+        "==",
+        "X1"
+       ],
+       [
+        "value",
+        "==",
+        "HOLDS"
+       ]
+      ]
+     }
+    },
+    {
+     "token": "0.9346",
+     "kind": "data",
+     "loc": {
+      "type": "csv_agg",
+      "file": "data/lab/b6d/stage2/verdict.csv",
+      "agg": "max",
+      "col_expr": "abs(converged)",
+      "where": [
+       [
+        "section",
+        "==",
+        "bound"
+       ],
+       [
+        "item",
+        "==",
+        "X1"
+       ]
+      ]
+     }
+    },
+    {
+     "token": "1.0892",
+     "kind": "data",
+     "loc": {
+      "type": "csv_agg",
+      "file": "data/lab/b6d/stage2/verdict.csv",
+      "agg": "max",
+      "col_expr": "abs(converged)",
+      "where": [
+       [
+        "section",
+        "==",
+        "bound"
+       ],
+       [
+        "item",
+        "==",
+        "X2"
+       ]
+      ]
+     }
+    },
+    {
+     "token": "1.8918",
+     "kind": "data",
+     "loc": {
+      "type": "csv_agg",
+      "file": "data/lab/b6d/stage2/verdict.csv",
+      "agg": "max",
+      "col_expr": "abs(converged)",
+      "where": [
+       [
+        "section",
+        "==",
+        "bound"
+       ],
+       [
+        "item",
+        "==",
+        "X3"
+       ]
+      ]
+     }
+    },
+    {
+     "token": "1",
+     "kind": "upper",
+     "loc": {
+      "type": "csv_agg",
+      "file": "data/lab/b6d/stage2/verdict.csv",
+      "agg": "max",
+      "col_expr": "abs(converged)",
+      "where": [
+       [
+        "section",
+        "==",
+        "bound"
+       ],
+       [
+        "item",
+        "==",
+        "X1"
+       ]
+      ]
+     }
+    },
+    {
+     "token": "1.1",
+     "kind": "upper",
+     "loc": {
+      "type": "csv_agg",
+      "file": "data/lab/b6d/stage2/verdict.csv",
+      "agg": "max",
+      "col_expr": "abs(converged)",
+      "where": [
+       [
+        "section",
+        "==",
+        "bound"
+       ],
+       [
+        "item",
+        "==",
+        "X2"
+       ]
+      ]
+     }
+    },
+    {
+     "token": "1.9",
+     "kind": "upper",
+     "loc": {
+      "type": "csv_agg",
+      "file": "data/lab/b6d/stage2/verdict.csv",
+      "agg": "max",
+      "col_expr": "abs(converged)",
+      "where": [
+       [
+        "section",
+        "==",
+        "bound"
+       ],
+       [
+        "item",
+        "==",
+        "X3"
+       ]
+      ]
+     }
+    },
+    {
+     "token": "0.065",
+     "kind": "data",
+     "loc": {
+      "type": "csv_agg",
+      "file": "data/lab/b6d/stage2/verdict.csv",
+      "agg": "min",
+      "col": "margin_pp",
+      "where": [
+       [
+        "section",
+        "==",
+        "bound"
+       ],
+       [
+        "item",
+        "==",
+        "X1"
+       ]
+      ]
+     }
+    },
+    {
+     "token": "0.011",
+     "kind": "data",
+     "loc": {
+      "type": "csv_agg",
+      "file": "data/lab/b6d/stage2/verdict.csv",
+      "agg": "min",
+      "col": "margin_pp",
+      "where": [
+       [
+        "section",
+        "==",
+        "bound"
+       ],
+       [
+        "item",
+        "==",
+        "X2"
+       ]
+      ]
+     }
+    },
+    {
+     "token": "0.008",
+     "kind": "data",
+     "loc": {
+      "type": "csv_agg",
+      "file": "data/lab/b6d/stage2/verdict.csv",
+      "agg": "min",
+      "col": "margin_pp",
+      "where": [
+       [
+        "section",
+        "==",
+        "bound"
+       ],
+       [
+        "item",
+        "==",
+        "X3"
+       ]
+      ]
+     }
+    },
+    {
+     "token": "24",
+     "kind": "quote",
+     "file": "research/track-b/B6d-two-body-solver-control/REPORT_STAGE2.md",
+     "lines": [
+      28,
+      28
+     ]
+    },
+    {
+     "token": "30",
+     "kind": "quote",
+     "file": "research/track-b/B6d-two-body-solver-control/REPORT_STAGE2.md",
+     "lines": [
+      28,
+      28
+     ]
+    },
+    {
+     "token": "36",
+     "kind": "quote",
+     "file": "research/track-b/B6d-two-body-solver-control/REPORT_STAGE2.md",
+     "lines": [
+      28,
+      28
+     ],
+     "count": 2
+    },
+    {
+     "token": "1e-11",
+     "kind": "quote",
+     "file": "research/track-b/B6d-two-body-solver-control/REPORT_STAGE2.md",
+     "lines": [
+      28,
+      28
+     ],
+     "text": "10^{-11}"
+    },
+    {
+     "token": "2",
+     "kind": "quote",
+     "file": "research/track-b/B6d-two-body-solver-control/REPORT_STAGE2.md",
+     "lines": [
+      1,
+      1
+     ],
+     "text": "stage 2a"
+    }
+   ]
+  },
+  {
+   "entry": "B6D-05",
+   "values": [
+    {
+     "token": "36",
+     "kind": "quote",
+     "file": "research/track-b/B6d-two-body-solver-control/REPORT_STAGE2.md",
+     "lines": [
+      28,
+      28
+     ],
+     "count": 2
+    },
+    {
+     "token": "20",
+     "kind": "quote",
+     "file": "research/track-b/B6d-two-body-solver-control/REPORT_STAGE2.md",
+     "lines": [
+      148,
+      151
+     ]
+    },
+    {
+     "token": "1e-11",
+     "kind": "quote",
+     "file": "research/track-b/B6d-two-body-solver-control/REPORT_STAGE2.md",
+     "lines": [
+      28,
+      28
+     ],
+     "text": "10^{-11}"
+    },
+    {
+     "token": "24",
+     "kind": "quote",
+     "file": "research/track-b/B6d-two-body-solver-control/REPORT_STAGE2.md",
+     "lines": [
+      28,
+      28
+     ]
+    },
+    {
+     "token": "30",
+     "kind": "quote",
+     "file": "research/track-b/B6d-two-body-solver-control/REPORT_STAGE2.md",
+     "lines": [
+      28,
+      28
+     ]
+    },
+    {
+     "token": "2",
+     "kind": "quote",
+     "file": "research/track-b/B6d-two-body-solver-control/REPORT_STAGE2.md",
+     "lines": [
+      1,
+      1
+     ],
+     "text": "stage 2a"
+    },
+    {
+     "token": "2",
+     "kind": "data",
+     "loc": {
+      "type": "csv",
+      "file": "data/lab/b6d/stage2/verdict.csv",
+      "where": [
+       [
+        "section",
+        "==",
+        "F1"
+       ],
+       [
+        "grid",
+        "==",
+        "G_r52"
+       ],
+       [
+        "R0",
+        "==",
+        "36"
+       ],
+       [
+        "item",
+        "==",
+        "a3"
+       ]
+      ],
+      "col": "threshold"
+     }
+    },
+    {
+     "token": "1.9932",
+     "kind": "data",
+     "loc": {
+      "type": "csv",
+      "file": "data/lab/b6d/stage2/verdict.csv",
+      "where": [
+       [
+        "section",
+        "==",
+        "F1"
+       ],
+       [
+        "grid",
+        "==",
+        "G_r52"
+       ],
+       [
+        "R0",
+        "==",
+        "36"
+       ],
+       [
+        "item",
+        "==",
+        "a3"
+       ]
+      ],
+      "col": "capped"
+     }
+    },
+    {
+     "token": "2.0065",
+     "kind": "data",
+     "loc": {
+      "type": "csv",
+      "file": "data/lab/b6d/stage2/verdict.csv",
+      "where": [
+       [
+        "section",
+        "==",
+        "F1"
+       ],
+       [
+        "grid",
+        "==",
+        "G_r52"
+       ],
+       [
+        "R0",
+        "==",
+        "36"
+       ],
+       [
+        "item",
+        "==",
+        "a3"
+       ]
+      ],
+      "col": "converged"
+     }
+    }
+   ]
+  },
+  {
+   "entry": "B6D-06",
+   "values": [
+    {
+     "token": "36",
+     "kind": "quote",
+     "file": "research/track-b/B6d-two-body-solver-control/REPORT_STAGE2.md",
+     "lines": [
+      28,
+      28
+     ],
+     "count": 3
+    },
+    {
+     "token": "1e-11",
+     "kind": "quote",
+     "file": "research/track-b/B6d-two-body-solver-control/REPORT_STAGE2.md",
+     "lines": [
+      28,
+      28
+     ],
+     "text": "10^{-11}"
+    },
+    {
+     "token": "2",
+     "kind": "quote",
+     "file": "research/track-b/B6d-two-body-solver-control/REPORT_STAGE2.md",
+     "lines": [
+      1,
+      1
+     ],
+     "text": "stage 2a"
+    },
+    {
+     "token": "+2.520",
+     "kind": "data",
+     "loc": {
+      "type": "csv",
+      "file": "data/lab/b6d/stage2/verdict.csv",
+      "where": [
+       [
+        "section",
+        "==",
+        "cell"
+       ],
+       [
+        "grid",
+        "==",
+        "G_r52"
+       ],
+       [
+        "R0",
+        "==",
+        "36"
+       ],
+       [
+        "item",
+        "==",
+        "X2-1_pct"
+       ]
+      ],
+      "col": "converged"
+     }
+    },
+    {
+     "token": "-3.8895",
+     "kind": "data",
+     "loc": {
+      "type": "csv",
+      "file": "data/lab/b6d/stage2/verdict.csv",
+      "where": [
+       [
+        "section",
+        "==",
+        "cell"
+       ],
+       [
+        "grid",
+        "==",
+        "G_r52"
+       ],
+       [
+        "R0",
+        "==",
+        "36"
+       ],
+       [
+        "item",
+        "==",
+        "X3-1_pct"
+       ]
+      ],
+      "col": "converged"
+     }
+    },
+    {
+     "token": "-3.890",
+     "kind": "quote",
+     "file": "research/track-b/B6d-two-body-solver-control/REPORT_STAGE2.md",
+     "lines": [
+      149,
+      149
+     ]
+    },
+    {
+     "token": "-2.390",
+     "kind": "data",
+     "loc": {
+      "type": "csv",
+      "file": "data/lab/b6d/stage2/verdict.csv",
+      "where": [
+       [
+        "section",
+        "==",
+        "cell"
+       ],
+       [
+        "grid",
+        "==",
+        "G_z60"
+       ],
+       [
+        "R0",
+        "==",
+        "36"
+       ],
+       [
+        "item",
+        "==",
+        "X3-1_pct"
+       ]
+      ],
+      "col": "converged"
+     }
+    }
+   ]
+  },
+  {
+   "entry": "B6D-07",
+   "values": [
+    {
+     "token": "9",
+     "kind": "quote",
+     "file": "research/track-b/B6d-two-body-solver-control/REPORT_STAGE2.md",
+     "lines": [
+      46,
+      46
+     ]
+    },
+    {
+     "token": "12",
+     "kind": "quote",
+     "file": "research/track-b/B6d-two-body-solver-control/REPORT_STAGE2.md",
+     "lines": [
+      46,
+      46
+     ],
+     "count": 2
+    },
+    {
+     "token": "2",
+     "kind": "quote",
+     "file": "research/track-b/B6d-two-body-solver-control/REPORT_STAGE2.md",
+     "lines": [
+      1,
+      1
+     ],
+     "text": "stage 2a"
+    },
+    {
+     "token": "6",
+     "kind": "quote",
+     "file": "research/track-b/B6d-two-body-solver-control/REPORT_STAGE2.md",
+     "lines": [
+      368,
+      368
+     ],
+     "count": 3
+    },
+    {
+     "token": "0",
+     "kind": "quote",
+     "file": "research/track-b/B6d-two-body-solver-control/REPORT_STAGE2.md",
+     "lines": [
+      46,
+      46
+     ]
+    },
+    {
+     "token": "0",
+     "kind": "quote",
+     "file": "research/track-b/B6d-two-body-solver-control/REPORT_STAGE2.md",
+     "lines": [
+      368,
+      368
+     ]
+    }
+   ]
+  },
+  {
+   "entry": "B6D-08",
+   "values": [
+    {
+     "token": "1e-11",
+     "kind": "quote",
+     "file": "research/track-b/B6d-two-body-solver-control/REPORT_STAGE2.md",
+     "lines": [
+      166,
+      166
+     ],
+     "text": "10^{-11}"
+    },
+    {
+     "token": "2",
+     "kind": "quote",
+     "file": "research/track-b/B6d-two-body-solver-control/REPORT_STAGE2.md",
+     "lines": [
+      1,
+      1
+     ],
+     "text": "stage 2a"
+    },
+    {
+     "token": "60",
+     "kind": "data",
+     "loc": {
+      "type": "csv_agg",
+      "file": "data/lab/b6d/stage2/diagnostics.csv",
+      "agg": "sum",
+      "col": "n_solves",
+      "where": [
+       [
+        "cap",
+        "==",
+        "1000000"
+       ]
+      ]
+     }
+    },
+    {
+     "token": "2.2",
+     "kind": "data",
+     "loc": {
+      "type": "csv_agg",
+      "file": "data/lab/b6d/stage2/diagnostics.csv",
+      "agg": "min",
+      "col_expr": "iters_min/5000",
+      "where": [
+       [
+        "cap",
+        "==",
+        "1000000"
+       ]
+      ]
+     }
+    },
+    {
+     "token": "8.2",
+     "kind": "data",
+     "loc": {
+      "type": "csv_agg",
+      "file": "data/lab/b6d/stage2/diagnostics.csv",
+      "agg": "max",
+      "col_expr": "iters_max/5000",
+      "where": [
+       [
+        "cap",
+        "==",
+        "1000000"
+       ]
+      ]
+     }
+    },
+    {
+     "token": "0.044",
+     "kind": "data",
+     "loc": {
+      "type": "csv_agg",
+      "file": "data/lab/b6d/stage2/verdict.csv",
+      "agg": "maxabs",
+      "col": "delta_pp",
+      "where": [
+       [
+        "section",
+        "==",
+        "cell"
+       ],
+       [
+        "item",
+        "in",
+        [
+         "X1-1_pct",
+         "X2-1_pct"
+        ]
+       ]
+      ]
+     }
+    },
+    {
+     "token": "0.55",
+     "kind": "data",
+     "loc": {
+      "type": "csv_agg",
+      "file": "data/lab/b6d/stage2/verdict.csv",
+      "agg": "maxabs",
+      "col": "delta_pp",
+      "where": [
+       [
+        "section",
+        "==",
+        "cell"
+       ],
+       [
+        "item",
+        "==",
+        "X3-1_pct"
+       ]
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "entry": "B6D-09",
+   "values": []
+  },
+  {
+   "entry": "B6D-10",
+   "values": [
+    {
+     "token": "0.01",
+     "kind": "quote",
+     "file": "research/track-b/B6d-two-body-solver-control/REPORT_STAGE2.md",
+     "lines": [
+      281,
+      281
+     ]
+    },
+    {
+     "token": "2",
+     "kind": "quote",
+     "file": "research/track-b/B6d-two-body-solver-control/REPORT_STAGE2.md",
+     "lines": [
+      307,
+      307
+     ],
+     "text": "stage 2b"
+    }
+   ]
+  },
+  {
+   "entry": "B6D-11",
+   "values": []
+  },
+  {
+   "entry": "B6D-12",
+   "values": []
+  }
+ ],
+ "assertions": []
+}

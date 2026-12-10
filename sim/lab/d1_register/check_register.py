@@ -118,11 +118,13 @@ STATUSES = {'UNREVIEWED', 'REVIEWED-SAME-PROVIDER', 'REVIEWED-CROSS-PROVIDER',
             'REVIEWED-CROSS-PROVIDER · CONTESTED'}
 # coverage-table row label -> register ID prefix
 FAMILIES = {'B1': 'B1-', 'B2': 'B2-', 'C1a': 'C1A-', 'B6': 'B6-', 'B6c': 'B6C-', 'J1R': 'J1R-',
-            'B4s': 'B4S-'}
+            'B4s': 'B4S-', 'B4k': 'B4K-', 'B6d': 'B6D-'}   # r3: B4K-, B6D- families
 HERE = os.path.dirname(os.path.abspath(__file__))
 VALUE_MAP = os.path.join(HERE, 'value_map.json')
 VALUE_MAP_R2 = os.path.join(HERE, 'value_map_r2.json')        # r2: B4S entries
 MAPPING = os.path.join(HERE, 'review_mapping_r2.json')         # r2: review mapping
+VALUE_MAP_R3 = os.path.join(HERE, 'value_map_r3.json')        # r3: B4K and B6D entries
+MAPPING_R3 = os.path.join(HERE, 'review_mapping_r3.json')     # r3: B4k/B6d artifacts, records, mappings
 BASELINE = os.path.join(HERE, 'r1_status_baseline.json')       # r2: r1 statuses
 RANK = {'UNREVIEWED': 0, 'REVIEWED-SAME-PROVIDER': 1, 'REVIEWED-CROSS-PROVIDER': 2}
 
@@ -172,18 +174,18 @@ def parse_meta(text):
     return meta
 
 
-ID_RE = re.compile(r'\b((?:B1|B2|C1A|B6C|B6|J1R|B4S)-)(\d+)\b')
+ID_RE = re.compile(r'\b((?:B1|B2|C1A|B6C|B6D|B6|J1R|B4S|B4K)-)(\d+)\b')
 
 
 def expand_ids(cell):
     """Entry IDs named in a coverage-table cell; 'X-a … X-b' denotes a range."""
     cell = re.sub(r'`[^`]*`', ' ', cell)
     out = []
-    for m in re.finditer(r'\b((?:B1|B2|C1A|B6C|B6|J1R|B4S)-)(\d+)\s*(?:…|\.\.\.)\s*\1(\d+)\b', cell):
+    for m in re.finditer(r'\b((?:B1|B2|C1A|B6C|B6D|B6|J1R|B4S|B4K)-)(\d+)\s*(?:…|\.\.\.)\s*\1(\d+)\b', cell):
         lo, hi = int(m.group(2)), int(m.group(3))
         width = len(m.group(2))
         out += ['%s%0*d' % (m.group(1), width, k) for k in range(lo, hi + 1)]
-    cell = re.sub(r'\b((?:B1|B2|C1A|B6C|B6|J1R|B4S)-)(\d+)\s*(?:…|\.\.\.)\s*\1(\d+)\b', ' ', cell)
+    cell = re.sub(r'\b((?:B1|B2|C1A|B6C|B6D|B6|J1R|B4S|B4K)-)(\d+)\s*(?:…|\.\.\.)\s*\1(\d+)\b', ' ', cell)
     out += [m.group(1) + m.group(2) for m in ID_RE.finditer(cell)]
     return out
 
@@ -374,6 +376,14 @@ def token_value(tok):
 
 
 # ---------------------------------------------------------------- data access
+def standalone_in(needle, seg):
+    """r3: True if needle occurs in seg not adjacent to a letter, digit, '_' or a decimal point,
+    and not as the tail of a hyphenated identifier such as B6C-07."""
+    pat = (r'(?<![A-Za-z0-9_.])(?<![A-Za-z0-9]-)' if needle[:1].isalnum() else '') + re.escape(needle) + \
+          (r'(?![A-Za-z0-9_])(?!\.\d)' if needle[-1:].isalnum() else '')
+    return re.search(pat, seg) is not None
+
+
 def load_csv(path, span=None):
     text = rd(path)
     if span:  # r2: a CSV block embedded in a text file, lines span[0]..span[1] (1-based, inclusive)
@@ -644,6 +654,11 @@ def check(register_text, vmap, corrupt=None, inject=None, replace=None, retag=No
                     needle = s.get('text', tok).replace('−', '-')
                     if needle not in seg:
                         failures.append('%s: quote %r not found in %s:%d-%d' % (eid, needle, s['file'], lo, hi))
+                    elif s.get('standalone') and not standalone_in(needle, seg):
+                        # r3 (review D1-R3-03): r3 quote specs must match a standalone number,
+                        # not digits inside another token (e.g. '9' inside 'N=599', '07' inside 'B6C-07')
+                        failures.append('%s: quote %r occurs in %s:%d-%d only inside another token'
+                                        % (eid, needle, s['file'], lo, hi))
                     if s['file'] not in source:
                         failures.append('%s: quoted file %s not named in Source cell' % (eid, s['file']))
                     continue
@@ -728,6 +743,7 @@ def check(register_text, vmap, corrupt=None, inject=None, replace=None, retag=No
 # ---------------------------------------------------------------- r2: review-record mapping (R10-R12)
 RULE_RE = re.compile(r'<!-- D1-R2-STATUS-RULE-BEGIN -->\n(.*?)<!-- D1-R2-STATUS-RULE-END -->', re.S)
 MAP_HEADING = '### Per-entry notes, r2: review mapping'
+MAP_HEADING_R3 = '### Per-entry notes, r3: review mapping'   # r3: rows of the B4K/B6D entries
 # r2 revision (finding D1-R2-02): per-entry statement for artifacts without a revision label
 UNLAB_HEADING = '### Per-entry notes, r2: artifacts without a revision label'
 UNLABELLED_SHORT = 'artifact unlabelled'
@@ -764,6 +780,8 @@ def unchanged_checks(fam, a, acc_text, log):
     probs, done = [], []
     for c in a.get('unchanged_checks', []):
         t = c['type']
+        # r3 (review D1-R3-01): optional base_dir for manifests that list directory-local names
+        base = c.get('base_dir', '')
         if t == 'sums_file':
             n = 0
             for line in rd(c['file']).split('\n'):
@@ -771,7 +789,7 @@ def unchanged_checks(fam, a, acc_text, log):
                 if not m:
                     continue
                 n += 1
-                if file_sha(m.group(2)) != m.group(1):
+                if file_sha(os.path.join(base, m.group(2)) if base else m.group(2)) != m.group(1):
                     probs.append('%s: %s differs from %s' % (fam, m.group(2), c['file']))
             if n == 0:
                 probs.append('%s: no hash lines in %s' % (fam, c['file']))
@@ -783,7 +801,7 @@ def unchanged_checks(fam, a, acc_text, log):
                 m = re.match(r'^([0-9a-f]{64})\s+(\S+)$', line.strip())
                 if m:
                     n += 1
-                    if file_sha(m.group(2)) != m.group(1):
+                    if file_sha(os.path.join(base, m.group(2)) if base else m.group(2)) != m.group(1):
                         probs.append('%s: %s differs from %s:%d-%d' % (fam, m.group(2), c['file'], lo, hi))
             if n == 0:
                 probs.append('%s: no hash lines in %s:%d-%d' % (fam, c['file'], lo, hi))
@@ -871,6 +889,9 @@ def artifact_states(mapping, records, cited_override, log):
             st['record'], st['rev'], st['commit'] = acc, r.get('revision'), r.get('commit_sha')
             st['level'] = 'REVIEWED-CROSS-PROVIDER' if r.get('independence') == 'cross-provider' else 'REVIEWED-SAME-PROVIDER'
         st['cited'], st['unlabelled'] = cited, (not lab and fam not in cited_override)
+        if a.get('record_pending'):   # r3: no committed record yet; entries stay at their base status
+            st['unlabelled'] = False
+            why.append('record pending (%s)' % a['record_pending'])
         if why:
             st['reason'] = '; '.join(why)
         else:
@@ -884,7 +905,10 @@ def artifact_states(mapping, records, cited_override, log):
 
 def family_of(eid, mapping):
     for fam, a in mapping['artifacts'].items():
-        if eid.startswith(a['prefix']):
+        if 'ids' in a:   # r3: several artifacts share one prefix; membership is explicit
+            if eid in a['ids']:
+                return fam
+        elif eid.startswith(a['prefix']):
             return fam
     return None
 
@@ -912,20 +936,23 @@ def derive(eid, base, st, e):
 
 
 def map_table_rows(text):
-    """r2 mapping table rows {ID: cells} after MAP_HEADING, up to the next heading."""
-    i = text.find(MAP_HEADING)
+    """r2 mapping table rows {ID: cells} after MAP_HEADING (and, r3, MAP_HEADING_R3), up to the next heading."""
     rows = {}
-    if i < 0:
-        return None
-    for line in text[i + len(MAP_HEADING):].split('\n'):
-        if line.startswith('#'):
-            break
-        if not line.startswith('| '):
+    found = False
+    for head in (MAP_HEADING, MAP_HEADING_R3):
+        i = text.find(head)
+        if i < 0:
             continue
-        cells = [c.strip() for c in split_row(line)]
-        if len(cells) == 5 and re.match(r'^[A-Z0-9]+-\d+$', cells[0]):
-            rows.setdefault(cells[0], []).append(cells)
-    return rows
+        found = True
+        for line in text[i + len(head):].split('\n'):
+            if line.startswith('#'):
+                break
+            if not line.startswith('| '):
+                continue
+            cells = [c.strip() for c in split_row(line)]
+            if len(cells) == 5 and re.match(r'^[A-Z0-9]+-\d+$', cells[0]):
+                rows.setdefault(cells[0], []).append(cells)
+    return rows if found else None
 
 
 def unlabelled_rows(text):
@@ -1165,7 +1192,26 @@ def main():
         mapping = json.load(fh)
     with open(BASELINE, encoding='utf-8') as fh:
         baseline = json.load(fh)
-    pre = []
+    # r3: B4K/B6D value-map specs and review mapping are added; nothing of r1/r2 is replaced or relaxed
+    with open(VALUE_MAP_R3, encoding='utf-8') as fh:
+        vmap3 = json.load(fh)
+    for e in vmap3['entries']:  # r3 (review D1-R3-03): every r3 quote spec is a standalone match
+        for sp in e['values']:
+            if sp['kind'] == 'quote':
+                sp['standalone'] = True
+    vmap['entries'] += vmap3['entries']
+    vmap['assertions'] += vmap3['assertions']
+    with open(MAPPING_R3, encoding='utf-8') as fh:
+        mapping3 = json.load(fh)
+    pre0 = []
+    if mapping3['status_rule_sha256'] != mapping['status_rule_sha256']:
+        pre0.append('review_mapping_r3.json records a different status-rule hash than review_mapping_r2.json')
+    for k in ('artifacts', 'other_records', 'entries'):
+        for key in mapping3[k]:
+            if key in mapping[k]:
+                pre0.append('review_mapping_r3.json redefines %s %s of review_mapping_r2.json' % (k, key))
+        mapping[k].update(mapping3[k])
+    pre = list(pre0)
     if args.promote:
         pe, ps = args.promote
         lines = reg_text.split('\n')

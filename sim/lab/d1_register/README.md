@@ -131,3 +131,36 @@ Repository checks run for r2 on 2026-12-07. Summary lines only; full outputs sta
 - `make replay-check`: exit 0; `REPLAY REGRESSION CHECKS: 82 passed, 0 failed`. Its `--self-test-fail` sub-step exits 1 on single-field corruption, as required.
 
 Re-run for the r2 revision on 2026-12-07, with the same summary lines: `make verify` exit 0, `SUMMARY: 30 passed, 0 failed`; `make replay-check` exit 0, `REPLAY REGRESSION CHECKS: 82 passed, 0 failed`, `BOUNDARY SELF-TEST SUMMARY: 11/11 discriminating controls passed`, `--self-test-fail` exits 1 as required; `make stage0-verify` exit 0, `VERIFIED OK` at both optimization levels and both corruption self-tests `NEGATIVE CONTROL PASS`. The compiled binaries were removed afterwards.
+
+## r3 (D1 r3, 2026-12-10): B4K and B6D entries
+
+- New inputs:
+  - `value_map_r3.json`: specs for B4K-01 … B4K-21 and B6D-01 … B6D-12. Its data and bound specs read `data/lab/b4k/audit/dual_tolerance.csv`, `data/lab/b4k/step3b/results.csv` and `data/lab/b6d/stage2/verdict.csv`. Every other number is a verbatim quote spec on the cited report line.
+  - `review_mapping_r3.json`: seven B4k/B6d artifacts with explicit `ids`, two other records and twelve full mappings.
+- Checker extension. Nothing is relaxed. The checker now:
+  - loads both files;
+  - fails if the r3 mapping records a different status-rule hash, or redefines any r2 artifact, record or entry;
+  - recognises the B4K- and B6D- families in the coverage table;
+  - uses `ids` in `family_of`;
+  - treats an artifact marked `record_pending` as having no valid record, so its entries keep their base status;
+  - reads "Per-entry notes, r3: review mapping" alongside the r2 table.
+- Pass: `python3 -I sim/lab/d1_register/check_register.py --log data/lab/d1_register/check_pass_r3.log` exits 0.
+- New negative controls. Each exits 1, and the logs are in `data/lab/d1_register/`:
+  - `--brief --corrupt B4K-13:4.270e-8` → `check_r3_negcontrol_b4k_corrupt.log`. Corrupts a B4K data number; caught by R3.
+  - `--brief --replace B6D-04 'against 1.9%' 'against 1.8%'` → `check_r3_negcontrol_b6d_bound.log`. Tightens a bound below its data value 1.8918; caught by R3.
+  - `--brief --corrupt B6D-04:0.008` → `check_r3_negcontrol_b6d_margin.log`. Corrupts a B6D bound margin; caught by R3.
+  - `--brief --promote B6D-05 REVIEWED-CROSS-PROVIDER` → `check_r3_negcontrol_pending.log`. A promotion without a committed record; caught by R11.
+  - `--brief --promote B6D-01 REVIEWED-CROSS-PROVIDER` → `check_r3_negcontrol_sameprov.log`. A cross-provider status on a same-provider record; caught by R11.
+- Before r3 the unmodified checker exited 1 on this snapshot. Six review-record tasks (t1207-*, t1208-*) were not accounted for in `review_mapping_r2.json`. r3 accounts for them in `review_mapping_r3.json`. The r2 logs were not regenerated.
+- `make verify` (r3, 2026-12-10): exit 0, `SUMMARY: 30 passed, 0 failed`. The binary was removed afterwards. `make replay-check` and `make stage0-verify` were not run in this invocation, because r3 changes no file they read.
+
+### r3 revision (2026-12-10, after the cross-provider review of r3)
+
+Only checks were added; nothing is relaxed:
+- **D1-R3-01.** `sums_file` and `sha_block` unchanged-checks accept an optional `base_dir`, for manifests that list directory-local file names. `review_mapping_r3.json` now runs rule (h) for B4k-s1, B4k-s2, B4k-s3a and B6d-s1. The artifact lines of the pass log say "unchanged since review: verified (…)".
+- **D1-R3-03.** Every quote spec loaded from `value_map_r3.json` is marked `standalone`. The quoted text must then occur on the cited lines with no adjacent letter, digit, `_` or decimal point, and not as the tail of a hyphenated identifier, so that `9` inside `N=599` and `07` inside `B6C-07` no longer match. r1 and r2 quote specs keep their original semantics. CSV-backed r3 outputs are now `data` specs; there are 71 data, 3 upper and 97 quote specs.
+- Pass: `python3 -I sim/lab/d1_register/check_register.py --log data/lab/d1_register/check_pass_r3.log` exits 0 with 229 entries, 647 numeric tokens, 332 data checks, 12 bound checks and 237 quote checks. The five r3 control logs above were regenerated and still exit 1.
+- New controls (exit 1):
+  - `--brief --replace B4K-06 'at 4 of' 'at 9 of'` → `check_r3rev_negcontrol_count.log`. This is the reviewer's counterexample, which exited 0 before the revision. It is now caught by the data spec on step-3 `results.csv`.
+  - `--brief --corrupt B6D-05:2.0065` → `check_r3rev_negcontrol_f1.log`. Corrupts the converged F1 value; caught against stage-2 `verdict.csv`.
+- `make verify` was run on a copy of `Makefile` and `sim/verify_regressions.cpp` in `$LAB_SCRATCH`: `SUMMARY: 30 passed, 0 failed`. `SHA256SUMS.txt` in `data/lab/d1_register/` was regenerated and now includes the r3 files.

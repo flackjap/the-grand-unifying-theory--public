@@ -1,0 +1,2 @@
+setting,omega,h,r_max,N,n_K0fl,kind,pred_mag,lam_lo,lam_hi,n_neg_lo,n_neg_hi,signdetQ_lo,signdetQ_hi,certified,dgeev_mag,dgeev_type,dgeev_inside_certified_interval,seconds_lo,seconds_hi,decision,statement
+B,0.474,0.1,60.0,599,1,real,6.187740e-08,6.126356e-08,6.251503e-08,600,599,-1,1,True,1.223930e-07,IMAG,no,494.7,487.8,GO,"unique positive real eigenvalue in [6.126356e-08, 6.251503e-08]; dgeev(A) |lambda| = 1.223930e-07 is OUTSIDE (dgeev magnitude off by factor 1.978)"

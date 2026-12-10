@@ -1,0 +1,97 @@
+B6d stage 2b: two-centre (tc) vs origin-centred (or, stage 2a) exterior condition for sigma
+Certification: gate=PASS control=PASS
+
+Per cell, converged values, (X-1) in %:  or -> tc   [Delta = |tc-or| pp]
+  G_ref  R0=24 conv_tc=1 iters_max= 17493 | X1-1: +0.7023 -> +0.4194 [0.2829] | X2-1: +0.7550 -> +0.4517 [0.3033] | X3-1: +1.5175 -> +1.9015 [0.3841]
+  G_ref  R0=30 conv_tc=1 iters_max= 16553 | X1-1: +0.3009 -> -0.3217 [0.6226] | X2-1: +0.3372 -> -0.3562 [0.6934] | X3-1: -0.7887 -> +0.1238 [0.9125]
+  G_ref  R0=36 conv_tc=1 iters_max= 16420 | X1-1: +0.9302 -> -0.2281 [1.1583] | X2-1: +1.0866 -> -0.2638 [1.3504] | X3-1: -1.8365 -> +0.0072 [1.8438]
+  G_h32  R0=24 conv_tc=1 iters_max= 11654 | X1-1: +0.6968 -> +0.4132 [0.2836] | X2-1: +0.7536 -> +0.4495 [0.3041] | X3-1: +1.4858 -> +1.8707 [0.3848]
+  G_h32  R0=30 conv_tc=1 iters_max= 11176 | X1-1: +0.2976 -> -0.3264 [0.6240] | X2-1: +0.3382 -> -0.3570 [0.6952] | X3-1: -0.8384 -> +0.0760 [0.9144]
+  G_h32  R0=36 conv_tc=1 iters_max= 11105 | X1-1: +0.9280 -> -0.2328 [1.1608] | X2-1: +1.0892 -> -0.2646 [1.3537] | X3-1: -1.8918 -> -0.0441 [1.8478]
+  G_h16  R0=24 conv_tc=1 iters_max= 36423 | X1-1: +0.7101 -> +0.4281 [0.2820] | X2-1: +0.7603 -> +0.4580 [0.3023] | X3-1: +1.5433 -> +1.9263 [0.3830]
+  G_h16  R0=30 conv_tc=1 iters_max= 33301 | X1-1: +0.3066 -> -0.3141 [0.6208] | X2-1: +0.3405 -> -0.3507 [0.6912] | X3-1: -0.7458 -> +0.1641 [0.9099]
+  G_h16  R0=36 conv_tc=1 iters_max= 32871 | X1-1: +0.9346 -> -0.2205 [1.1552] | X2-1: +1.0882 -> -0.2580 [1.3461] | X3-1: -1.7879 -> +0.0504 [1.8384]
+  G_r80  R0=24 conv_tc=1 iters_max= 22145 | X1-1: +0.5660 -> +0.4340 [0.1320] | X2-1: +0.5962 -> +0.4581 [0.1380] | X3-1: +1.7058 -> +1.8808 [0.1751]
+  G_r80  R0=30 conv_tc=1 iters_max= 20779 | X1-1: -0.0123 -> -0.3094 [0.2972] | X2-1: -0.0088 -> -0.3274 [0.3186] | X3-1: -0.3197 -> +0.1041 [0.4238]
+  G_r80  R0=36 conv_tc=1 iters_max= 20667 | X1-1: +0.3513 -> -0.2157 [0.5670] | X2-1: +0.3925 -> -0.2337 [0.6263] | X3-1: -0.8928 -> -0.0156 [0.8773]
+  G_r52  R0=24 conv_tc=1 iters_max= 14148 | X1-1: +0.9868 -> +0.4007 [0.5862] | X2-1: +1.0944 -> +0.4436 [0.6509] | X3-1: +1.0833 -> +1.9312 [0.8479]
+  G_r52  R0=30 conv_tc=1 iters_max= 13466 | X1-1: +0.9139 -> -0.3355 [1.2495] | X2-1: +1.0725 -> -0.3957 [1.4682] | X3-1: -1.8318 -> +0.1522 [1.9839]
+  G_r52  R0=36 conv_tc=1 iters_max= 13323 | X1-1: +2.0065 -> -0.2402 [2.2467] | X2-1: +2.5198 -> -0.3033 [2.8231] | X3-1: -3.8895 -> +0.0395 [3.9290]
+  G_z60  R0=24 conv_tc=1 iters_max= 14827 | X1-1: +0.7293 -> +0.4214 [0.3079] | X2-1: +0.7829 -> +0.4528 [0.3301] | X3-1: +1.4397 -> +1.8981 [0.4583]
+  G_z60  R0=30 conv_tc=1 iters_max= 14139 | X1-1: +0.3567 -> -0.3174 [0.6741] | X2-1: +0.3982 -> -0.3526 [0.7508] | X3-1: -1.0120 -> +0.1145 [1.1265]
+  G_z60  R0=36 conv_tc=1 iters_max= 14127 | X1-1: +1.0277 -> -0.2216 [1.2494] | X2-1: +1.1992 -> -0.2574 [1.4565] | X3-1: -2.3903 -> -0.0102 [2.3801]
+
+Q1  B6C-12 bounds under the two-centre condition (binding grids)
+  X1 bound 1.0%: BOUND-HOLDS | max 0.4340% at G_r80 R0=24 | margin 0.5660 pp | cells {'HOLDS': 12}
+  X2 bound 1.1%: BOUND-HOLDS | max 0.4581% at G_r80 R0=24 | margin 0.6419 pp | cells {'HOLDS': 12}
+  X3 bound 1.9%: BOUND-FAILS | max 1.9263% at G_h16 R0=24 | margin -0.0263 pp | cells {'EXCEEDED': 2, 'HOLDS': 10}
+
+Q3  boundary sensitivity per binding cell: Delta_k = 100|X_k^tc - X_k^or| vs stage-2a margin m_k
+    X1 G_ref  R0=24 Delta=0.2829 pp  m=0.0654  SENSITIVE  | per-cell margin 0.2977 pp, Delta/that=0.95
+    X1 G_ref  R0=30 Delta=0.6226 pp  m=0.0654  SENSITIVE  | per-cell margin 0.6991 pp, Delta/that=0.89
+    X1 G_ref  R0=36 Delta=1.1583 pp  m=0.0654  SENSITIVE  | per-cell margin 0.0698 pp, Delta/that=16.59
+    X1 G_h32  R0=24 Delta=0.2836 pp  m=0.0654  SENSITIVE  | per-cell margin 0.3032 pp, Delta/that=0.94
+    X1 G_h32  R0=30 Delta=0.6240 pp  m=0.0654  SENSITIVE  | per-cell margin 0.7024 pp, Delta/that=0.89
+    X1 G_h32  R0=36 Delta=1.1608 pp  m=0.0654  SENSITIVE  | per-cell margin 0.0720 pp, Delta/that=16.12
+    X1 G_h16  R0=24 Delta=0.2820 pp  m=0.0654  SENSITIVE  | per-cell margin 0.2899 pp, Delta/that=0.97
+    X1 G_h16  R0=30 Delta=0.6208 pp  m=0.0654  SENSITIVE  | per-cell margin 0.6934 pp, Delta/that=0.90
+    X1 G_h16  R0=36 Delta=1.1552 pp  m=0.0654  SENSITIVE  | per-cell margin 0.0654 pp, Delta/that=17.67
+    X1 G_r80  R0=24 Delta=0.1320 pp  m=0.0654  SENSITIVE  | per-cell margin 0.4340 pp, Delta/that=0.30
+    X1 G_r80  R0=30 Delta=0.2972 pp  m=0.0654  SENSITIVE  | per-cell margin 0.9877 pp, Delta/that=0.30
+    X1 G_r80  R0=36 Delta=0.5670 pp  m=0.0654  SENSITIVE  | per-cell margin 0.6487 pp, Delta/that=0.87
+  X1: BOUNDARY-SENSITIVE | max Delta 1.1608 pp at ('G_h32', 36) | m=0.0654 pp | 12 of 12 cells SENSITIVE
+    X2 G_ref  R0=24 Delta=0.3033 pp  m=0.0108  SENSITIVE  | per-cell margin 0.3450 pp, Delta/that=0.88
+    X2 G_ref  R0=30 Delta=0.6934 pp  m=0.0108  SENSITIVE  | per-cell margin 0.7628 pp, Delta/that=0.91
+    X2 G_ref  R0=36 Delta=1.3504 pp  m=0.0108  SENSITIVE  | per-cell margin 0.0134 pp, Delta/that=100.85
+    X2 G_h32  R0=24 Delta=0.3041 pp  m=0.0108  SENSITIVE  | per-cell margin 0.3464 pp, Delta/that=0.88
+    X2 G_h32  R0=30 Delta=0.6952 pp  m=0.0108  SENSITIVE  | per-cell margin 0.7618 pp, Delta/that=0.91
+    X2 G_h32  R0=36 Delta=1.3537 pp  m=0.0108  SENSITIVE  | per-cell margin 0.0108 pp, Delta/that=125.19
+    X2 G_h16  R0=24 Delta=0.3023 pp  m=0.0108  SENSITIVE  | per-cell margin 0.3397 pp, Delta/that=0.89
+    X2 G_h16  R0=30 Delta=0.6912 pp  m=0.0108  SENSITIVE  | per-cell margin 0.7595 pp, Delta/that=0.91
+    X2 G_h16  R0=36 Delta=1.3461 pp  m=0.0108  SENSITIVE  | per-cell margin 0.0118 pp, Delta/that=113.63
+    X2 G_r80  R0=24 Delta=0.1380 pp  m=0.0108  SENSITIVE  | per-cell margin 0.5038 pp, Delta/that=0.27
+    X2 G_r80  R0=30 Delta=0.3186 pp  m=0.0108  SENSITIVE  | per-cell margin 1.0912 pp, Delta/that=0.29
+    X2 G_r80  R0=36 Delta=0.6263 pp  m=0.0108  SENSITIVE  | per-cell margin 0.7075 pp, Delta/that=0.89
+  X2: BOUNDARY-SENSITIVE | max Delta 1.3537 pp at ('G_h32', 36) | m=0.0108 pp | 12 of 12 cells SENSITIVE
+    X3 G_ref  R0=24 Delta=0.3841 pp  m=0.0082  SENSITIVE  | per-cell margin 0.3825 pp, Delta/that=1.00
+    X3 G_ref  R0=30 Delta=0.9125 pp  m=0.0082  SENSITIVE  | per-cell margin 1.1113 pp, Delta/that=0.82
+    X3 G_ref  R0=36 Delta=1.8438 pp  m=0.0082  SENSITIVE  | per-cell margin 0.0635 pp, Delta/that=29.05
+    X3 G_h32  R0=24 Delta=0.3848 pp  m=0.0082  SENSITIVE  | per-cell margin 0.4142 pp, Delta/that=0.93
+    X3 G_h32  R0=30 Delta=0.9144 pp  m=0.0082  SENSITIVE  | per-cell margin 1.0616 pp, Delta/that=0.86
+    X3 G_h32  R0=36 Delta=1.8478 pp  m=0.0082  SENSITIVE  | per-cell margin 0.0082 pp, Delta/that=226.18
+    X3 G_h16  R0=24 Delta=0.3830 pp  m=0.0082  SENSITIVE  | per-cell margin 0.3567 pp, Delta/that=1.07
+    X3 G_h16  R0=30 Delta=0.9099 pp  m=0.0082  SENSITIVE  | per-cell margin 1.1542 pp, Delta/that=0.79
+    X3 G_h16  R0=36 Delta=1.8384 pp  m=0.0082  SENSITIVE  | per-cell margin 0.1121 pp, Delta/that=16.41
+    X3 G_r80  R0=24 Delta=0.1751 pp  m=0.0082  SENSITIVE  | per-cell margin 0.1942 pp, Delta/that=0.90
+    X3 G_r80  R0=30 Delta=0.4238 pp  m=0.0082  SENSITIVE  | per-cell margin 1.5803 pp, Delta/that=0.27
+    X3 G_r80  R0=36 Delta=0.8773 pp  m=0.0082  SENSITIVE  | per-cell margin 1.0072 pp, Delta/that=0.87
+  X3: BOUNDARY-SENSITIVE | max Delta 1.8478 pp at ('G_h32', 36) | m=0.0082 pp | 12 of 12 cells SENSITIVE
+
+Q2  box drift: S_rho = span of 100X over {G_r52,G_ref,G_r80}; S_z = 100|X(G_ref)-X(G_z60)| (pp)
+  X1 rho R0=24  S_or=0.4208  S_tc=0.0333  ratio=0.079  REDUCED  (descriptive, not in verdict)
+  X1 rho R0=30  S_or=0.9262  S_tc=0.0261  ratio=0.028  REDUCED  (descriptive, not in verdict)
+  X1 rho R0=36  S_or=1.6552  S_tc=0.0245  ratio=0.015  REDUCED  (descriptive, not in verdict)
+  X1 z   R0=24  S_or=0.0270  S_tc=0.0021  ratio=0.076  REDUCED  (descriptive, not in verdict)
+  X1 z   R0=30  S_or=0.0558  S_tc=0.0043  ratio=0.077  REDUCED  (descriptive, not in verdict)
+  X1 z   R0=36  S_or=0.0975  S_tc=0.0065  ratio=0.066  REDUCED  (descriptive, not in verdict)
+  X2 rho R0=24  S_or=0.4983  S_tc=0.0145  ratio=0.029  REDUCED
+  X2 rho R0=30  S_or=1.0813  S_tc=0.0683  ratio=0.063  REDUCED
+  X2 rho R0=36  S_or=2.1273  S_tc=0.0696  ratio=0.033  REDUCED
+  X2 z   R0=24  S_or=0.0279  S_tc=0.0011  ratio=0.040  REDUCED
+  X2 z   R0=30  S_or=0.0610  S_tc=0.0036  ratio=0.060  REDUCED
+  X2 z   R0=36  S_or=0.1125  S_tc=0.0064  ratio=0.057  REDUCED
+  X3 rho R0=24  S_or=0.6224  S_tc=0.0504  ratio=0.081  REDUCED
+  X3 rho R0=30  S_or=1.5120  S_tc=0.0481  ratio=0.032  REDUCED
+  X3 rho R0=36  S_or=2.9966  S_tc=0.0550  ratio=0.018  REDUCED
+  X3 z   R0=24  S_or=0.0777  S_tc=0.0035  ratio=0.044  REDUCED
+  X3 z   R0=30  S_or=0.2233  S_tc=0.0093  ratio=0.042  REDUCED
+  X3 z   R0=36  S_or=0.5538  S_tc=0.0174  ratio=0.032  REDUCED
+  Q2 verdict: B3 SUPPORTED (determined 12 of 12: REDUCED 12, UNCHANGED 0, INCREASED 0)
+
+Per-grid shift X^tc - X^or (pp), descriptive
+  G_ref  R0=24:[-0.2829,-0.3033,+0.3841] R0=30:[-0.6226,-0.6934,+0.9125] R0=36:[-1.1583,-1.3504,+1.8438]
+  G_h32  R0=24:[-0.2836,-0.3041,+0.3848] R0=30:[-0.6240,-0.6952,+0.9144] R0=36:[-1.1608,-1.3537,+1.8478]
+  G_h16  R0=24:[-0.2820,-0.3023,+0.3830] R0=30:[-0.6208,-0.6912,+0.9099] R0=36:[-1.1552,-1.3461,+1.8384]
+  G_r80  R0=24:[-0.1320,-0.1380,+0.1751] R0=30:[-0.2972,-0.3186,+0.4238] R0=36:[-0.5670,-0.6263,+0.8773]
+  G_r52  R0=24:[-0.5862,-0.6509,+0.8479] R0=30:[-1.2495,-1.4682,+1.9839] R0=36:[-2.2467,-2.8231,+3.9290]
+  G_z60  R0=24:[-0.3079,-0.3301,+0.4583] R0=30:[-0.6741,-0.7508,+1.1265] R0=36:[-1.2494,-1.4565,+2.3801]

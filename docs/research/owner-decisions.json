@@ -114,5 +114,31 @@
       "by": "owner",
       "at": "2026-12-08T21:38:00"
     }
+  },
+  "OD-005": {
+    "question": "For publication wording, may the B4k INDEX-ZERO-PROVEN verdicts that depend on the prospectively fixed minK tolerance (half a printed unit plus 1e-8) be reported as proven, provided the step-1 rule (1e-8) result is shown beside them?",
+    "significance": "9 of the 12 INDEX-ZERO-PROVEN l=0 verdicts pass only under the prospectively fixed tolerance (5 of 7 in step 2, 4 of 5 in step 3a). Under the step-1 rule they would be UNCERTIFIED. This decides whether the drafts may say 'twelve' or must say 'three, plus nine under the prospective print-aware rule'.",
+    "options": [
+      "A: Accept the prospective rule for publication, with both readings disclosed per setting and no verdict relabelled.",
+      "B: Publish only the 3 settings that pass the step-1 rule as proven, and list the other 9 separately as passing the prospective rule.",
+      "C: Require a separately preregistered redo with stored full-precision references before any of the 9 are cited."
+    ],
+    "recommended": "A",
+    "reasoning": "The prospective rule was fixed in the step-2 and step-3 preregistrations before any computation. Every Δ (1.0–4.3e-8) is below the stored field's print half-unit, so the 1e-8 rule tests rounding of the archive rather than the matrix. The exact certification is about the target matrix in either case. Disclosing both readings keeps the result auditable without retroactive relabelling.",
+    "blocks": [
+      "Final wording of the B4k results in technical-report §3.6 and in the popular article"
+    ],
+    "continues": [
+      "B4k→B4s audit revision (it tabulates both readings either way)",
+      "B4k step 3b",
+      "B6d stage 2",
+      "C1 novelty matrix",
+      "D2/D3 drafting with placeholders"
+    ],
+    "id": "OD-005",
+    "status": "OPEN",
+    "needs_policy_change": false,
+    "opened": "2026-12-10",
+    "resolution": null
   }
 }

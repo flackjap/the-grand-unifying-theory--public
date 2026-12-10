@@ -1,0 +1,3 @@
+d93ead28a92adef65b212bc5b95b5eb5111463d43252ebc52bf36d45b97b5035  research/track-b/B6d-two-body-solver-control/PREREG_STAGE2B.md
+frozen_utc 2026-12-10T12:49:53Z (before any solver build or run in this invocation)
+source_sha256 2f876b865049b993cee92ae9d850b0e8b1166885ff6dd5d979a71a28b558b4a4  sim/lab/b6d/e7_two_body_b6d.cpp

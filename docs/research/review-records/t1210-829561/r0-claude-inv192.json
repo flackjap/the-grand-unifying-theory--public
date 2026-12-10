@@ -1,0 +1,200 @@
+{
+  "schema": "gutlab-review-record/1",
+  "task_id": "t1210-829561",
+  "task_title": "B6d stage 2b (size-bounded): two-centre exterior boundary condition for σ. Do the B6C-12 bounds and the box drift (B6c OQ2/OQ4) survive replacing the origin-centred Robin condition?",
+  "track": "B",
+  "task_author_provider": "claude",
+  "reviewer_provider": "claude",
+  "reviewer_model": "claude-opus-5-5",
+  "reviewer_session": "c4e42ec2-28ff-49f7-b02b-a707a4bda121",
+  "invocation_id": 192,
+  "reviewed_at": "2026-12-10T14:06:49+01:00",
+  "independence": "same-provider",
+  "revision": 0,
+  "reviewed_patch_sha256": "0da55c77597d885e30d6c718026649e35ebfc6d5eaf5206a38ab11037f5ed346",
+  "integrated_revision": true,
+  "commit_sha": "9a2072c260511ea18e0975ba83af54409814bda0",
+  "pr": "https://github.com/flackjap/the-grand-unifying-theory/pull/69",
+  "verdict": "accept",
+  "review": {
+    "verdict": "accept",
+    "summary": "I reproduced the stage-2b result bit for bit. I rebuilt the solver copy and re-ran the gate, the control, the pilot, all six grid ladders, collect and analyze, with outputs going to the scratch area. All 120 ladder rows match the committed ladder.csv in every field except wall_s and phase. 60/60 solves converged after 10,892–36,423 iterations. verdict.csv and drift.csv match byte for byte once CR characters are ignored, and summary.txt matches byte for byte. The gate (10/10 identical) and the control (p_tc=2.006, p_or=1.026, ratio 23.852) reproduce exactly.\n\nI checked the derivation of κ_tc = −∂_nΦ/Φ = Σ w_X κ_X on all three faces against the code, including the signs for the bottom and top faces. Its exactness for any common C, the reduction for z_A=z_B (also confirmed bit for bit by gate GB), the multipole estimate (−7.9% leading order, −7.36% exact on the G_ref lateral midplane at R=36) and the O(h²)/O(h) residual orders are all correct.\n\nI ran two independent controls:\n- A Python re-implementation that takes κ from numerical derivatives of ln Φ reproduces the control numbers exactly. With unequal charges (1.2C/0.8C) the two-centre residual degrades to O(h) (p=1.07). This confirms the exactness premise C_A=C_B and shows that the control discriminates.\n- Re-solving the R0=24 cells of G_ref and G_h16 at tol 1e-13 instead of 1e-11 changes X3 by ≤1.4e-6 pp. That is far below the 0.0015 pp G_ref excess, so the BOUND-FAILS verdict for X3 does not depend on the stopping tolerance.\n\nThe patch touches only scope_paths. The original source and the stage-2a data are unchanged, and the stage-2a SHA256SUMS still verify. No threshold was altered relative to the preregistration. make verify, make replay-check and make stage0-verify pass in a scratch copy.\n\nRemaining issues are minor:\n- SHA256SUMS.txt was computed over CRLF bytes, but the delivered CSVs are LF-only, so 7/9 data hashes fail on the patched tree.\n- Two causal statements are labelled DERIVATION but are interpretations of numerical observations.\n- posthoc.py ignores B6D2B_OUT, contrary to the README.\n- The Q3 headline should also give the per-cell-margin count (11/36).",
+    "findings": [
+      {
+        "id": "F1",
+        "severity": "minor",
+        "target": "data/lab/b6d/stage2b/SHA256SUMS.txt; sim/lab/b6d/stage2b/run_stage2b.py (csv writers)",
+        "finding": "In the delivered tree, the integrity manifest fails for 7 of 9 data files (gate, control, pilot, ladder, verdict, drift, timing). The driver writes CSVs with Python's default '\\r\\n' line terminator, and the hashes were computed over those CRLF bytes. The CSVs in the patch are LF-only. The author's claim '9/9 data hashes OK' therefore does not hold for the artifact as delivered. Stage-2a CSVs are LF and their manifest verifies.",
+        "evidence": "`cd data/lab/b6d/stage2b && shasum -a 256 -c SHA256SUMS.txt` gives FAILED for the 7 CSVs, OK for summary.txt, posthoc.txt and the 5 source/prereg lines. Converting each committed CSV to CRLF (`perl -pe 's/\\n/\\r\\n/'`) reproduces every listed hash exactly. `grep -c $'\\r' .lab/PATCH.diff` = 0. My scratch re-run outputs differ from the committed files only by CR.",
+        "confidence": "high",
+        "requested_action": "Write the CSVs with lineterminator='\\n', as in stage 2a, or normalise them before hashing. Regenerate SHA256SUMS.txt and confirm `shasum -c` passes on the tree that will be committed. Do not change the data content."
+      },
+      {
+        "id": "F2",
+        "severity": "minor",
+        "target": "REPORT_STAGE2B.md §8.4 last bullet and §2 'Size of the difference' last sentence; AUTHOR_RESULT claim 8",
+        "finding": "Claim-category misuse. 'On these grids the origin-centred condition is the dominant source of the stage-2a box drift' is labelled [DER] / DERIVATION. So is 'This is why the origin condition produces a box drift that grows with R0 and shrinks with L_rho'. Both are causal interpretations. They rest on a numerical observation (12/12 REDUCED) plus a plausibility argument, not a deduction from stated premises. §8.3 already labels the corresponding (R/L)² match as [HYP], so the report is internally inconsistent here.",
+        "evidence": "REPORT_STAGE2B.md lines 63 and 197; AUTHOR_RESULT claims[7].kind = DERIVATION, confidence medium.",
+        "confidence": "high",
+        "requested_action": "Relabel both as HYPOTHESIS supported by the Q2 NUMERICAL_OBSERVATION, or rephrase them as the observation itself (for example 'replacing the origin-centred condition reduces the drift spans by factors 12–56'). Keep the DERIVATION label for the coefficient-difference estimate only."
+      },
+      {
+        "id": "F3",
+        "severity": "minor",
+        "target": "sim/lab/b6d/stage2b/posthoc.py; sim/lab/b6d/stage2b/README.md",
+        "finding": "posthoc.py hard-codes its output to data/lab/b6d/stage2b/posthoc.txt and ignores B6D2B_OUT. The README says that setting B6D2B_OUT lets a re-run avoid touching the committed data. A reviewer reproduction therefore overwrites a committed evidence file. In my run it was rewritten byte-identically.",
+        "evidence": "posthoc.py last lines: open(\"data/lab/b6d/stage2b/posthoc.txt\", \"w\"). After my run with B6D2B_OUT set to scratch, posthoc.txt had a new mtime, but its SHA-256 9550fd87… still matched the manifest.",
+        "confidence": "high",
+        "requested_action": "Make posthoc.py honour B6D2B_OUT (or a --out argument), or correct the README."
+      },
+      {
+        "id": "F4",
+        "severity": "suggestion",
+        "target": "REPORT_STAGE2B.md §0 headline Q3 row, §10 register proposal for B6C-12",
+        "finding": "The preregistered Q3 rule compares each cell's Δ with the global minimum stage-2a margin m_k, and 36/36 cells exceed it. Against each cell's own stage-2a margin (B_k − v_k^or), Δ is larger in only 11 of 36 cell × quantity pairs. These are mostly at R0=36, where the shift moves the value away from the bound because of a sign change. Readers of the headline could infer that every cell was close to flipping.",
+        "evidence": "summary.txt Q3 'Delta/that' column: values >1 for X1 at G_ref/G_h32/G_h16 R0=36; for X2 at the same three cells; for X3 at G_ref 24 (Δ 0.3841 vs 0.3825), G_ref 36, G_h32 36, G_h16 24 and G_h16 36.",
+        "confidence": "high",
+        "requested_action": "Add the per-cell count (11/36) and its location next to the preregistered verdict, in the headline and in the proposed B6C-12 text. Do not change the verdict."
+      },
+      {
+        "id": "F5",
+        "severity": "suggestion",
+        "target": "REPORT_STAGE2B.md §8.2 and §9 OQ on algebraic error",
+        "finding": "The open question of whether the 0.0015 pp G_ref excess survives a tighter tolerance can be partly closed. Re-solving the R0=24 cells at max-update < 1e-13 changes X3 by at most 1.4e-6 pp on G_ref and G_h16. This is evidence that the result does not depend on the stopping tolerance, but it is not a rigorous bound on the algebraic error.",
+        "evidence": "Reviewer run: `e7bc2 one G_ref 64 80 0.25 {single0 0|two 23|two 24|two 25} 1000000 1e-13 1000000 bc=two`, and the same for G_h16 (h=0.16). All converged after 25,702–58,386 iterations. X3−1: G_ref 1.90151% → 1.90151% (Δ −2.3e-7 pp), G_h16 1.92630% → 1.92630% (Δ −1.4e-6 pp). Raw logs are in data/lab/scratch/rev/tight.",
+        "confidence": "high",
+        "requested_action": "Optionally add this as a post-hoc [NUM] control with its own committed CSV and command, keeping B6D-11 (a rigorous algebraic-error bound) open."
+      },
+      {
+        "id": "F6",
+        "severity": "suggestion",
+        "target": "PREREG_STAGE2B.sha256.txt / REPORT_STAGE2B.md §7",
+        "finding": "The prereg-before-solve ordering is self-attested. The workspace is not a git repository, so the frozen_utc timestamp and the timing.csv start times are written by the author or the driver. They are internally consistent (hash at 12:49:53Z, first solver process at 12:52:43Z, first bc=two at 12:52:48Z) but cannot be independently verified.",
+        "evidence": "PREREG_STAGE2B.sha256.txt frozen_utc line; timing.csv first rows 'gate,…,2026-12-10T12:52:43Z'.",
+        "confidence": "medium",
+        "requested_action": "When integrating, commit the preregistration (with its hash file) in a commit that precedes the data commit, so the ordering is recorded by git."
+      }
+    ],
+    "reproduced": [
+      {
+        "cmd": "python3 -I sim/lab/b6d/stage2b/run_stage2b.py build (B6D2B_OUT=$LAB_SCRATCH/rev/out)",
+        "matched": true,
+        "notes": "Build exit 0. Copy SHA 6e55f910…f72f5. Original source SHA 2f876b86…b4a4 unchanged."
+      },
+      {
+        "cmd": "python3 -I sim/lab/b6d/stage2b/run_stage2b.py gate",
+        "matched": true,
+        "notes": "GATE PASS, 10/10 IDENTICAL. gate.csv matches the committed file once CR is ignored."
+      },
+      {
+        "cmd": "python3 -I sim/lab/b6d/stage2b/run_stage2b.py control",
+        "matched": true,
+        "notes": "K1 p_tc=2.0060, p_or=1.0264; K2 ratio=23.852. control.csv matches the committed file once CR is ignored."
+      },
+      {
+        "cmd": "python3 -I sim/lab/b6d/stage2b/run_stage2b.py pilot; ladder G_ref G_h32 G_r80 G_r52 G_z60 G_h16 (B6D2B_INVOCATION_LEFT_MIN set)",
+        "matched": true,
+        "notes": "GO (t_p=17.89 s, T_proj=339.6 s). All solves converged, none killed. Compute total 162.4 s; longest command 72.9 s."
+      },
+      {
+        "cmd": "python3 -I sim/lab/b6d/stage2b/run_stage2b.py collect && analyze; field-wise compare against committed ladder.csv",
+        "matched": true,
+        "notes": "120/120 rows identical in all fields except wall_s and phase. 60/60 final rows converged, iterations 10,892–36,423. verdict.csv and drift.csv identical once CR is ignored; summary.txt byte-identical."
+      },
+      {
+        "cmd": "python3 -I data/lab/scratch/rev/py/bcctl.py (independent Python boundary-residual control, κ from numerical derivatives of ln Φ)",
+        "matched": true,
+        "notes": "Equal charges: origin p=1.026, two-centre p=2.006, ratio 23.85, the same as control.csv. Counterexample with C_A=1.2C, C_B=0.8C: two-centre p=1.067 and ratio 3.25. The condition is exact only for equal charges, as the report states."
+      },
+      {
+        "cmd": "e7bc2 one {G_ref,G_h16} … {single0 0, two 23/24/25} 1000000 1e-13 1000000 bc=two; xtight.py",
+        "matched": true,
+        "notes": "Discriminating tolerance control: X3 changes by ≤1.4e-6 pp, so the X3 excesses at R0=24 (0.0015 and 0.026 pp) are robust to the stopping tolerance."
+      },
+      {
+        "cmd": "python3 -I sim/lab/b6d/stage2b/posthoc.py",
+        "matched": true,
+        "notes": "posthoc.txt regenerated with SHA 9550fd87…, matching the manifest. The script writes into the committed path (F3)."
+      },
+      {
+        "cmd": "shasum -a 256 -c data/lab/b6d/stage2b/SHA256SUMS.txt (both halves); stage-2a SHA256SUMS",
+        "matched": false,
+        "notes": "The 5 source/prereg lines pass, as do summary.txt and posthoc.txt. The 7 CSV hashes FAIL on the delivered LF files but match after CRLF conversion (F1). The stage-2a manifest verifies 9/9 data files."
+      },
+      {
+        "cmd": "make verify (scratch rsync copy)",
+        "matched": true,
+        "notes": "SUMMARY: 30 passed, 0 failed"
+      },
+      {
+        "cmd": "make replay-check (scratch rsync copy)",
+        "matched": true,
+        "notes": "REPLAY REGRESSION CHECKS: 82 passed, 0 failed; BOUNDARY SELF-TEST SUMMARY: 11/11 discriminating controls passed; negative control failed as required. Exit 0."
+      },
+      {
+        "cmd": "make stage0-verify (scratch rsync copy)",
+        "matched": true,
+        "notes": "stage0-verify: VERIFIED OK, both optimization levels (exit 0)"
+      }
+    ],
+    "claim_dispositions": [
+      {
+        "statement": "Two-centre Robin condition κ = −∂_nΦ/Φ is exact for 1 − C/r_A − C/r_B for any common C; per-face formulas; reduction for z_A=z_B=0; O(h²) residual / first-order condition; neglected content listed",
+        "disposition": "supported",
+        "notes": "Re-derived by hand. Face formulas and signs match bc_alpha_lat/bc_alpha_ax. My independent Python residual check gives the same values, and the unequal-charge counterexample confirms that exactness requires C_A=C_B."
+      },
+      {
+        "statement": "Regression gate PASS (8/8 option-off rows identical to stage 2a; 2/2 single0 bc=two identical to bc=origin)",
+        "disposition": "supported",
+        "notes": "Re-run: GATE PASS, 10/10 IDENTICAL."
+      },
+      {
+        "statement": "Discriminating control PASS: p_tc=2.006, origin residual 23.85× larger on G_ref at R=36",
+        "disposition": "supported",
+        "notes": "Reproduced exactly by the solver's bccheck and by my independent Python implementation."
+      },
+      {
+        "statement": "All 60 two-centre solves met max-update < 1e-11 after 10,892–36,423 iterations; none killed; ~164 s compute",
+        "disposition": "supported",
+        "notes": "Reproduced: 60/60 converged, same iteration counts, 162.4 s compute on this machine."
+      },
+      {
+        "statement": "Q1: X1 and X2 bounds HOLD (max 0.4340%, 0.4581%); X3 bound FAILS at R0=24 on G_h16 (1.9263%) and G_ref (1.9015%)",
+        "disposition": "supported",
+        "notes": "Reproduced bit for bit. The 1e-13 tolerance re-solve shows the excess does not depend on the stopping tolerance. As the author states, this is a strict cut on deterministic values from one solver."
+      },
+      {
+        "statement": "Q3: all three ratios BOUNDARY-SENSITIVE; changes 0.13–1.85 pp vs margins 0.0654/0.0108/0.0082 pp",
+        "disposition": "supported_with_caveats",
+        "notes": "Correct under the preregistered rule, which uses the global minimum margin. Against each cell's own margin, only 11/36 changes exceed it (F4)."
+      },
+      {
+        "statement": "Q2: B3 SUPPORTED, 12/12 REDUCED, span ratios 0.018–0.081, residual spans 0.015–0.070 pp (L_rho) and 0.001–0.017 pp (L_z)",
+        "disposition": "supported",
+        "notes": "drift.csv reproduced. The REDUCED thresholds (r≤0.5 and ≥0.02 pp) are met in every case; the closest is X2 z R0=24 at 0.0268 pp."
+      },
+      {
+        "statement": "Origin-centred condition is the dominant source of stage-2a box drift; coefficient differs by O((R/2L)²), −7.4% exact on G_ref lateral midplane at R=36",
+        "disposition": "supported_with_caveats",
+        "notes": "The −7.36% (exact) and −7.9% (leading order) figures check out. The 'dominant source' part is a causal interpretation, mislabelled as DERIVATION (F2)."
+      },
+      {
+        "statement": "Post hoc: X3−1 at R0=24 rises with h-refinement (1.8707, 1.9015, 1.9263%; p≈2.44; Richardson 1.939%)",
+        "disposition": "supported_with_caveats",
+        "notes": "posthoc.txt regenerated identically. This is a three-point fit, labelled post hoc and not used for any verdict; appropriately caveated."
+      },
+      {
+        "statement": "Descriptive: two-centre F_corr/F_N = 0.9966–0.9978 at R0=30,36 coincides with B6c post-hoc 0.997–0.998; not used to select a condition",
+        "disposition": "supported",
+        "notes": "Values follow from summary.txt (X1−1 between −0.3355% and −0.2157%). The non-selection is stated explicitly, consistent with task assumption 2."
+      },
+      {
+        "statement": "Open questions: algebraic-error bound for the 0.0015 pp excess, neglected exterior content, residual drift, re-scoring of B6c tests/F1",
+        "disposition": "supported",
+        "notes": "These are appropriately open. My tolerance control partly informs the first one (F5) without closing B6D-11."
+      }
+    ],
+    "independence_note": "I wrote none of the work under review. Independently, I:\n- Re-derived the κ_tc formulas for the lateral, top and bottom faces, their exactness and C-independence, the z_A=z_B reduction, the multipole estimate (−7.9% leading order / −7.36% exact) and the residual orders. I checked each against the code diff, which I read in full, together with the driver's estimator X() against stage-2a run_stage2.py Q().\n- Rebuilt the solver copy and re-ran the whole pipeline (gate, control, pilot, six ladders, collect, analyze, posthoc) with outputs in data/lab/scratch/rev and $LAB_SCRATCH/b6d2b, and compared field by field with the committed data.\n- Wrote and ran my own Python boundary-residual control, with κ obtained by numerical derivatives of ln Φ, including an unequal-charge counterexample.\n- Ran a tighter-tolerance (1e-13) re-solve of the R0=24 cells on G_ref and G_h16.\n- Verified the patch file list against scope_paths, the original-source and prereg hashes, the stage-2a manifest and the internal line references (CLAIMS_REGISTER lines 298/303/305/389/395; B6c REPORT lines 180/265/267).\n- Ran make verify, make replay-check and make stage0-verify in a scratch rsync copy.\n\nThe only file outside scratch that my runs touched is data/lab/b6d/stage2b/posthoc.txt, which posthoc.py rewrites unconditionally. It was rewritten byte-identically (SHA 9550fd87…, matching the manifest). No external literature is cited, so there was nothing external to verify."
+  },
+  "note": "Recorded verbatim by the lab runner from its local invocation log, under owner decision OD-003 (option A). This record is provenance only. It does not change the status of any claim; claims-register updates require a reviewed lab PR."
+}

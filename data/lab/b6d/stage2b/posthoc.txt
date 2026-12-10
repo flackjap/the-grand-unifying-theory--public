@@ -1,0 +1,31 @@
+POST-HOC, descriptive only (not pre-registered, no verdict use).
+h-dependence of 100(X-1) on (G_h32, G_ref, G_h16) at L_rho=64, L_z=80; p = observed order (None = inadmissible);
+Rich = x_h16 + (x_h16 - x_ref)/((0.25/0.16)^p - 1) if p admissible (0<p<8), else with p=2.
+
+two-centre R0=24 X1: h32 +0.4132  ref +0.4194  h16 +0.4281 | p=0.727 | Rich(p=0.727) +0.4508
+two-centre R0=24 X2: h32 +0.4495  ref +0.4517  h16 +0.4580 | p=None | Rich(p=2) +0.4624
+two-centre R0=24 X3: h32 +1.8707  ref +1.9015  h16 +1.9263 | p=2.437 | Rich(p=2.44) +1.9389
+two-centre R0=30 X1: h32 -0.3264  ref -0.3217  h16 -0.3141 | p=0.372 | Rich(p=0.372) -0.2725
+two-centre R0=30 X2: h32 -0.3570  ref -0.3562  h16 -0.3507 | p=None | Rich(p=2) -0.3469
+two-centre R0=30 X3: h32 +0.0760  ref +0.1238  h16 +0.1641 | p=2.280 | Rich(p=2.28) +0.1870
+two-centre R0=36 X1: h32 -0.2328  ref -0.2281  h16 -0.2205 | p=0.319 | Rich(p=0.319) -0.1710
+two-centre R0=36 X2: h32 -0.2646  ref -0.2638  h16 -0.2580 | p=None | Rich(p=2) -0.2539
+two-centre R0=36 X3: h32 -0.0441  ref +0.0072  h16 +0.0504 | p=2.288 | Rich(p=2.29) +0.0748
+
+origin     R0=24 X1: h32 +0.6968  ref +0.7023  h16 +0.7101 | p=0.690 | Rich(p=0.69) +0.7318
+origin     R0=24 X2: h32 +0.7536  ref +0.7550  h16 +0.7603 | p=None | Rich(p=2) +0.7640
+origin     R0=24 X3: h32 +1.4858  ref +1.5175  h16 +1.5433 | p=2.386 | Rich(p=2.39) +1.5569
+origin     R0=30 X1: h32 +0.2976  ref +0.3009  h16 +0.3066 | p=0.130 | Rich(p=0.13) +0.4026
+origin     R0=30 X2: h32 +0.3382  ref +0.3372  h16 +0.3405 | p=None | Rich(p=2) +0.3427
+origin     R0=30 X3: h32 -0.8384  ref -0.7887  h16 -0.7458 | p=2.210 | Rich(p=2.21) -0.7203
+origin     R0=36 X1: h32 +0.9280  ref +0.9302  h16 +0.9346 | p=None | Rich(p=2) +0.9377
+origin     R0=36 X2: h32 +1.0892  ref +1.0866  h16 +1.0882 | p=None | Rich(p=2) +1.0892
+origin     R0=36 X3: h32 -1.8918  ref -1.8365  h16 -1.7879 | p=2.157 | Rich(p=2.16) -1.7579
+
+Two-centre per-grid values of 100(X1-1) and 100(X3-1) (the pre-registered spans are in drift.csv):
+  G_ref  R0=24 X1-1 +0.4194 X3-1 +1.9015  R0=30 X1-1 -0.3217 X3-1 +0.1238  R0=36 X1-1 -0.2281 X3-1 +0.0072
+  G_h32  R0=24 X1-1 +0.4132 X3-1 +1.8707  R0=30 X1-1 -0.3264 X3-1 +0.0760  R0=36 X1-1 -0.2328 X3-1 -0.0441
+  G_h16  R0=24 X1-1 +0.4281 X3-1 +1.9263  R0=30 X1-1 -0.3141 X3-1 +0.1641  R0=36 X1-1 -0.2205 X3-1 +0.0504
+  G_r80  R0=24 X1-1 +0.4340 X3-1 +1.8808  R0=30 X1-1 -0.3094 X3-1 +0.1041  R0=36 X1-1 -0.2157 X3-1 -0.0156
+  G_r52  R0=24 X1-1 +0.4007 X3-1 +1.9312  R0=30 X1-1 -0.3355 X3-1 +0.1522  R0=36 X1-1 -0.2402 X3-1 +0.0395
+  G_z60  R0=24 X1-1 +0.4214 X3-1 +1.8981  R0=30 X1-1 -0.3174 X3-1 +0.1145  R0=36 X1-1 -0.2216 X3-1 -0.0102

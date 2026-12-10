@@ -1,0 +1,230 @@
+section,grid,R0,item,capped,converged,delta_pp,tail_pp,threshold,margin_pp,value,note
+cell,G_ref,24,X1-1_pct,0.70163098,0.70230455,-0.00067357052,0,,,binding,
+cell,G_ref,24,X2-1_pct,0.75515392,0.75497507,0.00017885002,0,,,binding,
+cell,G_ref,24,X3-1_pct,1.4781754,1.5174562,-0.039280728,0,,,binding,
+cell,G_ref,24,EQ_int,-2.1325258,-2.1333067,0.00078087583,,,,binding,
+cell,G_ref,24,solver,,,,,,,conv=1 iters_max=18610 max_update_max=9.998e-12 rho1_max=0.9995232027 res_max@5000=5.839e-07 res_max@ref=6.395e-10,
+cell,G_ref,30,X1-1_pct,0.29622732,0.30090634,-0.0046790251,0,,,binding,
+cell,G_ref,30,X2-1_pct,0.3329578,0.33723709,-0.0042792924,0,,,binding,
+cell,G_ref,30,X3-1_pct,-0.71528921,-0.78872204,0.073432823,0,,,binding,
+cell,G_ref,30,EQ_int,-1.7049091,-1.7057916,0.00088249584,,,,binding,
+cell,G_ref,30,solver,,,,,,,conv=1 iters_max=18770 max_update_max=9.997e-12 rho1_max=0.9995232027 res_max@5000=6.307e-07 res_max@ref=6.395e-10,
+cell,G_ref,36,X1-1_pct,0.9194825,0.93018232,-0.010699813,0,,,binding,
+cell,G_ref,36,X2-1_pct,1.0751177,1.08661,-0.011492236,0,,,binding,
+cell,G_ref,36,X3-1_pct,-1.7006841,-1.8365386,0.13585447,0,,,binding,
+cell,G_ref,36,EQ_int,-1.4225756,-1.4237342,0.0011586455,,,,binding,
+cell,G_ref,36,solver,,,,,,,conv=1 iters_max=19210 max_update_max=9.998e-12 rho1_max=0.9995232027 res_max@5000=7.840e-07 res_max@ref=6.395e-10,
+cell,G_h32,24,X1-1_pct,0.69663667,0.6968266,-0.00018993188,0,,,binding,
+cell,G_h32,24,X2-1_pct,0.75368684,0.75361808,6.8757989e-05,0,,,binding,
+cell,G_h32,24,X3-1_pct,1.4776125,1.4858039,-0.0081914635,0,,,binding,
+cell,G_h32,24,EQ_int,-2.1324215,-2.132598,0.00017641803,,,,binding,
+cell,G_h32,24,solver,,,,,,,conv=1 iters_max=12282 max_update_max=9.998e-12 rho1_max=0.9992322043 res_max@5000=1.386e-07 res_max@ref=3.903e-10,
+cell,G_h32,30,X1-1_pct,0.29645318,0.29759518,-0.0011419992,0,,,binding,
+cell,G_h32,30,X2-1_pct,0.3371924,0.33818281,-0.00099040117,0,,,binding,
+cell,G_h32,30,X3-1_pct,-0.82201952,-0.83840775,0.016388222,0,,,binding,
+cell,G_h32,30,EQ_int,-1.7050641,-1.705264,0.00019994691,,,,binding,
+cell,G_h32,30,solver,,,,,,,conv=1 iters_max=12380 max_update_max=9.999e-12 rho1_max=0.9992322043 res_max@5000=1.496e-07 res_max@ref=3.903e-10,
+cell,G_h32,36,X1-1_pct,0.92544019,0.92797277,-0.0025325784,0,,,binding,
+cell,G_h32,36,X2-1_pct,1.0865295,1.0891861,-0.0026566598,0,,,binding,
+cell,G_h32,36,X3-1_pct,-1.8615675,-1.8918307,0.030263153,0,,,binding,
+cell,G_h32,36,EQ_int,-1.423092,-1.4233533,0.00026131457,,,,binding,
+cell,G_h32,36,solver,,,,,,,conv=1 iters_max=12633 max_update_max=9.999e-12 rho1_max=0.9992322043 res_max@5000=1.831e-07 res_max@ref=3.903e-10,
+cell,G_h16,24,X1-1_pct,0.70805353,0.71012258,-0.0020690526,0,,,binding,
+cell,G_h16,24,X2-1_pct,0.76032024,0.76028505,3.5188809e-05,0,,,binding,
+cell,G_h16,24,X3-1_pct,1.3592822,1.5433091,-0.18402687,0,,,binding,
+cell,G_h16,24,EQ_int,-2.1307743,-2.1338057,0.0030313369,,,,binding,
+cell,G_h16,24,solver,,,,,,,conv=1 iters_max=39522 max_update_max=1.000e-11 rho1_max=0.9998001855 res_max@5000=2.253e-06 res_max@ref=1.562e-09,
+cell,G_h16,30,X1-1_pct,0.28993013,0.3066297,-0.016699565,0,,,binding,
+cell,G_h16,30,X2-1_pct,0.32422067,0.34048422,-0.016263555,0,,,binding,
+cell,G_h16,30,X3-1_pct,-0.45227386,-0.74578745,0.29351359,0,,,binding,
+cell,G_h16,30,EQ_int,-1.7027244,-1.7061204,0.0033960236,,,,binding,
+cell,G_h16,30,solver,,,,,,,conv=1 iters_max=39910 max_update_max=9.999e-12 rho1_max=0.9998001855 res_max@5000=2.534e-06 res_max@ref=1.562e-09,
+cell,G_h16,36,X1-1_pct,0.89511745,0.93462967,-0.039512226,0,,,binding,
+cell,G_h16,36,X2-1_pct,1.0445638,1.0881538,-0.043590001,0,,,binding,
+cell,G_h16,36,X3-1_pct,-1.2393939,-1.7879388,0.54854494,0,,,binding,
+cell,G_h16,36,EQ_int,-1.4194137,-1.4239253,0.0045115831,,,,binding,
+cell,G_h16,36,solver,,,,,,,conv=1 iters_max=41080 max_update_max=9.998e-12 rho1_max=0.9998001855 res_max@5000=3.276e-06 res_max@ref=1.562e-09,
+cell,G_r80,24,X1-1_pct,0.56615713,0.56598169,0.00017544054,0,,,binding,
+cell,G_r80,24,X2-1_pct,0.59755653,0.59615894,0.0013975833,0,,,binding,
+cell,G_r80,24,X3-1_pct,1.5831225,1.7057561,-0.12263361,0,,,binding,
+cell,G_r80,24,EQ_int,-2.1317957,-2.1324753,0.00067958061,,,,binding,
+cell,G_r80,24,solver,,,,,,,conv=1 iters_max=22586 max_update_max=9.999e-12 rho1_max=0.9996429370 res_max@5000=4.523e-07 res_max@ref=6.397e-10,
+cell,G_r80,30,X1-1_pct,-0.015035872,-0.012268519,-0.002767353,0,,,binding,
+cell,G_r80,30,X2-1_pct,-0.010541698,-0.0088122968,-0.0017294008,0,,,binding,
+cell,G_r80,30,X3-1_pct,-0.30534242,-0.31972015,0.014377726,0,,,binding,
+cell,G_r80,30,EQ_int,-1.7040284,-1.7045522,0.00052377955,,,,binding,
+cell,G_r80,30,solver,,,,,,,conv=1 iters_max=21829 max_update_max=1.000e-11 rho1_max=0.9996429370 res_max@5000=3.393e-07 res_max@ref=6.397e-10,
+cell,G_r80,36,X1-1_pct,0.34531577,0.35132672,-0.0060109416,0,,,binding,
+cell,G_r80,36,X2-1_pct,0.3871612,0.39252102,-0.0053598238,0,,,binding,
+cell,G_r80,36,X3-1_pct,-0.84872836,-0.89284117,0.044112812,0,,,binding,
+cell,G_r80,36,EQ_int,-1.4211763,-1.4217782,0.00060187555,,,,binding,
+cell,G_r80,36,solver,,,,,,,conv=1 iters_max=22125 max_update_max=9.999e-12 rho1_max=0.9996429370 res_max@5000=3.773e-07 res_max@ref=6.397e-10,
+cell,G_r52,24,X1-1_pct,0.98541656,0.98680945,-0.0013928884,0,,,secondary,
+cell,G_r52,24,X2-1_pct,1.0934782,1.094448,-0.0009697834,0,,,secondary,
+cell,G_r52,24,X3-1_pct,1.0960894,1.0833351,0.012754245,0,,,secondary,
+cell,G_r52,24,EQ_int,-2.1341429,-2.1348967,0.00075378774,,,,secondary,
+cell,G_r52,24,solver,,,,,,,conv=1 iters_max=15765 max_update_max=1.000e-11 rho1_max=0.9993846117 res_max@5000=6.907e-07 res_max@ref=6.395e-10,
+cell,G_r52,30,X1-1_pct,0.90792731,0.91391064,-0.0059833356,0,,,secondary,
+cell,G_r52,30,X2-1_pct,1.0660937,1.0725146,-0.0064208482,0,,,secondary,
+cell,G_r52,30,X3-1_pct,-1.7318714,-1.83175,0.099878583,0,,,secondary,
+cell,G_r52,30,EQ_int,-1.7075391,-1.7085319,0.00099285896,,,,secondary,
+cell,G_r52,30,solver,,,,,,,conv=1 iters_max=16160 max_update_max=1.000e-11 rho1_max=0.9993846117 res_max@5000=8.945e-07 res_max@ref=6.395e-10,
+cell,G_r52,36,X1-1_pct,1.9932041,2.00649,-0.013285933,0,,,secondary,
+cell,G_r52,36,X2-1_pct,2.5037979,2.5198335,-0.016035581,0,,,secondary,
+cell,G_r52,36,X3-1_pct,-3.7164285,-3.8894815,0.17305302,0,,,secondary,
+cell,G_r52,36,EQ_int,-1.4270977,-1.4284514,0.0013536804,,,,secondary,
+cell,G_r52,36,solver,,,,,,,conv=1 iters_max=16566 max_update_max=1.000e-11 rho1_max=0.9993846117 res_max@5000=1.166e-06 res_max@ref=6.395e-10,
+cell,G_z60,24,X1-1_pct,0.72886067,0.72933164,-0.00047097656,0,,,secondary,
+cell,G_z60,24,X2-1_pct,0.78301603,0.78287354,0.00014248791,0,,,secondary,
+cell,G_z60,24,X3-1_pct,1.3896987,1.4397098,-0.050011131,0,,,secondary,
+cell,G_z60,24,EQ_int,-2.1336054,-2.1338455,0.00024012885,,,,secondary,
+cell,G_z60,24,solver,,,,,,,conv=1 iters_max=14974 max_update_max=9.999e-12 rho1_max=0.9994185040 res_max@5000=2.938e-07 res_max@ref=6.396e-10,
+cell,G_z60,30,X1-1_pct,0.35503332,0.35667235,-0.0016390277,0,,,secondary,
+cell,G_z60,30,X2-1_pct,0.3970784,0.39823384,-0.001155447,0,,,secondary,
+cell,G_z60,30,X3-1_pct,-1.0142623,-1.0119984,-0.0022638957,0,,,secondary,
+cell,G_z60,30,EQ_int,-1.7065857,-1.7067434,0.00015775201,,,,secondary,
+cell,G_z60,30,solver,,,,,,,conv=1 iters_max=14422 max_update_max=9.999e-12 rho1_max=0.9994185040 res_max@5000=2.079e-07 res_max@ref=6.396e-10,
+cell,G_z60,36,X1-1_pct,1.0249595,1.0277248,-0.0027652872,0,,,secondary,
+cell,G_z60,36,X2-1_pct,1.1966336,1.1991513,-0.0025177277,0,,,secondary,
+cell,G_z60,36,X3-1_pct,-2.3910512,-2.3902985,-0.00075268846,0,,,secondary,
+cell,G_z60,36,EQ_int,-1.4253492,-1.425502,0.00015280467,,,,secondary,
+cell,G_z60,36,solver,,,,,,,conv=1 iters_max=14426 max_update_max=9.998e-12 rho1_max=0.9994185040 res_max@5000=2.065e-07 res_max@ref=6.395e-10,
+bound,G_ref,24,X1,,0.70230455,,0,1,0.29769545,HOLDS,
+bound,G_ref,30,X1,,0.30090634,,0,1,0.69909366,HOLDS,
+bound,G_ref,36,X1,,0.93018232,,0,1,0.069817684,HOLDS,
+bound,G_h32,24,X1,,0.6968266,,0,1,0.3031734,HOLDS,
+bound,G_h32,30,X1,,0.29759518,,0,1,0.70240482,HOLDS,
+bound,G_h32,36,X1,,0.92797277,,0,1,0.072027233,HOLDS,
+bound,G_h16,24,X1,,0.71012258,,0,1,0.28987742,HOLDS,
+bound,G_h16,30,X1,,0.3066297,,0,1,0.6933703,HOLDS,
+bound,G_h16,36,X1,,0.93462967,,0,1,0.065370325,HOLDS,
+bound,G_r80,24,X1,,0.56598169,,0,1,0.43401831,HOLDS,
+bound,G_r80,30,X1,,0.012268519,,0,1,0.98773148,HOLDS,
+bound,G_r80,36,X1,,0.35132672,,0,1,0.64867328,HOLDS,
+bound,ALL,ALL,X1,,0.93462967,,,1,0.065370325,BOUND-HOLDS,max at G_h16 R0=36; cells {'HOLDS': 12}
+bound,G_ref,24,X2,,0.75497507,,0,1.1,0.34502493,HOLDS,
+bound,G_ref,30,X2,,0.33723709,,0,1.1,0.76276291,HOLDS,
+bound,G_ref,36,X2,,1.08661,,0,1.1,0.013390035,HOLDS,
+bound,G_h32,24,X2,,0.75361808,,0,1.1,0.34638192,HOLDS,
+bound,G_h32,30,X2,,0.33818281,,0,1.1,0.76181719,HOLDS,
+bound,G_h32,36,X2,,1.0891861,,0,1.1,0.010813857,HOLDS,
+bound,G_h16,24,X2,,0.76028505,,0,1.1,0.33971495,HOLDS,
+bound,G_h16,30,X2,,0.34048422,,0,1.1,0.75951578,HOLDS,
+bound,G_h16,36,X2,,1.0881538,,0,1.1,0.011846221,HOLDS,
+bound,G_r80,24,X2,,0.59615894,,0,1.1,0.50384106,HOLDS,
+bound,G_r80,30,X2,,0.0088122968,,0,1.1,1.0911877,HOLDS,
+bound,G_r80,36,X2,,0.39252102,,0,1.1,0.70747898,HOLDS,
+bound,ALL,ALL,X2,,1.0891861,,,1.1,0.010813857,BOUND-HOLDS,max at G_h32 R0=36; cells {'HOLDS': 12}
+bound,G_ref,24,X3,,1.5174562,,0,1.9,0.38254384,HOLDS,
+bound,G_ref,30,X3,,0.78872204,,0,1.9,1.111278,HOLDS,
+bound,G_ref,36,X3,,1.8365386,,0,1.9,0.063461396,HOLDS,
+bound,G_h32,24,X3,,1.4858039,,0,1.9,0.41419606,HOLDS,
+bound,G_h32,30,X3,,0.83840775,,0,1.9,1.0615923,HOLDS,
+bound,G_h32,36,X3,,1.8918307,,0,1.9,0.0081693319,HOLDS,
+bound,G_h16,24,X3,,1.5433091,,0,1.9,0.35669091,HOLDS,
+bound,G_h16,30,X3,,0.74578745,,0,1.9,1.1542126,HOLDS,
+bound,G_h16,36,X3,,1.7879388,,0,1.9,0.1120612,HOLDS,
+bound,G_r80,24,X3,,1.7057561,,0,1.9,0.19424387,HOLDS,
+bound,G_r80,30,X3,,0.31972015,,0,1.9,1.5802799,HOLDS,
+bound,G_r80,36,X3,,0.89284117,,0,1.9,1.0071588,HOLDS,
+bound,ALL,ALL,X3,,1.8918307,,,1.9,0.0081693319,BOUND-HOLDS,max at G_h32 R0=36; cells {'HOLDS': 12}
+test,G_ref,24,a1,-0.089472699,-0.089472551,,,0,,no-flip,capped=P converged=P
+test,G_ref,30,a1,-0.057032001,-0.057034185,,,0,,no-flip,capped=P converged=P
+test,G_ref,36,a1,-0.039851671,-0.039855563,,,0,,no-flip,capped=P converged=P
+test,G_h32,24,a1,-0.089471389,-0.089471332,,,0,,no-flip,capped=P converged=P
+test,G_h32,30,a1,-0.057034123,-0.057034628,,,0,,no-flip,capped=P converged=P
+test,G_h32,36,a1,-0.039855416,-0.039856316,,,0,,no-flip,capped=P converged=P
+test,G_h16,24,a1,-0.089477102,-0.089477073,,,0,,no-flip,capped=P converged=P
+test,G_h16,30,a1,-0.057027589,-0.057035894,,,0,,no-flip,capped=P converged=P
+test,G_h16,36,a1,-0.039841469,-0.039856239,,,0,,no-flip,capped=P converged=P
+test,G_r80,24,a1,-0.089354563,-0.089353376,,,0,,no-flip,capped=P converged=P
+test,G_r80,30,a1,-0.056856425,-0.056857342,,,0,,no-flip,capped=P converged=P
+test,G_r80,36,a1,-0.03962593,-0.039627846,,,0,,no-flip,capped=P converged=P
+test,G_ref,24,a3,0.0070163098,0.0070230455,,,0.02,,no-flip,capped=P converged=P
+test,G_ref,30,a3,0.0029622732,0.0030090634,,,0.02,,no-flip,capped=P converged=P
+test,G_ref,36,a3,0.009194825,0.0093018232,,,0.02,,no-flip,capped=P converged=P
+test,G_h32,24,a3,0.0069663667,0.006968266,,,0.02,,no-flip,capped=P converged=P
+test,G_h32,30,a3,0.0029645318,0.0029759518,,,0.02,,no-flip,capped=P converged=P
+test,G_h32,36,a3,0.0092544019,0.0092797277,,,0.02,,no-flip,capped=P converged=P
+test,G_h16,24,a3,0.0070805353,0.0071012258,,,0.02,,no-flip,capped=P converged=P
+test,G_h16,30,a3,0.0028993013,0.003066297,,,0.02,,no-flip,capped=P converged=P
+test,G_h16,36,a3,0.0089511745,0.0093462967,,,0.02,,no-flip,capped=P converged=P
+test,G_r80,24,a3,0.0056615713,0.0056598169,,,0.02,,no-flip,capped=P converged=P
+test,G_r80,30,a3,-0.00015035872,-0.00012268519,,,0.02,,no-flip,capped=P converged=P
+test,G_r80,36,a3,0.0034531577,0.0035132672,,,0.02,,no-flip,capped=P converged=P
+test,G_ref,24,b,0.0075515392,0.0075497507,,,0.02,,no-flip,capped=P converged=P
+test,G_ref,30,b,0.003329578,0.0033723709,,,0.02,,no-flip,capped=P converged=P
+test,G_ref,36,b,0.010751177,0.0108661,,,0.02,,no-flip,capped=P converged=P
+test,G_h32,24,b,0.0075368684,0.0075361808,,,0.02,,no-flip,capped=P converged=P
+test,G_h32,30,b,0.003371924,0.0033818281,,,0.02,,no-flip,capped=P converged=P
+test,G_h32,36,b,0.010865295,0.010891861,,,0.02,,no-flip,capped=P converged=P
+test,G_h16,24,b,0.0076032024,0.0076028505,,,0.02,,no-flip,capped=P converged=P
+test,G_h16,30,b,0.0032422067,0.0034048422,,,0.02,,no-flip,capped=P converged=P
+test,G_h16,36,b,0.010445638,0.010881538,,,0.02,,no-flip,capped=P converged=P
+test,G_r80,24,b,0.0059755653,0.0059615894,,,0.02,,no-flip,capped=P converged=P
+test,G_r80,30,b,-0.00010541698,-8.8122968e-05,,,0.02,,no-flip,capped=P converged=P
+test,G_r80,36,b,0.003871612,0.0039252102,,,0.02,,no-flip,capped=P converged=P
+test,G_ref,24,c,0.014781754,0.015174562,,,0.02,,no-flip,capped=P converged=P
+test,G_ref,30,c,-0.0071528921,-0.0078872204,,,0.02,,no-flip,capped=P converged=P
+test,G_ref,36,c,-0.017006841,-0.018365386,,,0.02,,no-flip,capped=P converged=P
+test,G_h32,24,c,0.014776125,0.014858039,,,0.02,,no-flip,capped=P converged=P
+test,G_h32,30,c,-0.0082201952,-0.0083840775,,,0.02,,no-flip,capped=P converged=P
+test,G_h32,36,c,-0.018615675,-0.018918307,,,0.02,,no-flip,capped=P converged=P
+test,G_h16,24,c,0.013592822,0.015433091,,,0.02,,no-flip,capped=P converged=P
+test,G_h16,30,c,-0.0045227386,-0.0074578745,,,0.02,,no-flip,capped=P converged=P
+test,G_h16,36,c,-0.012393939,-0.017879388,,,0.02,,no-flip,capped=P converged=P
+test,G_r80,24,c,0.015831225,0.017057561,,,0.02,,no-flip,capped=P converged=P
+test,G_r80,30,c,-0.0030534242,-0.0031972015,,,0.02,,no-flip,capped=P converged=P
+test,G_r80,36,c,-0.0084872836,-0.0089284117,,,0.02,,no-flip,capped=P converged=P
+test,set,24,a2r,0.0013713779,0.0013843577,,,0.02,,no-flip,capped=P converged=P
+test,set,30,a2r,0.0031253728,0.0031403487,,,0.02,,no-flip,capped=P converged=P
+test,set,36,a2r,0.0057913209,0.0057653849,,,0.02,,no-flip,capped=P converged=P
+test,h-Rich(p=0.6901),24,a3R,0.0071947985,0.0073179751,,,0.02,,no-flip,capped=P converged=P
+test,h-Rich(p=0.1298),30,a3R,0.0028556136,0.0040260411,,,0.02,,no-flip,capped=P converged=P
+test,h-Rich(p=2),36,a3R,0.0087821378,0.009377151,,,0.02,,no-flip,capped=P converged=P
+test,binding-run,ALL,a1_aggregate,,,,,,,no-flip (capped=PASS converged=PASS),"grids run: ['G_ref', 'G_h32', 'G_h16', 'G_r80']"
+test,binding-run,ALL,a2_aggregate,,,,,,,no-flip (capped=PASS converged=PASS),"grids run: ['G_ref', 'G_h32', 'G_h16', 'G_r80']"
+test,binding-run,ALL,a3_aggregate,,,,,,,no-flip (capped=PASS converged=PASS),"grids run: ['G_ref', 'G_h32', 'G_h16', 'G_r80']"
+test,binding-run,ALL,b_aggregate,,,,,,,no-flip (capped=PASS converged=PASS),"grids run: ['G_ref', 'G_h32', 'G_h16', 'G_r80']"
+test,binding-run,ALL,c_aggregate,,,,,,,no-flip (capped=PASS converged=PASS),"grids run: ['G_ref', 'G_h32', 'G_h16', 'G_r80']"
+test,binding-run,ALL,a_aggregate(a1&a2&a3),,,,,,,no-flip (capped=PASS converged=PASS),
+test,T(R0),24,c_threshold,0.02,0.02,,,,,,s capped=0.001124 converged=0.000329
+test,T(R0),30,c_threshold,0.02,0.02,,,,,,s capped=0.002573 converged=0.000494
+test,T(R0),36,c_threshold,0.02,0.02,,,,,,s capped=0.004443 converged=0.000545
+test,binding-run,36,a_R0_36,,,,,,,capped=PASS converged=PASS,
+F1,G_r52,36,a3,1.9932041,2.00649,,,2,,CONFIRMED,
+secondary,G_r52,24,a1,-0.089721806,-0.089722581,,,0,,no-flip,capped=P converged=P
+secondary,G_r52,30,a1,-0.057377894,-0.057381001,,,0,,no-flip,capped=P converged=P
+secondary,G_r52,36,a1,-0.040274306,-0.040279345,,,0,,no-flip,capped=P converged=P
+secondary,G_z60,24,a1,-0.089495789,-0.08949567,,,0,,no-flip,capped=P converged=P
+secondary,G_z60,30,a1,-0.057064736,-0.057065326,,,0,,no-flip,capped=P converged=P
+secondary,G_z60,36,a1,-0.03989283,-0.039893683,,,0,,no-flip,capped=P converged=P
+secondary,G_r52,24,a3,0.0098541656,0.0098680945,,,0.02,,no-flip,capped=P converged=P
+secondary,G_r52,30,a3,0.0090792731,0.0091391064,,,0.02,,no-flip,capped=P converged=P
+secondary,G_r52,36,a3,0.019932041,0.0200649,,,0.02,,FLIP,capped=P converged=F
+secondary,G_z60,24,a3,0.0072886067,0.0072933164,,,0.02,,no-flip,capped=P converged=P
+secondary,G_z60,30,a3,0.0035503332,0.0035667235,,,0.02,,no-flip,capped=P converged=P
+secondary,G_z60,36,a3,0.010249595,0.010277248,,,0.02,,no-flip,capped=P converged=P
+secondary,G_r52,24,b,0.010934782,0.01094448,,,0.02,,no-flip,capped=P converged=P
+secondary,G_r52,30,b,0.010660937,0.010725146,,,0.02,,no-flip,capped=P converged=P
+secondary,G_r52,36,b,0.025037979,0.025198335,,,0.02,,no-flip,capped=F converged=F
+secondary,G_z60,24,b,0.0078301603,0.0078287354,,,0.02,,no-flip,capped=P converged=P
+secondary,G_z60,30,b,0.003970784,0.0039823384,,,0.02,,no-flip,capped=P converged=P
+secondary,G_z60,36,b,0.011966336,0.011991513,,,0.02,,no-flip,capped=P converged=P
+secondary,G_r52,24,c,0.010960894,0.010833351,,,0.02,,no-flip,capped=P converged=P
+secondary,G_r52,30,c,-0.017318714,-0.0183175,,,0.02,,no-flip,capped=P converged=P
+secondary,G_r52,36,c,-0.037164285,-0.038894815,,,0.02,,no-flip,capped=F converged=F
+secondary,G_z60,24,c,0.013896987,0.014397098,,,0.02,,no-flip,capped=P converged=P
+secondary,G_z60,30,c,-0.010142623,-0.010119984,,,0.02,,no-flip,capped=P converged=P
+secondary,G_z60,36,c,-0.023910512,-0.023902985,,,0.02,,no-flip,capped=F converged=F
+secondary,full-set,24,a2r,0.0041099457,0.0041319723,,,0.02,,no-flip,capped=P converged=P
+secondary,full-set,30,a2r,0.0091716766,0.0092100407,,,0.02,,no-flip,capped=P converged=P
+secondary,full-set,36,a2r,0.016362409,0.01644042,,,0.02,,no-flip,capped=P converged=P
+secondary,full-set,ALL,a1_aggregate,,,,,,,no-flip (capped=PASS converged=PASS),"grids: ['G_ref', 'G_h32', 'G_h16', 'G_r80', 'G_r52', 'G_z60']"
+secondary,full-set,ALL,a2_aggregate,,,,,,,no-flip (capped=PASS converged=PASS),"grids: ['G_ref', 'G_h32', 'G_h16', 'G_r80', 'G_r52', 'G_z60']"
+secondary,full-set,ALL,a3_aggregate,,,,,,,FLIP (capped=PASS converged=FAIL),"grids: ['G_ref', 'G_h32', 'G_h16', 'G_r80', 'G_r52', 'G_z60']"
+secondary,full-set,ALL,b_aggregate,,,,,,,no-flip (capped=FAIL converged=FAIL),"grids: ['G_ref', 'G_h32', 'G_h16', 'G_r80', 'G_r52', 'G_z60']"
+secondary,full-set,ALL,c_aggregate,,,,,,,no-flip (capped=FAIL converged=FAIL),"grids: ['G_ref', 'G_h32', 'G_h16', 'G_r80', 'G_r52', 'G_z60']"
+secondary,full-set,ALL,a_aggregate(a1&a2&a3),,,,,,,FLIP (capped=PASS converged=FAIL),
+B6C-07,h-set,ALL,verdict,,,,,,,NOT-SUPPORTED,"defined converged p: 9 of 12 converged (quantity,R0) pairs; 12 of 12 pairs have a converged h-set"
+control,binding,ALL,discriminating,,,,,,,discriminating,"[('G_ref', 24, 0.0393), ('G_ref', 30, 0.0734), ('G_ref', 36, 0.1359), ('G_h32', 30, 0.0164), ('G_h32', 36, 0.0303), ('G_h16', 24, 0.184), ('G_h16', 30, 0.2935), ('G_h16', 36, 0.5485), ('G_r80', 24, 0.1226), ('G_r80', 30, 0.0144), ('G_r80', 36, 0.0441)]; evaluable binding cells 12"

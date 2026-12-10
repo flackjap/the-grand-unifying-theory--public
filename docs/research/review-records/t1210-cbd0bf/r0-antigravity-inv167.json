@@ -1,0 +1,195 @@
+{
+  "schema": "gutlab-review-record/1",
+  "task_id": "t1210-cbd0bf",
+  "task_title": "B4k→B4s consistency audit, final revision (continue_from t1208-cb1519): resolve the remaining review findings, add publication-safe exact-target / re-export / archived-spectrum wording, and disclose b",
+  "track": "B",
+  "task_author_provider": "claude",
+  "reviewer_provider": "antigravity",
+  "reviewer_model": "gemini-4-neon-high",
+  "reviewer_session": "7e4146f3-12e7-435d-a0c1-a80ff0f1840d",
+  "invocation_id": 167,
+  "reviewed_at": "2026-12-10T09:15:42+01:00",
+  "independence": "cross-provider",
+  "revision": 0,
+  "reviewed_patch_sha256": "fd7740d32da4ee55971f0e45b96887db7102abf7a65430cc7b5ffee29c8c53c6",
+  "integrated_revision": false,
+  "commit_sha": null,
+  "pr": null,
+  "verdict": "revise",
+  "review": {
+    "claim_dispositions": [
+      {
+        "disposition": "supported",
+        "notes": "Independently recomputed abs(minK_run - minK_stored), prospective tolerance from printed minK_stored strings, and abs(minK3_run - minK3_stored) from step2/results.csv and step3/results.csv: both=3 ((0.30,0.2,40), (0.30,0.2,60), (0.30,0.1,40)), prospective-only=9, step1-only=0, neither=0; all 12 minK3_delta <= 1e-8; no verdicts relabelled.",
+        "statement": "Of the 12 INDEX-ZERO-PROVEN settings, the minK check holds under both the step-1 rule |ΔminK| ≤ 1e-8 and the prospective rule (half a printed unit + 1e-8) at 3: (0.30,0.2,40), (0.30,0.2,60) and (0.30,0.1,40). It holds under the prospective rule only at the other 9. No setting holds under the step-1 rule only or under neither. minK3 passes the step-1 rule at all 12. No verdict is relabelled."
+      },
+      {
+        "disposition": "supported",
+        "notes": "Verified directly against the 16 l=0 rows of data/lab/b4s/spectrum_summary.csv, data/lab/b4k/summary.txt (binding verdict UNCERTIFIED at (0.474,0.2,40)), and step2/step3 results.csv.",
+        "statement": "The 16 B4s l=0 verdict settings split into 12 INDEX-ZERO-PROVEN, 1 UNCERTIFIED (0.474,0.2,40) and 3 untested: (0.30,0.1,60), (0.70,0.1,60), (0.90,0.1,60)."
+      },
+      {
+        "disposition": "supported",
+        "notes": "Independently re-derived det(A - lambda I) = det(lambda^2 I + lambda G + K) = det K at lambda=0 and ~ +lambda^{2n} -> +infty as lambda -> +infty. Constructed explicit n=3 counterexample (K = diag(-1,-4,-9), nonzero skew G) showing 3 sign changes on (0, infty), confirming odd parity does not force uniqueness. Verified 8 re-exports have n(K0fl)=1.",
+        "statement": "Odd inertia of a nonsingular real symmetric K forces at least one positive real eigenvalue of the companion matrix A, because det A = det K has sign (-1)^{n(K)} and the monic characteristic polynomial of even degree 2n tends to +∞. Uniqueness at the 8 re-exports with n(K0fl)=1 comes only from the Corollary T0 count equalling 1, not from parity."
+      },
+      {
+        "disposition": "supported",
+        "notes": "Verified against data/lab/b4k/step3/results.csv and bracket.csv: 4 rule-(a) FAILs total, 3 with certified real brackets at (0.474,0.1,40), (0.30,0.1,40), (0.90,0.1,40), and 1 unbracketed FAIL at (0.474,0.1,60) with no cause attributed.",
+        "statement": "Exact brackets establish that the dgeev split type is wrong only at the three bracketed rule-(a) FAIL settings (0.474,0.1,40), (0.30,0.1,40) and (0.90,0.1,40). The rule-(a) FAIL at (0.474,0.1,60) has no bracket, and no cause is attributed to it."
+      },
+      {
+        "disposition": "supported",
+        "notes": "Verified in sim/lab/b4k/export_k0.cpp (lines 36, 42) that minK2_run is computed by dsyev directly on the exported L.K, and in step3/results.csv row 5 that minK2_run = -2.581165295e-13 while exact nVV_unprojected = 0. Also checked all other 12 exports (including step-1 inertia_w0474_h02_r40.txt) and confirmed no other export has a dsyev sign error.",
+        "statement": "At (0.474,0.1,60), this run's dsyev on the re-exported matrix gives the near-kernel eigenvalue as -2.581e-13, while the exact inertia of K_VV is 0 (the eigenvalue is positive). This is a dsyev sign error on the export itself and needs no archive–export identity premise."
+      },
+      {
+        "disposition": "supported",
+        "notes": "Verified all 12 minK2_run vs minK2_stored pairs in step{2,3}/results.csv (differences at (0.7,0.2,40), (0.3,0.2,40), (0.7,0.1,40); 7-digit agreement at the other 9), plus step-1 inertia_w0474_h02_r40.txt (-2.448e-13 vs -2.235e-13). Source scopes match REPORT.md §8 D4, REPORT_STEP2.md S2-12, and REPORT_STEP3.md S3-10/S3-11.",
+        "statement": "Archive–export identity is never proven. Comparing archived and export values is descriptive. Attributing an archived output to a solver error on the archived matrix requires identity, which is a HYPOTHESIS with source-specific scope (step-1 D4; S2-12; S3-10/S3-11). minK2 differs between archive and export at (0.70,0.2,40), (0.30,0.2,40) and (0.70,0.1,40). It agrees to 7 printed digits at the other 9 certified settings."
+      },
+      {
+        "disposition": "supported",
+        "notes": "Independently verified Lemma 1 sign identity (EA)^* = -EA => w^*EAv = -(EAw)^*v, Theorem T/T1 premises on all 12 certified rows, and an explicit n=2 example (n(K)=1, S=-3<0, P=0) with Av0=0, Av1=v0 yielding exact linear-in-t secular growth exp(tA)v1 = v1 + t v0.",
+        "statement": "For the 12 exact symmetry-restored targets, Theorem T and Corollary T1 give index 0: the spectrum lies on iR, and zero is a single length-two Jordan block. Linear-in-t secular growth is therefore present. This does not imply boundedness of all solutions, continuum stability or nonlinear stability."
+      },
+      {
+        "disposition": "supported_with_caveats",
+        "notes": "The substantive judgment (0 CONTRADICTED; l.63, 112, 113, 115, 150 and B4S-04, -05(l=0), -14, -23 NEED QUALIFICATION) is well-supported. However, l.151 (B4S-24) is lumped into l.150-151 as NEEDS-QUALIFICATION in Table 3a while classified CONSISTENT in Table 3b; the audit tally prints 6 report locations instead of 5; U-A5 (l.197) is omitted from Table 3a despite being targeted by W2; and B4S-06 is omitted from Table 3b (see F1).",
+        "statement": "No in-scope B4s l=0 statement is CONTRADICTED by B4k steps 1–3a. Report items l.63, 112, 113, 115 and 150–151, and register entries B4S-04, -05 (l=0), -14 and -23, NEED QUALIFICATION. All others are CONSISTENT."
+      },
+      {
+        "disposition": "supported",
+        "notes": "Independently recomputed from data/lab/b4s/verdicts.csv: max strict increase = 1.3206145991971e-7 at (0.3, l=0, R60), min = -3.773942194645e-8 at (0.9, l=0, R40), 23/24 pairs positive. Distinction between threshold comparison and forward error bound is sound.",
+        "statement": "Largest archived strict refinement increase is 1.3206145991971e-7 (0.30, l=0, r_max=60), below the 1e-6 tolerance; 23/24 (omega,l,R) pairs have a positive strict increase; these are threshold comparisons, not forward error bounds."
+      },
+      {
+        "disposition": "supported",
+        "notes": "Correctly classified as HYPOTHESIS and supported by B4s REPORT.md:347-352. Minor caveat in W4 where the numerical fact 'The documented pinned rerun moved none' is placed after the [HYPOTHESIS] tag (see F2).",
+        "statement": "A future B4s rerun could flip an individual binding verdict between INCONCLUSIVE and NO RESOLVED GROWING MODE."
+      },
+      {
+        "disposition": "supported",
+        "notes": "Independently recomputed from data/lab/b4s/spectrum_summary.csv and spectrum_supplementary_h005.csv: max_re=3.621616e-7, im=0, zero1_abs=3.621615e-7 (rel diff 2.761e-7), zero2_abs=3.621616e-7 (rel diff 0.0), margins 7572.23 and 2761.20.",
+        "statement": "The supplementary maximum at (0.30,0.05,40) is max_re = 3.621616e-7 with im_at_max_re = 0. The printed cluster moduli there are zero1_abs = 3.621615e-7 (relative difference 2.76e-7) and zero2_abs = 3.621616e-7 (relative difference 0). Margins below the 1e-3 threshold are 7572 at the verdict settings and 2761 in the supplementary runs."
+      },
+      {
+        "disposition": "supported",
+        "notes": "Confirmed (0.30,0.1,60) is one of the 3 untested l=0 verdict settings in B4k steps 1-3a.",
+        "statement": "Whether the archived maximum at (0.30,0.1,60) is a genuine real pair of its assembled matrix is open (step 3b)."
+      },
+      {
+        "disposition": "supported",
+        "notes": "N3 scope is stated clearly and consistently throughout the audit and register.",
+        "statement": "The audited objects are the M-FLS radial linearization in the B4s Dirichlet-box discretization. Nothing in the audit concerns the foundational Dynamic-Space Hypothesis."
+      }
+    ],
+    "findings": [
+      {
+        "confidence": "high",
+        "evidence": "(1) Table 3a (B4S_CONSISTENCY_AUDIT.md:105) classifies 'l.150–151 | B4S-23/24' as NEEDS-QUALIFICATION, whereas Table 3b (lines 128–129) classifies B4S-23 as NEEDS-QUALIFICATION and B4S-24 (which is TECHNICAL_REPORT.md:151 alone) as CONSISTENT; W6 (line 159) edits only l.150/B4S-23. (2) Line 135 states '[NUM] Tally: ... NEEDS-QUALIFICATION: 6 report locations (l.63, 112, 113, 115, 150–151 counted once)' — there are 5 items in that parenthetical list and 5 NEEDS-QUALIFICATION rows in Table 3a, not 6. (3) U-A5 (TECHNICAL_REPORT.md:197, an l=0 statement in §3.12 explicitly targeted by W2 and R5) is omitted from Table 3a. (4) Register entry B4S-06 (included in Table 3a at l.124–126; sibling controls B4S-36–38 are in Table 3b) is omitted from Table 3b without explanation, while l>=1-only B4S-22 is included in a CONSISTENT row in Table 3b (line 133).",
+        "finding": "Internal contradiction, tally miscount, and entry omissions in the §3 classification tables (Table 3a, Table 3b, and line 135 tally). Specifically, TECHNICAL_REPORT.md:151 / B4S-24 receives two contradictory classifications, the reported NEEDS-QUALIFICATION count is off by one (6 vs 5), U-A5 is missing from Table 3a despite being modified by W2, and B4S-06 is omitted from Table 3b.",
+        "id": "F1",
+        "requested_action": "Split Table 3a l.150–151 into separate rows for l.150 (B4S-23: NEEDS-QUALIFICATION) and l.151 (B4S-24: CONSISTENT) to match Table 3b and W6; add a Table 3a row for §3.12 l.197 (U-A5: NEEDS-QUALIFICATION) if W2 targets it (then the report tally will genuinely be 6, otherwise correct it to 5); add B4S-06 to Table 3b and add an explicit exclusion note in §3b listing the l>=1-only (B4S-09, -17, -22) and RETRACTED (B4S-32–35) entries.",
+        "severity": "major",
+        "target": "research/track-b/B4k-krein-index/B4S_CONSISTENCY_AUDIT.md §3a, §3b, tally (lines 105, 128–135)"
+      },
+      {
+        "confidence": "high",
+        "evidence": "In B4S_CONSISTENCY_AUDIT.md §5 (lines 154–159): W2, W3, and W6 carry no classification label at all; W1 embeds three tags in one paragraph including two non-standard forms ('[NUMERICAL_OBSERVATION, exact]', '[DERIVATION from Theorem T + exact certificates]'); W4 mixes '[NUMERICAL_OBSERVATION]' and '[HYPOTHESIS]' in one block and places the numerical fact 'The documented pinned rerun moved none' after '[HYPOTHESIS]'; W5 uses a compound non-standard label '[DERIVATION + exact NUMERICAL_OBSERVATION]'. Additionally, substantive bullets in §2 (lines 75–78) and §4 (R1, R4, R5, R6) lack classification labels. Note that check_section3.py Rule R5 requires each statement unit in TECHNICAL_REPORT.md §3 to carry exactly one standard label from the 7-label vocabulary.",
+        "finding": "Proposed replacement wording W1–W6 (and several substantive statements in §2 and §4) violate the single-label classification requirement (binding rules, TASK.json success criterion 5, and TECHNICAL_REPORT.md §3 / check_section3.py Rule R5), including missing labels, compound/non-standard tags, and a numerical observation placed under a [HYPOTHESIS] tag in W4.",
+        "id": "F2",
+        "requested_action": "Give every substantive statement in §2, §4, and §5 exactly one valid label from the 7-label vocabulary. Format W1–W6 as drop-in statement units compatible with check_section3.py Rule R5 (splitting multi-kind replacements such as W1, W4, W5, and W6 into separate single-label bullet units, moving 'The documented pinned rerun moved none' into the [NUMERICAL_OBSERVATION] unit of W4, and removing compound tags like '[DERIVATION + exact NUMERICAL_OBSERVATION]').",
+        "severity": "major",
+        "target": "research/track-b/B4k-krein-index/B4S_CONSISTENCY_AUDIT.md §5 (lines 154–159), §2 (lines 75–78), §4 (lines 141–146)"
+      },
+      {
+        "confidence": "high",
+        "evidence": "In Table 3b (B4S_CONSISTENCY_AUDIT.md:112–133): B4S-16 ('T1'), B4S-23 ('K1, S2-2, S3-2'), and B4S-40 ('T1; S2-2, S3-2') omit data-file citations even though data/lab/b4k/step{2,3}/results.csv supply the supporting rows (and Table 3a l.129 already cited results.csv rows for B4S-40); B4S-05, -07, -12, -39 cite generic 'results.csv' without specifying step2/step3 (or step-1 summary.txt); B4S-10,-11,-41 cites 'summary.txt' without path; B4S-36–38 says 'not bearing' without a section reference. In Table 3a l.113 and Table 3b B4S-14, 'none in B4k' overlooks B4k step-1 D4, step-2 §4, step-3 §5 and audit_facts.txt ARCHIVE-vs-EXPORT minK2 lines that directly bear on archive-vs-export non-bit-reproducibility.",
+        "finding": "Incomplete or ambiguous B4k report-section and data-file citations in Table 3a and Table 3b weaken traceability against TASK.json success criterion 2.",
+        "id": "F3",
+        "requested_action": "Provide explicit relative paths (e.g., data/lab/b4k/step{2,3}/results.csv, data/lab/b4k/summary.txt) and report sections on every row of Table 3a and Table 3b where B4k data exist (especially B4S-16, B4S-23, B4S-40), cite REPORT.md §3 for B4S-36–38, and note the B4k archive-vs-export non-reproducibility evidence alongside verdicts.csv for B4S-14.",
+        "severity": "minor",
+        "target": "research/track-b/B4k-krein-index/B4S_CONSISTENCY_AUDIT.md §3a, §3b"
+      },
+      {
+        "confidence": "high",
+        "evidence": "(1) In W2 (line 155): 'because of the sign of a near-kernel eigenvalue of size ~1e-13' — across the 9 archived l=0 settings with n_neg_K=2 in data/lab/b4s/spectrum_summary.csv, minK2 ranges from -1.043e-15 at (0.3,0.2,40) and -8.916e-15 at (0.7,0.1,40) to -3.892e-13 at (0.9,0.2,60) (spanning 1e-15 to 4e-13). (2) In W2: 'The l=0 index statement for the exact targets is supplied by B4k (W1)' omits '12 certified' (leaving 1 UNCERTIFIED and 3 untested). (3) In W5 (line 158): the bracket range '[1.0×10^{-8}, 5.8×10^{-8}]' (verified from step{2,3}/bracket.csv: actual [1.005174e-8, 5.740731e-8]) is neither emitted by b4s_l0_audit.py nor accompanied by a bracket.csv citation, contrary to the header pledge at line 5.",
+        "finding": "Minor quantitative imprecisions in W2 (magnitude range of near-kernel minK2 and unqualified coverage 'for the exact targets') and an uncited bracket interval in W5.",
+        "id": "F4",
+        "requested_action": "In W2, replace 'size ~1e-13' with 'size 1e-15 to 4e-13' (or '<= 4e-13') and write 'for the 12 certified exact targets'; in W5, cite data/lab/b4k/step{2,3}/bracket.csv (and optionally print the min/max real-bracket bounds in b4s_l0_audit.py).",
+        "severity": "minor",
+        "target": "research/track-b/B4k-krein-index/B4S_CONSISTENCY_AUDIT.md §5 W2, W5 (lines 155, 158)"
+      },
+      {
+        "confidence": "high",
+        "evidence": "AUTHOR_RESULT.json:142–147 sets verified=true on the full journal/DOI citation ('Commun. Math. Phys. 327(2), 521–550 (2014), DOI 10.1007/s00220-014-1949-5'), while B4S_CONSISTENCY_AUDIT.md:196 and AUTHOR_RESULT.json:163 explicitly note that only the arXiv abstract page (title, authors, arXiv:1207.3764) was fetched in this session and the journal/DOI came from an earlier reviewer without re-retrieval. (This reviewer independently verified via web search that CMP 327(2), 521–550 (2014), DOI 10.1007/s00220-014-1949-5, arXiv:1207.3764, and Horn & Johnson 2nd ed. 2013 ISBN 9780521548236 Thm 4.5.8 are all accurate.)",
+        "finding": "Marking Bronski–Johnson–Kapitula verified: true in AUTHOR_RESULT.json while the citation string includes unretrieved journal volume/issue/pages and DOI stretches the binding rule ('Mark verified: true only if you actually retrieved the source in this session').",
+        "id": "F5",
+        "requested_action": "Either restrict the verified: true citation string to the arXiv preprint metadata actually retrieved in-session, or retrieve the DOI/journal record directly before marking the full entry verified: true.",
+        "severity": "minor",
+        "target": ".lab/AUTHOR_RESULT.json references[0], B4S_CONSISTENCY_AUDIT.md References"
+      },
+      {
+        "confidence": "high",
+        "evidence": "(1) Dead code at sim/lab/b4k/audit/b4s_l0_audit.py:106–107 ('if t[\"minK2_run\"] != \"\" and ...: pass'). (2) Discriminating control in data/lab/scratch/ctrl_test.py: corrupting minK_tol is caught (exit 1), but corrupting minK_delta and step1rule_minK_ok consistently while leaving minK_run/minK_stored untouched exits 0 and silently changes the tally to both=4, prospective-only=8. (3) The script also assumes n_UW==1 without asserting r['n_UW']=='1' or int(r['nVV_unprojected'])==nvv, does not check step1rule_minK3_ok against float(r['minK3_delta'])<=1e-8, does not assert nUW_plus_tau==1 and nVV_plus_tau==0 for the <-1e-8 count claim in W1/W2, and does not check the 13th (step-1) export's dsyev sign in data/lab/b4k/inertia_w0474_h02_r40.txt. (All of these were independently verified to hold on the committed files.)",
+        "finding": "sim/lab/b4k/audit/b4s_l0_audit.py contains dead code and omits cross-checks on minK_delta, minK3_delta, n_UW, nVV_unprojected, shifted-inertia counts, and the step-1 export dsyev sign.",
+        "id": "F6",
+        "requested_action": "Remove the dead if/pass block at lines 106–107 and add assertions cross-checking minK_delta against abs(minK_run - minK_stored), minK3_delta <= 1e-8, n_UW == 1, nVV_unprojected == n_K0fl - 1, and nUW_plus_tau == 1 / nVV_plus_tau == 0, plus a check of the step-1 export minK2 sign and emission of the 7 real-bracket bounds.",
+        "severity": "minor",
+        "target": "sim/lab/b4k/audit/b4s_l0_audit.py lines 100–110"
+      },
+      {
+        "confidence": "high",
+        "evidence": "Re-running python3 -I sim/lab/d1_register/check_register.py --brief confirms exit 1 with 6 pre-existing unmapped task review records (t1207-824fa8, t1207-a717e8, t1208-147b11, t1208-2a9e35, t1208-776601, t1208-9b10a8) in sim/lab/d1_register/review_mapping_r2.json (outside scope_paths). Also confirmed docs/research/review-records/ contains no record for t1208-cb1519, so completeness of R1–R6 against the earlier review cannot be independently audited from this snapshot alone.",
+        "finding": "Confirmation of R2 out-of-scope status, non-editing of TECHNICAL_REPORT.md/CLAIMS_REGISTER.md, and snapshot-level limitation on verifying R1–R6 completeness.",
+        "id": "F7",
+        "requested_action": "No change required in this task for R2 (requires an authorized register-mapping task to update sim/lab/d1_register/review_mapping_r2.json). Consider noting in §4 that the R1–R6 list is taken from the continuation brief because t1208-cb1519's review record is not committed in docs/research/review-records/.",
+        "severity": "suggestion",
+        "target": "research/track-b/B4k-krein-index/B4S_CONSISTENCY_AUDIT.md §4 R2, §6"
+      }
+    ],
+    "independence_note": "Independently re-derived: (1) Lemma 1 sign identity (EA)^* = -EA => w^*EAv = -(EAw)^*v (checked analytically and on a random complex n=4 test pair to 6.7e-16); (2) parity proof det(A - lambda I) = det(lambda^2 I + lambda G + K) and constructed an explicit n=3 odd-inertia counterexample (K=diag(-1,-4,-9), nonzero skew G) with 3 positive real eigenvalues, confirming odd inertia forces at least one (not exactly one) positive real root; (3) explicit n=2 example (n(K)=1, S=-3<0, P=0) demonstrating exact linear secular growth exp(tA)v1 = v1 + t v0. Independently re-ran: (a) sim/lab/b4k/audit/b4s_l0_audit.py into scratch (byte-identical to committed audit_facts.txt and dual_tolerance.csv); (b) a separate from-scratch Python script (data/lab/scratch/rev_verify.py) recomputing all 12 dual-tolerance rows from minK_run/minK_stored/minK3_run/minK3_stored, n_UW/nVV_unprojected/n_K0fl, all 13 exports' dsyev signs (including step-1 inertia_w0474_h02_r40.txt and verifying export_k0.cpp computes minK2_run directly on exported L.K), all 7 real bracket bounds, B4S-04/B4S-14 metrics, and all 12 committed B4k SHA256SUMS.txt digests (12/12 OK); (c) discriminating mutation controls on a shadow copy of b4s_l0_audit.py (data/lab/scratch/ctrl_test.py: minK_tol corruption caught, minK_delta corruption missed); (d) check_register.py, check_section3.py, make verify, make replay-check, and make stage0-verify (followed by make clean); (e) web verification of both references (Bronski–Johnson–Kapitula CMP 2014 / DOI / arXiv:1207.3764 and Horn & Johnson 2nd ed. 2013 ISBN 9780521548236 Thm 4.5.8).",
+    "reproduced": [
+      {
+        "cmd": "python3 -I sim/lab/b4k/audit/b4s_l0_audit.py --outdir data/lab/scratch/rev_audit",
+        "matched": true,
+        "notes": "Exit 0. Output files audit_facts.txt and dual_tolerance.csv are byte-identical to committed data/lab/b4k/audit/ outputs."
+      },
+      {
+        "cmd": "python3 -I sim/lab/d1_register/check_register.py --brief",
+        "matched": true,
+        "notes": "Exit 1. Matched: RESULT: FAIL (6 problems), exact same 6 pre-existing unmapped review records outside scope_paths."
+      },
+      {
+        "cmd": "python3 -I sim/lab/d2_report/check_section3.py",
+        "matched": true,
+        "notes": "Exit 0. Matched: RESULT: PASS (0 failures), 67/67 checked values agreeing on unchanged TECHNICAL_REPORT.md."
+      },
+      {
+        "cmd": "make verify",
+        "matched": true,
+        "notes": "Exit 0. Matched: SUMMARY: 30 passed, 0 failed (Apple clang 21.0.0; binaries removed afterward with make clean)."
+      },
+      {
+        "cmd": "make replay-check",
+        "matched": true,
+        "notes": "Exit 0. Matched: REPLAY REGRESSION CHECKS: 82 passed, 0 failed; BOUNDARY SELF-TEST SUMMARY: 11/11 discriminating controls passed; --self-test-fail exited 1 as required."
+      },
+      {
+        "cmd": "make stage0-verify",
+        "matched": true,
+        "notes": "Exit 0. Matched: stage0-verify: VERIFIED OK, both optimization levels; negative control PASS, both optimization levels (Python 3.14.8)."
+      },
+      {
+        "cmd": "python3 -I data/lab/scratch/rev_verify.py && python3 -I data/lab/scratch/ctrl_test.py",
+        "matched": true,
+        "notes": "Independent scratch verification & discriminating controls: all committed B4k/B4s metrics, 12/12 B4k SHA256SUMS, Lemma 1 sign, n(K)=3 counterexample, and Jordan secular-growth example verified; ctrl_test.py caught minK_tol corruption (exit 1) and exposed unguarded minK_delta corruption (exit 0, see F6)."
+      }
+    ],
+    "summary": "The scientific core of the B4k->B4s l=0 consistency audit is strong, well-scoped (N3), governance-compliant (4 new files strictly inside scope_paths, no frozen files edited, no statuses promoted, no verdicts relabelled, all mandatory repository checks pass), and numerically reproducible. The three-object separation (exact target, re-exported matrix, archived spectrum), the 12-setting dual-tolerance table (3 both, 9 prospective-only), the odd-inertia parity-vs-uniqueness correction, the length-2 Jordan secular-growth caveat, the unattributed (0.474,0.1,60) rule-(a) FAIL, and the export-level dsyev sign error at (0.474,0.1,60) all survive independent verification. Verdict is REVISE due to two fixable major defects in B4S_CONSISTENCY_AUDIT.md: (F1) a direct classification contradiction for TECHNICAL_REPORT.md:151 / B4S-24 between Table 3a (NEEDS-QUALIFICATION) and Table 3b (CONSISTENT), a [NUM] tally error (6 vs 5), omission of U-A5 (l.197) from Table 3a despite W2 targeting it, and omission of B4S-06 from Table 3b; and (F2) missing, compound, or non-standard classification labels across proposed wording W1–W6 (including a numerical fact placed under [HYPOTHESIS] in W4) that violate the single-label rule and check_section3.py Rule R5. Four minor findings (table data-file citations, minor W2/W5 imprecisions, verified: true on unretrieved journal/DOI metadata, and dead code / missing cross-checks in b4s_l0_audit.py) are also straightforward to resolve. The pre-existing check_register.py failure (R2) is confirmed out of scope.",
+    "verdict": "revise"
+  },
+  "note": "Recorded verbatim by the lab runner from its local invocation log, under owner decision OD-003 (option A). This record is provenance only. It does not change the status of any claim; claims-register updates require a reviewed lab PR.",
+  "revision_note": "This review is of an earlier revision whose patch is not the integrated one; the integrated revision has its own record."
+}

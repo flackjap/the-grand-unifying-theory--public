@@ -1,0 +1,137 @@
+{
+  "schema": "gutlab-review-record/1",
+  "task_id": "t1210-a1312b",
+  "task_title": "B4k step 3b (size-bounded): certified l=0 Hamiltonian–Krein count and floating-pair parity test at the three remaining h=0.1, r_max=60 B4s settings (ω ∈ {0.30, 0.70, 0.90}, N=599), plus a preregistere",
+  "track": "B",
+  "task_author_provider": "claude",
+  "reviewer_provider": "antigravity",
+  "reviewer_model": "gemini-4-neon-high",
+  "reviewer_session": "1ad0c535-5872-41d5-836d-9c9048ff4ed2",
+  "invocation_id": 181,
+  "reviewed_at": "2026-12-10T12:03:19+01:00",
+  "independence": "cross-provider",
+  "revision": 0,
+  "reviewed_patch_sha256": "376adfb2c564481ada90654e728d76228ee5ddbda266dcb28706e561e69c66a9",
+  "integrated_revision": true,
+  "commit_sha": "7f79bbf605de3ea36214ff3ac4f21f3a78b1771f",
+  "pr": "https://github.com/flackjap/the-grand-unifying-theory/pull/66",
+  "verdict": "accept",
+  "review": {
+    "claim_dispositions": [
+      {
+        "disposition": "supported",
+        "notes": "Reproduced bit-for-bit via B4K3B_OUT/B4K3B_SCRATCH sh sim/lab/b4k/run_step3b.sh (768 s total, exit 0): all 5 export SHA256s and every non-timing cell of results.csv and checks.csv match identically; verdicts are 3 x INDEX-ZERO-PROVEN, 0 INDEX-MISMATCH, 0 UNCERTIFIED. Independently verified K_VV exact Fraction inertias (1/0/0), exact eta and mu1, and 100-digit Decimal K_UW inertias (1/1/1) and S (max residual <= 5.4e-96) to all 13 printed digits.",
+        "statement": "At (0.30,0.1,60), (0.70,0.1,60) and (0.90,0.1,60), N=599, the exact certification gives P=0 for the exact-kernel target pair (k_r+2k_c+2k_i^- = 0). All binding checks pass, and the stored spectrum is consistent-with-0. Verdict: INDEX-ZERO-PROVEN at all three, with 0 INDEX-MISMATCH and 0 UNCERTIFIED."
+      },
+      {
+        "disposition": "supported",
+        "notes": "Verified against data/lab/b4s/spectrum_summary.csv (row 5: 0.300, l=0, h=0.100, r_max=60.0, max_re=1.320615e-07) and data/lab/b4k/audit/audit_facts.txt line 44 (B4S-03 max_re), and reproduced P=0 / INDEX-ZERO-PROVEN at (0.30,0.1,60). Properly scoped to these finite matrices.",
+        "statement": "No INDEX-MISMATCH occurred, including at (0.30,0.1,60), which holds the largest archived l=0 real part (B4S-03, 1.320615e-7). The B4s artefact reading is not contradicted at these settings."
+      },
+      {
+        "disposition": "supported",
+        "notes": "Reproduced identically: rule (a) PASS at (0.30,0.1,60) and (0.70,0.1,60), FAIL at (0.90,0.1,60) where n(K0fl)=1, K0fl_nonsingular=True, and dgeev returns -7.3150414199e-15 +- 4.6465561677e-08 i (n_posreal=0). Combined with step-3a summary.txt (FAIL=4, PASS=1), the 8-setting h=0.1 tally is 5 FAIL and 3 PASS.",
+        "statement": "Floating-pair rule (a) gives 1 FAIL and 2 PASS. At (0.90,0.1,60), n(K0fl)=1 and K0fl is nonsingular, but dgeev returns the pair -7.3e-15±4.6466e-8 i and no positive real eigenvalue: FAIL. Across the h=0.1 settings of steps 3a and 3b, the tally is 5 FAIL and 3 PASS."
+      },
+      {
+        "disposition": "supported",
+        "notes": "Corollary T0 (REPORT.md §2.3) and Lemma B3 (REPORT_STEP2.md §5) with exact n(K0fl)=1 and nonsingularity force k_r=1 (unique positive real eigenvalue). Exact n(K0fl)=1 and nonsingularity were reproduced and independently verified; magnitude at (0.30,0.1,60) is accurately described as uncertified, and dgeev=1.3206e-7 vs pred_mag=5.3774e-8 match results.csv.",
+        "statement": "By T0 with n(K0fl)=1 and K0fl nonsingular, each exported floating pair has exactly one positive real eigenvalue. At (0.30,0.1,60) a real pair therefore genuinely exists, but its magnitude is not certified: dgeev gives 1.3206e-7 and the first-order value is 5.3774e-8."
+      },
+      {
+        "disposition": "supported",
+        "notes": "Reproduced bit-identical export SHA256 8f842b77c3b486d5976c9ba6e047e3a664e6c1bd341d8c26897b88f5f99b5aa5 and identical bracket outputs (n_neg 600/599, sign det Q -1/+1, lam_lo=6.126356e-08, lam_hi=6.251503e-08, dgeev_mag=1.223930e-07). Independently verified sign det Q at lam=0 (-1), lam_lo (-1), lam_hi (+1), and dgeev_mag (+1) via 100-digit Decimal LDL^T, with bisected root 6.187739715035e-08 inside the certified interval. See minor finding F2 regarding the prose '(factor 1.978)' being |lambda|_dgeev/m_pred rather than the certified ratio interval [1.957, 1.998].",
+        "statement": "The preregistered bracket at (0.474,0.1,60), on a SHA256-identical re-export, certifies a unique positive real eigenvalue in [6.126356e-08, 6.251503e-08]. dgeev's |λ|=1.223930e-07 lies outside, so the step-3a rule (a) FAIL there is a dgeev split-type error. It remains counted as a FAIL."
+      },
+      {
+        "disposition": "supported",
+        "notes": "dual_tolerance.csv reproduced byte-for-byte (SHA256 1cca0f96401686d3b5b736024d31b586fd8de88dae59d0afcdab4524aab547e9). Independent recomputation of |minK_run - minK_stored| and half_ulp_printed(minK_stored)+1e-8 confirmed 4.020e-09 <= 1e-8 at 0.30, and 2.600e-08 / 3.720e-08 > 1e-8 (but <= 6.0e-8) at 0.70 and 0.90. Combined with data/lab/b4k/audit/dual_tolerance.csv (3 both, 9 prospective-only), totals over 15 INDEX-ZERO-PROVEN settings are 4 both and 11 prospective-only. No choice made between readings.",
+        "statement": "Dual tolerance: the step-1 rule holds only at (0.30,0.1,60) (Δ=4.02e-9). The prospective rule holds at all three. Over all 15 INDEX-ZERO-PROVEN settings, both readings hold at 4 and only the prospective one at 11. No choice is made between them (OD-005)."
+      },
+      {
+        "disposition": "supported",
+        "notes": "Verified against data/lab/b4k/audit/audit_facts.txt COVERAGE line (16 l=0 settings: 12 INDEX-ZERO-PROVEN, 1 UNCERTIFIED at (0.474,0.2,40), 3 untested) plus the 3 newly certified step-3b settings = 15 INDEX-ZERO-PROVEN, 1 UNCERTIFIED, 0 untested.",
+        "statement": "Coverage of the 16 l=0 verdict settings: 15 INDEX-ZERO-PROVEN, 1 UNCERTIFIED ((0.474,0.2,40)) and 0 untested."
+      },
+      {
+        "disposition": "supported_with_caveats",
+        "notes": "Properly classified as HYPOTHESIS (low confidence) and explicitly notes neither setting has an exact bracket. Minor caveat (F2): the supporting evidence says 'all within ±1% of the first-order value', whereas outward 12-bit dyadic rounding widens the factor-1.01 brackets up to +1.031% at (0.474,0.1,60) and +1.014% in step 3a (i.e. ±1.04%, as corrected in REPORT_STEP2.md). Note that independent non-certified 100-digit Decimal bisection found roots 5.377382315396e-08 at (0.30,0.1,60) and 3.572901166842e-08 at (0.90,0.1,60), consistent with the hypothesis.",
+        "statement": "The exact positive eigenvalue at (0.30,0.1,60) is probably near 5.4e-8, and the (0.90,0.1,60) FAIL is probably also a dgeev split-type error. Neither has been tested by an exact bracket."
+      }
+    ],
+    "findings": [
+      {
+        "confidence": "high",
+        "evidence": "REPORT_STEP3B.md:83 asserts that this run's dgeev(A) cluster at (0.474,0.1,60) 'equals the step-3a values to all printed digits (6.0194234262e-14 +- 1.2239297754e-7 i in step-3a results.csv; |lambda|=1.223930e-7 in bracket.csv)', and AUTHOR_RESULT.json negative_results states 'The eigenvalues agree with step 3a to all printed digits.' However, committed data/lab/b4k/step3b/bracket.csv only records 7-digit dgeev_mag=1.223930e-07 and dgeev_type=IMAG, not A_z0/A_z1. The full-precision components exist only in the uncommitted scratch file dgeev_w474_r60_h01.txt, whereas binding rules state nothing in scratch is durable evidence. Independent reproduction confirmed dgeev_w474_r60_h01.txt does indeed give A_z0=6.01942342617159286e-14 + 1.22392977543578575e-07 i (matching step 3a to all printed digits), so the statement is factually correct upon reproduction.",
+        "finding": "Full-digit dgeev eigenvalue equality at (0.474,0.1,60) is verified only in uncommitted scratch output, while committed bracket.csv preserves only 7-digit |lambda| and type.",
+        "id": "F1",
+        "requested_action": "In future runs (or if revised), either record A_z0/A_z1 in bracket.csv or scope the durable claim to the 7-digit dgeev_mag and type recorded in bracket.csv. No rework required for acceptance since this affects only the secondary D1 note, not any verdict or bracket certification.",
+        "severity": "minor",
+        "target": "research/track-b/B4k-krein-index/REPORT_STEP3B.md:83; data/lab/b4k/step3b/bracket.csv"
+      },
+      {
+        "confidence": "high",
+        "evidence": "Direct check via certify_step2.dyadic_out on m=6.187740e-08 (BRACKET=1.01, LAM_BITS=12) gives lam_lo=6.126356311142445e-08 (-0.992%) and lam_hi=6.251502782106400e-08 (+1.031%), and step-3a brackets reach +1.014%; thus 'within +-1%' in REPORT_STEP3B.md:71, PREREG_STEP3B.md:10, and AUTHOR_RESULT.json claim 8 slightly understates the outward-rounded bracket width (up to +-1.04%, as corrected in REPORT_STEP2.md §8 D8 F2). Likewise, REPORT_STEP3B.md:15 and :78 cite '(factor 1.978)' (copied from unchanged bracket_summary, which prints mobs/mpred = 1.2239297754e-7 / 6.187740e-8 = 1.977992) without noting that the certified ratio |lambda|_dgeev / lambda* lies in the outward-rounded interval [1.957, 1.998].",
+        "finding": "Minor numeric wording imprecisions: 'within ±1%' omits the outward 12-bit dyadic widening (up to +1.031% here), and '(factor 1.978)' is |lambda|_dgeev / m_pred rather than the certified ratio interval [1.957, 1.998].",
+        "id": "F2",
+        "requested_action": "If revising prose, write 'within ±1.04% (factor 1.01 with outward 12-bit dyadic rounding)' and state that 1.978 is relative to m_pred while the certified ratio |lambda|_dgeev/lambda* lies in [1.957, 1.998]. No impact on certified intervals or verdicts.",
+        "severity": "minor",
+        "target": "research/track-b/B4k-krein-index/REPORT_STEP3B.md:15,:71,:78; AUTHOR_RESULT.json claim 8"
+      },
+      {
+        "confidence": "high",
+        "evidence": "PREREG_STEP3B.md §S6 allowed launching the single command sh sim/lab/b4k/run_step3b.sh with the tool's background option due to the 600 s tool foreground cap, specifying 'awaited without polling (one completion notification)'. AUTHOR_RESULT.json commands_run and REPORT_STEP3B.md:116 (D2) disclose that the author read stdout twice, waited via 'tail -f | grep -m1' (which hit 600 s), and then ran an 'until grep -q ^exit ...; do ...; done' loop. Because only the single preregistered command ran (<=4 internal workers, 700 s < 1200 s cap, zero background job batches) and the polling had zero effect on outputs, this does not trigger the TASK.json failure criterion ('Launching background job batches and polling them'), and it was transparently disclosed in D2.",
+        "finding": "Minor procedural deviation in D2: waiting on the single command used an 'until grep' polling loop after the 600 s waiter timeout, slightly deviating from PREREG_STEP3B §S6 'without polling'.",
+        "id": "F3",
+        "requested_action": "No rework needed; deviation is already honestly disclosed in D2 and does not affect reproducibility or scientific validity. In future runs, prefer a single reactive completion wakeup without shell polling loops.",
+        "severity": "minor",
+        "target": "research/track-b/B4k-krein-index/REPORT_STEP3B.md:116; AUTHOR_RESULT.json commands_run"
+      },
+      {
+        "confidence": "high",
+        "evidence": "data/lab/b4k/step3b/checks.csv has result=='FAIL' on 3 rows (two secondary step-1-rule minK rows and rule (a) at #3), plus result=='FAIL(a')' on row 71 (setting #3, rule (a') secondary) and DIFFER on the secondary REPRO dgeev hash row. REPORT_STEP3B.md:49 says '(checks.csv: the only FAIL rows are the two secondary step-1-rule minK rows and the rule (a) row at #3)', which is literally true for exact string 'FAIL' but omits 'FAIL(a')'.",
+        "finding": "Minor prose polish: REPORT_STEP3B.md §3.1 enumerates literal 'FAIL' rows in checks.csv without mentioning the secondary 'FAIL(a')' row at #3.",
+        "id": "F4",
+        "requested_action": "Optional wording clarification to note 'FAIL(a')' alongside 'FAIL' when summarizing checks.csv.",
+        "severity": "suggestion",
+        "target": "research/track-b/B4k-krein-index/REPORT_STEP3B.md:49"
+      }
+    ],
+    "independence_note": "Independently verified the patch, mathematics, governance, controls, and full numerical pipeline without relying on the author's reported outputs: (1) Checked .lab/PATCH.diff scope and size (10 new files, 85,809 bytes, no binaries, strictly inside scope_paths, zero edits to frozen/earlier files) and verified PREREG_STEP3B.md SHA256 against run_step3b.sh and all 5 committed data SHA256s. (2) Re-derived Lemma 1 (REPORT.md §2.2), confirming every equality in (EA)^T=-EA and E(Av,w)=w*EAv=-(EAw)*v=-w*A*Ev=-E(v,Aw) holds identically (confirming author D4), and checked Theorem T, Corollary T0, Lemmas B1-B3, and all preregistered rules copied from PREREG_STEP3.md. (3) Re-ran sh sim/lab/b4k/run_step3b.sh end-to-end into $LAB_SCRATCH (768 s, exit 0), reproducing all 5 export SHA256s, synthetic_control.csv, dual_tolerance.csv byte-for-byte, and every non-timing cell of results.csv, bracket.csv, and checks.csv (aside from wall-time-dependent dgeev file hash). (4) Wrote and ran a from-scratch independent verifier (data/lab/scratch/indep_verify.py, importing no sim/lab/b4k modules) using exact Fraction banded LDL^T on K_VV (+-tau, 0) and 100-digit Decimal banded LDL^T on K_UW (+-tau, 0), S (max solve residual <= 5.4e-96), and J Q(lam) at lam=0, lam_lo, lam_hi, dgeev_mag, plus 35-step root bisection across all four N=599 exports — matching every exact inertia, eta, mu1, S (13 digits), and bracket sign. (5) Ran discriminating negative controls: injected a 1-byte tamper on the (0.474,0.1,60) re-export and injected export failures on #1-#3 against unmodified certify_step3b.py, confirming fail-closed bracket rejection (NOT RUN) and operational UNCERTIFIED handling; also ran pencil selftest, gate G1, and prestated() unit tests. (6) Independently compiled (into $LAB_SCRATCH) and ran the three repository verification suites (verify, replay-check, stage0-verify); all exited 0 with 0 failures.",
+    "reproduced": [
+      {
+        "cmd": "shasum -a 256 research/track-b/B4k-krein-index/PREREG_STEP3B.md && (cd data/lab/b4k/step3b && shasum -a 256 -c <(grep -v '^#' SHA256SUMS.txt | head -n 5))",
+        "matched": true,
+        "notes": "PREREG_STEP3B.md SHA256 matches frozen hash f735b136...3344 in run_step3b.sh; all 5 committed data files pass SHA256SUMS.txt check."
+      },
+      {
+        "cmd": "B4K3B_OUT=\"$LAB_SCRATCH/rev_step3b_out\" B4K3B_SCRATCH=\"$LAB_SCRATCH/rev_step3b_scr\" sh sim/lab/b4k/run_step3b.sh > \"$LAB_SCRATCH/rev_step3b_stdout.txt\" 2>&1",
+        "matched": true,
+        "notes": "Exited 0 in 768 s (cap 1200 s). All 5 k0_export_*.txt and synthetic_control.csv matched SHA256 bit-for-bit; dual_tolerance.csv matched byte-for-byte; results.csv and bracket.csv had 0 non-timing diffs; checks.csv matched on all rows except the expected wall-time-dependent secondary dgeev file SHA256."
+      },
+      {
+        "cmd": "python3 -I sim/lab/b4k/certify_step2.py selftest && python3 -I sim/lab/b4k/certify_step3.py gate1",
+        "matched": true,
+        "notes": "Both exited 0: PENCIL SELF-TEST premise violations rejected 4/4, random valid pencils 30/30 real and 30/30 imag PASS; GATE G1 compared=221 zero-pivot-agree=19 mismatches=0 -> PASS."
+      },
+      {
+        "cmd": "python3 -I \"$LAB_SCRATCH/indep_verify.py\" \"$LAB_SCRATCH/rev_step3b_scr\"",
+        "matched": true,
+        "notes": "Independent no-import Fraction + 100-digit Decimal verifier confirmed K_VV exact inertias (1/0/0), K_UW inertias (1/1/1), exact eta/mu1, S to all 13 printed digits (max solve residual <= 8.77e-94), and at (0.474,0.1,60) sign det Q at lam=0 (-1), lam_lo (-1), lam_hi (+1), dgeev_mag (+1) with bisected root 6.187739715035e-08 inside [6.126356e-08, 6.251503e-08]."
+      },
+      {
+        "cmd": "sh \"$LAB_SCRATCH/run_neg_ctrl.sh\"",
+        "matched": true,
+        "notes": "Discriminating fail-closed control on unmodified certify_step3b.py: 1-byte tamper on (0.474,0.1,60) export triggered REPRO FAIL and blocked bracket (NOT RUN); injected export failures at #1-#3 recorded 3 x UNCERTIFIED (NOT RUN, operational) across results.csv, checks.csv, dual_tolerance.csv, and summary.txt."
+      },
+      {
+        "cmd": "Repository checks (verify, replay-check, stage0-verify; C++ binaries compiled into $LAB_SCRATCH/make_check, Apple clang 21.0.0, Python 3.14.8)",
+        "matched": true,
+        "notes": "verify: SUMMARY: 30 passed, 0 failed; replay-check: REPLAY REGRESSION CHECKS: 82 passed, 0 failed, BOUNDARY SELF-TEST SUMMARY: 11/11 discriminating controls passed, --self-test-fail exit=1; stage0-verify: VERIFIED OK, both optimization levels; negative control PASS, both optimization levels."
+      }
+    ],
+    "summary": "Independent adversarial review of B4k step 3b (PREREG_STEP3B.md, REPORT_STEP3B.md, sim/lab/b4k/certify_step3b.py, sim/lab/b4k/run_step3b.sh, data/lab/b4k/step3b/*): verdict ACCEPT. All 10 patch files (85.8 KB, no binaries) are strictly inside scope_paths with zero edits to frozen or earlier files. Full end-to-end reproduction of sh sim/lab/b4k/run_step3b.sh into $LAB_SCRATCH exited 0 in 768 s (cap 1200 s) and matched all 5 export SHA256s bit-for-bit, dual_tolerance.csv byte-for-byte, and every non-timing cell of results.csv, bracket.csv, and checks.csv (3 x INDEX-ZERO-PROVEN including B4S-03 maximum (0.30,0.1,60); rule (a) 1 FAIL at (0.90,0.1,60) and 2 PASS; certified bracket [6.126356e-08, 6.251503e-08] at (0.474,0.1,60) with dgeev 1.223930e-07 outside; 16-setting coverage 15 INDEX-ZERO-PROVEN / 1 UNCERTIFIED / 0 untested; dual-tolerance reported side-by-side without choosing). An independent no-import Fraction + 100-digit Decimal verifier confirmed every inertia, eta, mu1, S (13 digits, solve residual <= 8.8e-94), and bracket sign (plus lam=0 and lam=dgeev_mag controls); a fail-closed negative control confirmed unmodified certify_step3b.py blocks the bracket on 1-byte export tamper and logs operational UNCERTIFIED on export failure; Lemma 1 in REPORT.md §2.2 was independently verified error-free (confirming D4); and all three repository verification suites (verify, replay-check, stage0-verify) passed. No critical or major findings; three minor notes (F1 scratch-only full dgeev digits at 0.474, F2 +-1% / factor-1.978 wording precision, F3 D2 polling loop) and one wording suggestion (F4).",
+    "verdict": "accept"
+  },
+  "note": "Recorded verbatim by the lab runner from its local invocation log, under owner decision OD-003 (option A). This record is provenance only. It does not change the status of any claim; claims-register updates require a reviewed lab PR."
+}

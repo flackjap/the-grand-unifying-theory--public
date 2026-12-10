@@ -1,0 +1,12 @@
+gate,kind,R,cap,compared_with,result,differing_fields
+GA,single0,0.0000,5000,stage2a ladder.csv,IDENTICAL,
+GA,single0,0.0000,1000000,stage2a ladder.csv,IDENTICAL,
+GA,two,29.0000,5000,stage2a ladder.csv,IDENTICAL,
+GA,two,29.0000,1000000,stage2a ladder.csv,IDENTICAL,
+GA,two,30.0000,5000,stage2a ladder.csv,IDENTICAL,
+GA,two,30.0000,1000000,stage2a ladder.csv,IDENTICAL,
+GA,two,31.0000,5000,stage2a ladder.csv,IDENTICAL,
+GA,two,31.0000,1000000,stage2a ladder.csv,IDENTICAL,
+GB,single0,0.0000,5000,GA single0 bc=origin output,IDENTICAL,
+GB,single0,0.0000,1000000,GA single0 bc=origin output,IDENTICAL,
+SUMMARY,,,,orig_src_sha_ok=1,PASS,10 comparisons

@@ -1,0 +1,177 @@
+{
+  "schema": "gutlab-review-record/1",
+  "task_id": "t1210-ec4131",
+  "task_title": "B6d stage 2a (size-bounded): converged σ-solves on the B6C-12 grid set (G_ref, G_h32, G_h16, G_r80) at R0 ∈ {24, 30, 36}. Do the B6C-12 bounds, the B6c tests (a)/(b)/(c) and the B6C-07 solver-artifact",
+  "track": "B",
+  "task_author_provider": "claude",
+  "reviewer_provider": "codex",
+  "reviewer_model": "default",
+  "reviewer_session": "01a25f4a-e110-72e3-a434-0ab226253c78",
+  "invocation_id": 174,
+  "reviewed_at": "2026-12-10T10:31:12+01:00",
+  "independence": "cross-provider",
+  "revision": 1,
+  "reviewed_patch_sha256": "77bdf3371b380e6f2fb471cb32e1c84c29a2053b43ce25a54237f7837cdfa809",
+  "integrated_revision": false,
+  "commit_sha": null,
+  "pr": null,
+  "verdict": "revise",
+  "review": {
+    "verdict": "revise",
+    "summary": "NUMERICAL_OBSERVATION: The full solver rerun reproduced the scientific results for the constrained S1+S1 configuration at the specified grids, separations, and SOR stopping rule. All three binding bounds hold, no binding test flips, the secondary F1 crossing is confirmed, and the preregistered four-quantity order criterion is not supported. Revision is required because the workflow can certify failed regression processes and mishandle incomplete runs.",
+    "findings": [
+      {
+        "id": "R1",
+        "severity": "major",
+        "target": "run_stage2.py:190, 284–321, 418–423, 781–802",
+        "finding": "NUMERICAL_OBSERVATION: The regression gate can certify failed processes or a receipt with a failed comparison.",
+        "evidence": "A scratch stand-in replayed matching gate checkpoints and exited 1 for all five jobs. Both `gate` and `collect` exited 0, and collection printed `GATE PASS`. In a separate control, I changed the first G1 detail row to `identical=0,mismatch=F_ext` while retaining the summary PASS. `analyze` exited 0 and printed all three BOUND-HOLDS verdicts. The collector uses field equality alone, and the analyzer trusts only the summary row and applies UNCERTIFIED after scoring.",
+        "confidence": "high",
+        "requested_action": "Require successful gate processes and all nine expected comparisons, reject inconsistent or incomplete receipts before scoring, and add controls for both failures."
+      },
+      {
+        "id": "R2",
+        "severity": "major",
+        "target": "run_stage2.py:110–151, 190–269, 325–346, 457–472",
+        "finding": "NUMERICAL_OBSERVATION and DERIVATION: The runtime checks do not enforce the claimed hard total budget or preserve timeout status through scoring.",
+        "evidence": "Control L2 started with 1797 s used and recorded 3.131 s for the killed command, totaling 1800.131 s. The deadline is checked after a 0.1 s sleep and process polling. Gate and pilot use the full default deadline regardless of remaining budget. Collection retains checkpoint rows without consulting per-job process exits, and analyzer eligibility reduces missing checkpoints to NOT-RUN even when timing identifies a timeout. The secondary launcher also lacks the preregistered invocation-time check, which the original report records as a manual check.",
+        "confidence": "high",
+        "requested_action": "Use a monotonic deadline with time reserved for process cleanup, apply the total budget to every solver phase, and carry job status into eligibility. Preserve the preregistered exception for a final checkpoint emitted before a timeout. Enforce or explicitly require the manual secondary invocation-time check in the reproduction instructions."
+      },
+      {
+        "id": "R3",
+        "severity": "minor",
+        "target": "REPORT_STAGE2.md §§8–9 and AUTHOR_RESULT claim 1",
+        "finding": "NUMERICAL_OBSERVATION: The description of incomplete-input behavior overstates what the analyzer and its controls establish.",
+        "evidence": "C3 returned three conditional HOLDS rows and three conditional BOUND-HOLDS aggregates for an unconverged input. This is the conditional branch documented in report §9 item 7 and permitted by the frozen preregistration. It contradicts the unqualified statement in item 6 and the author claim that any such cell or aggregate is NOT-DETERMINED. The h-order output also labels fits from unconverged final checkpoints as `converged_p`, with eligibility only in a separate field.",
+        "confidence": "high",
+        "requested_action": "Distinguish flip eligibility from conditional bound estimates in the report and structured claims. Label fits from unconverged checkpoints as diagnostics."
+      },
+      {
+        "id": "R4",
+        "severity": "minor",
+        "target": "REPORT_STAGE2.md §§6, 8, 11–12 and 15",
+        "finding": "DERIVATION: Two definitions need correction, and the report needs consistent claim labels.",
+        "evidence": "Report §§6 and 11 place D2 in the historical (a1) test. B6c PLAN §5 and `sim/lab/b6c/analyze.py:281` use F_corr and D1 only. Report §8 conflates the search interval for p, (10⁻⁶, 8), with the admissible ratio interval, approximately (0.553142, 6.385495), obtained by evaluating the unequal-spacing function at those endpoints. The register implications are inconsistently classified, and §15 uses ESTABLISHED for an administrative statement about sources.",
+        "confidence": "high",
+        "requested_action": "Describe D2 as a diagnostic, distinguish the p and ratio intervals, and apply the required claim categories to the substantive statements in the register implications. Retain the existing N3 scope."
+      },
+      {
+        "id": "R5",
+        "severity": "minor",
+        "target": "Patch scope, r0 check provenance, and REPORT_STAGE2.md §14",
+        "finding": "OPEN_QUESTION: The cumulative patch is in scope. The original check commands may have produced out-of-scope executables.",
+        "evidence": "The 244,740-byte patch has 16 files, all within scope_paths. It changes no frozen file, solver source, verification code, or numerical acceptance threshold. The report records that r0 ran Make in the working tree. The Makefile builds two executables there if absent or stale. This snapshot cannot establish their pre-run state. The reported r1 scratch procedure and my scratch reruns keep build products within the sanctioned area.",
+        "confidence": "high",
+        "requested_action": "Keep the r0 deviation and its uncertainty in the record. Include the available execution receipt if it resolves whether the files were created."
+      }
+    ],
+    "reproduced": [
+      {
+        "cmd": "python3 -I sim/lab/b6d/stage2/run_stage2.py build → gate → collect → pilot → ladder h32, h16_24, h16_30, h16_36, r80, ref_24, r52, z60 → collect → analyze → diag",
+        "matched": true,
+        "notes": "Scratch rerun with Apple clang 21.0.0 and Python 3.9.6. GATE PASS, 53 capped comparisons with zero mismatches, and 60 final solves meeting the stopping rule. The gate, verdict, summary, and h-order files were byte-identical. Ladder and diagnostics differed only in wall-time fields. Pilot 16.593 s, projection 212.7 s, GO. Total 176.915 s, longest solver command 29.735 s."
+      },
+      {
+        "cmd": "python3 -I sim/lab/b6d/stage2/controls.py",
+        "matched": true,
+        "notes": "12/12 passed in a scratch copy. Observed the conditional bound verdicts in C3 and the deadline overrun in L2."
+      },
+      {
+        "cmd": "run_stage2.py gate and collect with B6D2_BIN set to a scratch stand-in emitting matching checkpoint logs and exiting 1",
+        "matched": false,
+        "notes": "Expected an uncertified gate. All five job exits were 1, but the gate and collector exited 0 and collection reported GATE PASS."
+      },
+      {
+        "cmd": "run_stage2.py analyze with a contradictory scratch gate.csv",
+        "matched": false,
+        "notes": "Expected exit 9 and UNCERTIFIED after changing one detail comparison to a failure. Observed exit 0, GATE PASS, and all three BOUND-HOLDS verdicts."
+      },
+      {
+        "cmd": "Independent CSV calculation of the force ratios, test outcomes, fitted orders, Richardson values, and residual control",
+        "matched": true,
+        "notes": "Binding maxima were 0.9346297%, 1.0891861%, and 1.8918307%. The test-(c) threshold was 2% throughout. There were 11 discriminating cells. Converged Richardson deviations were +0.7318%, +0.4026%, and +0.9377%."
+      },
+      {
+        "cmd": "Rebuilt solver `one` at tol=1e-13 for G_r52 and G_h32 at R0=36, and at tol=1e-11 for G_ref pairs R=35,36,37",
+        "matched": true,
+        "notes": "Tighter-tolerance values were +2.0065006% for G_r52 X1−1 and −1.8918378% for G_h32 X3−1. Both kept their outcomes. Six independently rerun G_ref checkpoint payloads matched the reused rows excluding wall time."
+      },
+      {
+        "cmd": "shasum -a 256 -c on both path groups in SHA256SUMS.txt, solver source hash, and git apply --reverse --check .lab/PATCH.diff",
+        "matched": true,
+        "notes": "All 12 manifest entries matched. The solver source hash matched the recorded value and the applied patch passed the reverse check. The recorded freeze timestamp precedes the first recorded run."
+      },
+      {
+        "cmd": "make verify and make replay-check",
+        "matched": true,
+        "notes": "30 passed, 0 failed. Replay 82 passed, 0 failed. Boundary controls 11/11. The deliberate negative control produced 81 passed, 1 failed and exited 1 as required. Both targets exited 0."
+      },
+      {
+        "cmd": "make stage0-verify under the default Python 3.9.6, then with Python 3.14.8 first on PATH",
+        "matched": true,
+        "notes": "The default interpreter failed on a union type annotation. The unchanged target passed on retry. VERIFIED OK at both optimization levels and both corruption controls passed."
+      }
+    ],
+    "claim_dispositions": [
+      {
+        "statement": "NUMERICAL_OBSERVATION: The analyzer enforces preregistered failure-path semantics.",
+        "disposition": "unsupported",
+        "notes": "The supplied controls pass. The contradictory-receipt and failed-process controls expose certification failures, and C3 qualifies the stated incomplete-input semantics."
+      },
+      {
+        "statement": "NUMERICAL_OBSERVATION: The pilot and ladder guards enforce successful GO and the remaining compute budget.",
+        "disposition": "supported_with_caveats",
+        "notes": "The pilot GO predicates and projection guard reproduced. L2 overshot the synthetic remaining budget, and eligibility loses some job failure information."
+      },
+      {
+        "statement": "NUMERICAL_OBSERVATION: The revised full pipeline reproduces the committed scientific results.",
+        "disposition": "supported",
+        "notes": "Independent rebuild and all ladder phases matched the committed outputs apart from wall-time fields and machine-dependent timing."
+      },
+      {
+        "statement": "NUMERICAL_OBSERVATION: All three bounds hold, no binding test flips, F1 is confirmed, and the four-quantity order criterion is NOT-SUPPORTED.",
+        "disposition": "supported",
+        "notes": "The scoped maxima and flip outcomes reproduced. F1 went from 1.9932041% to 2.0064900%. The admissible-order count changed from 0/12 to 9/12, with F_corr inadmissible at all three converged separations."
+      },
+      {
+        "statement": "DERIVATION: The Richardson test passes, with a sensitive extrapolation at R0=30.",
+        "disposition": "supported",
+        "notes": "Subtracting the two h-power models yields the stated correction. The R0=30 correction amplifies the fine-to-reference difference by about 16.8, and all extrapolated deviations are within 2%."
+      },
+      {
+        "statement": "DERIVATION: Residual and contraction quantities are diagnostics, and the geometric-tail estimate requires a single-mode premise.",
+        "disposition": "supported",
+        "notes": "The residual-to-error inequality needs control of the inverse discrete operator. Under a fixed geometric factor q between checkpoints, the remaining magnitude is the observed change times q/(1−q). Two modes can cancel the observed change while leaving nonzero remaining error. No scored full-run bound used this estimate."
+      },
+      {
+        "statement": "DERIVATION: The cap makes the fitted orders inadmissible for the three energy-based quantities in this test.",
+        "disposition": "supported",
+        "notes": "The paired checkpoints isolate the change in solver stopping rule for this observable comparison. Three admissible samples determine the fitted parameters and leave no residual degrees of freedom to establish an asymptotic law or dominance over truncation error."
+      },
+      {
+        "statement": "HYPOTHESIS: Competing force-estimator errors may explain the inadmissible force order.",
+        "disposition": "supported_with_caveats",
+        "notes": "Every row has z_mid=0, which rules out displacement of the sampled plane from the grid midplane node. The proposed quadrature and tail mechanisms remain untested."
+      },
+      {
+        "statement": "OPEN_QUESTION: The original repository checks probably wrote out-of-scope executables.",
+        "disposition": "supported_with_caveats",
+        "notes": "The Makefile makes this possible, and the snapshot cannot confirm whether either executable was already current."
+      },
+      {
+        "statement": "NUMERICAL_OBSERVATION: The revised repository checks pass in scratch.",
+        "disposition": "supported",
+        "notes": "Both reported targets independently passed with the same summaries, including the negative control."
+      },
+      {
+        "statement": "MODEL_ASSUMPTION: The calculation uses a constrained in-phase S1+S1 ansatz with only σ relaxed.",
+        "disposition": "supported",
+        "notes": "The unchanged solver and B6c PLAN support the ansatz, Robin boundary, and exterior monopole treatment. Conclusions apply to the six listed grids and three separations at the stated stopping rule."
+      }
+    ],
+    "independence_note": "I rebuilt the unchanged solver, reran the gate, pilot, and complete ladder in scratch, independently reran the inherited G_ref R0=36 stencil, and tested two cells at tighter tolerance. I re-derived the monopole tail by integrating the symmetric midplane radial-gradient stress, checked the signs and normalization of the charge-corrected central difference and force ratios, and independently evaluated the unequal-spacing order equation, Richardson correction, flip tests, and discriminating control. I ran all three repository targets on scratch copies of the required snapshot inputs. The workspace has no Git metadata, so these are snapshot reproductions. I read the cited internal definitions and the F1 review record. The report cites no external literature. Hashes and timestamps agree internally. The original freeze chronology and r0 build writes remain independently unverified."
+  },
+  "note": "Recorded verbatim by the lab runner from its local invocation log, under owner decision OD-003 (option A). This record is provenance only. It does not change the status of any claim; claims-register updates require a reviewed lab PR.",
+  "revision_note": "This review is of an earlier revision whose patch is not the integrated one; the integrated revision has its own record."
+}

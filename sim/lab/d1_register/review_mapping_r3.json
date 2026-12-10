@@ -1,0 +1,334 @@
+{
+ "_doc": "D1 r3 review mapping for the B4K and B6D entries. Loaded by check_register.py in addition to review_mapping_r2.json, which it must not redefine. Artifacts with \"ids\" own exactly those entries; \"record_pending\" artifacts have no committed record, so their entries stay at their base status.",
+ "status_rule_sha256": "2bf92c72b003ecd1b28d80671c604f4d8fffbe9f0906779718da43cfbd1c2ab2",
+ "artifacts": {
+  "B4k-s1": {
+   "prefix": "B4K-",
+   "ids": [
+    "B4K-01",
+    "B4K-02",
+    "B4K-03",
+    "B4K-15",
+    "B4K-16"
+   ],
+   "task_id": "t1208-776601",
+   "artifact": "research/track-b/B4k-krein-index/REPORT.md",
+   "revision_label": null,
+   "accepting_record": "t1208-776601/r0-antigravity-inv143.json",
+   "merge_record": {
+    "file": "docs/research/daily-reports/2026-12-08-lab-20261208-1350-26b7.md",
+    "line": 156
+   },
+   "unchanged_checks": [
+    {
+     "type": "quoted_hash",
+     "file": "research/track-b/B4k-krein-index/PREREG.md",
+     "sha256": "a6b83cfb160abb4f6300a8a5441b4ca2b89c1cf4eabdb1de0ddf85909b85c3ff"
+    },
+    {
+     "type": "sums_file",
+     "file": "data/lab/b4k/SHA256SUMS.txt",
+     "base_dir": "data/lab/b4k"
+    }
+   ],
+   "note": "Step 1. No revision label (header: Review status unreviewed); cited revision r0 = the unique integrated record. Rule (h), r3 revision (D1-R3-01): PREREG.md verified against the hash quoted in the accepting record (reproduced field), and the four committed step-1 outputs against data/lab/b4k/SHA256SUMS.txt (directory-local names). REPORT.md prose: unchanged since review is unverified."
+  },
+  "B4k-s2": {
+   "prefix": "B4K-",
+   "ids": [
+    "B4K-04",
+    "B4K-05"
+   ],
+   "task_id": "t1208-9b10a8",
+   "artifact": "research/track-b/B4k-krein-index/REPORT_STEP2.md",
+   "revision_label": {
+    "file": "research/track-b/B4k-krein-index/REPORT_STEP2.md",
+    "line": 3,
+    "text": "revision r1",
+    "value": 1
+   },
+   "accepting_record": "t1208-9b10a8/r1-antigravity-inv148.json",
+   "merge_record": {
+    "file": "docs/research/daily-reports/2026-12-08-lab-20261208-1350-26b7.md",
+    "line": 158
+   },
+   "unchanged_checks": [
+    {
+     "type": "sha_block",
+     "file": "data/lab/b4k/step2/SHA256SUMS.txt",
+     "lines": [
+      1,
+      4
+     ],
+     "base_dir": "data/lab/b4k/step2"
+    }
+   ],
+   "note": "Step 2. Header label revision r1; accepting record r1 (r0 revise, not integrated). Rule (h), r3 revision (D1-R3-01): The four committed step-2 outputs are verified against lines 1-4 of data/lab/b4k/step2/SHA256SUMS.txt (directory-local names); the remaining lines list uncommitted scratch exports and are not checked. REPORT_STEP2.md prose: unchanged since review is unverified."
+  },
+  "B4k-s3a": {
+   "prefix": "B4K-",
+   "ids": [
+    "B4K-06",
+    "B4K-07",
+    "B4K-08"
+   ],
+   "task_id": "t1208-147b11",
+   "artifact": "research/track-b/B4k-krein-index/REPORT_STEP3.md",
+   "revision_label": null,
+   "accepting_record": "t1208-147b11/r0-antigravity-inv151.json",
+   "merge_record": {
+    "file": "docs/research/daily-reports/2026-12-08-lab-20261208-1350-26b7.md",
+    "line": 160
+   },
+   "unchanged_checks": [
+    {
+     "type": "sha_block",
+     "file": "data/lab/b4k/step3/SHA256SUMS.txt",
+     "lines": [
+      1,
+      4
+     ],
+     "base_dir": "data/lab/b4k/step3"
+    }
+   ],
+   "note": "Step 3a. The header says \"round 0, not yet reviewed\", a review-state note rather than a revision label, so the artifact is treated as unlabelled; cited revision r0 = the unique integrated record. Rule (h), r3 revision (D1-R3-01): The four committed step-3a outputs are verified against lines 1-4 of data/lab/b4k/step3/SHA256SUMS.txt (directory-local names); the remaining lines list uncommitted scratch exports and are not checked. REPORT_STEP3.md prose: unchanged since review is unverified."
+  },
+  "B4k-s3b": {
+   "prefix": "B4K-",
+   "ids": [
+    "B4K-09",
+    "B4K-10",
+    "B4K-11",
+    "B4K-12",
+    "B4K-18",
+    "B4K-19",
+    "B4K-20"
+   ],
+   "task_id": "pending:B4k-step3b",
+   "artifact": "research/track-b/B4k-krein-index/REPORT_STEP3B.md",
+   "revision_label": null,
+   "accepting_record": null,
+   "record_pending": "no committed review record in this snapshot; the record is pending (TASK assumptions name t1210-a1312b, t1210-ec4131 and t1210-cbd0bf as possibly absent; which of them reviews this artifact is not determinable here)",
+   "unchanged_checks": [],
+   "note": "Step 3b. no committed review record in this snapshot; the record is pending (TASK assumptions name t1210-a1312b, t1210-ec4131 and t1210-cbd0bf as possibly absent; which of them reviews this artifact is not determinable here)"
+  },
+  "B4k-audit": {
+   "prefix": "B4K-",
+   "ids": [
+    "B4K-13",
+    "B4K-14",
+    "B4K-17",
+    "B4K-21"
+   ],
+   "task_id": "pending:B4k-audit",
+   "artifact": "research/track-b/B4k-krein-index/B4S_CONSISTENCY_AUDIT.md",
+   "revision_label": null,
+   "accepting_record": null,
+   "record_pending": "no committed review record in this snapshot; the record is pending (TASK assumptions name t1210-a1312b, t1210-ec4131 and t1210-cbd0bf as possibly absent; which of them reviews this artifact is not determinable here)",
+   "unchanged_checks": [],
+   "note": "Consistency audit. no committed review record in this snapshot; the record is pending (TASK assumptions name t1210-a1312b, t1210-ec4131 and t1210-cbd0bf as possibly absent; which of them reviews this artifact is not determinable here)"
+  },
+  "B6d-s1": {
+   "prefix": "B6D-",
+   "ids": [
+    "B6D-01",
+    "B6D-02",
+    "B6D-03"
+   ],
+   "task_id": "t1208-2a9e35",
+   "artifact": "research/track-b/B6d-two-body-solver-control/REPORT.md",
+   "revision_label": null,
+   "accepting_record": "t1208-2a9e35/r0-claude-inv156.json",
+   "merge_record": {
+    "file": "docs/research/daily-reports/2026-12-08-lab-20261208-1350-26b7.md",
+    "line": 164
+   },
+   "unchanged_checks": [
+    {
+     "type": "sums_file",
+     "file": "data/lab/b6d/SHA256SUMS.txt"
+    }
+   ],
+   "note": "Stage 1. No revision label; cited revision r0 = the unique integrated record. Same-provider record: at most REVIEWED-SAME-PROVIDER. Rule (h), r3 revision (D1-R3-01): data/lab/b6d/SHA256SUMS.txt lists ten files with repo-relative names, including PREREG.md, REPORT.md, the solver source and the stage-1 CSVs; all are verified, so the stage-1 report text is covered by this check."
+  },
+  "B6d-s2a": {
+   "prefix": "B6D-",
+   "ids": [
+    "B6D-04",
+    "B6D-05",
+    "B6D-06",
+    "B6D-07",
+    "B6D-08",
+    "B6D-09",
+    "B6D-10",
+    "B6D-11",
+    "B6D-12"
+   ],
+   "task_id": "pending:B6d-stage2a",
+   "artifact": "research/track-b/B6d-two-body-solver-control/REPORT_STAGE2.md",
+   "revision_label": {
+    "file": "research/track-b/B6d-two-body-solver-control/REPORT_STAGE2.md",
+    "line": 17,
+    "text": "**Revision r3 (2026-12-10",
+    "value": 3
+   },
+   "accepting_record": null,
+   "record_pending": "no committed review record in this snapshot; the record is pending (TASK assumptions name t1210-a1312b, t1210-ec4131 and t1210-cbd0bf as possibly absent; which of them reviews this artifact is not determinable here)",
+   "unchanged_checks": [],
+   "note": "Stage 2a. no committed review record in this snapshot; the record is pending (TASK assumptions name t1210-a1312b, t1210-ec4131 and t1210-cbd0bf as possibly absent; which of them reviews this artifact is not determinable here)"
+  }
+ },
+ "other_records": {
+  "t1207-a717e8": "D1 r2 itself (r0 revise; r1 accept, cross-provider, integrated, PR #55). Review text withheld. A record of the register, not of an artifact whose entries are mapped; under rule (e) it promotes nothing.",
+  "t1207-824fa8": "D2 r2, technical report Section 3 (r0 accept, cross-provider, integrated, PR #56). Review text withheld. The register has no entries for this artifact."
+ },
+ "entries": {
+  "B4K-01": {
+   "maps": [
+    [
+     0,
+     "supported",
+     "k_r + 2k_c + 2k_i^- = n(K) - [S<0]"
+    ]
+   ],
+   "coverage": "full",
+   "why": "Same theorem, premises and sign convention; the novelty sentence is a restricting rider."
+  },
+  "B4K-02": {
+   "maps": [
+    [
+     3,
+     "supported",
+     "240 MATCH, 0 MISMATCH, 0 ambiguous"
+    ]
+   ],
+   "coverage": "full",
+   "why": "Same counts, PASS and discriminating control."
+  },
+  "B4K-03": {
+   "maps": [
+    [
+     12,
+     "supported",
+     "Binding preregistered verdict at (0.474,0.2,40): UNCERTIFIED."
+    ],
+    [
+     13,
+     "supported",
+     "would map to INDEX-ZERO-PROVEN. It is not the verdict."
+    ]
+   ],
+   "coverage": "full",
+   "why": "UNCERTIFIED, the 1.01e-8 vs 1e-8 failure and the 5e-8 print resolution are [12]; the non-binding reading is [13]; OD-005 is a restricting rider."
+  },
+  "B4K-16": {
+   "maps": [
+    [
+     6,
+     "supported",
+     "the floating pair (K_0^fl, G) therefore has k_r+2k_c+2k_i^-=2"
+    ]
+   ],
+   "coverage": "full",
+   "why": "Same inertia and count."
+  },
+  "B4K-04": {
+   "maps": [
+    [
+     2,
+     "supported",
+     "The preregistered binding verdicts are INDEX-ZERO-PROVEN at all 7 settings"
+    ],
+    [
+     3,
+     "supported",
+     "5 of 7 settings would fail the re-assembly check"
+    ],
+    [
+     1,
+     "supported",
+     "Theorem T gives k_r + 2k_c + 2k_i^- = 1 - 1 = 0"
+    ]
+   ],
+   "coverage": "full",
+   "why": "Verdicts and the retained step-1 UNCERTIFIED are [2]; the step-1-rule reading is [3]; the zero count for the exact-kernel target pairs is [1]. The no-boundedness and no-continuum qualifiers are restricting riders."
+  },
+  "B4K-05": {
+   "maps": [
+    [
+     5,
+     "supported",
+     "Floating-pair rule (a) binding: 3 PASS, 0 FAIL, 4 N/A; rule (a') consistent 7/7"
+    ]
+   ],
+   "coverage": "full",
+   "why": "Same tally."
+  },
+  "B4K-06": {
+   "maps": [
+    [
+     0,
+     "supported",
+     "Verdicts: 5 x INDEX-ZERO-PROVEN. At 4/5 settings the verdict relies on the corrected minK tolerance"
+    ]
+   ],
+   "coverage": "full",
+   "why": "Verdicts, S<0, P=0 and the tolerance dependence are all in [0]; qualifiers are restricting riders."
+  },
+  "B4K-07": {
+   "maps": [
+    [
+     2,
+     "supported",
+     "Floating-pair rule (a) binding: FAIL at (0.474,40), (0.30,40), (0.90,40), (0.474,60)"
+    ]
+   ],
+   "coverage": "full",
+   "why": "Same FAIL/PASS settings, odd exact inertia and nonsingularity."
+  },
+  "B4K-08": {
+   "maps": [
+    [
+     4,
+     "supported",
+     "the exact floating companion matrix has a positive real eigenvalue in [5.627,5.741]e-8"
+    ]
+   ],
+   "coverage": "full",
+   "why": "Same four intervals; FAILs remain counted."
+  },
+  "B6D-01": {
+   "maps": [
+    [
+     4,
+     "supported",
+     "Verdicts R0=30 CAP-NEGLIGIBLE, R0=36 CAP-SMALL, overall CAP-SMALL; no test flips; reference converged"
+    ]
+   ],
+   "coverage": "full",
+   "why": "Same verdicts."
+  },
+  "B6D-02": {
+   "maps": [
+    [
+     3,
+     "supported",
+     "D1/F_corr +0.0734/+0.1359 pp"
+    ]
+   ],
+   "coverage": "full",
+   "why": "Same six differences."
+  },
+  "B6D-03": {
+   "maps": [
+    [
+     7,
+     "supported",
+     "Converging moves test (c) away from agreement; G_ref values stay within B6C-12 bounds"
+    ]
+   ],
+   "coverage": "full",
+   "why": "Same two propositions."
+  }
+ }
+}

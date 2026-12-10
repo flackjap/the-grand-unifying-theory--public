@@ -1,0 +1,2 @@
+# PREREG_STAGE2.md frozen at 2026-12-10T08:51:43Z (UTC), before any stage-2 run of any binary (no build run, no gate, no pilot)
+99aaeb27fc36c6b1146df623798b432f77e4196b59d3fd8470346738cd39e066  research/track-b/B6d-two-body-solver-control/PREREG_STAGE2.md

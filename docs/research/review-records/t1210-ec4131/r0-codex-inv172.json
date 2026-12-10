@@ -1,0 +1,167 @@
+{
+  "schema": "gutlab-review-record/1",
+  "task_id": "t1210-ec4131",
+  "task_title": "B6d stage 2a (size-bounded): converged σ-solves on the B6C-12 grid set (G_ref, G_h32, G_h16, G_r80) at R0 ∈ {24, 30, 36}. Do the B6C-12 bounds, the B6c tests (a)/(b)/(c) and the B6C-07 solver-artifact",
+  "track": "B",
+  "task_author_provider": "claude",
+  "reviewer_provider": "codex",
+  "reviewer_model": "default",
+  "reviewer_session": "01a25f34-0a26-7113-a8e8-e40133a68035",
+  "invocation_id": 172,
+  "reviewed_at": "2026-12-10T10:06:15+01:00",
+  "independence": "cross-provider",
+  "revision": 0,
+  "reviewed_patch_sha256": "c09dca6faa62be9afcff48452c1c8e19fc047a00e43cb3dd604a1b6815995772",
+  "integrated_revision": false,
+  "commit_sha": null,
+  "pr": null,
+  "verdict": "revise",
+  "review": {
+    "verdict": "revise",
+    "summary": "NUMERICAL_OBSERVATION. The completed ladder reproduced all three B6C-12 bounds, all 54 binding test outcomes, the F1 threshold crossing, and the preregistered B6C-07 NOT-SUPPORTED verdict. These results apply to the constrained in-phase M-FLS configuration, the specified grids and separations, and the stated SOR stopping rule. Revision is required because the analyzer can issue scientific verdicts on missing or uncertified data, the report overstates the algebraic error diagnostics, and the author’s working-tree check commands leave an unresolved write-scope question.",
+    "findings": [
+      {
+        "id": "R1",
+        "severity": "major",
+        "target": "sim/lab/b6d/stage2/run_stage2.py, cmd_analyze",
+        "finding": "NUMERICAL_OBSERVATION. The analysis fails to enforce the preregistered verdict rules for missing, unconverged, uncertified, and non-discriminating runs.",
+        "evidence": "Scratch controls produced four failures. A single-soliton-only ladder raised TypeError at worst[0]. Removing all R0=36 stencils produced capped PASS and converged PASS for test (a) at R0=36 through an empty all(). Marking a required final row unconverged still produced aggregate no-flip verdicts. Identical checkpoints produced unqualified no-flip verdicts despite the control reporting non-discriminating. Forcing the gate to FAIL left scientific PASS lines on stdout and returned exit 0.",
+        "confidence": "high",
+        "requested_action": "Make the analyzer enforce the frozen eligibility rules before scoring. Emit UNCERTIFIED on gate failure, propagate NOT-RUN and NOT-DETERMINED through cell and aggregate results, and qualify every no-flip result when the control is non-discriminating. Re-run the failure-path controls without changing the frozen preregistration or thresholds."
+      },
+      {
+        "id": "R2",
+        "severity": "major",
+        "target": "PREREG_STAGE2.md §7 and REPORT_STAGE2.md §§7 and 10",
+        "finding": "DERIVATION. The geometric-tail expression is exact under a single geometric mode for the observable with the same contraction factor over the measured interval and future iterations. The measured contraction of the field-update norm does not establish that premise for a force or energy ratio. A finite residual likewise requires an inverse-operator estimate before it bounds algebraic error.",
+        "evidence": "The stage-1 report labels the single-mode premise explicitly in D3. The stage-2 driver uses rho1 from field updates in tailbound, and REPORT_STAGE2 §10 says algebraic error is bounded by the residual diagnostics. Two decaying modes can cancel between the measured checkpoints while leaving a nonzero error at the final checkpoint. The observed stage-2 bounds were evaluated at the defined stopping tolerance, with the unconverged branch unused.",
+        "confidence": "high",
+        "requested_action": "Describe the residual and geometric tail as diagnostics or conditional estimates in the report and record the limitation without editing the frozen preregistration. Avoid certifying future unconverged cells from this estimate alone unless the required error-bound premises are established."
+      },
+      {
+        "id": "R3",
+        "severity": "major",
+        "target": "REPORT_STAGE2.md §14, AUTHOR_RESULT.json L13, and Makefile",
+        "finding": "OPEN_QUESTION. The patch obeys write scope, but the author’s reported working-tree checks leave execution-scope compliance unresolved.",
+        "evidence": "All 14 patch additions match the snapshot, occupy about 220 KB on disk, and are inside scope_paths. The report places plain make verify and make replay-check in the working tree. Makefile lines 54–67 build sim/verify_regressions and sim/replay_f1_h1_i1_fixed_tqli when those targets are absent or stale. My fresh reproduction built both of them inside a scratch copy. The author’s command summaries give no build paths or evidence that the targets were already up to date in the author workspace.",
+        "confidence": "high",
+        "requested_action": "Document whether the original commands created either out-of-scope executable and record any actual write as a scope deviation. Use a scratch copy for check builds during review and preserve the exact-head checks for integration."
+      },
+      {
+        "id": "R4",
+        "severity": "minor",
+        "target": "REPORT_STAGE2.md §§6, 8 and 11",
+        "finding": "NUMERICAL_OBSERVATION. The report has a few interpretations that exceed what the sampled grids establish.",
+        "evidence": "The three converged energy-based quantities acquire an admissible fitted order, which establishes the effect of changing the cap on that classification. A three-point fit does not establish that the cap fully accounts for the underlying h-dependence. The proposed midplane-placement explanation is inconsistent with z_mid=0 in every ladder row. The Richardson pass also requires its own calculation because three values within tolerance can extrapolate outside it. The reported Richardson values independently pass at all three separations.",
+        "confidence": "high",
+        "requested_action": "Retain the four-quantity preregistered verdict and describe the split result in terms of fitted-order eligibility. Remove midplane-node placement as an explanation for this ladder, distinguish the six-grid retest from the historical attraction domain, and justify the Richardson pass with the extrapolated values."
+      },
+      {
+        "id": "R5",
+        "severity": "minor",
+        "target": "sim/lab/b6d/stage2/run_stage2.py, cmd_pilot and cmd_ladder",
+        "finding": "DERIVATION. The driver’s launch conditions admit a failed pilot and permit a command to run past the remaining total budget in a slower reproduction.",
+        "evidence": "At line 197, GO requires a final checkpoint but does not check its convergence flag, DONE marker, or subprocess exit. At lines 227–234, binding commands on a GO run skip even the remaining-budget projection check, and their deadline remains 520 seconds regardless of the remaining total. The observed pilot and full ladder passed these checks in practice.",
+        "confidence": "high",
+        "requested_action": "Require a successful pilot at the specified tolerance and enforce the remaining compute budget at launch and during execution. Record operational skips, failures, and timeouts explicitly."
+      }
+    ],
+    "reproduced": [
+      {
+        "cmd": "shasum -a 256 -c data/lab/b6d/SHA256SUMS.txt and the stage-2 manifest checks",
+        "matched": true,
+        "notes": "NUMERICAL_OBSERVATION. Both manifests passed. The preregistration hash matched 99aaeb27fc36c6b1146df623798b432f77e4196b59d3fd8470346738cd39e066. The recorded timestamp precedes the logged runs. The snapshot supplied no independent timestamp attestation."
+      },
+      {
+        "cmd": "python3 -I sim/lab/b6d/stage2/run_stage2.py build; gate; collect; pilot; ladder for all eight named chunks; collect; analyze; diag",
+        "matched": true,
+        "notes": "NUMERICAL_OBSERVATION. Nine gate rows and 53 raw checkpoints matched. Gate, ladder, diagnostics, verdict and h-order tables matched excluding wall-time fields, and summary.txt matched byte for byte. The fresh pilot took 17.042 s and projected 218.5 s, yielding GO. The fresh gate, pilot and ladder total was 172.275 s. The longest command took about 29.5 s. Apple clang 21.0.0 and system Python 3.9.6 ran this reproduction."
+      },
+      {
+        "cmd": "make verify",
+        "matched": true,
+        "notes": "NUMERICAL_OBSERVATION. SUMMARY: 30 passed, 0 failed."
+      },
+      {
+        "cmd": "make replay-check",
+        "matched": true,
+        "notes": "NUMERICAL_OBSERVATION. 82 passed, 0 failed. Boundary controls 11/11. The deliberate negative control returned 81 passed and 1 failed as required."
+      },
+      {
+        "cmd": "make stage0-verify",
+        "matched": false,
+        "notes": "NUMERICAL_OBSERVATION. The initial attempt exited 2 because system Python 3.9.6 could not evaluate the verifier’s type annotation. With Python 3.14.8 first on PATH, the unchanged target exited 0, with VERIFIED OK at both optimization levels and both corruption controls passing."
+      },
+      {
+        "cmd": "Scratch controls using solver one mode on G_ref at R=35,36,37 and on G_r52 and G_h32 single0 and R=35,36,37",
+        "matched": true,
+        "notes": "NUMERICAL_OBSERVATION. Fresh G_ref rows matched the reused stage-1 rows in every non-wall checkpoint field. At tolerance 1e-13, G_r52 F_corr/F_N−1 was +2.0065006% and G_h32 D1/F_corr−1 was −1.8918378%. These tighter-tolerance controls preserve the F1 failure and the tightest 1.9% bound outcome for the tested cells."
+      },
+      {
+        "cmd": "Scratch analyzer controls with a single-only ladder, missing and unconverged rows, identical checkpoints, and a forced gate failure",
+        "matched": false,
+        "notes": "NUMERICAL_OBSERVATION. The analyzer did not implement the frozen failure-path semantics. See R1."
+      }
+    ],
+    "claim_dispositions": [
+      {
+        "statement": "NUMERICAL_OBSERVATION. The regression gate passes and all 53 new cap-5000 checkpoints match the historical payload fields other than wall time.",
+        "disposition": "supported",
+        "notes": "Matched by fresh build, gate and final collection. The patch preserves the stage-1 source and the historical data."
+      },
+      {
+        "statement": "NUMERICAL_OBSERVATION. All three B6C-12 bounds hold in all 12 binding cells at the specified stopping rule.",
+        "disposition": "supported",
+        "notes": "Independent maxima were 0.9346297%, 1.0891861% and 1.8918307%, with respective margins of 0.0653703, 0.0108139 and 0.0081693 percentage points."
+      },
+      {
+        "statement": "NUMERICAL_OBSERVATION. The 54 binding test cells pass at both checkpoints, with no flips and a recomputed test-(c) threshold of 2%.",
+        "disposition": "supported",
+        "notes": "Independently recomputed the attraction signs, restricted spread, per-grid force ratios, h-Richardson estimates and test-(c) threshold."
+      },
+      {
+        "statement": "NUMERICAL_OBSERVATION. F1 is confirmed on G_r52 at R0=36, while the six-grid retest preserves the (b) and (c) failure locations.",
+        "disposition": "supported",
+        "notes": "The (a3) metric rose from 1.9932041% to 2.0064900% against 2%. The recomputed tests cover the six grids at R0 in {24,30,36}. The historical attraction check also included configurations outside this retest."
+      },
+      {
+        "statement": "NUMERICAL_OBSERVATION. B6C-07 is NOT-SUPPORTED under the preregistered four-quantity rule.",
+        "disposition": "supported",
+        "notes": "The energy, D1 and D1/F_corr went from 0/9 to 9/9 admissible fitted orders, and F_corr stayed at 0/3. The register’s original hypothesis specifically names the energy and its derivative."
+      },
+      {
+        "statement": "HYPOTHESIS. Competing estimator errors may explain the undefined F_corr order.",
+        "disposition": "not_checked",
+        "notes": "The small h-spread is reproducible. The proposed mechanism was not isolated. The printed midplane lies on a node on every grid."
+      },
+      {
+        "statement": "NUMERICAL_OBSERVATION. The largest capped-to-converged changes in the reported force ratios and energy-based quantities occur on G_h16.",
+        "disposition": "supported",
+        "notes": "The largest binding-cell shift is 0.5485 percentage points in D1/F_corr. Every binding cell moves away from unity in that ratio and to more negative E^Q_int."
+      },
+      {
+        "statement": "NUMERICAL_OBSERVATION. All 60 final rows meet the stopping criterion, and the control discriminates in 11 of 12 binding cells.",
+        "disposition": "supported_with_caveats",
+        "notes": "Iteration range and residual diagnostics matched. The reported sigma_err_est is a contraction-based estimate. The field and force error bounds require additional premises."
+      },
+      {
+        "statement": "DERIVATION. The numerical thresholds can be retained for the tested converged B6C-12 cells.",
+        "disposition": "supported_with_caveats",
+        "notes": "Direct comparison supports the three inequalities at the sampled separations and stated tolerance. The force ratios have small positive margins in the limiting cells."
+      },
+      {
+        "statement": "MODEL_ASSUMPTION. The calculation uses the fixed in-phase S1+S1 axisymmetric construction with σ-only relaxation, origin-centred Robin conditions and the analytic exterior tail.",
+        "disposition": "supported",
+        "notes": "Checked against the stage-1 source, B6c PLAN and frozen stage-2 specification. The energy finite difference and midplane estimator are comparisons within this constrained family."
+      },
+      {
+        "statement": "OPEN_QUESTION. The bounds may depend on the exterior boundary, estimator or tighter solver tolerance.",
+        "disposition": "supported_with_caveats",
+        "notes": "The boundary and alternative estimator remain open. The extra tolerance control tested two near-threshold cells and preserved their reported outcomes."
+      }
+    ],
+    "independence_note": "I rebuilt and ran the unchanged solver and every stage-2 driver phase in scratch, freshly checked the reused G_ref rows, and recalculated the force ratios, central differences, spreads, Richardson estimates and three-point orders using separate code. I checked the estimator signs and factors against the printed fields and source, including the equal-charge monopole integral. I retrieved and checked all three cited internal sources against the claims for which they are used. The patch cites no external literature. I ran tighter-tolerance and failure-path controls and all three repository checks in scratch. The sanitized snapshot had no Git metadata, so the checks establish results for the supplied snapshot rather than a particular integration commit. Apple developer-tool shims emitted cache permission warnings during the successful runs."
+  },
+  "note": "Recorded verbatim by the lab runner from its local invocation log, under owner decision OD-003 (option A). This record is provenance only. It does not change the status of any claim; claims-register updates require a reviewed lab PR.",
+  "revision_note": "This review is of an earlier revision whose patch is not the integrated one; the integrated revision has its own record."
+}
