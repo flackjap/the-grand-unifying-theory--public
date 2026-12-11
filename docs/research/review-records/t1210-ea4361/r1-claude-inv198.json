@@ -1,0 +1,166 @@
+{
+  "schema": "gutlab-review-record/1",
+  "task_id": "t1210-ea4361",
+  "task_title": "D2 r3 (file-capped): technical-report Section 4, two-body scalar-force part (B6 derived-vs-assumed audit, B6c convergence, B6d stages 1, 2a and 2b), with statement-level claim-ID traceability and a st",
+  "track": "D",
+  "task_author_provider": "claude",
+  "reviewer_provider": "claude",
+  "reviewer_model": "claude-opus-5-5",
+  "reviewer_session": "e4d66a3e-f328-4667-bccf-46fd68deb11e",
+  "invocation_id": 198,
+  "reviewed_at": "2026-12-11T08:32:54+01:00",
+  "independence": "same-provider",
+  "revision": 1,
+  "reviewed_patch_sha256": "5ea25ec437af96e3d5f8834d312d739b061c7728696b0583b7b61d38adc11cb9",
+  "integrated_revision": true,
+  "commit_sha": "52825995890d88544a6bf9a7a243e38ba37f26ac",
+  "pr": "https://github.com/flackjap/the-grand-unifying-theory/pull/70",
+  "verdict": "accept",
+  "review": {
+    "verdict": "accept",
+    "summary": "The r1 patch meets every success criterion. I re-ran or re-derived each key one myself and found no critical or major problems.\n\n- **Patch and scope.** The patch changes 10 files, all inside `scope_paths`. It is 146 KB with no binaries, and it touches no frozen file, register, report or data file.\n- **Reconstruction.** I rebuilt the pre-task report two ways: by reverse-applying the patch, and with my own strip script. Both give SHA-256 6477047…ccd3c, byte-identical. The Section 3 checker exits 0 on that copy.\n- **Register citations.** All 87 statement units carry exactly one valid label. Every quoted register kind and status matches `CLAIMS_REGISTER.md`. B6-17 and B6-18 appear only as '(RETRACTED, not asserted)', and no unit misuses the word 'reviewed'.\n- **Numbers.** Every stage-2b, B6c and stage-2 number I checked matches the committed CSVs and text files.\n- **B6C-12 qualification.** The section carries it correctly. It does not pick either exterior condition as correct, and it does not present the imposed tensor sector, light bending, Shapiro delay or perihelion as derived.\n- **Repository checks.** `make verify`: 30 passed, 0 failed. `make replay-check`: exit 0, 82 passed, 0 failed, boundary self-test 11/11.\n\nRemaining issues are minor:\n- The audit's scope search on the X3 excess looks only along h. In the box direction the value falls and drops below the bound on G_r80.\n- The new checker does not hold grid/R0 locations or verdict strings in the units that cite register entries (outside the stage-2b and audit units), and its G1 keyword rule misses a reversal of B6-02.\n- U4-22 says the B6D-04 result 'does not carry over' to the two-centre condition. That is too broad: the X1 and X2 bounds still hold there.\n- Some N3 wording and naming points.",
+    "findings": [
+      {
+        "id": "R1-F1",
+        "severity": "minor",
+        "target": "publication/2026-12/TECHNICAL_REPORT.md §4.6 (third bullet), U4-15, U4-25; audit_strongest_section4_force.py [U4-25]",
+        "finding": "The counterexample/scope search on the stage-2b X3 exceedance looks only in the h direction, where the value rises. It reports 'not a coarse-grid artefact' but leaves out that, in the box direction, the R0=24 two-centre value falls with L_rho. At L_rho=80 (G_r80, a binding grid) it is below the 1.9% bound, so the exceedance occurs only on the L_rho=64 grids. The source line cited for U4-15 states the box range, but the section does not carry it.",
+        "evidence": "data/lab/b6d/stage2b/summary.txt rows G_r52/G_ref/G_r80 R0=24: X3-1 = +1.9312 → +1.9015 → +1.8808 (L_rho=52/64/80); verdict.csv Q1-cell X3 G_r80 24 = 1.8808 HOLDS. REPORT_STAGE2B.md:168 ends 'Across the box ladder, the R0=24 value stays in 1.88–1.93%' and also says the same rise occurs under the origin condition; neither appears in the section. Mitigation: the joint (L,h) extrapolation is listed as an OPEN_QUESTION in §4.7. My rough additive estimate (h-Richardson 1.9389 plus the L64→L80 shift of −0.0207) gives about 1.918, so the question is genuinely unresolved, not decided either way.",
+        "confidence": "high",
+        "requested_action": "In §4.6 and in audit row U4-25, add an unregistered statement (U4 row) that the R0=24 X3 value decreases with L_rho (1.9312/1.9015/1.8808) and is below 1.9% on G_r80. Reword 'not a coarse-grid artefact' so it is clearly about h only, for example 'not an h-artefact at L_rho=64; the box dependence is unresolved'."
+      },
+      {
+        "id": "R1-F2",
+        "severity": "minor",
+        "target": "sim/lab/d2_report/check_section4_force.py (N2 scope, G1 patterns); run_negative_controls_section4_force.py",
+        "finding": "Six of my 20 mutation controls (none among the author's 32) pass the checker with exit 0. In the units that cite register entries (outside the stage-2b and audit units), grid/R0 locations and verdict strings are not held. G1 does not catch a reversal of B6-02, or a claim that the 1.9% bound also holds under the two-centre condition. The author disclosed that N2 covers only the stage-2b and audit units and that G1 is a keyword heuristic, but the success criterion asks that every quoted number be held to its source.",
+        "evidence": "Mutations run with --report on copies in data/lab/scratch/rev/mut/. Exit 0 for: M12 (B6C-02 unit 'R_0=36' → 'R_0=30'); M15 (B6D-05 grid G_r52 → G_z60); M16 (B6D-06 grids swapped); M19 (B6D-01 CAP-NEGLIGIBLE/CAP-SMALL swapped); M18 ('it is not fixed by the scalar-sector field equations' → 'it is fixed by …'); M14 ('so the 1.9% bound also holds on all four grids under the two-centre condition'); M06 ('the perihelion advance is reproduced by the scalar field of M-FLS'). The other 13 mutations (number changes, count changes, verdict flip, 'evidence for') were caught by V1, N1, N2 or G1.",
+        "confidence": "high",
+        "requested_action": "Extend the N2 location and verdict-token check, or register-literal checks, to every unit that cites a register entry. Add 'fixed by|determined by|reproduced|computed from' to the G1 derivation patterns. Add negative controls corresponding to M12, M15, M16, M18 and M19."
+      },
+      {
+        "id": "R1-F3",
+        "severity": "minor",
+        "target": "TECHNICAL_REPORT.md §4.9 row U4-22; AUTHOR_RESULT claim 4; audit line 138–139",
+        "finding": "The statement 'the exterior-condition change … exceeds every stage-2a margin, so the result does not carry over to the two-centre condition' is too broad. Under the two-centre condition the X1 and X2 bounds of B6D-04 still hold in 12 of 12 cells. Only the maxima, the margins and the X3 bound fail to carry over. Also, 'every stage-2a margin' means the three global B6D-04 margins (0.065, 0.011, 0.008 pp), not the per-cell `margin_pp` values. Most per-cell changes are smaller than their own per-cell margin.",
+        "evidence": "stage2b/verdict.csv: Q1 X1 BOUND-HOLDS and X2 BOUND-HOLDS. stage2/verdict.csv bound rows: `margin_pp` reaches 1.58 pp (X3 G_r80 R0=30). stage2b/summary.txt Q3 per-cell 'Delta/that' is 0.27–0.97 in most cells. The audit's check at line 137 compares only against max(global margins).",
+        "confidence": "high",
+        "requested_action": "Reword U4-22 along these lines: 'exceeds each of the three B6D-04 global margins; the B6D-04 maxima and margins, and the X3 bound, do not carry over, while the X1 and X2 bounds still hold under the two-centre condition.'"
+      },
+      {
+        "id": "R1-F4",
+        "severity": "minor",
+        "target": "TECHNICAL_REPORT.md §4.1 last bullet and U4-1",
+        "finding": "N3 scope and precision. 'nothing GR-like in the tensor sector is a result of M-FLS' and 'tensor-sector … results are imposed' summarise the B6 audit more strongly than its own scope. AUDIT.md:274 limits its findings to 'this implementation'. AUDIT.md:266, which U4-1 cites, records the C2 h0φ field shape as 'DERIVED given IMPOSED sector', which is not the same as imposed.",
+        "evidence": "research/track-b/B6-derived-vs-assumed/AUDIT.md:266 'Conditional construction: field shape DERIVED given IMPOSED sector'; AUDIT.md:274 'says only that this implementation does not derive it'.",
+        "confidence": "medium",
+        "requested_action": "Add 'in the audited implementations' to the sentence. Say that tensor-sector field shapes are derived only conditionally on the imposed sector."
+      },
+      {
+        "id": "R1-F5",
+        "severity": "suggestion",
+        "target": "TECHNICAL_REPORT.md §4.2 table",
+        "finding": "The Regulator row says 'analytic monopole tail', but the sources say 'two-monopole tail'. The 'Scope sentence: See §4.7' and 'effective metric is not computed' rows carry MODEL_ASSUMPTION labels even though they are a cross-reference and an observation. The X1 rung of the excitation ladder is omitted.",
+        "evidence": "REPORT_STAGE2B.md:266 'analytic two-monopole tail'; B6c REPORT.md:50 'the tail assumes an exact two-monopole…'.",
+        "confidence": "high",
+        "requested_action": "Correct the tail wording. Add the X1 rung, as recorded in REPORT_STAGE2B.md:268."
+      }
+    ],
+    "reproduced": [
+      {
+        "cmd": "patch -R (report hunk of PATCH.diff) on a scratch copy; python3 -I data/lab/scratch/rev/recon.py (own strip script); shasum -a 256",
+        "matched": true,
+        "notes": "Both give 6477047450498fb1…ccd3c, byte-identical (cmp). There is exactly one header note and exactly one BEGIN and one END marker."
+      },
+      {
+        "cmd": "python3 -I sim/lab/d2_report/check_section3.py --report data/lab/scratch/rev/recon.md",
+        "matched": true,
+        "notes": "RESULT: PASS (0 failures), exit 0"
+      },
+      {
+        "cmd": "python3 -I sim/lab/d2_report/check_section4_force.py --log data/lab/scratch/rev/c4.log --reconstruct data/lab/scratch/rev/recon2.md",
+        "matched": true,
+        "notes": "RESULT: PASS (0 failures), exit 0; data hashes match SHA256SUMS.txt"
+      },
+      {
+        "cmd": "python3 -I sim/lab/d2_report/audit_strongest_section4_force.py --log data/lab/scratch/rev/audit.log",
+        "matched": true,
+        "notes": "RESULT: ALL MATCH (0 mismatches)"
+      },
+      {
+        "cmd": "python3 -I sim/lab/d2_report/run_negative_controls_section4_force.py --log data/lab/scratch/rev/neg.log",
+        "matched": true,
+        "notes": "32 of 32 controls failed as expected"
+      },
+      {
+        "cmd": "python3 -I data/lab/scratch/rev/regcheck.py (own register-citation parser)",
+        "matched": true,
+        "notes": "87 units, each with one valid label; 0 kind/status mismatches; no RETRACTED misuse; no 'reviewed' wording on UNREVIEWED or unreg-only units. B6C-12 scope column = 'As stated in the claim.'; B6D-04/05/06 scope columns name the origin-centred Robin boundary."
+      },
+      {
+        "cmd": "python3 -I data/lab/scratch/rev/pfit.py (own observed-order/Richardson solve on h=0.32,0.25,0.16)",
+        "matched": true,
+        "notes": "p=2.431 from 4-digit rounded inputs vs 2.437 in posthoc.txt (difference due to rounding); Richardson 1.9390 vs +1.939. Q2 ratio X3 rho R0=24 = 0.081, matching. Discriminating box-direction check: 1.9312/1.9015/1.8808 for L_rho=52/64/80 (see R1-F1)."
+      },
+      {
+        "cmd": "manual comparison of the section against data/lab/b6c/verdict.csv, data/lab/b6d/stage2/verdict.csv, data/lab/b6d/stage2b/{verdict.csv,summary.txt,posthoc.txt}",
+        "matched": true,
+        "notes": "Matches: B6c maxima 0.92544/1.08653/1.86157 at G_h32 R0=36; B6D-04 0.9346/1.0892/1.8918 and margins 0.065/0.011/0.008 at R0=36; B6D-05 1.9932/2.0065; B6D-06 +2.520/−3.8895/−2.390; Q1 maxima 0.4340/0.4581 at G_r80 R0=24; EXCEEDED G_h16 1.9263 and G_ref 1.9015; Q3 range 0.1320–1.8478; Q2 12/12 with ratios 0.018–0.081; U4-11 G_r52 values."
+      },
+      {
+        "cmd": "python3 -I data/lab/scratch/rev/mut.py (20 reviewer mutations of the block)",
+        "matched": false,
+        "notes": "13 of 20 caught. Exit 0 (not caught): M06, M12, M14, M15, M16, M18, M19 — see R1-F2. This is a check on the tool's coverage, not a mismatch with the author's reported results."
+      },
+      {
+        "cmd": "make verify",
+        "matched": true,
+        "notes": "SUMMARY: 30 passed, 0 failed (exit 0)"
+      },
+      {
+        "cmd": "make replay-check",
+        "matched": true,
+        "notes": "exit 0; REPLAY REGRESSION CHECKS: 82 passed, 0 failed; BOUNDARY SELF-TEST SUMMARY: 11/11; the intended corruption run gives 81 passed, 1 failed"
+      },
+      {
+        "cmd": "WebFetch https://arxiv.org/abs/gr-qc/0411023",
+        "matched": true,
+        "notes": "S. Deser, 'Self-Interaction and Gauge Invariance', Gen. Rel. Grav. 1:9–18 (1970). The abstract supports the use made of it in B6-21."
+      }
+    ],
+    "claim_dispositions": [
+      {
+        "statement": "Under the two-centre exterior condition, the B6C-12 X1 bound (1%) holds in 12/12 binding cells (max 0.4340%, G_r80, R0=24) and the X2 bound (1.1%) holds in 12/12 (max 0.4581%, G_r80, R0=24).",
+        "disposition": "supported",
+        "notes": "Checked against verdict.csv Q1-cell/Q1 rows and summary.txt."
+      },
+      {
+        "statement": "Under the two-centre condition the B6C-12 X3 bound (1.9%) is EXCEEDED in 2 of 12 binding cells at R0=24: G_h16 1.9263% and G_ref 1.9015%. The pre-registered verdict is BOUND-FAILS.",
+        "disposition": "supported",
+        "notes": "Exact match to verdict.csv. Excesses are 0.0263 and 0.0015 pp. With no bound on the algebraic solver error (B6D-11), the 0.0015 pp excess is not resolved, as the section states."
+      },
+      {
+        "statement": "Post hoc, the X3 excess at R0=24 rises monotonically under h-refinement (1.8707 → 1.9015 → 1.9263%, p≈2.44, Richardson +1.939%), so it is not a coarse-grid artefact.",
+        "disposition": "supported_with_caveats",
+        "notes": "The numbers reproduce (my p is 2.431 from rounded inputs). 'Not a coarse-grid artefact' holds only in h at L_rho=64. In the box direction the value falls (1.9312/1.9015/1.8808), and it is below 1.9% on the binding grid G_r80. A joint (L,h) behaviour is open (R1-F1)."
+      },
+      {
+        "statement": "The register's B6C-12 row omits the origin-centred exterior condition, a scope overstatement by omission. B6D-04 is correctly scoped, but its result does not carry over to the two-centre condition (the 0.1320–1.8478 pp change exceeds every stage-2a margin).",
+        "disposition": "supported_with_caveats",
+        "notes": "The B6C-12 omission is confirmed: the claim text has no exterior condition and the scope column reads 'As stated in the claim.' The B6D-04 scope column does name the origin-centred Robin boundary. 'Does not carry over' is too broad: X1 and X2 still hold under two-centre. 'Every stage-2a margin' holds only for the three global margins, not the per-cell margin_pp (R1-F3)."
+      },
+      {
+        "statement": "The B6C-12, B6D-04, B6D-05 and B6D-06 numbers and the stage-2b Q1/Q2/Q3 verdicts are reproduced from the committed CSVs (ALL MATCH).",
+        "disposition": "supported",
+        "notes": "I re-ran the audit (ALL MATCH) and recomputed the values by hand from the CSVs independently of the author's code."
+      },
+      {
+        "statement": "Only the scalar force (B6-05) and the functional form of G_eff (B6-06) are model-internal. The tensor-sector, light-bending, Shapiro, perihelion and probe results are imposed, prescribed or inherited (B6-01…B6-04).",
+        "disposition": "supported_with_caveats",
+        "notes": "Consistent with B6-01…B6-06 as registered. It should be scoped to the audited implementations, and AUDIT.md:266 records the C2 field shape as derived given the imposed sector (R1-F4)."
+      }
+    ],
+    "independence_note": "I did not write this work. I re-derived the following myself:\n- The pre-task file, by reverse-applying the report hunk, plus my own strip script. Both give the pre-task SHA-256 byte for byte.\n- Every register citation, compared against CLAIMS_REGISTER.md with my own parser.\n- The B6c maxima, the B6D-04/05/06 values and margins, the stage-2b Q1 cells and verdicts, the Q3 range and the Q2 ratio, all directly from the committed CSV and text files.\n- The post-hoc observed order and Richardson value, with my own bisection solve.\n\nI re-ran the author's checker, audit and negative-control scripts, the Section 3 checker on the reconstructed copy, `make verify` and `make replay-check`. All outputs and logs went to data/lab/scratch/rev/.\n\nI wrote 20 mutation controls of my own as a discriminating test of the checker, and ran a box-direction counterexample search on the X3 exceedance. I retrieved arXiv gr-qc/0411023 to confirm the Deser 1970 reference.\n\nThis is a same-provider (Claude) review. Under the task's own terms it does not make the section reviewed for publication, which still needs a cross-provider read."
+  },
+  "note": "Recorded verbatim by the lab runner from its local invocation log, under owner decision OD-003 (option A). This record is provenance only. It does not change the status of any claim; claims-register updates require a reviewed lab PR."
+}

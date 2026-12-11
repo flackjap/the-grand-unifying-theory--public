@@ -1,0 +1,45 @@
+# Untagged-sentence allowlist for check_article.py (task D3 r1, revision 2, review R3).
+# Each line is the exact text (whitespace-normalized) of one article sentence that carries
+# no tag. Every entry was read by hand and judged non-substantive: rhetorical questions,
+# section transitions, reading guidance or editorial normative statements that assert no
+# result, no fact about the model and no fact about the literature. Any untagged sentence
+# that is not listed here makes the checker fail. Adding a line is a reviewable edit.
+*A question, a toy universe, and a careful list of what did and did not work.*
+That last sentence matters for everything that follows.
+A postulate is a starting point.
+To learn anything, one has to turn it into equations, solve them, and then check honestly whether the solutions behave the way the postulate hoped.
+Physics already has two very different pictures of a wave.
+The founding question sits close to the second picture, but pushes it further.
+The project also wrote down a rule of neutrality.
+This article keeps to that rule.
+When it says "the model", it means one specific set of equations, not the hypothesis.
+Suppose you want a lump of field energy that keeps itself together, without walls.
+Mathematics is unforgiving here.
+Why might a lump like this be a candidate for "a motion of space"?
+One exact relation in this model is pleasingly simple.
+Then came the hard question: are the lumps stable?
+How close to Newton's inverse-square law is that force?
+The answer has fine print.
+There is more fine print.
+Now to the part a reader most wants: Einstein's gravity.
+The plain summary is therefore negative.
+The most mathematical part of the work concerns a counting rule.
+What about the real, continuous equations rather than their finite approximations?
+Here the honest word is *conditional*, and the scope is narrow.
+The lesson generalizes as method, not as physics.
+Reading the premises is part of the reading.
+Some examples follow.
+Some corrections changed what an older number means.
+Why celebrate this?
+Because a claim that could never turn out wrong tells you nothing.
+A correction that narrows a claim is information.
+It tells the next person exactly which door is closed, and which is still open.
+Unreleased benchmark material is deliberately not described here.
+Three habits shaped the work reported above.
+Adversarial review is meant to find gaps.
+The same discipline applies to this article.
+On gravity, the gap is wider still.
+Some things this article cannot yet say in its headline.
+The point of publishing a project like this is to be criticized.
+Readers are invited to rerun the checks, to look for an overstatement, and to argue with the scope of any claim.
+If a sentence here says more than its register entry, the sentence is wrong.

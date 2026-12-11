@@ -1,0 +1,121 @@
+{
+  "schema": "gutlab-review-record/1",
+  "task_id": "t1211-05f578",
+  "task_title": "D3 r1 (single file, size-bounded): first full draft of the popular-science article \"What If Matter Is a Motion of Space Itself?\", in which every substantive claim cites a claims-register entry, and a ",
+  "track": "D",
+  "task_author_provider": "claude",
+  "reviewer_provider": "antigravity",
+  "reviewer_model": "gemini-4-neon-high",
+  "reviewer_session": "3c23a043-2d2c-4756-bb28-49827281a622",
+  "invocation_id": 227,
+  "reviewed_at": "2026-12-11T12:01:17+01:00",
+  "independence": "cross-provider",
+  "revision": 3,
+  "reviewed_patch_sha256": "48b464da44c1878fc0977667c49c0d2365293fb1e1d13b404ddb3ca2ab4d2a71",
+  "integrated_revision": true,
+  "commit_sha": "6c6fce5e224c39069b43479b9e0d08159610d273",
+  "pr": "https://github.com/flackjap/the-grand-unifying-theory/pull/74",
+  "verdict": "accept",
+  "review": {
+    "claim_dispositions": [
+      {
+        "disposition": "supported",
+        "notes": "Independently reproduced via `python3 -I sim/lab/d3_article/check_article.py --list-untagged` (exit 0, byte-for-byte identical to `data/lab/d3_article/check_pass.log`) and cross-checked with an independent Python parser against `CLAIMS_REGISTER.md` (248 entries, sha256 `cceb867b...a565`). All counts (4,566 body words; 70 CROSS, 39 SAME, 44 UNREVIEWED, 3 withdrawn citations; 66 distinct support IDs + 3 distinct withdrawn IDs; 39 untagged sentences; 12 approved headings; 12 `ref needed` placeholders) match exactly.",
+        "statement": "The revised article passes the checker: 4,566 body words; 70 citations of REVIEWED-CROSS-PROVIDER entries, 39 of REVIEWED-SAME-PROVIDER entries, 44 marked UNREVIEWED and 3 withdrawn mentions. Distinct IDs: 66 in reg/reg-unrev tags (withdrawn mentions excluded) plus 3 withdrawn IDs. All 39 untagged sentences are on the allowlist, and all 12 headings are on approved_headings.txt. There are 12 ESTABLISHED 'ref needed' placeholders. Register digest cceb867b…a565 (248 entries)."
+      },
+      {
+        "disposition": "supported",
+        "notes": "Independently reproduced via `python3 -I sim/lab/d3_article/run_controls.py` (exit 0, `ALL CONTROLS REJECTED: yes`, byte-for-byte identical to `data/lab/d3_article/controls.txt`). Baseline exits 0 and all 52 controls exit 1 with the expected diagnostic. Minor note: C51 also edits two sentences in the continuum paragraph in addition to the B4K-12 paragraph, though it asserts the B4K-12 failure line.",
+        "statement": "All 52 corrupted copies exit 1 with the expected diagnostic, and the baseline exits 0. C40 (affirmative title), C41 (unsupported heading in Conclusions) and C42 (FPOKSENTINEL impersonation) reproduce the reviewer's three bypasses word for word. C43–C52 cover: the U+E000 token, a tagged same-provider heading in Conclusions, an untagged unapproved heading, a second level-1 heading, the A2 zero-energy paraphrase, the missing far-field qualifier, the box dimensions replaced by 'large', the boundary comparison generalized, the radial scope removed from B4K-12, and a duplicated title."
+      },
+      {
+        "disposition": "supported_with_caveats",
+        "notes": "Verified directly against `CLAIMS_REGISTER.md` row `B4K-26` and `POPULAR_SCIENCE_ARTICLE.md` line 81 (\"the lump's phase symmetry generates the only radial direction that the energy operator maps to zero (A2)\", \"taken with the far-field value of σ held fixed (A3)\"). Caveat on claim kind: classifying this prose restatement of register `MODEL_ASSUMPTION` premises as `DERIVATION` in `AUTHOR_RESULT.json` is loose, though the scope sentence properly restricts it to the premises of B4K-25.",
+        "statement": "Under the register premises, A2 is the operator-kernel condition: the radial kernel of K in X_pos is span Φ. A3 concerns dQ/dω taken at σ(∞)=1. The article now states both in plain words instead of the earlier 'zero-energy direction' gloss."
+      },
+      {
+        "disposition": "supported",
+        "notes": "Verified directly against `CLAIMS_REGISTER.md` rows `B6C-12`, `B6D-04`, `B6D-15`, `B6D-16`, `B6D-17`, `B6D-19`, and `POPULAR_SCIENCE_ARTICLE.md` lines 63, 65, 91. Box dimensions (`at least 64 units`, `80 units`), sampled separations (`24, 30 and 36`), failing values (`1.9015%`, `1.9263%` vs `1.9%`), scoping to \"the two exterior conditions tested\", and UNREVIEWED markers all match the register.",
+        "statement": "Of the two exterior conditions tested, the combined three-bound B6C-12 result held with the origin-centred Robin condition and failed with the two-centre condition. The D1/F_corr bound was exceeded at R0=24 on G_ref (1.9015%) and G_h16 (1.9263%) against a 1.9% cutoff. Neither condition is selected as correct."
+      },
+      {
+        "disposition": "supported",
+        "notes": "Independently verified in `sim/lab/d3_article/check_article.py` lines 385–388 and via independent regex parsing of `POPULAR_SCIENCE_ARTICLE.md`: `cited` (66 IDs) only receives `reg`/`reg-unrev` IDs, `withdrawn_ids` (3 IDs: `B4S-33`, `B6-18`, `C1A-25`) is disjoint (`cited & withdrawn_ids == set()`), and the log now labels the two metrics separately. Author's partial dispute of D3-R2-05 is confirmed.",
+        "statement": "The checker's 'distinct register IDs' metric never included withdrawn mentions. Only reg and reg-unrev tags add to that set, and B4S-33, C1A-25 and B6-18 appear in no support tag. The label now says this explicitly."
+      },
+      {
+        "disposition": "supported",
+        "notes": "Verified in `POPULAR_SCIENCE_ARTICLE.md` §9 (line 111) and Conclusions (line 116), enforced by `check_article.py` (N3 check, control C18), and confirmed by full line-by-line audit of all 233 parsed sentences/headings: no sentence generalizes a model-specific result to the foundational hypothesis or presents the hypothesis as confirmed.",
+        "statement": "The article's results are scoped to the named model classes and computational settings, and neither confirm nor exclude the foundational hypothesis."
+      }
+    ],
+    "findings": [
+      {
+        "confidence": "high",
+        "evidence": "Independent per-section ID extraction from `publication/2026-12/POPULAR_SCIENCE_ARTICLE.md` §9 finds `B4S-13` (line 107, CROSS) and `B6-03` (line 109, SAME), which are both absent from the §9 row of `docs/lab/D3_R1_REPORT.md` (line 28: `B4K-17, C1A-19, -23, J1R-03, -14 (CROSS); B4K-25, -27 (SAME); B6-01, -13, C1N-04 (UNREV)`). Additionally, line 54 writes \"The 44 marked tags cite 23 IDs\", whereas `POPULAR_SCIENCE_ARTICLE.md` contains 41 `[reg-unrev: ...]` tags holding 44 individual UNREVIEWED ID citations (3 tags cite two IDs each).",
+        "finding": "`docs/lab/D3_R1_REPORT.md` omits two cited IDs (`B4S-13`, `B6-03`) from the §9 row of the arc-coverage table and conflates UNREVIEWED citation count (44) with `reg-unrev` tag count (41).",
+        "id": "D3-R3-01",
+        "requested_action": "Add `B4S-13` (CROSS) and `B6-03` (SAME) to the §9 row of the arc-coverage table and clarify \"44 marked UNREVIEWED citations (across 41 `reg-unrev` tags)\" in any future edit of `docs/lab/D3_R1_REPORT.md`.",
+        "severity": "minor",
+        "target": "docs/lab/D3_R1_REPORT.md:28,54"
+      },
+      {
+        "confidence": "high",
+        "evidence": "Three independent adversarial mutations written to `$LAB_SCRATCH` all exited 0 with `RESULT: PASS (0 failures)` under `python3 -I sim/lab/d3_article/check_article.py`: (1) `adv_test1.md` inserted `### The radial lumps are nonlinearly stable. Theorem T is a finite-matrix rule [reg: B4K-01]` inside `## Conclusions` (line 480 does not run `split_sentences` on headings, unlike paragraphs); (2) `adv_test2.md` replaced `Some examples follow.` with `This con<!-- x -->firms the hypothesis [HYPOTHESIS].` (line 448 replaces non-`fp-ok` HTML comments with a space, splitting the forbidden word); (3) `adv_test3.md` inserted `*Editorial:* This proves the hypothesis and the lumps are stable.` inside `## Conclusions` (lines 339 and 445 exempt `*Editorial:*` lines globally). Verified none of these patterns appears in the actual draft.",
+        "finding": "Three synthetic edge-case bypasses remain in `check_article.py`: multi-sentence tagged headings are not sentence-split, inline HTML comments split forbidden words, and `*Editorial:*` lines are skipped even inside headline zones.",
+        "id": "D3-R3-02",
+        "requested_action": "In any future hardening of `check_article.py`, split non-exempt headings with `split_sentences` (or forbid multi-sentence headings), reject HTML comments other than `HEADLINE-BEGIN`/`HEADLINE-END`/`fp-ok`, and restrict `*Editorial:*` lines to outside headline zones.",
+        "severity": "minor",
+        "target": "sim/lab/d3_article/check_article.py:339,445,448,480"
+      },
+      {
+        "confidence": "high",
+        "evidence": "`POPULAR_SCIENCE_ARTICLE.md` line 79 states: \"Across 16 settings of this radial finite-matrix problem, the outcome depends on which numerical tolerance is used to read printed values: under the prospective reading, 15 of the 15 tested settings return the verdict the protocol calls INDEX-ZERO-PROVEN, under the stricter step-1 reading only 4 of the 15 do...\". Per `CLAIMS_REGISTER.md` row `B4K-12`, coverage is `15 INDEX-ZERO-PROVEN, 1 UNCERTIFIED (0.474,0.2,40), 0 untested`—all 16 settings were tested, and the 15 are the remaining settings evaluated under the prospective rule.",
+        "finding": "Section 6 wording \"Across 16 settings ... 15 of the 15 tested settings\" is slightly imprecise because all 16 settings were tested (1 UNCERTIFIED, 15 remaining, 0 untested).",
+        "id": "D3-R3-03",
+        "requested_action": "Change \"15 of the 15 tested settings\" to \"15 of the remaining 15 settings\" during copy-editing before release.",
+        "severity": "minor",
+        "target": "publication/2026-12/POPULAR_SCIENCE_ARTICLE.md:79"
+      },
+      {
+        "confidence": "high",
+        "evidence": "`POPULAR_SCIENCE_ARTICLE.md` line 99 cites `[PROVENANCE: publication/2026-12/README.md]` for the same-provider body vs cross-provider headline eligibility rule. `publication/2026-12/README.md` line 13 only states the generic `at least REVIEWED` / `UNREVIEWED` draft rule; the same-provider vs cross-provider headline split is stated in `publication/2026-12/CLAIMS_REGISTER.md` line 7.",
+        "finding": "Section 8 provenance tag for the same-provider/cross-provider headline eligibility rule points to `publication/2026-12/README.md` instead of `publication/2026-12/CLAIMS_REGISTER.md`.",
+        "id": "D3-R3-04",
+        "requested_action": "Point the line 99 provenance tag to `publication/2026-12/CLAIMS_REGISTER.md` (or both files) during copy-editing.",
+        "severity": "minor",
+        "target": "publication/2026-12/POPULAR_SCIENCE_ARTICLE.md:99"
+      },
+      {
+        "confidence": "medium",
+        "evidence": "In `POPULAR_SCIENCE_ARTICLE.md` line 77, `<!-- fp-ok: negated: contributions are not claimed new -->` appears on a sentence that triggers 0 entries in `forbidden_phrases.txt`. In `.lab/AUTHOR_RESULT.json`, Claim 3 (`A2`/`A3` plain-language restatement of `B4K-26`) is classified `DERIVATION` rather than a restatement/scope verification, and `files_changed` lists the 8 r3-modified files rather than all 10 files in the cumulative `.lab/PATCH.diff` (`forbidden_phrases.txt` and `untagged_allowlist.txt` are also in the patch).",
+        "finding": "Minor cleanup items: redundant `fp-ok` comment on line 77, loose `DERIVATION` tag on Claim 3 in `AUTHOR_RESULT.json`, and r3-only `files_changed` list (8 vs 10 cumulative patch files).",
+        "id": "D3-R3-05",
+        "requested_action": "Drop the unused `fp-ok` comment on line 77 during copy-editing; no blocker for integration.",
+        "severity": "suggestion",
+        "target": "publication/2026-12/POPULAR_SCIENCE_ARTICLE.md:77"
+      }
+    ],
+    "independence_note": "Independently re-ran `python3 -I sim/lab/d3_article/check_article.py --list-untagged` and `python3 -I sim/lab/d3_article/run_controls.py` and diffed outputs byte-for-byte against `data/lab/d3_article/check_pass.log` and `data/lab/d3_article/controls.txt`. Wrote independent Python verification scripts in `$LAB_SCRATCH` to: (1) inspect `.lab/PATCH.diff` scope (10 files, 127,612 bytes, 0 binary files, all within `scope_paths`, 0 frozen or protected files touched, 0 closed-benchmark terms); (2) extract and compare all 69 cited/withdrawn register IDs and all r2/r3/r4 per-entry notes in `CLAIMS_REGISTER.md` against every sentence of `POPULAR_SCIENCE_ARTICLE.md`; (3) verify all 33 `PROVENANCE` paths and section citations against `docs/Hipoteza_dinamickog_prostora_gravitacija_istrazivacki_dosije.md`, `docs/standards/MODEL_ASSUMPTIONS_AND_NEUTRALITY.md`, `publication/2026-12/README.md`, `publication/2026-12/REFERENCES.md`, `publication/2026-12/CLAIMS_REGISTER.md`, and `publication/2026-12/TECHNICAL_REPORT.md`; (4) audit all 39 untagged allowlist sentences, 12 approved headings, and 7 `fp-ok` annotations; (5) re-tabulate per-section IDs and report word count against `docs/lab/D3_R1_REPORT.md`; (6) independently verify the sole resolved external citation `LPS2018` (Loiko, Perapechka, Shnir, Phys. Rev. D 98, 045018, 2018, arXiv:1805.11929) via web search; and (7) construct and run 4 new adversarial control mutations against `check_article.py` in `$LAB_SCRATCH`.",
+    "reproduced": [
+      {
+        "cmd": "python3 -I sim/lab/d3_article/check_article.py --list-untagged > \"$LAB_SCRATCH/repro_check.log\" 2> \"$LAB_SCRATCH/repro_untagged.txt\" && diff -u data/lab/d3_article/check_pass.log \"$LAB_SCRATCH/repro_check.log\"",
+        "matched": true,
+        "notes": "Exit 0; stdout identical byte-for-byte to `data/lab/d3_article/check_pass.log` (4,566 body words, 0 failures, PASS); 39 untagged sentences listed on stderr, all matching `untagged_allowlist.txt`."
+      },
+      {
+        "cmd": "python3 -I sim/lab/d3_article/run_controls.py > \"$LAB_SCRATCH/repro_controls.log\" 2>&1 && diff -u data/lab/d3_article/controls.txt \"$LAB_SCRATCH/repro_controls.log\"",
+        "matched": true,
+        "notes": "Exit 0; baseline PASS and all 52 controls rejected with expected diagnostics (`ALL CONTROLS REJECTED: yes`), byte-for-byte identical to `data/lab/d3_article/controls.txt`."
+      },
+      {
+        "cmd": "Adversarial stress tests in `$LAB_SCRATCH` (`adv_test1.md`..`adv_test4.md`) run through `python3 -I sim/lab/d3_article/check_article.py --article <path>`",
+        "matched": false,
+        "notes": "Independent discriminating controls beyond C01–C52: `adv_test4.md` (OD-005 inside a tag with trailing text) was rejected (exit 1), whereas `adv_test1.md` (multi-sentence tagged heading inside Conclusions), `adv_test2.md` (inline HTML comment splitting a forbidden word), and `adv_test3.md` (extra `*Editorial:*` line inside Conclusions) exited 0; recorded as minor finding D3-R3-02."
+      }
+    ],
+    "summary": "Accept D3 r1 (revision 3). All five D3-R2 findings are resolved (and the author's partial dispute on the distinct-ID count in D3-R2-05 is independently verified correct). All 6 task success criteria are met, no failure criterion is triggered, all 10 files in `.lab/PATCH.diff` are strictly inside `scope_paths`, no frozen or historical files were touched, and no undisclosed or protected material is mentioned. The draft faithfully represents the 66 cited register entries and 3 withdrawn mentions without overstatement, preserves all required caveats (Theorem T non-novelty, conditional radial continuum count with accurate (A2)/(A3) wording, B6C-12 box dimensions and two-condition boundary dependence, virial-identity non-novelty, absence of relativistic gravity/spin-2, both OD-005 tolerance readings, and N3 scope), and cites only content-checked `LPS2018` (independently verified) alongside explicit `[ESTABLISHED: ref needed]` placeholders. Four minor non-blocking findings and one suggestion are recorded for future copy-editing/hardening (two omitted IDs in the §9 report table, three synthetic checker edge cases not present in the draft, minor \"15 of 15 tested\" phrasing in §6, and a provenance pointer in §8).",
+    "verdict": "accept"
+  },
+  "note": "Recorded verbatim by the lab runner from its local invocation log, under owner decision OD-003 (option A). This record is provenance only. It does not change the status of any claim; claims-register updates require a reviewed lab PR."
+}

@@ -1,0 +1,191 @@
+{
+  "schema": "gutlab-review-record/1",
+  "task_id": "t1210-ea4361",
+  "task_title": "D2 r3 (file-capped): technical-report Section 4, two-body scalar-force part (B6 derived-vs-assumed audit, B6c convergence, B6d stages 1, 2a and 2b), with statement-level claim-ID traceability and a st",
+  "track": "D",
+  "task_author_provider": "claude",
+  "reviewer_provider": "claude",
+  "reviewer_model": "claude-opus-5-5",
+  "reviewer_session": "0be73064-1f48-427c-acda-646211ce0699",
+  "invocation_id": 196,
+  "reviewed_at": "2026-12-11T08:00:10+01:00",
+  "independence": "same-provider",
+  "revision": 0,
+  "reviewed_patch_sha256": "3c1aa21d6455303a10a72f0a95b52e085c4300abf0a5df8a3642a7e9eafb6098",
+  "integrated_revision": false,
+  "commit_sha": null,
+  "pr": null,
+  "verdict": "revise",
+  "review": {
+    "verdict": "revise",
+    "summary": "The draft largely does what the task asked. The block sits between the right markers, and I confirmed byte-identical reconstruction independently (SHA-256 6477047…ccd3c). The Section 3 checker exits 0 on the reconstructed copy. All 59 register citations (46 distinct IDs) match the register's kind and status exactly. B6-01…B6-04 are listed as imposed, prescribed or inherited. B6-17 and B6-18 appear only as '(RETRACTED, not asserted)'. Every stage-2b number I checked matches data/lab/b6d/stage2b/verdict.csv, drift.csv and summary.txt. B6C-12 carries the origin-centred qualification, together with the two EXCEEDED X3 cells: G_h16 1.9263% and G_ref 1.9015%, both at R0=24. make verify and make replay-check pass. Three problems need fixing before acceptance. (1) Major: the strongest-claims audit row U4-22, the audit log and the author's claim 3 say B6D-04 'does not name the origin-centred condition'. That is false. The register scope column for B6D-04 says 'axisymmetric finite-difference grids with origin-centred Robin boundary'. The audit script does not compute this finding; it hard-codes it. (2) Major: the new checker does not hold several headline facts to their sources. Ten of my ten mutations passed with exit 0. They include moving the X3 exceedances to R0=36, changing the 1.9% bound to 2.9%, flipping BOUND-FAILS to BOUND-HOLDS, moving the location of the X1 maximum, and adding 'Light bending is derived from M-FLS, not imposed.' So the success criterion that the checker and value map 'hold every quoted number to its source' is not met. The README partly discloses this, but the gap covers the core B6C-12 result. (3) Minor: §4.6 calls the X3 excess 'small' and says it does not show the bound 'fails physically', but leaves out the stage-2b report's post-hoc finding. That finding is that the excess grows under h-refinement (1.8707 → 1.9015 → 1.9263%, Richardson +1.939%) and 'does not come from the coarse grid'. The other findings are minor (label choice for U4-1, its source range, the word 'physically'). There is no governance violation: 10 files changed, no frozen, register, data or existing-checker file touched, and scratch-only writes outside scope_paths.",
+    "findings": [
+      {
+        "id": "F1",
+        "severity": "major",
+        "target": "publication/2026-12/TECHNICAL_REPORT.md §4.9 row U4-22; sim/lab/d2_report/audit_strongest_section4_force.py:95; data/lab/d2_report/section4_force/strongest_claims_audit.log:36; AUTHOR_RESULT claim 3 and negative_results[1]",
+        "finding": "The audit reports a scope overstatement by omission for B6D-04: 'the entry does not name the origin-centred condition'. The register contradicts this. B6D-04's scope column names the origin-centred Robin boundary explicitly, and so do B6D-01…B6D-08. The script prints the finding as a fixed string; it is not computed from the register. For B6C-12 the script does test whether the condition is named (line 80). The B6C-12 finding is correct, because B6C-12's scope column reads 'As stated in the claim.' and its claim text omits the condition. The B6D-04 finding is a false audit result in publication-bound text.",
+        "evidence": "CLAIMS_REGISTER.md line 389 (B6D-04), scope column: 'In-phase S1+S1 constrained adiabatic superposition of M-FLS (only σ relaxed), axisymmetric finite-difference grids with origin-centred Robin boundary, SOR stopped at max-update…'. audit_strongest_section4_force.py:95 is an unconditional log(\"FINDING: scope overstatement (omission) -- B6D-04 does not name the origin-centred condition…\").",
+        "confidence": "high",
+        "requested_action": "Correct U4-22, the audit script and the log. B6D-04 already scopes itself to the origin-centred condition, so the right finding is 'scoped correctly; the stage-2b change (0.1320–1.8478 pp) exceeds every stage-2a margin, so the result does not carry over to the two-centre condition', not an omission. Compute any 'names the condition' finding from the register row, including its scope column, instead of hard-coding it. Withdraw the B6D-04 part of author claim 3 and negative_results[1]."
+      },
+      {
+        "id": "F2",
+        "severity": "major",
+        "target": "sim/lab/d2_report/check_section4_force.py (rules N1, V1, G1) and value_map_section4_force.json",
+        "finding": "The checker does not hold the core qualitative and low-digit facts of the B6C-12 qualification to their sources. N1 skips numbers with fewer than three significant digits (1%, 1.1%, 1.9%, R0=24/36). The R0 and grid locations, and the verdict strings (BOUND-FAILS, HOLDS, EXCEEDED), are not in the value map. Ten reviewer mutations of the committed file each kept exit 0. The task requires the checker and value map to 'hold every quoted number to its source', and the B6C-12 qualification is the point of the task.",
+        "evidence": "python3 -I data/lab/scratch/rev/mut.py: M3 (X1 max moved to G_ref, R0=36), M4 (exceedances 'both at $R_0=36$'), M5 ('X3 bound of 2.9%'), M6 ('verdict is BOUND-HOLDS'), M7 (B6D-04 'capped solver only'), M8 (editorial line says unreg statements are 'eligible for the article'), M9 ('it removes the drift'), M10 (U4-12 relabelled ESTABLISHED). All ten: 'RESULT: PASS (0 failures)', exit 0.",
+        "confidence": "high",
+        "requested_action": "Add value-map entries that tie the bound values (1/1.1/1.9) to the register text of B6C-12, the R0 and grid of each quoted maximum and exceedance to verdict.csv columns grid/R0, and the quoted verdict strings to verdict.csv col status. Extend N1, or add a rule, for integers and low-digit numbers in statements that cite stage-2b rows. Add negative controls for M3–M6."
+      },
+      {
+        "id": "F3",
+        "severity": "minor",
+        "target": "check_section4_force.py:270-275 (rule G1)",
+        "finding": "G1 skips a whole sentence if it contains any negation word anywhere. So 'Light bending is derived from M-FLS, not imposed.' and 'The scalar force is evidence for the hypothesis, not a proof.' both pass. The author closed this loophole with a 40-character window for the 'correct condition' check only, not for the derived-from or evidence checks. The README calls G1 a heuristic.",
+        "evidence": "Reviewer mutations M1 and M2 (data/lab/scratch/rev/mut.py) inserted those sentences as statement units: exit 0, PASS. The current committed text has no such sentence; I verified this by manual read and by grepping every line containing 'derived' together with a GR keyword. All such lines say 'not derived' or 'Imposed, not derived'.",
+        "confidence": "high",
+        "requested_action": "Apply a negation window, or a clause-level negation test anchored to the 'derived'/'evidence' token, to all G1 sub-rules. Add M1/M2-style controls."
+      },
+      {
+        "id": "F4",
+        "severity": "minor",
+        "target": "publication/2026-12/TECHNICAL_REPORT.md §4.6 bullet 3 and §4.9 U4-25",
+        "finding": "The section calls the X3 excesses 'small' and says the data 'do not show that the 1.9% bound fails physically'. It leaves out the source report's post-hoc observation, which is the strongest evidence against reading the excess as grid noise. Under the two-centre condition, X3-1 at R0=24 rises monotonically under h-refinement (1.8707 → 1.9015 → 1.9263%, p=2.44, Richardson +1.939%), and the report concludes that 'the excess therefore does not come from the coarse grid'. 'Physically' also brings in a framing that N3 excludes, since nothing in this constrained configuration is a physical statement.",
+        "evidence": "research/track-b/B6d-two-body-solver-control/REPORT_STAGE2B.md:168 and :219; data/lab/b6d/stage2b/verdict.csv Q1-cell X3 rows G_h32/G_ref/G_h16 at R0=24 = 1.8707/1.9015/1.9263.",
+        "confidence": "high",
+        "requested_action": "Add a U4 row (post hoc, not used for any verdict) giving the monotone rise under h-refinement and the Richardson value. Rephrase 'fails physically' as 'fails beyond the unbounded algebraic solver error' or similar."
+      },
+      {
+        "id": "F5",
+        "severity": "minor",
+        "target": "§4.1 last bullet and §4.8 row U4-1",
+        "finding": "U4-1, 'only the scalar force is model-internal; … results are imposed, prescribed or inherited', is labelled MODEL_ASSUMPTION. It is really a consequence drawn from the register entries B6-01…B6-05, which mix the kinds MODEL_ASSUMPTION, NUMERICAL_OBSERVATION and DERIVATION. A DERIVATION label with those entries as premises would fit better. Its cited source, AUDIT.md:143–150, covers only the tensor-coupling finding (B6-02), not the full four-class summary.",
+        "evidence": "research/track-b/B6-derived-vs-assumed/AUDIT.md:143–150 is the 'Finding' on the tensor coupling. The probe-law and prescribed-metric provenance sits at AUDIT.md:176, :183, :266, :274.",
+        "confidence": "medium",
+        "requested_action": "Relabel U4-1 as DERIVATION with premises B6-01…B6-05, or cite those register entries directly, and widen or correct the source line range."
+      },
+      {
+        "id": "F6",
+        "severity": "suggestion",
+        "target": "sim/lab/d2_report/audit_strongest_section4_force.py:82, :131",
+        "finding": "The B6C-12 FINDING is printed whatever the computed 'named' flag says, and the Q3 margins (0.0654/0.0108/0.0082) are hard-coded instead of read from data/lab/b6d/stage2/verdict.csv bound rows. Both outputs are correct today, but the audit would not notice if the register or data changed.",
+        "evidence": "Lines 80–83 compute 'named' and then log the finding unconditionally. Line 131: mk = {\"1\": 0.0654, \"2\": 0.0108, \"3\": 0.0082}.",
+        "confidence": "high",
+        "requested_action": "Make the finding conditional on 'named', and read the margins from the stage-2a verdict.csv margin_pp column."
+      }
+    ],
+    "reproduced": [
+      {
+        "cmd": "patch -R on a copy of TECHNICAL_REPORT.md using the report hunk of .lab/PATCH.diff; shasum -a 256",
+        "matched": true,
+        "notes": "The pre-task file hash is 6477047450498fb1…ccd3c, the same as SHA256SUMS.txt and value_map pre_task_sha256. The post-task hash 4e94cabf…36f5 also matches."
+      },
+      {
+        "cmd": "python3 -I data/lab/scratch/rev/strip.py publication/2026-12/TECHNICAL_REPORT.md data/lab/scratch/rev/mystrip.md; cmp with the reverse-patched pre file",
+        "matched": true,
+        "notes": "My own stripping script: 1 note line, markers once each, block after the Section 3 end marker. The stripped copy is byte-identical to the pre-task file."
+      },
+      {
+        "cmd": "python3 -I sim/lab/d2_report/check_section3.py --report data/lab/scratch/rev/mystrip.md",
+        "matched": true,
+        "notes": "exit 0, RESULT: PASS (0 failures)"
+      },
+      {
+        "cmd": "python3 -I sim/lab/d2_report/check_section4_force.py --log data/lab/scratch/rev/c4.log",
+        "matched": true,
+        "notes": "exit 0, RESULT: PASS (0 failures); 84 statement units"
+      },
+      {
+        "cmd": "python3 -I sim/lab/d2_report/audit_strongest_section4_force.py --log data/lab/scratch/rev/audit.log",
+        "matched": true,
+        "notes": "exit 0, ALL MATCH. The numbers reproduce, but the B6D-04 FINDING text is hard-coded and wrong (F1)."
+      },
+      {
+        "cmd": "python3 -I sim/lab/d2_report/run_negative_controls_section4_force.py --log data/lab/scratch/rev/neg.log",
+        "matched": true,
+        "notes": "16 of 16 controls failed as expected, as the author reported."
+      },
+      {
+        "cmd": "python3 -I data/lab/scratch/rev/mut.py (10 reviewer mutations M1–M10 of the committed report, written to scratch)",
+        "matched": false,
+        "notes": "Discriminating control. All 10 mutations passed the checker with exit 0 (see F2, F3). The author's 16-control result does not show that the checker catches errors in the headline B6C-12 facts."
+      },
+      {
+        "cmd": "python3 -I data/lab/scratch/rev/regcheck.py (independent register-quote, label and 'derived'-keyword check)",
+        "matched": true,
+        "notes": "59 citations, 0 kind/status mismatches; 84 units, each with exactly one label; no unit uses the word 'reviewed'; every 'derived' + GR-keyword line is negated ('not derived')."
+      },
+      {
+        "cmd": "shasum -a 256 -c (data-file hashes listed in SHA256SUMS.txt)",
+        "matched": true,
+        "notes": "All 9 data files OK. The CLAIMS_REGISTER.md hash a711a9c4… equals the recorded pre- and post-task hash."
+      },
+      {
+        "cmd": "manual comparison of the §4.5/§4.6/§4.8 numbers against data/lab/b6d/stage2b/verdict.csv, drift.csv, summary.txt:5-22",
+        "matched": true,
+        "notes": "X1 max 0.4340 and X2 max 0.4581 (G_r80, R0=24); X3 EXCEEDED at G_ref 1.9015 and G_h16 1.9263 (R0=24); Q3 max 1.1608/1.3537/1.8478, min 0.1320; Q2 12/12 REDUCED with in-verdict ratios 0.018–0.081; G_r52 R0=36 values −0.2402/−0.3033/+0.0395; G_z60 −0.0102."
+      },
+      {
+        "cmd": "make verify",
+        "matched": true,
+        "notes": "exit 0; SUMMARY: 30 passed, 0 failed"
+      },
+      {
+        "cmd": "make replay-check",
+        "matched": true,
+        "notes": "exit 0; REPLAY REGRESSION CHECKS: 82 passed, 0 failed; BOUNDARY SELF-TEST SUMMARY: 11/11 discriminating controls passed; the required corruption control failed as intended (81 passed, 1 failed)"
+      }
+    ],
+    "claim_dispositions": [
+      {
+        "statement": "Under the two-centre condition the X1 ≤1% and X2 ≤1.1% bounds hold in 12/12 binding cells (max 0.4340%, 0.4581%, G_r80, R0=24).",
+        "disposition": "supported",
+        "notes": "Checked directly against the verdict.csv Q1/Q1-cell rows and the summary.txt signed values. These are converged σ-solves, so the comparison with B6C-12 (registered with the capped solver) goes through B6D-04, which the section cites."
+      },
+      {
+        "statement": "Under the two-centre condition the X3 ≤1.9% bound is EXCEEDED in 2/12 cells at R0=24 (G_h16 1.9263%, G_ref 1.9015%); verdict BOUND-FAILS.",
+        "disposition": "supported_with_caveats",
+        "notes": "The numbers and the verdict match the CSV. Caveat (F4): the 'small excess / not physical failure' framing leaves out the documented monotone growth under h-refinement and the Richardson value of +1.939%."
+      },
+      {
+        "statement": "B6C-12 and B6D-04 carry a scope overstatement by omission (conditioning clauses do not name the origin-centred condition).",
+        "disposition": "unsupported",
+        "notes": "True for B6C-12: its scope column reads 'As stated in the claim.' and the claim text omits the condition. False for B6D-04: its register scope column names the origin-centred Robin boundary (F1). The 0.1320–1.8478 pp versus margin comparison is correct."
+      },
+      {
+        "statement": "Recomputed B6c maxima 0.92544/1.08653/1.86157% (G_h32, R0=36); B6D-04 maxima 0.9346/1.0892/1.8918%; B6D-05 1.9932/2.0065% with one FLIP; B6D-06 +2.520/−3.8895/−2.390%; two-centre values −0.2402/−0.3033/+0.0395/−0.0102%.",
+        "disposition": "supported",
+        "notes": "Reproduced by running the audit script. I cross-checked the two-centre values against summary.txt lines 17–22, and B6D-04 to B6D-06 against the register text."
+      },
+      {
+        "statement": "Stage-2b Q3 36/36 BOUNDARY-SENSITIVE and Q2 12/12 REDUCED (ratios 0.018–0.081, B3 SUPPORTED) are reproduced.",
+        "disposition": "supported",
+        "notes": "Checked against the verdict.csv Q3-cell rows (minimum 0.1320 > 0.0654 and so on) and the drift.csv in_verdict rows. The audit's margins are hard-coded (F6)."
+      },
+      {
+        "statement": "Light-bending, Shapiro, perihelion, tensor-coupling and probe-law results are imposed/prescribed/inherited (B6-01…B6-04); the section contains no sentence presenting them as derived; G1 enforces this heuristically.",
+        "disposition": "supported_with_caveats",
+        "notes": "The text is correct: I read it in full and grepped it. G1 is easy to evade with a negation anywhere in the sentence (F3). Labelling this summary claim MODEL_ASSUMPTION is questionable (F5)."
+      },
+      {
+        "statement": "Stripping the block and the one header note gives back the pre-task file byte for byte, and the Section 3 checker exits 0 on that copy.",
+        "disposition": "supported",
+        "notes": "Reproduced independently with my own strip script and a reverse-applied patch."
+      },
+      {
+        "statement": "make verify and make replay-check pass.",
+        "disposition": "supported",
+        "notes": "Re-run: 30 passed, 0 failed; 82 passed, 0 failed; 11/11 controls; the corruption control failed as required."
+      },
+      {
+        "statement": "Deser 1970, Gen. Relativ. Gravit. 1, 9–18, arXiv:gr-qc/0411023, supports B6-21.",
+        "disposition": "supported",
+        "notes": "I retrieved the arXiv abstract page in this session. The title, author and journal reference match, and the abstract states that the Einstein nonlinearities follow from consistent self-coupling. The author marked it verified:false, which is honest. Full text not read."
+      }
+    ],
+    "independence_note": "I re-derived the pre-task file by reverse-applying the report hunk of PATCH.diff. I wrote my own stripping script and confirmed byte identity and the SHA-256, then ran the unchanged Section 3 checker on that copy. I wrote my own register-quote parser (59 citations, 0 mismatches) and checked labels per unit. I compared every stage-2b number in §4.5, §4.6 and §4.8 by hand against verdict.csv, drift.csv and summary.txt, and checked the cited REPORT_STAGE2B.md and AUDIT.md line ranges. I compared the register text of B6C-12 and B6D-01…B6D-08 with the audit's 'omission' findings, which is how I found F1. I re-ran the author's checker, audit and negative-control runner, plus make verify and make replay-check. I built 10 discriminating mutations of my own in data/lab/scratch/rev/, and all of them evaded the checker. I retrieved the Deser 1970 arXiv abstract. All my files went to data/lab/scratch/rev/. I did not modify any repository file."
+  },
+  "note": "Recorded verbatim by the lab runner from its local invocation log, under owner decision OD-003 (option A). This record is provenance only. It does not change the status of any claim; claims-register updates require a reviewed lab PR.",
+  "revision_note": "This review is of an earlier revision whose patch is not the integrated one; the integrated revision has its own record."
+}

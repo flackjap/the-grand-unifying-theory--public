@@ -1,0 +1,16 @@
+# D2 r3 Section 4 force block (revision r1). pre-task hashes from the original task start; post-task and data hashes computed at the end of r1.
+6477047450498fb1247fdd3d65bf7b85c346c3a69ac7f6ffad020dd2ce9ccd3c  pre-task publication/2026-12/TECHNICAL_REPORT.md
+a711a9c479ad786d38ccc9f87198c82395c74e57a85ea036d9bd3bf204714b2c  pre-task publication/2026-12/CLAIMS_REGISTER.md
+3cfe7454107117e923f43b4146fd14d74161f5847a75132bc1cf7bb5ecbd508c  post-task publication/2026-12/TECHNICAL_REPORT.md
+a711a9c479ad786d38ccc9f87198c82395c74e57a85ea036d9bd3bf204714b2c  post-task publication/2026-12/CLAIMS_REGISTER.md
+6477047450498fb1247fdd3d65bf7b85c346c3a69ac7f6ffad020dd2ce9ccd3c  reconstructed (block-stripped) copy
+92426b037d9402da2c9080b3777b9b33e14efece2c4fffb72b0bc79399646634  data/lab/b6c/verdict.csv
+167d9dc537bb231b0a6488aebd5b3eda5d87fc12599900df91d84172097bb692  data/lab/b6c/configs.csv
+ebb87eb8175b6fcdbba454a4b22b9cd0e54fbd52264499bb7711108f60613611  data/lab/b6d/stage2/verdict.csv
+006cb2a35074f73445493339b9ee6f90e626ad06053239d4d611fd65c0b51a1a  data/lab/b6d/stage2b/verdict.csv
+ee7ef9f8500debde1969b5bc1d292ebc622a0b89d5598ec5145e34290549f49e  data/lab/b6d/stage2b/drift.csv
+62a6631d0ddce681f0ed513752f24fc99f601fc380782291775bcfffedeca7d3  data/lab/b6d/stage2b/gate.csv
+7ef9f288496050ebecbfe5655c0a55bc44ffd53e16b636b8dc7050097d71f5bd  data/lab/b6d/stage2b/control.csv
+4a60e06472ffe27519a5b7a8defd32f12333933b17c9ad51f0a95f92011d1fa2  data/lab/b6d/stage2b/ladder.csv
+1aa0ad289211804722630a5015390069b0f0230c9f05fbace4161254e5023dc4  data/lab/b6d/stage2b/summary.txt
+9550fd874133d0f024d5c1eb1a83720f35466b19fe0d21ab661d7a6e301ae128  data/lab/b6d/stage2b/posthoc.txt

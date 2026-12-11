@@ -1,0 +1,34 @@
+run_negative_controls_section4_force.py (D2 r3, revision r1)
+OK   C01 stage-2b number changed: exit 1, expected V1, rules V1
+OK   C02 status misquoted: exit 1, expected R1, rules R1
+OK   C03 kind misquoted for B6-01: exit 1, expected R1, rules R1
+OK   C04 exterior qualification dropped: exit 1, expected B1, rules B1,B2
+OK   C05 light bending called derived: exit 1, expected G1, rules G1
+OK   C06 retracted entry asserted: exit 1, expected R2, rules R2
+OK   C07 second label in a unit: exit 1, expected L1, rules L1
+OK   C08 'reviewed' on an UNREVIEWED unit: exit 1, expected R3, rules R3
+OK   C09 unreg eligibility dropped: exit 1, expected U1, rules U1
+OK   C10 stage-2b statement without U4 citation: exit 1, expected U2, rules U2
+OK   C11 text outside the block changed: exit 1, expected S0, rules S0
+OK   C12 C1a placeholder removed: exit 1, expected P1, rules P1
+OK   C13 unknown register ID: exit 1, expected R1, rules R1,R4
+OK   C14 exterior condition designated correct: exit 1, expected G1, rules G1
+OK   C15 unheld number inserted: exit 1, expected N1, rules N1
+OK   C16 B6D-06 value changed: exit 1, expected V1, rules V1
+OK   C17 M1 'derived, not imposed': exit 1, expected G1, rules G1
+OK   C18 M2 'evidence for, not a proof': exit 1, expected G1, rules G1
+OK   C19 M3 X1 max location moved: exit 1, expected V1, rules V1
+OK   C20 M4 exceedances moved to R0=36: exit 1, expected V1, rules V1
+OK   C21 M5 X3 bound changed to 2.9%: exit 1, expected V1, rules N2,V1
+OK   C22 M6 verdict flipped: exit 1, expected V1, rules V1
+OK   C23 M7 B6D-04 'capped solver only': exit 1, expected B2, rules B2
+OK   C24 M8 editorial eligibility claim: exit 1, expected R3, rules R3
+OK   C25 M9 'removes the drift': exit 1, expected G1, rules G1
+OK   C26 M10 U4-12 relabelled ESTABLISHED: exit 1, expected L2, rules L2,L3
+OK   C27 binding-cell total changed: exit 1, expected V1, rules N1,N2,V1
+OK   C28 unheld integer in a stage-2b unit: exit 1, expected N2, rules N2
+OK   C29 Richardson value changed: exit 1, expected V1, rules V1
+OK   C30 h-refinement sequence reordered: exit 1, expected V1, rules V1
+OK   C31 exceeded grid swapped (4.6): exit 1, expected V1, rules V1
+OK   C32 U4 row label differs from citing units: exit 1, expected L3, rules L3
+RESULT: 32 of 32 controls failed as expected

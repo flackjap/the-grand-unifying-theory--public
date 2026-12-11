@@ -1,0 +1,102 @@
+audit_strongest_section4_force.py (D2 r3)
+sha256 92426b037d9402da2c9080b3777b9b33e14efece2c4fffb72b0bc79399646634 data/lab/b6c/verdict.csv
+sha256 167d9dc537bb231b0a6488aebd5b3eda5d87fc12599900df91d84172097bb692 data/lab/b6c/configs.csv
+sha256 ebb87eb8175b6fcdbba454a4b22b9cd0e54fbd52264499bb7711108f60613611 data/lab/b6d/stage2/verdict.csv
+sha256 006cb2a35074f73445493339b9ee6f90e626ad06053239d4d611fd65c0b51a1a data/lab/b6d/stage2b/verdict.csv
+sha256 ee7ef9f8500debde1969b5bc1d292ebc622a0b89d5598ec5145e34290549f49e data/lab/b6d/stage2b/drift.csv
+sha256 1aa0ad289211804722630a5015390069b0f0230c9f05fbace4161254e5023dc4 data/lab/b6d/stage2b/summary.txt
+sha256 9550fd874133d0f024d5c1eb1a83720f35466b19fe0d21ab661d7a6e301ae128 data/lab/b6d/stage2b/posthoc.txt
+sha256 a711a9c479ad786d38ccc9f87198c82395c74e57a85ea036d9bd3bf204714b2c publication/2026-12/CLAIMS_REGISTER.md
+
+[U4-21] B6C-12 (CONDITIONAL_CONSTRUCTION; REVIEWED-SAME-PROVIDER)
+  MATCH grid set L_rho>=64, L_z=80 == ['G_h16', 'G_h32', 'G_r80', 'G_ref']
+  B6c a3: n=12 max 0.92544% at G_h32 R0=36, bound 1.0%
+  MATCH B6c a3 max <= 1.0%
+  B6c b: n=12 max 1.08653% at G_h32 R0=36, bound 1.1%
+  MATCH B6c b max <= 1.1%
+  B6c c: n=12 max 1.86157% at G_h32 R0=36, bound 1.9%
+  MATCH B6c c max <= 1.9%
+  MATCH attraction (a1 row pass_=True)
+  counterexample search, two-centre (stage 2b) Q1 cells EXCEEDED: [('G_ref', '24', '1.9015'), ('G_h16', '24', '1.9263')]
+  register B6C-12 (CONDITIONAL_CONSTRUCTION; REVIEWED-SAME-PROVIDER): claim names origin-centred condition: False; scope column names it: False; scope column starts 'As stated in the claim.'
+  FINDING: scope overstatement (omission) -- neither the claim text nor the scope column of B6C-12 names the origin-centred Robin exterior condition; the B6c values behind it were computed with the origin-centred condition, and under the two-centre condition the 1.9% bound has 2 counterexample cells.
+
+[U4-22] B6D-04 (stage 2a, origin-centred)
+  X1: 12-cell max 0.9346% at G_h16 R0=36; margin 0.0654 pp; status BOUND-HOLDS
+  MATCH X1 recomputed max == committed aggregate
+  MATCH X1 max at R0=36 and margin rounds to 0.065
+  counterexample search: exterior-condition change of X1 over binding cells 0.1320..1.1608 pp vs margin 0.0654 pp
+  X2: 12-cell max 1.0892% at G_h32 R0=36; margin 0.0108 pp; status BOUND-HOLDS
+  MATCH X2 recomputed max == committed aggregate
+  MATCH X2 max at R0=36 and margin rounds to 0.011
+  counterexample search: exterior-condition change of X2 over binding cells 0.1381..1.3538 pp vs margin 0.0108 pp
+  X3: 12-cell max 1.8918% at G_h32 R0=36; margin 0.0082 pp; status BOUND-HOLDS
+  MATCH X3 recomputed max == committed aggregate
+  MATCH X3 max at R0=36 and margin rounds to 0.008
+  counterexample search: exterior-condition change of X3 over binding cells 0.1750..1.8477 pp vs margin 0.0082 pp
+  exterior-condition change over all 36 binding cell x quantity pairs: 0.1320..1.8477 pp; largest stage-2a margin 0.0654 pp
+  MATCH every condition change exceeds every stage-2a margin
+  register B6D-04 (NUMERICAL_OBSERVATION; UNREVIEWED): claim names origin-centred condition: False; scope column names it: True; scope column starts 'In-phase S1+S1 constrained adiabatic superposition of M-FLS (only $\\sigma$ relax'
+  FINDING: scoped correctly -- B6D-04 names the origin-centred condition in its scope column; the exterior-condition change (0.1320..1.8477 pp) exceeds every stage-2a margin, so the result does not carry over to the two-centre condition.
+
+[U4-23] B6D-05 (test (a) fails converged at G_r52, R0=36)
+  F1: capped 1.9932041%, converged 2.00649%, status CONFIRMED
+  MATCH F1 capped 1.9932 <= 2 < converged 2.0065
+  MATCH exactly one per-cell FLIP, a3 at G_r52 R0=36: [('G_r52', '36', 'a3')]
+  counterexample search: two-centre X1-1 at G_r52 R0=36 = -0.2402% (test (a) not re-scored)
+  FINDING: scope -- the failure is conditional on the origin-centred condition.
+
+[U4-24] B6D-06 (tests (b), (c) fail)
+  converged: b G_r52 +2.5198%, c G_r52 -3.8895%, c G_z60 -2.3903%
+  MATCH rounded +2.520 / -3.8895 / -2.390
+  MATCH all three |value| > 2% (fail)
+  counterexample search: two-centre X2-1 G_r52 -0.3033%, X3-1 G_r52 +0.0395%, X3-1 G_z60 -0.0102%
+  FINDING: scope -- the failures are conditional on the origin-centred condition (not re-scored under two-centre).
+
+[U4-25] stage 2b Q1
+  MATCH X1 cell values == |summary.txt signed|
+  MATCH X1 statuses recomputed == committed
+  MATCH X1 verdict BOUND-HOLDS, max 0.4340
+  MATCH X2 cell values == |summary.txt signed|
+  MATCH X2 statuses recomputed == committed
+  MATCH X2 verdict BOUND-HOLDS, max 0.4581
+  MATCH X3 cell values == |summary.txt signed|
+  MATCH X3 statuses recomputed == committed
+  MATCH X3 verdict BOUND-FAILS, max 1.9263
+  EXCEEDED G_ref R0=24 1.9015% (excess 0.0015 pp)
+  EXCEEDED G_h16 R0=24 1.9263% (excess 0.0263 pp)
+  scope search (post hoc, not a verdict; U4-15): X3-1 at R0=24 under h-refinement, two-centre
+  h=0.32,0.25,0.16: +1.8707 -> +1.9015 -> +1.9263 %; observed order p=2.431; p-Richardson +1.9390 %
+  MATCH monotone rise under h-refinement
+  MATCH p and Richardson match posthoc.txt within rounding of 4-d.p. inputs (p=2.437, Rich +1.9389)
+  FINDING: the X3 excess at R0=24 grows under h-refinement (Richardson value above 1.9%), so it is not a coarse-grid artefact; the algebraic error stays unbounded (B6D-11).
+
+[U4-26] stage 2b Q3
+  MATCH Q3 thresholds in verdict.csv == stage-2a margin_pp to 4 d.p. [('1', 0.0654), ('2', 0.0108), ('3', 0.0082)]
+  MATCH Delta recomputed from stage-2a converged and stage-2b signed values (tol 1e-4)
+  MATCH SENSITIVE count 36 of 36
+  min Delta 0.1320 pp, max Delta 1.8478 pp
+
+[U4-27] stage 2b Q2
+  MATCH X1 rho R0=24 S_or 0.4208 S_tc 0.0333 ratio 0.079 REDUCED
+  MATCH X1 rho R0=30 S_or 0.9262 S_tc 0.0261 ratio 0.028 REDUCED
+  MATCH X1 rho R0=36 S_or 1.6552 S_tc 0.0245 ratio 0.015 REDUCED
+  MATCH X1 z R0=24 S_or 0.0270 S_tc 0.0020 ratio 0.074 REDUCED
+  MATCH X1 z R0=30 S_or 0.0558 S_tc 0.0043 ratio 0.077 REDUCED
+  MATCH X1 z R0=36 S_or 0.0975 S_tc 0.0065 ratio 0.067 REDUCED
+  MATCH X2 rho R0=24 S_or 0.4983 S_tc 0.0145 ratio 0.029 REDUCED
+  MATCH X2 rho R0=30 S_or 1.0813 S_tc 0.0683 ratio 0.063 REDUCED
+  MATCH X2 rho R0=36 S_or 2.1273 S_tc 0.0696 ratio 0.033 REDUCED
+  MATCH X2 z R0=24 S_or 0.0279 S_tc 0.0011 ratio 0.039 REDUCED
+  MATCH X2 z R0=30 S_or 0.0610 S_tc 0.0036 ratio 0.059 REDUCED
+  MATCH X2 z R0=36 S_or 0.1125 S_tc 0.0064 ratio 0.057 REDUCED
+  MATCH X3 rho R0=24 S_or 0.6224 S_tc 0.0504 ratio 0.081 REDUCED
+  MATCH X3 rho R0=30 S_or 1.5120 S_tc 0.0481 ratio 0.032 REDUCED
+  MATCH X3 rho R0=36 S_or 2.9966 S_tc 0.0551 ratio 0.018 REDUCED
+  MATCH X3 z R0=24 S_or 0.0777 S_tc 0.0034 ratio 0.044 REDUCED
+  MATCH X3 z R0=30 S_or 0.2233 S_tc 0.0093 ratio 0.042 REDUCED
+  MATCH X3 z R0=36 S_or 0.5538 S_tc 0.0174 ratio 0.031 REDUCED
+  MATCH B3 verdict: 12 of 12 REDUCED -> B3 SUPPORTED
+  in-verdict ratio range 0.018..0.081; scope: reduced, not removed
+
+RESULT: ALL MATCH (0 mismatches)

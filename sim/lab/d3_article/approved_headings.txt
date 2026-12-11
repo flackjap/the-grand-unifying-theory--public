@@ -1,0 +1,17 @@
+# D3 approved section headings (revision 3, review D3-R2-01).
+# Non-substantive section labels, exempt from the citation requirement when they
+# match verbatim (without the leading #'s, whitespace-normalized). Any other
+# heading must carry a tag and passes the sentence and headline-eligibility checks.
+# The level-1 title is fixed in check_article.py (APPROVED_TITLE), not here.
+1. An old intuition: space that can move
+2. Waves in space, and waves of space
+3. What a self-sustaining lump needs
+4. Lumps we built, and what they showed
+5. Gravity, effective geometry, and why spin-2 is hard
+6. Theorems with fine print
+7. The value of being wrong
+8. How the work was done
+9. What is still missing
+Conclusions
+What this draft does not yet support
+10. An invitation

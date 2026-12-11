@@ -118,13 +118,16 @@ STATUSES = {'UNREVIEWED', 'REVIEWED-SAME-PROVIDER', 'REVIEWED-CROSS-PROVIDER',
             'REVIEWED-CROSS-PROVIDER · CONTESTED'}
 # coverage-table row label -> register ID prefix
 FAMILIES = {'B1': 'B1-', 'B2': 'B2-', 'C1a': 'C1A-', 'B6': 'B6-', 'B6c': 'B6C-', 'J1R': 'J1R-',
-            'B4s': 'B4S-', 'B4k': 'B4K-', 'B6d': 'B6D-'}   # r3: B4K-, B6D- families
+            'B4s': 'B4S-', 'B4k': 'B4K-', 'B6d': 'B6D-',   # r3: B4K-, B6D- families
+            'C1n': 'C1N-'}   # r4: C1 novelty-matrix family
 HERE = os.path.dirname(os.path.abspath(__file__))
 VALUE_MAP = os.path.join(HERE, 'value_map.json')
 VALUE_MAP_R2 = os.path.join(HERE, 'value_map_r2.json')        # r2: B4S entries
 MAPPING = os.path.join(HERE, 'review_mapping_r2.json')         # r2: review mapping
 VALUE_MAP_R3 = os.path.join(HERE, 'value_map_r3.json')        # r3: B4K and B6D entries
 MAPPING_R3 = os.path.join(HERE, 'review_mapping_r3.json')     # r3: B4k/B6d artifacts, records, mappings
+VALUE_MAP_R4 = os.path.join(HERE, 'value_map_r4.json')        # r4: B4K step 4, B6D stage 2b, C1N entries
+MAPPING_R4 = os.path.join(HERE, 'review_mapping_r4.json')     # r4: records t1210-*, supersedes r3 record_pending artifacts
 BASELINE = os.path.join(HERE, 'r1_status_baseline.json')       # r2: r1 statuses
 RANK = {'UNREVIEWED': 0, 'REVIEWED-SAME-PROVIDER': 1, 'REVIEWED-CROSS-PROVIDER': 2}
 
@@ -174,18 +177,18 @@ def parse_meta(text):
     return meta
 
 
-ID_RE = re.compile(r'\b((?:B1|B2|C1A|B6C|B6D|B6|J1R|B4S|B4K)-)(\d+)\b')
+ID_RE = re.compile(r'\b((?:B1|B2|C1A|C1N|B6C|B6D|B6|J1R|B4S|B4K)-)(\d+)\b')
 
 
 def expand_ids(cell):
     """Entry IDs named in a coverage-table cell; 'X-a … X-b' denotes a range."""
     cell = re.sub(r'`[^`]*`', ' ', cell)
     out = []
-    for m in re.finditer(r'\b((?:B1|B2|C1A|B6C|B6D|B6|J1R|B4S|B4K)-)(\d+)\s*(?:…|\.\.\.)\s*\1(\d+)\b', cell):
+    for m in re.finditer(r'\b((?:B1|B2|C1A|C1N|B6C|B6D|B6|J1R|B4S|B4K)-)(\d+)\s*(?:…|\.\.\.)\s*\1(\d+)\b', cell):
         lo, hi = int(m.group(2)), int(m.group(3))
         width = len(m.group(2))
         out += ['%s%0*d' % (m.group(1), width, k) for k in range(lo, hi + 1)]
-    cell = re.sub(r'\b((?:B1|B2|C1A|B6C|B6D|B6|J1R|B4S|B4K)-)(\d+)\s*(?:…|\.\.\.)\s*\1(\d+)\b', ' ', cell)
+    cell = re.sub(r'\b((?:B1|B2|C1A|C1N|B6C|B6D|B6|J1R|B4S|B4K)-)(\d+)\s*(?:…|\.\.\.)\s*\1(\d+)\b', ' ', cell)
     out += [m.group(1) + m.group(2) for m in ID_RE.finditer(cell)]
     return out
 
@@ -728,6 +731,27 @@ def check(register_text, vmap, corrupt=None, inject=None, replace=None, retag=No
                     failures.append('%s: assertion data file %s not named in Source cell' % (eid, f))
         except Exception as exc:
             failures.append('%s: error in assertion %s: %s' % (eid, a['id'], exc))
+    # R13 (r4): verdict words. The claim of the entry must contain `text`, and the data cell must equal `expect`.
+    # A verdict flipped in the register text (e.g. FAILS -> HOLDS) therefore fails, as does a changed data verdict.
+    claim_by_id = {eid: claim for (eid, claim, scope, source, raw) in rows}
+    for v in vmap.get('verdicts', []):
+        eid = v['entry']
+        if eid not in claim_by_id:
+            failures.append('verdict check names absent entry %s' % eid)
+            continue
+        if v['text'] not in claim_by_id[eid]:
+            failures.append('%s: VERDICT TEXT %r missing from the claim (R13)' % (eid, v['text']))
+        try:
+            loc = v['loc']
+            got = [r[loc['col']] for r in load_csv(loc['file']) if all(cond_ok(r, c) for c in loc.get('where', []))]
+            if len(got) != 1 or got[0] != v['expect']:
+                failures.append('%s: VERDICT DATA %s is %r, expected %r (R13)' % (eid, loc['file'], got, v['expect']))
+            else:
+                log('  ok  %-8s verdict %r = %s' % (eid, v['text'], v['expect']))
+            if loc['file'] not in src_by_id.get(eid, ''):
+                failures.append('%s: verdict data file %s not named in Source cell' % (eid, loc['file']))
+        except Exception as exc:
+            failures.append('%s: error in verdict check: %s' % (eid, exc))
     log('entries=%d numeric_tokens=%d data_checks=%d bound_checks=%d quote_checks=%d declared_consts=%d assertions=%d reference_keys=%d'
         % (len(rows), n_tokens, n_data, n_bound, n_quote, n_const, n_assert, n_refs))
     kinds = {}
@@ -744,6 +768,7 @@ def check(register_text, vmap, corrupt=None, inject=None, replace=None, retag=No
 RULE_RE = re.compile(r'<!-- D1-R2-STATUS-RULE-BEGIN -->\n(.*?)<!-- D1-R2-STATUS-RULE-END -->', re.S)
 MAP_HEADING = '### Per-entry notes, r2: review mapping'
 MAP_HEADING_R3 = '### Per-entry notes, r3: review mapping'   # r3: rows of the B4K/B6D entries
+MAP_HEADING_R4 = '### Per-entry notes, r4: review mapping'   # r4
 # r2 revision (finding D1-R2-02): per-entry statement for artifacts without a revision label
 UNLAB_HEADING = '### Per-entry notes, r2: artifacts without a revision label'
 UNLABELLED_SHORT = 'artifact unlabelled'
@@ -812,6 +837,18 @@ def unchanged_checks(fam, a, acc_text, log):
             if file_sha(c['file']) != c['sha256']:
                 probs.append('%s: %s differs from the hash quoted in the record' % (fam, c['file']))
             done.append('%s vs record-quoted hash' % c['file'])
+        elif t == 'quoted_abbrev_hash':
+            # r4 revision 1 (review D1-R4-03): the record quotes only an abbreviated digest 'PREFIX...SUFFIX'.
+            # The quote must appear verbatim in the record, must abbreviate the stored full digest, and the file must hash to it.
+            q = c['quote']
+            pre, _, suf = q.partition('...')
+            if q not in acc_text:
+                probs.append('%s: abbreviated hash %s not quoted in the accepting record' % (fam, q))
+            if not (pre and suf and c['sha256'].startswith(pre) and c['sha256'].endswith(suf)):
+                probs.append('%s: quote %s does not abbreviate the stored digest' % (fam, q))
+            if file_sha(c['file']) != c['sha256']:
+                probs.append('%s: %s differs from the record-quoted hash %s' % (fam, c['file'], q))
+            done.append('%s vs record-quoted abbreviated hash' % c['file'])
         elif t == 'head_lines_hash':
             if c['sha256_prefix'] not in acc_text:
                 probs.append('%s: prefix %s not quoted in the accepting record' % (fam, c['sha256_prefix']))
@@ -823,6 +860,9 @@ def unchanged_checks(fam, a, acc_text, log):
         else:
             probs.append('%s: unknown unchanged-check type %r' % (fam, t))
     summary = ('verified (' + '; '.join(done) + '); artifact prose unverified') if done else 'unverified'
+    # r4 revision 1 (review D1-R4-08a): log wording only; enforcement (probs) is unchanged.
+    if probs and done:
+        summary = 'FAILED (' + '; '.join(done) + '); artifact prose unverified'
     return probs, summary
 
 
@@ -939,7 +979,7 @@ def map_table_rows(text):
     """r2 mapping table rows {ID: cells} after MAP_HEADING (and, r3, MAP_HEADING_R3), up to the next heading."""
     rows = {}
     found = False
-    for head in (MAP_HEADING, MAP_HEADING_R3):
+    for head in (MAP_HEADING, MAP_HEADING_R3, MAP_HEADING_R4):
         i = text.find(head)
         if i < 0:
             continue
@@ -1171,6 +1211,8 @@ def main():
                     help='r2 negative control: remove ENTRY row from the unlabelled-artifact table in memory')
     ap.add_argument('--inject-map', nargs=2, metavar=('ENTRY', 'INDEX'),
                     help='r2 negative control: add a full "supported" mapping of ENTRY to disposition INDEX in memory')
+    ap.add_argument('--flip-text', nargs=3, metavar=('ENTRY', 'OLD', 'NEW'),
+                    help='r4 negative control: replace raw text in the row of ENTRY in memory (no spec change)')
     ap.add_argument('--brief', action='store_true', help="do not print per-token 'ok' lines")
     args = ap.parse_args()
     out = []
@@ -1211,6 +1253,45 @@ def main():
             if key in mapping[k]:
                 pre0.append('review_mapping_r3.json redefines %s %s of review_mapping_r2.json' % (k, key))
         mapping[k].update(mapping3[k])
+    # r4: value map and review mapping for B4k step 4, B6d stage 2b and the C1 novelty matrix. r4 may
+    # supersede an r3 artifact only if r3 marked it record_pending and the artifact path and ids are equal;
+    # it may not redefine any other r2/r3 artifact, record or entry. Nothing of r1-r3 is relaxed.
+    with open(VALUE_MAP_R4, encoding='utf-8') as fh:
+        vmap4 = json.load(fh)
+    for e in vmap4['entries']:
+        for sp in e['values']:
+            if sp['kind'] == 'quote':
+                sp['standalone'] = True
+    vmap['entries'] += vmap4['entries']
+    vmap['assertions'] += vmap4.get('assertions', [])
+    vmap.setdefault('verdicts', []).extend(vmap4.get('verdicts', []))
+    with open(MAPPING_R4, encoding='utf-8') as fh:
+        mapping4 = json.load(fh)
+    if mapping4['status_rule_sha256'] != mapping['status_rule_sha256']:
+        pre0.append('review_mapping_r4.json records a different status-rule hash than review_mapping_r2.json')
+    for k in ('artifacts', 'other_records', 'entries'):
+        for key, val in mapping4[k].items():
+            if key in mapping[k]:
+                old = mapping[k][key]
+                if (k == 'artifacts' and old.get('record_pending') and not val.get('record_pending')
+                        and old.get('artifact') == val.get('artifact') and old.get('ids') == val.get('ids')):
+                    print('r4: artifact %s supersedes the r3 record_pending definition (task %s)' % (key, val['task_id']))
+                else:
+                    pre0.append('review_mapping_r4.json redefines %s %s of an earlier mapping' % (k, key))
+        mapping[k].update(mapping4[k])
+    if args.flip_text:
+        fe, fo, fn = args.flip_text
+        lines = reg_text.split('\n')
+        hit = False
+        for i, l in enumerate(lines):
+            if l.startswith('| %s |' % fe) and fo in l:
+                lines[i] = l.replace(fo, fn, 1)
+                hit = True
+                log('NEGATIVE CONTROL: %s text %r -> %r (only R13 can catch it)' % (fe, fo, fn))
+                break
+        if not hit:
+            pre0.append('flip-text target %s %r not found' % (fe, fo))
+        reg_text = '\n'.join(lines)
     pre = list(pre0)
     if args.promote:
         pe, ps = args.promote

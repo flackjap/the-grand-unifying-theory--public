@@ -1,0 +1,63 @@
+# D3 r1 preregistered forbidden-phrase list.
+# Written 2026-12-11 BEFORE any article text was drafted. Its SHA-256 is recorded
+# in docs/lab/D3_R1_REPORT.md. Do not edit after drafting; any change needs a new
+# dated list and a new hash.
+#
+# Format: one phrase per line, matched case-insensitively on word boundaries in
+# article body text (HTML comments and editorial lines excluded).
+# A hit is allowed only if the SAME sentence carries an annotation
+#   <!-- fp-ok: <reason> -->
+# Lines with the suffix "  @od005" use a stricter rule: the hit is allowed only if
+# the same sentence names OD-005 AND both tolerance readings (the words
+# "prospective" and "step-1"); an fp-ok annotation is NOT enough for them.
+#
+# Overclaiming about the foundational hypothesis
+proves the hypothesis
+proved the hypothesis
+prove the hypothesis
+proof of the hypothesis
+supports the hypothesis
+evidence for the hypothesis
+hypothesis is correct
+hypothesis is true
+matter is made of space
+matter is a motion of space
+we have shown that matter
+# Confirmation vocabulary
+confirm
+confirms
+confirmed
+confirmation
+# Novelty vocabulary (Theorem T is not new as a theorem, B4K-22; no novelty claimed for the virial identity, C1A-02)
+novel
+novelty
+new theorem
+new result
+for the first time
+first ever
+discovered
+discovery
+# Unqualified success vocabulary
+breakthrough
+revolutionary
+theory of everything
+unified theory
+solved
+solves
+# Gravity overclaims (relativistic gravity and spin-2 are not obtained)
+derives general relativity
+derived general relativity
+reproduces general relativity
+spin-2 emerges
+graviton emerges
+emergent gravity
+explains gravity
+# Stability overclaims (nonlinear/orbital stability is not established, B4S-13, B4K-25)
+is stable
+are stable
+proved stable
+proven stable
+stable particle
+# B4k print-tolerance dependent verdicts (OD-005 open)
+proven  @od005
+index-zero-proven  @od005

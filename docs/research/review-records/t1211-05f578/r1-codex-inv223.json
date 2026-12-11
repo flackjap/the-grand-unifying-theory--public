@@ -1,0 +1,141 @@
+{
+  "schema": "gutlab-review-record/1",
+  "task_id": "t1211-05f578",
+  "task_title": "D3 r1 (single file, size-bounded): first full draft of the popular-science article \"What If Matter Is a Motion of Space Itself?\", in which every substantive claim cites a claims-register entry, and a ",
+  "track": "D",
+  "task_author_provider": "claude",
+  "reviewer_provider": "codex",
+  "reviewer_model": "default",
+  "reviewer_session": "01a264b4-feaf-72a3-92e2-80c04abf527f",
+  "invocation_id": 223,
+  "reviewed_at": "2026-12-11T11:45:12+01:00",
+  "independence": "cross-provider",
+  "revision": 1,
+  "reviewed_patch_sha256": "125bb32caaac86753cba1e6dcf5d85e1483673c899c9128690310c4a979fa167",
+  "integrated_revision": false,
+  "commit_sha": null,
+  "pr": null,
+  "verdict": "revise",
+  "review": {
+    "verdict": "revise",
+    "summary": "NUMERICAL_OBSERVATION: The 4,161-word draft and all 27 supplied negative controls reproduced. Three independent corruptions also passed the checker, including a same-provider citation in Conclusions and affirmative reuse of a retracted claim. DERIVATION: The draft retains the main novelty, tolerance, boundary-condition and gravity caveats, but its continuum paraphrase needs to distinguish nonzero imaginary eigenvalues from the symmetry zero mode.",
+    "findings": [
+      {
+        "id": "R1",
+        "severity": "major",
+        "target": "sim/lab/d3_article/check_article.py:199–318",
+        "finding": "NUMERICAL_OBSERVATION: A citation split across lines bypasses headline eligibility.",
+        "evidence": "I replaced the Conclusions citation `[reg: B4K-17]` with `[reg:\\n B4K-25]`. B4K-25 is REVIEWED-SAME-PROVIDER. The checker exited 0. The file-wide validation scans one physical line at a time, while the sentence pass rejoins the lines and recognizes the tag.",
+        "confidence": "high",
+        "requested_action": "Reject multiline tags explicitly or validate them as complete tags with their headline location. Add this mutation as a negative control."
+      },
+      {
+        "id": "R2",
+        "severity": "major",
+        "target": "sim/lab/d3_article/check_article.py:96–97, 377–384",
+        "finding": "NUMERICAL_OBSERVATION: The withdrawal check accepts explicit denial of a withdrawal.",
+        "evidence": "Changing the C1A-25 sentence to `An early fall-off estimate in the virial work was never withdrawn and remains valid [withdrawn: C1A-25].` gave exit 0. The optional word in the withdrawal regex accepts `never`.",
+        "confidence": "high",
+        "requested_action": "Require an unambiguous withdrawal form and add a negated-withdrawal control."
+      },
+      {
+        "id": "R3",
+        "severity": "major",
+        "target": "publication/2026-12/POPULAR_SCIENCE_ARTICLE.md:6, 33, 65, 103 and sim/lab/d3_article/check_article.py:154–156, 355–375",
+        "finding": "DERIVATION: Several factual sentences lack a sentence-level citation or an allowed classification. NUMERICAL_OBSERVATION: The sentence splitter can also let a tagged sentence cover a later untagged claim.",
+        "evidence": "The standfirst's statement of the project's founding question, `It has two fields`, and `With a second, equally admissible two-centre choice, the picture splits` have no sentence-level tag. The line 103 statement that every substantive sentence carries a tag therefore overstates coverage. Appending `theorem t establishes nonlinear stability.` after the tagged B4K-22 sentence gave exit 0 because the splitter requires an uppercase letter or selected punctuation after the period.",
+        "confidence": "high",
+        "requested_action": "Cite, classify or merge the factual sentences, including an OPEN_QUESTION label for the founding question. Correct the checker-coverage description and add a control for the sentence-boundary case."
+      },
+      {
+        "id": "R4",
+        "severity": "major",
+        "target": "publication/2026-12/POPULAR_SCIENCE_ARTICLE.md:81 and docs/lab/D3_R1_REPORT.md strongest-statements audit",
+        "finding": "DERIVATION: The conditional continuum corollary omits the nonzero qualifier on the imaginary eigenvalues and gives readers assumption labels without explaining their content.",
+        "evidence": "B4K-25 includes the generalized symmetry kernel. REPORT_STEP4.md:186–188 defines the imaginary index for μ > 0 and states the corollary for nonzero purely imaginary eigenvalues. Under A2, the phase vector remains in the kernel, so the zero eigenvalue survives. B4K-26 also identifies the smooth branch, simple radial kernel and nonvanishing slope assumptions, with one negative direction and a negative slope additionally required for the zero count.",
+        "confidence": "high",
+        "requested_action": "Say `nonzero purely imaginary eigenvalues`, identify the surviving symmetry zero mode, and summarize the assumptions in plain language with B4K-26 visibly marked. Apply the same correction to the strongest-statements audit."
+      },
+      {
+        "id": "R5",
+        "severity": "major",
+        "target": "publication/2026-12/POPULAR_SCIENCE_ARTICLE.md:33, 39, 47, 67 and sim/lab/d3_article/check_article.py:132–138, 301–307",
+        "finding": "DERIVATION: The article uses three references as ESTABLISHED citations while the publication reference ledger still records them as record-plus-abstract or abstract-level only. The checker tests key membership alone.",
+        "evidence": "REFERENCES.md requires verification before article use and records Giulini2018, LevinRubakov2011 and Deser1970 below its content-checked level. This review independently retrieved the relevant primary passages and they support the core uses. The issue is the draft's eligibility under the current frozen-for-this-task reference ledger. See [Giulini, Theorem 1 and Eqs. (17)–(20)](https://arxiv.org/pdf/1808.09320), [Levin and Rubakov, Eqs. (4)–(10)](https://arxiv.org/pdf/1010.0030), and [Deser, Metric Field, Eqs. (4)–(9)](https://arxiv.org/pdf/gr-qc/0411023).",
+        "confidence": "high",
+        "requested_action": "Use eligible register wording or visible reference placeholders pending the authorized C2 ledger update. For Laue, describe conservation and sufficient fall-off as sufficient conditions for vanishing integrated spatial stress in the stationary Minkowski setting."
+      },
+      {
+        "id": "R6",
+        "severity": "minor",
+        "target": "publication/2026-12/POPULAR_SCIENCE_ARTICLE.md:37, 63 and docs/lab/D3_R1_REPORT.md",
+        "finding": "DERIVATION: The strongest-statements audit and corresponding article sentences compress some material premises.",
+        "evidence": "C1A-01 requires canonical undeformed massless M-FLS and differentiated fall-off, including the scalar remainder and its gradient. A leading 1/r tail alone does not supply the surface flux. B6C-12 specifies the constrained in-phase ansatz, four grids and sampled separations 24, 30 and 36. The article's `particular grids` and `between 24 and 36` can be read as a result across a continuous separation interval.",
+        "confidence": "high",
+        "requested_action": "Restore the key premises in plain language, explicitly name the three sampled separations and keep the report near its 1,500-word target by shortening the revision recap."
+      }
+    ],
+    "reproduced": [
+      {
+        "cmd": "python3 -I sim/lab/d3_article/check_article.py --log data/lab/scratch/d3-review/check.log",
+        "matched": true,
+        "notes": "NUMERICAL_OBSERVATION: Exit 0. Output matched the durable log byte for byte. The checker counted 4,161 words, 67 cross-provider citations, 38 same-provider citations, 37 marked unreviewed citations, 3 withdrawal mentions and 66 distinct supporting IDs."
+      },
+      {
+        "cmd": "python3 -I -c 'import runpy; m = runpy.run_path(\"sim/lab/d3_article/run_controls.py\"); m[\"main\"].__globals__[\"OUT\"] = \"data/lab/scratch/d3-review/controls.txt\"; raise SystemExit(m[\"main\"]())'",
+        "matched": true,
+        "notes": "NUMERICAL_OBSERVATION: With LAB_SCRATCH set to the review scratch directory, the unmodified control functions rejected all 27 supplied corruptions with their expected diagnostics. Only the output destination was redirected. The output matched the durable log byte for byte. An initial shell here-document attempt failed on temporary-file creation and was retried using python3 -I -c."
+      },
+      {
+        "cmd": "python3 -I sim/lab/d3_article/check_article.py --article data/lab/scratch/d3-review/folded_tag.md",
+        "matched": false,
+        "notes": "NUMERICAL_OBSERVATION: Expected rejection. Exit 0 on a multiline same-provider citation in Conclusions."
+      },
+      {
+        "cmd": "python3 -I sim/lab/d3_article/check_article.py --article data/lab/scratch/d3-review/negated_withdrawal.md",
+        "matched": false,
+        "notes": "NUMERICAL_OBSERVATION: Expected rejection. Exit 0 when the sentence denied withdrawal and asserted validity."
+      },
+      {
+        "cmd": "python3 -I sim/lab/d3_article/check_article.py --article data/lab/scratch/d3-review/lowercase.md",
+        "matched": false,
+        "notes": "NUMERICAL_OBSERVATION: Expected rejection. Exit 0 on an appended untagged nonlinear-stability assertion."
+      }
+    ],
+    "claim_dispositions": [
+      {
+        "statement": "NUMERICAL_OBSERVATION: The revised article passes the checker with the reported word count, digest and citation totals.",
+        "disposition": "supported",
+        "notes": "The independent baseline output matched the submitted summary log."
+      },
+      {
+        "statement": "NUMERICAL_OBSERVATION: All 27 supplied corrupted copies are rejected.",
+        "disposition": "supported_with_caveats",
+        "notes": "All supplied controls discriminated. The independent mutations exposed remaining bypasses in three of the guarded behaviors."
+      },
+      {
+        "statement": "DERIVATION: The combined three-bound result depends on the exterior Robin condition in the tested constrained two-body setting.",
+        "disposition": "supported_with_caveats",
+        "notes": "B6C-12 and the marked B6D-15/16/17/19 entries support the split between the combined result and the force-to-Newton result. The two-centre evidence remains unreviewed and covers the sampled cells."
+      },
+      {
+        "statement": "DERIVATION: The specified gravity, non-novelty and boundary-dependence caveats lack headline-eligible support.",
+        "disposition": "supported",
+        "notes": "The cited entries for these specific caveats are same-provider reviewed or unreviewed. The B4K-01 statement that novelty is unclaimed is headline-eligible and the stronger B4K-22 identification stays in the body."
+      },
+      {
+        "statement": "DERIVATION: The register supports examples of individual discrete constructions and leaves the family-wide account as a placeholder.",
+        "disposition": "supported_with_caveats",
+        "notes": "J1R-03/14 and C1N-04 are scoped to particular constructions. The headline eligibility of those individual entries supplies no family-wide comparison."
+      },
+      {
+        "statement": "MODEL_ASSUMPTION: The article applies N3 to the named models and test regimes.",
+        "disposition": "supported_with_caveats",
+        "notes": "The foundational scope sentence and the absence of derived relativistic gravity and spin-2 are explicit. The continuum paraphrase still needs the zero-mode distinction and the two-body summary needs its discrete sampling stated."
+      }
+    ],
+    "independence_note": "I reran the checker and all 27 supplied controls, compared both logs byte for byte, built three independent corruptions and audited the untagged sentences. I checked the finite index specialization by setting A=K, B=G and C=I, using skew symmetry to make GΦ orthogonal to the one-dimensional kernel and recovering S from the projected constraint. I checked the continuum zero-count substitution and verified that the phase eigenvector remains at zero. For the virial identity I checked the trace-plus-Laue route: the integrated spatial stress vanishes, the exponentially decaying complex-field surface term vanishes, and the real-field term yields the factor 4πCσ∞. I retrieved and checked the cited primary sources, including [Loiko, Perapechka and Shnir, Eqs. (1), (7), (8) and (10)](https://arxiv.org/pdf/1805.11929), [Bronski, Johnson and Kapitula, Theorem 3.1](https://arxiv.org/pdf/1207.3764v1) and [Lin and Zeng, Theorem 2.3, Eq. (2.13)](https://arxiv.org/pdf/1703.04016). The 92,473-byte text patch lists eight files inside scope and contains no frozen-file, acceptance-threshold or repository-verification changes. The reported output paths are in scope or sanctioned scratch. The author's repository-wide timestamp search exceeded the scoped-search practice, though its reported output showed only authorized paths and gives no evidence of protected exposure. The phrase-list digest verifies content, while preregistration chronology remains unverified. The task assigns the three repository-wide make checks to the runner, and no runner result was available in the supplied evidence."
+  },
+  "note": "Recorded verbatim by the lab runner from its local invocation log, under owner decision OD-003 (option A). This record is provenance only. It does not change the status of any claim; claims-register updates require a reviewed lab PR.",
+  "revision_note": "This review is of an earlier revision whose patch is not the integrated one; the integrated revision has its own record."
+}

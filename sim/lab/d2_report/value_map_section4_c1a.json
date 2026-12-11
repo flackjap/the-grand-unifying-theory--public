@@ -1,0 +1,56 @@
+{
+  "_comment": "Value map for the C1a block of Section 4 (lab task D2 r4). Each entry: a regex applied to the block (the first matching capture group is the quoted value) and a source. Ops: csv (rows filtered by 'where' exact match and 'where_prefix'; column 'col'; agg single/max/min/absmax/absmin; optional 'offset'); regex (number from a regex on a text file); conv (successive dev_ratio error ratios over the coarse h ladder at the R of the h=0.08 row, min or max over all omega); register (the captured literal, optionally inside 'ctx' with {} for the capture, must occur in the register text of 'id'); file_literal (the captured literal must occur in the file). Modes: round (half a unit of the last displayed mantissa digit) or upper (source <= quoted).",
+  "pre_task_sha256": "3cfe7454107117e923f43b4146fd14d74161f5847a75132bc1cf7bb5ecbd508c",
+  "header_restore": [
+    "and UNREVIEWED.** The C1a part of Section 4 is drafted separately (next line).",
+    "and UNREVIEWED.** The C1a part of Section 4 is not yet drafted."
+  ],
+  "required_ids": ["C1A-01", "C1A-02", "C1A-03", "C1A-04", "C1A-05", "C1A-06", "C1A-07", "C1A-08", "C1A-09", "C1A-10", "C1A-11", "C1A-12", "C1A-13", "C1A-15", "C1A-19", "C1A-20", "C1A-21", "C1A-22", "C1A-23", "C1A-24", "C1N-01"],
+  "qualifiers": {
+    "C1A-02": ["no novelty is claimed"],
+    "C1N-01": ["no novelty is claimed", "unknown whether novel"],
+    "C1A-03": ["not independent physical evidence"],
+    "C1A-06": ["not independent confirmation"],
+    "C1A-08": ["(1-\\alpha_b)\\hat E", "historical", "miss"],
+    "C1A-10": ["does not hold for every extraction", "2.51e-10"],
+    "C1A-15": ["only for $\\sigma_0=1$"]
+  },
+  "audit_ids": ["U4C-21", "U4C-22", "U4C-23", "U4C-24", "U4C-25"],
+  "audit_fixes": {
+    "U4C-21": "Reading $4\\pi C\\sigma_\\infty=E$ as \"$M_g=M_i$\" is not part of the derivation",
+    "U4C-23": "in every case tested on the listed trial families"
+  },
+  "values": [
+    {"id": "C1A-03 dev max", "pattern": "(?:largest value |largest deviation )([\\d.]+e-12)", "source": {"op": "csv", "file": "data/lab/c1_virial/family.csv", "col": "dev_ratio", "agg": "absmax"}},
+    {"id": "C1A-03 V1 max", "pattern": "(?:residuals are each below 4e-12 \\(largest |residual maxima )([\\d.]+e-12)", "source": {"op": "csv", "file": "data/lab/c1_virial/family.csv", "col": "V1_ident1", "agg": "absmax"}},
+    {"id": "C1A-03 V2 max", "pattern": "(?:residuals are each below 4e-12 \\(largest [\\d.]+e-12 and |residual maxima [\\d.]+e-12 and )([\\d.]+e-12)", "source": {"op": "csv", "file": "data/lab/c1_virial/family.csv", "col": "V2_ident2", "agg": "absmax"}},
+    {"id": "C1A-04 ratio min", "pattern": "error ratios are ([\\d.]+)–[\\d.]+ over", "source": {"op": "conv", "file": "data/lab/c1_virial/convergence.csv", "agg": "min"}},
+    {"id": "C1A-04 ratio max", "pattern": "error ratios are [\\d.]+–([\\d.]+) over", "source": {"op": "conv", "file": "data/lab/c1_virial/convergence.csv", "agg": "max"}},
+    {"id": "C1A-05 psi residual min", "pattern": "equation residual ([\\d.]+) to [\\d.]+\\), yet", "source": {"op": "csv", "file": "data/lab/c1_virial/nonsolution_controls.csv", "where_prefix": {"control": "b5"}, "col": "psi_eq_L2rel", "agg": "min"}},
+    {"id": "C1A-05 psi residual max", "pattern": "equation residual [\\d.]+ to ([\\d.]+)\\), yet", "source": {"op": "csv", "file": "data/lab/c1_virial/nonsolution_controls.csv", "where_prefix": {"control": "b5"}, "col": "psi_eq_L2rel", "agg": "max"}},
+    {"id": "C1A-05 b5 dev", "pattern": "\\\\le\\$ ([\\d.]+e-16)", "source": {"op": "csv", "file": "data/lab/c1_virial/nonsolution_controls.csv", "where_prefix": {"control": "b5"}, "col": "dev", "agg": "absmax"}},
+    {"id": "C1A-05 V1 min", "pattern": "ranges from ([−\\-][\\d.]+) to", "source": {"op": "csv", "file": "data/lab/c1_virial/nonsolution_controls.csv", "where_prefix": {"control": "b5"}, "col": "V1", "agg": "min"}},
+    {"id": "C1A-05 V1 max", "pattern": "(?:ranges from [−\\-][\\d.]+ to |is only )(\\+[\\d.]+)", "source": {"op": "csv", "file": "data/lab/c1_virial/nonsolution_controls.csv", "where_prefix": {"control": "b5"}, "col": "V1", "agg": "max"}},
+    {"id": "C1A-07 range", "pattern": "deviates from 1 by (1\\.0e-4 to 2\\.0e-1)", "source": {"op": "register", "id": "C1A-07"}},
+    {"id": "C1A-09 direct-derived", "pattern": "corrected formula to within ([\\d.]+e-12)", "mode": "upper", "source": {"op": "csv", "file": "data/lab/c1_virial/alpha_b_control.csv", "where": {"h": "0.010"}, "col": "direct_minus_derived", "agg": "absmax"}},
+    {"id": "C1A-09 direct-report min", "pattern": "historical formula by ([\\d.]+e-4) to", "source": {"op": "csv", "file": "data/lab/c1_virial/alpha_b_control.csv", "where": {"h": "0.010"}, "col": "direct_minus_report", "agg": "absmin"}},
+    {"id": "C1A-09 direct-report max", "pattern": "historical formula by [\\d.]+e-4 to ([\\d.]+e-4)", "source": {"op": "csv", "file": "data/lab/c1_virial/alpha_b_control.csv", "where": {"h": "0.010"}, "col": "direct_minus_report", "agg": "absmax"}},
+    {"id": "C1A-09 MgMi 0.37612", "pattern": "\\$M_g/M_i\\$ is ([\\d.]+) at", "source": {"op": "csv", "file": "data/lab/c1_virial/alpha_b_control.csv", "where": {"h": "0.010", "omega_hat": "0.37612"}, "col": "ratio_direct", "agg": "single"}},
+    {"id": "C1A-09 MgMi 0.82982", "pattern": "\\(historical 0\\.9566\\) and ([\\d.]+) at", "source": {"op": "csv", "file": "data/lab/c1_virial/alpha_b_control.csv", "where": {"h": "0.010", "omega_hat": "0.82982"}, "col": "ratio_direct", "agg": "single"}},
+    {"id": "C1A-09 omega_hat", "pattern": "\\$\\\\hat\\\\omega\\$ = (0\\.\\d{5}) \\(historical", "source": {"op": "register", "id": "C1A-09", "ctx": "\\hat\\omega={}"}},
+    {"id": "C1A-09 historical MgMi", "pattern": "\\(historical (0\\.9\\d{3})\\)", "source": {"op": "file_literal", "file": "docs/Faza_A_B_Mikrodinamicki_Model_MFLS_E7.md", "ctx": "M_g/M_i = {}"}},
+    {"id": "C1A-09 eta direct", "pattern": "Eötvös parameter is ([\\d.]+e-2) \\(direct\\)", "source": {"op": "regex", "file": "data/lab/c1_virial/alpha_b_control.csv", "regex": "direct=([0-9.e+\\-]+)"}},
+    {"id": "C1A-09 eta formula", "pattern": "against ([\\d.]+e-2) from the formula", "source": {"op": "regex", "file": "data/lab/c1_virial/alpha_b_control.csv", "regex": "report_formula=([0-9.e+\\-]+)"}},
+    {"id": "C1A-09 eta historical", "pattern": "\\(historical ([\\d.]+e-2)\\)", "source": {"op": "register", "id": "C1A-09", "strip_exp": true, "ctx": "(historical ${}\\times10^{-2}$)"}},
+    {"id": "C1A-33 diff max", "pattern": "to within ([\\d.]+e-11) for", "source": {"op": "csv", "file": "data/lab/c1_virial/msigma_control.csv", "col": "diff", "agg": "absmax"}},
+    {"id": "C1A-33 flux m=0.02", "pattern": "falls from ([\\d.]+) to", "source": {"op": "csv", "file": "data/lab/c1_virial/msigma_control.csv", "where": {"m_sigma": "0.020"}, "col": "4pi_r2dsigma_at_R_over_E", "agg": "single"}},
+    {"id": "C1A-33 flux m=0.30", "pattern": "falls from [\\d.]+ to ([\\d.]+e-7)", "source": {"op": "csv", "file": "data/lab/c1_virial/msigma_control.csv", "where": {"m_sigma": "0.300"}, "col": "4pi_r2dsigma_at_R_over_E", "agg": "single"}},
+    {"id": "C1A-11 exponent", "pattern": "prefactor exponent is ([\\d.]+)\\.", "source": {"op": "csv", "file": "data/lab/c1_virial/psi_tail.csv", "where": {"omega": "0.30"}, "col": "C_over_kappa", "agg": "max", "offset": -1.0}},
+    {"id": "C1A-10 flux R/2", "pattern": "at \\$R/2\\$ differs by ([\\d.]+e-1\\d)", "source": {"op": "register", "id": "C1A-10"}},
+    {"id": "C1A-10 free-a", "pattern": "free-\\$a\\$ fit by ([\\d.]+e-12)", "source": {"op": "register", "id": "C1A-10"}},
+    {"id": "C1A-10 three others", "pattern": "three others by ([\\d.]+e-12)", "source": {"op": "register", "id": "C1A-10"}},
+    {"id": "C1A-10 within bound 1", "pattern": "within the bound \\(largest ([\\d.]+e-12) and", "source": {"op": "register", "id": "C1A-10"}},
+    {"id": "C1A-10 within bound 2", "pattern": "within the bound \\(largest [\\d.]+e-12 and ([\\d.]+e-12)\\)", "source": {"op": "register", "id": "C1A-10"}},
+    {"id": "C1A-10 material", "pattern": "Only the ([\\d.]+e-10) case", "source": {"op": "register", "id": "C1A-10"}}
+  ]
+}

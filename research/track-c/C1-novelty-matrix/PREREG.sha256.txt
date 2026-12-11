@@ -1,0 +1,6 @@
+dcbb81993fa0193f0aa2004133a3ccae29d2faf1707a43336e7641ddb019f991  PREREG.md  recorded 2026-12-11T07:51:03Z before the first retrieval
+dcbb81993fa0193f0aa2004133a3ccae29d2faf1707a43336e7641ddb019f991  PREREG.md  re-checked 2026-12-11T07:59:23Z at end of session: unchanged
+dcbb81993fa0193f0aa2004133a3ccae29d2faf1707a43336e7641ddb019f991  PREREG.md  re-checked 2026-12-11T08:15:27Z at end of revision r1: unchanged
+dcbb81993fa0193f0aa2004133a3ccae29d2faf1707a43336e7641ddb019f991  PREREG.md  re-checked 2026-12-11T08:29:50Z at end of revision r2: unchanged
+dcbb81993fa0193f0aa2004133a3ccae29d2faf1707a43336e7641ddb019f991  PREREG.md  re-checked 2026-12-11T08:44:47Z in revision r3 (task t1211-7405d0): unchanged
+dcbb81993fa0193f0aa2004133a3ccae29d2faf1707a43336e7641ddb019f991  PREREG.md  re-checked 2026-12-11T09:06:18Z in revision r4 (task t1211-7405d0, revision 1): unchanged

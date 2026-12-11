@@ -1,0 +1,1142 @@
+{
+ "_doc": "D1 r4 value map: numeric specs and R13 verdict-word checks for the B6D stage-2b entries. B4K step-4 and C1N entries carry no numeric token.",
+ "entries": [
+  {
+   "entry": "B6D-13",
+   "values": [
+    {
+     "token": "10",
+     "kind": "data",
+     "loc": {
+      "type": "csv_agg",
+      "file": "data/lab/b6d/stage2b/gate.csv",
+      "agg": "count",
+      "where": [
+       [
+        "result",
+        "==",
+        "IDENTICAL"
+       ]
+      ]
+     },
+     "count": 2
+    }
+   ]
+  },
+  {
+   "entry": "B6D-14",
+   "values": [
+    {
+     "token": "2.006",
+     "kind": "quote",
+     "file": "research/track-b/B6d-two-body-solver-control/REPORT_STAGE2B.md",
+     "lines": [
+      19,
+      19
+     ]
+    },
+    {
+     "token": "10",
+     "kind": "quote",
+     "file": "research/track-b/B6d-two-body-solver-control/REPORT_STAGE2B.md",
+     "lines": [
+      19,
+      19
+     ],
+     "text": "threshold 10"
+    },
+    {
+     "token": "23.85",
+     "kind": "data",
+     "loc": {
+      "type": "expr",
+      "expr": "a/b",
+      "vars": {
+       "a": {
+        "type": "csv",
+        "file": "data/lab/b6d/stage2b/control.csv",
+        "col": "max_all",
+        "where": [
+         [
+          "id",
+          "==",
+          "G_ref"
+         ],
+         [
+          "operator",
+          "==",
+          "origin"
+         ]
+        ]
+       },
+       "b": {
+        "type": "csv",
+        "file": "data/lab/b6d/stage2b/control.csv",
+        "col": "max_all",
+        "where": [
+         [
+          "id",
+          "==",
+          "G_ref"
+         ],
+         [
+          "operator",
+          "==",
+          "two"
+         ]
+        ]
+       }
+      }
+     }
+    }
+   ]
+  },
+  {
+   "entry": "B6D-15",
+   "values": [
+    {
+     "token": "1.1",
+     "kind": "upper",
+     "loc": {
+      "type": "csv_agg",
+      "file": "data/lab/b6d/stage2b/verdict.csv",
+      "agg": "max",
+      "where": [
+       [
+        "section",
+        "==",
+        "Q1-cell"
+       ],
+       [
+        "item",
+        "==",
+        "X2"
+       ]
+      ],
+      "col": "value"
+     }
+    },
+    {
+     "token": "12",
+     "kind": "data",
+     "loc": {
+      "type": "csv_agg",
+      "file": "data/lab/b6d/stage2b/verdict.csv",
+      "agg": "count",
+      "where": [
+       [
+        "section",
+        "==",
+        "Q1-cell"
+       ],
+       [
+        "item",
+        "==",
+        "X1"
+       ],
+       [
+        "status",
+        "==",
+        "HOLDS"
+       ]
+      ]
+     }
+    },
+    {
+     "token": "0.4340",
+     "kind": "data",
+     "loc": {
+      "type": "csv_agg",
+      "file": "data/lab/b6d/stage2b/verdict.csv",
+      "agg": "max",
+      "where": [
+       [
+        "section",
+        "==",
+        "Q1-cell"
+       ],
+       [
+        "item",
+        "==",
+        "X1"
+       ]
+      ],
+      "col": "value"
+     }
+    },
+    {
+     "token": "0.4581",
+     "kind": "data",
+     "loc": {
+      "type": "csv_agg",
+      "file": "data/lab/b6d/stage2b/verdict.csv",
+      "agg": "max",
+      "where": [
+       [
+        "section",
+        "==",
+        "Q1-cell"
+       ],
+       [
+        "item",
+        "==",
+        "X2"
+       ]
+      ],
+      "col": "value"
+     }
+    },
+    {
+     "token": "24",
+     "kind": "data",
+     "loc": {
+      "type": "csv_agg",
+      "file": "data/lab/b6d/stage2b/verdict.csv",
+      "agg": "argmax",
+      "where": [
+       [
+        "section",
+        "==",
+        "Q1-cell"
+       ],
+       [
+        "item",
+        "==",
+        "X1"
+       ]
+      ],
+      "col": "value",
+      "key": "R0"
+     }
+    },
+    {
+     "token": "60",
+     "kind": "data",
+     "loc": {
+      "type": "csv_agg",
+      "file": "data/lab/b6d/stage2b/ladder.csv",
+      "agg": "count",
+      "where": [
+       [
+        "bc",
+        "==",
+        "two"
+       ],
+       [
+        "cap",
+        "==",
+        "1000000"
+       ],
+       [
+        "converged",
+        "==",
+        "1"
+       ]
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "entry": "B6D-16",
+   "values": [
+    {
+     "token": "1.9",
+     "kind": "lower",
+     "loc": {
+      "type": "csv_agg",
+      "file": "data/lab/b6d/stage2b/verdict.csv",
+      "agg": "max",
+      "where": [
+       [
+        "section",
+        "==",
+        "Q1-cell"
+       ],
+       [
+        "item",
+        "==",
+        "X3"
+       ]
+      ],
+      "col": "value"
+     },
+     "strict": true
+    },
+    {
+     "token": "1.9",
+     "kind": "upper",
+     "loc": {
+      "type": "csv_agg",
+      "file": "data/lab/b6d/stage2b/verdict.csv",
+      "agg": "max",
+      "where": [
+       [
+        "section",
+        "==",
+        "Q1-cell"
+       ],
+       [
+        "item",
+        "==",
+        "X3"
+       ],
+       [
+        "R0",
+        "==",
+        "24"
+       ],
+       [
+        "status",
+        "==",
+        "HOLDS"
+       ]
+      ],
+      "col": "value"
+     },
+     "strict": true
+    },
+    {
+     "token": "2",
+     "kind": "data",
+     "loc": {
+      "type": "csv_agg",
+      "file": "data/lab/b6d/stage2b/verdict.csv",
+      "agg": "count",
+      "where": [
+       [
+        "section",
+        "==",
+        "Q1-cell"
+       ],
+       [
+        "item",
+        "==",
+        "X3"
+       ],
+       [
+        "status",
+        "==",
+        "EXCEEDED"
+       ]
+      ]
+     }
+    },
+    {
+     "token": "12",
+     "kind": "data",
+     "loc": {
+      "type": "csv_agg",
+      "file": "data/lab/b6d/stage2b/verdict.csv",
+      "agg": "count",
+      "where": [
+       [
+        "section",
+        "==",
+        "Q1-cell"
+       ],
+       [
+        "item",
+        "==",
+        "X3"
+       ]
+      ]
+     }
+    },
+    {
+     "token": "12",
+     "kind": "data",
+     "loc": {
+      "type": "csv_agg",
+      "file": "data/lab/b6d/stage2/verdict.csv",
+      "agg": "count",
+      "where": [
+       [
+        "section",
+        "==",
+        "bound"
+       ],
+       [
+        "item",
+        "==",
+        "X3"
+       ],
+       [
+        "value",
+        "==",
+        "HOLDS"
+       ]
+      ]
+     }
+    },
+    {
+     "token": "24",
+     "kind": "data",
+     "loc": {
+      "type": "csv_agg",
+      "file": "data/lab/b6d/stage2b/verdict.csv",
+      "agg": "max",
+      "where": [
+       [
+        "section",
+        "==",
+        "Q1-cell"
+       ],
+       [
+        "item",
+        "==",
+        "X3"
+       ],
+       [
+        "status",
+        "==",
+        "EXCEEDED"
+       ]
+      ],
+      "col": "R0"
+     },
+     "count": 2
+    },
+    {
+     "token": "1.9263",
+     "kind": "data",
+     "loc": {
+      "type": "csv",
+      "file": "data/lab/b6d/stage2b/verdict.csv",
+      "col": "value",
+      "where": [
+       [
+        "section",
+        "==",
+        "Q1-cell"
+       ],
+       [
+        "item",
+        "==",
+        "X3"
+       ],
+       [
+        "grid",
+        "==",
+        "G_h16"
+       ],
+       [
+        "R0",
+        "==",
+        "24"
+       ]
+      ]
+     }
+    },
+    {
+     "token": "1.9015",
+     "kind": "data",
+     "loc": {
+      "type": "csv",
+      "file": "data/lab/b6d/stage2b/verdict.csv",
+      "col": "value",
+      "where": [
+       [
+        "section",
+        "==",
+        "Q1-cell"
+       ],
+       [
+        "item",
+        "==",
+        "X3"
+       ],
+       [
+        "grid",
+        "==",
+        "G_ref"
+       ],
+       [
+        "R0",
+        "==",
+        "24"
+       ]
+      ]
+     }
+    },
+    {
+     "token": "1.8707",
+     "kind": "data",
+     "loc": {
+      "type": "csv",
+      "file": "data/lab/b6d/stage2b/verdict.csv",
+      "col": "value",
+      "where": [
+       [
+        "section",
+        "==",
+        "Q1-cell"
+       ],
+       [
+        "item",
+        "==",
+        "X3"
+       ],
+       [
+        "grid",
+        "==",
+        "G_h32"
+       ],
+       [
+        "R0",
+        "==",
+        "24"
+       ]
+      ]
+     }
+    },
+    {
+     "token": "1.8808",
+     "kind": "data",
+     "loc": {
+      "type": "csv",
+      "file": "data/lab/b6d/stage2b/verdict.csv",
+      "col": "value",
+      "where": [
+       [
+        "section",
+        "==",
+        "Q1-cell"
+       ],
+       [
+        "item",
+        "==",
+        "X3"
+       ],
+       [
+        "grid",
+        "==",
+        "G_r80"
+       ],
+       [
+        "R0",
+        "==",
+        "24"
+       ]
+      ]
+     }
+    },
+    {
+     "token": "30",
+     "kind": "data",
+     "loc": {
+      "type": "csv",
+      "file": "data/lab/b6d/stage2b/verdict.csv",
+      "col": "R0",
+      "where": [
+       [
+        "section",
+        "==",
+        "Q1-cell"
+       ],
+       [
+        "item",
+        "==",
+        "X3"
+       ],
+       [
+        "grid",
+        "==",
+        "G_ref"
+       ],
+       [
+        "R0",
+        "==",
+        "30"
+       ]
+      ]
+     }
+    },
+    {
+     "token": "36",
+     "kind": "data",
+     "loc": {
+      "type": "csv_agg",
+      "file": "data/lab/b6d/stage2b/verdict.csv",
+      "agg": "max",
+      "where": [
+       [
+        "section",
+        "==",
+        "Q1-cell"
+       ],
+       [
+        "item",
+        "==",
+        "X3"
+       ],
+       [
+        "R0",
+        "!=",
+        "all"
+       ]
+      ],
+      "col": "R0"
+     }
+    },
+    {
+     "token": "0.1641",
+     "kind": "data",
+     "loc": {
+      "type": "csv_agg",
+      "file": "data/lab/b6d/stage2b/verdict.csv",
+      "agg": "max",
+      "where": [
+       [
+        "section",
+        "==",
+        "Q1-cell"
+       ],
+       [
+        "item",
+        "==",
+        "X3"
+       ],
+       [
+        "R0",
+        "in",
+        [
+         "30",
+         "36"
+        ]
+       ]
+      ],
+      "col": "value"
+     }
+    }
+   ]
+  },
+  {
+   "entry": "B6D-17",
+   "values": [
+    {
+     "token": "0.1320",
+     "kind": "data",
+     "loc": {
+      "type": "csv_agg",
+      "file": "data/lab/b6d/stage2b/verdict.csv",
+      "agg": "min",
+      "where": [
+       [
+        "section",
+        "==",
+        "Q3-cell"
+       ],
+       [
+        "item",
+        "==",
+        "X1"
+       ]
+      ],
+      "col": "value"
+     }
+    },
+    {
+     "token": "1.1608",
+     "kind": "data",
+     "loc": {
+      "type": "csv_agg",
+      "file": "data/lab/b6d/stage2b/verdict.csv",
+      "agg": "max",
+      "where": [
+       [
+        "section",
+        "==",
+        "Q3-cell"
+       ],
+       [
+        "item",
+        "==",
+        "X1"
+       ]
+      ],
+      "col": "value"
+     }
+    },
+    {
+     "token": "0.1380",
+     "kind": "data",
+     "loc": {
+      "type": "csv_agg",
+      "file": "data/lab/b6d/stage2b/verdict.csv",
+      "agg": "min",
+      "where": [
+       [
+        "section",
+        "==",
+        "Q3-cell"
+       ],
+       [
+        "item",
+        "==",
+        "X2"
+       ]
+      ],
+      "col": "value"
+     }
+    },
+    {
+     "token": "1.3537",
+     "kind": "data",
+     "loc": {
+      "type": "csv_agg",
+      "file": "data/lab/b6d/stage2b/verdict.csv",
+      "agg": "max",
+      "where": [
+       [
+        "section",
+        "==",
+        "Q3-cell"
+       ],
+       [
+        "item",
+        "==",
+        "X2"
+       ]
+      ],
+      "col": "value"
+     }
+    },
+    {
+     "token": "0.1751",
+     "kind": "data",
+     "loc": {
+      "type": "csv_agg",
+      "file": "data/lab/b6d/stage2b/verdict.csv",
+      "agg": "min",
+      "where": [
+       [
+        "section",
+        "==",
+        "Q3-cell"
+       ],
+       [
+        "item",
+        "==",
+        "X3"
+       ]
+      ],
+      "col": "value"
+     }
+    },
+    {
+     "token": "1.8478",
+     "kind": "data",
+     "loc": {
+      "type": "csv_agg",
+      "file": "data/lab/b6d/stage2b/verdict.csv",
+      "agg": "max",
+      "where": [
+       [
+        "section",
+        "==",
+        "Q3-cell"
+       ],
+       [
+        "item",
+        "==",
+        "X3"
+       ]
+      ],
+      "col": "value"
+     }
+    },
+    {
+     "token": "36",
+     "kind": "data",
+     "loc": {
+      "type": "csv_agg",
+      "file": "data/lab/b6d/stage2b/verdict.csv",
+      "agg": "count",
+      "where": [
+       [
+        "section",
+        "==",
+        "Q3-cell"
+       ],
+       [
+        "status",
+        "==",
+        "SENSITIVE"
+       ]
+      ]
+     },
+     "count": 2
+    },
+    {
+     "token": "0.0654",
+     "kind": "data",
+     "loc": {
+      "type": "csv_agg",
+      "file": "data/lab/b6d/stage2b/verdict.csv",
+      "agg": "max",
+      "where": [
+       [
+        "section",
+        "==",
+        "Q3-cell"
+       ],
+       [
+        "item",
+        "==",
+        "X1"
+       ]
+      ],
+      "col": "threshold"
+     }
+    },
+    {
+     "token": "0.0108",
+     "kind": "data",
+     "loc": {
+      "type": "csv_agg",
+      "file": "data/lab/b6d/stage2b/verdict.csv",
+      "agg": "max",
+      "where": [
+       [
+        "section",
+        "==",
+        "Q3-cell"
+       ],
+       [
+        "item",
+        "==",
+        "X2"
+       ]
+      ],
+      "col": "threshold"
+     }
+    },
+    {
+     "token": "0.0082",
+     "kind": "data",
+     "loc": {
+      "type": "csv_agg",
+      "file": "data/lab/b6d/stage2b/verdict.csv",
+      "agg": "max",
+      "where": [
+       [
+        "section",
+        "==",
+        "Q3-cell"
+       ],
+       [
+        "item",
+        "==",
+        "X3"
+       ]
+      ],
+      "col": "threshold"
+     }
+    }
+   ]
+  },
+  {
+   "entry": "B6D-18",
+   "values": [
+    {
+     "token": "12",
+     "kind": "data",
+     "loc": {
+      "type": "csv_agg",
+      "file": "data/lab/b6d/stage2b/drift.csv",
+      "agg": "count",
+      "where": [
+       [
+        "in_verdict",
+        "==",
+        "1"
+       ],
+       [
+        "class",
+        "==",
+        "REDUCED"
+       ]
+      ]
+     },
+     "count": 2
+    },
+    {
+     "token": "0.018",
+     "kind": "data",
+     "loc": {
+      "type": "csv_agg",
+      "file": "data/lab/b6d/stage2b/drift.csv",
+      "agg": "min",
+      "where": [
+       [
+        "in_verdict",
+        "==",
+        "1"
+       ]
+      ],
+      "col": "ratio"
+     }
+    },
+    {
+     "token": "0.081",
+     "kind": "data",
+     "loc": {
+      "type": "csv_agg",
+      "file": "data/lab/b6d/stage2b/drift.csv",
+      "agg": "max",
+      "where": [
+       [
+        "in_verdict",
+        "==",
+        "1"
+       ]
+      ],
+      "col": "ratio"
+     }
+    },
+    {
+     "token": "0.0145",
+     "kind": "data",
+     "loc": {
+      "type": "csv_agg",
+      "file": "data/lab/b6d/stage2b/drift.csv",
+      "agg": "min",
+      "where": [
+       [
+        "direction",
+        "==",
+        "rho"
+       ]
+      ],
+      "col": "S_twocentre_pp"
+     }
+    },
+    {
+     "token": "0.0696",
+     "kind": "data",
+     "loc": {
+      "type": "csv_agg",
+      "file": "data/lab/b6d/stage2b/drift.csv",
+      "agg": "max",
+      "where": [
+       [
+        "direction",
+        "==",
+        "rho"
+       ]
+      ],
+      "col": "S_twocentre_pp"
+     }
+    },
+    {
+     "token": "0.0011",
+     "kind": "data",
+     "loc": {
+      "type": "csv_agg",
+      "file": "data/lab/b6d/stage2b/drift.csv",
+      "agg": "min",
+      "where": [
+       [
+        "direction",
+        "==",
+        "z"
+       ]
+      ],
+      "col": "S_twocentre_pp"
+     }
+    },
+    {
+     "token": "0.0174",
+     "kind": "data",
+     "loc": {
+      "type": "csv_agg",
+      "file": "data/lab/b6d/stage2b/drift.csv",
+      "agg": "max",
+      "where": [
+       [
+        "direction",
+        "==",
+        "z"
+       ]
+      ],
+      "col": "S_twocentre_pp"
+     }
+    }
+   ]
+  },
+  {
+   "entry": "B6D-20",
+   "values": [
+    {
+     "token": "0.0015",
+     "kind": "quote",
+     "file": "research/track-b/B6d-two-body-solver-control/REPORT_STAGE2B.md",
+     "lines": [
+      218,
+      218
+     ]
+    },
+    {
+     "token": "24",
+     "kind": "quote",
+     "file": "research/track-b/B6d-two-body-solver-control/REPORT_STAGE2B.md",
+     "lines": [
+      219,
+      219
+     ]
+    }
+   ]
+  }
+ ],
+ "assertions": [],
+ "verdicts": [
+  {
+   "entry": "B6D-16",
+   "text": "**FAILS** (BOUND-FAILS)",
+   "expect": "BOUND-FAILS",
+   "loc": {
+    "file": "data/lab/b6d/stage2b/verdict.csv",
+    "col": "status",
+    "where": [
+     [
+      "section",
+      "==",
+      "Q1"
+     ],
+     [
+      "item",
+      "==",
+      "X3"
+     ]
+    ]
+   }
+  },
+  {
+   "entry": "B6D-15",
+   "text": "**HOLD**",
+   "expect": "BOUND-HOLDS",
+   "loc": {
+    "file": "data/lab/b6d/stage2b/verdict.csv",
+    "col": "status",
+    "where": [
+     [
+      "section",
+      "==",
+      "Q1"
+     ],
+     [
+      "item",
+      "==",
+      "X1"
+     ]
+    ]
+   }
+  },
+  {
+   "entry": "B6D-15",
+   "text": "**HOLD**",
+   "expect": "BOUND-HOLDS",
+   "loc": {
+    "file": "data/lab/b6d/stage2b/verdict.csv",
+    "col": "status",
+    "where": [
+     [
+      "section",
+      "==",
+      "Q1"
+     ],
+     [
+      "item",
+      "==",
+      "X2"
+     ]
+    ]
+   }
+  },
+  {
+   "entry": "B6D-17",
+   "text": "**BOUNDARY-SENSITIVE** for all three",
+   "expect": "BOUNDARY-SENSITIVE",
+   "loc": {
+    "file": "data/lab/b6d/stage2b/verdict.csv",
+    "col": "status",
+    "where": [
+     [
+      "section",
+      "==",
+      "Q3"
+     ],
+     [
+      "item",
+      "==",
+      "X3"
+     ]
+    ]
+   }
+  },
+  {
+   "entry": "B6D-17",
+   "text": "**BOUNDARY-SENSITIVE** for all three",
+   "expect": "BOUNDARY-SENSITIVE",
+   "loc": {
+    "file": "data/lab/b6d/stage2b/verdict.csv",
+    "col": "status",
+    "where": [
+     [
+      "section",
+      "==",
+      "Q3"
+     ],
+     [
+      "item",
+      "==",
+      "X1"
+     ]
+    ]
+   }
+  },
+  {
+   "entry": "B6D-17",
+   "text": "**BOUNDARY-SENSITIVE** for all three",
+   "expect": "BOUNDARY-SENSITIVE",
+   "loc": {
+    "file": "data/lab/b6d/stage2b/verdict.csv",
+    "col": "status",
+    "where": [
+     [
+      "section",
+      "==",
+      "Q3"
+     ],
+     [
+      "item",
+      "==",
+      "X2"
+     ]
+    ]
+   }
+  },
+  {
+   "entry": "B6D-18",
+   "text": "**B3 SUPPORTED**",
+   "expect": "B3 SUPPORTED",
+   "loc": {
+    "file": "data/lab/b6d/stage2b/verdict.csv",
+    "col": "status",
+    "where": [
+     [
+      "section",
+      "==",
+      "Q2"
+     ],
+     [
+      "item",
+      "==",
+      "B3/OQ2"
+     ]
+    ]
+   }
+  }
+ ]
+}

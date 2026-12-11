@@ -1,0 +1,142 @@
+{
+  "schema": "gutlab-review-record/1",
+  "task_id": "t1211-05f578",
+  "task_title": "D3 r1 (single file, size-bounded): first full draft of the popular-science article \"What If Matter Is a Motion of Space Itself?\", in which every substantive claim cites a claims-register entry, and a ",
+  "track": "D",
+  "task_author_provider": "claude",
+  "reviewer_provider": "codex",
+  "reviewer_model": "default",
+  "reviewer_session": "01a264bd-1e63-7fa1-b63e-0762152506a9",
+  "invocation_id": 225,
+  "reviewed_at": "2026-12-11T11:54:04+01:00",
+  "independence": "cross-provider",
+  "revision": 2,
+  "reviewed_patch_sha256": "33bb271dde93d8e0146c7d2d6a4b3fe876c2da5f4305f51028228047cdbfe3d0",
+  "integrated_revision": false,
+  "commit_sha": null,
+  "pr": null,
+  "verdict": "revise",
+  "review": {
+    "verdict": "revise",
+    "summary": "The draft passes at 4,482 body words, and all 39 supplied negative controls reproduced. Three additional corrupted drafts passed the checker. The article also misstates one premise of the conditional radial count and overstates what the boundary-condition comparison establishes. The nine-file patch stays within task scope and changes no frozen files or existing verification thresholds.",
+    "findings": [
+      {
+        "id": "D3-R2-01",
+        "severity": "major",
+        "target": "sim/lab/d3_article/check_article.py, heading coverage",
+        "finding": "NUMERICAL_OBSERVATION. The checker accepts unsupported claims in the title and in a heading inside Conclusions.",
+        "evidence": "The sentence loop skips headings before checking citation coverage. Independently replacing the title question with “Matter Is a Motion of Space Itself” and, in a separate copy, inserting “### The radial lumps are nonlinearly stable” inside the marked Conclusions zone both produced exit 0 and PASS with zero failures.",
+        "confidence": "high",
+        "requested_action": "Exempt the exact approved title and non-substantive section labels explicitly. Apply coverage and headline eligibility checks to other headings, and add both mutations as negative controls."
+      },
+      {
+        "id": "D3-R2-02",
+        "severity": "major",
+        "target": "sim/lab/d3_article/check_article.py, forbidden-phrase annotations",
+        "finding": "NUMERICAL_OBSERVATION. A literal word in visible prose can impersonate an approved HTML annotation.",
+        "evidence": "Replacing “Some examples follow.” with “This confirms the hypothesis FPOKSENTINEL [HYPOTHESIS].” produced exit 0 and PASS with zero failures. The checker grants the exemption whenever that literal string occurs in the sentence.",
+        "confidence": "high",
+        "requested_action": "Track exemptions from parsed comments and reject the raw sentinel in visible text. Add the mutation as a negative control."
+      },
+      {
+        "id": "D3-R2-03",
+        "severity": "major",
+        "target": "POPULAR_SCIENCE_ARTICLE.md §6, B4K-25 and B4K-26",
+        "finding": "DERIVATION. The article's “only radial zero-energy direction” paraphrase changes assumption A2. It describes zeros of the quadratic energy, while A2 concerns the kernel of the energy operator.",
+        "evidence": "B4K-26 requires ker K = span Φ in the radial position space. Under A4 the form has a negative direction, and it also has positive directions, for example in the scalar gradient sector. A continuous path between a negative and a positive direction in their two-dimensional span must contain a nonzero vector of zero quadratic energy. That span can be chosen disjoint from ker K. Thus such a vector need not be a phase-symmetry direction. The zero-count algebra itself checks out under the actual assumptions.",
+        "confidence": "high",
+        "requested_action": "Describe A2 as saying that phase symmetry generates the only radial direction the energy operator maps to zero. State that the charge slope is taken with the far-field value of σ fixed."
+      },
+      {
+        "id": "D3-R2-04",
+        "severity": "minor",
+        "target": "POPULAR_SCIENCE_ARTICLE.md §§5 and 7, B6C-12 and B6D-15–19",
+        "finding": "CONDITIONAL_CONSTRUCTION. The main numerical sentence gives the sampled separations and constrained ansatz, but the summary's “holds only with” invites a broader reading than the two tested boundary conditions support.",
+        "evidence": "B6D-16 compares two exterior conditions and records two failures at separation 24, including a value of 1.9015% against the 1.9% cutoff. B6D-19 leaves the boundary condition unselected. The article's main sentence says “large computational boxes” while the report gives the actual B6C-12 dimensions, Lρ ≥ 64 and Lz = 80.",
+        "confidence": "high",
+        "requested_action": "Give the actual box dimensions, and say that among the two tested choices the combined bounds held with origin-centred Robin data and failed with two-centre data. Keep the draft-only marks with the comparison."
+      },
+      {
+        "id": "D3-R2-05",
+        "severity": "minor",
+        "target": "POPULAR_SCIENCE_ARTICLE.md §6 and docs/lab/D3_R1_REPORT.md",
+        "finding": "NUMERICAL_OBSERVATION. The two OD-005 readings are present, but the paragraph leaves their radial scope implicit. The report also calls 66 IDs supporting IDs although the checker reports 66 distinct cited IDs, including the three withdrawn mentions.",
+        "evidence": "B4K-12 scopes all 16 settings to the discrete l=0 linearization and its symmetry-restored target pairs. The reproduced checker log labels its metric “distinct register IDs cited” and separately reports three RETRACTED mentions.",
+        "confidence": "high",
+        "requested_action": "Name the radial sector in the finite-matrix verdict paragraph and describe the 66-ID metric as distinct cited IDs."
+      }
+    ],
+    "reproduced": [
+      {
+        "cmd": "python3 -I sim/lab/d3_article/check_article.py --log data/lab/scratch/d3_review/pass.log",
+        "matched": true,
+        "notes": "Exit 0. Log matched byte for byte. 4,482 words, 70 cross-provider citations, 39 same-provider citations, 43 marked unreviewed citations, three withdrawn mentions, and zero failures."
+      },
+      {
+        "cmd": "python3 -I sim/lab/d3_article/run_controls.py",
+        "matched": true,
+        "notes": "Ran the unchanged driver through runpy with its output and corrupted copies redirected to scratch. Baseline exit 0, all 39 corruptions exit 1 with their expected diagnostics, and the generated report matched byte for byte."
+      },
+      {
+        "cmd": "python3 -I sim/lab/d3_article/check_article.py --list-untagged",
+        "matched": true,
+        "notes": "On the final snapshot this exits 0 and lists the 39 allowlisted sentences. The author's intermediate exit-1 result predates the final allowlist and is unreproduced."
+      },
+      {
+        "cmd": "python3 -I sim/lab/d3_article/check_article.py --article data/lab/scratch/d3_review/title.md",
+        "matched": false,
+        "notes": "Expected rejection of an affirmative title asserting the foundational hypothesis. Actual exit 0."
+      },
+      {
+        "cmd": "python3 -I sim/lab/d3_article/check_article.py --article data/lab/scratch/d3_review/headline.md",
+        "matched": false,
+        "notes": "Expected rejection of an unsupported nonlinear-stability heading in Conclusions. Actual exit 0."
+      },
+      {
+        "cmd": "python3 -I sim/lab/d3_article/check_article.py --article data/lab/scratch/d3_review/phrase.md",
+        "matched": false,
+        "notes": "Expected rejection of an unannotated forbidden phrase. Actual exit 0 with literal FPOKSENTINEL in the prose."
+      }
+    ],
+    "claim_dispositions": [
+      {
+        "statement": "The revised article passes with the recorded counts and register digest.",
+        "disposition": "supported_with_caveats",
+        "notes": "The log matches. The 66-ID total includes withdrawn mentions. The baseline exit says nothing about the three additional corruptions."
+      },
+      {
+        "statement": "The supplied 39 corruptions fail with their expected diagnostics.",
+        "disposition": "supported",
+        "notes": "All 39 reproduced. The claim is scoped to those inputs."
+      },
+      {
+        "statement": "Under A1–A4 the radial continuum count excludes off-axis eigenvalues and nonzero imaginary eigenvalues of nonpositive Krein signature, while retaining the symmetry zero mode.",
+        "disposition": "supported_with_caveats",
+        "notes": "Using the generalized zero chain, its energy reduces to S = dQ/dω at fixed σ∞. A4 gives one negative direction and subtracts one, so the remaining nonnegative counts vanish. This uses the actual operator-kernel premise and applies to radial eigenvalues in the specified energy space. The article's A2 gloss needs correction. Zhiwu Lin and Chongchun Zeng, Instability, index theorem, and exponential trichotomy for Linear Hamiltonian PDEs, arXiv:1703.04016v4 (2021), Theorem 2.3 and Eq. (2.13). [Retrieved source](https://arxiv.org/html/1703.04016)"
+      },
+      {
+        "statement": "Theorem T is a published special case and the virial identity is presented without a novelty claim.",
+        "disposition": "supported",
+        "notes": "For K symmetric, G skew and ker K spanned by Φ, the compressed published constraint is 1 minus the G K⁻¹ G contribution in the normalized kernel direction, giving the stated S form and sign. For the virial identity, stationarity and the stated decay kill the Laue stress boundary term. The σ² flux gives −4πσ∞C in the integrated trace, which equals −E. Jared Bronski, Mathew A. Johnson and Todd Kapitula, An instability index theory for quadratic pencils and applications, arXiv:1207.3764v1 (2012), Theorem 3.1. Domenico Giulini, Laue's Theorem Revisited, Int. J. Geom. Methods Mod. Phys. 15, 1850182 (2018), Theorem 1 and Eqs. (17)–(20). [Bronski et al.](https://arxiv.org/html/1207.3764v1) [Giulini](https://arxiv.org/pdf/1808.09320)"
+      },
+      {
+        "statement": "LPS2018 is the only remaining established-reference key and its cited content supports the article's use.",
+        "disposition": "supported",
+        "notes": "The current ledger marks it Content checked (partial). I retrieved V. Loiko, I. Perapechka and Ya. Shnir, Q-balls without a potential, Phys. Rev. D 98, 045018 (2018), Eqs. (1), (2), (5), (8) and (10), which support the narrow statement about studying potential-free FLS Q-balls. I also retrieved the indirect literature references for the large-charge estimate and the self-coupling argument. A. Levin and V. Rubakov, Q-balls with scalar charges, Mod. Phys. Lett. A 26, 409–413 (2011), Eqs. (4)–(10), supports the estimate. S. Deser, Self-Interaction and Gauge Invariance, Gen. Relativ. Gravit. 1, 9–18 (1970), Metric Field section beginning at Eq. (1), supports the self-coupling argument under its stated premises. The 12 explicit reference placeholders remain draft items. [Loiko et al.](https://arxiv.org/html/1805.11929) [Levin and Rubakov](https://arxiv.org/html/1010.0030) [Deser](https://arxiv.org/html/gr-qc/0411023)"
+      },
+      {
+        "statement": "B6C-12 reports three bounds for the constrained in-phase ansatz at 24, 30 and 36 with the origin-centred Robin condition.",
+        "disposition": "supported_with_caveats",
+        "notes": "The main sentence scopes the sampled separations correctly. The combined bound's boundary dependence is established in the draft only for the two computed exterior treatments, with the comparison visibly marked unreviewed."
+      },
+      {
+        "statement": "The registered results are scoped to the named constructions and neither confirm nor exclude the foundational hypothesis.",
+        "disposition": "supported",
+        "notes": "The article carries the N3 scope explicitly. Its registered gravity result concerns the absence of a derived relativistic or spin-2 sector in the work described."
+      }
+    ],
+    "independence_note": "I reviewed the article against the register and the disclosed derivations, independently checked the finite-pencil constraint, radial zero-chain subtraction and virial surface terms, retrieved the named literature, and reran the baseline and 39 controls with outputs in scratch. I added three independent checker counterexamples. The first attempt to generate those copies failed because the shell could not create a here-document temporary file, and the resulting checks returned I/O errors. A retry generated the files and established the reported exit-0 bypasses. The author's scratch edit script was absent, its intermediate snapshot was unavailable, and I did not repeat the unrestricted file inventory because the repository's blindness rules forbid it. Write scope is supported by the patch and the disclosed command destinations. The task assigns the repository-wide checks to the runner, and no runner results were supplied for this review."
+  },
+  "note": "Recorded verbatim by the lab runner from its local invocation log, under owner decision OD-003 (option A). This record is provenance only. It does not change the status of any claim; claims-register updates require a reviewed lab PR.",
+  "revision_note": "This review is of an earlier revision whose patch is not the integrated one; the integrated revision has its own record."
+}

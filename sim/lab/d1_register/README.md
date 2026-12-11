@@ -164,3 +164,22 @@ Only checks were added; nothing is relaxed:
   - `--brief --replace B4K-06 'at 4 of' 'at 9 of'` → `check_r3rev_negcontrol_count.log`. This is the reviewer's counterexample, which exited 0 before the revision. It is now caught by the data spec on step-3 `results.csv`.
   - `--brief --corrupt B6D-05:2.0065` → `check_r3rev_negcontrol_f1.log`. Corrupts the converged F1 value; caught against stage-2 `verdict.csv`.
 - `make verify` was run on a copy of `Makefile` and `sim/verify_regressions.cpp` in `$LAB_SCRATCH`: `SUMMARY: 30 passed, 0 failed`. `SHA256SUMS.txt` in `data/lab/d1_register/` was regenerated and now includes the r3 files.
+
+
+## r4 (task D1 r4, 2026-12-11)
+
+Files added: `value_map_r4.json` (numeric specs and R13 verdict-word checks for B6D-13 ... B6D-20), `review_mapping_r4.json` (records t1210-a1312b, t1210-cbd0bf, t1210-ec4131, t1210-96c6cf, t1210-829561; other record t1210-6c36f2; C1n pending). Checker changes are additive: C1N family; r4 files; r4 mapping table; R13; `--flip-text` control. An r4 artifact may supersede an r3 artifact only if r3 marked it `record_pending` with the same path and ids.
+
+Commands (all from the repository root):
+
+    python3 -I sim/lab/d1_register/check_register.py --brief --log data/lab/d1_register/check_pass_r4.log            # exit 0
+    python3 -I sim/lab/d1_register/check_register.py --brief --corrupt B6D-16:1.9263 --log data/lab/d1_register/check_r4_negcontrol_bound_value.log   # exit 1
+    python3 -I sim/lab/d1_register/check_register.py --brief --flip-text B6D-16 '**FAILS** (BOUND-FAILS)' '**HOLDS** (BOUND-HOLDS)' --log data/lab/d1_register/check_r4_negcontrol_verdict_flip.log   # exit 1
+    python3 -I sim/lab/d1_register/check_register.py --brief --promote B6D-16 REVIEWED-CROSS-PROVIDER --log data/lab/d1_register/check_r4_negcontrol_sameprov_s2b.log   # exit 1
+    python3 -I sim/lab/d1_register/check_register.py --brief --promote B4K-22 REVIEWED-CROSS-PROVIDER --log data/lab/d1_register/check_r4_negcontrol_sameprov_s4.log   # exit 1
+    python3 -I sim/lab/d1_register/check_register.py --brief --promote B6D-04 REVIEWED-CROSS-PROVIDER --log data/lab/d1_register/check_r4_negcontrol_withheld.log   # exit 1
+    python3 -I sim/lab/d1_register/check_register.py --brief --flip-text B6D-18 '**B3 SUPPORTED**' '**B3 NOT-SUPPORTED**' --log data/lab/d1_register/check_r4_negcontrol_b3_flip.log   # exit 1
+    python3 -I sim/lab/d1_register/check_register.py --brief --promote B4K-26 REVIEWED-SAME-PROVIDER --log data/lab/d1_register/check_r4_negcontrol_partial_b4k26.log   # exit 1
+    python3 -I sim/lab/d1_register/check_register.py --brief --promote B4K-19 REVIEWED-CROSS-PROVIDER --log data/lab/d1_register/check_r4_negcontrol_partial_b4k19.log   # exit 1
+
+r4 revision 1 (response to the cross-provider review of revision 0): additive check type `quoted_abbrev_hash` for rule (h) (the record quotes an abbreviated digest `PREFIX...SUFFIX`; the quote must appear verbatim in the accepting record, abbreviate the stored full digest, and match the file); the rule (h) log summary reads `FAILED (...)` instead of `verified (...)` when a hash check fails (wording only, enforcement unchanged); R13 also covers B6D-17 X1/X2 and B6D-18; B4k-s3b rule (h) covers manifest lines 1-5 plus `PREREG_STEP3B.md`; B4K-19 and B4K-26 mappings are `partial`. The last three commands above are new controls.

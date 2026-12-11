@@ -1,0 +1,111 @@
+# D3 r1 negative controls for sim/lab/d3_article/check_article.py
+# command: python3 -I sim/lab/d3_article/run_controls.py
+# each corrupted copy lives in the scratch area (not evidence, not committed)
+
+BASELINE unmodified article: exit 0 (RESULT: PASS (0 failures))
+C01 nonexistent ID: exit 1, expected failure present, 1 FAIL lines -> REJECTED (ok)
+    FAIL: line 77: cited ID B4K-99 does not exist in the register
+C02 RETRACTED ID cited as support: exit 1, expected failure present, 1 FAIL lines -> REJECTED (ok)
+    FAIL: line 89: B4S-33 is RETRACTED and cited as support
+C03 CONTESTED ID cited: exit 1, expected failure present, 1 FAIL lines -> REJECTED (ok)
+    FAIL: line 107: J1R-12 is CONTESTED (UNREVIEWED · CONTESTED) and may not be cited
+C04 UNREVIEWED ID as plain reg (no marker): exit 1, expected failure present, 1 FAIL lines -> REJECTED (ok)
+    FAIL: line 65: B6D-16 is UNREVIEWED but cited without the UNREVIEWED marker (use reg-unrev)
+C05 reg-unrev tag with marker removed: exit 1, expected failure present, 1 FAIL lines -> REJECTED (ok)
+    FAIL: line 65: reg-unrev tag not followed by the visible marker [UNREVIEWED – not eligible for release text]
+C06 same-provider entry in headline (Conclusions): exit 1, expected failure present, 1 FAIL lines -> REJECTED (ok)
+    FAIL: line 116: headline zone cites B4K-22 with status REVIEWED-SAME-PROVIDER (needs REVIEWED-CROSS-PROVIDER)
+C07 same-provider entry in headline (standfirst): exit 1, expected failure present, 1 FAIL lines -> REJECTED (ok)
+    FAIL: line 6: headline zone cites B4K-22 with status REVIEWED-SAME-PROVIDER (needs REVIEWED-CROSS-PROVIDER)
+C08 UNREVIEWED entry in headline: exit 1, expected failure present, 1 FAIL lines -> REJECTED (ok)
+    FAIL: line 116: UNREVIEWED citation B4K-20 in a headline zone
+C09 forbidden phrase: exit 1, expected failure present, 2 FAIL lines -> REJECTED (ok)
+    FAIL: forbidden phrase 'confirms' without fp-ok annotation in: This confirms the hypothesis.
+C10 forbidden novelty phrase: exit 1, expected failure present, 3 FAIL lines -> REJECTED (ok)
+    FAIL: forbidden phrase 'new theorem' without fp-ok annotation in: Theorem T is a new theorem [reg: B4K-22].
+C11 "proven" with fp-ok but without both OD-005 readings: exit 1, expected failure present, 1 FAIL lines -> REJECTED (ok)
+    FAIL: 'proven' without OD-005 and both tolerance readings in: The verdict is proven at all settings    [reg: B4K-12].
+C12 word count below range: exit 1, expected failure present, 26 FAIL lines -> REJECTED (ok)
+    FAIL: word count 823 outside [3000, 5000]
+C13 word count above range: exit 1, expected failure present, 6 FAIL lines -> REJECTED (ok)
+    FAIL: word count 7731 outside [3000, 5000]
+C14 reference not in REFERENCES.md: exit 1, expected failure present, 1 FAIL lines -> REJECTED (ok)
+    FAIL: line 33: ESTABLISHED reference 'Weinberg1965' is in neither REFERENCES.md nor a register cell
+C15 untagged claim sentence: exit 1, expected failure present, 2 FAIL lines -> REJECTED (ok)
+    FAIL: claim-like sentence without a citation or label: The model found 3 stable particles.
+C16 headline markers removed: exit 1, expected failure present, 6 FAIL lines -> REJECTED (ok)
+    FAIL: expected at least 2 headline zones (title/standfirst and conclusions), found 0
+C17 required caveat B4K-22 removed: exit 1, expected failure present, 1 FAIL lines -> REJECTED (ok)
+    FAIL: required caveat missing: no sentence citing B4K-22 states '\\bnot new as a theorem\\b' (Theorem T not new as a theorem)
+C18 N3 scope sentence removed: exit 1, expected failure present, 1 FAIL lines -> REJECTED (ok)
+    FAIL: no N3 scope sentence ("neither confirm ... nor exclude ... foundational hypothesis")
+C19 standfirst moved out of markers, same-provider ID in standfirst (review F3): exit 1, expected failure present, 3 FAIL lines -> REJECTED (ok)
+    FAIL: line 7: headline zone cites B4K-22 with status REVIEWED-SAME-PROVIDER (needs REVIEWED-CROSS-PROVIDER)
+C20 citation appended on a headline marker line (review F3): exit 1, expected failure present, 2 FAIL lines -> REJECTED (ok)
+    FAIL: line 113: headline marker must occupy its own line
+C21 affirmative reuse of a withdrawn estimate (review F4): exit 1, expected failure present, 1 FAIL lines -> REJECTED (ok)
+    FAIL: withdrawn tag ['C1A-25'] without an explicit withdrawal statement in: The early fall-off estimate is valid [withdrawn: C1A-25].
+C22 Theorem T caveat reversed, ID kept (review F4): exit 1, expected failure present, 2 FAIL lines -> REJECTED (ok)
+    FAIL: required caveat missing: no sentence citing B4K-22 states '\\bnot new as a theorem\\b' (Theorem T not new as a theorem)
+C23 B6C-12 cited without the origin-centred Robin qualifier (review F1): exit 1, expected failure present, 1 FAIL lines -> REJECTED (ok)
+    FAIL: sentence cites B6C-12 without the mandatory qualifier 'origin-centred robin': So the two-body force agrees with Newton to within 1% [reg: B6C-12] [reg-unrev: B6D-16] [UNREVIEWED – not eligible f
+C24 continuum count stripped of its radial scope (review F2): exit 1, expected failure present, 2 FAIL lines -> REJECTED (ok)
+    FAIL: required caveat missing: no sentence citing B4K-25 states '\\bradial\\b' (continuum count concerns radial (l = 0) disturbances)
+C25 novelty asserted in a sentence that keeps its caveat: exit 1, expected failure present, 2 FAIL lines -> REJECTED (ok)
+    FAIL: novelty assertion in a sentence citing ['B4K-22']: Theorem T is not new as a theorem, but the project proof is a new result [reg: B4K-22].
+C26 Conclusions section with an unmarked trailing paragraph citing same-provider entry: exit 1, expected failure present, 2 FAIL lines -> REJECTED (ok)
+    FAIL: line 119: headline-zone line (title/standfirst or Conclusions) outside HEADLINE markers
+C27 withdrawn tag satisfying a required citation (B6-01 swapped to withdrawn): exit 1, expected failure present, 6 FAIL lines -> REJECTED (ok)
+    FAIL: required content missing: no citation of B6-01 (imposed spin-two sector)
+C28 same-provider citation split across lines in Conclusions (review R1): exit 1, expected failure present, 2 FAIL lines -> REJECTED (ok)
+    FAIL: tag split across lines (194 tags with line breaks folded, 193 on single lines)
+C29 negated withdrawal asserting validity (review R2, reviewer wording): exit 1, expected failure present, 1 FAIL lines -> REJECTED (ok)
+    FAIL: withdrawn tag ['C1A-25'] without an explicit withdrawal statement in: An early fall-off estimate in the virial work was never withdrawn and remains valid [withdrawn: C1A-25].
+C30 lower-case untagged assertion appended after a tagged sentence (review R3, reviewer wording): exit 1, expected failure present, 2 FAIL lines -> REJECTED (ok)
+    FAIL: claim-like sentence without a citation or label: theorem t establishes nonlinear stability.
+C31 untagged factual sentence without trigger words (allowlist rule, review R3): exit 1, expected failure present, 2 FAIL lines -> REJECTED (ok)
+    FAIL: untagged sentence not on the audited allowlist: The lumps are stable.
+C32 untagged clause after the last tag of a sentence (review R3): exit 1, expected failure present, 1 FAIL lines -> REJECTED (ok)
+    FAIL: text after the last tag of a sentence: Theorem T is not new as a theorem [reg: B4K-22] and it implies nonlinear stability.
+C33 ESTABLISHED key below the content-checked level (review R5): exit 1, expected failure present, 1 FAIL lines -> REJECTED (ok)
+    FAIL: line 39: ESTABLISHED reference 'Giulini2018' is in REFERENCES.md but not at the "Content checked" level required for article use
+C34 purely imaginary eigenvalues without the nonzero qualifier (review R4): exit 1, expected failure present, 2 FAIL lines -> REJECTED (ok)
+    FAIL: purely imaginary eigenvalues must be qualified as nonzero (symmetry zero mode survives): Under all four, the count excludes two kinds of eigenvalue for radial disturbances: eigenvalues off the i
+C35 symmetry zero mode sentence removed (review R4): exit 1, expected failure present, 1 FAIL lines -> REJECTED (ok)
+    FAIL: required caveat missing: no sentence citing B4K-25 states '\\bsymmetry zero mode\\b' (the phase-symmetry zero mode survives the count)
+C36 B6C-12 separations widened to a continuous interval (review R6): exit 1, expected failure present, 1 FAIL lines -> REJECTED (ok)
+    FAIL: required caveat missing: no sentence citing B6C-12 states '\\b24, 30 and 36\\b' (the three sampled separations named)
+C37 C1A-01 fall-off premise reduced to the 1/r tail (review R6): exit 1, expected failure present, 1 FAIL lines -> REJECTED (ok)
+    FAIL: required caveat missing: no sentence citing C1A-01 states '\\bgradient\\b' (fall-off premise covers the remainder and its gradient)
+C39 withdrawal form kept but validity reasserted (negation rule, review R2): exit 1, expected failure present, 1 FAIL lines -> REJECTED (ok)
+    FAIL: withdrawn tag ['C1A-25'] in a sentence with a negation or reinstatement word: An early fall-off estimate in the virial work was withdrawn, yet it still holds [withdrawn: C1A-25].
+C40 affirmative title (review D3-R2-01, reviewer wording): exit 1, expected failure present, 2 FAIL lines -> REJECTED (ok)
+    FAIL: level-1 heading other than the single approved title 'What If Matter Is a Motion of Space Itself?': # Matter Is a Motion of Space Itself
+C41 unsupported heading inside Conclusions (review D3-R2-01, reviewer wording): exit 1, expected failure present, 1 FAIL lines -> REJECTED (ok)
+    FAIL: heading is not on the approved-heading list and carries no tag: ### The radial lumps are nonlinearly stable
+C42 literal sentinel impersonating an fp-ok annotation (review D3-R2-02, reviewer wording): exit 1, expected failure present, 2 FAIL lines -> REJECTED (ok)
+    FAIL: article contains the literal FPOKSENTINEL (annotation impersonation)
+C43 private-use exemption token typed into visible prose (review D3-R2-02): exit 1, expected failure present, 1 FAIL lines -> REJECTED (ok)
+    FAIL: article contains the reserved private-use character U+E000 (fp-ok token)
+C44 same-provider entry cited in a tagged heading inside Conclusions (review D3-R2-01): exit 1, expected failure present, 1 FAIL lines -> REJECTED (ok)
+    FAIL: line 116: headline zone cites B4K-22 with status REVIEWED-SAME-PROVIDER (needs REVIEWED-CROSS-PROVIDER)
+C45 untagged unapproved body heading (review D3-R2-01): exit 1, expected failure present, 2 FAIL lines -> REJECTED (ok)
+    FAIL: heading is not on the approved-heading list and carries no tag: ## 7. Why the lumps are stable
+C46 second level-1 heading (review D3-R2-01): exit 1, expected failure present, 1 FAIL lines -> REJECTED (ok)
+    FAIL: level-1 heading other than the single approved title 'What If Matter Is a Motion of Space Itself?': # Space is matter
+C47 A2 paraphrased as a zero-energy direction (review D3-R2-03): exit 1, expected failure present, 2 FAIL lines -> REJECTED (ok)
+    FAIL: A2 concerns the kernel of the energy operator (directions it maps to zero), not zeros of the quadratic energy (B4K-26): In plain words, they say that the family of lumps changes smoothly as the 
+C48 A3 without the fixed far-field qualifier (review D3-R2-03): exit 1, expected failure present, 1 FAIL lines -> REJECTED (ok)
+    FAIL: required caveat missing: no sentence citing B4K-26 states '\\bfar-field value of σ\\b' (A3 charge slope taken at fixed far-field σ)
+C49 B6C-12 box dimensions replaced by "large computational boxes" (review D3-R2-04): exit 1, expected failure present, 2 FAIL lines -> REJECTED (ok)
+    FAIL: required caveat missing: no sentence citing B6C-12 states '\\bat least 64 units\\b' (B6C-12 radial box extent L_rho >= 64)
+C50 boundary comparison generalized beyond the two tested conditions (review D3-R2-04): exit 1, expected failure present, 1 FAIL lines -> REJECTED (ok)
+    FAIL: required caveat missing: no sentence citing B6C-12 states '\\btwo exterior conditions tested\\b' (B6C-12 boundary dependence scoped to the two tested conditions)
+C51 radial scope removed from the finite-matrix verdict paragraph (review D3-R2-05): exit 1, expected failure present, 1 FAIL lines -> REJECTED (ok)
+    FAIL: required caveat missing: no sentence citing B4K-12 states '\\bradial\\b' (B4K-12 verdicts concern the discrete l = 0 (radial) linearization)
+C52 title exemption reused on a later approved-looking title copy (one title only): exit 1, expected failure present, 2 FAIL lines -> REJECTED (ok)
+    FAIL: level-1 heading other than the single approved title 'What If Matter Is a Motion of Space Itself?': # What If Matter Is a Motion of Space Itself?
+C38 tag with a space after the bracket (malformed-tag rule): exit 1, expected failure present, 3 FAIL lines -> REJECTED (ok)
+    FAIL: line 77: malformed tag '[ reg: B4K-99]'
+
+ALL CONTROLS REJECTED: yes

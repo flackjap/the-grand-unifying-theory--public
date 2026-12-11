@@ -1,0 +1,141 @@
+{
+  "schema": "gutlab-review-record/1",
+  "task_id": "t1211-05f578",
+  "task_title": "D3 r1 (single file, size-bounded): first full draft of the popular-science article \"What If Matter Is a Motion of Space Itself?\", in which every substantive claim cites a claims-register entry, and a ",
+  "track": "D",
+  "task_author_provider": "claude",
+  "reviewer_provider": "codex",
+  "reviewer_model": "default",
+  "reviewer_session": "01a264ad-8da1-7fe3-9845-605dbefc8059",
+  "invocation_id": 221,
+  "reviewed_at": "2026-12-11T11:37:04+01:00",
+  "independence": "cross-provider",
+  "revision": 0,
+  "reviewed_patch_sha256": "094e0930b6dc6e7f9bbe715994b024e874d356fa990fc88b7a4d076ed809c7d1",
+  "integrated_revision": false,
+  "commit_sha": null,
+  "pr": null,
+  "verdict": "revise",
+  "review": {
+    "verdict": "revise",
+    "summary": "The draft and all 18 supplied negative controls reproduced. The draft preserves the dual OD-005 readings, the novelty caveats, and the limits on relativistic gravity and spin-2. Revision is needed because the force summary conflates distinct bounds, the continuum paragraph omits its radial scope, and independent controls bypass headline eligibility and withdrawn-claim checks.",
+    "findings": [
+      {
+        "id": "F1",
+        "severity": "major",
+        "target": "POPULAR_SCIENCE_ARTICLE.md lines 63–65 and D3_R1_REPORT.md strongest-statements audit",
+        "finding": "NUMERICAL_OBSERVATION (register comparison). The summary attributes the force-to-Newton agreement exclusively to the original boundary condition. The two-centre run also meets that bound in every binding cell.",
+        "evidence": "B6D-15 records a maximum force-to-Newton discrepancy of 0.4340% across the 12 two-centre cells. B6D-16 records two exceedances of the separate 1.9% energy-derivative comparison at separation 24. B6D-17 records sensitivity to the boundary swap for all three quantities. Register line 726 explicitly requires the origin-centred Robin qualifier when citing B6C-12.",
+        "confidence": "high",
+        "requested_action": "Attach the origin-centred Robin condition to the B6C-12 statement itself. Distinguish the failure of the combined three-bound result from the surviving force-to-Newton bound. If citing B6D-15, mark it UNREVIEWED and update the report inventory."
+      },
+      {
+        "id": "F2",
+        "severity": "major",
+        "target": "POPULAR_SCIENCE_ARTICLE.md line 81",
+        "finding": "CONDITIONAL_CONSTRUCTION (B4K-25/26). The draft omits the radial perturbation sector and the specified energy space, then uses 'no instability' for an eigenvalue corollary.",
+        "evidence": "B4K-25 applies to the M-FLS l=0 linearization about a nodeless radial background with 0 < ω < 1 in the stated space. A1–A3 give the count. A4 additionally gives absence of off-axis eigenvalues and of imaginary eigenvalues with nonpositive Krein signature. The article states the assumptions by label but never says the count is radial.",
+        "confidence": "high",
+        "requested_action": "State that the count concerns spherically symmetric perturbations in the specified energy space. Describe A4 in terms of the eigenvalues it excludes and retain the limits on boundedness, nonspherical perturbations, and nonlinear stability."
+      },
+      {
+        "id": "F3",
+        "severity": "major",
+        "target": "sim/lab/d3_article/check_article.py headline-zone parser",
+        "finding": "NUMERICAL_OBSERVATION (independent controls). A same-provider citation can pass in the visible standfirst and on a headline marker line.",
+        "evidence": "In the standfirst copy I closed the first zone after the title and replaced the standfirst's B4K-01 with B4K-22. In a second copy I appended [reg: B4K-22] after the opening marker on its line. Both copies exited 0. The parser trusts marker placement and skips assigning a zone to marker lines.",
+        "confidence": "high",
+        "requested_action": "Check the full title and standfirst block and the entire Conclusions section against the document structure. Require markers to occupy their own lines and add both controls."
+      },
+      {
+        "id": "F4",
+        "severity": "major",
+        "target": "sim/lab/d3_article/check_article.py required-content and withdrawn-tag checks",
+        "finding": "NUMERICAL_OBSERVATION (independent controls). The checker passes a sentence asserting a withdrawn estimate and passes a reversal of Theorem T's required novelty caveat.",
+        "evidence": "Replacing the C1A-25 sentence with 'The early fall-off estimate is valid [withdrawn: C1A-25].' exited 0. Replacing 'Theorem T is not new as a theorem' with 'Theorem T is unprecedented' while preserving B4K-22 also exited 0. The withdrawn branch checks status alone. Required content checks the presence of IDs.",
+        "confidence": "high",
+        "requested_action": "Require an explicit withdrawal statement for withdrawn tags and prevent them from satisfying support or required-citation checks. Add controls for affirmative withdrawn-claim reuse and caveat reversal. Document which caveat checks still require a reader."
+      },
+      {
+        "id": "F5",
+        "severity": "major",
+        "target": "POPULAR_SCIENCE_ARTICLE.md standfirst and Sections 2, 3, 6, 8–9",
+        "finding": "DERIVATION (sentence-level classification rule and register scope). Several claims remain untagged or use a citation for a different proposition. The report's blanket statement that every result sentence stays within its entry is unsupported.",
+        "evidence": "The stability statement at line 6 generalizes from the finite-box linear spectral test to survival under disturbance. The sound-wave mechanism at line 23 and the gyroscopic reduction at line 75 are substantive standalone sentences without a tag. Line 35 cites C1A-01 for the ontological reading of σ, which the entry does not address. Line 109 says the register has no reviewed entries about discrete model families despite the same article citing cross-provider lattice entries J1R-03 and J1R-14.",
+        "confidence": "high",
+        "requested_action": "Scope the standfirst to the sampled spectral test, put the hypothesis label on the ontological reading, and tag or turn other unsupported sentences into visible placeholders. Explain which parts of the broader discrete and relational arc still lack support. Update the report after a sentence-level audit."
+      },
+      {
+        "id": "F6",
+        "severity": "minor",
+        "target": "Article references and draft report",
+        "finding": "ESTABLISHED (retrieved primary sources). The four named reference keys resolve. The Deser paraphrase should retain locality and consistency, and the virial paragraph should distinguish the model derivation from the classical theorem it invokes.",
+        "evidence": "Loiko, Perapechka and Shnir, Q-balls without a potential (2018), Eqs. (1), (8), and (10), covers the potential-free limit. Levin and Rubakov, Q-balls with scalar charges (2011), Eqs. (7)–(10), gives the large-charge estimate. Giulini, Laue's Theorem Revisited (2018), Theorem 1, gives the stationary-stress result under conservation and boundary hypotheses. Deser, Self-Interaction and Gauge Invariance (1970), Metric Field section beginning at Eq. (1), supplies the local consistent self-coupling construction. The eight reference-needed placeholders supply no verified support. [Loiko et al.](https://arxiv.org/pdf/1805.11929) [Levin and Rubakov](https://arxiv.org/pdf/1010.0030) [Giulini](https://arxiv.org/pdf/1808.09320) [Deser](https://arxiv.org/pdf/gr-qc/0411023)",
+        "confidence": "high",
+        "requested_action": "State the relevant hypotheses in each paraphrase and keep unresolved reference placeholders visible. Give the exact equation or theorem locators for the named references in the audit."
+      }
+    ],
+    "reproduced": [
+      {
+        "cmd": "python3 -I sim/lab/d3_article/check_article.py --log data/lab/scratch/review/pass.log",
+        "matched": true,
+        "notes": "NUMERICAL_OBSERVATION. Exit 0, zero failures, 3,716 words, 67 distinct IDs, 57 cross-provider citations, 34 same-provider citations, 30 UNREVIEWED citations, and three withdrawn mentions. The log matched the supplied log."
+      },
+      {
+        "cmd": "python3 -I data/lab/scratch/review/sim/lab/d3_article/run_controls.py",
+        "matched": true,
+        "notes": "NUMERICAL_OBSERVATION. Ran the copied script in a scratch mirror to redirect its fixed output path. Baseline exited 0, all 18 corruptions exited 1 with their expected diagnostics, and the resulting controls.txt matched the supplied artifact."
+      },
+      {
+        "cmd": "python3 -I sim/lab/d3_article/check_article.py --article data/lab/scratch/review/{standfirst,marker,meaning,retract}.md (one invocation per file)",
+        "matched": false,
+        "notes": "NUMERICAL_OBSERVATION. All four independent corruptions exited 0 with zero failures. Expected rejection. See F3 and F4."
+      },
+      {
+        "cmd": "shasum -a 256 sim/lab/d3_article/forbidden_phrases.txt",
+        "matched": true,
+        "notes": "NUMERICAL_OBSERVATION. Digest matched. The digest and present-day clock do not establish when the list was written relative to the draft."
+      },
+      {
+        "cmd": "python3 -I data/lab/scratch/dump.py",
+        "matched": false,
+        "notes": "The author’s scratch helper was absent. The independently reproduced checker read 248 register entries."
+      },
+      {
+        "cmd": "git apply --reverse --check .lab/PATCH.diff",
+        "matched": true,
+        "notes": "NUMERICAL_OBSERVATION. Exit 0. The 75,290-byte patch lists eight text files, all within scope, and changes no frozen file, existing verification code, test threshold, or acceptance criterion. The reported author commands indicate task-scope or sanctioned scratch writes. The patch and command record cannot establish the absence of unreported writes."
+      }
+    ],
+    "claim_dispositions": [
+      {
+        "statement": "The supplied draft passes the checker with the reported counts.",
+        "disposition": "supported",
+        "notes": "The independently generated log matched."
+      },
+      {
+        "statement": "The checker discriminates for the 18 supplied corruptions.",
+        "disposition": "supported_with_caveats",
+        "notes": "All supplied corruptions failed as reported. Four additional corruptions targeting required properties passed."
+      },
+      {
+        "statement": "The named gravity, Theorem T non-novelty, and boundary-dependence claims lack headline-eligible support in r4.",
+        "disposition": "supported_with_caveats",
+        "notes": "The entries cited for these specific claims are same-provider or UNREVIEWED. This finding concerns those propositions and the current register."
+      },
+      {
+        "statement": "Theorem T is a finite-dimensional special case of published index theory.",
+        "disposition": "supported",
+        "notes": "DERIVATION. For symmetric K, skew G, one-dimensional kernel spanned by Φ and nonzero S, X₁ = −K⁺GΦ up to a kernel vector. The quadratic form of the restricted pencil constraint on Φ is exactly S, because ΦᵀGΦ = 0. With C = I the constraint therefore subtracts [S < 0]. The companion operator has energy form diag(K,I), and the chain vector (X₁,Φ) has energy S, yielding the same zero-mode subtraction in Eq. (2.13). These identifications concern finite real pencils under the stated premises. [Bronski, Johnson and Kapitula, An Instability Index Theory for Quadratic Pencils and Applications, arXiv:1207.3764v1 (2012), Theorem 3.1](https://arxiv.org/pdf/1207.3764v1) [Lin and Zeng, Instability, index theorem, and exponential trichotomy for Linear Hamiltonian PDEs, arXiv:1703.04016 (2017, revised 2021), Theorem 2.3 and Eq. (2.13)](https://arxiv.org/pdf/1703.04016)"
+      },
+      {
+        "statement": "The article adds no unsupported substantive claim and all unsupported arc material is identified.",
+        "disposition": "unsupported",
+        "notes": "See F1, F2 and F5. The spontaneous-formation and invitation placeholders are visible. The claim of no reviewed discrete-family entries conflicts with the article's own citations."
+      }
+    ],
+    "independence_note": "I reran the draft check and the supplied controls with outputs in scratch, compared the logs, and generated four independent corruptions. I checked the applied patch in reverse and reviewed the article against r4. I retrieved the four named primary references and both index-theorem preprints. For the undeformed canonical stationary M-FLS model, I independently checked that the quartic coupling cancels in the on-shell trace, leaving −½Δ(σ² + 2|ψ|²). With the registered fall-off its integrated flux is −4πCσ∞, and the integrated stationary stress vanishes by conservation and the surface fall-off, giving E = 4πCσ∞ without imposing spherical symmetry. I checked the finite-dimensional index subtraction against both cited theorem formulas and treated the continuum premises and underlying simulation outputs as register evidence. Repository-wide checks are assigned to the runner by the task. I did not independently verify a runner receipt or a clean head commit in this sanitized snapshot."
+  },
+  "note": "Recorded verbatim by the lab runner from its local invocation log, under owner decision OD-003 (option A). This record is provenance only. It does not change the status of any claim; claims-register updates require a reviewed lab PR.",
+  "revision_note": "This review is of an earlier revision whose patch is not the integrated one; the integrated revision has its own record."
+}

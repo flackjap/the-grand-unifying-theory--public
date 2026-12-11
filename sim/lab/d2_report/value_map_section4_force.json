@@ -1,0 +1,1728 @@
+{
+ "_doc": "Value map for check_section4_force.py (D2 r3). Each entry: a regex whose capture group (default 1) locates a quoted number in the Section 4 force block (every match is checked), and the source the number is recomputed from. Sources are committed data files (op csv/regex; value*scale+offset; agg single/max/min/absmax/count) or, for numbers that restate a register entry, op 'register' (the quoted literal must occur in that entry's register text). mode 'round' = |source - quoted| <= half a unit of the last displayed digit; 'eq' = exact. pre_task_sha256 is the SHA-256 of TECHNICAL_REPORT.md before task D2 r3. Revision r1 adds ops csv_match, csv_set, file_ctx and register_ctx (see README_SECTION4_FORCE.md), the lists stage2b_ids/audit_ids for rule N2, and qualifiers for rule B2.",
+ "pre_task_sha256": "6477047450498fb1247fdd3d65bf7b85c346c3a69ac7f6ffad020dd2ce9ccd3c",
+ "required_ids": [
+  "B6-01",
+  "B6-02",
+  "B6-03",
+  "B6-04",
+  "B6-05",
+  "B6-06",
+  "B6C-12",
+  "B6C-14",
+  "B6D-01",
+  "B6D-02",
+  "B6D-03",
+  "B6D-04",
+  "B6D-05",
+  "B6D-06",
+  "B6D-07",
+  "B6D-08",
+  "B6D-09",
+  "B6D-10",
+  "B6D-11",
+  "B6D-12"
+ ],
+ "values": [
+  {
+   "id": "B6-01 restated unity",
+   "pattern": "(1\\.000000)\\$",
+   "source": {
+    "op": "register",
+    "id": "B6-01"
+   }
+  },
+  {
+   "id": "B6C-02 capped max",
+   "pattern": "was (1\\.993)% at",
+   "source": {
+    "op": "register",
+    "id": "B6C-02"
+   }
+  },
+  {
+   "id": "B6C-03 count",
+   "pattern": "\\((17 of 18) scored",
+   "source": {
+    "op": "register",
+    "id": "B6C-03"
+   }
+  },
+  {
+   "id": "B6C-04 count",
+   "pattern": "\\((16 of 18) pass",
+   "source": {
+    "op": "register",
+    "id": "B6C-04"
+   }
+  },
+  {
+   "id": "B6C-05 solves",
+   "pattern": "In all (140) B6c",
+   "source": {
+    "op": "register",
+    "id": "B6C-05"
+   }
+  },
+  {
+   "id": "B6C-10 offset lo",
+   "pattern": "offset of (\\+1\\.10)%",
+   "source": {
+    "op": "register",
+    "id": "B6C-10"
+   }
+  },
+  {
+   "id": "B6C-10 offset hi",
+   "pattern": "to (\\+1\\.58)%",
+   "source": {
+    "op": "register",
+    "id": "B6C-10"
+   }
+  },
+  {
+   "id": "B6C-09 R30",
+   "pattern": "to(0\\.9972)\\$|\\\\to(0\\.9972)",
+   "source": {
+    "op": "register",
+    "id": "B6C-09"
+   }
+  },
+  {
+   "id": "B6C-09 R36",
+   "pattern": "and (0\\.9981) \\(",
+   "source": {
+    "op": "register",
+    "id": "B6C-09"
+   }
+  },
+  {
+   "id": "B6D-02 max shift",
+   "pattern": "at most (0\\.1359) pp",
+   "source": {
+    "op": "register",
+    "id": "B6D-02"
+   }
+  },
+  {
+   "id": "B6D-08 iter ratio",
+   "pattern": "after (2\\.2–8\\.2) times",
+   "source": {
+    "op": "register",
+    "id": "B6D-08"
+   }
+  },
+  {
+   "id": "B6D-08 X1X2 cap",
+   "pattern": "by at most (0\\.044) pp",
+   "source": {
+    "op": "register",
+    "id": "B6D-08"
+   }
+  },
+  {
+   "id": "B6D-08 X3 cap",
+   "pattern": "by at most (0\\.55) pp",
+   "source": {
+    "op": "register",
+    "id": "B6D-08"
+   }
+  },
+  {
+   "id": "B6C-12 B6c max a3",
+   "pattern": "B6c maxima (\\d\\.\\d{5})%",
+   "source": {
+    "op": "csv",
+    "file": "data/lab/b6c/verdict.csv",
+    "where": {
+     "test": "a3"
+    },
+    "where_in": {
+     "grid": [
+      "G_ref",
+      "G_h32",
+      "G_h16",
+      "G_r80"
+     ],
+     "R0": [
+      "24",
+      "30",
+      "36"
+     ]
+    },
+    "col": "value",
+    "agg": "absmax",
+    "scale": 100
+   }
+  },
+  {
+   "id": "B6C-12 B6c max b",
+   "pattern": "B6c maxima \\d\\.\\d{5}%, (\\d\\.\\d{5})%",
+   "source": {
+    "op": "csv",
+    "file": "data/lab/b6c/verdict.csv",
+    "where": {
+     "test": "b"
+    },
+    "where_in": {
+     "grid": [
+      "G_ref",
+      "G_h32",
+      "G_h16",
+      "G_r80"
+     ],
+     "R0": [
+      "24",
+      "30",
+      "36"
+     ]
+    },
+    "col": "value",
+    "agg": "absmax",
+    "scale": 100
+   }
+  },
+  {
+   "id": "B6C-12 B6c max c",
+   "pattern": "B6c maxima \\d\\.\\d{5}%, \\d\\.\\d{5}%, (\\d\\.\\d{5})%",
+   "source": {
+    "op": "csv",
+    "file": "data/lab/b6c/verdict.csv",
+    "where": {
+     "test": "c"
+    },
+    "where_in": {
+     "grid": [
+      "G_ref",
+      "G_h32",
+      "G_h16",
+      "G_r80"
+     ],
+     "R0": [
+      "24",
+      "30",
+      "36"
+     ]
+    },
+    "col": "value",
+    "agg": "absmax",
+    "scale": 100
+   }
+  },
+  {
+   "id": "B6D-04 max X1",
+   "pattern": "(\\d\\.\\d{4})% \\(against 1%\\)|consistent \\((\\d\\.\\d{4})%, \\d\\.\\d{4}%, \\d\\.\\d{4}%; margins",
+   "group": 0,
+   "source": {
+    "op": "csv",
+    "file": "data/lab/b6d/stage2/verdict.csv",
+    "where": {
+     "section": "bound",
+     "grid": "ALL",
+     "item": "X1"
+    },
+    "col": "converged"
+   }
+  },
+  {
+   "id": "B6D-04 max X2",
+   "pattern": "(\\d\\.\\d{4})% \\(against 1\\.1%\\)|consistent \\(\\d\\.\\d{4}%, (\\d\\.\\d{4})%, \\d\\.\\d{4}%; margins",
+   "group": 0,
+   "source": {
+    "op": "csv",
+    "file": "data/lab/b6d/stage2/verdict.csv",
+    "where": {
+     "section": "bound",
+     "grid": "ALL",
+     "item": "X2"
+    },
+    "col": "converged"
+   }
+  },
+  {
+   "id": "B6D-04 max X3",
+   "pattern": "(\\d\\.\\d{4})% \\(against 1\\.9%\\)|consistent \\(\\d\\.\\d{4}%, \\d\\.\\d{4}%, (\\d\\.\\d{4})%; margins",
+   "group": 0,
+   "source": {
+    "op": "csv",
+    "file": "data/lab/b6d/stage2/verdict.csv",
+    "where": {
+     "section": "bound",
+     "grid": "ALL",
+     "item": "X3"
+    },
+    "col": "converged"
+   }
+  },
+  {
+   "id": "B6D-04 margin X1",
+   "pattern": "margins (?:of )?(0\\.\\d{3}), ",
+   "source": {
+    "op": "csv",
+    "file": "data/lab/b6d/stage2/verdict.csv",
+    "where": {
+     "section": "bound",
+     "grid": "ALL",
+     "item": "X1"
+    },
+    "col": "margin_pp"
+   }
+  },
+  {
+   "id": "B6D-04 margin X2",
+   "pattern": "margins (?:of )?0\\.\\d{3}, (0\\.\\d{3})",
+   "source": {
+    "op": "csv",
+    "file": "data/lab/b6d/stage2/verdict.csv",
+    "where": {
+     "section": "bound",
+     "grid": "ALL",
+     "item": "X2"
+    },
+    "col": "margin_pp"
+   }
+  },
+  {
+   "id": "B6D-04 margin X3",
+   "pattern": "margins (?:of )?0\\.\\d{3}, 0\\.\\d{3},? (?:and )?(0\\.\\d{3})",
+   "source": {
+    "op": "csv",
+    "file": "data/lab/b6d/stage2/verdict.csv",
+    "where": {
+     "section": "bound",
+     "grid": "ALL",
+     "item": "X3"
+    },
+    "col": "margin_pp"
+   }
+  },
+  {
+   "id": "B6D-05 capped",
+   "pattern": "(\\d\\.\\d{4})% capped",
+   "source": {
+    "op": "csv",
+    "file": "data/lab/b6d/stage2/verdict.csv",
+    "where": {
+     "section": "F1",
+     "grid": "G_r52",
+     "R0": "36"
+    },
+    "col": "capped"
+   }
+  },
+  {
+   "id": "B6D-05 converged",
+   "pattern": "(\\d\\.\\d{4})% converged",
+   "source": {
+    "op": "csv",
+    "file": "data/lab/b6d/stage2/verdict.csv",
+    "where": {
+     "section": "F1",
+     "grid": "G_r52",
+     "R0": "36"
+    },
+    "col": "converged"
+   }
+  },
+  {
+   "id": "B6D-06 b G_r52",
+   "pattern": "(\\+2\\.\\d{3})%",
+   "source": {
+    "op": "csv",
+    "file": "data/lab/b6d/stage2/verdict.csv",
+    "where": {
+     "section": "secondary",
+     "grid": "G_r52",
+     "R0": "36",
+     "item": "b"
+    },
+    "col": "converged",
+    "scale": 100
+   }
+  },
+  {
+   "id": "B6D-06 c G_r52",
+   "pattern": "(−3\\.\\d{4})%",
+   "source": {
+    "op": "csv",
+    "file": "data/lab/b6d/stage2/verdict.csv",
+    "where": {
+     "section": "secondary",
+     "grid": "G_r52",
+     "R0": "36",
+     "item": "c"
+    },
+    "col": "converged",
+    "scale": 100
+   }
+  },
+  {
+   "id": "B6D-06 c G_z60",
+   "pattern": "(−2\\.\\d{3})%",
+   "source": {
+    "op": "csv",
+    "file": "data/lab/b6d/stage2/verdict.csv",
+    "where": {
+     "section": "secondary",
+     "grid": "G_z60",
+     "R0": "36",
+     "item": "c"
+    },
+    "col": "converged",
+    "scale": 100
+   }
+  },
+  {
+   "id": "2b gate identical",
+   "pattern": "\\((\\d+) of 10 comparisons identical",
+   "mode": "eq",
+   "source": {
+    "op": "csv",
+    "file": "data/lab/b6d/stage2b/gate.csv",
+    "where": {
+     "result": "IDENTICAL"
+    },
+    "where_in": {
+     "gate": [
+      "GA",
+      "GB"
+     ]
+    },
+    "agg": "count"
+   }
+  },
+  {
+   "id": "2b K1 order",
+   "pattern": "\\$p(?:_\\{\\\\rm tc\\})?=(\\d\\.\\d{4})\\$",
+   "source": {
+    "op": "csv",
+    "file": "data/lab/b6d/stage2b/control.csv",
+    "where": {
+     "id": "K1"
+    },
+    "col": "Lrho",
+    "extract": "p_tc=([0-9.]+)"
+   }
+  },
+  {
+   "id": "2b K2 ratio",
+   "pattern": "ratio (\\d{2}\\.\\d{3})",
+   "source": {
+    "op": "csv",
+    "file": "data/lab/b6d/stage2b/control.csv",
+    "where": {
+     "id": "K2"
+    },
+    "col": "Lrho",
+    "extract": "ratio_or_over_tc=([0-9.]+)"
+   }
+  },
+  {
+   "id": "2b solves converged",
+   "pattern": "All (\\d+) two-centre solves",
+   "mode": "eq",
+   "source": {
+    "op": "csv",
+    "file": "data/lab/b6d/stage2b/ladder.csv",
+    "where": {
+     "bc": "two",
+     "cap": "1000000",
+     "converged": "1"
+    },
+    "agg": "count"
+   }
+  },
+  {
+   "id": "2b Q1 X1 holds count",
+   "pattern": "bound of 1% holds in (\\d+) of 12",
+   "mode": "eq",
+   "source": {
+    "op": "csv",
+    "file": "data/lab/b6d/stage2b/verdict.csv",
+    "where": {
+     "section": "Q1-cell",
+     "item": "X1",
+     "status": "HOLDS"
+    },
+    "agg": "count"
+   }
+  },
+  {
+   "id": "2b Q1 X2 holds count",
+   "pattern": "bound of 1\\.1% holds in (\\d+) of 12",
+   "mode": "eq",
+   "source": {
+    "op": "csv",
+    "file": "data/lab/b6d/stage2b/verdict.csv",
+    "where": {
+     "section": "Q1-cell",
+     "item": "X2",
+     "status": "HOLDS"
+    },
+    "agg": "count"
+   }
+  },
+  {
+   "id": "2b Q1 X1 max (4.5)",
+   "pattern": "1% holds in \\d+ of 12 binding cells \\(maximum (\\d\\.\\d{4})%",
+   "source": {
+    "op": "csv",
+    "file": "data/lab/b6d/stage2b/verdict.csv",
+    "where": {
+     "section": "Q1",
+     "item": "X1"
+    },
+    "col": "value"
+   }
+  },
+  {
+   "id": "2b Q1 X2 max (4.5)",
+   "pattern": "1\\.1% holds in \\d+ of 12 \\(maximum (\\d\\.\\d{4})%",
+   "source": {
+    "op": "csv",
+    "file": "data/lab/b6d/stage2b/verdict.csv",
+    "where": {
+     "section": "Q1",
+     "item": "X2"
+    },
+    "col": "value"
+   }
+  },
+  {
+   "id": "2b Q1 X1 max (pair)",
+   "pattern": "maxima (\\d\\.\\d{4})% and \\d\\.\\d{4}%",
+   "source": {
+    "op": "csv",
+    "file": "data/lab/b6d/stage2b/verdict.csv",
+    "where": {
+     "section": "Q1",
+     "item": "X1"
+    },
+    "col": "value"
+   }
+  },
+  {
+   "id": "2b Q1 X2 max (pair)",
+   "pattern": "maxima \\d\\.\\d{4}% and (\\d\\.\\d{4})%",
+   "source": {
+    "op": "csv",
+    "file": "data/lab/b6d/stage2b/verdict.csv",
+    "where": {
+     "section": "Q1",
+     "item": "X2"
+    },
+    "col": "value"
+   }
+  },
+  {
+   "id": "2b Q1 X3 G_h16",
+   "pattern": "`G_h16` \\((\\d\\.\\d{4})%\\)",
+   "source": {
+    "op": "csv",
+    "file": "data/lab/b6d/stage2b/verdict.csv",
+    "where": {
+     "section": "Q1-cell",
+     "item": "X3",
+     "grid": "G_h16",
+     "R0": "24",
+     "status": "EXCEEDED"
+    },
+    "col": "value"
+   }
+  },
+  {
+   "id": "2b Q1 X3 G_ref",
+   "pattern": "`G_ref` \\((\\d\\.\\d{4})%\\)",
+   "source": {
+    "op": "csv",
+    "file": "data/lab/b6d/stage2b/verdict.csv",
+    "where": {
+     "section": "Q1-cell",
+     "item": "X3",
+     "grid": "G_ref",
+     "R0": "24",
+     "status": "EXCEEDED"
+    },
+    "col": "value"
+   }
+  },
+  {
+   "id": "2b Q1 X3 exceeded count",
+   "pattern": "EXCEEDED in (\\d+) of 12|has (\\d+) counterexample cells",
+   "group": 0,
+   "mode": "eq",
+   "source": {
+    "op": "csv",
+    "file": "data/lab/b6d/stage2b/verdict.csv",
+    "where": {
+     "section": "Q1-cell",
+     "item": "X3",
+     "status": "EXCEEDED"
+    },
+    "agg": "count"
+   }
+  },
+  {
+   "id": "2b Q1 X3 excess G_h16",
+   "pattern": "excesses are (?:small \\()?(0\\.\\d{4}) (?:pp )?and",
+   "source": {
+    "op": "csv",
+    "file": "data/lab/b6d/stage2b/verdict.csv",
+    "where": {
+     "section": "Q1-cell",
+     "item": "X3",
+     "grid": "G_h16",
+     "R0": "24"
+    },
+    "col": "value",
+    "offset": -1.9
+   }
+  },
+  {
+   "id": "2b Q1 X3 excess G_ref",
+   "pattern": "excesses are (?:small \\()?0\\.\\d{4} (?:pp )?and (0\\.\\d{4}) pp|the (0\\.\\d{4}) pp excess at `G_ref`",
+   "group": 0,
+   "source": {
+    "op": "csv",
+    "file": "data/lab/b6d/stage2b/verdict.csv",
+    "where": {
+     "section": "Q1-cell",
+     "item": "X3",
+     "grid": "G_ref",
+     "R0": "24"
+    },
+    "col": "value",
+    "offset": -1.9
+   }
+  },
+  {
+   "id": "2b Q3 sensitive count",
+   "pattern": "all (\\d+) binding cell × quantity|consistent: (\\d+) of 36 SENSITIVE",
+   "group": 0,
+   "mode": "eq",
+   "source": {
+    "op": "csv",
+    "file": "data/lab/b6d/stage2b/verdict.csv",
+    "where": {
+     "section": "Q3-cell",
+     "status": "SENSITIVE"
+    },
+    "agg": "count"
+   }
+  },
+  {
+   "id": "2b Q3 max X1",
+   "pattern": "largest changes are (\\d\\.\\d{4}), ",
+   "source": {
+    "op": "csv",
+    "file": "data/lab/b6d/stage2b/verdict.csv",
+    "where": {
+     "section": "Q3",
+     "item": "X1"
+    },
+    "col": "value"
+   }
+  },
+  {
+   "id": "2b Q3 max X2",
+   "pattern": "largest changes are \\d\\.\\d{4}, (\\d\\.\\d{4})",
+   "source": {
+    "op": "csv",
+    "file": "data/lab/b6d/stage2b/verdict.csv",
+    "where": {
+     "section": "Q3",
+     "item": "X2"
+    },
+    "col": "value"
+   }
+  },
+  {
+   "id": "2b Q3 max X3",
+   "pattern": "largest changes are \\d\\.\\d{4}, \\d\\.\\d{4} and (\\d\\.\\d{4})|\\(0\\.\\d{4}–(\\d\\.\\d{4}) pp\\)",
+   "group": 0,
+   "source": {
+    "op": "csv",
+    "file": "data/lab/b6d/stage2b/verdict.csv",
+    "where": {
+     "section": "Q3-cell"
+    },
+    "col": "value",
+    "agg": "max"
+   }
+  },
+  {
+   "id": "2b Q3 min",
+   "pattern": "smallest is (0\\.\\d{4}) pp|\\((0\\.\\d{4})–\\d\\.\\d{4} pp\\)",
+   "group": 0,
+   "source": {
+    "op": "csv",
+    "file": "data/lab/b6d/stage2b/verdict.csv",
+    "where": {
+     "section": "Q3-cell"
+    },
+    "col": "value",
+    "agg": "min"
+   }
+  },
+  {
+   "id": "2b Q2 reduced count",
+   "pattern": "in (\\d+) of 12 classifications|(\\d+) of 12 REDUCED",
+   "group": 0,
+   "mode": "eq",
+   "source": {
+    "op": "csv",
+    "file": "data/lab/b6d/stage2b/drift.csv",
+    "where": {
+     "in_verdict": "1",
+     "class": "REDUCED"
+    },
+    "agg": "count"
+   }
+  },
+  {
+   "id": "2b Q2 ratio min",
+   "pattern": "from (0\\.\\d{3}) to 0\\.\\d{3}|ratios (0\\.\\d{3})–",
+   "group": 0,
+   "source": {
+    "op": "csv",
+    "file": "data/lab/b6d/stage2b/drift.csv",
+    "where": {
+     "in_verdict": "1"
+    },
+    "col": "ratio",
+    "agg": "min"
+   }
+  },
+  {
+   "id": "2b Q2 ratio max",
+   "pattern": "from 0\\.\\d{3} to (0\\.\\d{3})|ratios 0\\.\\d{3}–(0\\.\\d{3})",
+   "group": 0,
+   "source": {
+    "op": "csv",
+    "file": "data/lab/b6d/stage2b/drift.csv",
+    "where": {
+     "in_verdict": "1"
+    },
+    "col": "ratio",
+    "agg": "max"
+   }
+  },
+  {
+   "id": "2b G_r52 R24 X3",
+   "pattern": "\\$X_3-1=(\\d\\.\\d{4})\\\\%\\$",
+   "source": {
+    "op": "regex",
+    "file": "data/lab/b6d/stage2b/summary.txt",
+    "pattern": "G_r52  R0=24 [^\\n]*X3-1: \\S+ -> ([+\\-][0-9.]+)"
+   }
+  },
+  {
+   "id": "2b G_r52 R36 X1",
+   "pattern": "become (−0\\.\\d{4})% \\(\\$X_1|X_1-1=(-0\\.\\d{4})",
+   "group": 0,
+   "source": {
+    "op": "regex",
+    "file": "data/lab/b6d/stage2b/summary.txt",
+    "pattern": "G_r52  R0=36 [^\\n]*X1-1: \\S+ -> ([+\\-][0-9.]+)"
+   }
+  },
+  {
+   "id": "2b G_r52 R36 X2",
+   "pattern": "(−0\\.\\d{4})% \\(\\$X_2\\$\\)",
+   "source": {
+    "op": "regex",
+    "file": "data/lab/b6d/stage2b/summary.txt",
+    "pattern": "G_r52  R0=36 [^\\n]*X2-1: \\S+ -> ([+\\-][0-9.]+)"
+   }
+  },
+  {
+   "id": "2b G_r52 R36 X3",
+   "pattern": "and (\\+0\\.\\d{4})% \\(\\$X_3\\$\\)|and (\\+0\\.\\d{4})%, ",
+   "group": 0,
+   "source": {
+    "op": "regex",
+    "file": "data/lab/b6d/stage2b/summary.txt",
+    "pattern": "G_r52  R0=36 [^\\n]*X3-1: \\S+ -> ([+\\-][0-9.]+)"
+   }
+  },
+  {
+   "id": "2b G_z60 R36 X3",
+   "pattern": "%, (−0\\.\\d{4})% \\(\\$X_3",
+   "source": {
+    "op": "regex",
+    "file": "data/lab/b6d/stage2b/summary.txt",
+    "pattern": "G_z60  R0=36 [^\\n]*X3-1: \\S+ -> ([+\\-][0-9.]+)"
+   }
+  },
+  {
+   "id": "2b gate total",
+   "pattern": "\\(\\d+ of (\\d+) comparisons identical",
+   "source": {
+    "op": "csv_set",
+    "file": "data/lab/b6d/stage2b/gate.csv",
+    "where_in": {
+     "gate": [
+      "GA",
+      "GB"
+     ]
+    },
+    "count_groups": [
+     1
+    ]
+   }
+  },
+  {
+   "id": "2b K2 threshold",
+   "pattern": "against a threshold of (\\d+)\\)",
+   "source": {
+    "op": "csv_match",
+    "file": "data/lab/b6d/stage2b/control.csv",
+    "where": {
+     "Lrho": "ratio_or_over_tc=23.852"
+    },
+    "num_groups": {
+     "1": "h"
+    },
+    "extract": "threshold>=(\\d+)"
+   }
+  },
+  {
+   "id": "2b gate summary row",
+   "pattern": "Gate (PASS), (10 comparisons)",
+   "source": {
+    "op": "csv_match",
+    "file": "data/lab/b6d/stage2b/gate.csv",
+    "where": {
+     "gate": "SUMMARY"
+    },
+    "str_groups": {
+     "1": "result",
+     "2": "differing_fields"
+    }
+   }
+  },
+  {
+   "id": "2b Q1 X1 bound+total",
+   "pattern": "\\$X_1\\$ bound of (1)% holds in \\d+ of (12) binding cells",
+   "source": {
+    "op": "csv_set",
+    "file": "data/lab/b6d/stage2b/verdict.csv",
+    "where": {
+     "section": "Q1-cell",
+     "item": "X1"
+    },
+    "literal_groups": {
+     "1": "threshold"
+    },
+    "count_groups": [
+     2
+    ]
+   }
+  },
+  {
+   "id": "2b Q1 X1 max location",
+   "pattern": "\\$X_1\\$ bound of 1% holds in \\d+ of 12 binding cells \\(maximum \\d\\.\\d{4}%, `(G_\\w+)`, \\$R_0=(\\d+)\\$\\)",
+   "source": {
+    "op": "csv_match",
+    "file": "data/lab/b6d/stage2b/verdict.csv",
+    "where": {
+     "section": "Q1-cell",
+     "item": "X1"
+    },
+    "pick": "argmax:value",
+    "str_groups": {
+     "1": "grid",
+     "2": "R0"
+    }
+   }
+  },
+  {
+   "id": "2b Q1 X2 bound+total",
+   "pattern": "\\$X_2\\$ bound of (1\\.1)% holds in \\d+ of (12) \\(",
+   "source": {
+    "op": "csv_set",
+    "file": "data/lab/b6d/stage2b/verdict.csv",
+    "where": {
+     "section": "Q1-cell",
+     "item": "X2"
+    },
+    "literal_groups": {
+     "1": "threshold"
+    },
+    "count_groups": [
+     2
+    ]
+   }
+  },
+  {
+   "id": "2b Q1 X2 max location",
+   "pattern": "\\$X_2\\$ bound of 1\\.1% holds in \\d+ of 12 \\(maximum \\d\\.\\d{4}%, `(G_\\w+)`, \\$R_0=(\\d+)\\$\\)",
+   "source": {
+    "op": "csv_match",
+    "file": "data/lab/b6d/stage2b/verdict.csv",
+    "where": {
+     "section": "Q1-cell",
+     "item": "X2"
+    },
+    "pick": "argmax:value",
+    "str_groups": {
+     "1": "grid",
+     "2": "R0"
+    }
+   }
+  },
+  {
+   "id": "2b Q1 X1 verdict (U4-7)",
+   "pattern": "Q1 \\$X_1\\$, \\$X_2\\$: (BOUND-[A-Z]+), maxima",
+   "source": {
+    "op": "csv_match",
+    "file": "data/lab/b6d/stage2b/verdict.csv",
+    "where": {
+     "section": "Q1",
+     "item": "X1"
+    },
+    "str_groups": {
+     "1": "status"
+    }
+   }
+  },
+  {
+   "id": "2b Q1 X2 verdict (U4-7)",
+   "pattern": "Q1 \\$X_1\\$, \\$X_2\\$: (BOUND-[A-Z]+), maxima",
+   "source": {
+    "op": "csv_match",
+    "file": "data/lab/b6d/stage2b/verdict.csv",
+    "where": {
+     "section": "Q1",
+     "item": "X2"
+    },
+    "str_groups": {
+     "1": "status"
+    }
+   }
+  },
+  {
+   "id": "2b Q1 X1 max location (U4-7)",
+   "pattern": "maxima \\d\\.\\d{4}% and \\d\\.\\d{4}% at `(G_\\w+)`, \\$R_0=(\\d+)\\$",
+   "source": {
+    "op": "csv_match",
+    "file": "data/lab/b6d/stage2b/verdict.csv",
+    "where": {
+     "section": "Q1-cell",
+     "item": "X1"
+    },
+    "pick": "argmax:value",
+    "str_groups": {
+     "1": "grid",
+     "2": "R0"
+    }
+   }
+  },
+  {
+   "id": "2b Q1 X2 max location (U4-7)",
+   "pattern": "maxima \\d\\.\\d{4}% and \\d\\.\\d{4}% at `(G_\\w+)`, \\$R_0=(\\d+)\\$",
+   "source": {
+    "op": "csv_match",
+    "file": "data/lab/b6d/stage2b/verdict.csv",
+    "where": {
+     "section": "Q1-cell",
+     "item": "X2"
+    },
+    "pick": "argmax:value",
+    "str_groups": {
+     "1": "grid",
+     "2": "R0"
+    }
+   }
+  },
+  {
+   "id": "2b Q1 X3 bound+total",
+   "pattern": "\\$X_3\\$ bound of (1\\.9)% is EXCEEDED in \\d+ of (12) binding",
+   "source": {
+    "op": "csv_set",
+    "file": "data/lab/b6d/stage2b/verdict.csv",
+    "where": {
+     "section": "Q1-cell",
+     "item": "X3"
+    },
+    "literal_groups": {
+     "1": "threshold"
+    },
+    "count_groups": [
+     2
+    ]
+   }
+  },
+  {
+   "id": "2b Q1 X3 exceeded cells",
+   "pattern": "is (EXCEEDED) in \\d+ of 12 binding cells, both at \\$R_0=(\\d+)\\$: `(G_\\w+)` \\(\\d\\.\\d{4}%\\) and `(G_\\w+)`",
+   "source": {
+    "op": "csv_set",
+    "file": "data/lab/b6d/stage2b/verdict.csv",
+    "where": {
+     "section": "Q1-cell",
+     "item": "X3",
+     "status": "EXCEEDED"
+    },
+    "const_groups": {
+     "status": [
+      1
+     ],
+     "R0": [
+      2
+     ]
+    },
+    "set_groups": {
+     "grid": [
+      3,
+      4
+     ]
+    }
+   }
+  },
+  {
+   "id": "2b Q1 X3 verdict",
+   "pattern": "pre-registered verdict is (BOUND-[A-Z]+)",
+   "source": {
+    "op": "csv_match",
+    "file": "data/lab/b6d/stage2b/verdict.csv",
+    "where": {
+     "section": "Q1",
+     "item": "X3"
+    },
+    "str_groups": {
+     "1": "status"
+    }
+   }
+  },
+  {
+   "id": "2b Q1 X3 grid-value pairs",
+   "pattern": "`(G_\\w+)` \\((\\d\\.\\d{4})%\\)",
+   "source": {
+    "op": "csv_match",
+    "file": "data/lab/b6d/stage2b/verdict.csv",
+    "where": {
+     "section": "Q1-cell",
+     "item": "X3",
+     "R0": "24"
+    },
+    "key_groups": {
+     "grid": 1
+    },
+    "num_groups": {
+     "2": "value"
+    }
+   }
+  },
+  {
+   "id": "2b Q1 X3 verdict (U4-8)",
+   "pattern": "Q1 \\$X_3\\$: (BOUND-[A-Z]+), ",
+   "source": {
+    "op": "csv_match",
+    "file": "data/lab/b6d/stage2b/verdict.csv",
+    "where": {
+     "section": "Q1",
+     "item": "X3"
+    },
+    "str_groups": {
+     "1": "status"
+    }
+   }
+  },
+  {
+   "id": "2b Q1 X3 exceeded (U4-8)",
+   "pattern": "(EXCEEDED) at `(G_\\w+)` \\(\\d\\.\\d{4}%\\) and `(G_\\w+)` \\(\\d\\.\\d{4}%\\), \\$R_0=(\\d+)\\$",
+   "source": {
+    "op": "csv_set",
+    "file": "data/lab/b6d/stage2b/verdict.csv",
+    "where": {
+     "section": "Q1-cell",
+     "item": "X3",
+     "status": "EXCEEDED"
+    },
+    "const_groups": {
+     "status": [
+      1
+     ],
+     "R0": [
+      4
+     ]
+    },
+    "set_groups": {
+     "grid": [
+      2,
+      3
+     ]
+    }
+   }
+  },
+  {
+   "id": "2b Q1 X3 exceeded (4.6)",
+   "pattern": "bound of (1\\.9)% is exceeded at \\$R_0=(\\d+)\\$ on `(G_\\w+)` \\(\\d\\.\\d{4}%\\) and `(G_\\w+)`",
+   "source": {
+    "op": "csv_set",
+    "file": "data/lab/b6d/stage2b/verdict.csv",
+    "where": {
+     "section": "Q1-cell",
+     "item": "X3",
+     "status": "EXCEEDED"
+    },
+    "literal_groups": {
+     "1": "threshold"
+    },
+    "const_groups": {
+     "R0": [
+      2
+     ]
+    },
+    "set_groups": {
+     "grid": [
+      3,
+      4
+     ]
+    }
+   }
+  },
+  {
+   "id": "2b X3 bound literal",
+   "pattern": "(1\\.9)% bound",
+   "source": {
+    "op": "csv_set",
+    "file": "data/lab/b6d/stage2b/verdict.csv",
+    "where": {
+     "section": "Q1-cell",
+     "item": "X3"
+    },
+    "literal_groups": {
+     "1": "threshold"
+    }
+   }
+  },
+  {
+   "id": "2b Q1 counts (U4-25)",
+   "pattern": "consistent: (\\d+), \\d+ and \\d+ HOLDS",
+   "source": {
+    "op": "csv_set",
+    "file": "data/lab/b6d/stage2b/verdict.csv",
+    "where": {
+     "section": "Q1-cell",
+     "item": "X1",
+     "status": "HOLDS"
+    },
+    "count_groups": [
+     1
+    ]
+   }
+  },
+  {
+   "id": "2b Q1 X2 count (U4-25)",
+   "pattern": "consistent: \\d+, (\\d+) and \\d+ HOLDS",
+   "source": {
+    "op": "csv_set",
+    "file": "data/lab/b6d/stage2b/verdict.csv",
+    "where": {
+     "section": "Q1-cell",
+     "item": "X2",
+     "status": "HOLDS"
+    },
+    "count_groups": [
+     1
+    ]
+   }
+  },
+  {
+   "id": "2b Q1 X3 holds (U4-25)",
+   "pattern": "consistent: \\d+, \\d+ and (\\d+) (HOLDS)",
+   "source": {
+    "op": "csv_set",
+    "file": "data/lab/b6d/stage2b/verdict.csv",
+    "where": {
+     "section": "Q1-cell",
+     "item": "X3",
+     "status": "HOLDS"
+    },
+    "count_groups": [
+     1
+    ],
+    "const_groups": {
+     "status": [
+      2
+     ]
+    }
+   }
+  },
+  {
+   "id": "2b Q1 X3 exceeded (U4-25)",
+   "pattern": "HOLDS, (\\d+) (EXCEEDED); ",
+   "source": {
+    "op": "csv_set",
+    "file": "data/lab/b6d/stage2b/verdict.csv",
+    "where": {
+     "section": "Q1-cell",
+     "item": "X3",
+     "status": "EXCEEDED"
+    },
+    "count_groups": [
+     1
+    ],
+    "const_groups": {
+     "status": [
+      2
+     ]
+    }
+   }
+  },
+  {
+   "id": "2b X3 excess R0 (U4-25)",
+   "pattern": "the \\$R_0=(\\d+)\\$ value grows",
+   "source": {
+    "op": "csv_set",
+    "file": "data/lab/b6d/stage2b/verdict.csv",
+    "where": {
+     "section": "Q1-cell",
+     "item": "X3",
+     "status": "EXCEEDED"
+    },
+    "const_groups": {
+     "R0": [
+      1
+     ]
+    }
+   }
+  },
+  {
+   "id": "2b Q3 status (4.5)",
+   "pattern": "\\((BOUNDARY-SENSITIVE) for \\$X_1\\$, \\$X_2\\$, \\$X_3\\$\\)",
+   "source": {
+    "op": "csv_set",
+    "file": "data/lab/b6d/stage2b/verdict.csv",
+    "where": {
+     "section": "Q3"
+    },
+    "const_groups": {
+     "status": [
+      1
+     ]
+    }
+   }
+  },
+  {
+   "id": "2b Q3 status (U4-9)",
+   "pattern": "Q3: (BOUNDARY-SENSITIVE) for all three ratios, (\\d+) of \\d+ cells",
+   "source": {
+    "op": "csv_set",
+    "file": "data/lab/b6d/stage2b/verdict.csv",
+    "where": {
+     "section": "Q3-cell",
+     "status": "SENSITIVE"
+    },
+    "count_groups": [
+     2
+    ]
+   }
+  },
+  {
+   "id": "2b Q3 status (U4-9) b",
+   "pattern": "Q3: (BOUNDARY-SENSITIVE) for all three ratios, \\d+ of (\\d+) cells",
+   "source": {
+    "op": "csv_set",
+    "file": "data/lab/b6d/stage2b/verdict.csv",
+    "where": {
+     "section": "Q3"
+    },
+    "const_groups": {
+     "status": [
+      1
+     ]
+    }
+   }
+  },
+  {
+   "id": "2b Q3 total (U4-9)",
+   "pattern": "for all three ratios, \\d+ of (\\d+) cells",
+   "source": {
+    "op": "csv_set",
+    "file": "data/lab/b6d/stage2b/verdict.csv",
+    "where": {
+     "section": "Q3-cell"
+    },
+    "count_groups": [
+     1
+    ]
+   }
+  },
+  {
+   "id": "2b Q3 total (U4-26)",
+   "pattern": "consistent: \\d+ of (\\d+) (SENSITIVE)",
+   "source": {
+    "op": "csv_set",
+    "file": "data/lab/b6d/stage2b/verdict.csv",
+    "where": {
+     "section": "Q3-cell"
+    },
+    "count_groups": [
+     1
+    ],
+    "const_groups": {
+     "status": [
+      2
+     ]
+    }
+   }
+  },
+  {
+   "id": "2b Q2 total (4.5)",
+   "pattern": "in \\d+ of (12) classifications",
+   "source": {
+    "op": "csv_set",
+    "file": "data/lab/b6d/stage2b/drift.csv",
+    "where": {
+     "in_verdict": "1"
+    },
+    "count_groups": [
+     1
+    ]
+   }
+  },
+  {
+   "id": "2b Q2 verdict",
+   "pattern": "(?:verdict |Q2: )(B3 SUPPORTED)",
+   "source": {
+    "op": "csv_set",
+    "file": "data/lab/b6d/stage2b/verdict.csv",
+    "where": {
+     "section": "Q2"
+    },
+    "const_groups": {
+     "status": [
+      1
+     ]
+    }
+   }
+  },
+  {
+   "id": "2b Q2 total+class",
+   "pattern": "\\d+ of (12) (REDUCED)",
+   "source": {
+    "op": "csv_set",
+    "file": "data/lab/b6d/stage2b/drift.csv",
+    "where": {
+     "in_verdict": "1"
+    },
+    "count_groups": [
+     1
+    ],
+    "const_groups": {
+     "class": [
+      2
+     ]
+    }
+   }
+  },
+  {
+   "id": "2b G_r52 R24 locator",
+   "pattern": "`G_r52` at \\$R_0=(\\d+)\\$, \\$X_3-1=(\\d\\.\\d{4})\\\\%\\$",
+   "source": {
+    "op": "file_ctx",
+    "file": "data/lab/b6d/stage2b/summary.txt",
+    "checks": [
+     [
+      [
+       1,
+       2
+      ],
+      "G_r52  R0=%s [^\\n]*X3-1: \\S+ -> \\+%s "
+     ]
+    ]
+   }
+  },
+  {
+   "id": "2b G_r52 R36 locator",
+   "pattern": "at \\$R_0=(\\d+)\\$ the cells behind B6D-05 and B6D-06 become (−0\\.\\d{4})%",
+   "source": {
+    "op": "file_ctx",
+    "file": "data/lab/b6d/stage2b/summary.txt",
+    "checks": [
+     [
+      [
+       1,
+       2
+      ],
+      "G_r52  R0=%s [^\\n]*X1-1: \\S+ -> %s "
+     ]
+    ]
+   }
+  },
+  {
+   "id": "2b G_r52 rows (U4-11)",
+   "pattern": "Two-centre values at `G_r52` \\(\\$R_0=(\\d+)\\$, (\\d+)\\)",
+   "source": {
+    "op": "file_ctx",
+    "file": "data/lab/b6d/stage2b/summary.txt",
+    "checks": [
+     [
+      1,
+      "G_r52  R0=%s conv_tc=1"
+     ],
+     [
+      2,
+      "G_r52  R0=%s conv_tc=1"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "2b posthoc triple",
+   "pattern": "\\$X_3-1\\$ at \\$R_0=(\\d+)\\$(?:, two-centre,)? rises (?:monotonically under \\$h\\$-refinement, )?(\\d\\.\\d{4}) → (\\d\\.\\d{4}) → (\\d\\.\\d{4})%",
+   "source": {
+    "op": "file_ctx",
+    "file": "data/lab/b6d/stage2b/posthoc.txt",
+    "checks": [
+     [
+      [
+       1,
+       2,
+       3,
+       4
+      ],
+      "two-centre R0=%s X3: h32 \\+%s  ref \\+%s  h16 \\+%s \\|"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "2b posthoc order",
+   "pattern": "\\$p=(2\\.\\d\\d)\\$",
+   "source": {
+    "op": "regex",
+    "file": "data/lab/b6d/stage2b/posthoc.txt",
+    "pattern": "two-centre R0=24 X3: [^\\n]*\\| p=([0-9.]+)"
+   }
+  },
+  {
+   "id": "2b posthoc Richardson",
+   "pattern": "Richardson value (\\+1\\.\\d{3})%|Richardson (\\+1\\.\\d{3})%",
+   "group": 0,
+   "source": {
+    "op": "regex",
+    "file": "data/lab/b6d/stage2b/posthoc.txt",
+    "pattern": "two-centre R0=24 X3: [^\\n]*Rich\\(p=[0-9.]+\\) ([+\\-][0-9.]+)"
+   }
+  },
+  {
+   "id": "2b posthoc h G_h32",
+   "pattern": "for \\$h\\$ = (0\\.\\d+), 0\\.\\d+, 0\\.\\d+ \\(`G_h32`",
+   "source": {
+    "op": "csv_set",
+    "file": "data/lab/b6c/configs.csv",
+    "where": {
+     "grid": "G_h32"
+    },
+    "literal_groups": {
+     "1": "h"
+    }
+   }
+  },
+  {
+   "id": "2b posthoc h G_ref",
+   "pattern": "for \\$h\\$ = 0\\.\\d+, (0\\.\\d+), 0\\.\\d+ \\(`G_h32`, `G_ref`",
+   "source": {
+    "op": "csv_set",
+    "file": "data/lab/b6c/configs.csv",
+    "where": {
+     "grid": "G_ref"
+    },
+    "literal_groups": {
+     "1": "h"
+    }
+   }
+  },
+  {
+   "id": "2b posthoc h G_h16",
+   "pattern": "for \\$h\\$ = 0\\.\\d+, 0\\.\\d+, (0\\.\\d+) \\(`G_h32`, `G_ref`, `G_h16`",
+   "source": {
+    "op": "csv_set",
+    "file": "data/lab/b6c/configs.csv",
+    "where": {
+     "grid": "G_h16"
+    },
+    "literal_groups": {
+     "1": "h"
+    }
+   }
+  },
+  {
+   "id": "B6C-12 bound X1",
+   "pattern": "within (1)% of \\$F_N\\$",
+   "source": {
+    "op": "register_ctx",
+    "id": "B6C-12",
+    "checks": [
+     [
+      1,
+      "within {}% of $F_N$"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "B6C-12 bound X2",
+   "pattern": "within (1\\.1)% of the truncated monopole control",
+   "source": {
+    "op": "register_ctx",
+    "id": "B6C-12",
+    "checks": [
+     [
+      1,
+      "within {}% of the truncated monopole control"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "B6C-12 bound X3",
+   "pattern": "within (1\\.9)% of the corrected force",
+   "source": {
+    "op": "register_ctx",
+    "id": "B6C-12",
+    "checks": [
+     [
+      1,
+      "within {}% of the corrected force"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "B6C-12 Lz and R0 range",
+   "pattern": "\\$L_z=(80)\\$ \\(grids[^)]*\\), the constrained in-phase ansatz and \\$R_0\\$ from (24) to (36)",
+   "source": {
+    "op": "register_ctx",
+    "id": "B6C-12",
+    "checks": [
+     [
+      1,
+      "$L_z$ = {}"
+     ],
+     [
+      2,
+      "from {} to"
+     ],
+     [
+      3,
+      "to {}:"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "B6C-12 bounds list (U4-21)",
+   "pattern": "B6C-12 bounds (1)%, (1\\.1)%, (1\\.9)% on",
+   "source": {
+    "op": "register_ctx",
+    "id": "B6C-12",
+    "checks": [
+     [
+      1,
+      "within {}% of $F_N$"
+     ],
+     [
+      2,
+      "within {}% of the truncated"
+     ],
+     [
+      3,
+      "within {}% of the corrected"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "B6c max location a3",
+   "pattern": "B6c maxima [^)]*?, all at `(G_\\w+)`, \\$R_0=(\\d+)\\$",
+   "source": {
+    "op": "csv_match",
+    "file": "data/lab/b6c/verdict.csv",
+    "where": {
+     "test": "a3"
+    },
+    "where_in": {
+     "grid": [
+      "G_ref",
+      "G_h32",
+      "G_h16",
+      "G_r80"
+     ],
+     "R0": [
+      "24",
+      "30",
+      "36"
+     ]
+    },
+    "pick": "argabsmax:value",
+    "str_groups": {
+     "1": "grid",
+     "2": "R0"
+    }
+   }
+  },
+  {
+   "id": "B6c max location b",
+   "pattern": "B6c maxima [^)]*?, all at `(G_\\w+)`, \\$R_0=(\\d+)\\$",
+   "source": {
+    "op": "csv_match",
+    "file": "data/lab/b6c/verdict.csv",
+    "where": {
+     "test": "b"
+    },
+    "where_in": {
+     "grid": [
+      "G_ref",
+      "G_h32",
+      "G_h16",
+      "G_r80"
+     ],
+     "R0": [
+      "24",
+      "30",
+      "36"
+     ]
+    },
+    "pick": "argabsmax:value",
+    "str_groups": {
+     "1": "grid",
+     "2": "R0"
+    }
+   }
+  },
+  {
+   "id": "B6c max location c",
+   "pattern": "B6c maxima [^)]*?, all at `(G_\\w+)`, \\$R_0=(\\d+)\\$",
+   "source": {
+    "op": "csv_match",
+    "file": "data/lab/b6c/verdict.csv",
+    "where": {
+     "test": "c"
+    },
+    "where_in": {
+     "grid": [
+      "G_ref",
+      "G_h32",
+      "G_h16",
+      "G_r80"
+     ],
+     "R0": [
+      "24",
+      "30",
+      "36"
+     ]
+    },
+    "pick": "argabsmax:value",
+    "str_groups": {
+     "1": "grid",
+     "2": "R0"
+    }
+   }
+  },
+  {
+   "id": "B6D-04 max R0 (audit)",
+   "pattern": "margins 0\\.\\d{3}, 0\\.\\d{3}, 0\\.\\d{3} pp; all at \\$R_0=(\\d+)\\$",
+   "source": {
+    "op": "file_ctx",
+    "file": "data/lab/b6d/stage2/verdict.csv",
+    "checks": [
+     [
+      1,
+      "bound,ALL,ALL,X1,[^\\n]*R0=%s;"
+     ],
+     [
+      1,
+      "bound,ALL,ALL,X2,[^\\n]*R0=%s;"
+     ],
+     [
+      1,
+      "bound,ALL,ALL,X3,[^\\n]*R0=%s;"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "B6D-05 cell (audit)",
+   "pattern": "B6D-05: test \\(a\\) fails converged at `(G_\\w+)`, \\$R_0=(\\d+)\\$",
+   "source": {
+    "op": "csv_match",
+    "file": "data/lab/b6d/stage2/verdict.csv",
+    "where": {
+     "section": "F1"
+    },
+    "str_groups": {
+     "1": "grid",
+     "2": "R0"
+    }
+   }
+  },
+  {
+   "id": "B6D-06 cells (audit)",
+   "pattern": "B6D-06: tests \\(b\\) and \\(c\\) fail at `(G_\\w+)`/`(G_\\w+)`, \\$R_0=(\\d+)\\$",
+   "source": {
+    "op": "csv_set",
+    "file": "data/lab/b6c/verdict.csv",
+    "where_in": {
+     "test": [
+      "b",
+      "c"
+     ]
+    },
+    "where": {
+     "pass_": "False"
+    },
+    "set_groups": {
+     "grid": [
+      1,
+      2
+     ]
+    },
+    "const_groups": {
+     "R0": [
+      3
+     ]
+    }
+   }
+  }
+ ],
+ "stage2b_ids": [
+  "U4-5",
+  "U4-6",
+  "U4-7",
+  "U4-8",
+  "U4-9",
+  "U4-10",
+  "U4-11",
+  "U4-13",
+  "U4-15"
+ ],
+ "audit_ids": [
+  "U4-21",
+  "U4-22",
+  "U4-23",
+  "U4-24",
+  "U4-25",
+  "U4-26",
+  "U4-27"
+ ],
+ "qualifiers": {
+  "B6D-04": {
+   "terms": [
+    "origin-centred",
+    "converged"
+   ],
+   "source": "CLAIMS_REGISTER.md B6D-04 claim text ('with converged σ-solves') and scope column ('origin-centred Robin boundary')"
+  },
+  "B6C-12": {
+   "terms": [
+    "origin-centred"
+   ],
+   "source": "research/track-b/B6d-two-body-solver-control/REPORT_STAGE2B.md:169 (B6c values computed with the origin-centred condition)"
+  }
+ }
+}

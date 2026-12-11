@@ -1,0 +1,398 @@
+{
+ "_doc": "D1 r4 review mapping. Loaded after review_mapping_r2.json and review_mapping_r3.json. It may supersede only an r3 artifact marked record_pending, with the same artifact path and ids; it may not redefine anything else.",
+ "status_rule_sha256": "2bf92c72b003ecd1b28d80671c604f4d8fffbe9f0906779718da43cfbd1c2ab2",
+ "artifacts": {
+  "B4k-s3b": {
+   "prefix": "B4K-",
+   "ids": [
+    "B4K-09",
+    "B4K-10",
+    "B4K-11",
+    "B4K-12",
+    "B4K-18",
+    "B4K-19",
+    "B4K-20"
+   ],
+   "task_id": "t1210-a1312b",
+   "artifact": "research/track-b/B4k-krein-index/REPORT_STEP3B.md",
+   "revision_label": null,
+   "accepting_record": "t1210-a1312b/r0-antigravity-inv181.json",
+   "merge_record": {
+    "file": "docs/research/daily-reports/2026-12-10-lab-20261210-1500-3482.md",
+    "line": 211
+   },
+   "unchanged_checks": [
+    {
+     "type": "sha_block",
+     "file": "data/lab/b4k/step3b/SHA256SUMS.txt",
+     "lines": [
+      1,
+      5
+     ],
+     "base_dir": "data/lab/b4k/step3b"
+    },
+    {
+     "type": "quoted_abbrev_hash",
+     "file": "research/track-b/B4k-krein-index/PREREG_STEP3B.md",
+     "quote": "f735b136...3344",
+     "sha256": "f735b136a5f85cfd5b8238ae500e3f6435f6fef9b43e382a53988f09839e3344"
+    }
+   ],
+   "note": "r4: supersedes the r3 record_pending definition. Step 3b, no revision label (header: round 0, not yet reviewed); cited revision r0 = the unique integrated record. Rule (h) (r4 revision 1, review D1-R4-03): the five committed step-3b outputs listed on lines 1-5 of the manifest (results, checks, dual_tolerance, bracket, summary), and PREREG_STEP3B.md against the abbreviated hash f735b136...3344 quoted in the record's reproduced field."
+  },
+  "B4k-audit": {
+   "prefix": "B4K-",
+   "ids": [
+    "B4K-13",
+    "B4K-14",
+    "B4K-17",
+    "B4K-21"
+   ],
+   "task_id": "t1210-cbd0bf",
+   "artifact": "research/track-b/B4k-krein-index/B4S_CONSISTENCY_AUDIT.md",
+   "revision_label": null,
+   "accepting_record": "t1210-cbd0bf/r1-antigravity-inv169.json",
+   "merge_record": {
+    "file": "docs/research/daily-reports/2026-12-10-lab-20261210-1500-3482.md",
+    "line": 207
+   },
+   "unchanged_checks": [],
+   "note": "r4: supersedes the r3 record_pending definition. Audit, no revision label; cited revision r1 = the unique integrated record. Rule (h): nothing checkable; unverified."
+  },
+  "B6d-s2a": {
+   "prefix": "B6D-",
+   "ids": [
+    "B6D-04",
+    "B6D-05",
+    "B6D-06",
+    "B6D-07",
+    "B6D-08",
+    "B6D-09",
+    "B6D-10",
+    "B6D-11",
+    "B6D-12"
+   ],
+   "task_id": "t1210-ec4131",
+   "artifact": "research/track-b/B6d-two-body-solver-control/REPORT_STAGE2.md",
+   "revision_label": {
+    "file": "research/track-b/B6d-two-body-solver-control/REPORT_STAGE2.md",
+    "line": 17,
+    "text": "**Revision r3 (2026-12-10",
+    "value": 3
+   },
+   "accepting_record": "t1210-ec4131/r3-antigravity-inv178.json",
+   "merge_record": {
+    "file": "docs/research/daily-reports/2026-12-10-lab-20261210-1500-3482.md",
+    "line": 209
+   },
+   "unchanged_checks": [],
+   "note": "r4: supersedes the r3 record_pending definition. Accepting cross-provider record r3 exists, but its review text is withheld (rule e); no entry is promoted."
+  },
+  "B4k-s4": {
+   "prefix": "B4K-",
+   "ids": [
+    "B4K-22",
+    "B4K-23",
+    "B4K-24",
+    "B4K-25",
+    "B4K-26",
+    "B4K-27",
+    "B4K-28"
+   ],
+   "task_id": "t1210-96c6cf",
+   "artifact": "research/track-b/B4k-krein-index/REPORT_STEP4.md",
+   "revision_label": null,
+   "accepting_record": "t1210-96c6cf/r0-claude-inv189.json",
+   "merge_record": {
+    "file": "docs/research/daily-reports/2026-12-10-lab-20261210-1500-3482.md",
+    "line": 215
+   },
+   "unchanged_checks": [
+    {
+     "type": "sums_file",
+     "file": "research/track-b/B4k-krein-index/PREREG_STEP4.sha256.txt",
+     "base_dir": "research/track-b/B4k-krein-index"
+    }
+   ],
+   "note": "Step 4. No revision label; cited revision r0 = the unique integrated record. SAME-PROVIDER record: at most REVIEWED-SAME-PROVIDER. Rule (h): PREREG_STEP4.md against its hash file; report prose unverified."
+  },
+  "B6d-s2b": {
+   "prefix": "B6D-",
+   "ids": [
+    "B6D-13",
+    "B6D-14",
+    "B6D-15",
+    "B6D-16",
+    "B6D-17",
+    "B6D-18",
+    "B6D-19",
+    "B6D-20"
+   ],
+   "task_id": "t1210-829561",
+   "artifact": "research/track-b/B6d-two-body-solver-control/REPORT_STAGE2B.md",
+   "revision_label": {
+    "file": "research/track-b/B6d-two-body-solver-control/REPORT_STAGE2B.md",
+    "line": 3,
+    "text": "revision r0",
+    "value": 0
+   },
+   "accepting_record": "t1210-829561/r0-claude-inv192.json",
+   "merge_record": {
+    "file": "docs/research/daily-reports/2026-12-10-lab-20261210-1500-3482.md",
+    "line": 217
+   },
+   "unchanged_checks": [
+    {
+     "type": "sha_block",
+     "file": "data/lab/b6d/stage2b/SHA256SUMS.txt",
+     "lines": [
+      1,
+      9
+     ],
+     "base_dir": "data/lab/b6d/stage2b"
+    }
+   ],
+   "note": "Stage 2b. SAME-PROVIDER record. Rule (h) FAILS: 7 of the 9 data files differ from data/lab/b6d/stage2b/SHA256SUMS.txt (line endings; record finding F1), so no entry is promoted."
+  },
+  "C1n": {
+   "prefix": "C1N-",
+   "ids": [
+    "C1N-01",
+    "C1N-02",
+    "C1N-03",
+    "C1N-04"
+   ],
+   "task_id": "pending:t1211-7405d0",
+   "artifact": "research/track-c/C1-novelty-matrix/NOVELTY_MATRIX.md",
+   "revision_label": null,
+   "accepting_record": null,
+   "record_pending": "no committed review record of task t1211-7405d0 in this snapshot",
+   "unchanged_checks": [],
+   "note": "C1 novelty matrix r4 (section 13 governs). No record in the snapshot: entries stay UNREVIEWED."
+  }
+ },
+ "other_records": {
+  "t1210-6c36f2": "OPS task (r0 revise; r1 accept, cross-provider, integrated, PR #67). Review text withheld. No register entries concern it; under rule (e) it promotes nothing."
+ },
+ "entries": {
+  "B4K-09": {
+   "maps": [
+    [
+     0,
+     "supported",
+     "Verdict: INDEX-ZERO-PROVEN at all three, with 0 INDEX-MISMATCH and 0 UNCERTIFIED."
+    ],
+    [
+     5,
+     "supported",
+     "Dual tolerance: the step-1 rule holds only at (0.30,0.1,60)"
+    ]
+   ],
+   "coverage": "full",
+   "why": "Verdicts are [0]; the dual-tolerance reading is [5]; the two prospective-only deltas are checked against results.csv. INDEX-ZERO-PROVEN qualifiers are restricting riders."
+  },
+  "B4K-10": {
+   "maps": [
+    [
+     2,
+     "supported",
+     "Floating-pair rule (a) gives 1 FAIL and 2 PASS."
+    ]
+   ],
+   "coverage": "full",
+   "why": "Same FAIL, conjugate pair and 5 FAIL / 3 PASS tally."
+  },
+  "B4K-11": {
+   "maps": [
+    [
+     4,
+     "supported",
+     "certifies a unique positive real eigenvalue in [6.126356e-08, 6.251503e-08]"
+    ]
+   ],
+   "coverage": "full",
+   "why": "Same bracket, identical re-export, dgeev magnitude outside, FAIL stays counted; the factor 1.978 is checked against bracket.csv. The unattributed (0.90) FAIL is a restricting rider."
+  },
+  "B4K-12": {
+   "maps": [
+    [
+     6,
+     "supported",
+     "Coverage of the 16 l=0 verdict settings: 15 INDEX-ZERO-PROVEN, 1 UNCERTIFIED"
+    ],
+    [
+     5,
+     "supported",
+     "both readings hold at 4 and only the prospective one at 11"
+    ]
+   ],
+   "coverage": "full",
+   "why": "Coverage is [6]; the 4 of 15 and 15 of 15 readings are [5]; OD-005 unresolved."
+  },
+  "B4K-18": {
+   "maps": [
+    [
+     5,
+     "supported",
+     "No choice is made between them (OD-005)."
+    ]
+   ],
+   "coverage": "partial",
+   "why": "OPEN_QUESTION: [5] states that no choice is made; it does not pose the question which reading governs report wording."
+  },
+  "B4K-19": {
+   "maps": [
+    [
+     7,
+     "supported_with_caveats",
+     "the (0.90,0.1,60) FAIL is probably also a dgeev split-type error. Neither has been tested by an exact bracket."
+    ]
+   ],
+   "coverage": "partial",
+   "why": "OPEN_QUESTION (r4 revision 1, review D1-R4-05): [7] is a HYPOTHESIS that the FAIL is probably a dgeev split-type error and states that no bracket was run; it does not pose the question. Read as strictly as B4K-18.",
+   "caveat": "the bracket width is up to +1.031%, not within +-1% (record finding F2)"
+  },
+  "B4K-13": {
+   "maps": [
+    [
+     0,
+     "supported",
+     "It holds under the prospective rule only at the other 9. No setting holds under the step-1 rule only or under neither."
+    ]
+   ],
+   "coverage": "full",
+   "why": "Same table; the largest delta and the 6.0e-8 tolerance are checked against dual_tolerance.csv; no verdict relabelled is in [0]."
+  },
+  "B4K-14": {
+   "maps": [
+    [
+     2,
+     "supported_with_caveats",
+     "is CONTRADICTED. Six report locations"
+    ]
+   ],
+   "coverage": "full",
+   "why": "Same counts and classes; wording-only is a restricting rider.",
+   "caveat": "Table 3a-ii omits technical-report line 198 (record finding F-R1-02); minor citation slip on B4S-01 rows (record finding F-R1-03)"
+  },
+  "B4K-17": {
+   "maps": [
+    [
+     9,
+     "supported",
+     "Whether the continuum l=0 count and Jordan structure for a massless partner field agree with the finite-matrix result is open."
+    ]
+   ],
+   "coverage": "full",
+   "why": "OPEN_QUESTION: the continuum count question is [9]."
+  },
+  "B4K-21": {
+   "maps": [
+    [
+     2,
+     "supported_with_caveats",
+     "four register entries (B4S-04, B4S-05 l=0 part, B4S-14, B4S-23) need qualification"
+    ]
+   ],
+   "coverage": "partial",
+   "why": "That archived split types and dsyev counts are output on unstored matrices is in no disposition statement."
+  },
+  "B4K-22": {
+   "maps": [
+    [
+     0,
+     "supported",
+     "BJK thm:index (arXiv:1207.3764v1"
+    ],
+    [
+     1,
+     "supported",
+     "hence BJK's conclusion is Theorem T"
+    ],
+    [
+     2,
+     "supported",
+     "also yields T"
+    ],
+    [
+     3,
+     "supported",
+     "Q1 verdict by rule P3: SPECIAL-CASE-OF-PUBLISHED; T is not novel as a theorem."
+    ]
+   ],
+   "coverage": "full",
+   "why": "Locator [0], identification and exact constraint [1], Lin-Zeng route [2], verdict and non-novelty [3]."
+  },
+  "B4K-23": {
+   "maps": [
+    [
+     4,
+     "supported_with_caveats",
+     "hence BJK compactness/compact-resolvent hypotheses fail"
+    ]
+   ],
+   "coverage": "full",
+   "why": "Same essential spectrum and premise failure; worded so that compactness failure is not attributed to the massless channel alone (record finding R1).",
+   "caveat": "the compactness failure is generic (psi channels), and the (h2) argument needs S^{-1} compact (findings R1, R6)"
+  },
+  "B4K-24": {
+   "maps": [
+    [
+     5,
+     "supported",
+     "Lin–Zeng (H1)–(H3) hold"
+    ]
+   ],
+   "coverage": "full",
+   "why": "Same space, hypotheses and coercivity."
+  },
+  "B4K-25": {
+   "maps": [
+    [
+     6,
+     "supported",
+     "the generalized kernel in X is span"
+    ],
+    [
+     7,
+     "supported",
+     "Conditional count"
+    ],
+    [
+     8,
+     "supported",
+     "Q2 verdict by rule P5: CONTINUUM-COUNT-CONDITIONAL."
+    ]
+   ],
+   "coverage": "full",
+   "why": "Kernel and exact S [6], count and (A4) corollary [7], verdict [8]; not-proven and no-nonlinear riders restrict."
+  },
+  "B4K-26": {
+   "maps": [
+    [
+     6,
+     "supported",
+     "under (A1) S^∞=dQ/dω|_{σ(∞)=1} exactly"
+    ],
+    [
+     9,
+     "supported",
+     "(A2), (A3)/(A4) and box-to-continuum convergence are not established"
+    ]
+   ],
+   "coverage": "partial",
+   "why": "r4 revision 1, review D1-R4-02: [6] states the DERIVED identification and [9] states that (A2), (A3)/(A4) are not established, but no mapped disposition asserts the positive propositions 'No structural premise is OPEN or ASSUMED' or '(A1) is ASSUMED'."
+  },
+  "B4K-27": {
+   "maps": [
+    [
+     9,
+     "supported",
+     "(A2), (A3)/(A4) and box-to-continuum convergence are not established"
+    ]
+   ],
+   "coverage": "full",
+   "why": "OPEN_QUESTION: box convergence (OQ-1), (A2) (OQ-2) and the branch-wide sign (A3/A4, OQ-3) all appear in [9]."
+  }
+ }
+}
