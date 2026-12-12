@@ -1,0 +1,206 @@
+{
+  "schema": "gutlab-review-record/1",
+  "task_id": "t1211-05364a",
+  "task_title": "D2 r5 (size-bounded, single section): technical-report Section 7 \"Negative results and their scope\", which consolidates the registered Track-B/C negative results, audits each one for robustness and N3",
+  "track": "D",
+  "task_author_provider": "claude",
+  "reviewer_provider": "claude",
+  "reviewer_model": "claude-opus-5-5",
+  "reviewer_session": "f5524c04-ceda-47c6-931d-d205a4795294",
+  "invocation_id": 230,
+  "reviewed_at": "2026-12-11T12:26:07+01:00",
+  "independence": "same-provider",
+  "revision": 0,
+  "reviewed_patch_sha256": "0cfe61609e034cf5a9cd486545569f291081ed7ccdd50a5a03ab0335449c3eae",
+  "integrated_revision": false,
+  "commit_sha": null,
+  "pr": null,
+  "verdict": "revise",
+  "review": {
+    "verdict": "revise",
+    "summary": "The patch does what it says mechanically. Section 7 is inserted between D2-SECTION-7-BEGIN/END with one header line, and every byte outside that block is unchanged. I confirmed this independently: the reconstructed file's git blob hash equals the patch pre-image bbb5bc6f…, and the post-image equals c0e6f35f…. All 64 [reg: …] citations match the register's kind and status exactly (my own parser, 241 entries). check_section7.py passes. All 14 negative controls are rejected by their expected rules. The chained Section 3, force and C1a checkers pass. make verify, make replay-check and make stage0-verify all pass. The patch touches only the 5 in-scope files, contains no binaries, changes no register entry, touches no frozen file and claims no novelty. Most numbers I spot-checked match the register text and data (for example B6D-16/17, B4K-11 and step3/summary.txt:24 N=599, C1A-05/09/33, B1-03/05/07, B2-12/13), and the pure-Yukawa qualifier is supported by C1 AUDIT.md:482,488. I found no sentence that generalizes a result to the foundational hypothesis, and operational failures are kept apart from evidence. There are still fixable substantive defects. (1) The strongest-claims audit does not classify every negative result, which is a success criterion. Units the body itself labels \"Negative result\" (B1-03, B2-20), the imposed/inserted entries B6-04, B6-07 and B6-23, and the other rule-(a) FAILs (the (0.90,0.1,60) FAIL in B4K-10 and the three N=399 step-3a FAILs) have no audit row. The checker cannot detect this. (2) B2-01 is misquoted as \"three of the six historical rows\". The register and source say three entries, and they sit in two rows. The quote also omits the primary verdict, \"reproduced within the stated tolerance\". (3) B4S-09 (D7c) is described as a \"finite-matrix statement\". The source says it is a conditional statement about the continuum linearization. (4) The retracted-entries cross-reference is incomplete: it omits C1A-25/26/27/30 (in §4.10, §4.12 and §4.15) and C1A-29/31, which appear nowhere. There are also smaller wording, category and checker-heuristic issues. Verdict: revise.",
+    "findings": [
+      {
+        "id": "F1",
+        "severity": "major",
+        "target": "publication/2026-12/TECHNICAL_REPORT.md §7.12 (strongest-claims audit); sim/lab/d2_report/value_map_section7.json 'negative_results'",
+        "finding": "The audit does not classify every negative result, as the success criterion requires ('A strongest-claims audit table classifies every negative result'). With no audit row: B1-03 (body: 'Negative result (B1)'), B2-20 (body: 'Negative result (B2)'), B6-04 (Inherited), B6-07/B6-23 (Inserted), the (0.90,0.1,60) rule-(a) FAIL (B4K-10) and the three N=399 step-3a rule-(a) FAILs (B4K-07). B2-20 is a failure on a coarse pool, and the register itself says 'the dense refinement is required'. It depends on resolution, which is exactly the POSSIBLE-ARTEFACT pattern the audit is meant to catch. The author's negative_results field admits only the B6D-05/06 omission.",
+        "evidence": "My mapping of §7 body units to §7.12 IDs: B1-03, B2-20, B6-04, B6-07, B6-23 have no audit row; value_map_section7.json negative_results = [B6D-16,B6D-17,B6D-07,B4K-07,B4K-15,B4K-03,B4S-01,C1A-05,C1A-08,C1A-33,B6-01,B1-05,B1-07,B2-01,B2-12,B4S-27]. Control R1 (data/lab/scratch/rev/controls.py) inserts an extra '**[NUMERICAL_OBSERVATION]** Negative result (B2): … [reg: B2-20; …]' unit with no audit row → check_section7.py exit 0, 'RESULT: PASS'.",
+        "confidence": "high",
+        "requested_action": "Add audit rows for B1-03, B2-20 (likely POSSIBLE-ARTEFACT: branch-pool resolution; maps to B2-19/dense refinement), B6-04/B6-07/B6-23, the B4K-10 (0.90,0.1,60) FAIL (POSSIBLE-ARTEFACT, OQ B4K-19), the N=399 rule-(a) FAILs and B6D-05/06. Add a checker rule that every register ID cited in a unit beginning 'Negative result' (or in §7.6) appears in §7.12, and add a negative control for it."
+      },
+      {
+        "id": "F2",
+        "severity": "major",
+        "target": "publication/2026-12/TECHNICAL_REPORT.md §7.8 B2-01 unit and §7.12 row U7-33",
+        "finding": "B2-01 is misquoted. §7.8 says 'three of the six historical rows differ from the independent solver by more than half a unit of the last printed digit'. The register says 'Three entries differ'. The source table puts them in two rows: Q and E at 0.21853, and E/Q at 0.94858. The unit (and U7-33, 'B2 rows not reproduced within rounding') also leaves out the primary registered verdict: the six rows are reproduced with maximum relative deviation 4.005e-4, inside the 0.5% target.",
+        "evidence": "CLAIMS_REGISTER.md:229 (B2-01: 'reproduces the six historical rows … Three entries differ'); research/track-b/B2_MFLS_BRANCH_CRITERIA.md:140-145 lists Q@0.21853, E@0.21853, E/Q@0.94858; :139 'Verdict: reproduced within the stated tolerance.' V1 checks only literals, so the checker cannot catch this.",
+        "confidence": "high",
+        "requested_action": "Reword to 'three table entries (in two of the six rows) differ by more than half a unit of the last printed digit; all six rows are reproduced within the 0.5% target (max rel. dev. 4.005e-4)', and align the U7-33 wording."
+      },
+      {
+        "id": "F3",
+        "severity": "major",
+        "target": "publication/2026-12/TECHNICAL_REPORT.md §7.4 B4S-09 unit and §7.7 X4 unit",
+        "finding": "The scope of B4S-09 (D7c) is misdescribed. §7.4 says 'the l=1,2 statements remain finite-matrix statements at four ω under the unverified premise P2'. D7c is a conditional analytic construction about the continuum linearization ('the continuum linearization has no eigenvalue with Re λ≠0 whose eigenvector has finite quadratic forms'), and P2 is a function-space premise. Its source states it is 'not a numerical result'. §7.7 says 'only finite-matrix spectral criteria at l=1,2 and four ω exist', which leaves out this conditional continuum construction. A section about N3 scope should not move a REVIEWED-CROSS-PROVIDER entry into a different scope class.",
+        "evidence": "research/track-b/B4s-linear-spectral/REPORT.md:230 (P2 'function-space premise'), :247 (D7c: 'continuum linearization'), :250 ('conditional analytic construction, not a numerical result'); register B4S-09.",
+        "confidence": "high",
+        "requested_action": "Replace 'finite-matrix statements' with wording such as 'a conditional continuum statement (D7c) under unverified function-space premise P2, plus finite-matrix spectral computations, at four ω and l=1,2'. Fix §7.7 X4 to match."
+      },
+      {
+        "id": "F4",
+        "severity": "minor",
+        "target": "publication/2026-12/TECHNICAL_REPORT.md §7.8 last unit (U7-7)",
+        "finding": "The retracted-entries cross-reference reads as complete but is not. It names §4.13 (C1A-28) only. The report also lists C1A-26/C1A-27 in §4.10, C1A-30 in §4.12 and C1A-25 in §4.15. Retracted C1A-29 and C1A-31 appear nowhere in the report, so the section neither cross-references nor lists them.",
+        "evidence": "Register RETRACTED set: B2-32…41, B4S-32…35, B6-17, B6-18, C1A-25…31. TECHNICAL_REPORT.md lines 352 (C1A-26, C1A-27), 364 (C1A-30), 371 (C1A-28), 384 (C1A-25); no occurrence of C1A-29 or C1A-31.",
+        "confidence": "high",
+        "requested_action": "List all retracted entries and their locations (§4.10, §4.12, §4.13, §4.15), and state explicitly that C1A-29 and C1A-31 are not listed in Sections 3 or 4, or list them in §7.8 without asserting them."
+      },
+      {
+        "id": "F5",
+        "severity": "minor",
+        "target": "publication/2026-12/TECHNICAL_REPORT.md §7.12 row U7-23",
+        "finding": "The row is ambiguous and the wording is garbled. 'FAIL at N=599' fits two settings, (0.474,0.1,60) and (0.90,0.1,60); step3b/summary.txt:1 gives N=599 for both. The dependence text 'the exact bracket … places the eigenvalue outside the dgeev magnitude' inverts the logic: the bracket excludes the dgeev magnitude. The cited open question B4K-19 is about the other setting, (0.90,0.1,60), so this POSSIBLE-ARTEFACT row does not map to an open question about its own setting. B4K-11 together with Corollary T0 already shows that the exact companion matrix has a positive real eigenvalue where dgeev returned a complex pair.",
+        "evidence": "data/lab/b4k/step3/summary.txt:24,26 (N=599, dgeev IMAG, ratio 1.9780); step3b/summary.txt:1 (r_max=60, N=599); register B4K-11, B4K-19.",
+        "confidence": "high",
+        "requested_action": "Name the setting (0.474,0.1,60) explicitly. Reword to 'the exact bracket excludes the dgeev magnitude (factor 1.978) and shows a positive real eigenvalue of the exact pair; the FAIL stays counted by pre-registration'. Give the (0.90,0.1,60) FAIL its own row citing B4K-19."
+      },
+      {
+        "id": "F6",
+        "severity": "minor",
+        "target": "sim/lab/d2_report/check_section7.py rules G5/G1",
+        "finding": "The generalization guard is weak, beyond what the README discloses. The sentence 'These failures are not minor: they refute the foundational hypothesis.' passes because any negation word in the sentence satisfies G5. A paraphrase that avoids the keywords ('matter cannot be an excitation of space') also passes. The committed text itself contains no such sentence; I read all units.",
+        "evidence": "Controls R2, R3 in data/lab/scratch/rev/controls.py → check_section7.py exit 0, 'RESULT: PASS (0 failures)'. README_SECTION7.md Limits discloses 'G5 accepts any negation word in the same sentence'.",
+        "confidence": "high",
+        "requested_action": "Require the negation to govern the hypothesis phrase (for example 'neither for nor against', 'not a statement about', 'not generalized'). Add refute/rule out/exclude verbs to the patterns and a negative control for 'not X: refute(s) …'."
+      },
+      {
+        "id": "F7",
+        "severity": "minor",
+        "target": "publication/2026-12/TECHNICAL_REPORT.md §7.9",
+        "finding": "The list of operational failures is incomplete, and one detail is not supported by its source. It leaves out the recorded 'D2 r0 re-plan (t1207-960766) rejected by reviewer: the author's build wrote outside scope'. The phrase 'committed nothing' for the first B4k step-1 attempt does not appear in the cited lines, which say only that it was rejected when the revision budget ran out and was redone.",
+        "evidence": "docs/lab/OPERATIONS_ASSESSMENT_2026-12-08.md:83 (D2 r0 re-plan scope rejection), :35 and :85 (B4k step 1).",
+        "confidence": "high",
+        "requested_action": "Add the D2 r0 re-plan scope rejection as a not-evidence item, and drop 'committed nothing' or cite a source for it."
+      },
+      {
+        "id": "F8",
+        "severity": "minor",
+        "target": "publication/2026-12/TECHNICAL_REPORT.md §7.7 X5 unit and §7.11 row U7-6",
+        "finding": "The category is inconsistent with its source. The X5 'NOT ESTABLISHED: untested' statement is labelled MODEL_ASSUMPTION, while the cited source row TECHNICAL_REPORT.md:69 labels the same statement OPEN_QUESTION. Absence of a test is not a model assumption; only its stated reason, the imposed ansatz, is.",
+        "evidence": "TECHNICAL_REPORT.md:69 '**[OPEN_QUESTION]** NOT ESTABLISHED: formation from unrestricted initial data is untested…' vs §7.7 '**[MODEL_ASSUMPTION]** X5 … NOT ESTABLISHED'.",
+        "confidence": "medium",
+        "requested_action": "Label the unit OPEN_QUESTION, consistent with §3.3, or split it into a MODEL_ASSUMPTION unit (the ansatz is imposed, B1-14) and an OPEN_QUESTION unit (X5 untested)."
+      },
+      {
+        "id": "F9",
+        "severity": "suggestion",
+        "target": "publication/2026-12/TECHNICAL_REPORT.md §7.2 OPEN_QUESTION unit and §7.12 row U7-20",
+        "finding": "The artefact discussion covers only the 0.0015 pp G_ref excess. The G_h16 excess of 0.0263 pp, about 17 times larger, is not discussed. 'Lies within an algebraic solver error that is not bounded' implies the error is known to be at least 0.0015 pp; what is actually known is that the excess cannot be distinguished from an unbounded error.",
+        "evidence": "Register B6D-16 (G_h16 1.9263%, G_ref 1.9015%), B6D-20.",
+        "confidence": "medium",
+        "requested_action": "Name both excesses. Phrase it as 'cannot be distinguished from algebraic solver error, which is not bounded'."
+      },
+      {
+        "id": "F10",
+        "severity": "suggestion",
+        "target": "publication/2026-12/TECHNICAL_REPORT.md §7.3 B6D-08 unit",
+        "finding": "'The cap itself is a solver artefact of bounded size' slightly overstates B6D-08. The register gives measured capped-versus-converged differences, and 'converged' is itself only a stopping rule with unbounded algebraic error (B6D-09).",
+        "evidence": "Register B6D-08 ('The cap changes X1 and X2 by at most 0.044 pp and X3 by at most 0.55 pp'), B6D-09.",
+        "confidence": "medium",
+        "requested_action": "Reword to 'the measured effect of the cap on the stage-2a grids is at most 0.044 pp (X1, X2) and 0.55 pp (X3)'."
+      },
+      {
+        "id": "F11",
+        "severity": "minor",
+        "target": ".lab/AUTHOR_RESULT.json claims[2]",
+        "finding": "Category misuse in the author's structured result. The claim that the N=599 FAIL 'is a POSSIBLE-ARTEFACT of the dgeev split type' is an audit judgement, but it is labelled NUMERICAL_OBSERVATION.",
+        "evidence": "AUTHOR_RESULT claims[2].kind = NUMERICAL_OBSERVATION; the audit verdicts are author judgements per README_SECTION7.md Limits.",
+        "confidence": "high",
+        "requested_action": "Split it into the registered numerical observation (B4K-11) and the audit judgement (DERIVATION, unregistered U7-23)."
+      }
+    ],
+    "reproduced": [
+      {
+        "cmd": "python3 -I sim/lab/d2_report/check_section7.py",
+        "matched": true,
+        "notes": "RESULT: PASS (0 failures); 84 statement units; reconstructed sha256 3e081dab…6e41 equals expected."
+      },
+      {
+        "cmd": "python3 -I sim/lab/d2_report/run_negative_controls_section7.py",
+        "matched": true,
+        "notes": "P00–P03 pass (Section 7, C1a, force and Section 3 checkers on the reconstructed chain); N01–N14 each rejected by the expected rule; 'NEGATIVE CONTROLS: ALL OK (14 mutations)'."
+      },
+      {
+        "cmd": "make verify",
+        "matched": true,
+        "notes": "SUMMARY: 30 passed, 0 failed."
+      },
+      {
+        "cmd": "make replay-check",
+        "matched": true,
+        "notes": "REPLAY REGRESSION CHECKS: 82 passed, 0 failed; BOUNDARY SELF-TEST SUMMARY: 11/11 discriminating controls passed; the deliberate self-test-fail control reported 1 failure as required. Log kept in scratch only. I then removed the build product sim/replay_f1_h1_i1_fixed_tqli that my run created."
+      },
+      {
+        "cmd": "make stage0-verify",
+        "matched": true,
+        "notes": "stage0-verify: VERIFIED OK, both optimization levels (exit 0). Log kept in scratch only."
+      },
+      {
+        "cmd": "python3 -I data/lab/scratch/rev/xcheck.py (independent register parser)",
+        "matched": true,
+        "notes": "241 register entries parsed; 0 kind/status mismatches over all [reg: …] citations in §7. Mixed-kind citations within one unit (for example NUMERICAL_OBSERVATION units that also cite an OPEN_QUESTION) have precedent in §§3–4 (6 instances)."
+      },
+      {
+        "cmd": "independent reconstruction: strip the header line and the Section-7 block, then compute SHA-256 and the git blob SHA-1",
+        "matched": true,
+        "notes": "SHA-256 3e081dab…6e41. Git blob of the reconstruction is bbb5bc6f… and of the committed file c0e6f35f…, matching the PATCH.diff index line. The patch's TECHNICAL_REPORT hunks contain no '-' lines."
+      },
+      {
+        "cmd": "python3 -I data/lab/scratch/rev/controls.py (reviewer discriminating controls R1–R5)",
+        "matched": false,
+        "notes": "R4 (operational failure presented as evidence in the body) is correctly rejected by O1. These are NOT rejected (exit 0): R1 an extra 'Negative result' unit with no audit row; R2 a paraphrased generalization; R3 'not minor: they refute the foundational hypothesis'; R5 'four of the five' changed to 'all five'. R2, R3 and R5 are within the limits the README discloses; R1 exposes F1."
+      }
+    ],
+    "claim_dispositions": [
+      {
+        "statement": "Under the two-centre exterior condition the B6C-12 X3 bound of 1.9% fails in 2 of 12 binding cells at R0=24 (G_h16 1.9263%, G_ref 1.9015%), and all three quantities are boundary-sensitive; scoped to the constrained axisymmetric M-FLS configuration; bears neither for nor against the foundational hypothesis.",
+        "disposition": "supported",
+        "notes": "Matches register B6D-16/B6D-17 verbatim, including the ranges and margins; B6D-04 is cited for the origin-centred holds. The scope is appropriately narrow."
+      },
+      {
+        "statement": "Audit verdict: the B6D-16 X3 failure is a POSSIBLE-ARTEFACT (exterior BC dependence; the 0.0015 pp G_ref excess lies within an unbounded algebraic error; open B6D-11, B6D-20).",
+        "disposition": "supported_with_caveats",
+        "notes": "A defensible author judgement given B6D-17/B6D-19. The 0.0263 pp G_h16 excess is not discussed, and 'lies within' should read 'cannot be distinguished from' (F9)."
+      },
+      {
+        "statement": "The floating-pair rule (a) FAIL at (0.474,0.1,60), N=599, is a POSSIBLE-ARTEFACT of the dgeev split type; the exact bracket excludes the dgeev magnitude; the FAIL stays counted; the (0.90,0.1,60) FAIL is unattributed.",
+        "disposition": "supported_with_caveats",
+        "notes": "The numbers match B4K-11 and step3/summary.txt:24,26. The audit row is ambiguous (two N=599 FAILs), its wording is inverted, it maps to an open question about the other setting, and the (0.90) FAIL has no audit row (F5, F1). The claim's kind label is wrong (F11)."
+      },
+      {
+        "statement": "A B4k index of zero does not imply bounded solutions; the length-two Jordan chain allows linear secular growth; ROBUST.",
+        "disposition": "supported",
+        "notes": "Matches B4K-15, with its premises (Theorem T, B4K-01) and its 'not a continuum statement' qualifier."
+      },
+      {
+        "statement": "The C1a printed ratio is not discriminating (ROBUST); the historical bare-mass formula misses 1/(1-alpha_b) (ROBUST); the massive-sigma control needs the one-frequency, pure-Yukawa qualification (NEEDS-QUALIFICATION).",
+        "disposition": "supported",
+        "notes": "Matches C1A-05/06/08/09/12/33. The pure-Yukawa outer BC is confirmed in research/track-c/C1-virial-identity/AUDIT.md:482,488 and TECHNICAL_REPORT §4 line 379."
+      },
+      {
+        "statement": "The operational failures (B4k timeouts 2026-12-06, B6b r1 scope rejection, B4k step-1 revision-budget rejection, patch-size and gate-screen rejections of D1 r2, D2 r0, D2 r1 and the A1 retry) are listed in §7.9, each as not evidence for or against any claim.",
+        "disposition": "supported_with_caveats",
+        "notes": "The cited lines check out (OPS:25, :81–86; OWNER_DECISIONS:31). The D2 r0 re-plan scope rejection (OPS:83) is omitted, and 'committed nothing' is unsourced (F7)."
+      },
+      {
+        "statement": "check_section7.py exits 0; the reconstruction gives pre-task SHA-256 3e081dab…6e41; the C1a, force and Section 3 checkers pass on the chained copies; all 14 negative controls are rejected by their expected rules.",
+        "disposition": "supported",
+        "notes": "Reproduced exactly. I also confirmed independently, via git blob hashes matching the patch index, that the pre-task bytes are unchanged. The heuristic limits of the checker are noted in F1 and F6."
+      }
+    ],
+    "independence_note": "I wrote none of the work under review. I re-ran check_section7.py, run_negative_controls_section7.py, make verify, make replay-check and make stage0-verify, and all outputs matched the author's summaries. I wrote my own register parser and cross-checked every [reg: …] kind and status in §7 (0 mismatches). I reconstructed the pre-task file with my own code and confirmed it against the PATCH.diff blob hashes (pre-image bbb5bc6f, post-image c0e6f35f). I read every cited register entry and compared each §7 unit with it. I checked the sources behind N=599 (b4k step3/step3b summaries), the B2-01 source table (B2_MFLS_BRANCH_CRITERIA.md:127–146), the D7c scope (B4s REPORT.md:230–250), the pure-Yukawa BC (C1 AUDIT.md:482–490) and the operations and owner-decision line references. I mapped all retracted register entries to their report locations. I ran 5 discriminating checker controls of my own; R1 (unaudited negative result), R2 and R3 (generalization variants) and R5 (changed count word) passed undetected. All reviewer scratch files and logs are under data/lab/scratch/rev/. The make targets wrote their usual build products in place; I deleted the replay binary created by my run. No external references needed checking: the author cites only repository files."
+  },
+  "note": "Recorded verbatim by the lab runner from its local invocation log, under owner decision OD-003 (option A). This record is provenance only. It does not change the status of any claim; claims-register updates require a reviewed lab PR.",
+  "revision_note": "This review is of an earlier revision whose patch is not the integrated one; the integrated revision has its own record."
+}

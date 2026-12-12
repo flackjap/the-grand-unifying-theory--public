@@ -1,0 +1,152 @@
+{
+  "schema": "gutlab-review-record/1",
+  "task_id": "t1212-999423",
+  "task_title": "B6d stage 2d r2 (continue_from t1212-65899e, size-bounded): resolve the review findings on the completed joint (L,h) ladder at R0=24, and integrate the frozen-rule X3-limit and exterior-condition verd",
+  "track": "B",
+  "task_author_provider": "claude",
+  "reviewer_provider": "antigravity",
+  "reviewer_model": "gemini-4-neon-high",
+  "reviewer_session": "b72fb20e-ff46-4ac1-8c31-5a6667e06c04",
+  "invocation_id": 246,
+  "reviewed_at": "2026-12-12T11:08:14+01:00",
+  "independence": "cross-provider",
+  "revision": 0,
+  "reviewed_patch_sha256": "1b9e6363b8dfea789c5d31a0c9ccd9161f5b64eb9d8a1b3493f06fafa50cd061",
+  "integrated_revision": true,
+  "commit_sha": "b9d66b92f3abee1e62a5c5862b2f1b96d1db4961",
+  "pr": "https://github.com/flackjap/the-grand-unifying-theory/pull/78",
+  "verdict": "accept",
+  "review": {
+    "claim_dispositions": [
+      {
+        "disposition": "supported",
+        "notes": "Reproduced byte-for-byte via `B6D2D_OUT=$LAB_SCRATCH/rev_clean python3 -IB sim/lab/b6d/stage2d/run_stage2d.py analyze --archive` and independently recomputed from `PREREG_STAGE2C.md` §7 without importing `run_stage2c.py` (tc: x_inf=1.0191936851, U=0.030251 pp; or: x_inf=1.0192336007, U=0.095050 pp; both intervals straddle 1.9 pp -> UNDECIDED). Two solves (one gate solve S125_H25__two_24__two and one new ladder solve S125_H16__two_24__two) were independently compiled and re-run from the frozen solver source and matched `data/lab/b6d/stage2d/ck_rows.csv` string-identically across all 44 compared fields.",
+        "statement": "Under the frozen stage-2c §7 rule on the complete 9-grid ladder at R0=24, the X3 limit verdict is UNDECIDED under both conditions: two-centre x∞−1 = +1.9194 pp with U = 0.0303 pp, origin-centred +1.9234 pp with U = 0.0951 pp. The threshold is 1.9%, and both intervals contain it. The point estimates above 1.9% are not a failure verdict."
+      },
+      {
+        "disposition": "supported",
+        "notes": "Independently recomputed: |Δ| = 0.003992 pp, U_tc + U_or = 0.125302 pp, ratio = 0.031856 (0.032), giving BC-CONSISTENT-LIMIT under the frozen interval rule, properly scoped to the tested ladder.",
+        "statement": "BC comparison: BC-CONSISTENT-LIMIT. |Δ| = 0.0040 pp against U_tc + U_or = 0.1254 pp, ratio 0.032. This is consistency under the frozen interval comparison only. It does not show BC-independence beyond the tested ladder."
+      },
+      {
+        "disposition": "supported",
+        "notes": "`gate.csv` has all 8 expected S125_H25 jobs IDENTICAL (43 fields each) plus SUMMARY PASS, and independent re-execution of S125_H25__two_24__two matched all 44 fields. `control.csv` reproduced byte-for-byte with C1-C4 PASS and is byte-identical to `data/lab/b6d/stage2c/control.csv`.",
+        "statement": "The reproduction gate (8/8 IDENTICAL) and the discriminating synthetic control C1–C4 (pass, fail, inconsistent-limit and non-extrapolable categories) pass. control.csv is byte-identical to the committed stage-2c control.csv."
+      },
+      {
+        "disposition": "supported",
+        "notes": "Independently re-derived from `e7_two_body_b6d_bc2.cpp` (Delta sigma = 2 psi^2 sigma, B_or and B_tc satisfying B Phi = 0, E_int_pot + E_sig_exact = int psi^2 sigma dV): Green's second identity gives 2 delta E = oint (phi - e) G dS exactly, exterior Green's identity gives oint Phi G dS = 0, and singular-Phi Green's identity gives 4 pi E(0)=0 (or) and 4 pi [E(z_A)+E(z_B)]=0 (tc), so delta E = O(Q^2 L^-5), delta D1 = O(L^-5), and the O(L^-3) central/uniform-mode response vanishes under both conditions. Also confirmed numerically via an independent axisymmetric harmonic Robin PDE solve showing |E(0)|/E_max -> 0.",
+        "statement": "For both computational Robin conditions (BΦ=0 with Φ=1/r or Φ=1/r_A+1/r_B), 2δE = ∮(φ−e)G dS and ∮ΦG dS = 0. Hence δE = O(L^-5), δD1 = O(L^-5), and the O(L^-3) central (uniform-mode) response vanishes. The O(L^-3) origin-BC term of r0 D3 and of the r1 correction does not exist."
+      },
+      {
+        "disposition": "supported",
+        "notes": "Reproduced `flux_check.csv` byte-for-byte via `run_stage2d.py flux`, and independently verified all four cases with a 64x8 composite Gauss-Legendre quadrature: unweighted integrals match n=4000 midpoint values to ~1e-7 relative, while weighted integrals vanish to machine precision (1e-22 to 1e-19).",
+        "statement": "Quadrature check: the Φ-weighted Robin flux of exterior-harmonic test fields goes to 0 as n^-2 (|W/U| ≤ 3.3e-9 at 4000 panels), while the unweighted flux stays fixed (for example −6.9047e-2 for the point pair under the origin condition)."
+      },
+      {
+        "disposition": "supported_with_caveats",
+        "notes": "Independently verified the midplane-stress perturbation algebra, power counting, absence of a logarithm (near-source difference is O(C' Q R L^-5)), and sign of delta X3^BC. Furthermore, an independent C++ harmonic Robin PDE solve on the (64,80) box confirmed N4 holds in the continuum problem: k(L=L_r) approx +0.405 > 0, giving delta X3^BC(s=1) approx -0.406 pp asymptotically (-0.291 pp with exact point-pair d_rho sigma_inf), matching the sign and order of the observed -0.382 pp gap. Caveat is minor/taxonomic: labeled CONDITIONAL_CONSTRUCTION in AUTHOR_RESULT.json vs [DER] in REPORT_STAGE2D.md:183, and (as stated) the discrete Robin stencil is not analysed.",
+        "statement": "The leading BC-specific observable term in X3 is a boundary-scale midplane-stress term of order O(L^-4) (O((R/L)^4) for the origin condition), provided the coefficient k of the scaled harmonic Robin problem is nonzero (premise N4, open)."
+      },
+      {
+        "disposition": "supported",
+        "notes": "Independently recomputed q = 3.9924 (origin L-step) and q_obs = 3.9206 (three-point order of h-extrapolated gaps -0.381951, -0.158655, -0.077111 pp). Properly framed as post hoc and not a test, with the failed pre-registered prediction (2.931) preserved on record.",
+        "statement": "The fitted origin L-order q = 3.992 and the observed gap order 3.92 are consistent with the corrected BC-specific order 4. This is post hoc and not a test. The pre-registered prediction (2.931) failed its descriptive test, and that record stands."
+      },
+      {
+        "disposition": "supported",
+        "notes": "Re-ran `fresh_controls.py` in an isolated scratch repo copy (11/11 PASS, `fresh_controls.csv` byte-identical) and tested 7 additional adversarial mutations (unconverged `single0` row -> exit 4 + NOT-CONVERGED; reordered gate rows, n_fields=42, duplicate SUMMARY, bad reference -> all exit 1 + gate not certified; missing timing.csv -> exit 3).",
+        "statement": "Fresh-run analyze now treats an unconverged cell as OPERATIONAL (exit 4) and rejects summary-only or incomplete gate files (exit 1). 11/11 fail-closed controls pass, including the reviewer's two reproducers."
+      },
+      {
+        "disposition": "supported",
+        "notes": "Independently verified by integrating Tzz_sig = -1/2 (d_rho sigma)^2 for the point pair from rho=L_r to infinity and comparing against `e7_two_body_b6d_bc2.cpp:454` (exact match to <1e-15). For C' > C and F_inf < 0, solver tail -2 pi C^2 / L_r^2 biases F_corr by +2 pi (C'^2 - C^2) / L_r^2, yielding positive delta X3^tail = X3_inf * 2 pi (C'^2 - C^2) / (L_r^2 |F_inf|), which is O(L^-2) only if N2 holds.",
+        "statement": "The tail term is X3∞·2π(C'²−C²)/(L_r²|F|), with signed tail −2πC'²/L_r², solver tail −2πC²/L_r², and force bias +2π(C'²−C²)/L_r². It is O(L^-2) only if the limiting charge mismatch is nonzero (N2, open)."
+      },
+      {
+        "disposition": "supported",
+        "notes": "Matches the UNDECIDED verdict under the frozen §7 rule and satisfies TASK.json success criterion 6 (proposes publication wording for technical report §4 and article §5 and a B6D-20 status line without editing register or draft files).",
+        "statement": "Whether |X3−1| ≤ 1.9% holds in the joint limit at R0=24 for this configuration remains open. The proposed B6C-12 publication wording is 'undecided in the joint (L,h) limit, for this constrained configuration only'."
+      }
+    ],
+    "findings": [
+      {
+        "confidence": "high",
+        "evidence": "sim/lab/b6d/stage2d/README.md:49 runs `(cd data/lab/b6d/stage2d && shasum -a 256 -c SHA256SUMS.txt)`, whereas `data/lab/b6d/stage2d/SHA256SUMS.txt` now stores repository-root-relative paths (`data/lab/b6d/stage2d/gate.csv`, etc.), so the line-49 command fails with `No such file or directory`. Line 77 under `## Revision r2` has the working command (`shasum -a 256 -c data/lab/b6d/stage2d/SHA256SUMS.txt`).",
+        "finding": "Stale manifest verification command in the r1 \"Clean-tree check\" section of `sim/lab/b6d/stage2d/README.md`.",
+        "id": "R2-M1",
+        "requested_action": "Update line 49 of `sim/lab/b6d/stage2d/README.md` (or mark the r1 block superseded by the r2 block at lines 72–77) so that all documented `shasum -a 256 -c` commands verify from the repository root.",
+        "severity": "minor",
+        "target": "sim/lab/b6d/stage2d/README.md:49"
+      },
+      {
+        "confidence": "high",
+        "evidence": "REPORT_STAGE2D.md:3 states: `In this report, \"Fn\" without a qualifier means the r1-review finding.` However, lines 5, 79, 85, 88–90, 115, 135, 152, 158, and 202–203 still use bare `F1`–`F5` to refer to r0-review findings (e.g., line 88 `Superseded (F1)` and line 115 `answers review findings F1 and F2` refer to the r0 review). In addition, line 88 (§6.1) and line 228 (§9) still state in present tense that r0 D3 omitted an O(L^-3) force response without an inline pointer noting that §6.3 superseded that O(L^-3) claim (though line 4, §6.2's r2 notice, §6.3, line 231, and §11 clearly document the supersession).",
+        "finding": "Unqualified r0-review finding IDs (`F1`–`F5`) in `REPORT_STAGE2D.md` conflict with the report's line-3 notation rule, and two r1-era sentences lack inline pointers to the r2 §6.3 supersession.",
+        "id": "R2-M2",
+        "requested_action": "Prefix the r0-review citations on lines 5, 79, 85, 88–90, 115, 135, 152, 158, and 202–203 with `r0-` (e.g. `r0-F1`), and add brief inline pointers to §6.3 on lines 88 and 228.",
+        "severity": "minor",
+        "target": "research/track-b/B6d-two-body-solver-control/REPORT_STAGE2D.md:3,85-90,115,228"
+      },
+      {
+        "confidence": "high",
+        "evidence": "REPORT_STAGE2D.md:131 cites `[NUM: committed stage-2c S125_H25 origin rows, C_tot =4.041016 at R=23 and 4.038188 at R=25; the command is in the structured result]`, but r2's `.lab/AUTHOR_RESULT.json` `commands_run` does not contain that command (carried over from r1). The ratio itself checks out from `data/lab/b6d/stage2c/ck_rows.csv` (`2*(4.0381875-4.0410157)/2 / 4.0392929 = -7.002e-4`), and it lies inside the superseded §6.2 uniform-mode paragraph.",
+        "finding": "Dangling pointer to \"the command is in the structured result\" in the superseded §6.2 paragraph of `REPORT_STAGE2D.md`.",
+        "id": "R2-M3",
+        "requested_action": "Replace \"the command is in the structured result\" on line 131 with the explicit one-line readback of `data/lab/b6d/stage2c/ck_rows.csv` or drop the stale cross-reference.",
+        "severity": "minor",
+        "target": "research/track-b/B6d-two-body-solver-control/REPORT_STAGE2D.md:131"
+      },
+      {
+        "confidence": "medium",
+        "evidence": "`.lab/AUTHOR_RESULT.json` lines 40–46 label the §6.3 O(L^-4) boundary-scale stress order count as `CONDITIONAL_CONSTRUCTION`, whereas `REPORT_STAGE2D.md:183` labels it `[DER]` (`DERIVATION` conditional on open premise N4). Separately, `sim/lab/b6d/stage2d/fresh_controls.py:116` writes directly to `data/lab/b6d/stage2d/fresh_controls.csv` rather than respecting `B6D2D_OUT` (documented in README:76).",
+        "finding": "Minor claim-label inconsistency (`CONDITIONAL_CONSTRUCTION` vs `DERIVATION`) for the §6.3 order count, and `fresh_controls.py` hard-codes its output path.",
+        "id": "R2-S1",
+        "requested_action": "Use `DERIVATION` consistently for conditional asymptotic order derivations, and optionally support `B6D2D_OUT` in `fresh_controls.py` so clean-tree checks do not touch tracked files.",
+        "severity": "suggestion",
+        "target": ".lab/AUTHOR_RESULT.json:40-46; sim/lab/b6d/stage2d/fresh_controls.py:116"
+      }
+    ],
+    "independence_note": "Independently verified the work without trusting the author's driver or summaries: (1) audited `.lab/PATCH.diff` (19 files, 167,394 bytes, text-only, 0 files outside `scope_paths`, 0 frozen/historical/register/draft files modified, pure LF terminators on all 13 data files, clean workspace with no `__pycache__` or build binaries) and re-hashed `PREREG_STAGE2C.md`, `PREREG_STAGE2D.md`, `run_stage2c.py`, and both solver C++ sources; (2) re-ran clean-tree `analyze --archive`, `derive`, `correct`, `flux`, `fresh_controls.py` (in a scratch repo copy), `shasum -a 256 -c`, `make verify`, `make replay-check`, and `make stage0-verify` (all in `$LAB_SCRATCH`); (3) re-implemented the frozen `PREREG_STAGE2C.md` §7 estimators, bisection order solver, Richardson extrapolation, uncertainty sum, and verdicts from scratch in Python and verified all ladder values, limits, U, ratios, and gap orders; (4) compiled the unmodified C++ solver into `$LAB_SCRATCH` and independently re-executed two solves (one gate solve `S125_H25__two_24__two` and one new ladder solve `S125_H16__two_24__two`), confirming 44/44 string-identical fields against `data/lab/b6d/stage2d/ck_rows.csv`; (5) ran 7 additional adversarial fail-closed controls on `run_stage2d.py analyze` beyond `fresh_controls.py`; (6) independently re-derived §6.2 tail signs and §6.3 Green's identities from `e7_two_body_b6d_bc2.cpp`, verified `flux_check.csv` with an independent 64x8 Gauss-Legendre quadrature (weighted flux <= 1e-18), and wrote a standalone C++ axisymmetric harmonic Robin PDE solver on the (64,80) box that directly verified E(0)/E_max -> 0, N4 (k(L=L_r) approx +0.405 > 0), and the negative sign and ~-0.3 to -0.4 pp magnitude of the O(L^-4) boundary-scale stress shift.",
+    "reproduced": [
+      {
+        "cmd": "shasum -a 256 -c data/lab/b6d/stage2d/SHA256SUMS.txt",
+        "matched": true,
+        "notes": "Exit 0; 16/16 OK from repository root. Also independently confirmed SHA-256 of PREREG_STAGE2C.md, PREREG_STAGE2D.md, run_stage2c.py, and both solver sources."
+      },
+      {
+        "cmd": "B6D2D_OUT=$LAB_SCRATCH/rev_clean python3 -IB sim/lab/b6d/stage2d/run_stage2d.py analyze --archive / derive / correct / flux",
+        "matched": true,
+        "notes": "All 4 commands exited 0; all 7 generated outputs (ladder.csv, extrapolation.csv, control.csv, summary.txt, derivation.csv, derivation_correction.csv, flux_check.csv) matched committed files byte-for-byte; control.csv matched data/lab/b6d/stage2c/control.csv byte-for-byte."
+      },
+      {
+        "cmd": "LAB_SCRATCH=$LAB_SCRATCH/rev_fc_scratch python3 -IB sim/lab/b6d/stage2d/fresh_controls.py (in $LAB_SCRATCH/rev_repo_copy)",
+        "matched": true,
+        "notes": "Exit 0; 11/11 controls PASS; generated fresh_controls.csv matched data/lab/b6d/stage2d/fresh_controls.csv byte-for-byte. Also ran 7 extra adversarial mutations in $LAB_SCRATCH/rev_extra_controls.py (all failed closed as expected)."
+      },
+      {
+        "cmd": "make verify (in $LAB_SCRATCH/rev_repo_copy)",
+        "matched": true,
+        "notes": "Exit 0; SUMMARY: 30 passed, 0 failed. Toolchain: Apple clang version 21.0.0, Python 3.14.8."
+      },
+      {
+        "cmd": "make replay-check (in $LAB_SCRATCH/rev_repo_copy)",
+        "matched": true,
+        "notes": "Exit 0; REPLAY REGRESSION CHECKS: 82 passed, 0 failed; BOUNDARY SELF-TEST SUMMARY: 11/11 discriminating controls passed; --self-test-fail exited 1 (81 passed, 1 failed) as required."
+      },
+      {
+        "cmd": "make stage0-verify (in $LAB_SCRATCH/rev_repo_copy)",
+        "matched": true,
+        "notes": "Exit 0; VERIFIED OK at both optimization levels; both corruption negative controls passed."
+      },
+      {
+        "cmd": "Independent scratch checks: rev_independent_check.py, rev_flux_gl.py, rev_pde_check.cpp, and direct e7bc2 reruns of S125_H25__two_24__two and S125_H16__two_24__two",
+        "matched": true,
+        "notes": "Independent §7 re-implementation matched ladder/extrapolation/verdicts (max ladder diff 4.3e-11); Gauss-Legendre confirmed weighted flux vanishes to <=1e-18; harmonic Robin PDE solve confirmed E(0)/E_max -> 0, k(L=L_r) approx +0.405 > 0, and negative O(L^-4) delta X3^BC; both direct solver reruns matched data/lab/b6d/stage2d/ck_rows.csv on 44/44 fields with 0 diffs."
+      }
+    ],
+    "summary": "Accept. Revision r2 of B6d stage 2d resolves all five r1-review findings (F1–F5), including all three major findings, without modifying any frozen pre-registration, threshold, extrapolation form, uncertainty definition U, verdict category, grid set, or imported stage-2c scoring function. The 19-file patch (167 KB, text-only, pure LF) stays strictly inside `scope_paths` and touches no frozen files, claims register, technical report, or article. All 16 manifest entries verify from the repository root, clean-tree reproduction matches all 7 regenerated outputs byte-for-byte, `fresh_controls.py` passes 11/11 fail-closed controls (plus 7 additional adversarial controls verified independently), and `make verify`, `make replay-check`, and `make stage0-verify` all exit 0 in an isolated scratch copy. The frozen-rule verdicts — X3 limit UNDECIDED under both exterior conditions (tc: +1.9194 ± 0.0303 pp; or: +1.9234 ± 0.0951 pp vs 1.9%) and BC-CONSISTENT-LIMIT (|Δ|/(U_tc+U_or) = 0.032) — and the corrected §6.3 derivation (weighted flux identity giving δE = O(L^-5), vanishing O(L^-3) central response, and O(L^-4) boundary-scale stress term under open premise N4) are independently verified both analytically and numerically (including direct solver reruns of two solves and an independent harmonic Robin PDE solve). Only three minor documentation glitches and one taxonomy/ergonomics suggestion were found; none affect any verdict, derivation, or reproducibility gate.",
+    "verdict": "accept"
+  },
+  "note": "Recorded verbatim by the lab runner from its local invocation log, under owner decision OD-003 (option A). This record is provenance only. It does not change the status of any claim; claims-register updates require a reviewed lab PR."
+}

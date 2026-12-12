@@ -1,0 +1,6 @@
+b49cf5de7a39b410f0b096d2fe2a97a949732d00913cd36b259e8dadbb34d1b0  results.csv
+485e475add1c174ca022a4128135793dfe2e1313e28192c0f6cf3d7ad2e98592  summary.txt
+# uncommitted scratch exports ($LAB_SCRATCH/b4k_step5/run/), regenerate with: sh sim/lab/b4k/run_step5.sh
+202aab184726aeec4f7893e71448beb2d4ad29705b4f74da585c1ace58d38a9b  k0_export_w0474_h02_r40.txt
+4c1aecd396feed36dc2a6b65eac291e9d44d8733062b7c3236262096b624c1e2  k0_export_w0474_h02_r60.txt
+9ae057d4505098bf40941df9d8efe68bfae7c513b1634b9595632a5ed2dca354  k0_export_w0474_h02_r80.txt

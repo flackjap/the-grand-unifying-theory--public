@@ -1,0 +1,216 @@
+{
+  "schema": "gutlab-review-record/1",
+  "task_id": "t1212-275287",
+  "task_title": "C2 r1 (size-bounded, literature only): content-level verification of the references that carry the drafts' reviewed claims, and verified candidate references for the article's 'ref needed' textbook st",
+  "track": "C",
+  "task_author_provider": "claude",
+  "reviewer_provider": "claude",
+  "reviewer_model": "claude-opus-5-5",
+  "reviewer_session": "86188cdd-49d4-436a-b1b5-f8f4d57b61cf",
+  "invocation_id": 257,
+  "reviewed_at": "2026-12-12T13:05:47+01:00",
+  "independence": "same-provider",
+  "revision": 0,
+  "reviewed_patch_sha256": "2a121c39aaec605b23f5c7a71a32f1b6794daaf0de27798802b57524ec4be9ff",
+  "integrated_revision": true,
+  "commit_sha": "bab5ab2523fdbcb7056592fcb9c8cd07a8e7f0ad",
+  "pr": "https://github.com/flackjap/the-grand-unifying-theory/pull/81",
+  "verdict": "accept",
+  "review": {
+    "verdict": "accept",
+    "summary": "I independently re-downloaded all nine arXiv e-print sources. Their SHA-256 hashes match RETRIEVAL_LOG.md exactly. I then read every passage that carries a verdict. The six register-carrying verdicts are accurate and are not softened.\n- **Giulini 2018 (§1.5, Thm 1, Eqs. (17)–(20)):** quoted correctly. The numbering is confirmed by the class file's global arabic counter.\n- **Fall-off check:** re-derived. T^{ij} = C²(x̂ix̂j − δij/2)/r⁴, so ε = 1.\n- **Levin–Rubakov Eqs. (4)–(10):** re-derived, including R = √(Q/2), E = 2√2π√Q, the B2 conversion and 4πC = E. The \"exact in the large-Q limit\" WKB paragraph is quoted correctly.\n- **LPS map:** re-derived from LPS Eq. (1) by redoing the Euler–Lagrange step, giving E_LPS = 2E_B2, Q_LPS = 2Q_B2 and the same C. The √2 discrepancy is confirmed, including by a virial-identity control.\n- **Deser:** the quotations and premises are correct.\n- **BJK:** I re-derived J, L, the companion matrix and D = (I − GK⁻¹G)|ker K. Its form value on Φ equals S, so the author's form-versus-matrix qualification is correct.\n- **Lin–Zeng:** (H1)–(H3), Remarks 2.2–2.3, Theorem 2.3 and (2.13) are confirmed. I checked the numbering by hand and re-derived the finite-dimensional route.\n- **Bibliography:** the arXiv abstract pages confirm the bibliographic claims (no journal-ref for BJK; Lin–Zeng 'To appear in Memoirs AMS'; the Nugaev–Shkerin DOI field; Levin–Rubakov author order).\n\nScope and governance are respected. All 8 changed files are in scope_paths. Only column 4 (Verified) of four existing REFERENCES.md rows changed, and nothing frozen was touched. make verify reports 30 passed, 0 failed, and the register checker exits 0.\n\nThere are three minor categorization or quotation-scope problems in the article-candidate section (A5, A8, and the Nugaev–Shkerin inapplicability statement). All are disclosed in the text and fixable by relabelling. None affects a register-carrying verdict.",
+    "findings": [
+      {
+        "id": "R-1",
+        "severity": "minor",
+        "target": "REPORT.md §7 row A5; AUTHOR_RESULT tally (6 SUPPORTS-WITH-QUALIFICATION)",
+        "finding": "Under the author's own PREREG §3 rules, A5 ('several escape routes') should not be labelled SUPPORTS-WITH-QUALIFICATION. The retrieved Nugaev–Shkerin text names only one Derrick evasion (time dependence). Under PREREG §3, a candidate whose text does not contain the cited statement is DOES-NOT-SUPPORT, or NO-SUITABLE-SOURCE-FOUND for Q-B. The tally therefore overstates support, even though the negative-results list discloses that the support is partial.",
+        "evidence": "In Review.tex line 103, the only Derrick-evasion statement is 'the configuration (6) is not static, hence the scaling argument by Derrick ... is evaded'. Line 46 names topological solitons but does not present them as Derrick evasions. PREREG.md §3 defines DOES-NOT-SUPPORT as 'the retrieved text does not contain the cited statement'.",
+        "confidence": "high",
+        "requested_action": "Relabel A5 as NO-SUITABLE-SOURCE-FOUND (or DOES-NOT-SUPPORT for this candidate) and adjust the tally to 5/5/2. PROPOSED_REFERENCE_CHANGES §4 already says to keep the placeholder."
+      },
+      {
+        "id": "R-2",
+        "severity": "minor",
+        "target": "REPORT.md §7 A9 and C2-14; AUTHOR_RESULT claim on Nugaev–Shkerin; PROPOSED_REFERENCE_CHANGES §2 row B2-17",
+        "finding": "The statement that Nugaev–Shkerin call ∂Q/∂ω<0 'inapplicable to Q-balls with additional massless fields generating long-range forces' is broader than the source. The source says the *statistical argument* breaks down when the theory is supplemented with massless long-range fields. It states inapplicability of the condition only for the gauged spin-1 example (citing Panin–Smolyakov) and for Q-tubes. This matters because M-FLS has a massless scalar σ, and a reader could take the broadened wording as literature evidence about M-FLS. The author does disclaim relevance to M-FLS.",
+        "evidence": "Review.tex lines 258: 'This is also the case when the theory (GenLagr) is supplemented with massless fields generating long-ranged forces. For example, adding the gauge spin-1 field gives rise to so-called gauged Q-balls, to which the condition (stab_Q) is also inapplicable [Panin:2016ooo]'. Here 'This is also the case' refers to the statistical argument breaking down.",
+        "confidence": "high",
+        "requested_action": "Reword C2-14, the A9 qualification and the B2-17 proposal: 'the source states that the statistical justification breaks down when massless long-range fields are added, and that the condition is inapplicable to gauged Q-balls (and does not work for Q-tubes)'."
+      },
+      {
+        "id": "R-3",
+        "severity": "minor",
+        "target": "REPORT.md §7 row A8 (Laue, verdict SUPPORTS)",
+        "finding": "Per PREREG §3, A8 should be SUPPORTS-WITH-QUALIFICATION, not SUPPORTS. The article's plain-language paraphrase omits the hypothesis that T is symmetric, which Giulini's Theorem 1 requires. The SUPPORTS definition requires every needed source hypothesis to be met by the cited use, and the paraphrase as written claims more generality than the theorem. The author does note the missing hypothesis in the qualification column.",
+        "evidence": "LauesTheorem_arXiv.tex line 955: 'Let T be a symmetric second-rank contravariant tensor'. Article line 39 does not mention symmetry.",
+        "confidence": "medium",
+        "requested_action": "Relabel A8 as SUPPORTS-WITH-QUALIFICATION (qualification: add 'symmetric')."
+      },
+      {
+        "id": "R-4",
+        "severity": "suggestion",
+        "target": "PREREG.sha256.txt / RETRIEVAL_LOG.md",
+        "finding": "I cannot independently verify that PREREG.md was hashed before retrieval: the workspace is not a git repository and the hash file records only a self-reported timestamp. The hash does match the current content of PREREG.md.",
+        "evidence": "shasum -a 256 PREREG.md = 51198cd3…b6c, which matches PREREG.sha256.txt. There is no commit history.",
+        "confidence": "high",
+        "requested_action": "At integration, commit PREREG.md separately before the other artifacts, or record the timestamp in the PR, if the owner wants verifiable ordering."
+      },
+      {
+        "id": "R-5",
+        "severity": "suggestion",
+        "target": "REPORT.md §7 A1, A11",
+        "finding": "Only 13 of the 16 permitted source attempts were used, but A1 (sound) was left as NO-SUITABLE-SOURCE-FOUND after a single blocked attempt, and A11 (spin 0) relies on an incidental Deser footnote. A retrievable arXiv lecture-notes source could probably close one or both.",
+        "evidence": "RETRIEVAL_LOG.md: 'Distinct sources attempted: 13 (stopping rule: at most 16)'.",
+        "confidence": "medium",
+        "requested_action": "Optionally use the remaining slots in a follow-up. This is not required for acceptance."
+      }
+    ],
+    "reproduced": [
+      {
+        "cmd": "curl -sS -L https://arxiv.org/e-print/{1808.09320,1010.0030,gr-qc/0411023,1207.3764,1703.04016v4,1805.11929,1905.05146,gr-qc/0501041,hep-th/9803075} into data/lab/scratch/rev/src; shasum -a 256 *.src",
+        "matched": true,
+        "notes": "All HTTP 200. All nine SHA-256 hashes identical to RETRIEVAL_LOG.md."
+      },
+      {
+        "cmd": "shasum -a 256 research/track-c/C2-reference-verification/PREREG.md",
+        "matched": true,
+        "notes": "51198cd36c9d…b6c, which matches PREREG.sha256.txt."
+      },
+      {
+        "cmd": "python3 -I research/track-c/C2-reference-verification/eqnum.py <Giulini tex> 1060; inspection of ws-ijgmmp.cls lines 594-596",
+        "matched": true,
+        "notes": "Global arabic numbering: VanishingIntegrals=17, LaueThmProof=18, Gauss-1=19, Gauss-2=20, LauesThmClassic1=22. The Introduction is \\section*, so 'The traditional picture' is §1 and the subsection is §1.5. It is the first theorem, so Theorem 1."
+      },
+      {
+        "cmd": "python3 -I eqnum.py <Lin-Zeng v4 main.tex> 1265, plus manual listing of §2 environments",
+        "matched": true,
+        "notes": "counting-formula is global #17, minus 4 equations in §1, giving (2.13). The corollary displays are unnumbered. Theorems in §2 are T:decomposition, theorem-dichotomy and theorem-counting (2.3). Remarks: R:assumptions = 2.2, R:H3 = 2.3."
+      },
+      {
+        "cmd": "Manual read of BJK §3 (lines 1064–1442) and of the counter definitions",
+        "matched": true,
+        "notes": "thm:index is the first theorem-class environment in §3, with the theorem counter per section, so Theorem 3.1. L = diag(A, C^{-1}) and J = [[0,I],[-I,-B]] are printed explicitly. Hypotheses (i)–(ii) and the index formula match REPORT §5.2."
+      },
+      {
+        "cmd": "Hand re-derivation: LPS EL equations from Eq. (1); map μ=0, m=1, X=σ, Y=√2 f; E and Q ratios; LR minimization in B2 and LPS units",
+        "matched": true,
+        "notes": "(8a) maps to ∇²σ=2f²σ and (8b) to √2(∇²f+ω²f−σ²f)=0. E_LPS=2E_B2 and Q_LPS=2Q_B2. LR: R=√(Q/2), E=2√2π√Q, Qω²=2π², Eω=4π², (E/Q)/ω=2. In LPS units R=√Q_LPS/2. Control: the virial identity E_LPS=8πC holds with C=√Q_LPS/2 and fails with the printed C=√(Q_LPS/2), which confirms the √2 discrepancy."
+      },
+      {
+        "cmd": "Hand re-derivation: Giulini fall-off for the M-FLS tensor with a C/r tail; trace + Laue gives E=4πC",
+        "matched": true,
+        "notes": "T^{ij}=C²(x̂ix̂j−δij/2)/r⁴+O(r⁻⁵), so ε=1, and the boundary flux is O(R⁻¹). ∫T^μ_μ=−E (using Laue) and =−4πCσ∞ (by Gauss)."
+      },
+      {
+        "cmd": "Hand re-derivation: BJK D-form and Lin–Zeng E_0 for Theorem T",
+        "matched": true,
+        "notes": "⟨(I−GK⁻¹G)Φ,Φ⟩=‖Φ‖²+⟨GX₁,Φ⟩=S. E_0=span{(Φ,0),(X₁,Φ)}, and the chain stops iff S≠0. ⟨L(X₁,Φ),(X₁,Φ)⟩=S. J^T=−J. In finite dimension the L-form is nondegenerate on E_{iμ} for μ≠0 (pairing argument)."
+      },
+      {
+        "cmd": "curl https://arxiv.org/abs/{1207.3764,1703.04016,1905.05146,1010.0030}",
+        "matched": true,
+        "notes": "BJK: v1 only, no jref or DOI. LZ: v4, 'To appear in Memoirs AMS', no jref. NS: DOI 10.1134/S1063776120020077, jref = INR-TH-2019-008. LR: arXiv author order Rubakov, Levin; jref Mod.Phys.Lett.A26:409-413,2011."
+      },
+      {
+        "cmd": "grep checks of quoted passages in Deser main.tex, Review.tex, njp.tex, 98-20rev.tex",
+        "matched": true,
+        "notes": "All quoted phrases are present. Deser: the abstract, the locality footnote, the %1/%9–%12 markers, 'simple part', and the 'scalar gravitation' spin-zero footnote. FH: 'two polarization components' in §2.1 (TT gauge). Wilczek: 'primary reality' in Survey. NS equation numbers (3), (6), (7), (24) match eqnum."
+      },
+      {
+        "cmd": "python3 -I data/lab/scratch/rev/cols.py .lab/PATCH.diff (column-wise diff of the REFERENCES.md rows)",
+        "matched": true,
+        "notes": "In each of the 4 changed rows, only column index 4 (Verified) differs."
+      },
+      {
+        "cmd": "make verify",
+        "matched": true,
+        "notes": "SUMMARY: 30 passed, 0 failed (exit 0)."
+      },
+      {
+        "cmd": "python3 sim/lab/d1_register/check_register.py",
+        "matched": true,
+        "notes": "Exit 0; reference_keys=4. The unrelated B6d-s2b 'NOT VALID' provenance line concerns data files this patch does not touch, so it predates the patch."
+      }
+    ],
+    "claim_dispositions": [
+      {
+        "statement": "Giulini 2018 §1.5 Theorem 1: symmetric, stationary T on Minkowski space; the integrals ∫T^{μm} vanish under conservation plus boundary vanishing or 1/r^{3+ε} fall-off; Eqs. (17)–(20)",
+        "disposition": "supported",
+        "notes": "Read in the TeX (lines 829–983). Numbering confirmed via the class file."
+      },
+      {
+        "statement": "The M-FLS canonical tensor with a C/r tail meets Giulini's fall-off with ε=1",
+        "disposition": "supported",
+        "notes": "Re-derived. The ∇σ=O(r⁻²) premise is labelled a project premise and is derivable from harmonicity outside the core."
+      },
+      {
+        "statement": "Levin–Rubakov Eqs. (7)–(10): R=C=√(Q/2), E=2√2π√Q as a large-Q trial estimate, called exact by WKB; no charge formula printed",
+        "disposition": "supported",
+        "notes": "Read in the source. The numbering by count agrees."
+      },
+      {
+        "statement": "In B2 units, LR gives C/√Q→1/√2, Qω²→2π², Eω→4π², (E/Q)/ω→2, 4πC=E",
+        "disposition": "supported_with_caveats",
+        "notes": "Arithmetic re-derived. It depends on the project premise that LR's 'Q quanta' equals the canonical 2ω∫f², which the author correctly labels."
+      },
+      {
+        "statement": "LPS map X=σ, Y=√2 f, μ=0, m=1 reproduces the B1/B2 equations, with E and Q doubled and the same C",
+        "disposition": "supported",
+        "notes": "Re-derived from LPS Eq. (1) by redoing the Euler–Lagrange step, plus Eqs. (6)–(8) and (10)."
+      },
+      {
+        "statement": "LPS's printed C=√(Q/2) differs by √2 from LR in LPS normalization",
+        "disposition": "supported",
+        "notes": "Re-derived. A virial-identity control confirms it."
+      },
+      {
+        "statement": "Deser 1970 derives the Einstein nonlinearities from consistent self-coupling under locality and first-order form; a derivation, not a uniqueness theorem",
+        "disposition": "supported",
+        "notes": "Abstract, the footnote and Eqs. (1) and (9)–(12) were read."
+      },
+      {
+        "statement": "BJK thm:index with A=K, B=G, C=I yields Theorem T; D=S as a form value and S/‖Φ‖² in an orthonormal basis",
+        "disposition": "supported",
+        "notes": "Re-derived. The Theorem 3.1 number is a valid inference; the journal version is unidentified."
+      },
+      {
+        "statement": "Lin–Zeng v4 (H1)–(H3), Remarks 2.2–2.3, Theorem 2.3 and (2.13) are quoted correctly by B4K",
+        "disposition": "supported",
+        "notes": "Checked against the source and against the REPORT_STEP4 quotes."
+      },
+      {
+        "statement": "The continuum holding of (H1)–(H3) for M-FLS is an open question not re-derived here",
+        "disposition": "supported",
+        "notes": "Correctly scoped as OQ."
+      },
+      {
+        "statement": "The BJK arXiv record carries no journal reference or DOI",
+        "disposition": "supported",
+        "notes": "Abstract page re-fetched."
+      },
+      {
+        "statement": "Article candidates: 5 SUPPORTS, 6 SUPPORTS-WITH-QUALIFICATION, 1 NO-SUITABLE-SOURCE-FOUND",
+        "disposition": "supported_with_caveats",
+        "notes": "The quotations are accurate. A5 should be NO-SUITABLE-SOURCE-FOUND/DOES-NOT-SUPPORT (R-1) and A8 should be SUPPORTS-WITH-QUALIFICATION (R-3)."
+      },
+      {
+        "statement": "Nugaev–Shkerin state that ∂Q/∂ω<0 is inapplicable to Q-balls with additional massless long-range fields (gauged Q-balls)",
+        "disposition": "supported_with_caveats",
+        "notes": "The source states inapplicability for the gauged example and Q-tubes. For massless long-range fields generally, it says only that the statistical argument breaks down (R-2)."
+      },
+      {
+        "statement": "Derrick 1964, Coleman 1985 and Vakhitov–Kolokolov 1973 NOT-RETRIEVED; the Feynman chapter refused",
+        "disposition": "not_checked",
+        "notes": "These are retrieval outcomes, correctly reported as failures and not as findings. I did not retry them."
+      },
+      {
+        "statement": "make verify: 30 passed, 0 failed; register checker exit 0",
+        "disposition": "supported",
+        "notes": "Re-run by me."
+      }
+    ],
+    "independence_note": "I wrote none of the work under review. I re-downloaded all nine arXiv e-prints into data/lab/scratch/rev with my own curl loop, not the author's locate.sh, and confirmed all SHA-256 hashes. I read the cited passages directly in the TeX: Giulini §1.5 and Theorem 1; Levin–Rubakov in full; LPS §II; Deser's Metric Field section, footnotes and spin-zero footnote; BJK §§1–3 including thm:index and its remarks; Lin–Zeng §2.1 and §2.4; the Nugaev–Shkerin Setup and Stability sections; Flanagan–Hughes §2.1; Wilczek's Survey. I checked equation and theorem numbering independently from the counter definitions in the class files and preambles, by manual environment listing for Lin–Zeng, and with the author's eqnum.py as a cross-check. I re-fetched four arXiv abstract pages for the bibliographic claims. By hand I re-derived the LPS→B1/B2 map, the LR large-charge minimization in both normalizations (with a virial-identity control that discriminates the √2 discrepancy), the Giulini fall-off check and the trace+Laue identity, the BJK constraint form D vs S, and the Lin–Zeng E_0/k_0 computation for Theorem T. I compared B4K's Lin–Zeng quotations against the source. I verified by column-wise diff that only the Verified column of REFERENCES.md changed, and I re-ran make verify and check_register.py. I did not retry the four failed retrievals, and I did not re-audit B4K's continuum (H1)–(H3) derivation, which is out of this task's scope."
+  },
+  "note": "Recorded verbatim by the lab runner from its local invocation log, under owner decision OD-003 (option A). This record is provenance only. It does not change the status of any claim; claims-register updates require a reviewed lab PR."
+}

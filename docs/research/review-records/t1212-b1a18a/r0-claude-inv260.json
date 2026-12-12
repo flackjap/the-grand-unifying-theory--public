@@ -1,0 +1,181 @@
+{
+  "schema": "gutlab-review-record/1",
+  "task_id": "t1212-b1a18a",
+  "task_title": "B4k step 3c (size-bounded, pre-registered): exact brackets of the T0-forced positive real eigenvalue at (0.90,0.1,60) and (0.30,0.1,60), N=599",
+  "track": "B",
+  "task_author_provider": "claude",
+  "reviewer_provider": "claude",
+  "reviewer_model": "claude-opus-5-5",
+  "reviewer_session": "ab6c498c-644f-4a3c-91e9-7349de1976bf",
+  "invocation_id": 260,
+  "reviewed_at": "2026-12-12T13:35:28+01:00",
+  "independence": "same-provider",
+  "revision": 0,
+  "reviewed_patch_sha256": "5920ff5941f7c160e0ee456c310b30b4c6c70acd0e9beb355047e8bc6fb5e1f7",
+  "integrated_revision": true,
+  "commit_sha": "614a7c3e95932de6381c867b8d55a86b63fd893e",
+  "pr": "https://github.com/flackjap/the-grand-unifying-theory/pull/82",
+  "verdict": "accept",
+  "review": {
+    "verdict": "accept",
+    "summary": "I reproduced the B4k step 3c result independently and by re-running the author's pipeline. The prep step re-ran: PREREG_STEP3C SHA256 99ec6860…028d1 UNCHANGED, bracket_jobs reproduces the P2 hex end points, the pencil self-test PASSES, and the matrix gate is MATCH for #A (1b14b1d4…) and #B (cf2ca27f…). The unchanged exact peval re-ran with n_neg 600/599 and sign det Q −1/+1 at both settings; checks.csv is byte-identical to the committed file, and bracket.csv and summary.txt differ only in wall-clock seconds. I also wrote my own check that does not use the Lemma B1 J-trick: it parses the export itself and computes sign det Q directly on the nonsymmetric Q(λ) by banded LU with partial pivoting in 30-, 60- and 120-digit decimal arithmetic. It gives −1 at λ=0 and at lo, and +1 at hi and at both dgeev moduli, at every precision. A log scan over [1e-14, 100] finds exactly one sign change, and bisection gives λ* ≈ 3.5729012e-8 (#A) and 5.3773823e-8 (#B), well inside the certified brackets. As a discriminating control, at about float64 precision (16 digits) my tool returns the wrong sign at #A hi. This is consistent with double-precision dgeev being unable to resolve this cluster.\n\nThe P4 one-sided derivation is correct: det(λI−A)=det Q(λ) by Schur complement, det Q(0)=det K<0, Q is monic of degree 6N, and T0 gives k_r=1 counted with algebraic multiplicity, so λ* is simple. The derivation agrees with the existing Lemma B3. All ratio and percentage figures check out (dgeev/λ* in [1.2875, 1.3141] and [2.4310, 2.4810]; brackets −1.030/+1.007 % and −1.010/+1.020 % of pred). The rule (a) FAIL is still counted. Nothing was re-adjudicated. All 9 changed files are new and inside scope_paths. No frozen file, threshold or tool was modified. make verify on a scratch copy gives 30 passed, 0 failed.\n\nThe remaining issues are minor: two claim-category mislabels, wording that treats the dgeev cluster pair as the same eigenvalue as λ* without stating why, and scratch-file hashes that cannot be reproduced because the files record wall times. The pre-registration timing cannot be verified from the snapshot. Under the task's own rules this is a same-provider review, so the results cannot be registered above REVIEWED-SAME-PROVIDER.",
+    "findings": [
+      {
+        "id": "F1",
+        "severity": "minor",
+        "target": ".lab/AUTHOR_RESULT.json claim 9 (N3 sentence); REPORT_STEP3C.md §2 third bullet",
+        "finding": "Two claim categories are wrong. The N3 scope sentence is labelled MODEL_ASSUMPTION, but it is a scope statement, not a model assumption. In §2, the inherited exact facts n(K0fl)=1, nonsingularity, pred_mag and the dgeev values are labelled '[MODEL_ASSUMPTION, inherited from frozen step 3b]'. They are premises carried over from earlier NUMERICAL_OBSERVATIONs (step-3b exact certification, frozen dgeev output) through the bit-identical gate. They are not modelling choices.",
+        "evidence": "AUTHOR_RESULT claim 'N3: these results concern…' has kind MODEL_ASSUMPTION; REPORT_STEP3C.md line 'MODEL_ASSUMPTION, inherited from frozen step 3b'.",
+        "confidence": "high",
+        "requested_action": "Relabel §2's inherited values as inherited NUMERICAL_OBSERVATION premises (step-3b, same bits by gate). Present the N3 sentence as a scope statement rather than a MODEL_ASSUMPTION claim."
+      },
+      {
+        "id": "F2",
+        "severity": "minor",
+        "target": "REPORT_STEP3C.md §0, §4, §5 ('dgeev split-type and modulus error', 'dgeev overestimate of the eigenvalue by 2.43–2.48')",
+        "finding": "The exact computation proves two things. First, the exact A has exactly one positive real eigenvalue, inside the bracket. Second, det Q has no zero at the dgeev modulus: sign is +1 there, and my scan finds no other sign change. Calling the dgeev value an 'overestimate' of λ* or a 'modulus error' also identifies dgeev's ± cluster pair with the exact ±λ* pair. That identification rests on an unstated cluster-count argument: K0fl has one tiny eigenvalue, so exactly two eigenvalues lie near 0, and dgeev's third_abs is about 4e-2. The argument is plausible but is not certified in this step.",
+        "evidence": "step3b results.csv: dgeev_A_third_abs 4.297826e-02 (#A), 5.225773e-02 (#B); the REPORT contains no argument that the near-zero cluster has exactly two eigenvalues.",
+        "confidence": "medium",
+        "requested_action": "Either state the cluster-count premise explicitly as a premise or HYPOTHESIS, or phrase the conclusion as: 'the exact matrix's unique positive real eigenvalue is in [lo,hi]; dgeev reports no positive real eigenvalue (#A) or one at 1.32e-7 where det Q≠0 (#B)'."
+      },
+      {
+        "id": "F3",
+        "severity": "minor",
+        "target": "data/lab/b4k/step3c/SHA256SUMS.txt (scratch-file section)",
+        "finding": "The scratch hashes of gate.json, peval_*.json and eval_*.json cannot be reproduced, because these files contain wall-clock seconds. My re-run gave different hashes for all nine of them, while the export hashes matched. The header line 'regenerate with: sh sim/lab/b4k/run_step3c.sh prep|A|B' implies they reproduce.",
+        "evidence": "Reviewer re-run: e.g. peval_w900_r60_h01_lo.json 99d6b955… vs committed efcea9dd…; k0_export hashes identical.",
+        "confidence": "high",
+        "requested_action": "Add a note that only the k0_export hashes are expected to reproduce and that the JSON hashes record this run (their wall times). This mirrors step-3b deviation D1."
+      },
+      {
+        "id": "F4",
+        "severity": "suggestion",
+        "target": "REPORT_STEP3C.md §2.1 / §5",
+        "finding": "Existence of an eigenvalue in (lo,hi) does not need T0. The sign change together with det(λI−A)=det Q(λ) and the intermediate value theorem already gives an odd number of real eigenvalues there. T0 is needed only for uniqueness and for the one-sided reading. Stating this separation would make the B4K-19 attribution (dgeev reports no positive real eigenvalue although one exists) independent of T0.",
+        "evidence": "Derivation check, P4 steps (i)–(iv).",
+        "confidence": "high",
+        "requested_action": "Optionally add one sentence separating the T0-free existence statement from the T0-dependent uniqueness statement."
+      },
+      {
+        "id": "F5",
+        "severity": "suggestion",
+        "target": "REPORT_STEP3C.md §0 third bullet",
+        "finding": "The report says the first-order prediction is 'accurate to the bracket resolution' (±1 %). My high-precision but not exact bisection locates λ* within about 1e-7 relative of pred at both settings. A follow-up could tighten this claim with exact brackets at a smaller pre-registered factor.",
+        "evidence": "python3 -I data/lab/scratch/rev_tools/bisect.py … 50 → λ* in [3.5729011668e-08, 3.5729011669e-08] (pred 3.572901e-08); [5.3773823155e-08, 5.3773823156e-08] (pred 5.377382e-08).",
+        "confidence": "medium",
+        "requested_action": "None required. A future pre-registered step could test the prediction at a tighter factor."
+      }
+    ],
+    "reproduced": [
+      {
+        "cmd": "shasum -a 256 research/track-b/B4k-krein-index/PREREG_STEP3C.md",
+        "matched": true,
+        "notes": "99ec68601cd9595eb039d336dc2fd8084ad3a02f9c02eb331897a6ad24c028d1, equal to the recorded value."
+      },
+      {
+        "cmd": "B4K3C_OUT=data/lab/scratch/rev/out B4K3C_SCRATCH=data/lab/scratch/rev/scr sh sim/lab/b4k/run_step3c.sh prep",
+        "matched": true,
+        "notes": "PREREG UNCHANGED; end points OK for #A and #B; pencil self-test PASS (4/4, 30/30, 30/30); matrix gate #A MATCH 1b14b1d4…, #B MATCH cf2ca27f…."
+      },
+      {
+        "cmd": "(same env) sh sim/lab/b4k/run_step3c.sh A",
+        "matched": true,
+        "notes": "lo n_neg=600 sign −1 (323.2 s), hi n_neg=599 sign +1 (316.1 s); no kill."
+      },
+      {
+        "cmd": "(same env) sh sim/lab/b4k/run_step3c.sh B",
+        "matched": true,
+        "notes": "lo n_neg=600 sign −1 (410.4 s), hi n_neg=599 sign +1 (415.3 s); no kill."
+      },
+      {
+        "cmd": "(same env) sh sim/lab/b4k/run_step3c.sh finish; diff against data/lab/b4k/step3c/",
+        "matched": true,
+        "notes": "checks.csv byte-identical. bracket.csv and summary.txt differ only in the seconds fields. Outcomes CERTIFIED/OUTSIDE at both settings. Scratch JSON hashes differ because of wall times (F3); export hashes identical."
+      },
+      {
+        "cmd": "python3 -I data/lab/scratch/rev_tools/indep_detq.py <export> {30,60,120} 0 lo hi <dgeev_mag> (both settings)",
+        "matched": true,
+        "notes": "Independent route: own parser and direct banded LU with partial pivoting on the nonsymmetric Q, with no J-trick and no Sylvester rule. Sign −1 at 0 and lo, +1 at hi and at the dgeev modulus, at every precision; ln|det| stable to about 1e-12."
+      },
+      {
+        "cmd": "python3 -I data/lab/scratch/rev_tools/indep_detq.py <#A export> {16,12,8} lo hi",
+        "matched": true,
+        "notes": "Discriminating control: at 16 digits or fewer the sign at hi is wrong (−1). This shows that the check is sensitive and that double precision cannot resolve the cluster."
+      },
+      {
+        "cmd": "python3 -I data/lab/scratch/rev_tools/bisect.py … 50 (both settings)",
+        "matched": true,
+        "notes": "λ*≈3.5729011668e-08 (#A) and 5.3773823155e-08 (#B), inside the brackets. A log scan over 1e-14..100 finds exactly one sign change. High-precision float, not exact."
+      },
+      {
+        "cmd": "python3 -I -c '<ratio and percentage arithmetic>'",
+        "matched": true,
+        "notes": "Ratios 1.28754/1.31403 and 2.43107/2.48092; offsets −1.030/+1.007 % and −1.010/+1.020 %; all match the report."
+      },
+      {
+        "cmd": "rsync -a --exclude data/lab/scratch --exclude .lab ./ data/lab/scratch/rev_verify/ && cd data/lab/scratch/rev_verify && make verify",
+        "matched": true,
+        "notes": "SUMMARY: 30 passed, 0 failed."
+      }
+    ],
+    "claim_dispositions": [
+      {
+        "statement": "At (0.90,0.1,60), exact sign det Q is −1 at 0x1.2fcp-25 (n_neg 600) and +1 at 0x1.36p-25 (n_neg 599).",
+        "disposition": "supported",
+        "notes": "Re-ran the exact peval (identical n_neg and signs) and confirmed with an independent high-precision LU on Q."
+      },
+      {
+        "statement": "At (0.30,0.1,60), exact sign det Q is −1 at 0x1.c94p-25 and +1 at 0x1.d2ap-25.",
+        "disposition": "supported",
+        "notes": "Re-ran the exact peval (n_neg 600/599) and confirmed independently."
+      },
+      {
+        "statement": "Gates: PREREG unchanged, self-test PASS, end points reproduced, both matrix gates MATCH.",
+        "disposition": "supported",
+        "notes": "Reproduced by run_step3c.sh prep. That the PREREG was hashed before any computation cannot be verified from the snapshot (no git history, uniform mtimes); the content is consistent with the run."
+      },
+      {
+        "statement": "By T0 and Lemma B1 there is a unique positive real eigenvalue in each stated bracket.",
+        "disposition": "supported",
+        "notes": "Derivation checked. Existence follows from the sign change alone, and uniqueness from T0 with k_r=1 counted with algebraic multiplicity (F4)."
+      },
+      {
+        "statement": "One-sided reading derivation (uniqueness suffices; simplicity also holds).",
+        "disposition": "supported",
+        "notes": "Correct. Schur complement identity, monic degree 6N, sign det K=−1, IVT. Agrees with Lemma B3. Not exercised."
+      },
+      {
+        "statement": "The frozen dgeev moduli lie OUTSIDE the certified locations, with ratio bounds [1.2875, 1.3141] and [2.4310, 2.4810].",
+        "disposition": "supported",
+        "notes": "Arithmetic re-checked. Independently, det Q has sign +1 at both dgeev moduli, so neither is a root."
+      },
+      {
+        "statement": "The step-3b rule (a) FAIL at 0.90 is attributable to a dgeev split-type and modulus error and stays counted.",
+        "disposition": "supported_with_caveats",
+        "notes": "Split-type error: supported (an exact positive real eigenvalue exists; dgeev reports none). 'Modulus error' presumes that dgeev's cluster pair corresponds to ±λ*, a premise not stated (F2). The FAIL is still counted."
+      },
+      {
+        "statement": "The archived B4S-03 magnitude 1.32e-7 is a dgeev overestimate by a factor of 2.43–2.48 of the unique positive real eigenvalue on that matrix.",
+        "disposition": "supported_with_caveats",
+        "notes": "The exact λ* is in [5.32, 5.43]e-8 and 1.32e-7 is not a root. 'Overestimate of the eigenvalue' needs the cluster-correspondence premise stated (F2). The step-3b HYPOTHESIS is now confirmed on this matrix."
+      },
+      {
+        "statement": "N3 scope sentence.",
+        "disposition": "supported_with_caveats",
+        "notes": "The content is correctly scoped, but it is mislabelled MODEL_ASSUMPTION (F1)."
+      },
+      {
+        "statement": "make verify: 30 passed, 0 failed.",
+        "disposition": "supported",
+        "notes": "Reproduced in a scratch copy."
+      },
+      {
+        "statement": "Why dgeev misplaces the cluster is open.",
+        "disposition": "supported",
+        "notes": "Correctly an OPEN_QUESTION. My low-precision control is consistent with insufficient double precision but does not explain the mechanism."
+      }
+    ],
+    "independence_note": "I re-derived the P4 one-sided reading myself: the Schur complement identity det(λI−A)=det Q(λ), the leading term, the sign of det K, and k_r=1 from T0 with algebraic multiplicity. I also checked it against Lemma B3 and the T0 text in REPORT.md. I re-ran the author's prep, A, B and finish steps into my own scratch directories and diffed the outputs against the committed files. Separately, I wrote an independent sign-of-det-Q checker in data/lab/scratch/rev_tools/: my own parser, direct banded LU with partial pivoting on the nonsymmetric Q in decimal arithmetic at 30, 60 and 120 digits, with no J-trick and no Sylvester rule. I added a low-precision discriminating control, a bisection and a log-grid sign scan. I re-checked all ratio and percentage arithmetic and ran make verify in a scratch copy. I did not run make replay-check or make stage0-verify (the patch adds only new files; the author also did not run them). I did not re-run dgeev. I could not verify that the pre-registration was hashed before computation, because the snapshot has no git history and uniform file timestamps. This is a same-provider (Claude) review and, under the task's rules, is not eligible above REVIEWED-SAME-PROVIDER."
+  },
+  "note": "Recorded verbatim by the lab runner from its local invocation log, under owner decision OD-003 (option A). This record is provenance only. It does not change the status of any claim; claims-register updates require a reviewed lab PR."
+}

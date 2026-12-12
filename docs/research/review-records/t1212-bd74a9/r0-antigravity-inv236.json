@@ -1,0 +1,156 @@
+{
+  "schema": "gutlab-review-record/1",
+  "task_id": "t1212-bd74a9",
+  "task_title": "B6d stage 2c (size-bounded): does the B6C-12 D1/F_corr bound hold in the joint (L,h) limit, do the origin-centred and two-centre exterior conditions converge to a common limit, and do B6c test (a)/F1 ",
+  "track": "B",
+  "task_author_provider": "claude",
+  "reviewer_provider": "antigravity",
+  "reviewer_model": "gemini-4-neon-high",
+  "reviewer_session": "d379816e-436a-4c9e-8a2e-9b926d81d4b5",
+  "invocation_id": 236,
+  "reviewed_at": "2026-12-12T09:01:11+01:00",
+  "independence": "cross-provider",
+  "revision": 0,
+  "reviewed_patch_sha256": "2b88e8dbe7351c0108f7dd37a033a653e4c48d795de9160e3ef815ab7786a785",
+  "integrated_revision": false,
+  "commit_sha": null,
+  "pr": null,
+  "verdict": "revise",
+  "review": {
+    "claim_dispositions": [
+      {
+        "disposition": "supported_with_caveats",
+        "notes": "Independently rebuilt unmodified sim/lab/b6d/stage2b/e7_two_body_b6d_bc2.cpp (SHA-256 6e55f910...72f5 verified) into $LAB_SCRATCH and re-ran G_ref R0=24 under both bc=two and bc=origin: 16/16 rows (all 42 non-wall_s CK fields, both checkpoints) matched stage-2b and stage-2a ladder.csv as strings. The remaining 32 rows (G_h16, G_r80, G_r52) were not re-run in this review, though repro.csv and timing.csv record them cleanly.",
+        "statement": "The unmodified stage-2b solver, rebuilt with g++ -O3 -std=c++17 -Wall, reproduces as strings (42 CK fields, wall_s excluded, both checkpoints) all 32 committed stage-2b rows of cells (G_ref,24), (G_h16,24), (G_r80,24), (G_r52,36) under bc=two and all 16 stage-2a rows of (G_ref,24), (G_h16,24) under bc=origin."
+      },
+      {
+        "disposition": "supported_with_caveats",
+        "notes": "The literal statement about raw and CRLF->LF digests matches our independent check (manifest_check.csv reproduces byte-for-byte), and raw_crlf_cnt=0 on all 9 files. HOWEVER, the author's conclusion in REPORT_STAGE2C.md sec. 2/7 and AUTHOR_RESULT.json summary/negative_results that 'the mismatch is not a line-ending effect' is REFUTED (Finding F1): converting the 7 CSVs from LF to CRLF matches data/lab/b6d/stage2b/SHA256SUMS.txt bit-for-bit on 7/7 files, because sim/lab/b6d/stage2b/run_stage2b.py wrote them with Python csv.writer's default CRLF terminator while summary.txt and posthoc.txt used LF.",
+        "statement": "For 7 of the 9 stage-2b data files (gate, control, pilot, ladder, verdict, drift, timing .csv), neither the raw nor the CRLF->LF-normalised SHA-256 equals the digest in data/lab/b6d/stage2b/SHA256SUMS.txt. None of the files contains CRLF. summary.txt and posthoc.txt match."
+      },
+      {
+        "disposition": "supported_with_caveats",
+        "notes": "Independently re-solved G_ref R0=24 at tol=1e-13 under both bc=two and bc=origin: every printed digit in tolerance.csv matches (iters=26707/27869, dX1=+4.049e-6/+4.247e-6 pp, dX2=-4.037e-7/-2.040e-7 pp, dX3=-2.337e-7/-5.642e-7 pp, X3_1e-13=1.0190150622/1.0151745560; res_max drops ~100x from 6.4e-10 to 6.4e-12). A discriminating tol=1e-9 control at G_ref bc=two gave 100*(X3_1e-11 - X3_1e-9) = -5.173e-5 pp (~220x larger). G_h16 tol=1e-13 was not re-solved in this review, and per-solve tol=1e-13 CK rows were not committed (Finding F2). Correctly labelled as a proxy, not a rigorous bound.",
+        "statement": "Tightening the sigma tolerance from 1e-11 to 1e-13 changes X1, X2, X3 by at most 1.05e-5, 5.8e-7, 1.70e-6 pp at the R0=24 cells of G_ref and G_h16 under both exterior conditions. |dX3| is below the 0.0015 pp G_ref excess. This is an algebraic-error proxy, not a rigorous bound."
+      },
+      {
+        "disposition": "supported",
+        "notes": "Independently verified the pilot cost model (Np=900600, N16=400400, tau_tol=422.93 s, T_proj=2529.70 s -> PARTIAL-GO), timing.csv command wall sum (1256.802 s of 1500 s, max command 344.421 s < 540 s, 0 killed/failed), and budget gate for S125_H16 (proj 412.90 s, 1256.8 + 412.9 = 1669.7 > 1500 s). Operational shortfall is clearly distinguished from a scientific result.",
+        "statement": "The pre-registered X3 joint (L,h) limit verdict at R0=24 is NOT-EXTRAPOLABLE and the BC comparison is BC-NOT-DETERMINED, because 3 of 9 pre-registered grids (S125_H16, S150_H20, S150_H16) were NOT-RUN under the 1500 s budget rule. This is an operational shortfall, not a scientific result."
+      },
+      {
+        "disposition": "supported_with_caveats",
+        "notes": "Verified all arithmetic from ladder.csv, cross-checked S100_H25 and S100_H16 against committed stage-2a/2b ladder.csv (max diff <= 4.8e-11 from 10-digit CSV rounding), and independently re-solved new ladder grids S100_H20 and S125_H25 under both conditions: every printed digit (iters, X1, X2, X3, Fcorr, D1) matched ladder.csv exactly. S125_H20 and S150_H25 were not re-solved, and per-solve final-checkpoint CK rows were not committed as pre-registered in PREREG_STAGE2C.md sec. 10 (Finding F2).",
+        "statement": "Descriptively, at fixed h the two-centre minus origin difference of 100*X3 at R0=24 shrinks with box scale: +0.3841, +0.1593, +0.0774 pp for s=1, 1.25, 1.5 at h=0.25 (+0.3835, +0.1591 at h=0.20). Under tc, X3-1 decreases with s and increases with refinement; the run cells span 1.870-1.926%."
+      },
+      {
+        "disposition": "supported",
+        "notes": "Properly classified as HYPOTHESIS with low confidence and N3-scoped to R0=24 and these two conditions. Verified the descriptive ratios at h=0.25 (0.4148, 0.4856) correspond to implied powers q=3.94 and 3.96 in 1/s.",
+        "statement": "The boundary dependence of X3 at R0=24 is mainly a finite-box effect that decays roughly as a power of 1/L, so a common limit may exist. Whether it lies inside 1.9% is open."
+      },
+      {
+        "disposition": "supported",
+        "notes": "Independently checked monotonicity of g(p) on both h=(0.25,0.20,0.16) and 1/s=(1,0.8,2/3), re-ran control() (all 4 cases PASS), and ran additional discriminating controls (nonzero u_alg, opposite-verdict bounds, p=1/q=3, mixed-sign tc-like ladder, and non-separable h*s^-1 cross-term), all behaving as specified. Minor logging bug: xinf_or_true column is blank in control.csv (Finding F5).",
+        "statement": "The frozen extrapolation and BC-comparison machinery returns failing and inconsistent verdicts when they are true: on synthetic ladders x=x_inf+0.005h^2+0.001s^-2, C1-C4 give UNDECIDED+BC-INCONSISTENT, BOUND-FAILS+BC-CONSISTENT, BOUND-HOLDS+BC-CONSISTENT and NOT-EXTRAPOLABLE, as expected."
+      },
+      {
+        "disposition": "supported",
+        "notes": "Independently re-implemented all B6c test definitions from research/track-b/B6c-two-body-force-convergence/PLAN.md sec. 5, amendment A1, and sim/lab/b6d/stage2/run_stage2.py tests() from scratch, and evaluated them directly on committed data/lab/b6d/stage2b/ladder.csv and data/lab/b6d/stage2/ladder.csv: 0 mismatches across every cell of a1, a2r, a3, a3R, b, c, c2, and T(R0), confirming all verdicts, F1=-0.2402% (tc) vs +2.0065% (origin), and smallest tc margin at G_r52 R0=24 (1.9312% vs 2%).",
+        "statement": "Re-scored with verbatim B6c test code on the committed stage-2b two-centre data (six-grid set, R0 in {24,30,36}), tests (a1), (a2), (a3), (a), (b), (c) (T=2% at all R0) and the F1 cell all PASS. On the stage-2a origin data the same code reproduces the registered outcomes (a3, a, b, c FAIL; F1 = 2.0065% FAIL). So (a3), (a), (b), (c) and F1 change verdict. F1 cell X1-1 = -0.2402% under tc. The smallest tc margin is test (c) at G_r52 R0=24 (1.9312% vs 2%)."
+      },
+      {
+        "disposition": "supported",
+        "notes": "Valid derivation from the verified re-scoring observations, B6D-19 (both exterior conditions computational, neither preferred), and frozen B6c definitions, properly N3-scoped without overclaiming about infinite-domain behavior or the foundational hypothesis.",
+        "statement": "The registered test-(a)/F1 failure (B6D-05) and the six-grid (b)/(c) failures depend on the computational exterior condition. They cannot be stated as condition-independent, and the two-centre passes cannot be stated as the true outcome either."
+      }
+    ],
+    "findings": [
+      {
+        "confidence": "high",
+        "evidence": "Independent Python check hashing each of the 9 stage-2b files under raw bytes, CRLF->LF, and LF->CRLF against data/lab/b6d/stage2b/SHA256SUMS.txt shows: for all 7 mismatching CSVs (gate.csv, control.csv, pilot.csv, ladder.csv, verdict.csv, drift.csv, timing.csv), raw_crlf_cnt=0, raw_match=False, lf_match=False, and crlf_match=True (7/7 exact SHA-256 matches); for summary.txt and posthoc.txt, raw_match=True and crlf_match=False. Inspection of sim/lab/b6d/stage2b/run_stage2b.py (lines 62, 182, 208, 252, 299, 480, 482) confirms csv.writer(f) was called without lineterminator='\\n', defaulting to '\\r\\n' (CRLF), whereas summary.txt and posthoc.txt were written with '\\n'.",
+        "finding": "False conclusion that the stage-2b manifest mismatch is 'not a line-ending effect'. Because the 7 CSV files on disk already have LF line endings (crlf_count=0), cmd_manifest() only tested CRLF->LF (an identity transformation) and never checked LF->CRLF. In fact, all 7 mismatching stage-2b CSVs match data/lab/b6d/stage2b/SHA256SUMS.txt bit-for-bit when converted from LF to CRLF; the mismatch is 100% a CRLF-vs-LF line-ending difference from csv.writer's default terminator in run_stage2b.py. The claim in REPORT_STAGE2C.md (sec. 2, sec. 7, sec. 12) and AUTHOR_RESULT.json (summary, negative_results) that 'the mismatch is not a line-ending effect' and 'the cause is not determined here' is factually false.",
+        "id": "B6D2C-R0-F1",
+        "requested_action": "Update cmd_manifest() and data/lab/b6d/stage2c/manifest_check.csv to test both LF-normalised and CRLF-normalised digests (showing 7/7 CSVs match under LF->CRLF), retract the false 'not a line-ending effect' conclusion in REPORT_STAGE2C.md (sec. 1, 2, 7, 12) and AUTHOR_RESULT.json, and record the verified cause (csv.writer default CRLF in run_stage2b.py vs LF in the repository snapshot) without editing the stage-2b manifest.",
+        "severity": "major",
+        "target": "sim/lab/b6d/stage2c/run_stage2c.py (cmd_manifest); data/lab/b6d/stage2c/manifest_check.csv; research/track-b/B6d-two-body-solver-control/REPORT_STAGE2C.md (sec. 1, 2, 7, 12); .lab/AUTHOR_RESULT.json"
+      },
+      {
+        "confidence": "high",
+        "evidence": "PREREG_STAGE2C.md sec. 10 specifies 'ladder.csv (final-checkpoint rows of all new solves)', matching stage 2a/2b. Actual data/lab/b6d/stage2c/ladder.csv has only 18 aggregated grid-level rows (no per-solve CK rows, no E_tot/Q_tot/F_raw/F_tail/res_max/max_update/rho1/sigma_err_est, no tol=1e-13 per-solve rows, and no record of the 237.8 s pilot solve S150_H16__two_25__two__tol1e-11 beyond its iteration count in pilot.csv). REPORT_STAGE2C.md sec. 8 does not list this deviation. Running `B6D2C_OUT=$LAB_SCRATCH/test_out python3 -I sim/lab/b6d/stage2c/run_stage2c.py analyze` on the clean review tree exits 1 with `FileNotFoundError: .../data/lab/scratch/b6d2c/raw` at S1_of_raw() (line 327), failing before reaching rescore or control.",
+        "finding": "Undocumented deviation from PREREG_STAGE2C.md sec. 10 and broken clean-tree reproducibility of `run_stage2c.py analyze`. Per-solve final-checkpoint outputs for the 73 new solves (including the pilot solve and the 16 tol=1e-13 solves) were kept only in $LAB_SCRATCH/b6d2c/raw (which is never integrated and is not evidence per lab policy) rather than committed in ladder.csv as pre-registered. Consequently, `analyze` immediately crashes with FileNotFoundError on a clean checkout—even for rescore and control, which do not need raw logs—and neither tolerance.csv nor ladder.csv can be independently recomputed from committed per-solve CK records without re-running the C++ solves.",
+        "id": "B6D2C-R0-F2",
+        "requested_action": "Record the sec. 10 schema deviation explicitly in REPORT_STAGE2C.md sec. 8 (or commit the per-solve final-checkpoint CK rows if re-running, which is only ~73 small rows), and modify `run_stage2c.py analyze` so that on a clean tree without $LAB_SCRATCH/b6d2c/raw it does not crash and cleanly recomputes rescore.csv, control.csv, extrapolation.csv (from committed ladder.csv and tolerance.csv), and summary.txt from committed CSVs.",
+        "severity": "major",
+        "target": "sim/lab/b6d/stage2c/run_stage2c.py (cmd_analyze, S1_of_raw); data/lab/b6d/stage2c/ladder.csv; research/track-b/B6d-two-body-solver-control/PREREG_STAGE2C.md (sec. 10); research/track-b/B6d-two-body-solver-control/REPORT_STAGE2C.md (sec. 8)"
+      },
+      {
+        "confidence": "high",
+        "evidence": ".lab/AUTHOR_RESULT.json commands_run records `\"cmd\": \"make replay-check | tail -6\", \"exit_code\": -1`, and REPORT_STAGE2C.md sec. 10 omits the `--check --no-write` summary line (`REPLAY REGRESSION CHECKS: 82 passed, 0 failed`). Our independent unpiped `make replay-check` exited 0 with `REPLAY REGRESSION CHECKS: 82 passed, 0 failed`, `BOUNDARY SELF-TEST SUMMARY: 11/11 discriminating controls passed`, and `[PASS] --self-test-fail exited with status 1 on single-field boundary corruption (1/82 failed) as required.`",
+        "finding": "`make replay-check` exit code was not captured by the author (piped to `tail -6`, exit_code -1, Deviation D4) and the primary 82/82 replay baseline summary line was omitted from REPORT_STAGE2C.md sec. 10, falling short of TASK.json success criterion #9 and AGENTS.md ('Every command must exit 0'). The check itself does pass on the tree.",
+        "id": "B6D2C-R0-F3",
+        "requested_action": "Re-run `make replay-check` unpiped on the revised tree, verify exit status 0, and record the `REPLAY REGRESSION CHECKS: 82 passed, 0 failed` line alongside the boundary and negative-control summary lines in REPORT_STAGE2C.md sec. 10 and AUTHOR_RESULT.json.",
+        "severity": "minor",
+        "target": "research/track-b/B6d-two-body-solver-control/REPORT_STAGE2C.md (sec. 8 D4, sec. 10); .lab/AUTHOR_RESULT.json (commands_run)"
+      },
+      {
+        "confidence": "high",
+        "evidence": "REPORT_STAGE2C.md sec. 1 line 16 reads `all 8 tight solves converged`, whereas sec. 3 line 39 reads `all 16 solves converged`, sec. 7 line 77 reads `16 tolerance`, and data/lab/b6d/stage2c/timing.csv has 16 `tol` solve rows (2 grids x 2 BCs x 4 solves/cell). In sec. 3 line 40, `X3-1 = +1.90150% at 10^-11 and +1.90150% at 10^-13` truncates data/lab/b6d/stage2c/tolerance.csv values `1.0190150645` (+1.90150645%) and `1.0190150622` (+1.90150622%), which round to `+1.90151%`.",
+        "finding": "Factual solve-count contradiction ('all 8 tight solves' vs 16) in REPORT_STAGE2C.md sec. 1 Verdict table, and a 5-decimal truncation/rounding slip (+1.90150% instead of +1.90151%) in sec. 3.",
+        "id": "B6D2C-R0-F4",
+        "requested_action": "Correct `all 8 tight solves converged` to `all 16 tight solves converged` in REPORT_STAGE2C.md sec. 1 and `+1.90150%` to `+1.90151%` (or `+1.901506%`) in sec. 3.",
+        "severity": "minor",
+        "target": "research/track-b/B6d-two-body-solver-control/REPORT_STAGE2C.md (sec. 1 line 16, sec. 3 line 40)"
+      },
+      {
+        "confidence": "high",
+        "evidence": "sim/lab/b6d/stage2c/run_stage2c.py line 433 writes `\"\"` unconditionally for the `xinf_or_true` column of control.csv (rows C1-C3 have blank `xinf_or_true` despite true values 1.0170, 1.0230, 1.0150). Pass/fail logic is unaffected.",
+        "finding": "The `xinf_or_true` column is blank in every row of data/lab/b6d/stage2c/control.csv due to a logging omission in `control()`.",
+        "id": "B6D2C-R0-F5",
+        "requested_action": "Pass and record both `xinf_tc_true` and `xinf_or_true` explicitly in `control()` and regenerate control.csv and SHA256SUMS.txt.",
+        "severity": "minor",
+        "target": "sim/lab/b6d/stage2c/run_stage2c.py (control); data/lab/b6d/stage2c/control.csv"
+      },
+      {
+        "confidence": "high",
+        "evidence": "In REPORT_STAGE2C.md, `[NUM]` bullets in sec. 3 bullet 2, sec. 4 bullets 3-4, and sec. 6 bullets 3-4 omit the explicit `[A]` command key (relying on inheritance from earlier lines). Also, because this sanitized snapshot has no .git metadata, the pre-registration freeze timestamps (07:29:13Z / 07:29:18Z) are self-reported in the text while timing.csv solve timestamps (07:31:21Z onward) and SHA-256 bcbb283f...d770 verify.",
+        "finding": "Minor command-key omissions on several `[NUM]` bullets in REPORT_STAGE2C.md (TASK.json success criterion #6 asks every NUMERICAL_OBSERVATION to name its command). Note also that pre-registration freeze timestamps prior to 07:31:21Z cannot be independently verified beyond self-reporting in a gitless snapshot.",
+        "id": "B6D2C-R0-F6",
+        "requested_action": "Add the explicit `[A]` command key to all `[NUM]` bullets in REPORT_STAGE2C.md sec. 3, 4, and 6.",
+        "severity": "suggestion",
+        "target": "research/track-b/B6d-two-body-solver-control/REPORT_STAGE2C.md (sec. 3, 4, 6)"
+      }
+    ],
+    "independence_note": "Independently audited every file in .lab/PATCH.diff against TASK.json scope_paths (16 new files, 97,875 bytes, 0 binaries, 0 frozen/solver/stage-2a/stage-2b/register files touched), verified PREREG_STAGE2C.sha256.txt, data/lab/b6d/stage2c/SHA256SUMS.txt (10/10 OK, LF only), and both unmodified solver source SHA-256 digests. Independently wrote a Python verification script in $LAB_SCRATCH that: (1) checked stage-2b manifest digests under raw, CRLF->LF, AND LF->CRLF (discovering 7/7 CSV matches under LF->CRLF); (2) re-verified pilot projection math, timing sums, and order_p monotonicity on all three spacing triples; (3) re-implemented all B6c test formulas verbatim from PLAN.md sec. 5 / amendment A1 / run_stage2.py and recomputed all 200+ rows of rescore.csv directly from committed stage-2a/2b ladder.csv (0 mismatches); (4) tested run_stage2c.py analyze on the clean tree (confirming FileNotFoundError crash); (5) tested extrapolate()/verdicts()/control() on C1-C4 plus five additional discriminating synthetic controls (nonzero u_alg, opposite bounds, p=1/q=3, mixed-sign tc-like ladder, and non-separable h*s^-1 cross-term). Independently rebuilt sim/lab/b6d/stage2b/e7_two_body_b6d_bc2.cpp into $LAB_SCRATCH and executed 36 independent C++ solves: G_ref R0=24 repro (two & origin, 16/16 CK rows string-identical), G_ref R0=24 tol=1e-13 control (two & origin, exact digit-for-digit match to tolerance.csv), G_ref R0=24 tol=1e-9 discriminating tolerance control (-5.173e-5 pp vs -2.337e-7 pp), and new ladder grids S100_H20 and S125_H25 (both conditions, exact 10-digit match to ladder.csv). Independently ran `make verify` (30 passed, 0 failed, exit 0) and unpiped `make replay-check` (82 passed, 0 failed; 11/11 boundary controls; negative control exited 1 as required; overall exit 0), removing temporary make binaries afterward.",
+    "reproduced": [
+      {
+        "cmd": "cd research/track-b/B6d-two-body-solver-control && shasum -a 256 -c PREREG_STAGE2C.sha256.txt && cd ../../../data/lab/b6d/stage2c && shasum -a 256 -c SHA256SUMS.txt",
+        "matched": true,
+        "notes": "PREREG_STAGE2C.md OK; all 10 stage2c data files OK; SHA256SUMS.txt has 0 CRLF bytes; both solver source files match pinned SHA-256 digests."
+      },
+      {
+        "cmd": "B6D2C_OUT=\"$LAB_SCRATCH/rev_out\" python3 -I sim/lab/b6d/stage2c/run_stage2c.py build && B6D2C_OUT=\"$LAB_SCRATCH/rev_out\" python3 -I sim/lab/b6d/stage2c/run_stage2c.py manifest",
+        "matched": true,
+        "notes": "Build exited 0 with source SHAs verified; manifest_check.csv reproduced with empty diff. However, our additional LF->CRLF check refuted the report's conclusion that the 7/9 stage-2b mismatches are not a line-ending effect (all 7 CSVs match bit-for-bit under LF->CRLF)."
+      },
+      {
+        "cmd": "python3 -I data/lab/scratch/rev_check.py (independent rescore, timing/pilot math, order_p monotonicity, clean-tree analyze test, and synthetic extrapolation controls)",
+        "matched": false,
+        "notes": "Rescore (0 mismatches across all rows), timing/pilot math (T_proj=2529.70 s, used=1256.802 s), and synthetic control C1-C4 all matched. Matched=false recorded because `run_stage2c.py analyze` crashed with exit 1 (FileNotFoundError on $LAB_SCRATCH/b6d2c/raw) on the clean checkout."
+      },
+      {
+        "cmd": "python3 -I data/lab/scratch/rev_solves.py && python3 -I data/lab/scratch/rev_controls.py (36 independent C++ solves: G_ref repro, G_ref tol=1e-13 & tol=1e-9 controls, S100_H20 and S125_H25 ladder cells)",
+        "matched": true,
+        "notes": "All 16 G_ref repro rows string-identical across 42 non-wall_s CK fields; G_ref tol=1e-13 matches tolerance.csv to last digit; S100_H20 and S125_H25 (two & origin) match ladder.csv to all 10 printed digits; tol=1e-9 control confirms ~220x larger dX3 (-5.173e-5 pp vs -2.337e-7 pp)."
+      },
+      {
+        "cmd": "make verify && make replay-check (unpiped, binaries cleaned afterward)",
+        "matched": true,
+        "notes": "make verify exited 0 (SUMMARY: 30 passed, 0 failed); make replay-check exited 0 (REPLAY REGRESSION CHECKS: 82 passed, 0 failed; BOUNDARY SELF-TEST SUMMARY: 11/11 discriminating controls passed; negative control 81 passed, 1 failed and exited 1 as required). Note author's run had exit_code -1 due to piping."
+      }
+    ],
+    "summary": "Verdict: revise. The core physics/numerical work that completed is solid, cleanly scoped (N3), within scope_paths (16 new files, ~96 KB, no frozen/solver/stage-2a/stage-2b/register files touched), and independently verified: our spot re-runs of G_ref reproduction (16/16 CK rows identical), G_ref tolerance control (tol=1e-13), new ladder grids S100_H20 and S125_H25 (both conditions), complete independent re-implementation of B6c re-scoring (0 mismatches across all 200+ rows, confirming F1 changes from +2.0065% to -0.2402% under two-centre), synthetic extrapolation controls, and unpiped `make verify` / `make replay-check` (both exit 0) all match. The operational shortfall (3/9 ladder grids NOT-RUN under the 1500 s budget) is honestly reported as operational rather than scientific. However, two fixable major findings block acceptance: (1) F1 — the author's conclusion that the 7/9 stage-2b manifest mismatch is 'not a line-ending effect' is factually false (all 7 CSVs match data/lab/b6d/stage2b/SHA256SUMS.txt bit-for-bit under LF->CRLF, caused by csv.writer's default CRLF in run_stage2b.py); (2) F2 — an undocumented deviation from PREREG_STAGE2C.md sec. 10 left per-solve final-checkpoint outputs (including the pilot and tol=1e-13 solves) only in $LAB_SCRATCH, causing `run_stage2c.py analyze` to crash with FileNotFoundError on a clean tree. Three minor issues (unrecorded replay-check exit code/baseline line, '8' vs '16' tight solves and +1.90150% rounding slip in REPORT_STAGE2C.md, blank xinf_or_true column in control.csv) and one suggestion should also be fixed in the revision.",
+    "verdict": "revise"
+  },
+  "note": "Recorded verbatim by the lab runner from its local invocation log, under owner decision OD-003 (option A). This record is provenance only. It does not change the status of any claim; claims-register updates require a reviewed lab PR.",
+  "revision_note": "This review is of an earlier revision whose patch is not the integrated one; the integrated revision has its own record."
+}

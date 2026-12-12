@@ -1,0 +1,2 @@
+2404ca47c6c7ae1b8c2190000e3ec4a0988d91892fce2b5550a7cd258926de88  PREREG_STEP5.md
+# recorded 2026-12-12T11:19:16Z, before any step-5 computation

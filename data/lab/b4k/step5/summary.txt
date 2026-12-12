@@ -1,0 +1,38 @@
+PREREG_STEP5 SHA256 2404ca47c6c7ae1b8c2190000e3ec4a0988d91892fce2b5550a7cd258926de88 = frozen value: UNCHANGED
+LAPACK: /System/Library/Frameworks/Accelerate.framework/Accelerate (dsyev JOBZ=V)
+R=40 N=199 n=597 bg_Q=63.1236470351 bg_C=3.4744865860 bg_newton_res=6.458e-13 | LDL^T count of K0-sI at s=(l6+l7)/2=1.491370e-01: 6 (expected 6) | max|dsyev(script)-dsyev(exporter header)| over l1..l3 = 4.06e-11
+  R=40 k=1 lambda=-1.156455100594e-01 resid=2.72e-13 weights U=0.7139 V=0.0000 W=0.2861 class=U
+  R=40 k=2 lambda=-4.003517928861e-13 resid=2.32e-13 weights U=0.0000 V=1.0000 W=0.0000 class=V
+  R=40 k=3 lambda= 8.014359494627e-03 resid=2.38e-13 weights U=0.0071 V=0.0000 W=0.9929 class=W
+  R=40 k=4 lambda= 3.145109287745e-02 resid=2.67e-13 weights U=0.0259 V=0.0000 W=0.9741 class=W
+  R=40 k=5 lambda= 6.892519423309e-02 resid=2.57e-13 weights U=0.0531 V=0.0000 W=0.9469 class=W
+  R=40 k=6 lambda= 1.189071014516e-01 resid=2.67e-13 weights U=0.0921 V=0.0000 W=0.9079 class=W
+R=60 N=299 n=897 bg_Q=63.1236470351 bg_C=3.4744865860 bg_newton_res=6.480e-13 | LDL^T count of K0-sI at s=(l6+l7)/2=6.479089e-02: 6 (expected 6) | max|dsyev(script)-dsyev(exporter header)| over l1..l3 = 3.49e-11
+  R=60 k=1 lambda=-1.156455100651e-01 resid=3.31e-13 weights U=0.7139 V=0.0000 W=0.2861 class=U
+  R=60 k=2 lambda=-1.782877934000e-13 resid=1.87e-13 weights U=0.0000 V=1.0000 W=0.0000 class=V
+  R=60 k=3 lambda= 3.260424780764e-03 resid=3.19e-13 weights U=0.0019 V=0.0000 W=0.9981 class=W
+  R=60 k=4 lambda= 1.297170251361e-02 resid=3.65e-13 weights U=0.0073 V=0.0000 W=0.9927 class=W
+  R=60 k=5 lambda= 2.894671377797e-02 resid=3.17e-13 weights U=0.0155 V=0.0000 W=0.9845 class=W
+  R=60 k=6 lambda= 5.093150527642e-02 resid=3.99e-13 weights U=0.0261 V=0.0000 W=0.9739 class=W
+R=80 N=399 n=1197 bg_Q=63.1236470348 bg_C=3.4744865860 bg_newton_res=9.474e-13 | LDL^T count of K0-sI at s=(l6+l7)/2=3.549061e-02: 6 (expected 6) | max|dsyev(script)-dsyev(exporter header)| over l1..l3 = 3.52e-11
+  R=80 k=1 lambda=-1.156455100648e-01 resid=4.23e-13 weights U=0.7139 V=0.0000 W=0.2861 class=U
+  R=80 k=2 lambda=-5.192220357447e-14 resid=2.28e-13 weights U=0.0000 V=1.0000 W=0.0000 class=V
+  R=80 k=3 lambda= 1.754817273190e-03 resid=4.35e-13 weights U=0.0008 V=0.0000 W=0.9992 class=W
+  R=80 k=4 lambda= 7.003973711920e-03 resid=3.52e-13 weights U=0.0029 V=0.0000 W=0.9971 class=W
+  R=80 k=5 lambda= 1.570432360665e-02 resid=4.16e-13 weights U=0.0064 V=0.0000 W=0.9936 class=W
+  R=80 k=6 lambda= 2.779177034952e-02 resid=3.67e-13 weights U=0.0110 V=0.0000 W=0.9890 class=W
+PASS P1 R=40: neg=1 zero=1 (Vweight=1.000000) pos=4  [binding]
+PASS P1 R=60: neg=1 zero=1 (Vweight=1.000000) pos=4  [binding]
+PASS P1 R=80: neg=1 zero=1 (Vweight=1.000000) pos=4  [binding]
+PASS P2: l1(40)=-1.156455100594e-01 l1(60)=-1.156455100651e-01 l1(80)=-1.156455100648e-01 |d60|=5.65e-12 |d80|=5.31e-12  [binding]
+PASS P2-mono: monotone nonincreasing up to 1e-12  [nonbinding]
+R=40 positive W-dominated among lowest six: 8.014359495e-03, 3.145109288e-02, 6.892519423e-02, 1.189071015e-01
+R=60 positive W-dominated among lowest six: 3.260424781e-03, 1.297170251e-02, 2.894671378e-02, 5.093150528e-02
+R=80 positive W-dominated among lowest six: 1.754817273e-03, 7.003973712e-03, 1.570432361e-02, 2.779177035e-02
+PASS P3: lW1(40)/lW1(80)=4.56706  [binding]
+PASS P3': lW1(60)=3.260425e-03 lW1(80)=1.754817e-03 a_eff(40,60,80)=4.9074,4.9810,5.0047  [binding]
+PASS P4: lW1*R^2/pi^2 = 1.2992, 1.1893, 1.1379  [binding]
+PASS P5: lW2/lW1 at 60,80 = 3.9785, 3.9913  [binding]
+PASS P6: max residual over 18 eigenpairs = 4.35e-13  [binding]
+Q4 overall (binding predictions): CONFIRMED
+RUNTIME build=2s export=1s eigs+checks=2s total=5s (cap 600s)

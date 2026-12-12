@@ -2,7 +2,7 @@
 
 Maintained by the research lab. Decisions are resolved only by the owner through the lab's authorization mechanism (`labctl decide`, or a policy change approved with `labctl approve-policy`). A pending decision blocks only the work listed under it.
 
-## Open (1)
+## Open (4)
 
 ### OD-005: For publication wording, may the B4k INDEX-ZERO-PROVEN verdicts that depend on the prospectively fixed minK tolerance (half a printed unit plus 1e-8) be reported as proven, provided the step-1 rule (1e-8) result is shown beside them?
 
@@ -13,6 +13,36 @@ Maintained by the research lab. Decisions are resolved only by the owner through
 - **Can continue meanwhile:** B4k→B4s audit revision (it tabulates both readings either way); B4k step 3b; B6d stage 2; C1 novelty matrix; D2/D3 drafting with placeholders
 - **Needs a policy change:** no
 - Opened 2026-12-10
+
+### OD-006: May the stage-2b data manifest (data/lab/b6d/stage2b/SHA256SUMS.txt) be corrected? Options: an additive, line-ending-normalised manifest beside the original, or regeneration of the data under a pre-registered, hash-diff-recorded task. Either would let the claims-register rule (h) be evaluated for B6D-13…B6D-20.
+
+- **Significance:** B6D-13…B6D-20 carry the main qualification of B6C-12 in the drafts (boundary sensitivity, and the failure of the D1/F_corr bound under the two-centre condition). They stay UNREVIEWED whatever their content, because 7 of the 9 data files differ from their manifest digests. The stage-2b review record attributes the mismatch to CRLF line endings at hashing time. A coordinator-side check (not evidence) found that all 7 digests match after LF→CRLF conversion. The planned stage-2c task records this formally, read-only.
+- **Options:** A: authorize an additive manifest (for example SHA256SUMS_LF.txt) beside the untouched original, with the line-ending check recorded as its justification; B: authorize regeneration of the stage-2b data under a pre-registered task that records the hash diff; C: leave the manifest as is, and accept that B6D-13…B6D-20 can only be promoted through the stage-2c reproduction evidence and a fresh review
+- **Recommended:** A (The data content appears unchanged and only the line endings differ, so an additive manifest keeps the original audit trail and costs nothing. Regeneration (B) spends compute to reproduce bytes that the stage-2c reproduction check already compares. Option C leaves the most important caveat in the drafts unreviewed near the 12-21 cutoff.)
+- **Blocks:** Register promotion of B6D-13…B6D-20 (D1); Review status of the boundary-sensitivity caveat in technical report §4.5 and §7.2 and in the article's §5
+- **Can continue meanwhile:** B6d stage 2c (planned now; it does not edit the stage-2b manifest); D2 sections 1, 2, 5, 6 and 8–11; The B4K-19 exact bracket; C2 reference verification
+- **Needs a policy change:** no
+- Opened 2026-12-12
+
+### OD-007: For the B6D-04…B6D-12 entries (B6d stage 2a, converged solves), which the article and technical report cite: may the accepting cross-provider review text of task t1210-ec4131 be released into the repository, or should a fresh cross-provider review of those entries be commissioned before the 12-21 evidence cutoff?
+
+- **Significance:** These entries carry the converged-solver evidence for B6C-12 and the test-(a)/F1 failure (B6D-05). The claims-register rule keeps them UNREVIEWED while the review text is absent, whatever their content. The internal assessment lists this among the items most likely to narrow the 12-31 scope.
+- **Options:** A: release the existing t1210-ec4131 review text so that D1 can map it; B: commission a fresh cross-provider review of B6D-04…B6D-12 (costs scarce Codex or Antigravity quota); C: keep the entries UNREVIEWED and have the drafts cite them only as unreviewed material
+- **Recommended:** A (An accepting cross-provider review already exists. Releasing its text costs no reviewer quota and lets the register reflect a review that actually happened. Option B spends scarce reserve quota to repeat work. Option C weakens the drafts' strongest caveat on B6C-12 for record-keeping reasons only.)
+- **Blocks:** Register promotion of B6D-04…B6D-12 (D1); Final wording of the stage-2a material in technical report §4.4 and article §5
+- **Can continue meanwhile:** B6d stage 2d (the planned task); D2 sections not depending on stage-2a entries; C2 reference verification; B4k wording under either OD-005 reading
+- **Needs a policy change:** no
+- Opened 2026-12-12
+
+### OD-008: Codex and Antigravity have both hit their weekly caps. Until they reset, which pending items should get the first cross-provider reviews before the 2026-12-21 evidence cutoff?
+
+- **Significance:** Several entries the drafts cite are same-provider or unreviewed and can only reach REVIEWED-CROSS-PROVIDER through an independent provider. The candidates are B4k step 4 (B4K-22…27), B4k step 5, the B6d stage 2b–2d entries, the D2 sections, the D3 article read, and the new B4k step 3c. If review capacity runs out before 12-21, the release scope has to shrink. The deadline does not change how a claim is classified.
+- **Options:** A: Order by headline impact: B4k step 4/5 first, then the B6d stage 2b–2d entries that carry the boundary caveat of B6C-12, then the D3 article read, then the D2 sections.; B: Order by how many article citations each review unblocks: B6d stage 2b–2d and B4K-26 first.; C: Temporarily raise the Codex/Antigravity limits, or the Claude cap, until 12-21 so that more than a few reviews a day are possible.; D: Keep the current queue order and accept a narrower release if reviews are not finished by 12-21.
+- **Recommended:** A, together with C if quota can be raised (The milestone assessment names review capacity as the main release risk. The most consequential recent results (Theorem T non-novelty and the box-to-continuum transfer; the boundary dependence of B6C-12) are same-provider only. Putting the scarce independent reviews on the claims that would otherwise have to leave the headline or the caveats gives the most integrity per review.)
+- **Blocks:** Order of cross-provider reviews once the providers' caps reset; Promotion of the same-provider B4k and B6d entries cited by the drafts
+- **Can continue meanwhile:** Claude-authored research with fresh-session review (for example B4k step 3c); D2/D3 drafting with claim-ID placeholders; Claims-register mapping of committed review records
+- **Needs a policy change:** no
+- Opened 2026-12-12
 
 ## Resolved (4)
 

@@ -1,0 +1,147 @@
+{
+  "schema": "gutlab-review-record/1",
+  "task_id": "t1212-bd74a9",
+  "task_title": "B6d stage 2c (size-bounded): does the B6C-12 D1/F_corr bound hold in the joint (L,h) limit, do the origin-centred and two-centre exterior conditions converge to a common limit, and do B6c test (a)/F1 ",
+  "track": "B",
+  "task_author_provider": "claude",
+  "reviewer_provider": "antigravity",
+  "reviewer_model": "gemini-4-neon-high",
+  "reviewer_session": "9bb41922-5a8c-4d80-a7f8-783f2a25ff99",
+  "invocation_id": 238,
+  "reviewed_at": "2026-12-12T09:23:00+01:00",
+  "independence": "cross-provider",
+  "revision": 1,
+  "reviewed_patch_sha256": "9b553eeb9cc9453c4cfce8670011d7dbdaa3b8a6be716fecec4dc33b646d471e",
+  "integrated_revision": true,
+  "commit_sha": "b3bc614a1b122cf38651c34be10e3f2205a86287",
+  "pr": "https://github.com/flackjap/the-grand-unifying-theory/pull/77",
+  "verdict": "accept",
+  "review": {
+    "claim_dispositions": [
+      {
+        "disposition": "supported",
+        "notes": "Independently hashed all 9 files in data/lab/b6d/stage2b/ against data/lab/b6d/stage2b/SHA256SUMS.txt (lines 1-9) and checked bare CR and CRLF counts (0 for all 9). summary.txt and posthoc.txt match raw bytes; all 7 CSVs match bit-for-bit after LF->CRLF conversion. Matches manifest_check.csv identically.",
+        "statement": "For the 9 stage-2b data files, none contains CRLF. summary.txt and posthoc.txt match data/lab/b6d/stage2b/SHA256SUMS.txt on the raw bytes. The 7 CSVs (gate, control, pilot, ladder, verdict, drift, timing) match it only after LF->CRLF conversion (7/7)."
+      },
+      {
+        "disposition": "supported_with_caveats",
+        "notes": "The derivation's conclusion (7/7 CSVs match bit-for-bit after LF->CRLF; mismatch is entirely a line-ending effect; r0 conclusion retracted) is fully supported. Minor citation caveat (B6D2C-R1-03): sim/lab/b6d/stage2b/run_stage2b.py line 299 uses csv.DictWriter (which delegates to csv.writer with default \\r\\n terminator), and posthoc.txt is written with \\n by sim/lab/b6d/stage2b/posthoc.py line 55 rather than run_stage2b.py.",
+        "statement": "The stage-2b manifest mismatch is entirely a line-ending effect. The manifest was computed over CSVs written with CRLF (Python csv.writer default terminator in sim/lab/b6d/stage2b/run_stage2b.py, lines 62, 182, 208, 252, 299, 480, 482), and the snapshot copies have LF. The r0 statement 'not a line-ending effect' is retracted. Where the conversion happened is not determined."
+      },
+      {
+        "disposition": "supported",
+        "notes": "Independently recomputed all 64 aggregate fields from data/lab/b6d/stage2c/ck_rows.csv (and stage-2a/2b ladder.csv for tol=1e-11 G_ref) using an independent Python implementation and verified 64/64 exact string matches with ladder.csv and tolerance.csv, plus byte-identical rerun_check.csv reproduction. Also independently re-executed all 8 G_ref tol=1e-13 solves with the unmodified solver and verified 8/8 final-checkpoint rows match ck_rows.csv across all 42 non-wall_s CK fields.",
+        "statement": "Re-executing 32 r0 solves unchanged (G_ref tol 1e-13; S150_H25, S100_H20 and S125_H25 at tol 1e-11; both exterior conditions) reproduces every recomputed aggregate field of the committed r0 ladder.csv and tolerance.csv rows as identical strings (64/64 fields). All 32 solves converged."
+      },
+      {
+        "disposition": "supported_with_caveats",
+        "notes": "All 16 tol=1e-13 solves (both G_ref and G_h16, both conditions) were independently re-executed by the reviewer with the unmodified solver in $LAB_SCRATCH and reproduced all 16 tolerance.csv fields identically, confirming even the un-re-executed r0 G_h16 rows. Properly labelled as a proxy, not a rigorous algebraic error bound, and |dX3| <= 1.702e-6 pp is ~881x below 0.0015 pp. Minor rounding caveat (B6D2C-R1-02): tolerance.csv maxima are 1.051e-5, 5.802e-7, and 1.702e-6 pp, slightly above the 'at most 1.05e-5, 5.8e-7 and 1.70e-6 pp' rounded figures.",
+        "statement": "Tightening the sigma tolerance from 1e-11 to 1e-13 changes X1, X2 and X3 by at most 1.05e-5, 5.8e-7 and 1.70e-6 pp at the R0=24 cells of G_ref and G_h16 under both conditions. |Delta X3| is below the 0.0015 pp G_ref excess. This is a proxy, not a rigorous algebraic-error bound. The G_ref part is now backed by committed per-solve rows; the G_h16 part rests on the r0 run only."
+      },
+      {
+        "disposition": "supported",
+        "notes": "Independently verified timing.csv totals (r0 1256.802 s + r1 109.620 s = 1366.422 s <= 1500 s), pilot projection (2529.7 s), budget-gate arithmetic for the 3 skipped grids (S125_H16, S150_H20, S150_H16), and clean-tree analyze output (extrapolation.csv, summary.txt). Properly classified as an operational shortfall, not a scientific result.",
+        "statement": "The pre-registered X3 joint (L,h) limit verdict at R0=24 is NOT-EXTRAPOLABLE and the BC comparison is BC-NOT-DETERMINED, because 3 of 9 grids (S125_H16, S150_H20, S150_H16) were NOT-RUN under the 1500 s budget. This is an operational shortfall, not a scientific result. r1 does not change it."
+      },
+      {
+        "disposition": "supported",
+        "notes": "Independently verified all descriptive values from ladder.csv (+0.3841, +0.1593, +0.0774 pp at h=0.25; run tc cells span +1.8703% to +1.9263%). Also independently re-executed the un-re-executed r0 ladder grid S125_H20 (8 solves, both conditions) and matched all 16 aggregate fields of ladder.csv as identical strings.",
+        "statement": "Descriptively, at fixed h the two-centre minus origin difference of 100*X3 at R0=24 shrinks with box scale: +0.3841, +0.1593 and +0.0774 pp at s = 1, 1.25 and 1.5 for h=0.25. The run tc cells span X3-1 = 1.870-1.926%, which straddles 1.9%."
+      },
+      {
+        "disposition": "supported",
+        "notes": "Appropriately classified as HYPOTHESIS with low confidence and strict N3 scope. Independently verified step ratios 0.1593/0.3841 = 0.415 (implied q = 3.94) and 0.0774/0.1593 = 0.486 (implied q = 3.96).",
+        "statement": "The boundary dependence of X3 at R0=24 may be mainly a finite-box effect decaying roughly as a power of 1/L, in which case a common limit may exist. Whether that limit is inside 1.9% is open."
+      },
+      {
+        "disposition": "supported",
+        "notes": "Re-ran clean-tree analyze and verified control.csv byte-for-byte (both true values recorded, 4/4 PASS). Independently verified order_p monotonicity proof and ran 10 additional adversarial edge-case controls on extrapolate(), verdict_one(), verdicts(), and tests() (h/L orders outside bounds, flat exception, u_alg sensitivity, 1.9% boundary, missing cell, BC-INCONSISTENT with BOUND-HOLDS, opposite-sign Fcorr); all passed.",
+        "statement": "The frozen extrapolation and BC-comparison machinery returns UNDECIDED+BC-INCONSISTENT, BOUND-FAILS+BC-CONSISTENT, BOUND-HOLDS+BC-CONSISTENT and NOT-EXTRAPOLABLE on synthetic ladders C1-C4, as expected. control.csv now records both true values."
+      },
+      {
+        "disposition": "supported",
+        "notes": "Independently re-implemented B6c tests (a1), (a2), (a3), (a3R), (b), (c), (c2), and F1 from PLAN.md sec. 5 & A1 on stage-2a and stage-2b ladder.csv and confirmed exact match with every row of rescore.csv and with data/lab/b6d/stage2/verdict.csv. Note minor prose count error in REPORT_STAGE2C.md sec. 6-7 (B6D2C-R1-01: says 72 reused stage-2b solves instead of 60 distinct solves), which does not affect this claim text.",
+        "statement": "Re-scored with verbatim B6c test code on committed stage-2b two-centre data (six-grid set, R0 in {24,30,36}), tests (a1), (a2), (a3), (a), (b), (c) and the F1 cell all PASS. On the origin data the same code reproduces the registered failures (F1 = 2.0065%). F1 cell X1-1 = -0.2402% under tc. The smallest tc margin is test (c) at G_r52, R0=24 (1.9312% vs 2%)."
+      },
+      {
+        "disposition": "supported",
+        "notes": "Sound derivation from the verified re-scoring results, frozen B6c definitions, and B6D-19 (both exterior conditions are computational with neither preferred), properly scoped under N3.",
+        "statement": "The registered test-(a)/F1 failure (B6D-05) and the six-grid (b)/(c) failures depend on the computational exterior condition. They cannot be stated as condition-independent, and the two-centre passes cannot be stated as the true outcome either."
+      }
+    ],
+    "findings": [
+      {
+        "confidence": "high",
+        "evidence": "REPORT_STAGE2C.md line 73 (\"On the committed stage-2b two-centre data (all 72 solves converged)\") and line 84 (\"The 72 reused stage-2b solves are all converged (rescore.csv)\"). Direct inspection of data/lab/b6d/stage2b/ladder.csv shows 120 rows across 2 checkpoints (cap=5000 and cap=1000000), i.e., 60 distinct solves (6 grids x [1 single0 + 9 two-body R in {23,24,25,29,30,31,35,36,37}]), all converged=1 at cap=1000000. REPORT_STAGE2B.md lines 20 and 116 also state \"All 60 two-centre solves\". 72 double-counts the shared single0 solve across the three R0 stencils on each grid (18 cells x 4 solves/cell = 72 references).",
+        "finding": "REPORT_STAGE2C.md overcounts the number of reused stage-2b solves as 72 instead of 60 distinct solves.",
+        "id": "B6D2C-R1-01",
+        "requested_action": "In any future edit or register integration, change \"72 solves\" / \"72 reused stage-2b solves\" in REPORT_STAGE2C.md sec. 6 and sec. 7 to \"60 distinct solves\" (or \"18 cells, 60 distinct solves\"). Non-blocking.",
+        "severity": "minor",
+        "target": "research/track-b/B6d-two-body-solver-control/REPORT_STAGE2C.md:73,84"
+      },
+      {
+        "confidence": "high",
+        "evidence": "data/lab/b6d/stage2c/tolerance.csv records max |dX1_pp| = 1.051e-05 (G_h16, origin), max |dX2_pp| = 5.802e-07 (G_h16, two), and max |dX3_pp| = 1.702e-06 pp (G_h16, origin). REPORT_STAGE2C.md line 43 states \"changes X1 by <= 1.05x10^-5 pp, X2 by <= 5.8x10^-7 pp and X3 by <= 1.70x10^-6 pp\" (and AUTHOR_RESULT.json claim 4 states \"by at most 1.05e-5, 5.8e-7 and 1.70e-6 pp\"), rounding to nearest rather than rounding up for an upper bound. (REPORT_STAGE2C.md sec. 9 line 101 correctly rounds up to \"<= 1.1x10^-5 pp\".)",
+        "finding": "Upper-bound inequalities (\"<=\" / \"at most\") for |dX1|, |dX2|, and |dX3| in REPORT_STAGE2C.md sec. 3 and AUTHOR_RESULT.json claim 4 are rounded down by 0.03-0.12% below the recorded tolerance.csv maxima.",
+        "id": "B6D2C-R1-02",
+        "requested_action": "Round upper bounds conservatively (e.g., <= 1.06e-5, <= 5.9e-7, <= 1.71e-6 pp, or quote 4 significant digits 1.051e-5, 5.802e-7, 1.702e-6 pp) when quoting these values in register or publication text. Non-blocking.",
+        "severity": "minor",
+        "target": "research/track-b/B6d-two-body-solver-control/REPORT_STAGE2C.md:43"
+      },
+      {
+        "confidence": "high",
+        "evidence": "REPORT_STAGE2C.md line 39 states that sim/lab/b6d/stage2b/run_stage2b.py \"writes these CSVs with csv.writer(f) and no lineterminator argument, at lines 62, 182, 208, 252, 299, 480 and 482 ... it writes the two .txt files with \\n\". Checking the source: run_stage2b.py line 299 uses csv.DictWriter(f, ...) (not csv.writer(f), though DictWriter wraps csv.writer with the same default \\r\\n terminator), and run_stage2b.py writes only summary.txt (line 483), whereas posthoc.txt is written with \\n by sim/lab/b6d/stage2b/posthoc.py line 55.",
+        "finding": "Minor source-citation imprecision in the sec. 2 [DER] premises for the stage-2b line-ending cause (DictWriter at line 299; posthoc.txt written by posthoc.py).",
+        "id": "B6D2C-R1-03",
+        "requested_action": "Note csv.DictWriter at run_stage2b.py:299 and posthoc.py:55 for posthoc.txt if the text is revised. The derivation and conclusion are unaffected. Non-blocking.",
+        "severity": "minor",
+        "target": "research/track-b/B6d-two-body-solver-control/REPORT_STAGE2C.md:39"
+      },
+      {
+        "confidence": "high",
+        "evidence": "(a) sim/lab/b6d/stage2c/run_stage2c.py line 8 lists \"rerun <tol_G_ref|S150_H25>\", omitting the other four keys in RERUN (S100_H20, S125_H25, S125_H20, tol_G_h16) and omitting repro-summary. (b) REPORT_STAGE2C.md line 64 states the r0-speed projection for the 3 missing grids was \"1491 s\"; summing the pre-registered formula tau_g for S125_H16 (412.91 s), S150_H20 (365.34 s), and S150_H16 (713.35 s) gives 1491.6 s (rounds to 1492 s).",
+        "finding": "Minor docstring omission in run_stage2c.py and 1-second truncation (\"1491 s\" vs 1491.6 s) in REPORT_STAGE2C.md sec. 4.",
+        "id": "B6D2C-R1-04",
+        "requested_action": "Update docstring and round 1491.6 s to 1492 s if convenient in a future cleanup. Non-blocking.",
+        "severity": "suggestion",
+        "target": "sim/lab/b6d/stage2c/run_stage2c.py:8; research/track-b/B6d-two-body-solver-control/REPORT_STAGE2C.md:64"
+      }
+    ],
+    "independence_note": "Independently audited all 18 files in .lab/PATCH.diff for scope_paths compliance, frozen-file integrity, solver SHA-256 digests, and manifest checksums (including LF-only check on stage2c/SHA256SUMS.txt and independent raw/LF/CRLF hashing of all 9 stage-2b files). Re-ran run_stage2c.py manifest, rerun-check, and clean-tree analyze into $LAB_SCRATCH and verified byte-for-byte identity against all 8 corresponding committed outputs. Independently re-derived from scratch (without importing run_stage2c.py) all X1/X2/X3 estimators from ck_rows.csv and stage-2a/2b ladder.csv, all B6c tests (a1)-(c) and F1 from PLAN.md sec. 5 & A1, pilot/rerun budget projections, and timing totals. Analytically verified strict monotonicity of g(p) in order_p and executed 10 adversarial edge-case controls on extrapolate(), verdict_one(), verdicts(), and tests(). Independently compiled the unmodified stage-2b solver into $LAB_SCRATCH and executed 28 independent solves: G_ref tol=1e-11 bc=two (4 solves -> 8/8 checkpoint rows identical to stage2b/ladder.csv), G_ref tol=1e-13 both BCs (8 solves -> 8/8 final-checkpoint rows identical to ck_rows.csv), plus BOTH un-re-executed r0 groups — S125_H20 tol=1e-11 both BCs (8 solves -> 16/16 fields identical to ladder.csv) and G_h16 tol=1e-13 both BCs (8 solves -> 16/16 fields identical to tolerance.csv). Independently ran make verify and make replay-check unpiped and verified exit 0 on both.",
+    "reproduced": [
+      {
+        "cmd": "cd research/track-b/B6d-two-body-solver-control && shasum -a 256 -c PREREG_STAGE2C.sha256.txt && cd ../../../data/lab/b6d/stage2c && shasum -a 256 -c SHA256SUMS.txt",
+        "matched": true,
+        "notes": "PREREG_STAGE2C.md OK; all 12 files in data/lab/b6d/stage2c/SHA256SUMS.txt OK; 0 CR bytes in SHA256SUMS.txt; both solver source SHA-256 digests match."
+      },
+      {
+        "cmd": "B6D2C_OUT=$LAB_SCRATCH/rev_clean_out python3 -I sim/lab/b6d/stage2c/run_stage2c.py manifest && rerun-check && analyze; cmp against data/lab/b6d/stage2c/*",
+        "matched": true,
+        "notes": "All 8 generated files (manifest_check.csv, rerun_check.csv, tolerance.csv, ladder.csv, extrapolation.csv, rescore.csv, control.csv, summary.txt) matched the committed files byte-for-byte. RERUN-CHECK PASS (64 fields)."
+      },
+      {
+        "cmd": "Independent Python audit of manifest, timing, pilot/budget projections, X1/X2/X3, B6c rescore, PATCH.diff scope, and 10 adversarial edge-case controls on run_stage2c.py",
+        "matched": true,
+        "notes": "All 9 stage-2b files verified (0 CR/CRLF, 2 txt raw match, 7 csv LF->CRLF match); timing totals 1256.802 + 109.620 = 1366.422 s <= 1500 s; pilot T_proj = 2529.7 s; all ck_rows and rescore values exact match; 18/18 patch files within scope_paths, 0 binaries, 147488 bytes; 10/10 adversarial controls passed."
+      },
+      {
+        "cmd": "Independent compilation of sim/lab/b6d/stage2b/e7_two_body_b6d_bc2.cpp into $LAB_SCRATCH and execution of 28 solves: G_ref (tol 1e-11 bc=two; tol 1e-13 both BCs), S125_H20 (tol 1e-11 both BCs), and G_h16 (tol 1e-13 both BCs)",
+        "matched": true,
+        "notes": "G_ref tol=1e-11 bc=two matched stage2b/ladder.csv 8/8 checkpoint rows (42/42 non-wall_s fields); G_ref tol=1e-13 matched ck_rows.csv 8/8 final-checkpoint rows (42/42 fields); un-re-executed r0 S125_H20 matched ladder.csv 16/16 aggregate fields; un-re-executed r0 G_h16 tol=1e-13 matched tolerance.csv 16/16 fields."
+      },
+      {
+        "cmd": "make verify (unpiped)",
+        "matched": true,
+        "notes": "exit 0; SUMMARY: 30 passed, 0 failed."
+      },
+      {
+        "cmd": "make replay-check (unpiped)",
+        "matched": true,
+        "notes": "exit 0; REPLAY REGRESSION CHECKS: 82 passed, 0 failed; BOUNDARY SELF-TEST SUMMARY: 11/11 discriminating controls passed; negative control failed 1/82 and exited 1 as required."
+      }
+    ],
+    "summary": "Accept B6d stage 2c revision r1. All six findings from review B6D2C-R0 (F1-F6) are resolved cleanly within the frozen 1500 s budget and strict scope_paths, with no critical or major issues remaining. The stage-2b manifest discrepancy is now accurately identified as a 7/7 CSV LF->CRLF line-ending effect and the r0 claim retracted. Clean-tree analysis reproduces all 8 generated outputs byte-for-byte, all 12 stage-2c data files and PREREG_STAGE2C.md verify their SHA-256 manifests (LF-only), make verify (30/30) and make replay-check (82/82 + 11/11 controls + negative control) exit 0, and independent re-execution of 28 solver jobs—including both r0-only groups skipped by the r1 budget gate (S125_H20 and G_h16 at tol=1e-13)—reproduced every committed string identically. All claims carry proper classifications, N3 scope, and explicit separation of operational shortfalls from scientific verdicts. Only three minor prose/rounding inaccuracies (72 vs 60 reused stage-2b solves; non-conservative rounding of <= tolerance-proxy bounds; minor DictWriter/posthoc.py citation detail) and one minor suggestion were found; none affects any calculation, code path, or verdict.",
+    "verdict": "accept"
+  },
+  "note": "Recorded verbatim by the lab runner from its local invocation log, under owner decision OD-003 (option A). This record is provenance only. It does not change the status of any claim; claims-register updates require a reviewed lab PR."
+}
