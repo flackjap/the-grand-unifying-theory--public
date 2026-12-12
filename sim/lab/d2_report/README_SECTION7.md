@@ -1,0 +1,24 @@
+# D2 r5 — Section 7 (negative results and their scope): checker, value map, negative controls
+
+All commands run from the repository root and only read committed files. Mutated and reconstructed copies go to `$LAB_SCRATCH/d2s7/` (never committed). No log is committed. Section 7 runs no new physics computation: every number in it is a literal from the register text of the cited entry or from a committed data file.
+
+| Command | Purpose |
+|---|---|
+| `python3 -I sim/lab/d2_report/check_section7.py` | Rules S0, L1, L2, R1–R4 (with coverage C1 under R4), U1, B2, G1, G4, G5, O1, A1, A2, V1, N1 (see the docstring) on the block between `D2-SECTION-7-BEGIN/END`. Exit 0 on the committed report. |
+| `python3 -I sim/lab/d2_report/check_section7.py --reconstruct "$LAB_SCRATCH/d2s7/TR.recon_s7.md"` | Also writes the pre-task copy: the Section-7 block and its single header note removed. S0 requires its SHA-256 to equal the pre-task hash `3e081dab…` (in `value_map_section7.json`), so Sections 3 and 4, the outline and the other header notes are byte-identical. |
+| `python3 -I sim/lab/d2_report/check_section4_c1a.py --report "$LAB_SCRATCH/d2s7/TR.recon_s7.md" --reconstruct "$LAB_SCRATCH/d2s7/TR.recon_c1a.md"`, then the force and Section 3 checkers as in `README_SECTION4_C1A.md` | The unchanged earlier checkers on reconstructed copies. Their S0 rules reject text after their own end markers by design, so on the committed post-task file they report S0 only. |
+| `python3 -I sim/lab/d2_report/run_negative_controls_section7.py` | Positive control, the reconstruction chain above (P01–P03), and 19 corrupted copies: N01 wrong status, N02 wrong kind, N03 wrong number, N04 missing label, N05 negative result generalized to the foundational hypothesis, N06 operational failure cited as evidence, N07 missing N3 sentence, N08 unreg citation without a row, N09 audit verdict without a fix, N10 end marker removed, N11 POSSIBLE-ARTEFACT without its dependence, N12 a byte changed in Section 3, N13 coverage heading removed, N14 operational-failure unit citing a register entry; added in revision r1: N15 an extra "Negative result" unit with no audit row (A2), N16 "not minor: they refute the foundational hypothesis" (G5), N17 the paraphrase "matter cannot be an excitation of space" (G5), N18 "four of the five" changed to "all five" with its tally (V1), N19 the B6-23 audit row removed (A2). Each must exit non-zero and report the expected rule. Every mutation except N12 must have its first target occurrence inside the Section-7 block, otherwise the control counts as broken. |
+
+`value_map_section7.json`:
+- `values`: literals that must occur both in the block and in their source (the register text of the named entry, or a committed file). N1 requires every decimal with at least three significant mantissa digits in a statement unit to lie inside one of these occurrences.
+- `coverage`: the objective items (a)–(g), each with a `### 7.n (x)` heading and the register IDs its subsection must cite.
+- `negative_results`: the register IDs that must each have a row in the strongest-claims audit (§7.12). Rule A2 does not depend on this list: every non-OPEN_QUESTION register ID cited in a unit containing "Negative result", or in a §7.6 unit, must also be cited in an audit row.
+- `qualifiers`: terms that any unit citing the entry must contain (for example "not a continuum statement" for B4K-15).
+- `audit_fixes`: the changed wording that each NEEDS-QUALIFICATION audit row points to; it must occur outside the audit table.
+
+Limits:
+- V1 checks literals, not their context. A correct number attached to the wrong grid or setting would pass V1 if the literal itself is unchanged.
+- G1, G5 and O1 are keyword heuristics with negation detection. They catch the listed mutations but cannot prove that no overstatement or generalization exists. Since r1, G5 requires a scoping phrase ("neither for nor against", "not a statement about", "not generalized", "says nothing about", "does not bear on", "not evidence for/against") in any sentence that names the hypothesis, other model classes, or space-excitation wording; a bare "not" no longer suffices. A paraphrase that avoids all of the trigger words (for example one that never mentions space, the hypothesis or model classes) can still pass.
+- A2 recognizes a negative result only by the marker "Negative result" or by its place in §7.6. An unmarked negative result outside §7.6 is caught only if its ID is in `negative_results`.
+- The audit verdicts (ROBUST, NEEDS-QUALIFICATION, POSSIBLE-ARTEFACT) are author judgements. The checker enforces their form (a fix phrase, a named dependence, an OPEN_QUESTION citation), not their correctness.
+- The operational-failure rows cite `docs/lab/OPERATIONS_ASSESSMENT_2026-12-08.md` and `docs/research/OWNER_DECISIONS.md` by line. The checker verifies that a path and a line number are present, not what the cited line says.

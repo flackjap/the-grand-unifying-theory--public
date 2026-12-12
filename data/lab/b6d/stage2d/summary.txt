@@ -1,0 +1,24 @@
+B6d stage 2d summary (PREREG_STAGE2D.md governs; section-7 rule imported from stage 2c unchanged). Fractions unless 'pp' (= 100 x fraction).
+u_alg (committed stage-2c tolerance proxy) = 1.702e-08
+Reproduction gate (S125_H25, 8 solves, string identity vs stage-2c ck_rows.csv): PASS
+Discriminating control C1-C4 (imported stage-2c code): PASS; byte-identical to committed stage-2c control.csv: YES
+X3 limit tc: x_inf = 1.0191936851, x_inf-1 = +1.9194 pp, U = 0.0303 pp (max u_h 0.0220, u_L 0.0082, u_alg 1.70e-06) p: s=1:2.6171 s=1.25:2.2697 s=1.5:2.1424 q: 1.9492 -> UNDECIDED
+X3 limit or: x_inf = 1.0192336007, x_inf-1 = +1.9234 pp, U = 0.0951 pp (max u_h 0.0222, u_L 0.0729, u_alg 1.70e-06) p: s=1:2.5448 s=1.25:2.2558 s=1.5:2.1377 q: 3.9924 -> UNDECIDED
+VERDICT X3 limit: UNDECIDED
+VERDICT BC comparison: BC-CONSISTENT-LIMIT (|d|/(U_tc+U_or) = 0.032)
+descriptive X1 origin: not extrapolable by the section-7 rule (inadmissible step)
+descriptive X1 two: not extrapolable by the section-7 rule (inadmissible step)
+descriptive X2 origin: not extrapolable by the section-7 rule (inadmissible step)
+descriptive X2 two: not extrapolable by the section-7 rule (inadmissible step)
+Per-grid 100(X3^tc - X3^or) pp (descriptive):
+  h=0.25: s=1:+0.3841  s=1.25:+0.1593  s=1.5:+0.0774
+  h=0.20: s=1:+0.3835  s=1.25:+0.1591  s=1.5:+0.0773
+  h=0.16: s=1:+0.3830  s=1.25:+0.1590  s=1.5:+0.0773
+Per-grid 100(X3-1) pp:  tc | or
+  s=1: h=0.25: +1.9015 | +1.5175  h=0.20: +1.9174 | +1.5340  h=0.16: +1.9263 | +1.5433
+  s=1.25: h=0.25: +1.8814 | +1.7221  h=0.20: +1.9012 | +1.7420  h=0.16: +1.9131 | +1.7540
+  s=1.5: h=0.25: +1.8703 | +1.7929  h=0.20: +1.8921 | +1.8148  h=0.16: +1.9056 | +1.8283
+q comparison (descriptive, non-binding) two: fitted q = 1.9492; historical pre-registered prediction (PREREG_STAGE2D sec. 8, superseded in part by REPORT_STAGE2D sec. 6.3): effective q = 2.0000, leading order 2 only if the limiting charge mismatch C'_inf - C_1d is nonzero (premise N2, open), BC-specific order >=3, amplitude not fixed (induced moments) -> within 0.5
+q comparison (descriptive, non-binding) origin: fitted q = 3.9924; historical pre-registered prediction (PREREG_STAGE2D sec. 8, superseded in part by REPORT_STAGE2D sec. 6.3): effective q = 2.9314, leading order 2 only if the limiting charge mismatch C'_inf - C_1d is nonzero (premise N2, open), BC-specific order 3 (superseded; r2: O(L^-4) under premise N4) -> not within 0.5
+h-extrapolated 100(X3^or - X3^tc) pp vs pre-registered origin-BC term B_or (diagnostic of the superseded uniform-mode approximation, descriptive): s=1: observed -0.3820, predicted -0.3331; s=1.25: observed -0.1587, predicted -0.1731; s=1.5: observed -0.0771, predicted -0.1010
+Solve wall time used (gate + pilot + ladder commands): 964.0 s of 1800 s

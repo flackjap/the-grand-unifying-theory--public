@@ -1,0 +1,39 @@
+B6d stage 2c summary (PREREG_STAGE2C.md governs). Fractions unless 'pp' (= 100 x fraction).
+Mode: clean tree (no raw logs in $LAB_SCRATCH/b6d2c/raw): tolerance.csv and ladder.csv taken from data/lab/b6d/stage2c; extrapolation, control, rescore and this summary recomputed
+Tolerance proxy (1e-11 -> 1e-13), R0=24: u_alg = 1.702e-08 (1.70e-06 pp); complete=True
+Discriminating control (synthetic ladders C1-C4): PASS
+X3 limit tc: NOT-EXTRAPOLABLE ['missing/unconverged cell']
+X3 limit or: NOT-EXTRAPOLABLE ['missing/unconverged cell']
+VERDICT X3 limit: NOT-EXTRAPOLABLE
+VERDICT BC comparison: BC-NOT-DETERMINED
+Per-grid 100(X3^tc - X3^or) pp (descriptive):
+  h=0.25: s=1:+0.3841  s=1.25:+0.1593  s=1.5:+0.0774
+  h=0.20: s=1:+0.3835  s=1.25:+0.1591  s=1.5:n/a
+  h=0.16: s=1:+0.3830  s=1.25:n/a  s=1.5:n/a
+Per-grid 100(X3-1) pp:  tc | or
+  s=1: h=0.25: +1.9015 | +1.5175  h=0.20: +1.9174 | +1.5340  h=0.16: +1.9263 | +1.5433
+  s=1.25: h=0.25: +1.8814 | +1.7221  h=0.20: +1.9012 | +1.7420  h=0.16: n/a | n/a
+  s=1.5: h=0.25: +1.8703 | +1.7929  h=0.20: n/a | n/a  h=0.16: n/a | n/a
+Reproduction: tc PASS, or PASS -> stage-2b reuse YES
+Re-scoring control: origin F1 |X1-1| = 2.0065% (registered 2.0065%) -> PASS
+B6c tests on the six-grid set, R0 in {24,30,36}:  origin (stage 2a) -> two-centre (stage 2b)
+  a1  PASS -> PASS
+  a2  PASS -> PASS
+  a3  FAIL -> PASS   [CHANGED]
+  a   FAIL -> PASS   [CHANGED]
+  b   FAIL -> PASS   [CHANGED]
+  c   FAIL -> PASS   [CHANGED]
+  c@2% FAIL -> PASS   [CHANGED]
+  F1  FAIL -> PASS   [CHANGED]
+  F1 cell tc: X1-1 = -0.2402%
+  worst a3 (tc): G_r80 R0=24 value +0.4340% threshold 2.0000%
+  worst b (tc): G_r80 R0=24 value +0.4581% threshold 2.0000%
+  worst c (tc): G_r52 R0=24 value +1.9312% threshold 2.0000%
+  a2 spread (tc) R0=24: 0.0384%
+  a2 spread (tc) R0=30: 0.0314%
+  a2 spread (tc) R0=36: 0.0298%
+  a3 h-Richardson (tc) R0=24: +0.4508% (p=0.727)
+  a3 h-Richardson (tc) R0=30: -0.2725% (p=0.372)
+  a3 h-Richardson (tc) R0=36: -0.1710% (p=0.319)
+Compute used (solver command wall time): 1366.4 s of 1500 s (r0 1256.8 s, r1 re-execution 109.6 s)
+r1 re-execution vs committed r0 strings (ck_rows.csv -> rerun_check.csv): PASS, 64 fields compared, 4 grid/condition groups NOT-RUN (operational: r1 budget gate)

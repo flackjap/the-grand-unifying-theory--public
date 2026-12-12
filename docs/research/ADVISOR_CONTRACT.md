@@ -24,6 +24,7 @@ The runner commits **directly to `main`**, fast-forward only, touching only thes
 - `docs/research/OWNER_DECISIONS.md` and `docs/research/owner-decisions.json`: the owner-decision register.
 - `docs/research/review-records/<task_id>/*.json`: verbatim review records (owner decision OD-003), in the same commit as the report.
 - `docs/research/daily-reports/LATEST.json`: the manifest. It goes in a **separate, later commit**.
+- `docs/research/daily-reports/catch-up/<run_id>.md` and `.json`: catch-up review handoffs (report first, then manifest with `LATEST.json`).
 
 Order: the report and register are committed and pushed first. Then the manifest is committed on top. So `report_ref` always resolves to a commit that already contains the completed report, and that commit is an ancestor of the manifest commit. If anyone commits to `main` in between, the runner rebuilds its commit on the new tip. It never force-pushes, rebases or rewrites history.
 
@@ -33,13 +34,17 @@ Order: the report and register are committed and pushed first. Then the manifest
 |---|---|
 | `run_id` | Unique, `[A-Za-z0-9-]` (e.g. `lab-20261129-1730-ab12`). |
 | `date` | `YYYY-MM-DD`, Europe/Belgrade. |
-| `status` | One of `READY`, `COMPLETED_WITH_ERRORS`, `INCOMPLETE` (the disclosure filter withheld part of the scientific content, or could not certify the handoff), `IN_PROGRESS`, `NO_RESEARCH_RUN`. |
+| `schema`, `kind` | `gutlab-daily-manifest/3` and `daily`, or `gutlab-catch-up-manifest/1` and `catch_up` (see below). |
+| `status` | Review readiness of the evidence handoff (owner authorization 2026-12-11): `READY`; `INCOMPLETE` (the disclosure filter could not certify the handoff, withheld part of the scientific content, or an evidence ref does not resolve); `NO_ELIGIBLE_EVIDENCE` (nothing completed, reviewed, integrated and screen-clean); `IN_PROGRESS`; `NO_RESEARCH_RUN`. Manifests before 2026-12-12 (schema `/2`) also used `COMPLETED_WITH_ERRORS` here; that value now appears only in `execution_status`. |
+| `execution_status` | How the day's research runs ended, independent of `status`: `COMPLETED`, `COMPLETED_WITH_ERRORS` (a run stopped on an ERROR or BLOCKER, such as a provider usage cap), `IN_PROGRESS`, `NO_RESEARCH_RUN`; `NOT_APPLICABLE` for a catch-up. An execution error does not by itself block review of work that was completed, reviewed and integrated, and it never promotes work that was not. |
+| `execution` | `{status, runs: [{run_id, status, note}], tasks: {status: count}}`. Run notes that fail the disclosure screen are replaced by a notice. |
 | `narrative` | `reporter` (Claude reporter narrative) or `deterministic` (fallback built from recorded task results and reviews when the reporter is unavailable or its narrative fails the screen; complete, never truncated, no interpretation added). |
-| `ready_for_review` | `true` only when `status` is `READY`. |
+| `ready_for_review` | `true` only when `status` is `READY`. `READY` requires: the runs have ended; a certifiable disclosure filter; every candidate evidence ref resolves; at least one listed artifact; the whole report (with every path it names) passes the screen. |
 | `report_path` | Repository-relative path of the report. |
 | `report_ref` | Immutable commit SHA containing the completed report. |
-| `evidence` | `[{path, ref, task_id, branch, pr, review}]`. Only committed artifacts with an accepting independent review, each verified to exist at `ref` and to pass the disclosure screen (allowlist, whole-artifact content, indirect references). |
+| `evidence` | `[{path, ref, task_id, branch, pr, review}]`. Only artifacts of tasks that finished (`DONE`), were integrated and carry an accepting independent review, each verified to exist at `ref` and to pass the disclosure screen (allowlist, whole-artifact content, indirect references). |
 | `pending_not_ready` | Work that exists but is **not** ready for scientific review (unreviewed, uncommitted, or awaiting cross-provider review). Artifacts withheld by the disclosure screen appear only as a count, never by path. |
+| `open_catch_up_handoffs` | Catch-up handoffs (below) published as `READY` whose guidance has not arrived yet: `[{report_run_id, day, manifest_path, manifest_ref, report_ref, expected_guidance_path}]`. |
 | `review_records` | Paths of the review records for the day's tasks (provenance only; they change no claim status). |
 | `disclosure` | Filter provenance: allowlist hash, self-test result, counts of listed and withheld evidence, withheld report sections, whether the register was updated, review records added or attested. |
 | `owner_decisions_path` | Path of the owner-decision register. |
@@ -47,6 +52,8 @@ Order: the report and register are committed and pushed first. Then the manifest
 | `policy_sha256`, `generated_at`, `notes` | Provenance. |
 
 **Disclosure (owner authorization 2026-12-03).** The handoff fails closed. Everything listed has passed the lab's disclosure filter (lab policy §5c): an owner-approved allowlist, a whole-artifact content screen (mixed-scope artifacts are withheld whole, never partially redacted), and a check of every repository path the artifact names. `READY` requires the filter's built-in self-test to pass. Paths the lab did not list may not have been screened; this includes the targets of references into owner-approved governance and standards text.
+
+**Catch-up review handoffs (owner authorization 2026-12-11).** Evidence that an earlier non-`READY` daily handoff listed, but that no `READY` handoff ever listed, is handed over again in a catch-up handoff. Its report is `docs/research/daily-reports/catch-up/<run_id>.md` and its manifest `docs/research/daily-reports/catch-up/<run_id>.json` (run ids start with `catchup-`); `LATEST.json` carries the same manifest until the next daily handoff, which then lists it under `open_catch_up_handoffs`. Each evidence item keeps its original `ref` and adds `original_date`, `original_run_id`, `original_report_path` and `original_report_ref`; `covers` names the original handoffs. Every item is re-checked when the catch-up is built: the task must still be `DONE` at the same integrated commit with an accepting review, the ref must resolve and the artifact must pass today's screen. Artifacts withheld earlier were never listed and are never candidates. A task whose recorded results cannot be shown in the catch-up report is left out whole (`pending_not_ready` status `LEFT_OUT`), so no artifact is listed without the results and review it belongs to. A catch-up is published only when it is `READY`. Historical reports and manifests are never rewritten. Guidance for a catch-up uses its own date and run id: `docs/research/steering/<catch-up date>-<catch-up run_id>.md`, citing its `report_ref`.
 
 **What GPT-6.2 reads:** `LATEST.json` on `main`, then the listed `report_path` at `report_ref`, the listed `evidence` paths at their refs, and the listed `review_records`. No branch enumeration or repository search is needed. The manifest is not authorization to access protected submissions.
 

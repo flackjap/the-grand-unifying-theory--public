@@ -128,6 +128,9 @@ VALUE_MAP_R3 = os.path.join(HERE, 'value_map_r3.json')        # r3: B4K and B6D 
 MAPPING_R3 = os.path.join(HERE, 'review_mapping_r3.json')     # r3: B4k/B6d artifacts, records, mappings
 VALUE_MAP_R4 = os.path.join(HERE, 'value_map_r4.json')        # r4: B4K step 4, B6D stage 2b, C1N entries
 MAPPING_R4 = os.path.join(HERE, 'review_mapping_r4.json')     # r4: records t1210-*, supersedes r3 record_pending artifacts
+VALUE_MAP_R5 = os.path.join(HERE, 'value_map_r5.json')        # r5: B6D stage 2c/2d entries
+MAPPING_R5 = os.path.join(HERE, 'review_mapping_r5.json')     # r5: other records only (additive)
+R4_ROWS = os.path.join(HERE, 'r4_rows_sha256.json')           # r5: R14 snapshot of r4 rows
 BASELINE = os.path.join(HERE, 'r1_status_baseline.json')       # r2: r1 statuses
 RANK = {'UNREVIEWED': 0, 'REVIEWED-SAME-PROVIDER': 1, 'REVIEWED-CROSS-PROVIDER': 2}
 
@@ -1191,6 +1194,152 @@ def check_reviews(text, mapping, baseline, records, cited_override, log):
     return failures
 
 
+# ---------------------------------------------------------------- r5 revision 1: R15 crosswalk, R16 limit sentences
+def report_items(path, verdict_head, negative_head):
+    """R15: source items of a report, extracted from the report itself.
+    verdict: every data row of the table in the section whose heading starts with verdict_head;
+    negative: every top-level bullet of the section whose heading starts with negative_head;
+    open: every line starting with '- **[OQ]**' anywhere in the report.  Returns {line_no: category}."""
+    lines = rd(path).split('\n')
+    items = {}
+    sect = None
+    for n, l in enumerate(lines, start=1):
+        if l.startswith('## '):
+            sect = 'v' if l.startswith(verdict_head) else ('n' if l.startswith(negative_head) else None)
+            continue
+        if l.startswith('- **[OQ]**'):
+            items[n] = 'open'
+        elif sect == 'v' and l.startswith('| ') and not (n < len(lines) and lines[n].startswith('|---')):
+            items[n] = 'verdict'
+        elif sect == 'n' and l.startswith('- '):
+            items[n] = 'negative'
+    return items
+
+
+def check_crosswalk(text, spec, log):
+    """R15 (r5 revision, review R5-02): every source verdict, negative result and open question of the
+    stage-2c/2d reports maps to exactly one register entry in the crosswalk table, and that entry cites it."""
+    failures = []
+    head = spec['heading']
+    i = text.find(head)
+    if i < 0:
+        return ['R15: crosswalk heading %r missing' % head]
+    rows = []
+    for line in text[i + len(head):].split('\n'):
+        if line.startswith('#'):
+            break
+        if line.startswith('| ') and not line.startswith('|---'):
+            cells = [c.strip() for c in split_row(line)]
+            if len(cells) == 4 and cells[0].startswith('`'):
+                rows.append(cells)
+    meta = parse_meta(text)
+    src = {eid: source for (eid, claim, scope, source, raw) in parse_register(text)}
+    cov = None
+    for line in text.split('\n'):
+        if line.startswith('| '):
+            cells = [c.strip() for c in split_row(line)]
+            if len(cells) == 5 and cells[0] == spec['family']:
+                cov = set(x for c in cells[1:] for x in expand_ids(c))
+    if cov is None:
+        failures.append('R15: coverage-table row %s missing' % spec['family'])
+        cov = set()
+    expected = {}
+    for rep in spec['reports']:
+        base = os.path.basename(rep['file'])
+        for n, cat in report_items(rep['file'], rep['verdict_section'], rep['negative_section']).items():
+            expected['%s:%d' % (base, n)] = (rep['file'], n, cat)
+    seen = {}
+    for cells in rows:
+        loc, cat, label, eid = cells[0].strip('`'), cells[1], cells[2], cells[3]
+        seen.setdefault(loc, []).append(eid)
+        if loc not in expected:
+            failures.append('R15: crosswalk row %s names no extracted source item' % loc)
+            continue
+        path, n, ecat = expected[loc]
+        if cat != ecat:
+            failures.append('R15: %s is a %s item, crosswalk says %s' % (loc, ecat, cat))
+        if eid not in meta:
+            failures.append('R15: %s maps to absent entry %s' % (loc, eid))
+            continue
+        if ecat == 'open' and meta[eid][0] != 'OPEN_QUESTION' and not label.startswith('answered'):
+            failures.append('R15: open question %s maps to %s entry %s without being marked answered'
+                            % (loc, meta[eid][0], eid))
+        rng = [(int(a), int(b or a)) for a, b in
+               re.findall(re.escape(os.path.basename(path)) + r':(\d+)(?:[–-](\d+))?', src.get(eid, ''))]
+        if not any(a <= n <= b for a, b in rng):
+            failures.append('R15: %s does not cite %s in its Source cell' % (eid, loc))
+        if eid not in cov:
+            failures.append('R15: destination %s of %s not named in the %s coverage-table row' % (eid, loc, spec['family']))
+    for loc in sorted(expected):
+        k = len(seen.get(loc, []))
+        if k != 1:
+            failures.append('R15: source item %s (%s) mapped %d times, expected exactly 1' % (loc, expected[loc][2], k))
+    cats = {}
+    for loc, (p, n, c) in expected.items():
+        cats[c] = cats.get(c, 0) + 1
+    log('R15: %d source items (%s), %d crosswalk rows' % (len(expected), ', '.join('%s=%d' % kv for kv in sorted(cats.items())),
+                                                         len(rows)))
+    return failures
+
+
+SENT_SPLIT = re.compile(r'(?<=\.)\s+')
+
+
+def limit_texts(text, spec):
+    """R16: (label, text) for the claims of spec['entries'] and the r5 notes of spec['note_entries']."""
+    out = []
+    claims = {eid: claim for (eid, claim, scope, source, raw) in parse_register(text)}
+    for eid in spec['entries']:
+        out.append((eid, claims.get(eid, '')))
+    head = spec['note_heading']
+    i = text.find(head)
+    if i >= 0:
+        for line in text[i + len(head):].split('\n'):
+            if line.startswith('#'):
+                break
+            if line.startswith('| '):
+                cells = [c.strip() for c in split_row(line)]
+                if len(cells) == 3 and cells[0] in spec['note_entries']:
+                    out.append(('r5 note ' + cells[0], cells[1]))
+    return out
+
+
+def check_limit_sentences(text, spec, log):
+    """R16 (r5 revision, review R5-01): in the r5 entries and r5 notes, (A) every sentence that carries a
+    hold/fail/pass verdict word must be one of the approved sentences, so a contradictory verdict cannot be
+    added beside the required wording; (B) no sentence may affirm a hold or a fail 'in the limit' without a
+    negation, whether approved or not."""
+    failures = []
+    vword = re.compile(spec['verdict_word_re'], re.I)
+    limit = re.compile(spec['limit_word_re'], re.I)
+    neg = re.compile(spec['negator_re'], re.I)
+    approved = set(spec['approved'])
+    n_sent = n_verd = 0
+    used = set()
+    texts = limit_texts(text, spec)
+    found = set(lbl for lbl, t in texts if t)
+    for eid in spec['entries'] + ['r5 note ' + e for e in spec['note_entries']]:
+        if eid not in found:
+            failures.append('R16: %s not found' % eid)
+    for lbl, t in texts:
+        for s in SENT_SPLIT.split(t.strip()):
+            n_sent += 1
+            if not vword.search(s):
+                continue
+            n_verd += 1
+            if s not in approved:
+                failures.append('R16: %s: unapproved verdict sentence %r' % (lbl, s))
+            else:
+                used.add(s)
+            if limit.search(s) and not neg.search(s):
+                failures.append('R16: %s: sentence affirms a hold/fail in the limit: %r' % (lbl, s))
+    for s in sorted(approved - used):
+        failures.append('R16: approved sentence no longer present (stale): %r' % s)
+    log('R16: %d sentences in %d texts, %d with verdict words, all approved and none affirming a limit hold/fail'
+        % (n_sent, len(texts), n_verd) if not failures else 'R16: %d problems' % len(failures))
+    return failures
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('--corrupt', help='ENTRY:TOKEN negative control')
@@ -1213,6 +1362,8 @@ def main():
                     help='r2 negative control: add a full "supported" mapping of ENTRY to disposition INDEX in memory')
     ap.add_argument('--flip-text', nargs=3, metavar=('ENTRY', 'OLD', 'NEW'),
                     help='r4 negative control: replace raw text in the row of ENTRY in memory (no spec change)')
+    ap.add_argument('--drop-crosswalk', metavar='LOCATOR',
+                    help='r5 negative control: remove the crosswalk row of LOCATOR (e.g. REPORT_STAGE2D.md:27) in memory')
     ap.add_argument('--brief', action='store_true', help="do not print per-token 'ok' lines")
     args = ap.parse_args()
     out = []
@@ -1279,6 +1430,26 @@ def main():
                 else:
                     pre0.append('review_mapping_r4.json redefines %s %s of an earlier mapping' % (k, key))
         mapping[k].update(mapping4[k])
+    # r5: value map for B6D-21 ... B6D-37 (B6d stages 2c/2d) and review mapping r5 (other records only).
+    # Additive: r5 may not redefine any earlier artifact, record or entry, and it relaxes nothing of r1-r4.
+    with open(VALUE_MAP_R5, encoding='utf-8') as fh:
+        vmap5 = json.load(fh)
+    for e in vmap5['entries']:
+        for sp in e['values']:
+            if sp['kind'] == 'quote':
+                sp['standalone'] = True
+    vmap['entries'] += vmap5['entries']
+    vmap['assertions'] += vmap5.get('assertions', [])
+    vmap['verdicts'].extend(vmap5.get('verdicts', []))
+    with open(MAPPING_R5, encoding='utf-8') as fh:
+        mapping5 = json.load(fh)
+    if mapping5['status_rule_sha256'] != mapping['status_rule_sha256']:
+        pre0.append('review_mapping_r5.json records a different status-rule hash than review_mapping_r2.json')
+    for k in ('artifacts', 'other_records', 'entries'):
+        for key in mapping5[k]:
+            if key in mapping[k]:
+                pre0.append('review_mapping_r5.json redefines %s %s of an earlier mapping' % (k, key))
+        mapping[k].update(mapping5[k])
     if args.flip_text:
         fe, fo, fn = args.flip_text
         lines = reg_text.split('\n')
@@ -1292,6 +1463,13 @@ def main():
         if not hit:
             pre0.append('flip-text target %s %r not found' % (fe, fo))
         reg_text = '\n'.join(lines)
+    if args.drop_crosswalk:
+        lines = reg_text.split('\n')
+        keep = [l for l in lines if not l.startswith('| `%s` |' % args.drop_crosswalk)]
+        if len(keep) == len(lines):
+            pre0.append('drop-crosswalk target %s not found' % args.drop_crosswalk)
+        reg_text = '\n'.join(keep)
+        log('NEGATIVE CONTROL: crosswalk row %s removed in memory (only R15 can catch it)' % args.drop_crosswalk)
     pre = list(pre0)
     if args.promote:
         pe, ps = args.promote
@@ -1338,6 +1516,26 @@ def main():
         cited_override[args.cited_revision[0]] = int(args.cited_revision[1])
     failures = pre + check(reg_text, vmap, corrupt=args.corrupt, inject=args.inject,
                            replace=args.replace, retag=args.retag, log=log)
+    # R14 (r5): the Claim, Kind, Scope and Source cells of every r4 row are byte-identical to the r4 snapshot.
+    with open(R4_ROWS, encoding='utf-8') as fh:
+        r4rows = json.load(fh)['rows']
+    cur = {}
+    for line in reg_text.split('\n'):
+        if line.startswith('| '):
+            cells = split_row(line)
+            eid = cells[0].strip().strip('*') if len(cells) == 7 else ''
+            if re.match(r'^[A-Z0-9]+(-[A-Za-z0-9]+)+$', eid):
+                cur[eid] = hashlib.sha256('\x1f'.join(cells[1:5]).encode('utf-8')).hexdigest()
+    n14 = 0
+    for eid, h in sorted(r4rows.items()):
+        if cur.get(eid) != h:
+            failures.append('%s: Claim/Kind/Scope/Source differ from the r4 snapshot (R14)' % eid)
+        else:
+            n14 += 1
+    log('R14: %d of %d r4 rows unchanged in Claim, Kind, Scope and Source' % (n14, len(r4rows)))
+    # R15/R16 (r5 revision 1, review findings R5-02 and R5-01); specs in value_map_r5.json.
+    failures += check_crosswalk(reg_text, vmap5['crosswalk'], log)
+    failures += check_limit_sentences(reg_text, vmap5['limit_sentences'], log)
     records = load_records(mapping, drop_task=args.drop_record)
     failures += check_reviews(reg_text, mapping, baseline, records, cited_override, log)
     log('files read (SHA-256):')

@@ -1,0 +1,54 @@
+bc,s,term,value_pp,note
+two,1,T_tail_linearized_prereg,0.011317,"4 pi C dC/(Lr^2|F|), X3->1"
+two,1,T_tail_full_first_order,0.011539,"X3inf*2pi(C'^2-C^2)/(Lr^2|F|), X3inf=1.0191936851, C'=2.019660435 (S125_H25 R=24)"
+two,1.25,T_tail_linearized_prereg,0.007243,"4 pi C dC/(Lr^2|F|), X3->1"
+two,1.25,T_tail_full_first_order,0.007385,"X3inf*2pi(C'^2-C^2)/(Lr^2|F|), X3inf=1.0191936851, C'=2.019660435 (S125_H25 R=24)"
+two,1.5,T_tail_linearized_prereg,0.005030,"4 pi C dC/(Lr^2|F|), X3->1"
+two,1.5,T_tail_full_first_order,0.005129,"X3inf*2pi(C'^2-C^2)/(Lr^2|F|), X3inf=1.0191936851, C'=2.019660435 (S125_H25 R=24)"
+two,2,T_tail_linearized_prereg,0.002829,"4 pi C dC/(Lr^2|F|), X3->1"
+two,2,T_tail_full_first_order,0.002885,"X3inf*2pi(C'^2-C^2)/(Lr^2|F|), X3inf=1.0191936851, C'=2.019660435 (S125_H25 R=24)"
+two,4,T_tail_linearized_prereg,0.000707,"4 pi C dC/(Lr^2|F|), X3->1"
+two,4,T_tail_full_first_order,0.000721,"X3inf*2pi(C'^2-C^2)/(Lr^2|F|), X3inf=1.0191936851, C'=2.019660435 (S125_H25 R=24)"
+origin,1,T_tail_linearized_prereg,0.011206,"4 pi C dC/(Lr^2|F|), X3->1"
+origin,1,T_tail_full_first_order,0.011426,"X3inf*2pi(C'^2-C^2)/(Lr^2|F|), X3inf=1.0192336007, C'=2.019646439 (S125_H25 R=24)"
+origin,1,a0_uniform_mode_R24,-1.438651e-04,"fraction (not pp); a0_origin(24,C')"
+origin,1,B_numerator_term,-0.330819,dD1/F_corr with C'(R) a0(R) difference
+origin,1,B_force_response_term,0.028049,-X3 2 a0 F_raw/F_corr
+origin,1,B_corrected_total,-0.302770,numerator + force response
+origin,1,observed_gap_or_minus_tc,-0.381951,"h-extrapolated, from extrapolation.csv (descriptive)"
+origin,1.25,T_tail_linearized_prereg,0.007172,"4 pi C dC/(Lr^2|F|), X3->1"
+origin,1.25,T_tail_full_first_order,0.007313,"X3inf*2pi(C'^2-C^2)/(Lr^2|F|), X3inf=1.0192336007, C'=2.019646439 (S125_H25 R=24)"
+origin,1.25,a0_uniform_mode_R24,-7.419568e-05,"fraction (not pp); a0_origin(24,C')"
+origin,1.25,B_numerator_term,-0.171912,dD1/F_corr with C'(R) a0(R) difference
+origin,1.25,B_force_response_term,0.014466,-X3 2 a0 F_raw/F_corr
+origin,1.25,B_corrected_total,-0.157446,numerator + force response
+origin,1.25,observed_gap_or_minus_tc,-0.158655,"h-extrapolated, from extrapolation.csv (descriptive)"
+origin,1.5,T_tail_linearized_prereg,0.004981,"4 pi C dC/(Lr^2|F|), X3->1"
+origin,1.5,T_tail_full_first_order,0.005078,"X3inf*2pi(C'^2-C^2)/(Lr^2|F|), X3inf=1.0192336007, C'=2.019646439 (S125_H25 R=24)"
+origin,1.5,a0_uniform_mode_R24,-4.310620e-05,"fraction (not pp); a0_origin(24,C')"
+origin,1.5,B_numerator_term,-0.100283,dD1/F_corr with C'(R) a0(R) difference
+origin,1.5,B_force_response_term,0.008404,-X3 2 a0 F_raw/F_corr
+origin,1.5,B_corrected_total,-0.091878,numerator + force response
+origin,1.5,observed_gap_or_minus_tc,-0.077111,"h-extrapolated, from extrapolation.csv (descriptive)"
+origin,2,T_tail_linearized_prereg,0.002802,"4 pi C dC/(Lr^2|F|), X3->1"
+origin,2,T_tail_full_first_order,0.002857,"X3inf*2pi(C'^2-C^2)/(Lr^2|F|), X3inf=1.0192336007, C'=2.019646439 (S125_H25 R=24)"
+origin,2,a0_uniform_mode_R24,-1.825631e-05,"fraction (not pp); a0_origin(24,C')"
+origin,2,B_numerator_term,-0.042641,dD1/F_corr with C'(R) a0(R) difference
+origin,2,B_force_response_term,0.003559,-X3 2 a0 F_raw/F_corr
+origin,2,B_corrected_total,-0.039082,numerator + force response
+origin,4,T_tail_linearized_prereg,0.000700,"4 pi C dC/(Lr^2|F|), X3->1"
+origin,4,T_tail_full_first_order,0.000714,"X3inf*2pi(C'^2-C^2)/(Lr^2|F|), X3inf=1.0192336007, C'=2.019646439 (S125_H25 R=24)"
+origin,4,a0_uniform_mode_R24,-2.290588e-06,"fraction (not pp); a0_origin(24,C')"
+origin,4,B_numerator_term,-0.005371,dD1/F_corr with C'(R) a0(R) difference
+origin,4,B_force_response_term,0.000447,-X3 2 a0 F_raw/F_corr
+origin,4,B_corrected_total,-0.004924,numerator + force response
+two,1,fitted_tc_excess,0.018125,"x_h_inf(s) - x_c_inf, pp (fitted)"
+two,1,magnitude_ratio_T_full_over_excess,0.6366,"descriptive magnitude comparison, not an attribution"
+two,1.25,fitted_tc_excess,0.011732,"x_h_inf(s) - x_c_inf, pp (fitted)"
+two,1.25,magnitude_ratio_T_full_over_excess,0.6295,"descriptive magnitude comparison, not an attribution"
+two,1.5,fitted_tc_excess,0.008223,"x_h_inf(s) - x_c_inf, pp (fitted)"
+two,1.5,magnitude_ratio_T_full_over_excess,0.6237,"descriptive magnitude comparison, not an attribution"
+origin,q_eff,corrected_total_three_point_order,2.9296,"B_corrected_total + T_tail_full on s=(1,1.25,1.5)"
+origin-two,q_obs,observed_gap_three_point_order,3.9206,"order_p of h-extrapolated 100(X3^or-X3^tc) on s=(1,1.25,1.5) (descriptive)"
+two,1,point_pair_force_over_Fcorr,0.997249,"4 pi C'^2/R^2 / |F_corr| at S125_H25 R=24 (fraction, not pp)"
+origin,1,point_pair_force_over_Fcorr,0.995995,"4 pi C'^2/R^2 / |F_corr| at S125_H25 R=24 (fraction, not pp)"

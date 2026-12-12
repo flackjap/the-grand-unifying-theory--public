@@ -89,6 +89,13 @@ def cmd_daily(a):
             print(f"guidance sync failed (continuing with the authorized plan): {e!r}")
         if not a.dry_run:
             catch_up_handoffs(lab.policy, cfg, lab.state)
+            try:  # evidence an earlier non-READY handoff listed but no READY one did
+                m = advisor.publish_catch_up(lab.policy, cfg, lab.state)
+                if m and not m.get("_not_published"):
+                    print(f"catch-up review handoff {m['run_id']}: {m['status']}, {len(m['evidence'])} artifact(s)")
+            except Exception as e:  # noqa: BLE001 - never block research; retried at the next run
+                lab.state.event("catch_up_review_failed", None, None, error=repr(e)[:300])
+                print(f"catch-up review handoff failed (retried next run): {e!r:.200}")
         status = lab.run(max_iterations=a.iterations)
         print(f"run finished: {status}")
     finally:
@@ -187,18 +194,25 @@ def cmd_publish_public(a):
 
 def publish_day(pol, cfg, st, day: str, sci: str, reporter_ok: bool, run_id: str | None = None) -> dict:
     """Compose and publish the day's handoff, failing closed (owner authorization 2026-12-03):
-    READY only if the disclosure filter is certifiable (approved allowlist, passing self-test) and the
-    whole report, including every path it names, passes the screen. Otherwise the narrative falls
-    back to the screened deterministic summary, then to a withheld notice, and READY drops to
-    INCOMPLETE."""
+    READY only if the disclosure filter is certifiable (approved allowlist, passing self-test), at
+    least one completed, reviewed, integrated artifact resolves and passes the screen, no evidence ref
+    is broken, and the whole report, including every path it names, passes the screen. Otherwise the
+    narrative falls back to the screened deterministic summary, then to a withheld notice, and READY
+    drops to INCOMPLETE (or NO_ELIGIBLE_EVIDENCE). Execution errors do not block READY
+    (owner authorization 2026-12-11); they are reported as execution_status."""
     run_id = run_id or f"lab-{dt.datetime.now():%Y%m%d-%H%M}-{uuid.uuid4().hex[:4]}"
-    status = advisor.report_status(st, day)
     certifiable, fails = advisor.handoff_certifiable(pol)
     screen = advisor.disclosure_screen(pol) if certifiable else None
     if not certifiable:
         st.event("handoff_not_certifiable", None, None, report_run_id=run_id, failures=fails)
-        if status == "READY":
-            status = "INCOMPLETE"
+    # Review readiness is a property of the evidence, not of how the runs ended (2026-12-12): a run
+    # that stopped on a provider cap or an unrelated failure still hands over the work it completed,
+    # reviewed and integrated. Execution status is recorded separately in the manifest.
+    ev = None
+    if screen is not None:
+        cand, _ = advisor.evidence_for(st, pol, st.tasks_for_day(day))
+        ev = advisor.check_evidence(workspace.ensure_integration_clone(pol), screen, cand)
+    status = advisor.readiness(advisor.report_status(st, day), certifiable, ev)
 
     def clean(text: str) -> bool:
         return not disclosure.text_hits(text) and (screen is None or screen.text(text).ok)
@@ -382,6 +396,27 @@ def cmd_steer(a):
     dest = paths.INBOX / f"{dt.datetime.now():%Y-%m-%d-%H%M%S}-{a.source}.md"
     dest.write_text(text)
     print(f"queued {dest}")
+
+
+def cmd_review_catch_up(a):
+    """Publish a catch-up review handoff for eligible evidence that no READY handoff listed."""
+    pol = load(require_approved=True)
+    m = advisor.publish_catch_up(pol, load_config(pol), State(), dry_run=a.dry_run)
+    if not m:
+        print("nothing to catch up: every listed evidence item was already handed over in a READY handoff")
+        return 0
+    if m.get("_not_published"):
+        print(f"catch-up not published: status {m['status']} (nothing reviewable; see event catch_up_not_published)")
+        return 1
+    if a.dry_run:
+        print(m.pop("_report_md"))
+        print(json.dumps({k: v for k, v in m.items() if k != "evidence"}, indent=2))
+        print(f"evidence items: {len(m['evidence'])}")
+    else:
+        print(f"published {m['report_path']} @ {m['report_ref'][:12]}; {m['manifest_path']} and LATEST.json -> "
+              f"{m['status']} @ {m['_manifest_commit'][:12]}; evidence {len(m['evidence'])} listed / "
+              f"{m['disclosure']['evidence_withheld']} withheld")
+    return 0
 
 
 def cmd_handoff_note(a):
@@ -670,6 +705,8 @@ def main(argv=None):
     p = sub.add_parser("steer"); p.add_argument("file"); p.add_argument("--source", default="gpt62"); p.set_defaults(f=cmd_steer)
     p = sub.add_parser("handoff-note", help="queue an operator note for the next advisor handoff (screened)")
     p.add_argument("file"); p.set_defaults(f=cmd_handoff_note)
+    p = sub.add_parser("review-catch-up", help="publish a catch-up review handoff for eligible, never-handed-over evidence")
+    p.add_argument("--dry-run", action="store_true"); p.set_defaults(f=cmd_review_catch_up)
     p = sub.add_parser("report"); p.add_argument("--day", default=dt.date.today().isoformat())
     p.add_argument("--llm", action="store_true"); p.add_argument("--repo-dir"); p.set_defaults(f=cmd_report)
     p = sub.add_parser("publish-report", help="write and publish the daily report + LATEST.json to main")

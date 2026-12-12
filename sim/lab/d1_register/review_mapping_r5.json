@@ -1,0 +1,13 @@
+{
+ "_doc": "D1 r5 review mapping. Loaded after review_mapping_r4.json; strictly additive (it may not redefine any earlier artifact, record or entry). r5 defines no artifact and maps no entry: no committed record exists for the stage-2c task (t1212-bd74a9) or the stage-2d task (t1212-999423), so B6D-21 ... B6D-37 stay UNREVIEWED. The five records below were committed after r4; they are accounted for here and promote nothing.",
+ "status_rule_sha256": "2bf92c72b003ecd1b28d80671c604f4d8fffbe9f0906779718da43cfbd1c2ab2",
+ "artifacts": {},
+ "other_records": {
+  "t1210-ea4361": "r0 revise, r1 accept, same-provider, integrated, PR #70. Not mapped in r5 (outside the D1 r5 task); promotes no register entry.",
+  "t1211-05f578": "r0-r2 revise, r3 accept, cross-provider, integrated, PR #74 (D3 r1). Not mapped in r5; promotes no register entry.",
+  "t1211-37357c": "r0 accept, cross-provider, integrated, PR #73. Review text withheld (rule e); promotes nothing.",
+  "t1211-511490": "r1 accept, cross-provider, integrated, PR #72. Review text withheld (rule e); promotes nothing.",
+  "t1211-7405d0": "C1 novelty matrix (C1N-01 ... C1N-04). r1 accept, cross-provider, integrated, PR #71. Review text withheld, so rule (e) applies and C1N-01 ... C1N-04 stay UNREVIEWED."
+ },
+ "entries": {}
+}

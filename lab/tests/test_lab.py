@@ -1177,6 +1177,208 @@ class ResilienceTests(unittest.TestCase):
         self.assertIsNone(base)
 
 
+class ReadinessTests(unittest.TestCase):
+    """Owner authorization 2026-12-11: review readiness of the evidence is independent of how the
+    research runs ended (execution_status); catch-up handoffs recover evidence that earlier non-READY
+    handoffs listed. All disclosure and integrity gates stay fail-closed."""
+
+    def setUp(self):
+        self.lab = fresh_lab()
+        (paths.LAB_HOME / "decisions.json").unlink(missing_ok=True)
+        for f in paths.HANDOFF_NOTES.glob("*.md") if paths.HANDOFF_NOTES.exists() else []:
+            f.unlink()
+        self.pol = test_policy()
+        self.cfg = {"advisor": {}}
+        self.st = self.lab.state
+        self.day = advisor.local_day(self.cfg)
+        self.n = time.time_ns()
+
+    def _run(self, status):
+        rid = f"run-rd-{time.time_ns()}"
+        self.st.start_run(rid, self.day, False, "x")
+        self.st.end_run(rid, status, "coordinator provider unavailable: daily cap 24 reached" if status == "BLOCKER" else "")
+        return rid
+
+    def _task(self, rid, files: dict, status="DONE", review="accept", commit=True, extra_patch=()):
+        sha = ext_commit(files, "lab task") if commit else None
+        tid = f"trd-{time.time_ns() % 10**9}"
+        patch = "".join(f"diff --git a/{p} b/{p}\n" for p in list(files) + list(extra_patch))
+        (paths.WORKSPACES / tid).mkdir(parents=True, exist_ok=True)
+        (paths.WORKSPACES / tid / "patch.diff").write_text(patch)
+        rv = ({"verdict": review, "summary": "ok", "findings": [], "_reviewer": "codex",
+               "_independence": "cross-provider"} if review else None)
+        self.st.upsert_task(tid, run_id=rid, track="B", title=f"task {tid}", status=status, step=status,
+                            spec={}, author="claude", reviewer="codex", context_set="public-main",
+                            commit_sha=sha, patch_sha="p" * 64, result={"summary": "s"}, review=rv)
+        return tid
+
+    def _day(self, sci="## Scientific summary\nok\n", reporter=True, pol=None):
+        return cli.publish_day(pol or self.pol, self.cfg, self.st, self.day, sci, reporter, f"lab-rd-{time.time_ns()}")
+
+    def _p(self, name):
+        return f"research/rd{self.n}/{name}"
+
+    # 1
+    def test_all_tasks_succeed_ready(self):
+        rid = self._run("COMPLETED")
+        self._task(rid, {self._p("a.md"): "ok\n"})
+        man = self._day()
+        self.assertEqual((man["status"], man["ready_for_review"], man["execution_status"]), ("READY", True, "COMPLETED"))
+        self.assertEqual(man["schema"], "gutlab-daily-manifest/3")
+        self.assertIn("execution_status: COMPLETED", origin_show(f"main:{man['report_path']}"))
+
+    # 2
+    def test_failed_tasks_and_blocker_stop_do_not_block_valid_evidence(self):
+        rid = self._run("BLOCKER")   # e.g. the daily provider cap: the 2026-12-10/11 root cause
+        good = self._task(rid, {self._p("good.md"): "ok\n"})
+        bad = self._task(rid, {}, status="FAILED", review=None, commit=False)
+        man = self._day()
+        self.assertEqual(man["status"], "READY")
+        self.assertTrue(man["ready_for_review"])
+        self.assertEqual(man["execution_status"], "COMPLETED_WITH_ERRORS")
+        self.assertIn("daily cap", man["execution"]["runs"][0]["note"])
+        self.assertEqual({e["task_id"] for e in man["evidence"]}, {good})
+        self.assertIn(bad, {p["task_id"] for p in man["pending_not_ready"]})
+        body = origin_show(f"main:{man['report_path']}")
+        self.assertIn("status: **READY**", body)
+        self.assertIn("execution_status: COMPLETED_WITH_ERRORS", body)
+
+    # 3
+    def test_deferred_and_uncommitted_tasks_stay_pending(self):
+        rid = self._run("COMPLETED")
+        self._task(rid, {self._p("ok.md"): "ok\n"})
+        dfr = self._task(rid, {}, status="DEFERRED", review=None, commit=False)
+        unrev = self._task(rid, {self._p("unrev.md"): "ok\n"}, review=None)
+        man = self._day()
+        self.assertEqual(man["status"], "READY")
+        listed = {e["path"] for e in man["evidence"]}
+        self.assertNotIn(self._p("unrev.md"), listed)
+        why = {p["task_id"]: p["why_not_evidence"] for p in man["pending_not_ready"]}
+        self.assertEqual(why[dfr], "not committed")
+        self.assertEqual(why[unrev], "no accepting review")
+
+    # 4
+    def test_no_eligible_evidence_is_not_ready(self):
+        rid = self._run("BLOCKER")
+        self._task(rid, {}, status="FAILED", review=None, commit=False)
+        man = self._day()
+        self.assertEqual((man["status"], man["ready_for_review"]), ("NO_ELIGIBLE_EVIDENCE", False))
+        self.assertEqual(man["evidence"], [])
+
+    # 5
+    def test_disclosure_filter_failure_blocks_review(self):
+        rid = self._run("COMPLETED")
+        self._task(rid, {self._p("a.md"): "ok\n"})
+        p = test_policy()
+        del p.data["disclosure"]
+        man = self._day(pol=p)
+        self.assertEqual((man["status"], man["ready_for_review"]), ("INCOMPLETE", False))
+        self.assertEqual(man["evidence"], [])
+        with unittest.mock.patch.object(disclosure, "self_test", return_value=["sample leaked"]):
+            man = self._day()
+        self.assertEqual((man["status"], man["ready_for_review"]), ("INCOMPLETE", False))
+
+    # 6
+    def test_mixed_scope_content_is_withheld_and_clean_evidence_stays_ready(self):
+        rid = self._run("BLOCKER")
+        self._task(rid, {self._p("clean.md"): "clean\n", self._p("mixed.log"): "VERIFIED OK for the frozen J2 fixtures\n",
+                         "lab/notes.md": "not allowlisted\n"})
+        man = self._day()
+        self.assertEqual(man["status"], "READY")
+        self.assertEqual({e["path"] for e in man["evidence"]}, {self._p("clean.md")})
+        self.assertEqual(man["disclosure"]["evidence_withheld"], 1)
+        self.assertNotIn("mixed.log", json.dumps(man))
+
+    # 7
+    def test_unresolvable_evidence_ref_blocks_ready(self):
+        rid = self._run("COMPLETED")
+        self._task(rid, {self._p("ok.md"): "ok\n"})
+        self._task(rid, {self._p("there.md"): "ok\n"}, extra_patch=[self._p("missing.md")])
+        man = self._day()
+        self.assertEqual((man["status"], man["ready_for_review"]), ("INCOMPLETE", False))
+        self.assertIn("ref does not resolve to this path", {p["why_not_evidence"] for p in man["pending_not_ready"]})
+        with self.assertRaises(RuntimeError):   # the publisher refuses READY outright
+            advisor.publish(self.pol, self.cfg, self.st, self.day, "# r\n", f"lab-rd7-{self.n}", "READY", "#\n", "{}\n")
+
+    # 8
+    def test_reporter_unavailable_uses_deterministic_fallback_and_stays_ready(self):
+        rid = self._run("BLOCKER")
+        self._task(rid, {self._p("a.md"): "ok\n"})
+        sci = report.deterministic_scientific(self.st, self.day) + "\n(reporter unavailable: quota)\n"
+        man = self._day(sci=sci, reporter=False)
+        self.assertEqual((man["status"], man["narrative"]), ("READY", "deterministic"))
+
+    # 9
+    def test_catch_up_recovers_listed_evidence_once_and_keeps_withheld_withheld(self):
+        rid = self._run("BLOCKER")
+        tid = self._task(rid, {self._p("c.md"): "clean\n", self._p("m.log"): "VERIFIED OK for the frozen J2 fixtures\n"})
+        self._task(rid, {}, status="DEFERRED", review=None, commit=False)
+        # an old-rule handoff: evidence listed, but not READY
+        old = advisor.publish(self.pol, self.cfg, self.st, self.day, "# r\n", f"lab-rd9-{self.n}",
+                              "COMPLETED_WITH_ERRORS", "#\n", "{}\n")
+        self.assertFalse(old["ready_for_review"])
+        cu = advisor.publish_catch_up(self.pol, self.cfg, self.st)
+        self.assertEqual((cu["status"], cu["ready_for_review"], cu["kind"]), ("READY", True, "catch_up"))
+        self.assertEqual([(e["path"], e["task_id"], e["original_date"], e["original_run_id"]) for e in cu["evidence"]],
+                         [(self._p("c.md"), tid, self.day, f"lab-rd9-{self.n}")])
+        self.assertEqual(cu["covers"][0]["run_id"], f"lab-rd9-{self.n}")
+        latest = json.loads(origin_show("main:docs/research/daily-reports/LATEST.json"))
+        self.assertEqual(latest["run_id"], cu["run_id"])
+        text = origin_show(f"main:{cu['manifest_path']}") + origin_show(f"{cu['report_ref']}:{cu['report_path']}")
+        self.assertNotIn("m.log", text)                      # withheld then, withheld now, never named
+        self.assertEqual(origin_show(f"{old['report_ref']}:{old['report_path']}"), "# r")   # history untouched
+        self.assertIsNone(advisor.publish_catch_up(self.pol, self.cfg, self.st))          # no duplicate review
+        man = self._day()                                    # the next daily handoff points to the open catch-up
+        self.assertEqual([c["report_run_id"] for c in man["open_catch_up_handoffs"]], [cu["run_id"]])
+        # guidance addressed to the catch-up is accepted like any other
+        g = f"# Review of {cu['run_id']}\nReviewed report_ref {cu['report_ref'][:12]}.\n## Follow-up\n1. x\n## Decisions\nnone\n"
+        ext_commit({cu["expected_guidance_path"]: g}, "advisor")
+        recs = advisor.sync_guidance(self.pol, self.cfg, self.st)
+        self.assertEqual([r["verdict"] for r in recs if r["path"] == cu["expected_guidance_path"]], ["ACCEPTED"])
+        self.assertEqual(advisor.open_catch_ups(self.st), [])
+
+    def test_catch_up_rechecks_task_state_and_publishes_nothing_unreviewable(self):
+        rid = self._run("BLOCKER")
+        tid = self._task(rid, {self._p("x.md"): "ok\n"})
+        advisor.publish(self.pol, self.cfg, self.st, self.day, "# r\n", f"lab-rd9b-{self.n}",
+                        "COMPLETED_WITH_ERRORS", "#\n", "{}\n")
+        before = origin_show("main:docs/research/daily-reports/LATEST.json")
+        self.st.upsert_task(tid, status="FAILED")             # the task record changed since
+        repo = workspace.ensure_integration_clone(self.pol)
+        cands, covered, stale = advisor.catch_up_candidates(self.st, repo, advisor.cfg_of(self.cfg))
+        self.assertEqual((cands, stale), ([], 1))
+        self.assertIsNone(advisor.publish_catch_up(self.pol, self.cfg, self.st))
+        # a candidate that resolves nowhere screen-clean is not published either
+        tid2 = self._task(rid, {self._p("y.log"): "VERIFIED OK for the frozen J2 fixtures\n"})
+        self.st.upsert_task(tid2, status="DONE")
+        with unittest.mock.patch.object(advisor, "catch_up_candidates",
+                                        return_value=([{"path": self._p("y.log"), "ref": self.st.task(tid2)["commit_sha"],
+                                                        "task_id": tid2, "original_date": self.day,
+                                                        "original_run_id": "x", "original_report_path": "",
+                                                        "original_report_ref": ""}], [], 0)):
+            m = advisor.publish_catch_up(self.pol, self.cfg, self.st)
+        self.assertTrue(m["_not_published"])
+        self.assertEqual((m["status"], m["disclosure"]["evidence_withheld"]), ("NO_ELIGIBLE_EVIDENCE", 1))
+        self.assertEqual(origin_show("main:docs/research/daily-reports/LATEST.json"), before)
+
+    # 10
+    def test_execution_failure_never_promotes_incomplete_work(self):
+        rid = self._run("ERROR")
+        failed = self._task(rid, {self._p("f.md"): "ok\n"}, status="FAILED")       # committed + accepted, not DONE
+        running = self._task(rid, {self._p("r.md"): "ok\n"}, status="IN_PROGRESS")
+        man = self._day()
+        self.assertEqual((man["status"], man["execution_status"]), ("NO_ELIGIBLE_EVIDENCE", "COMPLETED_WITH_ERRORS"))
+        why = {p["task_id"]: p["why_not_evidence"] for p in man["pending_not_ready"]}
+        self.assertEqual(why[failed], "task status FAILED, not DONE")
+        self.assertEqual(why[running], "task status IN_PROGRESS, not DONE")
+        rid2 = f"run-rd-live-{time.time_ns()}"
+        self.st.start_run(rid2, self.day, False, "x")           # a run still going: never READY
+        try:
+            self.assertEqual(advisor.report_status(self.st, self.day), "IN_PROGRESS")
+        finally:
+            self.st.end_run(rid2, "COMPLETED", "")
+
+
 class PinnedPythonTests(unittest.TestCase):
     def test_verification_python_is_pinned(self):
         self.assertEqual(integrate.pinned_python({}), Path(sys.executable))

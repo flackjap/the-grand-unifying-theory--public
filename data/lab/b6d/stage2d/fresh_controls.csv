@@ -1,0 +1,13 @@
+case,expected_exit,exit,marker,marker_found,result
+complete_inputs,0,0,VERDICT X3 limit: UNDECIDED,1,PASS
+empty_dir,3,3,ANALYZE ABORTED,1,PASS
+no_ck_rows,3,3,ANALYZE ABORTED,1,PASS
+one_solve_row_removed,4,4,S150_H16/two,1,PASS
+converged_set_0_one_row (F2),4,4,S150_H16/two:NOT-CONVERGED,1,PASS
+done_set_0_one_row,4,4,S150_H16/two,1,PASS
+gate_single_SUMMARY_PASS_line (F4),1,1,gate not certified,1,PASS
+gate_header_plus_SUMMARY_PASS (F4),1,1,gate not certified,1,PASS
+gate_one_row_DIFF_SUMMARY_PASS (F4),1,1,gate not certified,1,PASS
+gate_one_row_dropped_SUMMARY_PASS (F4),1,1,gate not certified,1,PASS
+gate_SUMMARY_FAIL,1,1,UNCERTIFIED,1,PASS
+SUMMARY,,,,,PASS

@@ -1,0 +1,13 @@
+bc,test_field,n_panels,unweighted_int_G_dS,weighted_int_Phi_G_dS,weighted_over_unweighted
+origin,quadrupole P2/r^3,250,-2.446110e-04,-9.188e-11,3.756e-07
+origin,quadrupole P2/r^3,1000,-2.446040e-04,-5.743e-12,2.348e-08
+origin,quadrupole P2/r^3,4000,-2.446036e-04,-3.589e-13,1.467e-09
+origin,point pair 1/r_A+1/r_B (R=24),250,-6.904892e-02,-2.648e-08,3.835e-07
+origin,point pair 1/r_A+1/r_B (R=24),1000,-6.904693e-02,-1.655e-09,2.397e-08
+origin,point pair 1/r_A+1/r_B (R=24),4000,-6.904681e-02,-1.034e-10,1.498e-09
+two,monopole 1/r (origin),250,3.181127e-02,2.648e-08,8.324e-07
+two,monopole 1/r (origin),1000,3.181028e-02,1.655e-09,5.202e-08
+two,monopole 1/r (origin),4000,3.181022e-02,1.034e-10,3.251e-09
+two,quadrupole P2/r^3,250,-2.254915e-04,-1.837e-10,8.148e-07
+two,quadrupole P2/r^3,1000,-2.254846e-04,-1.148e-11,5.093e-08
+two,quadrupole P2/r^3,4000,-2.254842e-04,-7.177e-13,3.183e-09

@@ -1,0 +1,10 @@
+job,reference,result,n_fields_compared,differing_fields
+S125_H25__single0_0__two__tol1e-11,data/lab/b6d/stage2c/ck_rows.csv,IDENTICAL,43,
+S125_H25__two_23__two__tol1e-11,data/lab/b6d/stage2c/ck_rows.csv,IDENTICAL,43,
+S125_H25__two_24__two__tol1e-11,data/lab/b6d/stage2c/ck_rows.csv,IDENTICAL,43,
+S125_H25__two_25__two__tol1e-11,data/lab/b6d/stage2c/ck_rows.csv,IDENTICAL,43,
+S125_H25__single0_0__origin__tol1e-11,data/lab/b6d/stage2c/ck_rows.csv,IDENTICAL,43,
+S125_H25__two_23__origin__tol1e-11,data/lab/b6d/stage2c/ck_rows.csv,IDENTICAL,43,
+S125_H25__two_24__origin__tol1e-11,data/lab/b6d/stage2c/ck_rows.csv,IDENTICAL,43,
+S125_H25__two_25__origin__tol1e-11,data/lab/b6d/stage2c/ck_rows.csv,IDENTICAL,43,
+SUMMARY,,PASS,,wall 21.6s

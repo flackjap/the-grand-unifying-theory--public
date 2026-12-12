@@ -1,0 +1,2555 @@
+{
+ "_doc": "D1 r5 value map: numeric specs and R13 verdict-word checks for B6D-21 ... B6D-37 (B6d stages 2c and 2d). Loaded after value_map_r4.json; additive.",
+ "entries": [
+  {
+   "entry": "B6D-21",
+   "values": [
+    {
+     "token": "2.0065",
+     "kind": "data",
+     "loc": {
+      "type": "csv",
+      "file": "data/lab/b6d/stage2c/rescore.csv",
+      "col": "value",
+      "where": [
+       [
+        "bc",
+        "==",
+        "origin"
+       ],
+       [
+        "test",
+        "==",
+        "a3"
+       ],
+       [
+        "label",
+        "==",
+        "G_r52"
+       ],
+       [
+        "R0",
+        "==",
+        "36"
+       ]
+      ]
+     },
+     "scale": 100
+    },
+    {
+     "token": "2",
+     "kind": "data",
+     "loc": {
+      "type": "csv",
+      "file": "data/lab/b6d/stage2c/rescore.csv",
+      "col": "threshold",
+      "where": [
+       [
+        "bc",
+        "==",
+        "origin"
+       ],
+       [
+        "test",
+        "==",
+        "a3"
+       ],
+       [
+        "label",
+        "==",
+        "G_r52"
+       ],
+       [
+        "R0",
+        "==",
+        "36"
+       ]
+      ]
+     },
+     "scale": 100
+    }
+   ]
+  },
+  {
+   "entry": "B6D-22",
+   "values": [
+    {
+     "token": "24",
+     "kind": "quote",
+     "file": "research/track-b/B6d-two-body-solver-control/REPORT_STAGE2C.md",
+     "lines": [
+      73,
+      73
+     ],
+     "count": 2
+    },
+    {
+     "token": "30",
+     "kind": "quote",
+     "file": "research/track-b/B6d-two-body-solver-control/REPORT_STAGE2C.md",
+     "lines": [
+      73,
+      73
+     ]
+    },
+    {
+     "token": "36",
+     "kind": "quote",
+     "file": "research/track-b/B6d-two-body-solver-control/REPORT_STAGE2C.md",
+     "lines": [
+      73,
+      73
+     ]
+    },
+    {
+     "token": "1.9312",
+     "kind": "data",
+     "loc": {
+      "type": "csv",
+      "file": "data/lab/b6d/stage2c/rescore.csv",
+      "col": "value",
+      "where": [
+       [
+        "bc",
+        "==",
+        "two"
+       ],
+       [
+        "test",
+        "==",
+        "c"
+       ],
+       [
+        "label",
+        "==",
+        "G_r52"
+       ],
+       [
+        "R0",
+        "==",
+        "24"
+       ]
+      ]
+     },
+     "scale": 100
+    },
+    {
+     "token": "2",
+     "kind": "data",
+     "loc": {
+      "type": "csv",
+      "file": "data/lab/b6d/stage2c/rescore.csv",
+      "col": "threshold",
+      "where": [
+       [
+        "bc",
+        "==",
+        "two"
+       ],
+       [
+        "test",
+        "==",
+        "c"
+       ],
+       [
+        "label",
+        "==",
+        "G_r52"
+       ],
+       [
+        "R0",
+        "==",
+        "24"
+       ]
+      ]
+     },
+     "scale": 100
+    }
+   ]
+  },
+  {
+   "entry": "B6D-23",
+   "values": [
+    {
+     "token": "36",
+     "kind": "quote",
+     "file": "research/track-b/B6d-two-body-solver-control/REPORT_STAGE2C.md",
+     "lines": [
+      31,
+      31
+     ],
+     "count": 2
+    },
+    {
+     "token": "2.0065",
+     "kind": "data",
+     "loc": {
+      "type": "csv",
+      "file": "data/lab/b6d/stage2c/rescore.csv",
+      "col": "value",
+      "where": [
+       [
+        "bc",
+        "==",
+        "origin"
+       ],
+       [
+        "test",
+        "==",
+        "a3"
+       ],
+       [
+        "label",
+        "==",
+        "G_r52"
+       ],
+       [
+        "R0",
+        "==",
+        "36"
+       ]
+      ]
+     },
+     "scale": 100
+    },
+    {
+     "token": "-0.2402",
+     "kind": "data",
+     "loc": {
+      "type": "csv",
+      "file": "data/lab/b6d/stage2c/rescore.csv",
+      "col": "value",
+      "where": [
+       [
+        "bc",
+        "==",
+        "two"
+       ],
+       [
+        "test",
+        "==",
+        "a3"
+       ],
+       [
+        "label",
+        "==",
+        "G_r52"
+       ],
+       [
+        "R0",
+        "==",
+        "36"
+       ]
+      ]
+     },
+     "scale": 100
+    },
+    {
+     "token": "2",
+     "kind": "data",
+     "loc": {
+      "type": "csv",
+      "file": "data/lab/b6d/stage2c/rescore.csv",
+      "col": "threshold",
+      "where": [
+       [
+        "bc",
+        "==",
+        "two"
+       ],
+       [
+        "test",
+        "==",
+        "a3"
+       ],
+       [
+        "label",
+        "==",
+        "G_r52"
+       ],
+       [
+        "R0",
+        "==",
+        "36"
+       ]
+      ]
+     },
+     "scale": 100
+    }
+   ]
+  },
+  {
+   "entry": "B6D-24",
+   "values": []
+  },
+  {
+   "entry": "B6D-25",
+   "values": [
+    {
+     "token": "24",
+     "kind": "quote",
+     "file": "research/track-b/B6d-two-body-solver-control/REPORT_STAGE2C.md",
+     "lines": [
+      21,
+      21
+     ]
+    },
+    {
+     "token": "3",
+     "kind": "quote",
+     "file": "research/track-b/B6d-two-body-solver-control/REPORT_STAGE2C.md",
+     "lines": [
+      21,
+      21
+     ],
+     "text": "3 of 9"
+    },
+    {
+     "token": "9",
+     "kind": "quote",
+     "file": "research/track-b/B6d-two-body-solver-control/REPORT_STAGE2C.md",
+     "lines": [
+      21,
+      21
+     ],
+     "text": "3 of 9"
+    }
+   ]
+  },
+  {
+   "entry": "B6D-26",
+   "values": [
+    {
+     "token": "9",
+     "kind": "data",
+     "loc": {
+      "type": "csv_agg",
+      "file": "data/lab/b6d/stage2c/manifest_check.csv",
+      "agg": "count",
+      "where": []
+     }
+    },
+    {
+     "token": "2",
+     "kind": "data",
+     "loc": {
+      "type": "csv_agg",
+      "file": "data/lab/b6d/stage2c/manifest_check.csv",
+      "agg": "count",
+      "where": [
+       [
+        "raw_match",
+        "==",
+        "1"
+       ]
+      ]
+     }
+    },
+    {
+     "token": "7",
+     "kind": "data",
+     "loc": {
+      "type": "csv_agg",
+      "file": "data/lab/b6d/stage2c/manifest_check.csv",
+      "agg": "count",
+      "where": [
+       [
+        "crlf_match",
+        "==",
+        "1"
+       ]
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "entry": "B6D-27",
+   "values": []
+  },
+  {
+   "entry": "B6D-28",
+   "values": [
+    {
+     "token": "36",
+     "kind": "quote",
+     "file": "research/track-b/B6d-two-body-solver-control/REPORT_STAGE2C.md",
+     "lines": [
+      130,
+      130
+     ]
+    },
+    {
+     "token": "52",
+     "kind": "quote",
+     "file": "research/track-b/B6d-two-body-solver-control/REPORT_STAGE2C.md",
+     "lines": [
+      130,
+      130
+     ]
+    }
+   ]
+  },
+  {
+   "entry": "B6D-29",
+   "values": [
+    {
+     "token": "8",
+     "kind": "data",
+     "loc": {
+      "type": "csv_agg",
+      "file": "data/lab/b6d/stage2d/gate.csv",
+      "agg": "count",
+      "where": [
+       [
+        "result",
+        "==",
+        "IDENTICAL"
+       ]
+      ]
+     },
+     "count": 2
+    },
+    {
+     "token": "9",
+     "kind": "data",
+     "loc": {
+      "type": "csv_agg",
+      "file": "data/lab/b6d/stage2d/ladder.csv",
+      "agg": "count",
+      "where": [
+       [
+        "bc",
+        "==",
+        "two"
+       ],
+       [
+        "conv",
+        "==",
+        "1"
+       ]
+      ]
+     }
+    },
+    {
+     "token": "9",
+     "kind": "data",
+     "loc": {
+      "type": "csv_agg",
+      "file": "data/lab/b6d/stage2d/ladder.csv",
+      "agg": "count",
+      "where": [
+       [
+        "bc",
+        "==",
+        "origin"
+       ],
+       [
+        "conv",
+        "==",
+        "1"
+       ]
+      ]
+     }
+    },
+    {
+     "token": "24",
+     "kind": "quote",
+     "file": "research/track-b/B6d-two-body-solver-control/REPORT_STAGE2D.md",
+     "lines": [
+      9,
+      9
+     ]
+    },
+    {
+     "token": "64",
+     "kind": "quote",
+     "file": "research/track-b/B6d-two-body-solver-control/REPORT_STAGE2D.md",
+     "lines": [
+      9,
+      9
+     ]
+    },
+    {
+     "token": "80",
+     "kind": "quote",
+     "file": "research/track-b/B6d-two-body-solver-control/REPORT_STAGE2D.md",
+     "lines": [
+      9,
+      9
+     ]
+    },
+    {
+     "token": "1.25",
+     "kind": "quote",
+     "file": "research/track-b/B6d-two-body-solver-control/REPORT_STAGE2D.md",
+     "lines": [
+      9,
+      9
+     ]
+    },
+    {
+     "token": "1.5",
+     "kind": "quote",
+     "file": "research/track-b/B6d-two-body-solver-control/REPORT_STAGE2D.md",
+     "lines": [
+      9,
+      9
+     ]
+    },
+    {
+     "token": "0.25",
+     "kind": "quote",
+     "file": "research/track-b/B6d-two-body-solver-control/REPORT_STAGE2D.md",
+     "lines": [
+      9,
+      9
+     ]
+    },
+    {
+     "token": "0.20",
+     "kind": "quote",
+     "file": "research/track-b/B6d-two-body-solver-control/REPORT_STAGE2D.md",
+     "lines": [
+      9,
+      9
+     ]
+    },
+    {
+     "token": "0.16",
+     "kind": "quote",
+     "file": "research/track-b/B6d-two-body-solver-control/REPORT_STAGE2D.md",
+     "lines": [
+      9,
+      9
+     ]
+    }
+   ]
+  },
+  {
+   "entry": "B6D-30",
+   "values": [
+    {
+     "token": "1.9194",
+     "kind": "data",
+     "loc": {
+      "type": "expr",
+      "expr": "(a-1)*100",
+      "vars": {
+       "a": {
+        "type": "csv",
+        "file": "data/lab/b6d/stage2d/extrapolation.csv",
+        "col": "x_inf",
+        "where": [
+         [
+          "quantity",
+          "==",
+          "X3"
+         ],
+         [
+          "bc",
+          "==",
+          "two"
+         ],
+         [
+          "step",
+          "==",
+          "RESULT"
+         ]
+        ]
+       }
+      }
+     }
+    },
+    {
+     "token": "0.0303",
+     "kind": "data",
+     "loc": {
+      "type": "csv",
+      "file": "data/lab/b6d/stage2d/extrapolation.csv",
+      "col": "u",
+      "where": [
+       [
+        "quantity",
+        "==",
+        "X3"
+       ],
+       [
+        "bc",
+        "==",
+        "two"
+       ],
+       [
+        "step",
+        "==",
+        "RESULT"
+       ]
+      ]
+     },
+     "scale": 100
+    },
+    {
+     "token": "1.9234",
+     "kind": "data",
+     "loc": {
+      "type": "expr",
+      "expr": "(a-1)*100",
+      "vars": {
+       "a": {
+        "type": "csv",
+        "file": "data/lab/b6d/stage2d/extrapolation.csv",
+        "col": "x_inf",
+        "where": [
+         [
+          "quantity",
+          "==",
+          "X3"
+         ],
+         [
+          "bc",
+          "==",
+          "origin"
+         ],
+         [
+          "step",
+          "==",
+          "RESULT"
+         ]
+        ]
+       }
+      }
+     }
+    },
+    {
+     "token": "0.0951",
+     "kind": "data",
+     "loc": {
+      "type": "csv",
+      "file": "data/lab/b6d/stage2d/extrapolation.csv",
+      "col": "u",
+      "where": [
+       [
+        "quantity",
+        "==",
+        "X3"
+       ],
+       [
+        "bc",
+        "==",
+        "origin"
+       ],
+       [
+        "step",
+        "==",
+        "RESULT"
+       ]
+      ]
+     },
+     "scale": 100
+    },
+    {
+     "token": "1.9",
+     "kind": "quote",
+     "file": "research/track-b/B6d-two-body-solver-control/REPORT_STAGE2D.md",
+     "lines": [
+      30,
+      30
+     ]
+    },
+    {
+     "token": "24",
+     "kind": "quote",
+     "file": "research/track-b/B6d-two-body-solver-control/REPORT_STAGE2D.md",
+     "lines": [
+      9,
+      9
+     ],
+     "count": 2
+    },
+    {
+     "token": "64",
+     "kind": "quote",
+     "file": "research/track-b/B6d-two-body-solver-control/REPORT_STAGE2D.md",
+     "lines": [
+      9,
+      9
+     ]
+    },
+    {
+     "token": "80",
+     "kind": "quote",
+     "file": "research/track-b/B6d-two-body-solver-control/REPORT_STAGE2D.md",
+     "lines": [
+      9,
+      9
+     ]
+    },
+    {
+     "token": "1.25",
+     "kind": "quote",
+     "file": "research/track-b/B6d-two-body-solver-control/REPORT_STAGE2D.md",
+     "lines": [
+      9,
+      9
+     ]
+    },
+    {
+     "token": "1.5",
+     "kind": "quote",
+     "file": "research/track-b/B6d-two-body-solver-control/REPORT_STAGE2D.md",
+     "lines": [
+      9,
+      9
+     ]
+    },
+    {
+     "token": "0.25",
+     "kind": "quote",
+     "file": "research/track-b/B6d-two-body-solver-control/REPORT_STAGE2D.md",
+     "lines": [
+      9,
+      9
+     ]
+    },
+    {
+     "token": "0.20",
+     "kind": "quote",
+     "file": "research/track-b/B6d-two-body-solver-control/REPORT_STAGE2D.md",
+     "lines": [
+      9,
+      9
+     ]
+    },
+    {
+     "token": "0.16",
+     "kind": "quote",
+     "file": "research/track-b/B6d-two-body-solver-control/REPORT_STAGE2D.md",
+     "lines": [
+      9,
+      9
+     ]
+    }
+   ]
+  },
+  {
+   "entry": "B6D-31",
+   "values": [
+    {
+     "token": "1.9",
+     "kind": "quote",
+     "file": "research/track-b/B6d-two-body-solver-control/REPORT_STAGE2D.md",
+     "lines": [
+      32,
+      32
+     ],
+     "count": 2
+    },
+    {
+     "token": "24",
+     "kind": "quote",
+     "file": "research/track-b/B6d-two-body-solver-control/REPORT_STAGE2D.md",
+     "lines": [
+      9,
+      9
+     ],
+     "count": 2
+    },
+    {
+     "token": "64",
+     "kind": "quote",
+     "file": "research/track-b/B6d-two-body-solver-control/REPORT_STAGE2D.md",
+     "lines": [
+      9,
+      9
+     ]
+    },
+    {
+     "token": "80",
+     "kind": "quote",
+     "file": "research/track-b/B6d-two-body-solver-control/REPORT_STAGE2D.md",
+     "lines": [
+      9,
+      9
+     ]
+    },
+    {
+     "token": "1.25",
+     "kind": "quote",
+     "file": "research/track-b/B6d-two-body-solver-control/REPORT_STAGE2D.md",
+     "lines": [
+      9,
+      9
+     ]
+    },
+    {
+     "token": "1.5",
+     "kind": "quote",
+     "file": "research/track-b/B6d-two-body-solver-control/REPORT_STAGE2D.md",
+     "lines": [
+      9,
+      9
+     ]
+    },
+    {
+     "token": "0.25",
+     "kind": "quote",
+     "file": "research/track-b/B6d-two-body-solver-control/REPORT_STAGE2D.md",
+     "lines": [
+      9,
+      9
+     ]
+    },
+    {
+     "token": "0.20",
+     "kind": "quote",
+     "file": "research/track-b/B6d-two-body-solver-control/REPORT_STAGE2D.md",
+     "lines": [
+      9,
+      9
+     ]
+    },
+    {
+     "token": "0.16",
+     "kind": "quote",
+     "file": "research/track-b/B6d-two-body-solver-control/REPORT_STAGE2D.md",
+     "lines": [
+      9,
+      9
+     ]
+    }
+   ]
+  },
+  {
+   "entry": "B6D-32",
+   "values": [
+    {
+     "token": "0.0040",
+     "kind": "data",
+     "loc": {
+      "type": "expr",
+      "expr": "abs(a-b)*100",
+      "vars": {
+       "a": {
+        "type": "csv",
+        "file": "data/lab/b6d/stage2d/extrapolation.csv",
+        "col": "x_inf",
+        "where": [
+         [
+          "quantity",
+          "==",
+          "X3"
+         ],
+         [
+          "bc",
+          "==",
+          "two"
+         ],
+         [
+          "step",
+          "==",
+          "RESULT"
+         ]
+        ]
+       },
+       "b": {
+        "type": "csv",
+        "file": "data/lab/b6d/stage2d/extrapolation.csv",
+        "col": "x_inf",
+        "where": [
+         [
+          "quantity",
+          "==",
+          "X3"
+         ],
+         [
+          "bc",
+          "==",
+          "origin"
+         ],
+         [
+          "step",
+          "==",
+          "RESULT"
+         ]
+        ]
+       }
+      }
+     }
+    },
+    {
+     "token": "0.125",
+     "kind": "data",
+     "loc": {
+      "type": "expr",
+      "expr": "(a+b)*100",
+      "vars": {
+       "a": {
+        "type": "csv",
+        "file": "data/lab/b6d/stage2d/extrapolation.csv",
+        "col": "u",
+        "where": [
+         [
+          "quantity",
+          "==",
+          "X3"
+         ],
+         [
+          "bc",
+          "==",
+          "two"
+         ],
+         [
+          "step",
+          "==",
+          "RESULT"
+         ]
+        ]
+       },
+       "b": {
+        "type": "csv",
+        "file": "data/lab/b6d/stage2d/extrapolation.csv",
+        "col": "u",
+        "where": [
+         [
+          "quantity",
+          "==",
+          "X3"
+         ],
+         [
+          "bc",
+          "==",
+          "origin"
+         ],
+         [
+          "step",
+          "==",
+          "RESULT"
+         ]
+        ]
+       }
+      }
+     }
+    },
+    {
+     "token": "0.032",
+     "kind": "data",
+     "loc": {
+      "type": "expr",
+      "expr": "abs(a-b)/(c+d)",
+      "vars": {
+       "a": {
+        "type": "csv",
+        "file": "data/lab/b6d/stage2d/extrapolation.csv",
+        "col": "x_inf",
+        "where": [
+         [
+          "quantity",
+          "==",
+          "X3"
+         ],
+         [
+          "bc",
+          "==",
+          "two"
+         ],
+         [
+          "step",
+          "==",
+          "RESULT"
+         ]
+        ]
+       },
+       "b": {
+        "type": "csv",
+        "file": "data/lab/b6d/stage2d/extrapolation.csv",
+        "col": "x_inf",
+        "where": [
+         [
+          "quantity",
+          "==",
+          "X3"
+         ],
+         [
+          "bc",
+          "==",
+          "origin"
+         ],
+         [
+          "step",
+          "==",
+          "RESULT"
+         ]
+        ]
+       },
+       "c": {
+        "type": "csv",
+        "file": "data/lab/b6d/stage2d/extrapolation.csv",
+        "col": "u",
+        "where": [
+         [
+          "quantity",
+          "==",
+          "X3"
+         ],
+         [
+          "bc",
+          "==",
+          "two"
+         ],
+         [
+          "step",
+          "==",
+          "RESULT"
+         ]
+        ]
+       },
+       "d": {
+        "type": "csv",
+        "file": "data/lab/b6d/stage2d/extrapolation.csv",
+        "col": "u",
+        "where": [
+         [
+          "quantity",
+          "==",
+          "X3"
+         ],
+         [
+          "bc",
+          "==",
+          "origin"
+         ],
+         [
+          "step",
+          "==",
+          "RESULT"
+         ]
+        ]
+       }
+      }
+     }
+    },
+    {
+     "token": "24",
+     "kind": "quote",
+     "file": "research/track-b/B6d-two-body-solver-control/REPORT_STAGE2D.md",
+     "lines": [
+      9,
+      9
+     ],
+     "count": 2
+    },
+    {
+     "token": "64",
+     "kind": "quote",
+     "file": "research/track-b/B6d-two-body-solver-control/REPORT_STAGE2D.md",
+     "lines": [
+      9,
+      9
+     ]
+    },
+    {
+     "token": "80",
+     "kind": "quote",
+     "file": "research/track-b/B6d-two-body-solver-control/REPORT_STAGE2D.md",
+     "lines": [
+      9,
+      9
+     ]
+    },
+    {
+     "token": "1.25",
+     "kind": "quote",
+     "file": "research/track-b/B6d-two-body-solver-control/REPORT_STAGE2D.md",
+     "lines": [
+      9,
+      9
+     ]
+    },
+    {
+     "token": "1.5",
+     "kind": "quote",
+     "file": "research/track-b/B6d-two-body-solver-control/REPORT_STAGE2D.md",
+     "lines": [
+      9,
+      9
+     ]
+    },
+    {
+     "token": "0.25",
+     "kind": "quote",
+     "file": "research/track-b/B6d-two-body-solver-control/REPORT_STAGE2D.md",
+     "lines": [
+      9,
+      9
+     ]
+    },
+    {
+     "token": "0.20",
+     "kind": "quote",
+     "file": "research/track-b/B6d-two-body-solver-control/REPORT_STAGE2D.md",
+     "lines": [
+      9,
+      9
+     ]
+    },
+    {
+     "token": "0.16",
+     "kind": "quote",
+     "file": "research/track-b/B6d-two-body-solver-control/REPORT_STAGE2D.md",
+     "lines": [
+      9,
+      9
+     ]
+    }
+   ]
+  },
+  {
+   "entry": "B6D-33",
+   "values": [
+    {
+     "token": "0.3830",
+     "kind": "data",
+     "loc": {
+      "type": "expr",
+      "expr": "(a-b)*100",
+      "vars": {
+       "a": {
+        "type": "csv",
+        "file": "data/lab/b6d/stage2d/ladder.csv",
+        "col": "X3",
+        "where": [
+         [
+          "grid",
+          "==",
+          "S100_H16"
+         ],
+         [
+          "bc",
+          "==",
+          "two"
+         ]
+        ]
+       },
+       "b": {
+        "type": "csv",
+        "file": "data/lab/b6d/stage2d/ladder.csv",
+        "col": "X3",
+        "where": [
+         [
+          "grid",
+          "==",
+          "S100_H16"
+         ],
+         [
+          "bc",
+          "==",
+          "origin"
+         ]
+        ]
+       }
+      }
+     }
+    },
+    {
+     "token": "0.1590",
+     "kind": "data",
+     "loc": {
+      "type": "expr",
+      "expr": "(a-b)*100",
+      "vars": {
+       "a": {
+        "type": "csv",
+        "file": "data/lab/b6d/stage2d/ladder.csv",
+        "col": "X3",
+        "where": [
+         [
+          "grid",
+          "==",
+          "S125_H16"
+         ],
+         [
+          "bc",
+          "==",
+          "two"
+         ]
+        ]
+       },
+       "b": {
+        "type": "csv",
+        "file": "data/lab/b6d/stage2d/ladder.csv",
+        "col": "X3",
+        "where": [
+         [
+          "grid",
+          "==",
+          "S125_H16"
+         ],
+         [
+          "bc",
+          "==",
+          "origin"
+         ]
+        ]
+       }
+      }
+     }
+    },
+    {
+     "token": "0.0773",
+     "kind": "data",
+     "loc": {
+      "type": "expr",
+      "expr": "(a-b)*100",
+      "vars": {
+       "a": {
+        "type": "csv",
+        "file": "data/lab/b6d/stage2d/ladder.csv",
+        "col": "X3",
+        "where": [
+         [
+          "grid",
+          "==",
+          "S150_H16"
+         ],
+         [
+          "bc",
+          "==",
+          "two"
+         ]
+        ]
+       },
+       "b": {
+        "type": "csv",
+        "file": "data/lab/b6d/stage2d/ladder.csv",
+        "col": "X3",
+        "where": [
+         [
+          "grid",
+          "==",
+          "S150_H16"
+         ],
+         [
+          "bc",
+          "==",
+          "origin"
+         ]
+        ]
+       }
+      }
+     }
+    },
+    {
+     "token": "0.3841",
+     "kind": "data",
+     "loc": {
+      "type": "expr",
+      "expr": "(a-b)*100",
+      "vars": {
+       "a": {
+        "type": "csv",
+        "file": "data/lab/b6d/stage2d/ladder.csv",
+        "col": "X3",
+        "where": [
+         [
+          "grid",
+          "==",
+          "S100_H25"
+         ],
+         [
+          "bc",
+          "==",
+          "two"
+         ]
+        ]
+       },
+       "b": {
+        "type": "csv",
+        "file": "data/lab/b6d/stage2d/ladder.csv",
+        "col": "X3",
+        "where": [
+         [
+          "grid",
+          "==",
+          "S100_H25"
+         ],
+         [
+          "bc",
+          "==",
+          "origin"
+         ]
+        ]
+       }
+      }
+     }
+    },
+    {
+     "token": "0.1593",
+     "kind": "data",
+     "loc": {
+      "type": "expr",
+      "expr": "(a-b)*100",
+      "vars": {
+       "a": {
+        "type": "csv",
+        "file": "data/lab/b6d/stage2d/ladder.csv",
+        "col": "X3",
+        "where": [
+         [
+          "grid",
+          "==",
+          "S125_H25"
+         ],
+         [
+          "bc",
+          "==",
+          "two"
+         ]
+        ]
+       },
+       "b": {
+        "type": "csv",
+        "file": "data/lab/b6d/stage2d/ladder.csv",
+        "col": "X3",
+        "where": [
+         [
+          "grid",
+          "==",
+          "S125_H25"
+         ],
+         [
+          "bc",
+          "==",
+          "origin"
+         ]
+        ]
+       }
+      }
+     }
+    },
+    {
+     "token": "0.0774",
+     "kind": "data",
+     "loc": {
+      "type": "expr",
+      "expr": "(a-b)*100",
+      "vars": {
+       "a": {
+        "type": "csv",
+        "file": "data/lab/b6d/stage2d/ladder.csv",
+        "col": "X3",
+        "where": [
+         [
+          "grid",
+          "==",
+          "S150_H25"
+         ],
+         [
+          "bc",
+          "==",
+          "two"
+         ]
+        ]
+       },
+       "b": {
+        "type": "csv",
+        "file": "data/lab/b6d/stage2d/ladder.csv",
+        "col": "X3",
+        "where": [
+         [
+          "grid",
+          "==",
+          "S150_H25"
+         ],
+         [
+          "bc",
+          "==",
+          "origin"
+         ]
+        ]
+       }
+      }
+     }
+    },
+    {
+     "token": "24",
+     "kind": "quote",
+     "file": "research/track-b/B6d-two-body-solver-control/REPORT_STAGE2D.md",
+     "lines": [
+      9,
+      9
+     ],
+     "count": 2
+    },
+    {
+     "token": "64",
+     "kind": "quote",
+     "file": "research/track-b/B6d-two-body-solver-control/REPORT_STAGE2D.md",
+     "lines": [
+      9,
+      9
+     ]
+    },
+    {
+     "token": "80",
+     "kind": "quote",
+     "file": "research/track-b/B6d-two-body-solver-control/REPORT_STAGE2D.md",
+     "lines": [
+      9,
+      9
+     ]
+    },
+    {
+     "token": "1.25",
+     "kind": "quote",
+     "file": "research/track-b/B6d-two-body-solver-control/REPORT_STAGE2D.md",
+     "lines": [
+      9,
+      9
+     ],
+     "count": 2
+    },
+    {
+     "token": "1.5",
+     "kind": "quote",
+     "file": "research/track-b/B6d-two-body-solver-control/REPORT_STAGE2D.md",
+     "lines": [
+      9,
+      9
+     ],
+     "count": 2
+    },
+    {
+     "token": "0.25",
+     "kind": "quote",
+     "file": "research/track-b/B6d-two-body-solver-control/REPORT_STAGE2D.md",
+     "lines": [
+      9,
+      9
+     ],
+     "count": 2
+    },
+    {
+     "token": "0.20",
+     "kind": "quote",
+     "file": "research/track-b/B6d-two-body-solver-control/REPORT_STAGE2D.md",
+     "lines": [
+      9,
+      9
+     ]
+    },
+    {
+     "token": "0.16",
+     "kind": "quote",
+     "file": "research/track-b/B6d-two-body-solver-control/REPORT_STAGE2D.md",
+     "lines": [
+      9,
+      9
+     ],
+     "count": 2
+    }
+   ]
+  },
+  {
+   "entry": "B6D-34",
+   "values": [
+    {
+     "token": "1.949",
+     "kind": "data",
+     "loc": {
+      "type": "csv",
+      "file": "data/lab/b6d/stage2d/extrapolation.csv",
+      "col": "order",
+      "where": [
+       [
+        "quantity",
+        "==",
+        "X3"
+       ],
+       [
+        "bc",
+        "==",
+        "two"
+       ],
+       [
+        "step",
+        "==",
+        "L"
+       ]
+      ]
+     }
+    },
+    {
+     "token": "3.992",
+     "kind": "data",
+     "loc": {
+      "type": "csv",
+      "file": "data/lab/b6d/stage2d/extrapolation.csv",
+      "col": "order",
+      "where": [
+       [
+        "quantity",
+        "==",
+        "X3"
+       ],
+       [
+        "bc",
+        "==",
+        "origin"
+       ],
+       [
+        "step",
+        "==",
+        "L"
+       ]
+      ]
+     }
+    },
+    {
+     "token": "2.000",
+     "kind": "data",
+     "loc": {
+      "type": "regex",
+      "file": "data/lab/b6d/stage2d/summary.txt",
+      "pattern": "^q comparison \\(descriptive, non-binding\\) two: .*?effective q = ([0-9.]+)"
+     }
+    },
+    {
+     "token": "2.931",
+     "kind": "data",
+     "loc": {
+      "type": "regex",
+      "file": "data/lab/b6d/stage2d/summary.txt",
+      "pattern": "^q comparison \\(descriptive, non-binding\\) origin: .*?effective q = ([0-9.]+)"
+     }
+    },
+    {
+     "token": "0.5",
+     "kind": "quote",
+     "file": "research/track-b/B6d-two-body-solver-control/REPORT_STAGE2D.md",
+     "lines": [
+      34,
+      34
+     ],
+     "count": 2
+    },
+    {
+     "token": "24",
+     "kind": "quote",
+     "file": "research/track-b/B6d-two-body-solver-control/REPORT_STAGE2D.md",
+     "lines": [
+      9,
+      9
+     ]
+    },
+    {
+     "token": "64",
+     "kind": "quote",
+     "file": "research/track-b/B6d-two-body-solver-control/REPORT_STAGE2D.md",
+     "lines": [
+      9,
+      9
+     ]
+    },
+    {
+     "token": "80",
+     "kind": "quote",
+     "file": "research/track-b/B6d-two-body-solver-control/REPORT_STAGE2D.md",
+     "lines": [
+      9,
+      9
+     ]
+    },
+    {
+     "token": "1.25",
+     "kind": "quote",
+     "file": "research/track-b/B6d-two-body-solver-control/REPORT_STAGE2D.md",
+     "lines": [
+      9,
+      9
+     ]
+    },
+    {
+     "token": "1.5",
+     "kind": "quote",
+     "file": "research/track-b/B6d-two-body-solver-control/REPORT_STAGE2D.md",
+     "lines": [
+      9,
+      9
+     ]
+    },
+    {
+     "token": "0.25",
+     "kind": "quote",
+     "file": "research/track-b/B6d-two-body-solver-control/REPORT_STAGE2D.md",
+     "lines": [
+      9,
+      9
+     ]
+    },
+    {
+     "token": "0.20",
+     "kind": "quote",
+     "file": "research/track-b/B6d-two-body-solver-control/REPORT_STAGE2D.md",
+     "lines": [
+      9,
+      9
+     ]
+    },
+    {
+     "token": "0.16",
+     "kind": "quote",
+     "file": "research/track-b/B6d-two-body-solver-control/REPORT_STAGE2D.md",
+     "lines": [
+      9,
+      9
+     ]
+    }
+   ]
+  },
+  {
+   "entry": "B6D-35",
+   "values": [
+    {
+     "token": "24",
+     "kind": "quote",
+     "file": "research/track-b/B6d-two-body-solver-control/REPORT_STAGE2D.md",
+     "lines": [
+      9,
+      9
+     ]
+    },
+    {
+     "token": "64",
+     "kind": "quote",
+     "file": "research/track-b/B6d-two-body-solver-control/REPORT_STAGE2D.md",
+     "lines": [
+      9,
+      9
+     ]
+    },
+    {
+     "token": "80",
+     "kind": "quote",
+     "file": "research/track-b/B6d-two-body-solver-control/REPORT_STAGE2D.md",
+     "lines": [
+      9,
+      9
+     ]
+    },
+    {
+     "token": "1.25",
+     "kind": "quote",
+     "file": "research/track-b/B6d-two-body-solver-control/REPORT_STAGE2D.md",
+     "lines": [
+      9,
+      9
+     ]
+    },
+    {
+     "token": "1.5",
+     "kind": "quote",
+     "file": "research/track-b/B6d-two-body-solver-control/REPORT_STAGE2D.md",
+     "lines": [
+      9,
+      9
+     ]
+    },
+    {
+     "token": "0.25",
+     "kind": "quote",
+     "file": "research/track-b/B6d-two-body-solver-control/REPORT_STAGE2D.md",
+     "lines": [
+      9,
+      9
+     ]
+    },
+    {
+     "token": "0.20",
+     "kind": "quote",
+     "file": "research/track-b/B6d-two-body-solver-control/REPORT_STAGE2D.md",
+     "lines": [
+      9,
+      9
+     ]
+    },
+    {
+     "token": "0.16",
+     "kind": "quote",
+     "file": "research/track-b/B6d-two-body-solver-control/REPORT_STAGE2D.md",
+     "lines": [
+      9,
+      9
+     ]
+    },
+    {
+     "token": "-5",
+     "kind": "quote",
+     "file": "research/track-b/B6d-two-body-solver-control/REPORT_STAGE2D.md",
+     "lines": [
+      177,
+      177
+     ]
+    }
+   ]
+  },
+  {
+   "entry": "B6D-36",
+   "values": [
+    {
+     "token": "24",
+     "kind": "quote",
+     "file": "research/track-b/B6d-two-body-solver-control/REPORT_STAGE2D.md",
+     "lines": [
+      9,
+      9
+     ]
+    },
+    {
+     "token": "64",
+     "kind": "quote",
+     "file": "research/track-b/B6d-two-body-solver-control/REPORT_STAGE2D.md",
+     "lines": [
+      9,
+      9
+     ]
+    },
+    {
+     "token": "80",
+     "kind": "quote",
+     "file": "research/track-b/B6d-two-body-solver-control/REPORT_STAGE2D.md",
+     "lines": [
+      9,
+      9
+     ]
+    },
+    {
+     "token": "1.25",
+     "kind": "quote",
+     "file": "research/track-b/B6d-two-body-solver-control/REPORT_STAGE2D.md",
+     "lines": [
+      9,
+      9
+     ]
+    },
+    {
+     "token": "1.5",
+     "kind": "quote",
+     "file": "research/track-b/B6d-two-body-solver-control/REPORT_STAGE2D.md",
+     "lines": [
+      9,
+      9
+     ]
+    },
+    {
+     "token": "0.25",
+     "kind": "quote",
+     "file": "research/track-b/B6d-two-body-solver-control/REPORT_STAGE2D.md",
+     "lines": [
+      9,
+      9
+     ]
+    },
+    {
+     "token": "0.20",
+     "kind": "quote",
+     "file": "research/track-b/B6d-two-body-solver-control/REPORT_STAGE2D.md",
+     "lines": [
+      9,
+      9
+     ]
+    },
+    {
+     "token": "0.16",
+     "kind": "quote",
+     "file": "research/track-b/B6d-two-body-solver-control/REPORT_STAGE2D.md",
+     "lines": [
+      9,
+      9
+     ]
+    }
+   ]
+  },
+  {
+   "entry": "B6D-37",
+   "values": [
+    {
+     "token": "1.9",
+     "kind": "quote",
+     "file": "research/track-b/B6d-two-body-solver-control/REPORT_STAGE2D.md",
+     "lines": [
+      32,
+      32
+     ]
+    },
+    {
+     "token": "30",
+     "kind": "quote",
+     "file": "research/track-b/B6d-two-body-solver-control/REPORT_STAGE2D.md",
+     "lines": [
+      241,
+      241
+     ]
+    },
+    {
+     "token": "36",
+     "kind": "quote",
+     "file": "research/track-b/B6d-two-body-solver-control/REPORT_STAGE2D.md",
+     "lines": [
+      241,
+      241
+     ]
+    },
+    {
+     "token": "24",
+     "kind": "quote",
+     "file": "research/track-b/B6d-two-body-solver-control/REPORT_STAGE2D.md",
+     "lines": [
+      9,
+      9
+     ],
+     "count": 2
+    },
+    {
+     "token": "64",
+     "kind": "quote",
+     "file": "research/track-b/B6d-two-body-solver-control/REPORT_STAGE2D.md",
+     "lines": [
+      9,
+      9
+     ]
+    },
+    {
+     "token": "80",
+     "kind": "quote",
+     "file": "research/track-b/B6d-two-body-solver-control/REPORT_STAGE2D.md",
+     "lines": [
+      9,
+      9
+     ]
+    },
+    {
+     "token": "1.25",
+     "kind": "quote",
+     "file": "research/track-b/B6d-two-body-solver-control/REPORT_STAGE2D.md",
+     "lines": [
+      9,
+      9
+     ]
+    },
+    {
+     "token": "1.5",
+     "kind": "quote",
+     "file": "research/track-b/B6d-two-body-solver-control/REPORT_STAGE2D.md",
+     "lines": [
+      9,
+      9
+     ]
+    },
+    {
+     "token": "0.25",
+     "kind": "quote",
+     "file": "research/track-b/B6d-two-body-solver-control/REPORT_STAGE2D.md",
+     "lines": [
+      9,
+      9
+     ]
+    },
+    {
+     "token": "0.20",
+     "kind": "quote",
+     "file": "research/track-b/B6d-two-body-solver-control/REPORT_STAGE2D.md",
+     "lines": [
+      9,
+      9
+     ]
+    },
+    {
+     "token": "0.16",
+     "kind": "quote",
+     "file": "research/track-b/B6d-two-body-solver-control/REPORT_STAGE2D.md",
+     "lines": [
+      9,
+      9
+     ]
+    }
+   ]
+  }
+ ],
+ "assertions": [],
+ "verdicts": [
+  {
+   "entry": "B6D-21",
+   "text": "(FAIL against",
+   "expect": "origin=FAIL",
+   "loc": {
+    "file": "data/lab/b6d/stage2c/rescore.csv",
+    "col": "label",
+    "where": [
+     [
+      "bc",
+      "==",
+      "VERDICT"
+     ],
+     [
+      "test",
+      "==",
+      "F1"
+     ]
+    ]
+   }
+  },
+  {
+   "entry": "B6D-22",
+   "text": "**PASS under the two-centre condition**",
+   "expect": "two=PASS",
+   "loc": {
+    "file": "data/lab/b6d/stage2c/rescore.csv",
+    "col": "pass",
+    "where": [
+     [
+      "bc",
+      "==",
+      "VERDICT"
+     ],
+     [
+      "test",
+      "==",
+      "a1"
+     ]
+    ]
+   }
+  },
+  {
+   "entry": "B6D-22",
+   "text": "**PASS under the two-centre condition**",
+   "expect": "two=PASS",
+   "loc": {
+    "file": "data/lab/b6d/stage2c/rescore.csv",
+    "col": "pass",
+    "where": [
+     [
+      "bc",
+      "==",
+      "VERDICT"
+     ],
+     [
+      "test",
+      "==",
+      "a2"
+     ]
+    ]
+   }
+  },
+  {
+   "entry": "B6D-22",
+   "text": "**PASS under the two-centre condition**",
+   "expect": "two=PASS",
+   "loc": {
+    "file": "data/lab/b6d/stage2c/rescore.csv",
+    "col": "pass",
+    "where": [
+     [
+      "bc",
+      "==",
+      "VERDICT"
+     ],
+     [
+      "test",
+      "==",
+      "a3"
+     ]
+    ]
+   }
+  },
+  {
+   "entry": "B6D-22",
+   "text": "**PASS under the two-centre condition**",
+   "expect": "two=PASS",
+   "loc": {
+    "file": "data/lab/b6d/stage2c/rescore.csv",
+    "col": "pass",
+    "where": [
+     [
+      "bc",
+      "==",
+      "VERDICT"
+     ],
+     [
+      "test",
+      "==",
+      "a"
+     ]
+    ]
+   }
+  },
+  {
+   "entry": "B6D-22",
+   "text": "**PASS under the two-centre condition**",
+   "expect": "two=PASS",
+   "loc": {
+    "file": "data/lab/b6d/stage2c/rescore.csv",
+    "col": "pass",
+    "where": [
+     [
+      "bc",
+      "==",
+      "VERDICT"
+     ],
+     [
+      "test",
+      "==",
+      "b"
+     ]
+    ]
+   }
+  },
+  {
+   "entry": "B6D-22",
+   "text": "**PASS under the two-centre condition**",
+   "expect": "two=PASS",
+   "loc": {
+    "file": "data/lab/b6d/stage2c/rescore.csv",
+    "col": "pass",
+    "where": [
+     [
+      "bc",
+      "==",
+      "VERDICT"
+     ],
+     [
+      "test",
+      "==",
+      "c"
+     ]
+    ]
+   }
+  },
+  {
+   "entry": "B6D-22",
+   "text": "**PASS under the two-centre condition**",
+   "expect": "two=PASS",
+   "loc": {
+    "file": "data/lab/b6d/stage2c/rescore.csv",
+    "col": "pass",
+    "where": [
+     [
+      "bc",
+      "==",
+      "VERDICT"
+     ],
+     [
+      "test",
+      "==",
+      "c2"
+     ]
+    ]
+   }
+  },
+  {
+   "entry": "B6D-22",
+   "text": "**change verdict**",
+   "expect": "changed=1",
+   "loc": {
+    "file": "data/lab/b6d/stage2c/rescore.csv",
+    "col": "value",
+    "where": [
+     [
+      "bc",
+      "==",
+      "VERDICT"
+     ],
+     [
+      "test",
+      "==",
+      "a3"
+     ]
+    ]
+   }
+  },
+  {
+   "entry": "B6D-22",
+   "text": "**change verdict**",
+   "expect": "changed=1",
+   "loc": {
+    "file": "data/lab/b6d/stage2c/rescore.csv",
+    "col": "value",
+    "where": [
+     [
+      "bc",
+      "==",
+      "VERDICT"
+     ],
+     [
+      "test",
+      "==",
+      "a"
+     ]
+    ]
+   }
+  },
+  {
+   "entry": "B6D-22",
+   "text": "**change verdict**",
+   "expect": "changed=1",
+   "loc": {
+    "file": "data/lab/b6d/stage2c/rescore.csv",
+    "col": "value",
+    "where": [
+     [
+      "bc",
+      "==",
+      "VERDICT"
+     ],
+     [
+      "test",
+      "==",
+      "b"
+     ]
+    ]
+   }
+  },
+  {
+   "entry": "B6D-22",
+   "text": "**change verdict**",
+   "expect": "changed=1",
+   "loc": {
+    "file": "data/lab/b6d/stage2c/rescore.csv",
+    "col": "value",
+    "where": [
+     [
+      "bc",
+      "==",
+      "VERDICT"
+     ],
+     [
+      "test",
+      "==",
+      "c"
+     ]
+    ]
+   }
+  },
+  {
+   "entry": "B6D-23",
+   "text": "(**PASS**)",
+   "expect": "two=PASS",
+   "loc": {
+    "file": "data/lab/b6d/stage2c/rescore.csv",
+    "col": "pass",
+    "where": [
+     [
+      "bc",
+      "==",
+      "VERDICT"
+     ],
+     [
+      "test",
+      "==",
+      "F1"
+     ]
+    ]
+   }
+  },
+  {
+   "entry": "B6D-25",
+   "text": "**NOT-EXTRAPOLABLE**",
+   "expect": "NOT-EXTRAPOLABLE",
+   "loc": {
+    "file": "data/lab/b6d/stage2c/extrapolation.csv",
+    "col": "step",
+    "where": [
+     [
+      "quantity",
+      "==",
+      "VERDICT"
+     ],
+     [
+      "bc",
+      "==",
+      "limit"
+     ]
+    ]
+   }
+  },
+  {
+   "entry": "B6D-25",
+   "text": "BC-NOT-DETERMINED",
+   "expect": "BC-NOT-DETERMINED",
+   "loc": {
+    "file": "data/lab/b6d/stage2c/extrapolation.csv",
+    "col": "step",
+    "where": [
+     [
+      "quantity",
+      "==",
+      "VERDICT"
+     ],
+     [
+      "bc",
+      "==",
+      "bc"
+     ]
+    ]
+   }
+  },
+  {
+   "entry": "B6D-27",
+   "text": "discriminating control **PASS**",
+   "expect": "PASS",
+   "loc": {
+    "file": "data/lab/b6d/stage2c/control.csv",
+    "col": "result",
+    "where": [
+     [
+      "case",
+      "==",
+      "SUMMARY"
+     ]
+    ]
+   }
+  },
+  {
+   "entry": "B6D-27",
+   "text": "rows **PASS**",
+   "expect": "tc=PASS",
+   "loc": {
+    "file": "data/lab/b6d/stage2c/repro.csv",
+    "col": "job",
+    "where": [
+     [
+      "bc",
+      "==",
+      "SUMMARY"
+     ]
+    ]
+   }
+  },
+  {
+   "entry": "B6D-29",
+   "text": "reproduction gate **PASS**",
+   "expect": "PASS",
+   "loc": {
+    "file": "data/lab/b6d/stage2d/gate.csv",
+    "col": "result",
+    "where": [
+     [
+      "job",
+      "==",
+      "SUMMARY"
+     ]
+    ]
+   }
+  },
+  {
+   "entry": "B6D-29",
+   "text": "discriminating control **PASS**",
+   "expect": "PASS",
+   "loc": {
+    "file": "data/lab/b6d/stage2d/control.csv",
+    "col": "result",
+    "where": [
+     [
+      "case",
+      "==",
+      "SUMMARY"
+     ]
+    ]
+   }
+  },
+  {
+   "entry": "B6D-29",
+   "text": "BC-INCONSISTENT-LIMIT",
+   "expect": "BC-INCONSISTENT-LIMIT",
+   "loc": {
+    "file": "data/lab/b6d/stage2d/control.csv",
+    "col": "bc_verdict",
+    "where": [
+     [
+      "case",
+      "==",
+      "C1"
+     ]
+    ]
+   }
+  },
+  {
+   "entry": "B6D-29",
+   "text": "BOUND-FAILS-IN-LIMIT",
+   "expect": "BOUND-FAILS-IN-LIMIT",
+   "loc": {
+    "file": "data/lab/b6d/stage2d/control.csv",
+    "col": "limit_verdict",
+    "where": [
+     [
+      "case",
+      "==",
+      "C2"
+     ]
+    ]
+   }
+  },
+  {
+   "entry": "B6D-29",
+   "text": "BOUND-HOLDS-IN-LIMIT",
+   "expect": "BOUND-HOLDS-IN-LIMIT",
+   "loc": {
+    "file": "data/lab/b6d/stage2d/control.csv",
+    "col": "limit_verdict",
+    "where": [
+     [
+      "case",
+      "==",
+      "C3"
+     ]
+    ]
+   }
+  },
+  {
+   "entry": "B6D-30",
+   "text": "**UNDECIDED**",
+   "expect": "tc:UNDECIDED or:UNDECIDED",
+   "loc": {
+    "file": "data/lab/b6d/stage2d/extrapolation.csv",
+    "col": "note",
+    "where": [
+     [
+      "quantity",
+      "==",
+      "VERDICT"
+     ],
+     [
+      "bc",
+      "==",
+      "limit"
+     ]
+    ]
+   }
+  },
+  {
+   "entry": "B6D-31",
+   "text": "**X3 limit verdict UNDECIDED**",
+   "expect": "UNDECIDED",
+   "loc": {
+    "file": "data/lab/b6d/stage2d/extrapolation.csv",
+    "col": "step",
+    "where": [
+     [
+      "quantity",
+      "==",
+      "VERDICT"
+     ],
+     [
+      "bc",
+      "==",
+      "limit"
+     ]
+    ]
+   }
+  },
+  {
+   "entry": "B6D-32",
+   "text": "**BC-CONSISTENT-LIMIT**",
+   "expect": "BC-CONSISTENT-LIMIT",
+   "loc": {
+    "file": "data/lab/b6d/stage2d/extrapolation.csv",
+    "col": "step",
+    "where": [
+     [
+      "quantity",
+      "==",
+      "VERDICT"
+     ],
+     [
+      "bc",
+      "==",
+      "bc"
+     ]
+    ]
+   }
+  },
+  {
+   "entry": "B6D-36",
+   "text": "**no admissible extrapolation**",
+   "expect": "0",
+   "loc": {
+    "file": "data/lab/b6d/stage2d/extrapolation.csv",
+    "col": "admissible",
+    "where": [
+     [
+      "quantity",
+      "==",
+      "X1(descriptive)"
+     ],
+     [
+      "bc",
+      "==",
+      "two"
+     ],
+     [
+      "step",
+      "==",
+      "RESULT"
+     ]
+    ]
+   }
+  },
+  {
+   "entry": "B6D-36",
+   "text": "**no admissible extrapolation**",
+   "expect": "0",
+   "loc": {
+    "file": "data/lab/b6d/stage2d/extrapolation.csv",
+    "col": "admissible",
+    "where": [
+     [
+      "quantity",
+      "==",
+      "X1(descriptive)"
+     ],
+     [
+      "bc",
+      "==",
+      "origin"
+     ],
+     [
+      "step",
+      "==",
+      "RESULT"
+     ]
+    ]
+   }
+  },
+  {
+   "entry": "B6D-36",
+   "text": "**no admissible extrapolation**",
+   "expect": "0",
+   "loc": {
+    "file": "data/lab/b6d/stage2d/extrapolation.csv",
+    "col": "admissible",
+    "where": [
+     [
+      "quantity",
+      "==",
+      "X2(descriptive)"
+     ],
+     [
+      "bc",
+      "==",
+      "two"
+     ],
+     [
+      "step",
+      "==",
+      "RESULT"
+     ]
+    ]
+   }
+  },
+  {
+   "entry": "B6D-36",
+   "text": "**no admissible extrapolation**",
+   "expect": "0",
+   "loc": {
+    "file": "data/lab/b6d/stage2d/extrapolation.csv",
+    "col": "admissible",
+    "where": [
+     [
+      "quantity",
+      "==",
+      "X2(descriptive)"
+     ],
+     [
+      "bc",
+      "==",
+      "origin"
+     ],
+     [
+      "step",
+      "==",
+      "RESULT"
+     ]
+    ]
+   }
+  }
+ ],
+ "crosswalk": {
+  "_doc": "R15 (r5 revision 1, review R5-02). Items are extracted from the reports by check_register.report_items.",
+  "heading": "### Coverage crosswalk, r5: B6d stages 2c and 2d (source item → entry)",
+  "family": "B6d",
+  "reports": [
+   {
+    "file": "research/track-b/B6d-two-body-solver-control/REPORT_STAGE2C.md",
+    "verdict_section": "## 1. Verdict table",
+    "negative_section": "## 7. Negative results"
+   },
+   {
+    "file": "research/track-b/B6d-two-body-solver-control/REPORT_STAGE2D.md",
+    "verdict_section": "## 1. Verdict table",
+    "negative_section": "## 9. Negative results"
+   }
+  ]
+ },
+ "limit_sentences": {
+  "_doc": "R16 (r5 revision 1, review R5-01). Approved sentences are the exact verdict-bearing sentences of the r5 entries and r5 notes; each was read and judged consistent with B6D-30 ... B6D-32 (no hold or fail in the joint limit, R0 = 24 only, neither condition correct).",
+  "entries": [
+   "B6D-21",
+   "B6D-22",
+   "B6D-23",
+   "B6D-24",
+   "B6D-25",
+   "B6D-26",
+   "B6D-27",
+   "B6D-28",
+   "B6D-29",
+   "B6D-30",
+   "B6D-31",
+   "B6D-32",
+   "B6D-33",
+   "B6D-34",
+   "B6D-35",
+   "B6D-36",
+   "B6D-37"
+  ],
+  "note_heading": "### Per-entry notes, r5: qualifications of existing entries",
+  "note_entries": [
+   "B6C-12",
+   "B6D-05",
+   "B6D-16",
+   "B6D-17",
+   "B6D-20"
+  ],
+  "verdict_word_re": "\\b(hold|holds|held|holding|fail|fails|failed|failure|failures|pass|passes|passed|exceed|exceeds|exceeded|satisf\\w*|violat\\w*)\\b",
+  "limit_word_re": "\\blimits?\\b|extrapolat|x\\^\\\\infty|infinite-domain",
+  "negator_re": "\\b(neither|nor|not|no|whether|cannot)\\b|can return",
+  "approved": [
+   "Stage `2c` re-scoring control: **PASS**.",
+   "Run on the stage `2a` origin-centred data, the verbatim B6c test code reproduces the registered six-grid outcomes, including the F1 value $\\lvert X_1-1\\rvert$ = 2.0065% (FAIL against 2%).",
+   "Stage `2c`, B6c tests re-scored under the two-centre condition on the committed stage `2b` data (six-grid retest set, $R_0\\in\\{24,30,36\\}$): (a1), (a2), (a3), test (a), (b), (c) and the strict form of (c) all **PASS under the two-centre condition**.",
+   "Under the origin-centred condition (a3), (a), (b) and (c) FAIL as registered (B6D-05, B6D-06), so these four **change verdict**.",
+   "A pass under one computational condition is not the true outcome (B6D-19).",
+   "Stage `2c`, F1 cell (test (a3) at G_r52, $R_0=36$): $X_1-1$ is 2.0065% under the origin-centred condition (FAIL, B6D-05) and −0.2402% under the two-centre condition (**PASS**), threshold 2%.",
+   "Derivation (premises: B6D-21 … B6D-23, the frozen B6c test definitions, and B6D-19): the registered test-(a)/F1 failure (B6D-05) and the six-grid (b)/(c) failures (B6D-06) **depend on the computational exterior condition**.",
+   "The B6D-05 failure therefore **cannot be stated as condition-independent**, and the two-centre passes cannot be stated as the true outcome.",
+   "The manifest is not edited (`OD-006` open), and rule (h) for B6D-13 … B6D-20 is unchanged: it still fails on the raw bytes.",
+   "Stage `2c` controls: reproduction of the committed stage `2a`/`2b` rows **PASS** (every comparison row IDENTICAL); discriminating control **PASS**; the tolerance proxy (the change between the two tested stopping tolerances) is far below the G_ref two-centre excess, but it is a proxy, not an algebraic-error bound: SOR stagnation or slow modes could hide a larger error; the r1 re-execution **PASS for the executed subset only**, while the S125_H20 ladder solves and the G_h16 tolerance solves were NOT-RUN in r1 (operational, budget gate) and rest on the r0 run alone.",
+   "None of the new solves failed or was killed.",
+   "Stage `2d` controls: reproduction gate **PASS** (8 of 8 solves IDENTICAL to the committed stage `2c` rows); discriminating control **PASS**, byte-identical to the stage `2c` control, which shows that the frozen rule can return BOUND-HOLDS-IN-LIMIT, BOUND-FAILS-IN-LIMIT and BC-INCONSISTENT-LIMIT on synthetic ladders; ladder complete, 9 of 9 cells converged per condition; all commands within the pre-registered solve budget.",
+   "In the joint $(L,h)$ limit the B6C-12 bound $\\lvert X_3-1\\rvert\\le1.9\\%$ is **neither shown to hold nor shown to fail**, under either exterior condition (B6D-30).",
+   "That both point estimates lie above 1.9% is not a failure verdict.",
+   "The stage `2b` two-centre FAIL (B6D-16) and BOUNDARY-SENSITIVE (B6D-17) verdicts at $R_0=24$ are therefore **finite-box results at the tested grids**.",
+   "The pre-registered order prediction for the origin-centred condition failed its own descriptive test (negative result), and the r1 force-response correction does not repair it.",
+   "That step also uses P8 (σ-dominance of the midplane stress) and a regular, even scaled harmonic response, and the term is nonzero only **if premise N4 holds** (stress coefficient $k\\ne0$; **open**, not computed).",
+   "The analytic-tail term is of second order only if premise N2 holds (open).",
+   "Stage `2d` negative results: $X_1$ and $X_2$ have **no admissible extrapolation** under the frozen rule for either condition (descriptive quantities); the r0 and r1 derivations of the origin-centred order were wrong (B6D-35), the pre-registered origin prediction rested on an incomplete first-order response, and the two-centre and tail orders hold only conditionally (N2, N3q); the r0 `analyze` could fall back to archived input rows when fresh ones were missing (this did not happen in r0; the fallbacks were removed in r1); the r1 analysis exited successfully on an unconverged cell and accepted a summary-only gate (fixed in r2; the committed fail-closed controls pass); the r1 run wrote transient files outside its scope (recorded; not in any patch).",
+   "Open (stage `2d`): whether $\\lvert X_3-1\\rvert\\le1.9\\%$ holds in the limit at $R_0=24$ (needs a smaller $U$, that is, a new pre-registered stage); premise N4 (the stress coefficient $k$); premise N2 (the limiting charge mismatch); the two-centre residual quadrupole (N3q, induced moments); whether the BC consistency holds at $R_0=30$, $36$ and at the F1 cell; the part of the two-centre box dependence that the tail-term estimate does not match; whether the frozen single-power L-step is biased at larger $L$ if N2 holds, where the second-order tail would dominate the origin-centred fourth-order term.",
+   "**The r4 qualifier \"only with the origin-centred condition\" is superseded.** The stage-2b two-centre FAIL of the $D_1/F_{\\rm corr}$ bound (B6D-16) and the BOUNDARY-SENSITIVE verdict (B6D-17) are **finite-box results at the tested grids**.",
+   "There the 1.9% $X_3$ bound is **UNDECIDED** (B6D-31): it neither holds nor fails, under either condition.",
+   "On the tested finite grids the bound holds on every grid with the origin-centred condition, but not on every grid with the two-centre condition.",
+   "**Condition-dependent.** Under the two-centre condition, on the same grids and solver, test (a) and the F1 cell pass (F1: −0.2402% against 2%; B6D-22, B6D-23).",
+   "The failure is therefore not condition-independent (B6D-24).",
+   "Neither condition is selected as correct (B6D-19), so the two-centre pass is not the true outcome either.",
+   "The FAIL verdict is a **finite-box result at the tested grids** (G_h16, G_ref at $R_0=24$).",
+   "It must not be cited as a failure of the bound in the limit, nor as a hold."
+  ]
+ }
+}

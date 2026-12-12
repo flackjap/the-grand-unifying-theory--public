@@ -183,3 +183,13 @@ Commands (all from the repository root):
     python3 -I sim/lab/d1_register/check_register.py --brief --promote B4K-19 REVIEWED-CROSS-PROVIDER --log data/lab/d1_register/check_r4_negcontrol_partial_b4k19.log   # exit 1
 
 r4 revision 1 (response to the cross-provider review of revision 0): additive check type `quoted_abbrev_hash` for rule (h) (the record quotes an abbreviated digest `PREFIX...SUFFIX`; the quote must appear verbatim in the accepting record, abbreviate the stored full digest, and match the file); the rule (h) log summary reads `FAILED (...)` instead of `verified (...)` when a hash check fails (wording only, enforcement unchanged); R13 also covers B6D-17 X1/X2 and B6D-18; B4k-s3b rule (h) covers manifest lines 1-5 plus `PREREG_STEP3B.md`; B4K-19 and B4K-26 mappings are `partial`. The last three commands above are new controls.
+
+## r5 (task D1 r5, 2026-12-12): B6d stages 2c and 2d
+
+All additions are additive. No r1–r4 check, tolerance or control changes.
+- `value_map_r5.json` holds the numeric specs and R13 verdict words for B6D-21 … B6D-37, plus the `crosswalk` (R15) and `limit_sentences` (R16) specs. `review_mapping_r5.json` holds the `other_records` only.
+- **R14** compares the Claim, Kind, Scope and Source cells of every r4 row with `r4_rows_sha256.json`. The snapshot was made by `make_r4_rows_sha256.py` from the unedited r4 register.
+- **R15** (revision 1). `report_items` extracts every §1 verdict-table data row, every negative-results bullet and every `- **[OQ]**` line from `REPORT_STAGE2C.md` and `REPORT_STAGE2D.md`. Each item must appear exactly once in the register table "Coverage crosswalk, r5". Its entry must exist, cite the item's line in its Source cell, and be named in the B6d coverage row. An open question must map to an `OPEN_QUESTION` entry or be labelled "answered".
+- **R16** (revision 1). In the claims of B6D-21 … B6D-37 and the r5 notes of B6C-12, B6D-05, B6D-16, B6D-17 and B6D-20, every sentence with a hold/fail/pass word must be in `limit_sentences.approved`. A sentence that mentions a limit with such a word and no negation is rejected even if approved. Approved sentences that have disappeared are reported as stale.
+- New flag: `--drop-crosswalk LOCATOR` removes one crosswalk row in memory. `--flip-text` also works on the coverage row (`--flip-text B6d OLD NEW`) and on the r5 note rows.
+- Controls and logs: `docs/lab/D1_R5_REPORT.md` §5 (14 controls, each exit 1).
