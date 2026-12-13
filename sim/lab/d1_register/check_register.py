@@ -131,10 +131,14 @@ MAPPING_R4 = os.path.join(HERE, 'review_mapping_r4.json')     # r4: records t121
 VALUE_MAP_R5 = os.path.join(HERE, 'value_map_r5.json')        # r5: B6D stage 2c/2d entries
 MAPPING_R5 = os.path.join(HERE, 'review_mapping_r5.json')     # r5: other records only (additive)
 R4_ROWS = os.path.join(HERE, 'r4_rows_sha256.json')           # r5: R14 snapshot of r4 rows
+VALUE_MAP_R6 = os.path.join(HERE, 'value_map_r6.json')        # r6: B4K step 3c/5 entries, B4S-42, C1A-34, R15/R18 specs
+MAPPING_R6 = os.path.join(HERE, 'review_mapping_r6.json')     # r6: stage 2c/2d and step 3c/5 artifacts (additive)
+R5_ROWS = os.path.join(HERE, 'r5_rows_sha256.json')           # r6: R17 snapshot of r5 rows
 BASELINE = os.path.join(HERE, 'r1_status_baseline.json')       # r2: r1 statuses
 RANK = {'UNREVIEWED': 0, 'REVIEWED-SAME-PROVIDER': 1, 'REVIEWED-CROSS-PROVIDER': 2}
 
 FILES_READ = {}
+TAMPER = {}   # r6 negative control only (--tamper-sums): path -> in-memory replacement text; never written to disk
 
 
 def rd(path):
@@ -143,6 +147,8 @@ def rd(path):
         with open(full, 'rb') as fh:
             data = fh.read()
         FILES_READ[path] = hashlib.sha256(data).hexdigest()
+    if path in TAMPER:
+        return TAMPER[path]
     with open(full, encoding='utf-8') as fh:
         return fh.read()
 
@@ -772,6 +778,7 @@ RULE_RE = re.compile(r'<!-- D1-R2-STATUS-RULE-BEGIN -->\n(.*?)<!-- D1-R2-STATUS-
 MAP_HEADING = '### Per-entry notes, r2: review mapping'
 MAP_HEADING_R3 = '### Per-entry notes, r3: review mapping'   # r3: rows of the B4K/B6D entries
 MAP_HEADING_R4 = '### Per-entry notes, r4: review mapping'   # r4
+MAP_HEADING_R6 = '### Per-entry notes, r6: review mapping'   # r6
 # r2 revision (finding D1-R2-02): per-entry statement for artifacts without a revision label
 UNLAB_HEADING = '### Per-entry notes, r2: artifacts without a revision label'
 UNLABELLED_SHORT = 'artifact unlabelled'
@@ -982,7 +989,7 @@ def map_table_rows(text):
     """r2 mapping table rows {ID: cells} after MAP_HEADING (and, r3, MAP_HEADING_R3), up to the next heading."""
     rows = {}
     found = False
-    for head in (MAP_HEADING, MAP_HEADING_R3, MAP_HEADING_R4):
+    for head in (MAP_HEADING, MAP_HEADING_R3, MAP_HEADING_R4, MAP_HEADING_R6):
         i = text.find(head)
         if i < 0:
             continue
@@ -1216,6 +1223,45 @@ def report_items(path, verdict_head, negative_head):
     return items
 
 
+def report_items_rules(path, rules):
+    """R15 for r6 (B4k step 3c and step 5): source items extracted from the report itself by rules.
+    Each rule has a 'category', a 'section' (heading prefix; the section runs to the next heading of the same
+    or higher level) and a 'match': 'table' (every data row of every table in the section; header and
+    separator rows excluded) or a regular expression applied to each line of the section.
+    Returns {line_no: category}; a line claimed by two rules is an error (raised, so the checker fails closed)."""
+    lines = rd(path).split('\n')
+    items = {}
+    for rule in rules:
+        head = rule['section']
+        level = len(head) - len(head.lstrip('#'))
+        inside = False
+        hit = 0
+        for n, l in enumerate(lines, start=1):
+            if l.startswith('#'):
+                lv = len(l) - len(l.lstrip('#'))
+                if l.startswith(head):
+                    inside = True
+                    continue
+                if inside and lv <= level:
+                    inside = False
+                continue
+            if not inside:
+                continue
+            if rule['match'] == 'table':
+                ok = (l.startswith('| ') and not l.startswith('|---')
+                      and not (n < len(lines) and lines[n].startswith('|---')))
+            else:
+                ok = re.match(rule['match'], l) is not None
+            if ok:
+                if n in items:
+                    raise ValueError('R15: %s:%d claimed by two extraction rules' % (path, n))
+                items[n] = rule['category']
+                hit += 1
+        if hit == 0:
+            raise ValueError('R15: extraction rule %r found no item in %s' % (rule, path))
+    return items
+
+
 def check_crosswalk(text, spec, log):
     """R15 (r5 revision, review R5-02): every source verdict, negative result and open question of the
     stage-2c/2d reports maps to exactly one register entry in the crosswalk table, and that entry cites it."""
@@ -1246,7 +1292,10 @@ def check_crosswalk(text, spec, log):
     expected = {}
     for rep in spec['reports']:
         base = os.path.basename(rep['file'])
-        for n, cat in report_items(rep['file'], rep['verdict_section'], rep['negative_section']).items():
+        # r6: a report spec with 'rules' uses the rule-based extractor; r5 specs keep report_items unchanged
+        items = (report_items_rules(rep['file'], rep['rules']) if 'rules' in rep
+                 else report_items(rep['file'], rep['verdict_section'], rep['negative_section']))
+        for n, cat in items.items():
             expected['%s:%d' % (base, n)] = (rep['file'], n, cat)
     seen = {}
     for cells in rows:
@@ -1340,6 +1389,73 @@ def check_limit_sentences(text, spec, log):
     return failures
 
 
+def r6_texts(text, spec):
+    """R18: (label, text) for the claims of the r6 entries and every section of the register whose heading
+    contains one of spec['section_markers'] (the r6 revision note and the r6 note tables)."""
+    out = []
+    claims = {eid: claim for (eid, claim, scope, source, raw) in parse_register(text)}
+    for eid in spec['entries']:
+        out.append((eid, claims.get(eid)))
+    lines = text.split('\n')
+    for k, l in enumerate(lines):
+        if l.startswith('#') and any(mk in l for mk in spec['section_markers']):
+            level = len(l) - len(l.lstrip('#'))
+            body = []
+            for l2 in lines[k + 1:]:
+                if l2.startswith('#') and len(l2) - len(l2.lstrip('#')) <= level:
+                    break
+                body.append(l2)
+            out.append((l.strip('# ').strip(), '\n'.join(body)))
+    return out
+
+
+def check_r6_words(text, spec, log):
+    """R18 (r6): (A) every required verdict word is present, exactly, in its entry's claim and on the cited
+    report line, so step 5's words ONE-SIDED-DERIVED, REDUCED-TO-STATED-CONDITION and CONFIRMED (and step 3c's
+    CERTIFIED / OUTSIDE) are kept verbatim; (B) in the r6 entries and r6 sections, no sentence may say that
+    something is proven/established/stable or that the 1.9% bound holds/fails unless it carries a negation."""
+    failures = []
+    texts = r6_texts(text, spec)
+    claims = dict(texts)
+    for eid in spec['entries']:
+        if not claims.get(eid):
+            failures.append('R18: entry %s not found' % eid)
+    for need in spec['required']:
+        c = claims.get(need['entry']) or ''
+        if need['word'] not in c:
+            failures.append('R18: %s lacks the verdict word %r' % (need['entry'], need['word']))
+        src = rd(need['file']).split('\n')[need['line'] - 1]
+        if need.get('source_text', need['word']) not in src:
+            failures.append('R18: %r not on %s:%d' % (need.get('source_text', need['word']), need['file'], need['line']))
+    over = re.compile(spec['overclaim_re'], re.I)
+    neg = re.compile(spec['negator_re'], re.I)
+    n_sent = n_hit = 0
+    for lbl, t in texts:
+        for s in SENT_SPLIT.split((t or '').strip()):
+            n_sent += 1
+            hits = list(over.finditer(s))
+            if hits:
+                n_hit += 1
+            for m in hits:
+                # a proof/stability word must be negated in its own clause, before it (the text after the last
+                # ',', ';' or ':' that precedes it); a negator elsewhere in the sentence does not count.
+                # A 1.9% hold/fail sentence needs a negator anywhere in it.
+                if m.group(1):
+                    clause = re.split(r'[,;:]', s[:m.start()])[-1]
+                    ok = neg.search(clause) is not None
+                else:
+                    ok = neg.search(s) is not None
+                if not ok:
+                    failures.append('R18: %s: sentence affirms proof, stability or a 1.9%% hold/fail: %r' % (lbl, s[:160]))
+                    break
+    found = [lbl for lbl, t in texts if t and lbl not in spec['entries']]
+    if len(found) < spec.get('min_sections', 0):
+        failures.append('R18: only %d r6 sections found, expected at least %d' % (len(found), spec['min_sections']))
+    log('R18: %d verdict words checked; %d sentences in %d texts (%d r6 sections), %d with proof/stability/bound words, all negated'
+        % (len(spec['required']), n_sent, len(texts), len(found), n_hit) if not failures else 'R18: %d problems' % len(failures))
+    return failures
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('--corrupt', help='ENTRY:TOKEN negative control')
@@ -1364,6 +1480,8 @@ def main():
                     help='r4 negative control: replace raw text in the row of ENTRY in memory (no spec change)')
     ap.add_argument('--drop-crosswalk', metavar='LOCATOR',
                     help='r5 negative control: remove the crosswalk row of LOCATOR (e.g. REPORT_STAGE2D.md:27) in memory')
+    ap.add_argument('--tamper-sums', metavar='PATH',
+                    help='r6 negative control: alter the first hash line of the manifest PATH in memory')
     ap.add_argument('--brief', action='store_true', help="do not print per-token 'ok' lines")
     args = ap.parse_args()
     out = []
@@ -1450,6 +1568,36 @@ def main():
             if key in mapping[k]:
                 pre0.append('review_mapping_r5.json redefines %s %s of an earlier mapping' % (k, key))
         mapping[k].update(mapping5[k])
+    # r6: value map for B4K-29 ... B4K-44, B4S-42 and C1A-34, and review mapping r6 (stage 2c/2d and
+    # step 3c/5 artifacts). Additive: r6 may not redefine any earlier artifact, record or entry.
+    with open(VALUE_MAP_R6, encoding='utf-8') as fh:
+        vmap6 = json.load(fh)
+    for e in vmap6['entries']:
+        for sp in e['values']:
+            if sp['kind'] == 'quote':
+                sp['standalone'] = True
+    vmap['entries'] += vmap6['entries']
+    vmap['assertions'] += vmap6.get('assertions', [])
+    vmap['verdicts'].extend(vmap6.get('verdicts', []))
+    with open(MAPPING_R6, encoding='utf-8') as fh:
+        mapping6 = json.load(fh)
+    if mapping6['status_rule_sha256'] != mapping['status_rule_sha256']:
+        pre0.append('review_mapping_r6.json records a different status-rule hash than review_mapping_r2.json')
+    for k in ('artifacts', 'other_records', 'entries'):
+        for key in mapping6[k]:
+            if key in mapping[k]:
+                pre0.append('review_mapping_r6.json redefines %s %s of an earlier mapping' % (k, key))
+        mapping[k].update(mapping6[k])
+    if args.tamper_sums:
+        # r6 negative control: flip the first hex digit of the first hash line of a manifest, in memory only
+        t = rd(args.tamper_sums)
+        m = re.search(r'^([0-9a-f])', t, re.M)
+        if not m:
+            pre0.append('tamper-sums target %s has no hash line' % args.tamper_sums)
+        else:
+            c0 = m.group(1)
+            TAMPER[args.tamper_sums] = t[:m.start()] + ('0' if c0 != '0' else '1') + t[m.start() + 1:]
+            log('NEGATIVE CONTROL: first hash of %s altered in memory (only rule (h) can catch it)' % args.tamper_sums)
     if args.flip_text:
         fe, fo, fn = args.flip_text
         lines = reg_text.split('\n')
@@ -1536,6 +1684,20 @@ def main():
     # R15/R16 (r5 revision 1, review findings R5-02 and R5-01); specs in value_map_r5.json.
     failures += check_crosswalk(reg_text, vmap5['crosswalk'], log)
     failures += check_limit_sentences(reg_text, vmap5['limit_sentences'], log)
+    # R17 (r6): the Claim, Kind, Scope and Source cells of every r5 row are byte-identical to the r5 snapshot,
+    # which make_r5_rows_sha256.py took from the unedited r5 register before any r6 edit.
+    with open(R5_ROWS, encoding='utf-8') as fh:
+        r5rows = json.load(fh)['rows']
+    n17 = 0
+    for eid, h in sorted(r5rows.items()):
+        if cur.get(eid) != h:
+            failures.append('%s: Claim/Kind/Scope/Source differ from the r5 snapshot (R17)' % eid)
+        else:
+            n17 += 1
+    log('R17: %d of %d r5 rows unchanged in Claim, Kind, Scope and Source' % (n17, len(r5rows)))
+    # R15 for r6 (B4k steps 3c and 5) and R18 (verdict words and overclaim guard)
+    failures += check_crosswalk(reg_text, vmap6['crosswalk'], log)
+    failures += check_r6_words(reg_text, vmap6['r6_words'], log)
     records = load_records(mapping, drop_task=args.drop_record)
     failures += check_reviews(reg_text, mapping, baseline, records, cited_override, log)
     log('files read (SHA-256):')

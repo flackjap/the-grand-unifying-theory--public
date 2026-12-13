@@ -1,0 +1,6 @@
+control: re-introduced 'origin-centred only' B6C-12 qualifier
+mutation: 'these are finite-box results, not limit results, and in the joint limit' -> 'so only the origin-centred version of the 1.9% bound holds on all four grids; these are finite-box results, not limit results, and in the joint limit'
+exit: 1
+expected rules: ['F2']
+FAIL F2: force line 97: forbidden superseded wording '(?i)only the origin-centred version'
+RESULT: FAIL (1 failures; rules F2)

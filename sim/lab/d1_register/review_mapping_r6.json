@@ -1,0 +1,101 @@
+{
+ "_doc": "D1 r6 review mapping. Loaded after review_mapping_r5.json; strictly additive (it may not redefine any earlier artifact, record or entry). Four artifacts: B6d stage 2c (B6D-21 ... B6D-28), B6d stage 2d (B6D-29 ... B6D-37), B4k step 3c (B4K-29 ... B4K-35) and B4k step 5 (B4K-36 ... B4K-44). Statuses follow the unchanged D1 r2 rule; coverage is the author's documented judgement. The stage-2d record t1212-999423 r0 is not an accepting record under the rule, because the report's revision label is r2 (rule definition 'Accepting record': revision equal to the cited revision); this is recorded as blocking and not worked around.",
+ "status_rule_sha256": "2bf92c72b003ecd1b28d80671c604f4d8fffbe9f0906779718da43cfbd1c2ab2",
+ "artifacts": {
+  "B6d-s2c": {
+   "prefix": "B6D-",
+   "ids": ["B6D-21", "B6D-22", "B6D-23", "B6D-24", "B6D-25", "B6D-26", "B6D-27", "B6D-28"],
+   "task_id": "t1212-bd74a9",
+   "artifact": "research/track-b/B6d-two-body-solver-control/REPORT_STAGE2C.md",
+   "revision_label": {"file": "research/track-b/B6d-two-body-solver-control/REPORT_STAGE2C.md", "line": 7, "text": "**Revision r1**", "value": 1},
+   "accepting_record": "t1212-bd74a9/r1-antigravity-inv238.json",
+   "merge_record": {"file": "docs/research/daily-reports/2026-12-12-lab-20261212-1402-2125.md", "line": 393},
+   "unchanged_checks": [
+    {"type": "sums_file", "file": "data/lab/b6d/stage2c/SHA256SUMS.txt", "base_dir": "data/lab/b6d/stage2c"},
+    {"type": "sums_file", "file": "research/track-b/B6d-two-body-solver-control/PREREG_STAGE2C.sha256.txt", "base_dir": "research/track-b/B6d-two-body-solver-control"}
+   ],
+   "note": "Stage 2c, revision label r1 (REPORT_STAGE2C.md:7); accepting cross-provider record r1. Rule (h): all 12 files of data/lab/b6d/stage2c/SHA256SUMS.txt and PREREG_STAGE2C.md against PREREG_STAGE2C.sha256.txt."
+  },
+  "B6d-s2d": {
+   "prefix": "B6D-",
+   "ids": ["B6D-29", "B6D-30", "B6D-31", "B6D-32", "B6D-33", "B6D-34", "B6D-35", "B6D-36", "B6D-37"],
+   "task_id": "t1212-999423",
+   "artifact": "research/track-b/B6d-two-body-solver-control/REPORT_STAGE2D.md",
+   "revision_label": {"file": "research/track-b/B6d-two-body-solver-control/REPORT_STAGE2D.md", "line": 3, "text": "revision r2 (task t1212-999423", "value": 2},
+   "accepting_record": "t1212-999423/r0-antigravity-inv246.json",
+   "merge_record": {"file": "docs/research/daily-reports/2026-12-12-lab-20261212-1402-2125.md", "line": 397},
+   "unchanged_checks": [
+    {"type": "sums_file", "file": "data/lab/b6d/stage2d/SHA256SUMS.txt"}
+   ],
+   "note": "Stage 2d. BLOCKING: the report's revision label is r2 (REPORT_STAGE2D.md:3, a lineage label continued from task t1212-65899e), and the only record of task t1212-999423 is r0. Under the unchanged rule the accepting record must carry the cited revision, so no entry is promoted. Whether a continue_from task's own revision counter can satisfy the label is an owner matter; it is not decided here. Rule (h) itself passes (16 files vs the manifest)."
+  },
+  "B4k-s3c": {
+   "prefix": "B4K-",
+   "ids": ["B4K-29", "B4K-30", "B4K-31", "B4K-32", "B4K-33", "B4K-34", "B4K-35"],
+   "task_id": "t1212-b1a18a",
+   "artifact": "research/track-b/B4k-krein-index/REPORT_STEP3C.md",
+   "revision_label": null,
+   "accepting_record": "t1212-b1a18a/r0-claude-inv260.json",
+   "merge_record": {"file": "docs/research/daily-reports/2026-12-12-lab-20261212-1402-2125.md", "line": 405},
+   "unchanged_checks": [
+    {"type": "sha_block", "file": "data/lab/b4k/step3c/SHA256SUMS.txt", "lines": [1, 3], "base_dir": "data/lab/b4k/step3c"},
+    {"type": "sums_file", "file": "research/track-b/B4k-krein-index/PREREG_STEP3C.sha256.txt", "base_dir": "research/track-b/B4k-krein-index"}
+   ],
+   "note": "Step 3c, no revision label; cited revision r0 = the unique integrated record. SAME-PROVIDER record: at most REVIEWED-SAME-PROVIDER. Rule (h): the three committed outputs (manifest lines 1-3; the other lines list uncommitted scratch files) and PREREG_STEP3C.md."
+  },
+  "B4k-s5": {
+   "prefix": "B4K-",
+   "ids": ["B4K-36", "B4K-37", "B4K-38", "B4K-39", "B4K-40", "B4K-41", "B4K-42", "B4K-43", "B4K-44"],
+   "task_id": "t1212-bb57b0",
+   "artifact": "research/track-b/B4k-krein-index/REPORT_STEP5.md",
+   "revision_label": null,
+   "accepting_record": "t1212-bb57b0/r0-claude-inv254.json",
+   "merge_record": {"file": "docs/research/daily-reports/2026-12-12-lab-20261212-1402-2125.md", "line": 401},
+   "unchanged_checks": [
+    {"type": "sha_block", "file": "data/lab/b4k/step5/SHA256SUMS.txt", "lines": [1, 2], "base_dir": "data/lab/b4k/step5"},
+    {"type": "sums_file", "file": "research/track-b/B4k-krein-index/PREREG_STEP5.sha256.txt", "base_dir": "research/track-b/B4k-krein-index"}
+   ],
+   "note": "Step 5, no revision label; cited revision r0 = the unique integrated record. SAME-PROVIDER record: at most REVIEWED-SAME-PROVIDER. Rule (h): the two committed outputs (manifest lines 1-2) and PREREG_STEP5.md."
+  }
+ },
+ "other_records": {
+  "t1211-05364a": "D2 r5 (technical-report Section 7): r0 revise, r1 accept, same-provider, integrated, PR #76. A review of draft text, not of a registered artifact; promotes no register entry.",
+  "t1212-275287": "C2 r1 (content-level reference verification): r0 accept, same-provider, integrated, PR #81. Not the task of any registered artifact; promotes no register entry.",
+  "t1212-7c23c7": "D1 r5 (this register, r5): r0 revise (cross-provider), r1 accept (cross-provider), integrated, PR #79. A review of the register revision, not of a research artifact; under the rule only the record of the task that produced an entry's artifact can promote it, so it promotes no entry."
+ },
+ "entries": {
+  "B6D-21": {"maps": [[8, "supported", "On the origin data the same code reproduces the registered failures (F1 = 2.0065%)."]], "coverage": "partial", "why": "[8] states the origin reproduction and the F1 value, but no disposition states the positive inference 'The re-scoring of the two-centre data is therefore certified'."},
+  "B6D-22": {"maps": [[8, "supported", "tests (a1), (a2), (a3), (a), (b), (c) and the F1 cell all PASS"], [9, "supported", "the six-grid (b)/(c) failures depend on the computational exterior condition"]], "coverage": "partial", "why": "[8] lists (a1), (a2), (a3), (a), (b), (c) as PASS under tc and the G_r52 margin; the claim also asserts that the strict form of (c) PASSes, which no disposition statement asserts (it appears only in the notes of [8])."},
+  "B6D-23": {"maps": [[8, "supported", "F1 cell X1-1 = -0.2402% under tc"]], "coverage": "full", "why": "[8] states the origin F1 value 2.0065% and the tc value -0.2402% (both checked against rescore.csv). 'No joint-limit result at R0=36' and 'not measured' are restricting riders. No finding of the record names a token of this claim."},
+  "B6D-24": {"maps": [[9, "supported", "The registered test-(a)/F1 failure (B6D-05) and the six-grid (b)/(c) failures depend on the computational exterior condition. They cannot be stated as condition-independent, and the two-centre passes cannot be stated as the true outcome either."]], "coverage": "full", "why": "[9] states the derivation's conclusion verbatim. 'Neither condition is selected' (B6D-19) is a restricting rider."},
+  "B6D-25": {"maps": [[4, "supported", "This is an operational shortfall, not a scientific result."]], "coverage": "partial", "why": "[4] states NOT-EXTRAPOLABLE, BC-NOT-DETERMINED and the 3-of-9 operational reason; the claim also asserts that stage 2d supersedes the result and answers the stage-2c open questions, which no disposition of this record states."},
+  "B6D-26": {"maps": [[0, "supported", "The 7 CSVs (gate, control, pilot, ladder, verdict, drift, timing) match it only after LF->CRLF conversion (7/7)."], [1, "supported_with_caveats", "The stage-2b manifest mismatch is entirely a line-ending effect."]], "coverage": "partial: finding", "why": "Rule (c): record finding B6D2C-R1-03 identifies an error in a premise token of the claim as worded ('the stage 2b driver writes ... its two text files with LF': posthoc.txt is written by posthoc.py, not by the driver), so promotion is blocked."},
+  "B6D-27": {"maps": [[2, "supported", "All 32 solves converged."], [3, "supported_with_caveats", "This is a proxy, not a rigorous algebraic-error bound."], [7, "supported", "The frozen extrapolation and BC-comparison machinery returns"]], "coverage": "partial", "why": "No disposition states the claim's 'reproduction of the committed stage 2a/2b rows PASS (every comparison row IDENTICAL)' or 'None of the new solves failed or was killed'; [2] covers only the 32 re-executed solves."},
+  "B6D-28": {"maps": [[1, "supported_with_caveats", "Where the conversion happened is not determined."]], "coverage": "partial", "why": "OPEN_QUESTION: [1] states that the conversion site is undetermined, but no disposition poses the F1-cell box-dependence question, the OD-006 manifest question, or the algebraic-error-bound question."},
+  "B6D-29": {"maps": [[2, "supported", "The reproduction gate (8/8 IDENTICAL) and the discriminating synthetic control C1–C4"]], "coverage": "partial", "why": "Ladder completeness (9 of 9 converged per condition) and the solve budget are not in [2]. Moot: no valid accepting record (revision mismatch)."},
+  "B6D-30": {"maps": [[0, "supported", "the X3 limit verdict is UNDECIDED under both conditions"]], "coverage": "full", "why": "[0] states both sub-verdicts with x_inf-1 and U. Not promoted: no valid accepting record (record r0, cited revision r2)."},
+  "B6D-31": {"maps": [[0, "supported", "The point estimates above 1.9% are not a failure verdict."], [9, "supported", "remains open"]], "coverage": "full", "why": "[0] verdict and the not-a-failure rider; [9] open in the joint limit. Not promoted: no valid accepting record (record r0, cited revision r2)."},
+  "B6D-32": {"maps": [[1, "supported", "BC comparison: BC-CONSISTENT-LIMIT."]], "coverage": "full", "why": "[1] states the comparison and ratio 0.032; 'selects neither condition' is a rider. Not promoted: no valid accepting record."},
+  "B6D-33": {"maps": [], "coverage": "none", "why": "No disposition of t1212-999423 r0 states the per-grid gap at h=0.16 or the finite-box reading of B6D-16/B6D-17 (stage-2c [5] states the h=0.25 gaps, but belongs to another task)."},
+  "B6D-34": {"maps": [[6, "supported", "The pre-registered prediction (2.931) failed its descriptive test"]], "coverage": "partial", "why": "[6] covers the origin order and the failed prediction; the two-centre q = 1.949 comparison is not in a statement. Moot: no valid accepting record."},
+  "B6D-35": {"maps": [[3, "supported", "Hence δE = O(L^-5), δD1 = O(L^-5)"], [5, "supported_with_caveats", "provided the coefficient k of the scaled harmonic Robin problem is nonzero (premise N4, open)"]], "coverage": "partial", "why": "The 'upper order, no nonzero fifth-order coefficient derived' qualifier and the premise list (P1, P2, P6, T) are not in the statements; read strictly. Moot: no valid accepting record."},
+  "B6D-36": {"maps": [[7, "supported", "Fresh-run analyze now treats an unconverged cell as OPERATIONAL (exit 4)"]], "coverage": "partial", "why": "The X1/X2 no-admissible-extrapolation negative and the scope-violation record are not in any statement. Moot: no valid accepting record."},
+  "B6D-37": {"maps": [[9, "supported", "Whether |X3−1| ≤ 1.9% holds in the joint limit at R0=24 for this configuration remains open."]], "coverage": "partial", "why": "OPEN_QUESTION: only the first question is posed in [9]; N2 and N4 appear as premises in [5] and [8], not as questions; R0 = 30, 36 and the tail-mismatch questions are absent. Moot: no valid accepting record."},
+  "B4K-29": {"maps": [[0, "supported", "At (0.90,0.1,60), exact sign det Q is −1 at 0x1.2fcp-25 (n_neg 600) and +1 at 0x1.36p-25 (n_neg 599)."], [2, "supported", "Gates: PREREG unchanged, self-test PASS, end points reproduced, both matrix gates MATCH."], [3, "supported", "By T0 and Lemma B1 there is a unique positive real eigenvalue in each stated bracket."]], "coverage": "full", "why": "Signs [0], gates [2], uniqueness and location [3]; the decimal end points and N are checked against bracket.csv. The finite-matrix-only scope is a restricting rider."},
+  "B4K-30": {"maps": [[1, "supported", "At (0.30,0.1,60), exact sign det Q is −1 at 0x1.c94p-25 and +1 at 0x1.d2ap-25."], [2, "supported", "Gates: PREREG unchanged, self-test PASS, end points reproduced, both matrix gates MATCH."], [3, "supported", "By T0 and Lemma B1 there is a unique positive real eigenvalue in each stated bracket."]], "coverage": "full", "why": "As B4K-29 for setting B."},
+  "B4K-31": {"maps": [[5, "supported", "The frozen dgeev moduli lie OUTSIDE the certified locations, with ratio bounds [1.2875, 1.3141] and [2.4310, 2.4810]."]], "coverage": "full", "why": "[5] states OUTSIDE and both ratio bounds; the two moduli are checked against bracket.csv."},
+  "B4K-32": {"maps": [[6, "supported_with_caveats", "The step-3b rule (a) FAIL at 0.90 is attributable to a dgeev split-type and modulus error and stays counted."]], "coverage": "full", "caveat": "'Modulus error' presumes that dgeev's cluster pair corresponds to ±λ*, a premise not stated (record finding F2); the entry registers the split-type attribution only.", "why": "The claim asserts the split-type attribution and that the FAIL stays counted, both in [6]; it does not assert the modulus-error reading that finding F2 qualifies, so no finding names a token of the claim as worded."},
+  "B4K-33": {"maps": [[7, "supported_with_caveats", "The archived B4S-03 magnitude 1.32e-7 is a dgeev overestimate by a factor of 2.43–2.48 of the unique positive real eigenvalue on that matrix."]], "coverage": "full", "caveat": "'Overestimate of the eigenvalue' needs the cluster-correspondence premise stated (record finding F2); the entry states the ratio and names the premise.", "why": "[7] states the factor; the claim states the ratio as a ratio and names the F2 premise instead of asserting the overestimate reading."},
+  "B4K-34": {"maps": [], "coverage": "none", "why": "No disposition states the first-order prediction's position inside the brackets (record finding F5 discusses it only as a suggestion)."},
+  "B4K-35": {"maps": [[10, "supported", "Why dgeev misplaces the cluster is open."]], "coverage": "partial", "why": "OPEN_QUESTION: [10] poses the dgeev-mechanism question; the pending cross-provider review of steps 3b and 3c is posed in no disposition."},
+  "B4K-36": {"maps": [[0, "supported", "Continuum Dirichlet-ball forms: R ↦ n^-(K_R) nondecreasing"], [1, "supported", "∃R_* with n^-(K_R) = n^-(K|X_pos,rad) for R ≥ R_*; R_* unquantified"], [9, "supported", "Verdicts: Q1 ONE-SIDED-DERIVED"]], "coverage": "full", "why": "Monotonicity and bounds [0], limit identity [1], verdict word [9]. 'Lower bounds only' restates [0]."},
+  "B4K-37": {"maps": [[2, "supported", "n^- ≥ 1 unconditionally via (f,0,−εf); under (A1), q(X_ω) = dQ/dω|σ(∞)=1 − 2∫f²"], [6, "supported", "(C_Rob) ⇒ n^- = 1 and (A2)"], [9, "supported", "Q2 (A4) and Q3 (A2) REDUCED-TO-STATED-CONDITION"]], "coverage": "full", "why": "Lower bound and the X_ω identity [2], the sufficient condition [6], verdict [9]. 'Not derived', 'not evaluated', 'not proven' and 'sign half unchanged' are restricting riders."},
+  "B4K-38": {"maps": [[3, "supported_with_caveats", "K_V = L_ω ≥ 0 with ker = span f; (A2) ⇔ ker K_UW = {0}; the (A4) count ⇔ n^-(K_UW) ≤ 1"], [6, "supported", "(C_Rob) ⇒ n^- = 1 and (A2)"], [9, "supported", "Q2 (A4) and Q3 (A2) REDUCED-TO-STATED-CONDITION"]], "coverage": "full", "caveat": "The step labelled DER in §3.0 contains a sketched 'Gap' (density and regularity), which the reviewer judges closable (record finding F1).", "why": "Channel facts and equivalences [3], sufficient condition [6], verdict [9]."},
+  "B4K-39": {"maps": [[4, "supported_with_caveats", "Certified FD counts transfer in no direction by a derived argument (G1–G3); a conforming Galerkin count would give only the lower side; n^- ≤ 1 is the irreducible assumed content relative to Dirichlet-box evidence"]], "coverage": "full", "caveat": "The report's 'any resolution or size' phrasing is too broad (record finding F4); the entry restricts the statement to Dirichlet counts of K_R and leaves localization-error methods unaddressed.", "why": "[4] states all three propositions; the claim omits the phrase that finding F4 qualifies."},
+  "B4K-40": {"maps": [[5, "supported_with_caveats", "Dirichlet boxes are kernel-blind: dim ker K_R^V = 0 for all R"]], "coverage": "full", "caveat": "Derived for continuum-background Dirichlet balls only; the finite-difference box matrices carry a phase-mode zero (record finding F5).", "why": "[5]; the claim is restricted to continuum-background balls as finding F5 requires."},
+  "B4K-41": {"maps": [[6, "supported", "Under (E) at R ≥ R_ext(θ): n^-(K_UW) + dim ker K_UW ≤ n^{≤0}(q^UW_Rob,θ,R); (C_Rob) ⇒ n^- = 1 and (A2)"]], "coverage": "full", "why": "[6] states the inequality and the implication; 'not evaluated' is a rider."},
+  "B4K-42": {"maps": [[8, "supported", "λ1 = −0.11564551006 (Δ ≤ 6e−12), floating phase zero, W ladder ratio 4.567, a_eff 4.907/4.981/5.005, P1–P6 pass, residuals ≤ 4.4e−13"], [9, "supported", "Q4 CONFIRMED"]], "coverage": "full", "why": "[8] states every number (also checked against results.csv and the report); verdict word [9]. 'No threshold-resonance signature' is P4 (in 'P1–P6 pass'); 'decide none of Q1–Q3' is a rider."},
+  "B4K-43": {"maps": [[7, "supported_with_caveats", "plain Neumann bracketing may be lossy by one"]], "coverage": "full", "caveat": "The reviewer's non-rigorous Galerkin control gives count 1 for both Robin and Neumann at R_b = 20-40, so the hypothesis is not borne out at omega = 0.474 (record finding F3).", "why": "HYPOTHESIS stated in [7]."},
+  "B4K-44": {"maps": [[7, "supported_with_caveats", "Whether (C_Rob) holds is open"]], "coverage": "partial", "why": "OPEN_QUESTION: [7] poses OQ5-1 (and the Neumann HYP of OQ5-3 only as a hypothesis); OQ5-2 (quantitative R_*), OQ5-4 and OQ5-5 are posed in no disposition."}
+ }
+}

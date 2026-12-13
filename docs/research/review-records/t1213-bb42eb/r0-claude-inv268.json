@@ -1,0 +1,175 @@
+{
+  "schema": "gutlab-review-record/1",
+  "task_id": "t1213-bb42eb",
+  "task_title": "D2 r6 (size-bounded, correction only): bring technical-report Section 4 (two-body scalar-force part) and Section 7.2 in line with the registered B6d stage 2c/2d results — the two-centre X3 FAIL and BO",
+  "track": "OPS",
+  "task_author_provider": "claude",
+  "reviewer_provider": "claude",
+  "reviewer_model": "claude-opus-5-5",
+  "reviewer_session": "eb749f77-e1cc-4c3b-abb8-5221f8e9f501",
+  "invocation_id": 268,
+  "reviewed_at": "2026-12-13T09:06:38+01:00",
+  "independence": "same-provider",
+  "revision": 0,
+  "reviewed_patch_sha256": "7a2019fcdbbcc09e47e1051dabffdd55156e22ec8a0f75b215d8c7c14da49a81",
+  "integrated_revision": false,
+  "commit_sha": null,
+  "pr": null,
+  "verdict": "revise",
+  "review": {
+    "verdict": "revise",
+    "summary": "The patch is clean on governance and mostly does what the task asked. All 16 changed files are inside scope_paths. No existing checker, value map, the register or any frozen file was edited. Every edit to TECHNICAL_REPORT.md lies in the permitted regions: the header note, the force block, §7.2, and rows U7-2, U7-20 and U7-21. I reconstructed the pre-task file by reverse patch; its hash matches the author's (5ab58ce8…6774), and the masked-hash check passes against it. All 220 [reg: …] tags in the force block and §7 match the register's kind and status verbatim, and every bullet or row has exactly one bold label. I re-ran the r6 checker (PASS, log byte-identical to the committed one) and the 8 negative controls (8 of 8 caught, logs identical). The pre-existing checkers fail exactly as the author reported. `make verify` (30 passed, 0 failed), `make replay-check` (82 passed, 0 failed; boundary self-test 11/11) and `make stage0-verify` (VERIFIED OK at both optimization levels) all exit 0 on a scratch copy. The B6C-12 wording now follows the r5 register note, B6D-31 and B6D-32 appear with verbatim tags, and every D1 r6 locator is closed.\n\nThe verdict is revise, not accept, because of one N3 scope problem in the very statements this task exists to correct. §4.5 says: \"at R0=24 the X3 difference shrinks with the box, so BOUNDARY-SENSITIVE is a finite-box result\". §7.2 says \"Why these are finite-box results\" and gives only the X3, R0=24 gap. Both carry that evidence over to the whole 36-cell verdict, which covers X1, X2 and X3 at all three R0. The B6D-17 r5 register note says explicitly: \"This was measured for X3 at R0=24 only. X1 and X2 have no admissible limit (B6D-36), and other R0 were not tested.\" That restriction is missing from §4.5, §7.2 and the U7-21 and U4-26 updates.\n\nSmaller problems:\n- A loose causal \"because the gap shrinks\" is attached to the one-box h-trend.\n- The lexical checker has gaps. My own mutations \"is shown to fail\", \"persists in the limit, so the bound is violated\" and \"supports a Newtonian gravitational force law\" all pass it.\n- The header note omits row U7-2.\n- The task's \"S0 only\" expectation for the old checkers is missed, though the author discloses this.\n\nAll of these are fixable without new computation.",
+    "findings": [
+      {
+        "id": "R-01",
+        "severity": "major",
+        "target": "publication/2026-12/TECHNICAL_REPORT.md §4.5 B6D-17 bullet; §7.2 bullets 2–3 ('Negative result on the tested finite grids (a finite-box result): all three quantities are BOUNDARY-SENSITIVE' and 'Why these are finite-box results'); U7-21 and U4-26 'D2 r6' clauses",
+        "finding": "The text generalises the finite-box evidence beyond what was measured. The only box-shrinking evidence (B6D-33) is for X3 at R0=24. §4.5 still uses it causally ('so BOUNDARY-SENSITIVE is a finite-box result'), and §7.2 offers it as the reason ('Why these are finite-box results'), for a verdict covering X1, X2 and X3 at R0=24, 30 and 36. The B6D-17 r5 register note restricts this explicitly, and the revised text omits the restriction. A reader can infer that the boundary sensitivity of all three quantities vanishes with box size, which is not registered. This is the N3 overreach the task was meant to remove.",
+        "evidence": "CLAIMS_REGISTER.md, B6D-17 r5 note: 'This was measured for X3 at R0=24 only. X1 and X2 have no admissible limit (B6D-36), and other R0 were not tested.' B6D-33 itself is scoped to 'verdicts at R0=24'. TR §4.5 says: '...at R0=24 the X3 difference shrinks with the box, so BOUNDARY-SENSITIVE is a finite-box result at the tested grids.' TR §7.2 says: 'Why these are finite-box results: at R0=24 the per-grid difference X3^tc−X3^or ... shrinks with the box.' No §7.2 bullet cites B6D-36 or states the restriction.",
+        "confidence": "medium",
+        "requested_action": "In §4.5, §7.2 and the U7-21 and U4-26 update clauses, add the restriction from the B6D-17 register note. The shrinking gap was measured for X3 at R0=24 only. X1 and X2 have no admissible limit (cite B6D-36). Other R0 were not tested. Replace the causal 'so'/'Why these are' wording with the register's own scoping."
+      },
+      {
+        "id": "R-02",
+        "severity": "minor",
+        "target": "TECHNICAL_REPORT.md §4.5 U4-15 bullet ('because the two-centre/origin difference shrinks with the box'); §4.6 bullet 3 ('but the two-centre/origin difference shrinks with the box, so the h-trend does not decide the limit')",
+        "finding": "The text gives the wrong reason why the h-trend does not decide the limit. In the register, the shrinking two-centre/origin gap is the reason the stage-2b verdicts are finite-box (B6D-33). It is not the reason the two-centre h-trend fails to decide the X3 limit. That limit is undecided because the joint (L,h) extrapolation intervals contain 1.9% (B6D-30, B6D-31). In the stage-2d data, the two-centre X3 per-grid values fall with the box while the origin values rise. The causal link is the author's inference and is not traceable to a register sentence.",
+        "evidence": "REPORT_STAGE2D.md: two-centre X3−1 at h=0.25 is 1.9015, 1.8814 and 1.8703 for s=1, 1.25, 1.5; x_h^inf(s)−1 is 1.9375, 1.9311, 1.9276; the intervals [1.8891, 1.9497] and [1.8283, 2.0185] straddle 1.9. B6D-30 and B6D-31 give the interval reason.",
+        "confidence": "medium",
+        "requested_action": "Reword it as 'an h-trend at one box size does not decide the joint (L,h) limit; the joint extrapolation's uncertainty intervals contain 1.9% under both conditions (B6D-30), so the verdict is UNDECIDED (B6D-31)'. Keep B6D-33 only for the finite-box status of the stage-2b verdicts."
+      },
+      {
+        "id": "R-03",
+        "severity": "minor",
+        "target": "sim/lab/d2_report/check_section4_force_r6.py (rule F2) and the absence of guards against condition selection or force-law/gravity wording",
+        "finding": "The r6 checker misses overstatements that the task lists as failure criteria. The F2 limit regex requires 'fails' or 'holds', so 'is shown to fail' passes. 'persists in the limit, so the bound is violated' passes. Claims that one exterior condition is 'physically correct', or that a result 'supports a Newtonian gravitational force law', have no guard. The README admits the rules are lexical, but these mutations contain obvious trigger words. The four required negative controls are present and caught.",
+        "evidence": "Reviewer mutations run via data/lab/scratch/rev/mut.py. m1 ('is shown to fail under the two-centre condition'): exit 0, PASS. m2 ('the two-centre one is the physically correct one'): exit 0. m5 ('excess persists in the limit, so the bound is violated'): exit 0. m7 ('supports a Newtonian gravitational force law'): exit 0. Controls that were caught: m3 (0.1254 → NT6 and INNER-N1), m4 (B6D-24 status lowered → F3 and INNER-R1), m6 (digit change in an unchanged line → INNER-V1).",
+        "confidence": "high",
+        "requested_action": "Widen F2 to cover fail, fails, violated, persists and exceeded near 'limit'. Add guards on selection words ('correct', 'physical', 'selected' without a negation) and on force-law/gravity wording in changed units. Add negative controls for these cases."
+      },
+      {
+        "id": "R-04",
+        "severity": "minor",
+        "target": "TECHNICAL_REPORT.md:5 header note; README_SECTION4_FORCE_R6.md S0R6 row; D2_R6_REPORT.md §2 row ':5'",
+        "finding": "The header note names '§7.2 and the §7.12 rows U7-20 and U7-21', but row U7-2 was also changed. U7-2 is in the §7.11 table, which the header note does not mention. The README describes U7-2 as a '§7.12 row'.",
+        "evidence": "diff pre/post: changed line 548 (U7-2, §7.11) as well as lines 571–572 (U7-20 and U7-21, §7.12). value map s7_edit_rows = ['U7-2', 'U7-20', 'U7-21'].",
+        "confidence": "high",
+        "requested_action": "Name U7-2 (§7.11) in the header note and fix the section label in the README."
+      },
+      {
+        "id": "R-05",
+        "severity": "minor",
+        "target": "sim/lab/d2_report/value_map_section4_force_r6.json (retired_value_ids, stage2b_ids); task success criterion 'S0 only'",
+        "finding": "The task expected the old checkers to fail on S0 only. They do not, and the author discloses this. Ten r3 value entries that traced stage-2b verdict tokens directly to data/lab/b6d/stage2b/*.csv were dropped. stage2b_ids was cut from nine U4 rows to U4-11 and U4-15, which narrows the inner N2 rule. NT6 now traces these tokens to register literals rather than to data files. This is permitted by the task's number rule, and NT6 does cover every changed unit. Even so, for those tokens it is a register-literal check rather than a data recomputation, so 'same or stricter' is only partly true.",
+        "evidence": "Value-map diff: 107 → 97 entries, 10 removed, none changed or added. stage2b_ids went from [U4-5…U4-11, U4-13, U4-15] to [U4-11, U4-15]. check_section4_force.py on the post-task file gives FAIL (N1, N2, S0, U2, V1), 49 failures. check_section7.py gives FAIL (N1, S0). Pre-task results: S0 only and PASS respectively.",
+        "confidence": "high",
+        "requested_action": "No change to the text is needed. Optionally, re-add data-file captures for the stage-2b verdict tokens, anchored on the new bullets, so that data-file tracing is preserved. Ask the owner to accept the 'S0 only' deviation explicitly."
+      },
+      {
+        "id": "R-06",
+        "severity": "minor",
+        "target": "TECHNICAL_REPORT.md §4.7 first OQ bullet ('the stopping-tolerance change is a proxy, not such a bound')",
+        "finding": "The proxy statement comes from B6D-27, which is not cited. Of the cited entries, B6D-28 implies it and only the r5 note of B6D-20 mentions it.",
+        "evidence": "B6D-27 claim: 'the tolerance proxy ... is a proxy, not an algebraic-error bound'. The bullet cites only B6D-11, B6D-20 and B6D-28.",
+        "confidence": "medium",
+        "requested_action": "Add [reg: B6D-27; NUMERICAL_OBSERVATION; UNREVIEWED], or drop the clause."
+      },
+      {
+        "id": "R-07",
+        "severity": "suggestion",
+        "target": "TECHNICAL_REPORT.md §7.3 (:476 pre-task), rows U7-15, U7-38, U7-39",
+        "finding": "Lines left unedited still say the B6c tests were 'not re-scored' under the two-centre condition, while §4.5 now reports the stage-2c re-scoring. The report is therefore internally inconsistent until a follow-up task. The author discloses and defers this, which is defensible under the task's §7 remit (those lines cite B6D-05, B6D-06 and B6D-20, not B6D-16 or B6D-17).",
+        "evidence": "D2_R6_REPORT.md §3 'Extra stale §7 lines, not edited'.",
+        "confidence": "high",
+        "requested_action": "Queue the follow-up D2 task, or add a one-line editorial pointer in §7.3 if the owner allows it in this patch."
+      }
+    ],
+    "reproduced": [
+      {
+        "cmd": "patch -R on a scratch copy of TECHNICAL_REPORT.md using the TR hunk of PATCH.diff; shasum -a 256",
+        "matched": true,
+        "notes": "The pre-task file has SHA-256 5ab58ce8…6774, as the author states. The post-task file is c780af6f…f2f4. A line diff shows changes only at :5, inside the force block (206–338), in §7.2 (457–466), at :548 (U7-2) and at :571–572 (U7-20 and U7-21)."
+      },
+      {
+        "cmd": "python3 -I -B sim/lab/d2_report/check_section4_force_r6.py --pretask data/lab/scratch/rev/TR_pre.md --log data/lab/scratch/rev/check_r6.log",
+        "matched": true,
+        "notes": "Exit 0, RESULT: PASS. The log is byte-identical to the committed check_pass.log. Masked hash 6c3c4a81…a171 matches the reconstructed pre-task file; 208 NT6 tokens."
+      },
+      {
+        "cmd": "python3 -I -B sim/lab/d2_report/run_negative_controls_section4_force_r6.py --logdir data/lab/scratch/rev/nc",
+        "matched": true,
+        "notes": "8 of 8 caught. Every per-control log and the summary are identical to the committed logs."
+      },
+      {
+        "cmd": "python3 -I -B sim/lab/d2_report/{check_section4_force,check_section7,check_section3,check_section4_c1a}.py on the post-task file and on the reconstructed pre-task file (--report)",
+        "matched": true,
+        "notes": "Post-task: r3 force FAIL (N1, N2, S0, U2, V1; 49), section7 FAIL (N1, S0; 6), section3 and c1a FAIL (S0) only. Pre-task: r3 force FAIL (S0), section7 PASS, section3 and c1a FAIL (S0). All as the author reported."
+      },
+      {
+        "cmd": "python3 -I -B sim/lab/d2_report/audit_strongest_section4_force.py --log data/lab/scratch/rev/audit.log",
+        "matched": true,
+        "notes": "RESULT: ALL MATCH (0 mismatches), exit 0."
+      },
+      {
+        "cmd": "python3 -I -B data/lab/scratch/rev/tags.py publication/2026-12/TECHNICAL_REPORT.md (reviewer-written independent tag and label check)",
+        "matched": true,
+        "notes": "All 220 [reg: ID; KIND; STATUS] tags in the force block and §7 match the register's main-table kind and status. Every bullet or row in the edited regions has exactly one bold classification label."
+      },
+      {
+        "cmd": "python3 -I -B data/lab/scratch/rev/mut.py (7 reviewer mutations against the r6 checker)",
+        "matched": false,
+        "notes": "Discriminating controls. Caught: new non-register number 0.1254 (NT6), lowered B6D-24 status (F3), digit change in an unchanged line (INNER-V1). Not caught (exit 0): 'is shown to fail', 'physically correct one', 'persists in the limit, so the bound is violated', 'supports a Newtonian gravitational force law'. See R-03."
+      },
+      {
+        "cmd": "make verify; make replay-check; make stage0-verify (on an rsync copy of the workspace in data/lab/scratch/rev/ws); plus standalone ./sim/replay_f1_h1_i1_fixed_tqli --check --no-write",
+        "matched": true,
+        "notes": "verify: SUMMARY: 30 passed, 0 failed, exit 0. replay-check: exit 0; standalone --check gives REPLAY REGRESSION CHECKS: 82 passed, 0 failed (exit 0); BOUNDARY SELF-TEST SUMMARY: 11/11; the corruption self-test fails 81/1 as required. stage0-verify: VERIFIED OK at both optimization levels, NEGATIVE CONTROL PASS ×2, exit 0."
+      }
+    ],
+    "claim_dispositions": [
+      {
+        "statement": "Within the force block and §7, every unit citing B6D-16/B6D-17 contains the finite-box qualification; no clause states the X3 bound fails or holds in the limit; B6D-31 and B6D-32 are cited with verbatim tags.",
+        "disposition": "supported_with_caveats",
+        "notes": "Reproduced, and the tags were checked independently. The finite-box label is present, but the B6D-17 restriction (X3 at R0=24 only) is missing (R-01). The checker's limit-wording guard has gaps (R-03)."
+      },
+      {
+        "statement": "Outside the header-note line, the force block, §7.2 and rows U7-2, U7-20 and U7-21, the report is byte-identical to the pre-task file.",
+        "disposition": "supported",
+        "notes": "Confirmed by reverse-patch reconstruction (pre-task hash matches), by a line diff and by the masked-hash check."
+      },
+      {
+        "statement": "Every number and verdict token in the 45 changed units is a register literal of a cited entry or a checked data-file capture (208 tokens).",
+        "disposition": "supported_with_caveats",
+        "notes": "NT6 reproduced and caught a new number (0.1254). The check is weak for small integers, as disclosed. Ten former data-file captures were replaced by register-literal tracing (R-05)."
+      },
+      {
+        "statement": "All 8 negative controls exit 1 with their expected rule.",
+        "disposition": "supported",
+        "notes": "Re-run; logs identical. Reviewer mutations show additional uncaught overstatements (R-03)."
+      },
+      {
+        "statement": "The D2 r3 checker now fails S0, U2, N1, N2 and V1, and the D2 r5 checker fails N1 and S0, by design; all inner failures are superseded within r6 and none is kept.",
+        "disposition": "supported_with_caveats",
+        "notes": "Counts reproduced exactly. It is a disclosed deviation from the task's 'S0 only' criterion. 'Stricter' is only partly true for the retired data-file captures (R-05)."
+      },
+      {
+        "statement": "The revised B6C-12 wording matches the B6C-12 r5 register note.",
+        "disposition": "supported",
+        "notes": "Compared with register line 954. It is a finite-grid statement with the origin-centred condition, which is named as one of two choices, neither selected. It says the bound is not met on every two-centre grid (finite-box), is UNDECIDED in the joint limit at R0=24, and that nothing is stated for other R0. The superseded 'origin-centred only' wording is gone."
+      },
+      {
+        "statement": "The revised text cites B6D-04…B6D-20 and B6D-29…B6D-37 as UNREVIEWED and B6D-23/B6D-24 as REVIEWED-CROSS-PROVIDER, and states rather than resolves the dependence on OD-006.",
+        "disposition": "supported",
+        "notes": "220 tags were checked independently against the register. OD-006 and OD-007 match docs/research/OWNER_DECISIONS.md, and PN-B6D-R6 matches the register."
+      },
+      {
+        "statement": "make verify, make replay-check and make stage0-verify pass.",
+        "disposition": "supported",
+        "notes": "I re-ran all three on a scratch copy of the final state; each exited 0. The standalone --check gave 82 passed, 0 failed."
+      }
+    ],
+    "independence_note": "I wrote none of the work under review. Here is what I did myself:\n- Reconstructed the pre-task report by reverse-applying the patch and confirmed its hash.\n- Diffed the pre- and post-task reports to locate every changed line.\n- Read the register rows and r5/r6 notes for B6C-12, B6D-13…B6D-37, and the stage-2d report table and extrapolation section, and compared every new statement against them.\n- Wrote and ran my own tag and label checker; 220 tags match, with one label per unit.\n- Re-ran the r6 checker with my reconstructed pre-task file, the negative-control runner, the four pre-existing checkers on both the pre- and post-task files, and the strongest-claims audit.\n- Designed and ran seven extra mutation controls of my own.\n- Ran make verify, replay-check (including a standalone --check) and stage0-verify on a scratch copy.\nAll of my outputs went to data/lab/scratch/rev. I did not edit any file in scope_paths."
+  },
+  "note": "Recorded verbatim by the lab runner from its local invocation log, under owner decision OD-003 (option A). This record is provenance only. It does not change the status of any claim; claims-register updates require a reviewed lab PR.",
+  "revision_note": "This review is of an earlier revision whose patch is not the integrated one; the integrated revision has its own record."
+}

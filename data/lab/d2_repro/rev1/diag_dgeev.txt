@@ -1,0 +1,9 @@
+# post-hoc dgeev line diagnostic (review F1; information only, not a preregistered item)
+binary: g++ -O2 -std=c++17 sim/lab/b4k/floating_split.cpp -framework Accelerate; VECLIB_MAXIMUM_THREADS=1
+input: R5 confirmation-run export k0_export_w300_r40.txt sha256 dbab3ec23a01991b6acc3dd18633e0db444e127a7c1bb246aa17af4509961ab3
+R5 vs diag1: lines 28 vs 28; differing lines [8, 20]; first tokens of differing lines ['A_dgeev_s', 'AT_dgeev_s']
+R5 vs diag2: lines 28 vs 28; differing lines [20]; first tokens of differing lines ['AT_dgeev_s']
+diag1 vs diag2: lines 28 vs 28; differing lines [8, 20]; first tokens of differing lines ['A_dgeev_s', 'AT_dgeev_s']
+R5 sha256 whole file a360900ac011ab7de54598152086c67d4880fe99903ce469dc0d9abf880e3571; sha256 of lines without A_dgeev_s/AT_dgeev_s 5c98c918fb972b204c816d3851cf9a1fd4b8e97a499aeb207a2bcfbdf24797e3
+diag1 sha256 whole file 5ca25b719369b5bdc252bf7fcaac7df86732ad6f7779529aad929bb3533efe4c; sha256 of lines without A_dgeev_s/AT_dgeev_s 5c98c918fb972b204c816d3851cf9a1fd4b8e97a499aeb207a2bcfbdf24797e3
+diag2 sha256 whole file dabf811e1d339895de064783f4cc5e06e03869c164d5c808c0a7ea1b0db5a0c5; sha256 of lines without A_dgeev_s/AT_dgeev_s 5c98c918fb972b204c816d3851cf9a1fd4b8e97a499aeb207a2bcfbdf24797e3

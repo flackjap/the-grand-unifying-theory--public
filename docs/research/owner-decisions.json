@@ -218,5 +218,29 @@
     "needs_policy_change": false,
     "opened": "2026-12-12",
     "resolution": null
+  },
+  "OD-009": {
+    "question": "Codex and Antigravity are capped and the 12-21 cutoff is eight days away. May technical-report sections that are accepted only by a fresh-session Claude review enter the 12-28 independent-review package, marked clearly as same-provider reviewed? Or must each one get a cross-provider read before the cutoff?",
+    "significance": "Most remaining report sections (3 B4k block, 4 corrections, 8–11) will be written while cross-provider capacity is zero. Without a rule, either the package is incomplete or same-provider sections are presented ambiguously.",
+    "options": [
+      "A: allow same-provider-reviewed sections into the 12-28 package, labelled as such; the 12-28 independent review serves as their cross-provider read",
+      "B: require a cross-provider read of every section before 12-21, and drop any section that does not get one",
+      "C: require cross-provider reads only for sections that carry headline claims (Sections 3, 4 and 7); allow the rest with same-provider labels"
+    ],
+    "recommended": "C",
+    "reasoning": "Headline claims already need cross-provider status under the register rule. Sections 8–11 (methods, provenance, reproducibility, open problems) mostly restate registered material, and a mislabel there costs less. Option C puts scarce cross-provider capacity where the risk of overstatement is highest.",
+    "blocks": [
+      "Whether same-provider-only report sections may appear in the 12-28 review package"
+    ],
+    "continues": [
+      "D1 r6 register mapping",
+      "Drafting of the remaining technical-report sections with fresh-session review",
+      "Literature-only closures"
+    ],
+    "id": "OD-009",
+    "status": "OPEN",
+    "needs_policy_change": false,
+    "opened": "2026-12-13",
+    "resolution": null
   }
 }

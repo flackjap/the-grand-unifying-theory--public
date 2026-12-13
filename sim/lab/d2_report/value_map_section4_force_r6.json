@@ -1,0 +1,1946 @@
+{
+ "_doc": "D2 r6 value map for check_section4_force_r6.py. 'values', 'required_ids', 'qualifiers', 'audit_ids' are the D2 r3 map's, minus the value entries listed in 'retired_value_ids' (their patterns matched only text that r6 removed: rows U4-5 ... U4-10; the numbers they checked remain checked where they still occur). 'stage2b_ids' keeps the U4 rows still present. New keys are documented in README_SECTION4_FORCE_R6.md. Revision 1 (review R-05) appends seven 'r6 ...' value entries that trace the stage-2b gate count, Q1 maxima and locations, the X3 EXCEEDED cells and verdict, and the Q3 count and verdict in the revised Section 4.5 bullets to data/lab/b6d/stage2b/gate.csv and verdict.csv (checked by the r3 engine, rule V1).",
+ "pre_task_report_sha256": "5ab58ce81235e773dc0d0a9de6813e3eebc095d8cb6472335387692fb85f6774",
+ "s7_edit_rows": [
+  "U7-2",
+  "U7-20",
+  "U7-21"
+ ],
+ "pre_task_masked_sha256": "6c3c4a81d7d06d0f5890c1c1ff0649fb1894cd6a5621aee8ddcc7593c4aca171",
+ "pre_task_unit_sha256": [
+  "0068cde6eb28eea6a54244ac128e1e9030846cd4dbce8e0d0b2661c392d1a3b0",
+  "019b4fdbac1896b5cc464bd200338b23abce31dad964b871af1d6694a40d0e4a",
+  "02a12c6608fe57ca59dc4ae2c74ba1357987f1f74371c37bc8a0c72cb1a91acb",
+  "05503b54007d608bfc6c626d0c61b9b48a958a237b2a34d99071305d17e8d934",
+  "075197d5a23a62164d0a1b287184ddb710b67c240e6e57e5748f5c14533f10a3",
+  "0ac88186e70828dc458712e20bf0fd6f7848e9aa2e60c844d3c710220fd80354",
+  "0cf307694d82b6b4c9b54fb57261e68b98d3316c537142b4885cf6ff6eed383a",
+  "0da3dbaec69ac29a2545be8149cb8ad61baf47a83d51563d6049a3abe40525a4",
+  "0e9709e2a3265ef8b91592d0183fc8c40eed3e1ed7e9b3a9032a4b19b45ded28",
+  "0ff86b92fb3bd4db9f94654f11fd9f1a6aa909b626f2e5977421564746d3a791",
+  "11474d92617e67075aafb81c7837116073c39f48a1f4c88ef16f8d1e2cf03d6a",
+  "1210bb95db10112304ed2e1592fe071f97e3b1a41a258f620cfed2f8e6b06c6e",
+  "1328097d3a508058f94afd845a0a0e33242c867bde31fd10707b69551ec9b941",
+  "1367d2b390607939dbd4f8330def6530339609553f5da29e0c8468ef8feedf55",
+  "13da1bb5787450c6df18eb174cfdfb956518301181daa9d4e1b7054c942b8513",
+  "14bfc7775afa438a6135e2729a446c0db1e6b688450b5fe03c42ef742c766392",
+  "1613be0af75dff41c0cc7adfb45102c4398782fe2fd45ab1605b1029209bdae2",
+  "1671642a5de4882411d32e516b7be0fb8ecb8efaa0771f98470fd9b49eaea1b9",
+  "1a46043e8326143ad17943ff7b5de3099c07c769d66cf46071f6762fbc214eed",
+  "1b1d7280967c6d0747bbea09d566da31ac45524fb9204caccb70501cbd648f01",
+  "1b84c5ddd93f8e5082aa14020b4d7debaa6beb897d4671c3020f59d65f4a3c54",
+  "1bf36dcd3972457a46c0e8d3724a25eed6163b4b26deb6c05d1bbb9affcf3914",
+  "1e2aa1c547e74b2caae4148f5f168622faae18173fc9042d173add388b0f58bb",
+  "1e83b4773aa6c7ae9a4428f945d180c6537bed0a923a569384984653457d2bc5",
+  "1f9e9fce47306d11d215f847e2f417c6dca04f2acd99073295ef99a43c1c522a",
+  "20e8d593a4051590fa1921f6318798e24235a98d37a790590258e695a3edc1a9",
+  "2232a84842cae80ec6108865bed0f48662e6d7daeec466054cdf05c5542d680e",
+  "2368eb8fb2e7492b3fd16d60062151624efafd58a50d292b6a1c657cdda9f5cc",
+  "24114342eb9767ade3a7c9387d13587807a14d68f5dbc863d625597f1f86e1b3",
+  "25655a23ae310b579f7b1ddc910e7562bf364451cf4d6975ff3aca3102249bb3",
+  "25cba281573ce671fa6884588e3d07175aaa28cdf0abd0ab8b6706799881196d",
+  "2b255330e5dc173c2fed75d4abcd7bcaa6d0c420259df18573071878c84b5825",
+  "2bcd979b20f224d0158f77c211008aa0f998a971d83797184573c145efcd409d",
+  "2d3c2fcd67588b1558f9042fecd824496b7ab2fa74a80fb5826df022be8d24d0",
+  "2e9c496c353d728b9a8ee3fd2351ab194b188e250722438c030eb806dcd01296",
+  "2ed62460cdd3d9616808e78387ae35abf1e8f9b8920403cfa5ddbcaeb304bc1d",
+  "31b1cc300669c9bfe600e106a310cbe98c6962eb5eae71e7aa3a3609ee0a57f1",
+  "3228d95e3b6f2d4c1005f6137af5a54252ddfe851e63791c5a1ad52a2f86286a",
+  "3423c6095b071143080f3151f9e14a7cbbebccaf59e8b3db4d9fe9a08393efd7",
+  "345491b8017eb2e2b321c9b3be63cab4bd104cc4ac2c1dd7c5f4ad2b16a0b48a",
+  "3579b4fe7e18cd5c0eb99e83f7d526444528b8d68095385b1891874c6a5dc38d",
+  "3628bf67896cae7c04ab3ade528b183889a0f0f2bf2b97ce3a335e7a59f95463",
+  "36a11d562bbb6f1d91f49a56fa3a61f9708c9f7997b239e38f0e61159fef7e87",
+  "3701f9b3d6bae317a72a47a3f19744bbd24dd9ffe34c533a2d97df3a61c22b97",
+  "3724a111a13c4021ac80ae37d3696e435335bc10a033910ce402982c8ecb39b7",
+  "384943c6a0e5ec0fedb1b6391c2925ec9d1d86650c66c2edc95777e437d9238a",
+  "3938844ae3092da50682d8a10412c16a797a283929d3b94e580d549c6c22f2b2",
+  "394edb3adba904ec0eb7d9bae38db9db5be01724827354e9eff1e75bbd82a6ea",
+  "3c0850932aba153b0855ffcbe222c0a8d6c10446901c89d80eaa251c6f30037c",
+  "3c5257d4ebd8b8559176cac475d589d808b0646ce00946df8beaa504fdc4b059",
+  "3f084a98a4f0afea232771fd1babcb1a2e2ac24a895f98ee35ed1d430c11df11",
+  "3f9318241984f472a7459ac8ca7d81a1ef95bc784fea3c510a6f5e567303a683",
+  "412d9e957065c338773f6cec0bca5e19393f99b9373a1c533c16a6c7140853bc",
+  "41bfd91e8f21c127d532a36209f4b552a53d1c88f5bb588d2d65988d5ad8baee",
+  "4211892e6b952932bfb57e1212406ba81d2eb1133e608b3d19e50200e91141ed",
+  "43b12ae4c905f0c29a1b2b98bd297551fc0c069388f99909716ddffcbf176590",
+  "44d2ab6e3bd0bbfb268ff7f7dbee10ae922a9d7112f9fa814234dd0bde67c130",
+  "453478250c391d07bd6b451baa3474068c80be3dfad391dcd5796f743da232f0",
+  "4700bd457c69ba35954e9e9fd0cb610135b3ad5a3172c9bc883656297868c0cc",
+  "48a41a889322ddfffa217618bae23d080c10e58bdc804e63a979ba37205af697",
+  "48ff642eeb70192b4d61c42b8a4b9331a0e1b13d5612e4faedb9b648770d0ee3",
+  "49eae145c96b6d5dc86cce58d9751d60f2fffece6e9d17911f9e513cc78aab62",
+  "4c0d95e72cfd2de5bf1b9fe1a9425c3a9ef004fe7c4583eec8253deb26d75fbe",
+  "4c64b6dbb2dba1fa509a2dbb75b89e0cf4f91d01b25401c23d7136b01a8d5010",
+  "4ca478dbe466ff2d600e848e03a881b73bd536b4eeeacac1c7511d45e1e3c248",
+  "5541a60c28373c92a2eb2f63ae38843a63c19c72ff959f39cec565606e750933",
+  "5597d320de72b743b6b62bbf876d3083e85e1518c17ab3403e7c790bd6c4a733",
+  "55cd18d893abe3546e07f263692eca2cf6ed2d8244d5d85911bb964717915733",
+  "55ea1aa302d17c4d407a8921f2ecad89f8d3cd9a2da7b849e51a7f363422470c",
+  "57e1d12f9f8edb0323ead572caa31ea562b331657d0a1f3104bde7b7dd2970d8",
+  "580c647864608423e1f0c8ec0bf7d3df5af12e50ccb6c4db415f0337679f49c6",
+  "58ad832a4bf856f5dd57ff2474343c792d135a2299189673f689f4a7497685f8",
+  "5a633d609ef07b97f5241c8234e3fc49b50d157ea77bfcdcdea5cad6ab98331c",
+  "5af86cdd4de79292357e6626c170b251354102140a69b0c1dc76ff552fca5d10",
+  "5c54ce3ff5e13847e2ad17d38dfdcbf9833f658eb7fcecf7dca0e58466baabd5",
+  "5cb48a59757cb7284da614570e985f45549147caa1239235eb55a7991a704521",
+  "602ee398a5cc19bb2ca0929ecea57b5ef6246a9065939be1f672db6f8ff4e3b3",
+  "6097503243fc929111a3a38a4c129dcafcc6ae60b18718d4d4f1c7ec90ed896d",
+  "6204a9b86635c05fa702ada2150c3a8cd8db90a683bec9b85b54180545df5c34",
+  "64d0f46e86daef325359273ff0830fa00c51562d43503e2adbcedb1774d80577",
+  "66d10644905ce1f384c1ded0325cdc57be6e139621a6f95b9a40900b18a23dff",
+  "675becb0283ab277dd1b38ed048b47dbaf961cb1c081cefb0103348e648c1ab2",
+  "67739257484e0936bd2e8fe78dc07e0dcd04c3e8ffcf362559b586e871dbb66b",
+  "67b1619c496222e3458ede0b913c35c6f2720641d9e5e7447383a653939f9068",
+  "67b271d9e917704255375213e7c26cacdee04f4e4f125c56692de4b6c38247f4",
+  "68949fa310b7d50df0a3714b154e8ea8343627de2328dbea846f7393d309872d",
+  "69eb32d0763d94d124cfbf658004b82ef32c298056f6f7dc9dc3bb284abb1c51",
+  "6b3941229cc5ddd9484632e144bad029def5ce09db2a085be311998b8fdd712d",
+  "6b784f03951c0e63b92fc58127615228dc68eda3730379e13ba9030cfe0c73f4",
+  "6e1dfb55875f731c2966ba4e6c8fd3d4ebd6807699b8d1a52d1089843b83779b",
+  "6e2ca9317522d038914a29915464551058cdc108d1fb55c0b48cabbad8879cc1",
+  "70bc0cd10d360a3d4cbfdc898904dbefa0d8bd2fe0ff912c6df3ae78ba5af2ed",
+  "720c6c0fbbc9968d0d5a4e474d40548561b2b408ae8845a54e752ed481d3ff66",
+  "7554a63cb9bf9eda83b8bf1300aa9c74c85b8e857687fa76d7054f78d2450ced",
+  "7675a5a29c9c32c3e11685bbed012128471091ea12680821680da86b0d2c3127",
+  "76f61c3ea24d96c42a5ce6783d37edd2f90863e8b9c9ffef6da82714ebb4c32c",
+  "7bfc7ddc9563015c60a20401a0eb0523117cb20ec9282377a70802bb8fb46376",
+  "7d3b073015ed40f4787fb64ffd66ec0802db316c2a68877e5021860a84ac9ee8",
+  "7e60c2c3a8690d569b8a7a3136f23be2a68c8b5c6bd17cd8f88a1a4b77ffac3c",
+  "8052309cba026d4d6274e6472f3888901848125aa981f2c60405b346f9c5cf70",
+  "8369bf5ec1f1face8a3645b340260a4a969f9a52cfc453864f24c8620a42d48c",
+  "85fcf7182d3b4a4c8c694e7c341343581d618cbb1b0464f7f7336c70188bb6ce",
+  "869e4e5e2e6721759562bf921ab8a799c282859fb608d8a20c87dedd838212d1",
+  "87fef26418841333e3bf3dc1444f53d386731f942bef416d88303e2dc4e826f8",
+  "88f95b5c718063bedb292508aad732fbb939654f5b010a3c1ac7c2bc4b9e3cdf",
+  "894c75a59d9ce2295a2a64b8d12839defcd265f1ec02cd92e8dd22677f4097cb",
+  "8c788018f38ab055669d00bfe5c17f88d8d07825aa8425c6fe4325e326e9603e",
+  "8d192df9510054caa135c5bc6833a45089b11fa7f59458b4277b2833afed4520",
+  "8ead53e18ebb4f83d8223bef56e2613296cb9a3b626108155e731891c6d4691b",
+  "904706020f7f96f5824cd4bbd15d884f74f3ec5c3842cd6e3e450ddce5fe34b1",
+  "90b47624ef2f9438d1220bc14857a35da520ebf1fae4193dc3b949fffe486645",
+  "90c620f4e41c9ff41dcc3282280a0ba66df1d3c6f335ab5c6d4193e89c64d1ec",
+  "91dcebdd8a30bb3a1a83cead285c8ae3af4b775d168d5c6d0069dbedfa6d3835",
+  "92c7c475a2f0155c1e63a411939d01af7fc91846b2fdbb3ef73113fa3758cb5b",
+  "9466bc7b47f18009856d67107f66ed016602e62a687b76e6bab1e5f20f5d571b",
+  "950ee8b83ab1b0904e6cf89bd596ed25f01c45bbfccec562e1387d6bcfad38e3",
+  "95f442e8b10b4b6a5b20a41bfe3aea36dc172c37bbfe37212ec7a5d58aaab0f2",
+  "979871a746bb151f99f7cd41cfab32fea85a0c5c1a106946bb95600b22ebdb12",
+  "985a475efc52c03af9b0ac65acb36eeac015419fbb5ea5b52bc4a30099274041",
+  "99b717ff0538a5c337265e5525dc13a05b62de150a2b66e0d4bdb1b047f8ca7e",
+  "9a5198bb13fc66c05b95f3082e97f9b44cfbe900867089c4806720bb0c8a3be1",
+  "9d57d813cdc8bb00f11638d24c2d45554541f924d5935f334d9f1d202fd9e7f0",
+  "a0321359ef18d4552cbd2e6d7c6d85c119ae957c5cc4923d62eb3a77109b6c96",
+  "a0d0f0d22aef0b72aaef9bd3d2660e1b47029657bb09b1e66f0436ca102a7b1b",
+  "a2738ea4778e4a092b7ab98d7a46a465daa584acf4aed74c946d630e75764cd2",
+  "a3109bdb89eda8e00d83209a678c9be93d35588185864858a7f28bf6857ca90f",
+  "a342f342850783f1080c3bb699f957efd98c35cbfd7b643509d6c198985c082a",
+  "a371b3785e798d076e985e9052b43f891d9935bc1a9915f545fcb277c75218d8",
+  "a43e6b222531973454a86e7d79bb8d68cfd16ca8269444e0a758d907f4f5b78f",
+  "a456f029da6739302ad8e946f34c946f14593d871cc70e286fd86107762ad508",
+  "a5f7c66e5e257d17bbf04fc1d32667f147328fc0c4316a03863473b9605737d6",
+  "a6d5af24345336c8b12c9cd8b40af704619f8c9cbc422513e7c61d23b96d4b17",
+  "a8575045487fc75843bae283725b2911688ea27bfa743b0dc331d0e288cdca4f",
+  "a8dfd2d7e472c9a83505849df6c6de91b26aec2ef8161d7315ae7e9819f083dd",
+  "a90e25a14f4f82736f41f92979c51ff90d1d24bd49a210d76902ac2ed01c4a9e",
+  "a9869c39af39e4c4eaa727fdea6d95ead36da8aa651e30f4f3b988a836c302b0",
+  "aca549ff1a4949623a7aa2af4a340d01beb02f3d2b210699176a72444f1d95d0",
+  "ad82d5e3929c2482bcf2a64d8454ff591685e1b0f689a824883af591d215a8ab",
+  "ae0aa3f25c683e0a8f5d449876fa54317254c37fc41917f454177c78aef1bd3c",
+  "b1efe35747291b48cb1a005f248304701dd3ab32c79925d1a61de37b19079907",
+  "b5aebfccf7a3a73bb08255bfb59347550f00fe56daf664a5d262fd10b7670835",
+  "b99dd24d6743923b7867c11e844279b51cbf5d4f220ad040de32dc87f42adb42",
+  "b9c0d7009b4259e50ae79363681a741b13e063feaeb04d4c651c38bcc9db6086",
+  "bab8bde8433e6964447857cab71554421e768423dd64796f52e91f1d80409f26",
+  "bac06bc80e14f1e144b6a6f6b2262fe4b180a9807ec0623b6d09f21afc49647b",
+  "bd807b05d2fb8f4482770708580eda51959558d4b8e198758e09469723689637",
+  "beaecf21a106c3497272f3668ddb5e87fcc487eb5f0140cc1b2ee31dbdb26349",
+  "bed74ca634de61be7b51a517c2d82d677a6c1cf0bd748110cc0fd5a7faa662b6",
+  "c2423655bbbafd006220825bfd5fa426046399856a7470c3d59ed911dc3a4021",
+  "c2db06133e1f2bfe8b028b17d9851af75a142ea3291fb09ee9b6a9d2d57b4a48",
+  "c3cc84bb699e4a2aad9210a1949cf47651bcef760f265475d8a8cf3d80162f8f",
+  "c7890488eef8201cb06b14b0ed20c8a6f37f6966ec02867fae7bb17e08efaad8",
+  "c7d5a2d1ec0d4fc1ecc17c4a81d1f2b4d65cff4c5b8817cd7ffd5aae600e4981",
+  "ca5404b8ea3320a1ecea5dd4f4fa4dcf5fc01eb265ce10ce80fae01ba53ed581",
+  "cb2d06925687421058ff202ebe217fdf1f38cf015db22e030cceadfc385fcefc",
+  "cd3efe5f0ece20a067ee403114e46a0e679253fe38ababb7490ec352d3953d76",
+  "ce95df620c090aba3cdfdb5a1b10e778efd20a6ea879f1e344f84bedc0ec9480",
+  "cf5fe0ecb4b5d48a2763487360a03f3258a464a995732d54ec5cbace6e7a5cf8",
+  "d080ad7d2cebefa3ed67b0cc916101800ac706444ed053f9923fdceb3fda833a",
+  "d5a8d6c400ae28598a36a275f9eedaf8432de4fe7a952ea7320522c78ce96c0e",
+  "d894dfeab2a44f65cb9e54599f9a3787321e88d8e8b02d7d113e569e504bd7f9",
+  "d94c054d18e5743d15edd882164e3b9a17da836dbf934d1f1add43f4b4c2cc58",
+  "d9a0f8f78ba2e1683e93969f092f08df33f529b3ee819bcba7be51d003135647",
+  "dbd59e6db6f48abb22af2893ebfd961f1251615cb46db6594faa18396685adf2",
+  "dd4dc872b45bf9d413cc79e89c82ebf68a8051c4a93631003949c350016b655c",
+  "de1af26e933621bac1ae4f323e494cdb36d20dc54b5b5ede7017fb13610b2838",
+  "de47d155fd9a9a6594ef9d21c1eb073f59177914bd729fc985aeecd917e89078",
+  "e120cdba81838b9ec80f3c3a6a8e6319b6c724d0dd9823f253a6e3b34df2c02a",
+  "e13c8c7975a4320a4ceba225de5a76421cd8762f35ffba4ee8e5429f728f7e86",
+  "e30d96ad42413aa69517df76a570efd7b79b2d83b4c4a511e2c3a926ab89feba",
+  "e360a8ef744814d6f48a876ac76e504119bd07d5be81f6970289abb20987d925",
+  "e4812af364bc8ae7e406589307a1c92f904556fafe74b0fc0857f284bfaa0f98",
+  "e490847442815e5d4048dd1c73dee968e9649be4360e16df86975e867f782612",
+  "e77f931ec53ec02d423425a755094d32e64b627fcd03133a29b32ade21f7a4ae",
+  "e8e61030deebfbe6ecf770f7624411a4a30c60330225ad7ea07dbaeb1c0c388e",
+  "e96864d2700366d0c6c435b0313ef589595e2e323ac5bcf3d29251497a5a4994",
+  "ea4439fb6ca1b836926e689eb87d33b8965cc3032e89e441eaa466ba1ff701b0",
+  "ea945df4b83941d5b4b117a9cade9ff883d4d25a5cdeafb01be60a0b463a6028",
+  "eafccabb4c7a1c84d04d6a9b44e00bd137e9145b0f419f00435f2f014c829ec0",
+  "eda078355cd726008aeeda9c97ab2ea06275b37bccc35e414aa6e09f961d3ccd",
+  "f00a14e2e02c79eb16a9454241570487b61cdc45bdb8045324b7d49abea05049",
+  "f12d713c03ff1f5268c80d67ea434a7ba8e3b91dff7ced342008ffc53442b746",
+  "f39ea3eabe3a4e910ccf8753762ee37f99ec88f7e4994320b7972bc2162a0a8e",
+  "f4129f1ee9c22296f959b1a2f4a3266300463e50804c2e21774988a849475cf3",
+  "f4832c8c7ad88071df676527147a992d07db81a4991622024382b7f1e51a3be3",
+  "f4fc8c4433e0d3b1809e335188feddfc48a10a47da372616c5af9a29266f3bcd",
+  "f5e610aa96383dbb49bd6af174772ee14760cac756289b69a95055d1fda03531",
+  "f8d853c3da72b0082e60c3a07f130961000702cb27809180de40e993db379ace",
+  "fb49a6b53006304157953252e5b29fd765f74341f6b8961b7486551462c367b0"
+ ],
+ "retired_value_ids": [
+  "2b gate summary row",
+  "2b Q1 X1 verdict (U4-7)",
+  "2b Q1 X2 verdict (U4-7)",
+  "2b Q1 X1 max location (U4-7)",
+  "2b Q1 X2 max location (U4-7)",
+  "2b Q1 X3 verdict (U4-8)",
+  "2b Q1 X3 exceeded (U4-8)",
+  "2b Q3 status (U4-9)",
+  "2b Q3 status (U4-9) b",
+  "2b Q3 total (U4-9)"
+ ],
+ "retired_unreg": [
+  "U4-4",
+  "U4-5",
+  "U4-6",
+  "U4-7",
+  "U4-8",
+  "U4-9",
+  "U4-10",
+  "U4-13",
+  "U4-14"
+ ],
+ "forbidden": [
+  "(?i)conditional on the origin-centred Robin exterior condition",
+  "(?i)only the origin-centred version",
+  "(?i)origin-centred (Robin )?(exterior )?(condition|boundary)( for \\$\\\\sigma\\$)? only",
+  "(?i)only with the origin-centred",
+  "(?i)must carry the origin-centred qualification",
+  "(?i)not in the register\\)",
+  "(?i)not a coarse-grid artefact; the algebraic"
+ ],
+ "b6c12_phrases": [
+  "neither shown to hold nor shown to fail",
+  "joint $(L,h)$ limit at $R_0=24$",
+  "nothing is stated for other $R_0$",
+  "finite-box",
+  "neither selected",
+  "origin-centred"
+ ],
+ "r6_required": [
+  "B6C-12",
+  "B6D-04",
+  "B6D-15",
+  "B6D-16",
+  "B6D-17",
+  "B6D-18",
+  "B6D-19",
+  "B6D-20",
+  "B6D-21",
+  "B6D-22",
+  "B6D-23",
+  "B6D-24",
+  "B6D-28",
+  "B6D-30",
+  "B6D-31",
+  "B6D-32",
+  "B6D-33",
+  "B6D-34",
+  "B6D-36",
+  "B6D-37"
+ ],
+ "required_ids": [
+  "B6-01",
+  "B6-02",
+  "B6-03",
+  "B6-04",
+  "B6-05",
+  "B6-06",
+  "B6C-12",
+  "B6C-14",
+  "B6D-01",
+  "B6D-02",
+  "B6D-03",
+  "B6D-04",
+  "B6D-05",
+  "B6D-06",
+  "B6D-07",
+  "B6D-08",
+  "B6D-09",
+  "B6D-10",
+  "B6D-11",
+  "B6D-12"
+ ],
+ "values": [
+  {
+   "id": "B6-01 restated unity",
+   "pattern": "(1\\.000000)\\$",
+   "source": {
+    "op": "register",
+    "id": "B6-01"
+   }
+  },
+  {
+   "id": "B6C-02 capped max",
+   "pattern": "was (1\\.993)% at",
+   "source": {
+    "op": "register",
+    "id": "B6C-02"
+   }
+  },
+  {
+   "id": "B6C-03 count",
+   "pattern": "\\((17 of 18) scored",
+   "source": {
+    "op": "register",
+    "id": "B6C-03"
+   }
+  },
+  {
+   "id": "B6C-04 count",
+   "pattern": "\\((16 of 18) pass",
+   "source": {
+    "op": "register",
+    "id": "B6C-04"
+   }
+  },
+  {
+   "id": "B6C-05 solves",
+   "pattern": "In all (140) B6c",
+   "source": {
+    "op": "register",
+    "id": "B6C-05"
+   }
+  },
+  {
+   "id": "B6C-10 offset lo",
+   "pattern": "offset of (\\+1\\.10)%",
+   "source": {
+    "op": "register",
+    "id": "B6C-10"
+   }
+  },
+  {
+   "id": "B6C-10 offset hi",
+   "pattern": "to (\\+1\\.58)%",
+   "source": {
+    "op": "register",
+    "id": "B6C-10"
+   }
+  },
+  {
+   "id": "B6C-09 R30",
+   "pattern": "to(0\\.9972)\\$|\\\\to(0\\.9972)",
+   "source": {
+    "op": "register",
+    "id": "B6C-09"
+   }
+  },
+  {
+   "id": "B6C-09 R36",
+   "pattern": "and (0\\.9981) \\(",
+   "source": {
+    "op": "register",
+    "id": "B6C-09"
+   }
+  },
+  {
+   "id": "B6D-02 max shift",
+   "pattern": "at most (0\\.1359) pp",
+   "source": {
+    "op": "register",
+    "id": "B6D-02"
+   }
+  },
+  {
+   "id": "B6D-08 iter ratio",
+   "pattern": "after (2\\.2–8\\.2) times",
+   "source": {
+    "op": "register",
+    "id": "B6D-08"
+   }
+  },
+  {
+   "id": "B6D-08 X1X2 cap",
+   "pattern": "by at most (0\\.044) pp",
+   "source": {
+    "op": "register",
+    "id": "B6D-08"
+   }
+  },
+  {
+   "id": "B6D-08 X3 cap",
+   "pattern": "by at most (0\\.55) pp",
+   "source": {
+    "op": "register",
+    "id": "B6D-08"
+   }
+  },
+  {
+   "id": "B6C-12 B6c max a3",
+   "pattern": "B6c maxima (\\d\\.\\d{5})%",
+   "source": {
+    "op": "csv",
+    "file": "data/lab/b6c/verdict.csv",
+    "where": {
+     "test": "a3"
+    },
+    "where_in": {
+     "grid": [
+      "G_ref",
+      "G_h32",
+      "G_h16",
+      "G_r80"
+     ],
+     "R0": [
+      "24",
+      "30",
+      "36"
+     ]
+    },
+    "col": "value",
+    "agg": "absmax",
+    "scale": 100
+   }
+  },
+  {
+   "id": "B6C-12 B6c max b",
+   "pattern": "B6c maxima \\d\\.\\d{5}%, (\\d\\.\\d{5})%",
+   "source": {
+    "op": "csv",
+    "file": "data/lab/b6c/verdict.csv",
+    "where": {
+     "test": "b"
+    },
+    "where_in": {
+     "grid": [
+      "G_ref",
+      "G_h32",
+      "G_h16",
+      "G_r80"
+     ],
+     "R0": [
+      "24",
+      "30",
+      "36"
+     ]
+    },
+    "col": "value",
+    "agg": "absmax",
+    "scale": 100
+   }
+  },
+  {
+   "id": "B6C-12 B6c max c",
+   "pattern": "B6c maxima \\d\\.\\d{5}%, \\d\\.\\d{5}%, (\\d\\.\\d{5})%",
+   "source": {
+    "op": "csv",
+    "file": "data/lab/b6c/verdict.csv",
+    "where": {
+     "test": "c"
+    },
+    "where_in": {
+     "grid": [
+      "G_ref",
+      "G_h32",
+      "G_h16",
+      "G_r80"
+     ],
+     "R0": [
+      "24",
+      "30",
+      "36"
+     ]
+    },
+    "col": "value",
+    "agg": "absmax",
+    "scale": 100
+   }
+  },
+  {
+   "id": "B6D-04 max X1",
+   "pattern": "(\\d\\.\\d{4})% \\(against 1%\\)|consistent \\((\\d\\.\\d{4})%, \\d\\.\\d{4}%, \\d\\.\\d{4}%; margins",
+   "group": 0,
+   "source": {
+    "op": "csv",
+    "file": "data/lab/b6d/stage2/verdict.csv",
+    "where": {
+     "section": "bound",
+     "grid": "ALL",
+     "item": "X1"
+    },
+    "col": "converged"
+   }
+  },
+  {
+   "id": "B6D-04 max X2",
+   "pattern": "(\\d\\.\\d{4})% \\(against 1\\.1%\\)|consistent \\(\\d\\.\\d{4}%, (\\d\\.\\d{4})%, \\d\\.\\d{4}%; margins",
+   "group": 0,
+   "source": {
+    "op": "csv",
+    "file": "data/lab/b6d/stage2/verdict.csv",
+    "where": {
+     "section": "bound",
+     "grid": "ALL",
+     "item": "X2"
+    },
+    "col": "converged"
+   }
+  },
+  {
+   "id": "B6D-04 max X3",
+   "pattern": "(\\d\\.\\d{4})% \\(against 1\\.9%\\)|consistent \\(\\d\\.\\d{4}%, \\d\\.\\d{4}%, (\\d\\.\\d{4})%; margins",
+   "group": 0,
+   "source": {
+    "op": "csv",
+    "file": "data/lab/b6d/stage2/verdict.csv",
+    "where": {
+     "section": "bound",
+     "grid": "ALL",
+     "item": "X3"
+    },
+    "col": "converged"
+   }
+  },
+  {
+   "id": "B6D-04 margin X1",
+   "pattern": "margins (?:of )?(0\\.\\d{3}), ",
+   "source": {
+    "op": "csv",
+    "file": "data/lab/b6d/stage2/verdict.csv",
+    "where": {
+     "section": "bound",
+     "grid": "ALL",
+     "item": "X1"
+    },
+    "col": "margin_pp"
+   }
+  },
+  {
+   "id": "B6D-04 margin X2",
+   "pattern": "margins (?:of )?0\\.\\d{3}, (0\\.\\d{3})",
+   "source": {
+    "op": "csv",
+    "file": "data/lab/b6d/stage2/verdict.csv",
+    "where": {
+     "section": "bound",
+     "grid": "ALL",
+     "item": "X2"
+    },
+    "col": "margin_pp"
+   }
+  },
+  {
+   "id": "B6D-04 margin X3",
+   "pattern": "margins (?:of )?0\\.\\d{3}, 0\\.\\d{3},? (?:and )?(0\\.\\d{3})",
+   "source": {
+    "op": "csv",
+    "file": "data/lab/b6d/stage2/verdict.csv",
+    "where": {
+     "section": "bound",
+     "grid": "ALL",
+     "item": "X3"
+    },
+    "col": "margin_pp"
+   }
+  },
+  {
+   "id": "B6D-05 capped",
+   "pattern": "(\\d\\.\\d{4})% capped",
+   "source": {
+    "op": "csv",
+    "file": "data/lab/b6d/stage2/verdict.csv",
+    "where": {
+     "section": "F1",
+     "grid": "G_r52",
+     "R0": "36"
+    },
+    "col": "capped"
+   }
+  },
+  {
+   "id": "B6D-05 converged",
+   "pattern": "(\\d\\.\\d{4})% converged",
+   "source": {
+    "op": "csv",
+    "file": "data/lab/b6d/stage2/verdict.csv",
+    "where": {
+     "section": "F1",
+     "grid": "G_r52",
+     "R0": "36"
+    },
+    "col": "converged"
+   }
+  },
+  {
+   "id": "B6D-06 b G_r52",
+   "pattern": "(\\+2\\.\\d{3})%",
+   "source": {
+    "op": "csv",
+    "file": "data/lab/b6d/stage2/verdict.csv",
+    "where": {
+     "section": "secondary",
+     "grid": "G_r52",
+     "R0": "36",
+     "item": "b"
+    },
+    "col": "converged",
+    "scale": 100
+   }
+  },
+  {
+   "id": "B6D-06 c G_r52",
+   "pattern": "(−3\\.\\d{4})%",
+   "source": {
+    "op": "csv",
+    "file": "data/lab/b6d/stage2/verdict.csv",
+    "where": {
+     "section": "secondary",
+     "grid": "G_r52",
+     "R0": "36",
+     "item": "c"
+    },
+    "col": "converged",
+    "scale": 100
+   }
+  },
+  {
+   "id": "B6D-06 c G_z60",
+   "pattern": "(−2\\.\\d{3})%",
+   "source": {
+    "op": "csv",
+    "file": "data/lab/b6d/stage2/verdict.csv",
+    "where": {
+     "section": "secondary",
+     "grid": "G_z60",
+     "R0": "36",
+     "item": "c"
+    },
+    "col": "converged",
+    "scale": 100
+   }
+  },
+  {
+   "id": "2b gate identical",
+   "pattern": "\\((\\d+) of 10 comparisons identical",
+   "mode": "eq",
+   "source": {
+    "op": "csv",
+    "file": "data/lab/b6d/stage2b/gate.csv",
+    "where": {
+     "result": "IDENTICAL"
+    },
+    "where_in": {
+     "gate": [
+      "GA",
+      "GB"
+     ]
+    },
+    "agg": "count"
+   }
+  },
+  {
+   "id": "2b K1 order",
+   "pattern": "\\$p(?:_\\{\\\\rm tc\\})?=(\\d\\.\\d{4})\\$",
+   "source": {
+    "op": "csv",
+    "file": "data/lab/b6d/stage2b/control.csv",
+    "where": {
+     "id": "K1"
+    },
+    "col": "Lrho",
+    "extract": "p_tc=([0-9.]+)"
+   }
+  },
+  {
+   "id": "2b K2 ratio",
+   "pattern": "ratio (\\d{2}\\.\\d{3})",
+   "source": {
+    "op": "csv",
+    "file": "data/lab/b6d/stage2b/control.csv",
+    "where": {
+     "id": "K2"
+    },
+    "col": "Lrho",
+    "extract": "ratio_or_over_tc=([0-9.]+)"
+   }
+  },
+  {
+   "id": "2b solves converged",
+   "pattern": "All (\\d+) two-centre solves",
+   "mode": "eq",
+   "source": {
+    "op": "csv",
+    "file": "data/lab/b6d/stage2b/ladder.csv",
+    "where": {
+     "bc": "two",
+     "cap": "1000000",
+     "converged": "1"
+    },
+    "agg": "count"
+   }
+  },
+  {
+   "id": "2b Q1 X1 holds count",
+   "pattern": "bound of 1% holds in (\\d+) of 12",
+   "mode": "eq",
+   "source": {
+    "op": "csv",
+    "file": "data/lab/b6d/stage2b/verdict.csv",
+    "where": {
+     "section": "Q1-cell",
+     "item": "X1",
+     "status": "HOLDS"
+    },
+    "agg": "count"
+   }
+  },
+  {
+   "id": "2b Q1 X2 holds count",
+   "pattern": "bound of 1\\.1% holds in (\\d+) of 12",
+   "mode": "eq",
+   "source": {
+    "op": "csv",
+    "file": "data/lab/b6d/stage2b/verdict.csv",
+    "where": {
+     "section": "Q1-cell",
+     "item": "X2",
+     "status": "HOLDS"
+    },
+    "agg": "count"
+   }
+  },
+  {
+   "id": "2b Q1 X1 max (4.5)",
+   "pattern": "1% holds in \\d+ of 12 binding cells \\(maximum (\\d\\.\\d{4})%",
+   "source": {
+    "op": "csv",
+    "file": "data/lab/b6d/stage2b/verdict.csv",
+    "where": {
+     "section": "Q1",
+     "item": "X1"
+    },
+    "col": "value"
+   }
+  },
+  {
+   "id": "2b Q1 X2 max (4.5)",
+   "pattern": "1\\.1% holds in \\d+ of 12 \\(maximum (\\d\\.\\d{4})%",
+   "source": {
+    "op": "csv",
+    "file": "data/lab/b6d/stage2b/verdict.csv",
+    "where": {
+     "section": "Q1",
+     "item": "X2"
+    },
+    "col": "value"
+   }
+  },
+  {
+   "id": "2b Q1 X1 max (pair)",
+   "pattern": "maxima (\\d\\.\\d{4})% and \\d\\.\\d{4}%",
+   "source": {
+    "op": "csv",
+    "file": "data/lab/b6d/stage2b/verdict.csv",
+    "where": {
+     "section": "Q1",
+     "item": "X1"
+    },
+    "col": "value"
+   }
+  },
+  {
+   "id": "2b Q1 X2 max (pair)",
+   "pattern": "maxima \\d\\.\\d{4}% and (\\d\\.\\d{4})%",
+   "source": {
+    "op": "csv",
+    "file": "data/lab/b6d/stage2b/verdict.csv",
+    "where": {
+     "section": "Q1",
+     "item": "X2"
+    },
+    "col": "value"
+   }
+  },
+  {
+   "id": "2b Q1 X3 G_h16",
+   "pattern": "`G_h16` \\((\\d\\.\\d{4})%\\)",
+   "source": {
+    "op": "csv",
+    "file": "data/lab/b6d/stage2b/verdict.csv",
+    "where": {
+     "section": "Q1-cell",
+     "item": "X3",
+     "grid": "G_h16",
+     "R0": "24",
+     "status": "EXCEEDED"
+    },
+    "col": "value"
+   }
+  },
+  {
+   "id": "2b Q1 X3 G_ref",
+   "pattern": "`G_ref` \\((\\d\\.\\d{4})%\\)",
+   "source": {
+    "op": "csv",
+    "file": "data/lab/b6d/stage2b/verdict.csv",
+    "where": {
+     "section": "Q1-cell",
+     "item": "X3",
+     "grid": "G_ref",
+     "R0": "24",
+     "status": "EXCEEDED"
+    },
+    "col": "value"
+   }
+  },
+  {
+   "id": "2b Q1 X3 exceeded count",
+   "pattern": "EXCEEDED in (\\d+) of 12|has (\\d+) counterexample cells",
+   "group": 0,
+   "mode": "eq",
+   "source": {
+    "op": "csv",
+    "file": "data/lab/b6d/stage2b/verdict.csv",
+    "where": {
+     "section": "Q1-cell",
+     "item": "X3",
+     "status": "EXCEEDED"
+    },
+    "agg": "count"
+   }
+  },
+  {
+   "id": "2b Q1 X3 excess G_h16",
+   "pattern": "excesses are (?:small \\()?(0\\.\\d{4}) (?:pp )?and",
+   "source": {
+    "op": "csv",
+    "file": "data/lab/b6d/stage2b/verdict.csv",
+    "where": {
+     "section": "Q1-cell",
+     "item": "X3",
+     "grid": "G_h16",
+     "R0": "24"
+    },
+    "col": "value",
+    "offset": -1.9
+   }
+  },
+  {
+   "id": "2b Q1 X3 excess G_ref",
+   "pattern": "excesses are (?:small \\()?0\\.\\d{4} (?:pp )?and (0\\.\\d{4}) pp|the (0\\.\\d{4}) pp excess at `G_ref`",
+   "group": 0,
+   "source": {
+    "op": "csv",
+    "file": "data/lab/b6d/stage2b/verdict.csv",
+    "where": {
+     "section": "Q1-cell",
+     "item": "X3",
+     "grid": "G_ref",
+     "R0": "24"
+    },
+    "col": "value",
+    "offset": -1.9
+   }
+  },
+  {
+   "id": "2b Q3 sensitive count",
+   "pattern": "all (\\d+) binding cell × quantity|consistent: (\\d+) of 36 SENSITIVE",
+   "group": 0,
+   "mode": "eq",
+   "source": {
+    "op": "csv",
+    "file": "data/lab/b6d/stage2b/verdict.csv",
+    "where": {
+     "section": "Q3-cell",
+     "status": "SENSITIVE"
+    },
+    "agg": "count"
+   }
+  },
+  {
+   "id": "2b Q3 max X1",
+   "pattern": "largest changes are (\\d\\.\\d{4}), ",
+   "source": {
+    "op": "csv",
+    "file": "data/lab/b6d/stage2b/verdict.csv",
+    "where": {
+     "section": "Q3",
+     "item": "X1"
+    },
+    "col": "value"
+   }
+  },
+  {
+   "id": "2b Q3 max X2",
+   "pattern": "largest changes are \\d\\.\\d{4}, (\\d\\.\\d{4})",
+   "source": {
+    "op": "csv",
+    "file": "data/lab/b6d/stage2b/verdict.csv",
+    "where": {
+     "section": "Q3",
+     "item": "X2"
+    },
+    "col": "value"
+   }
+  },
+  {
+   "id": "2b Q3 max X3",
+   "pattern": "largest changes are \\d\\.\\d{4}, \\d\\.\\d{4} and (\\d\\.\\d{4})|\\(0\\.\\d{4}–(\\d\\.\\d{4}) pp\\)",
+   "group": 0,
+   "source": {
+    "op": "csv",
+    "file": "data/lab/b6d/stage2b/verdict.csv",
+    "where": {
+     "section": "Q3-cell"
+    },
+    "col": "value",
+    "agg": "max"
+   }
+  },
+  {
+   "id": "2b Q3 min",
+   "pattern": "smallest is (0\\.\\d{4}) pp|\\((0\\.\\d{4})–\\d\\.\\d{4} pp\\)",
+   "group": 0,
+   "source": {
+    "op": "csv",
+    "file": "data/lab/b6d/stage2b/verdict.csv",
+    "where": {
+     "section": "Q3-cell"
+    },
+    "col": "value",
+    "agg": "min"
+   }
+  },
+  {
+   "id": "2b Q2 reduced count",
+   "pattern": "in (\\d+) of 12 classifications|(\\d+) of 12 REDUCED",
+   "group": 0,
+   "mode": "eq",
+   "source": {
+    "op": "csv",
+    "file": "data/lab/b6d/stage2b/drift.csv",
+    "where": {
+     "in_verdict": "1",
+     "class": "REDUCED"
+    },
+    "agg": "count"
+   }
+  },
+  {
+   "id": "2b Q2 ratio min",
+   "pattern": "from (0\\.\\d{3}) to 0\\.\\d{3}|ratios (0\\.\\d{3})–",
+   "group": 0,
+   "source": {
+    "op": "csv",
+    "file": "data/lab/b6d/stage2b/drift.csv",
+    "where": {
+     "in_verdict": "1"
+    },
+    "col": "ratio",
+    "agg": "min"
+   }
+  },
+  {
+   "id": "2b Q2 ratio max",
+   "pattern": "from 0\\.\\d{3} to (0\\.\\d{3})|ratios 0\\.\\d{3}–(0\\.\\d{3})",
+   "group": 0,
+   "source": {
+    "op": "csv",
+    "file": "data/lab/b6d/stage2b/drift.csv",
+    "where": {
+     "in_verdict": "1"
+    },
+    "col": "ratio",
+    "agg": "max"
+   }
+  },
+  {
+   "id": "2b G_r52 R24 X3",
+   "pattern": "\\$X_3-1=(\\d\\.\\d{4})\\\\%\\$",
+   "source": {
+    "op": "regex",
+    "file": "data/lab/b6d/stage2b/summary.txt",
+    "pattern": "G_r52  R0=24 [^\\n]*X3-1: \\S+ -> ([+\\-][0-9.]+)"
+   }
+  },
+  {
+   "id": "2b G_r52 R36 X1",
+   "pattern": "become (−0\\.\\d{4})% \\(\\$X_1|X_1-1=(-0\\.\\d{4})",
+   "group": 0,
+   "source": {
+    "op": "regex",
+    "file": "data/lab/b6d/stage2b/summary.txt",
+    "pattern": "G_r52  R0=36 [^\\n]*X1-1: \\S+ -> ([+\\-][0-9.]+)"
+   }
+  },
+  {
+   "id": "2b G_r52 R36 X2",
+   "pattern": "(−0\\.\\d{4})% \\(\\$X_2\\$\\)",
+   "source": {
+    "op": "regex",
+    "file": "data/lab/b6d/stage2b/summary.txt",
+    "pattern": "G_r52  R0=36 [^\\n]*X2-1: \\S+ -> ([+\\-][0-9.]+)"
+   }
+  },
+  {
+   "id": "2b G_r52 R36 X3",
+   "pattern": "and (\\+0\\.\\d{4})% \\(\\$X_3\\$\\)|and (\\+0\\.\\d{4})%, ",
+   "group": 0,
+   "source": {
+    "op": "regex",
+    "file": "data/lab/b6d/stage2b/summary.txt",
+    "pattern": "G_r52  R0=36 [^\\n]*X3-1: \\S+ -> ([+\\-][0-9.]+)"
+   }
+  },
+  {
+   "id": "2b G_z60 R36 X3",
+   "pattern": "%, (−0\\.\\d{4})% \\(\\$X_3",
+   "source": {
+    "op": "regex",
+    "file": "data/lab/b6d/stage2b/summary.txt",
+    "pattern": "G_z60  R0=36 [^\\n]*X3-1: \\S+ -> ([+\\-][0-9.]+)"
+   }
+  },
+  {
+   "id": "2b gate total",
+   "pattern": "\\(\\d+ of (\\d+) comparisons identical",
+   "source": {
+    "op": "csv_set",
+    "file": "data/lab/b6d/stage2b/gate.csv",
+    "where_in": {
+     "gate": [
+      "GA",
+      "GB"
+     ]
+    },
+    "count_groups": [
+     1
+    ]
+   }
+  },
+  {
+   "id": "2b K2 threshold",
+   "pattern": "against a threshold of (\\d+)\\)",
+   "source": {
+    "op": "csv_match",
+    "file": "data/lab/b6d/stage2b/control.csv",
+    "where": {
+     "Lrho": "ratio_or_over_tc=23.852"
+    },
+    "num_groups": {
+     "1": "h"
+    },
+    "extract": "threshold>=(\\d+)"
+   }
+  },
+  {
+   "id": "2b Q1 X1 bound+total",
+   "pattern": "\\$X_1\\$ bound of (1)% holds in \\d+ of (12) binding cells",
+   "source": {
+    "op": "csv_set",
+    "file": "data/lab/b6d/stage2b/verdict.csv",
+    "where": {
+     "section": "Q1-cell",
+     "item": "X1"
+    },
+    "literal_groups": {
+     "1": "threshold"
+    },
+    "count_groups": [
+     2
+    ]
+   }
+  },
+  {
+   "id": "2b Q1 X1 max location",
+   "pattern": "\\$X_1\\$ bound of 1% holds in \\d+ of 12 binding cells \\(maximum \\d\\.\\d{4}%, `(G_\\w+)`, \\$R_0=(\\d+)\\$\\)",
+   "source": {
+    "op": "csv_match",
+    "file": "data/lab/b6d/stage2b/verdict.csv",
+    "where": {
+     "section": "Q1-cell",
+     "item": "X1"
+    },
+    "pick": "argmax:value",
+    "str_groups": {
+     "1": "grid",
+     "2": "R0"
+    }
+   }
+  },
+  {
+   "id": "2b Q1 X2 bound+total",
+   "pattern": "\\$X_2\\$ bound of (1\\.1)% holds in \\d+ of (12) \\(",
+   "source": {
+    "op": "csv_set",
+    "file": "data/lab/b6d/stage2b/verdict.csv",
+    "where": {
+     "section": "Q1-cell",
+     "item": "X2"
+    },
+    "literal_groups": {
+     "1": "threshold"
+    },
+    "count_groups": [
+     2
+    ]
+   }
+  },
+  {
+   "id": "2b Q1 X2 max location",
+   "pattern": "\\$X_2\\$ bound of 1\\.1% holds in \\d+ of 12 \\(maximum \\d\\.\\d{4}%, `(G_\\w+)`, \\$R_0=(\\d+)\\$\\)",
+   "source": {
+    "op": "csv_match",
+    "file": "data/lab/b6d/stage2b/verdict.csv",
+    "where": {
+     "section": "Q1-cell",
+     "item": "X2"
+    },
+    "pick": "argmax:value",
+    "str_groups": {
+     "1": "grid",
+     "2": "R0"
+    }
+   }
+  },
+  {
+   "id": "2b Q1 X3 bound+total",
+   "pattern": "\\$X_3\\$ bound of (1\\.9)% is EXCEEDED in \\d+ of (12) binding",
+   "source": {
+    "op": "csv_set",
+    "file": "data/lab/b6d/stage2b/verdict.csv",
+    "where": {
+     "section": "Q1-cell",
+     "item": "X3"
+    },
+    "literal_groups": {
+     "1": "threshold"
+    },
+    "count_groups": [
+     2
+    ]
+   }
+  },
+  {
+   "id": "2b Q1 X3 exceeded cells",
+   "pattern": "is (EXCEEDED) in \\d+ of 12 binding cells, both at \\$R_0=(\\d+)\\$: `(G_\\w+)` \\(\\d\\.\\d{4}%\\) and `(G_\\w+)`",
+   "source": {
+    "op": "csv_set",
+    "file": "data/lab/b6d/stage2b/verdict.csv",
+    "where": {
+     "section": "Q1-cell",
+     "item": "X3",
+     "status": "EXCEEDED"
+    },
+    "const_groups": {
+     "status": [
+      1
+     ],
+     "R0": [
+      2
+     ]
+    },
+    "set_groups": {
+     "grid": [
+      3,
+      4
+     ]
+    }
+   }
+  },
+  {
+   "id": "2b Q1 X3 verdict",
+   "pattern": "pre-registered verdict is (BOUND-[A-Z]+)",
+   "source": {
+    "op": "csv_match",
+    "file": "data/lab/b6d/stage2b/verdict.csv",
+    "where": {
+     "section": "Q1",
+     "item": "X3"
+    },
+    "str_groups": {
+     "1": "status"
+    }
+   }
+  },
+  {
+   "id": "2b Q1 X3 grid-value pairs",
+   "pattern": "`(G_\\w+)` \\((\\d\\.\\d{4})%\\)",
+   "source": {
+    "op": "csv_match",
+    "file": "data/lab/b6d/stage2b/verdict.csv",
+    "where": {
+     "section": "Q1-cell",
+     "item": "X3",
+     "R0": "24"
+    },
+    "key_groups": {
+     "grid": 1
+    },
+    "num_groups": {
+     "2": "value"
+    }
+   }
+  },
+  {
+   "id": "2b Q1 X3 exceeded (4.6)",
+   "pattern": "bound of (1\\.9)% is exceeded at \\$R_0=(\\d+)\\$ on `(G_\\w+)` \\(\\d\\.\\d{4}%\\) and `(G_\\w+)`",
+   "source": {
+    "op": "csv_set",
+    "file": "data/lab/b6d/stage2b/verdict.csv",
+    "where": {
+     "section": "Q1-cell",
+     "item": "X3",
+     "status": "EXCEEDED"
+    },
+    "literal_groups": {
+     "1": "threshold"
+    },
+    "const_groups": {
+     "R0": [
+      2
+     ]
+    },
+    "set_groups": {
+     "grid": [
+      3,
+      4
+     ]
+    }
+   }
+  },
+  {
+   "id": "2b X3 bound literal",
+   "pattern": "(1\\.9)% bound",
+   "source": {
+    "op": "csv_set",
+    "file": "data/lab/b6d/stage2b/verdict.csv",
+    "where": {
+     "section": "Q1-cell",
+     "item": "X3"
+    },
+    "literal_groups": {
+     "1": "threshold"
+    }
+   }
+  },
+  {
+   "id": "2b Q1 counts (U4-25)",
+   "pattern": "consistent: (\\d+), \\d+ and \\d+ HOLDS",
+   "source": {
+    "op": "csv_set",
+    "file": "data/lab/b6d/stage2b/verdict.csv",
+    "where": {
+     "section": "Q1-cell",
+     "item": "X1",
+     "status": "HOLDS"
+    },
+    "count_groups": [
+     1
+    ]
+   }
+  },
+  {
+   "id": "2b Q1 X2 count (U4-25)",
+   "pattern": "consistent: \\d+, (\\d+) and \\d+ HOLDS",
+   "source": {
+    "op": "csv_set",
+    "file": "data/lab/b6d/stage2b/verdict.csv",
+    "where": {
+     "section": "Q1-cell",
+     "item": "X2",
+     "status": "HOLDS"
+    },
+    "count_groups": [
+     1
+    ]
+   }
+  },
+  {
+   "id": "2b Q1 X3 holds (U4-25)",
+   "pattern": "consistent: \\d+, \\d+ and (\\d+) (HOLDS)",
+   "source": {
+    "op": "csv_set",
+    "file": "data/lab/b6d/stage2b/verdict.csv",
+    "where": {
+     "section": "Q1-cell",
+     "item": "X3",
+     "status": "HOLDS"
+    },
+    "count_groups": [
+     1
+    ],
+    "const_groups": {
+     "status": [
+      2
+     ]
+    }
+   }
+  },
+  {
+   "id": "2b Q1 X3 exceeded (U4-25)",
+   "pattern": "HOLDS, (\\d+) (EXCEEDED); ",
+   "source": {
+    "op": "csv_set",
+    "file": "data/lab/b6d/stage2b/verdict.csv",
+    "where": {
+     "section": "Q1-cell",
+     "item": "X3",
+     "status": "EXCEEDED"
+    },
+    "count_groups": [
+     1
+    ],
+    "const_groups": {
+     "status": [
+      2
+     ]
+    }
+   }
+  },
+  {
+   "id": "2b X3 excess R0 (U4-25)",
+   "pattern": "the \\$R_0=(\\d+)\\$ value grows",
+   "source": {
+    "op": "csv_set",
+    "file": "data/lab/b6d/stage2b/verdict.csv",
+    "where": {
+     "section": "Q1-cell",
+     "item": "X3",
+     "status": "EXCEEDED"
+    },
+    "const_groups": {
+     "R0": [
+      1
+     ]
+    }
+   }
+  },
+  {
+   "id": "2b Q3 status (4.5)",
+   "pattern": "\\((BOUNDARY-SENSITIVE) for \\$X_1\\$, \\$X_2\\$, \\$X_3\\$\\)",
+   "source": {
+    "op": "csv_set",
+    "file": "data/lab/b6d/stage2b/verdict.csv",
+    "where": {
+     "section": "Q3"
+    },
+    "const_groups": {
+     "status": [
+      1
+     ]
+    }
+   }
+  },
+  {
+   "id": "2b Q3 total (U4-26)",
+   "pattern": "consistent: \\d+ of (\\d+) (SENSITIVE)",
+   "source": {
+    "op": "csv_set",
+    "file": "data/lab/b6d/stage2b/verdict.csv",
+    "where": {
+     "section": "Q3-cell"
+    },
+    "count_groups": [
+     1
+    ],
+    "const_groups": {
+     "status": [
+      2
+     ]
+    }
+   }
+  },
+  {
+   "id": "2b Q2 total (4.5)",
+   "pattern": "in \\d+ of (12) classifications",
+   "source": {
+    "op": "csv_set",
+    "file": "data/lab/b6d/stage2b/drift.csv",
+    "where": {
+     "in_verdict": "1"
+    },
+    "count_groups": [
+     1
+    ]
+   }
+  },
+  {
+   "id": "2b Q2 verdict",
+   "pattern": "(?:verdict |Q2: )(B3 SUPPORTED)",
+   "source": {
+    "op": "csv_set",
+    "file": "data/lab/b6d/stage2b/verdict.csv",
+    "where": {
+     "section": "Q2"
+    },
+    "const_groups": {
+     "status": [
+      1
+     ]
+    }
+   }
+  },
+  {
+   "id": "2b Q2 total+class",
+   "pattern": "\\d+ of (12) (REDUCED)",
+   "source": {
+    "op": "csv_set",
+    "file": "data/lab/b6d/stage2b/drift.csv",
+    "where": {
+     "in_verdict": "1"
+    },
+    "count_groups": [
+     1
+    ],
+    "const_groups": {
+     "class": [
+      2
+     ]
+    }
+   }
+  },
+  {
+   "id": "2b G_r52 R24 locator",
+   "pattern": "`G_r52` at \\$R_0=(\\d+)\\$, \\$X_3-1=(\\d\\.\\d{4})\\\\%\\$",
+   "source": {
+    "op": "file_ctx",
+    "file": "data/lab/b6d/stage2b/summary.txt",
+    "checks": [
+     [
+      [
+       1,
+       2
+      ],
+      "G_r52  R0=%s [^\\n]*X3-1: \\S+ -> \\+%s "
+     ]
+    ]
+   }
+  },
+  {
+   "id": "2b G_r52 R36 locator",
+   "pattern": "at \\$R_0=(\\d+)\\$ the cells behind B6D-05 and B6D-06 become (−0\\.\\d{4})%",
+   "source": {
+    "op": "file_ctx",
+    "file": "data/lab/b6d/stage2b/summary.txt",
+    "checks": [
+     [
+      [
+       1,
+       2
+      ],
+      "G_r52  R0=%s [^\\n]*X1-1: \\S+ -> %s "
+     ]
+    ]
+   }
+  },
+  {
+   "id": "2b G_r52 rows (U4-11)",
+   "pattern": "Two-centre values at `G_r52` \\(\\$R_0=(\\d+)\\$, (\\d+)\\)",
+   "source": {
+    "op": "file_ctx",
+    "file": "data/lab/b6d/stage2b/summary.txt",
+    "checks": [
+     [
+      1,
+      "G_r52  R0=%s conv_tc=1"
+     ],
+     [
+      2,
+      "G_r52  R0=%s conv_tc=1"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "2b posthoc triple",
+   "pattern": "\\$X_3-1\\$ at \\$R_0=(\\d+)\\$(?:, two-centre,)? rises (?:monotonically under \\$h\\$-refinement, )?(\\d\\.\\d{4}) → (\\d\\.\\d{4}) → (\\d\\.\\d{4})%",
+   "source": {
+    "op": "file_ctx",
+    "file": "data/lab/b6d/stage2b/posthoc.txt",
+    "checks": [
+     [
+      [
+       1,
+       2,
+       3,
+       4
+      ],
+      "two-centre R0=%s X3: h32 \\+%s  ref \\+%s  h16 \\+%s \\|"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "2b posthoc order",
+   "pattern": "\\$p=(2\\.\\d\\d)\\$",
+   "source": {
+    "op": "regex",
+    "file": "data/lab/b6d/stage2b/posthoc.txt",
+    "pattern": "two-centre R0=24 X3: [^\\n]*\\| p=([0-9.]+)"
+   }
+  },
+  {
+   "id": "2b posthoc Richardson",
+   "pattern": "Richardson value (\\+1\\.\\d{3})%|Richardson (\\+1\\.\\d{3})%",
+   "group": 0,
+   "source": {
+    "op": "regex",
+    "file": "data/lab/b6d/stage2b/posthoc.txt",
+    "pattern": "two-centre R0=24 X3: [^\\n]*Rich\\(p=[0-9.]+\\) ([+\\-][0-9.]+)"
+   }
+  },
+  {
+   "id": "2b posthoc h G_h32",
+   "pattern": "for \\$h\\$ = (0\\.\\d+), 0\\.\\d+, 0\\.\\d+ \\(`G_h32`",
+   "source": {
+    "op": "csv_set",
+    "file": "data/lab/b6c/configs.csv",
+    "where": {
+     "grid": "G_h32"
+    },
+    "literal_groups": {
+     "1": "h"
+    }
+   }
+  },
+  {
+   "id": "2b posthoc h G_ref",
+   "pattern": "for \\$h\\$ = 0\\.\\d+, (0\\.\\d+), 0\\.\\d+ \\(`G_h32`, `G_ref`",
+   "source": {
+    "op": "csv_set",
+    "file": "data/lab/b6c/configs.csv",
+    "where": {
+     "grid": "G_ref"
+    },
+    "literal_groups": {
+     "1": "h"
+    }
+   }
+  },
+  {
+   "id": "2b posthoc h G_h16",
+   "pattern": "for \\$h\\$ = 0\\.\\d+, 0\\.\\d+, (0\\.\\d+) \\(`G_h32`, `G_ref`, `G_h16`",
+   "source": {
+    "op": "csv_set",
+    "file": "data/lab/b6c/configs.csv",
+    "where": {
+     "grid": "G_h16"
+    },
+    "literal_groups": {
+     "1": "h"
+    }
+   }
+  },
+  {
+   "id": "B6C-12 bound X1",
+   "pattern": "within (1)% of \\$F_N\\$",
+   "source": {
+    "op": "register_ctx",
+    "id": "B6C-12",
+    "checks": [
+     [
+      1,
+      "within {}% of $F_N$"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "B6C-12 bound X2",
+   "pattern": "within (1\\.1)% of the truncated monopole control",
+   "source": {
+    "op": "register_ctx",
+    "id": "B6C-12",
+    "checks": [
+     [
+      1,
+      "within {}% of the truncated monopole control"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "B6C-12 bound X3",
+   "pattern": "within (1\\.9)% of the corrected force",
+   "source": {
+    "op": "register_ctx",
+    "id": "B6C-12",
+    "checks": [
+     [
+      1,
+      "within {}% of the corrected force"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "B6C-12 Lz and R0 range",
+   "pattern": "\\$L_z=(80)\\$ \\(grids[^)]*\\), the constrained in-phase ansatz and \\$R_0\\$ from (24) to (36)",
+   "source": {
+    "op": "register_ctx",
+    "id": "B6C-12",
+    "checks": [
+     [
+      1,
+      "$L_z$ = {}"
+     ],
+     [
+      2,
+      "from {} to"
+     ],
+     [
+      3,
+      "to {}:"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "B6C-12 bounds list (U4-21)",
+   "pattern": "B6C-12 bounds (1)%, (1\\.1)%, (1\\.9)% on",
+   "source": {
+    "op": "register_ctx",
+    "id": "B6C-12",
+    "checks": [
+     [
+      1,
+      "within {}% of $F_N$"
+     ],
+     [
+      2,
+      "within {}% of the truncated"
+     ],
+     [
+      3,
+      "within {}% of the corrected"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "B6c max location a3",
+   "pattern": "B6c maxima [^)]*?, all at `(G_\\w+)`, \\$R_0=(\\d+)\\$",
+   "source": {
+    "op": "csv_match",
+    "file": "data/lab/b6c/verdict.csv",
+    "where": {
+     "test": "a3"
+    },
+    "where_in": {
+     "grid": [
+      "G_ref",
+      "G_h32",
+      "G_h16",
+      "G_r80"
+     ],
+     "R0": [
+      "24",
+      "30",
+      "36"
+     ]
+    },
+    "pick": "argabsmax:value",
+    "str_groups": {
+     "1": "grid",
+     "2": "R0"
+    }
+   }
+  },
+  {
+   "id": "B6c max location b",
+   "pattern": "B6c maxima [^)]*?, all at `(G_\\w+)`, \\$R_0=(\\d+)\\$",
+   "source": {
+    "op": "csv_match",
+    "file": "data/lab/b6c/verdict.csv",
+    "where": {
+     "test": "b"
+    },
+    "where_in": {
+     "grid": [
+      "G_ref",
+      "G_h32",
+      "G_h16",
+      "G_r80"
+     ],
+     "R0": [
+      "24",
+      "30",
+      "36"
+     ]
+    },
+    "pick": "argabsmax:value",
+    "str_groups": {
+     "1": "grid",
+     "2": "R0"
+    }
+   }
+  },
+  {
+   "id": "B6c max location c",
+   "pattern": "B6c maxima [^)]*?, all at `(G_\\w+)`, \\$R_0=(\\d+)\\$",
+   "source": {
+    "op": "csv_match",
+    "file": "data/lab/b6c/verdict.csv",
+    "where": {
+     "test": "c"
+    },
+    "where_in": {
+     "grid": [
+      "G_ref",
+      "G_h32",
+      "G_h16",
+      "G_r80"
+     ],
+     "R0": [
+      "24",
+      "30",
+      "36"
+     ]
+    },
+    "pick": "argabsmax:value",
+    "str_groups": {
+     "1": "grid",
+     "2": "R0"
+    }
+   }
+  },
+  {
+   "id": "B6D-04 max R0 (audit)",
+   "pattern": "margins 0\\.\\d{3}, 0\\.\\d{3}, 0\\.\\d{3} pp; all at \\$R_0=(\\d+)\\$",
+   "source": {
+    "op": "file_ctx",
+    "file": "data/lab/b6d/stage2/verdict.csv",
+    "checks": [
+     [
+      1,
+      "bound,ALL,ALL,X1,[^\\n]*R0=%s;"
+     ],
+     [
+      1,
+      "bound,ALL,ALL,X2,[^\\n]*R0=%s;"
+     ],
+     [
+      1,
+      "bound,ALL,ALL,X3,[^\\n]*R0=%s;"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "B6D-05 cell (audit)",
+   "pattern": "B6D-05: test \\(a\\) fails converged at `(G_\\w+)`, \\$R_0=(\\d+)\\$",
+   "source": {
+    "op": "csv_match",
+    "file": "data/lab/b6d/stage2/verdict.csv",
+    "where": {
+     "section": "F1"
+    },
+    "str_groups": {
+     "1": "grid",
+     "2": "R0"
+    }
+   }
+  },
+  {
+   "id": "B6D-06 cells (audit)",
+   "pattern": "B6D-06: tests \\(b\\) and \\(c\\) fail at `(G_\\w+)`/`(G_\\w+)`, \\$R_0=(\\d+)\\$",
+   "source": {
+    "op": "csv_set",
+    "file": "data/lab/b6c/verdict.csv",
+    "where_in": {
+     "test": [
+      "b",
+      "c"
+     ]
+    },
+    "where": {
+     "pass_": "False"
+    },
+    "set_groups": {
+     "grid": [
+      1,
+      2
+     ]
+    },
+    "const_groups": {
+     "R0": [
+      3
+     ]
+    }
+   }
+  },
+  {
+   "id": "r6 2b gate summary (B6D-13 bullet)",
+   "pattern": "the regression gate passes \\((10) of (10) comparisons identical\\)",
+   "source": {
+    "op": "csv_set",
+    "file": "data/lab/b6d/stage2b/gate.csv",
+    "where": {
+     "result": "IDENTICAL"
+    },
+    "count_groups": [
+     1,
+     2
+    ]
+   }
+  },
+  {
+   "id": "r6 2b Q1 X1 max value and location (B6D-15 bullet)",
+   "pattern": "the \\$X_1\\$ bound of 1% holds in 12 of 12 binding cells \\(maximum (\\d\\.\\d{4})%, `(G_\\w+)`, \\$R_0=(\\d+)\\$\\)",
+   "source": {
+    "op": "csv_match",
+    "file": "data/lab/b6d/stage2b/verdict.csv",
+    "where": {
+     "section": "Q1-cell",
+     "item": "X1"
+    },
+    "pick": "argmax:value",
+    "num_groups": {
+     "1": "value"
+    },
+    "str_groups": {
+     "2": "grid",
+     "3": "R0"
+    }
+   }
+  },
+  {
+   "id": "r6 2b Q1 X2 max value and location (B6D-15 bullet)",
+   "pattern": "the \\$X_2\\$ bound of 1\\.1% holds in 12 of 12 \\(maximum (\\d\\.\\d{4})%, `(G_\\w+)`, \\$R_0=(\\d+)\\$\\)",
+   "source": {
+    "op": "csv_match",
+    "file": "data/lab/b6d/stage2b/verdict.csv",
+    "where": {
+     "section": "Q1-cell",
+     "item": "X2"
+    },
+    "pick": "argmax:value",
+    "num_groups": {
+     "1": "value"
+    },
+    "str_groups": {
+     "2": "grid",
+     "3": "R0"
+    }
+   }
+  },
+  {
+   "id": "r6 2b Q1 X3 exceeded cells (B6D-16 bullet)",
+   "pattern": "is (EXCEEDED) in (\\d+) of 12 binding cells, both at \\$R_0=(\\d+)\\$: `(G_\\w+)` \\(\\d\\.\\d{4}%\\) and `(G_\\w+)` \\(",
+   "source": {
+    "op": "csv_set",
+    "file": "data/lab/b6d/stage2b/verdict.csv",
+    "where": {
+     "section": "Q1-cell",
+     "item": "X3",
+     "status": "EXCEEDED"
+    },
+    "const_groups": {
+     "status": [
+      1
+     ],
+     "R0": [
+      3
+     ]
+    },
+    "set_groups": {
+     "grid": [
+      4,
+      5
+     ]
+    },
+    "count_groups": [
+     2
+    ]
+   }
+  },
+  {
+   "id": "r6 2b Q1 X3 verdict (B6D-16 bullet)",
+   "pattern": "the pre-registered verdict is (BOUND-[A-Z]+), a finite-box result",
+   "source": {
+    "op": "csv_match",
+    "file": "data/lab/b6d/stage2b/verdict.csv",
+    "where": {
+     "section": "Q1",
+     "item": "X3"
+    },
+    "str_groups": {
+     "1": "status"
+    }
+   }
+  },
+  {
+   "id": "r6 2b Q3 sensitive count (B6D-17 bullet)",
+   "pattern": "Q3: all (\\d+) binding cell × quantity changes between the two exterior conditions exceed",
+   "source": {
+    "op": "csv_set",
+    "file": "data/lab/b6d/stage2b/verdict.csv",
+    "where": {
+     "section": "Q3-cell",
+     "status": "SENSITIVE"
+    },
+    "count_groups": [
+     1
+    ]
+   }
+  },
+  {
+   "id": "r6 2b Q3 verdict (B6D-17 bullet)",
+   "pattern": "\\((BOUNDARY-SENSITIVE) for \\$X_1\\$, \\$X_2\\$, \\$X_3\\$\\)",
+   "source": {
+    "op": "csv_set",
+    "file": "data/lab/b6d/stage2b/verdict.csv",
+    "where": {
+     "section": "Q3"
+    },
+    "const_groups": {
+     "status": [
+      1
+     ]
+    }
+   }
+  }
+ ],
+ "stage2b_ids": [
+  "U4-11",
+  "U4-15"
+ ],
+ "audit_ids": [
+  "U4-21",
+  "U4-22",
+  "U4-23",
+  "U4-24",
+  "U4-25",
+  "U4-26",
+  "U4-27"
+ ],
+ "qualifiers": {
+  "B6D-04": {
+   "terms": [
+    "origin-centred",
+    "converged"
+   ],
+   "source": "CLAIMS_REGISTER.md B6D-04 claim text ('with converged σ-solves') and scope column ('origin-centred Robin boundary')"
+  },
+  "B6C-12": {
+   "terms": [
+    "origin-centred"
+   ],
+   "source": "research/track-b/B6d-two-body-solver-control/REPORT_STAGE2B.md:169 (B6c values computed with the origin-centred condition)"
+  }
+ },
+ "pre_task_sha256": "6477047450498fb1247fdd3d65bf7b85c346c3a69ac7f6ffad020dd2ce9ccd3c"
+}

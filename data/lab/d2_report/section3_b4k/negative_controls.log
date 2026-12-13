@@ -1,0 +1,11 @@
+baseline (unmutated report): exit 0 (RESULT PASS (0 failing checks; rules: -))
+nc1_wrong_status: status tag of B4K-29 raised to REVIEWED-CROSS-PROVIDER; exit 1; failing rules G; expected G -> OK
+nc2_untraced_number: bracket end point altered by one printed digit; exit 1; failing rules N; expected N -> OK
+nc3_outside_edit: one word changed in Section 4 (outside the allowed regions); exit 1; failing rules S; expected S -> OK
+nc4_missing_label: classification label removed from the Theorem T bullet; exit 1; failing rules L; expected L -> OK
+nc5_forbidden_novel: novelty claim inserted; exit 1; failing rules F; expected F -> OK
+nc6_prospective_adopted: prospective minK rule presented as adopted; exit 1; failing rules C,F; expected F -> OK
+nc7_fail_dropped_s74: rule (a) FAIL withdrawn in the corrected Section 7.4 line (any change to a listed line breaks rule S); exit 1; failing rules S; expected S -> OK
+nc9_fail_dropped_block: rule (a) FAIL no longer counted in the block's step-3b tally unit; exit 1; failing rules C; expected C -> OK
+nc8_stability_claim: nonlinear stability claim inserted; exit 1; failing rules F; expected F -> OK
+RESULT ALL CONTROLS DISCRIMINATE (9 controls)

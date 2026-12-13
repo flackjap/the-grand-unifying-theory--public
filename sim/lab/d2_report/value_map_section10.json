@@ -1,0 +1,24 @@
+{
+ "task": "D2 r8",
+ "pre_task_report_sha256": "7078522246f4385e19d7e6da910f28dd7a3b14c18228e888441d664cd89111b1",
+ "register_sha256": "da60321bada86fd23452d219f189af3a2eabb14aecc8a323de10866ffe3069ec",
+ "article_sha256": "bea96daf221628161d2cf51b424dff8f1a2b2b88c6bf817862ad28ecc7b8d54b",
+ "items": [
+  "R1",
+  "R2",
+  "R3",
+  "R4",
+  "R5",
+  "R6"
+ ],
+ "hashes": {
+  "data/lab/d2_repro/PREREG.md": "4b2656976449298e061ac7c5ddde11bb264cc832ceff942c1fa3120d4ce45770",
+  "data/lab/c1_virial/SHA256SUMS.txt": "0a391d87848b7eaa8a47531fc2e44aee181c7b90dc5936afa3ee00e865c8f159",
+  "data/lab/b2_mfls_branch.csv": "b05d1b0b4bc61e23d4deb3e7a96fb30be41dfc95cb376fd6b5dc97ddf49368b6",
+  "data/lab/b2_prec.csv": "3b07df9b893206860767a193b2e0a87937deb037a5710e6fbb95dc6107dcc1ac",
+  "data/lab/b1/original.txt": "de42c25286ee5c7f6bf48944bac9a69faaf0361d26f61f2fdc98dfa8636b68ec",
+  "data/lab/b4k/SHA256SUMS.txt": "9a2804b5cbb5f22c68886b11d6dfecc15bdc48d96c8e76486166983a6469d00e",
+  "data/lab/b4k/step2/results.csv": "0e3a5fb925139e95ce6bc5e4070ef067b4c834dc75852a2e05d73c18e64dde31",
+  "data/lab/b6d/stage2b/ladder.csv": "4a60e06472ffe27519a5b7a8defd32f12333933b17c9ad51f0a95f92011d1fa2"
+ }
+}

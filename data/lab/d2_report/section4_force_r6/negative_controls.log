@@ -1,0 +1,15 @@
+nc1_bound_fails_limit: exit 1, expected ['F2'], hit ['F2'] -> OK
+nc2_status_raised: exit 1, expected ['INNER-R1', 'F3'], hit ['INNER-R1', 'F3'] -> OK
+nc3_digit_altered: exit 1, expected ['NT6'], hit ['NT6'] -> OK
+nc4_origin_only: exit 1, expected ['F2'], hit ['F2'] -> OK
+nc5_s72_unqualified: exit 1, expected ['F1'], hit ['F1'] -> OK
+nc6_outside_edit: exit 1, expected ['S0R6'], hit ['S0R6'] -> OK
+nc7_retired_unreg: exit 1, expected ['F5'], hit ['F5'] -> OK
+nc8_b6c12_conditional_origin: exit 1, expected ['F2', 'F4'], hit ['F2', 'F4'] -> OK
+nc9_shown_to_fail_limit: exit 1, expected ['F2'], hit ['F2'] -> OK
+nc10_persists_violated: exit 1, expected ['F2'], hit ['F2'] -> OK
+nc11_condition_selected: exit 1, expected ['F6'], hit ['F6'] -> OK
+nc12_force_law: exit 1, expected ['F7'], hit ['F7'] -> OK
+nc13_b6d17_unrestricted: exit 1, expected ['F8'], hit ['F8'] -> OK
+nc14_datafile_grid: exit 1, expected ['INNER-V1'], hit ['INNER-V1'] -> OK
+NEGATIVE CONTROLS: 14 of 14 caught

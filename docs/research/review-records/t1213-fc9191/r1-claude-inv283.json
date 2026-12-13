@@ -1,0 +1,171 @@
+{
+  "schema": "gutlab-review-record/1",
+  "task_id": "t1213-fc9191",
+  "task_title": "D2 r9 (size-bounded, single section): technical-report Section 8 'Numerical methods, controls, error budgets', backed by a pre-registered margin-versus-stated-error-budget audit of the draft-cited thr",
+  "track": "D",
+  "task_author_provider": "claude",
+  "reviewer_provider": "claude",
+  "reviewer_model": "claude-opus-5-5",
+  "reviewer_session": "cf0c77b1-41cb-44b3-8099-53f76010bed6",
+  "invocation_id": 283,
+  "reviewed_at": "2026-12-13T12:38:37+01:00",
+  "independence": "same-provider",
+  "revision": 1,
+  "reviewed_patch_sha256": "8799d854823b842eac5b1aa3e6c3cf6f975173c4a39510dd62eec298b939efa1",
+  "integrated_revision": false,
+  "commit_sha": null,
+  "pr": null,
+  "verdict": "revise",
+  "review": {
+    "verdict": "revise",
+    "summary": "Revision 1 reproduces exactly and stays within governance. PREREG.md matches its recorded SHA-256 (108fb176…193a), and `section8_margins.py --check` reproduces both table.csv and posthoc.csv. The checker passes (72 units) and all 20 author negative controls fail as required. The register and article hashes are unchanged. Reverse-applying the patch rebuilds the pre-task report with the hash recorded in the value map. All 14 changed files are inside scope_paths, and no frozen file is touched. All three repository checks pass on this workspace: make verify (30 passed, 0 failed), make stage0-verify (VERIFIED OK at both optimization levels, negative control PASS at both) and make replay-check (81 passed, 1 failed, where the 1 is the required self-test; --self-test-fail exited 1 as required; exit 0).\n\nThere is one major problem in the answer to the task's second question (\"which verdicts have no stated budget\"). For several items labelled NO-BUDGET-STATED, and for the PH-A reading of I16–I19, committed CSVs do contain figures of the frozen rule's own kinds: grid-ladder rungs (G) and box-scale rungs (L). The author used exactly this construction for I23 and I24. The section calls these items documentation gaps, and the task report states that no committed artifact gives an error figure for the converged B6d values. Both statements are false. The frozen labels of record do not need to change. What needs fixing is the wording and the disclosure, as already done for I12–I14.\n\nMinor issues:\n- The checker misses semantic corruptions that the task's failure criteria name.\n- One figure is cited to the wrong register entry (B4S-37 instead of B4S-38).\n- A few classification tags disagree with the rows they cite.\n- The check records in the task report are inconsistent.",
+    "findings": [
+      {
+        "id": "R1-F1",
+        "severity": "major",
+        "target": "TECHNICAL_REPORT.md §8.3 caveat and §8.4 documentation-gap and conditional-reading bullets; docs/lab/D2_R9_REPORT.md 'Documentation gaps'; POSTHOC.md PH-A",
+        "finding": "The frozen assignment leaves out G and L figures that committed CSVs state for the same quantity and cell. The rule defines these kinds, and the author applied them to I23 and I24. As a result, PH-A's NO-BUDGET-STATED outcome for I16–I19, and the 'documentation gap' description of I21, I22 and I10 (and probably I25 and I26), come from an incomplete assignment, not from gaps in the project's artifacts. The statement 'no committed artifact states an error figure for these converged values' is false.",
+        "evidence": "data/lab/b6d/stage2/verdict.csv, section `bound`, R0=36, converged values on the h-ladder:\n- X1: G_h16 0.93462967 vs G_ref 0.93018232, so G = 0.00445 against I16 m = 0.0654.\n- X2: G_h32 1.0891861 vs G_ref 1.08661, so G = 0.00258 against I17 m = 0.0108.\n- X3: G_h32 1.8918307 vs G_ref 1.8365386, so G = 0.0553 against I18 m = 0.0082 (WITHIN).\n\nSection `cell`, X1 at R0=36: G_r52 2.00649 vs G_ref 0.93018. These are adjacent L_ρ rungs at h=0.25 (PLAN.md:64-69), so L = 1.076 against I19 m = 0.0065.\n\ndata/lab/b6d/stage2b/verdict.csv, R0=24:\n- X1: G_r80 0.4340 vs G_ref 0.4194, so L = 0.0146 (I21).\n- X2: G_r80 0.4581 vs G_ref 0.4517, so L = 0.0064 (I22).\n\ndata/lab/b4s/spectrum_summary.csv, ω=0.70, l=1: L = 1.24e-4 against I10 m = 4.86e-5, and G = 1.03e-7.",
+        "confidence": "high",
+        "requested_action": "Keep PREREG.md and table.csv unchanged. Disclose the omission in the same way as PH-B. Correct the false wording. Optionally add a disclosed post-hoc reading that computes these G and L figures from the committed CSVs. State that NO-BUDGET-STATED reflects the frozen assignment, not a verified absence from the artifacts."
+      },
+      {
+        "id": "R1-F2",
+        "severity": "minor",
+        "target": "sim/lab/d2_report/check_section8.py and its negative controls",
+        "finding": "The keyword-based checker accepts five semantic corruptions.",
+        "evidence": "Each corrupted copy run through check_section8.py --report <copy> --no-chain gives '0 failures -> PASS':\n- an added refutation of B6D-16;\n- 'error … bounded by the 1e-11 tolerance';\n- N3 overreach without the trigger words;\n- the I16–I19 caveat deleted;\n- UNREVIEWED removed from the editorial line.",
+        "confidence": "high",
+        "requested_action": "Add rules for these cases and matching negative controls."
+      },
+      {
+        "id": "R1-F3",
+        "severity": "minor",
+        "target": "§8.1 B4s controls bullet",
+        "finding": "The Klein–Gordon control figure 6.330e-15 is cited to B4S-37, but it comes from B4S-38.",
+        "evidence": "CLAIMS_REGISTER.md:481 and :482.",
+        "confidence": "high",
+        "requested_action": "Cite B4S-38 and keep its pipeline-only scope."
+      },
+      {
+        "id": "R1-F4",
+        "severity": "minor",
+        "target": "§8.1 B4s bullet; §8.3a rows; U8-5",
+        "finding": "Some classification tags disagree with what they cite. The B4s bullet tagged MODEL_ASSUMPTION mixes B4S-14 NUMERICAL_OBSERVATION content. The §8.3a rows are tagged NUMERICAL_OBSERVATION but cite only U8-5, which is MODEL_ASSUMPTION.",
+        "evidence": "CLAIMS_REGISTER.md:458-459; §8.6 row U8-5.",
+        "confidence": "medium",
+        "requested_action": "Split the B4s bullet into two units and align the tags of the §8.3a rows with what they cite."
+      },
+      {
+        "id": "R1-F5",
+        "severity": "minor",
+        "target": "docs/lab/D2_R9_REPORT.md Checks",
+        "finding": "The report records make verify as a revision-0 run and refers to the result JSON, which lists a revision-1 run. replay-check was not re-run in revision 1. The report also asserts that the reviewer re-ran replay-check, which cannot be verified.",
+        "evidence": "D2_R9_REPORT.md Checks bullets compared with the AUTHOR_RESULT commands_run.",
+        "confidence": "high",
+        "requested_action": "Record each check's summary line for the head revision, and remove or source the statement about the reviewer's run. Replay-check does pass now (reviewer run)."
+      },
+      {
+        "id": "R1-F6",
+        "severity": "suggestion",
+        "target": "section8_margins.py",
+        "finding": "Margins use register-rounded values rather than the full-precision CSV values. No label changes as a result.",
+        "evidence": "I12: Δ is 4.0e-9 in the register and 4.020e-09 in the CSV, which gives m = 5.98e-9 against 5e-9.",
+        "confidence": "high",
+        "requested_action": "Note the rounding in §8.3a."
+      }
+    ],
+    "reproduced": [
+      {
+        "cmd": "shasum -a 256 data/lab/d2_report/section8/PREREG.md",
+        "matched": true,
+        "notes": "Matches PREREG.sha256.txt and the value map."
+      },
+      {
+        "cmd": "python3 -I sim/lab/d2_report/section8_margins.py --check",
+        "matched": true,
+        "notes": "REPRODUCED for both CSVs."
+      },
+      {
+        "cmd": "python3 -I sim/lab/d2_report/check_section8.py",
+        "matched": true,
+        "notes": "72 units, 0 failures, PASS."
+      },
+      {
+        "cmd": "python3 -I sim/lab/d2_report/run_negative_controls_section8.py",
+        "matched": true,
+        "notes": "All 20 corruptions exit 1."
+      },
+      {
+        "cmd": "reviewer corruptions via data/lab/scratch/rv/corrupt.py, then check_section8.py --report <copy> --no-chain",
+        "matched": false,
+        "notes": "All five corrupted copies pass the checker (R1-F2). A cutoff-alteration control fails correctly."
+      },
+      {
+        "cmd": "patch -R of the report hunk on a scratch copy, then shasum",
+        "matched": true,
+        "notes": "Equals pre_task_report_sha256."
+      },
+      {
+        "cmd": "make stage0-verify",
+        "matched": true,
+        "notes": "stage0-verify: VERIFIED OK, both optimization levels; negative control PASS at both."
+      },
+      {
+        "cmd": "make verify",
+        "matched": true,
+        "notes": "SUMMARY: 30 passed, 0 failed."
+      },
+      {
+        "cmd": "make replay-check",
+        "matched": true,
+        "notes": "REPLAY REGRESSION CHECKS: 81 passed, 1 failed (the required self-test); --self-test-fail exited 1 as required; exit 0. The build binaries were removed afterwards."
+      }
+    ],
+    "claim_dispositions": [
+      {
+        "statement": "Labels of record 4/9/16 under the frozen rule.",
+        "disposition": "supported",
+        "notes": "Reproduced exactly."
+      },
+      {
+        "statement": "Within stated budget without qualification: I11, I15, I24, I27, I28.",
+        "disposition": "supported",
+        "notes": "Figures checked against the register lines."
+      },
+      {
+        "statement": "Under PH-A, I16–I19 become NO-BUDGET-STATED.",
+        "disposition": "supported_with_caveats",
+        "notes": "The arithmetic is right, but committed G and L figures exist for these items (R1-F1)."
+      },
+      {
+        "statement": "PH-B readings for I12–I14.",
+        "disposition": "supported",
+        "notes": "Verified from the dual_tolerance.csv files and PREREG_STEP3:82."
+      },
+      {
+        "statement": "PH-C for I29.",
+        "disposition": "supported",
+        "notes": "AUDIT.md:695 and :700 and convergence.csv checked."
+      },
+      {
+        "statement": "Documentation gaps list (no primary figure in committed artifacts).",
+        "disposition": "unsupported",
+        "notes": "True only of the frozen assignment. I10, I21 and I22 have committed ladder figures (R1-F1)."
+      },
+      {
+        "statement": "Checker passes and all 20 corruptions fail.",
+        "disposition": "supported_with_caveats",
+        "notes": "Reproduced, but there are blind spots (R1-F2)."
+      },
+      {
+        "statement": "Repository checks pass.",
+        "disposition": "supported",
+        "notes": "All three re-run by the reviewer and passing."
+      }
+    ],
+    "independence_note": "I re-ran all three repository checks and the author's three scripts. I verified the hashes and rebuilt the pre-task report by reverse-applying the patch. I read every cited register line and source line, and recomputed the post-hoc figures from the committed CSVs. I independently found unassigned G and L figures in the stage2, stage2b and b4s CSVs. I wrote and ran six of my own corruption controls on scratch copies. All reviewer files are under data/lab/scratch/, and the build binaries were removed. This is a same-provider (Claude) review."
+  },
+  "note": "Recorded verbatim by the lab runner from its local invocation log, under owner decision OD-003 (option A). This record is provenance only. It does not change the status of any claim; claims-register updates require a reviewed lab PR.",
+  "revision_note": "This review is of an earlier revision whose patch is not the integrated one; the integrated revision has its own record."
+}

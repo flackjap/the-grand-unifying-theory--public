@@ -1,0 +1,386 @@
+{
+ "_doc": "D2 r7 value map for check_section3_b4k.py. 'pre_task_report_sha256' is the SHA-256 of publication/2026-12/TECHNICAL_REPORT.md before task D2 r7. 'line_edits' lists every changed pre-existing line (pre-task line number, old text, new text); the B4k block is the only other change. 'data_values' trace the step-3b/3c bracket values to committed CSV cells; 'data_counts' reproduce the 15/16 coverage counts of audit row U3K-A2. Numbers not in 'data_values' must be literals of the claim text of a register entry named in the same line (rule N).",
+ "pre_task_report_sha256": "5b0c7848b0ebb9fddbd403c167030b714f2b5757aa5178c311dc7081e806fa77",
+ "line_edits": [
+  {
+   "pre_task_line": 4,
+   "old": "> **Section 3 drafted (lab task D2 r2, 2026-12-07) and UNREVIEWED.** The other sections are still the outline below.",
+   "new": "> **Section 3 drafted (lab task D2 r2, 2026-12-07) and UNREVIEWED.** The other sections are still the outline below. **Section 3, B4k part (Theorem T, certified finite-matrix index verdicts under both minK rules, exact eigenvalue brackets, conditional continuum count), drafted (lab task D2 r7, 2026-12-13) and UNREVIEWED.** D2 r7 also qualifies the B4S-03 magnitude lines of §3.6 and §3.12 by B4K-33, and replaces the unattributed (0.90,0.1,60) rule (a) FAIL lines of §7.4 and §7.12 by the attribution of B4K-29 and B4K-32, with the FAIL still counted (B4K-10); see `docs/lab/D2_R7_REPORT.md`."
+  },
+  {
+   "pre_task_line": 114,
+   "old": "- **[NUMERICAL_OBSERVATION]** Over the 48 verdict settings the largest computed Re λ is 1.320615e-7, at $\\omega=0.30$, $l=0$, $(h,r_{\\max})=(0.1,60)$, against the pre-registered GROWING threshold Re λ ≥ 1e-3. [reg: B4S-03; NUMERICAL_OBSERVATION; REVIEWED-CROSS-PROVIDER]",
+   "new": "- **[NUMERICAL_OBSERVATION]** Over the 48 verdict settings the largest computed Re λ is 1.320615e-7, at $\\omega=0.30$, $l=0$, $(h,r_{\\max})=(0.1,60)$, against the pre-registered GROWING threshold Re λ ≥ 1e-3. Magnitude caveat (D2 r7, step 3c): that archived value is a `dgeev` value on the bit-identical matrix and lies a factor 2.43–2.48 above the unique positive real eigenvalue certified there, so it is not the size of that eigenvalue; the B4S-03 verdict is not affected and is not re-adjudicated (§3.16). [reg: B4S-03; NUMERICAL_OBSERVATION; REVIEWED-CROSS-PROVIDER] [reg: B4K-33; NUMERICAL_OBSERVATION; REVIEWED-SAME-PROVIDER]"
+  },
+  {
+   "pre_task_line": 199,
+   "old": "| U-A4 | **[NUMERICAL_OBSERVATION]** 12 binding INCONCLUSIVE verdicts, 12 tolerance-only NO RESOLVED readings, maximum Re λ 1.320615e-7. [reg: B4S-01; NUMERICAL_OBSERVATION; REVIEWED-CROSS-PROVIDER] [reg: B4S-02; NUMERICAL_OBSERVATION; REVIEWED-CROSS-PROVIDER] [reg: B4S-03; NUMERICAL_OBSERVATION; REVIEWED-CROSS-PROVIDER] | Flags and verdicts recomputed from the four `max_re_*` columns (`data/lab/b4s/verdicts.csv`); maxima cross-checked in `spectrum_summary.csv`, `spectrum_supplementary_h005.csv`, `top_eigenvalues.csv` | consistent; counterexample search in `top_eigenvalues.csv` finds no Re λ above 1.320615e-7. Scope overstatement in the source report (already registered as B4S-04): its \"four orders of magnitude\" exceeds the actual margins 7.57e3 and 2.76e3. | not yet eligible for the article |",
+   "new": "| U-A4 | **[NUMERICAL_OBSERVATION]** 12 binding INCONCLUSIVE verdicts, 12 tolerance-only NO RESOLVED readings, maximum Re λ 1.320615e-7. [reg: B4S-01; NUMERICAL_OBSERVATION; REVIEWED-CROSS-PROVIDER] [reg: B4S-02; NUMERICAL_OBSERVATION; REVIEWED-CROSS-PROVIDER] [reg: B4S-03; NUMERICAL_OBSERVATION; REVIEWED-CROSS-PROVIDER] | Flags and verdicts recomputed from the four `max_re_*` columns (`data/lab/b4s/verdicts.csv`); maxima cross-checked in `spectrum_summary.csv`, `spectrum_supplementary_h005.csv`, `top_eigenvalues.csv` | consistent; counterexample search in `top_eigenvalues.csv` finds no Re λ above 1.320615e-7. Scope overstatement in the source report (already registered as B4S-04): its \"four orders of magnitude\" exceeds the actual margins 7.57e3 and 2.76e3. D2 r7 update: the maximum 1.320615e-7 is a `dgeev` value on the bit-identical matrix and lies a factor 2.43–2.48 above the unique positive real eigenvalue certified there, so it is not the size of that eigenvalue; no B4s verdict changes (§3.16) [reg: B4K-33; NUMERICAL_OBSERVATION; REVIEWED-SAME-PROVIDER]. | not yet eligible for the article |"
+  },
+  {
+   "pre_task_line": 492,
+   "old": "- **[NUMERICAL_OBSERVATION]** Negative result: step 3b adds one rule (a) FAIL at (0.90,0.1,60), where `dgeev` returns a conjugate pair; across steps 3a and 3b the rule (a) tally on the 8 $h=0.1$ settings is 5 FAIL, 3 PASS; the (0.90,0.1,60) FAIL has no bracket and is unattributed. [reg: B4K-10; NUMERICAL_OBSERVATION; REVIEWED-CROSS-PROVIDER] [reg: B4K-19; OPEN_QUESTION; UNREVIEWED]",
+   "new": "- **[NUMERICAL_OBSERVATION]** Negative result: step 3b adds one rule (a) FAIL at (0.90,0.1,60), where `dgeev` returns a conjugate pair; across steps 3a and 3b the rule (a) tally on the 8 $h=0.1$ settings is 5 FAIL, 3 PASS. D2 r7 update: the step-3c exact bracket certifies a unique positive real eigenvalue of the exact companion matrix of that exported pair, so this FAIL is attributable to a `dgeev` split-type error on that matrix, not to the exact pair; the FAIL stays counted as a FAIL and the tally is unchanged (§3.16). The attribution carries the same-provider review status of B4K-32 only. [reg: B4K-10; NUMERICAL_OBSERVATION; REVIEWED-CROSS-PROVIDER] [reg: B4K-29; NUMERICAL_OBSERVATION; REVIEWED-SAME-PROVIDER] [reg: B4K-32; DERIVATION; REVIEWED-SAME-PROVIDER] [reg: B4K-19; OPEN_QUESTION; UNREVIEWED]"
+  },
+  {
+   "pre_task_line": 597,
+   "old": "| U7-37 | **[NUMERICAL_OBSERVATION]** Floating-pair rule (a) FAIL at (0.90,0.1,60) [reg: B4K-10; NUMERICAL_OBSERVATION; REVIEWED-CROSS-PROVIDER] | `publication/2026-12/CLAIMS_REGISTER.md` rows B4K-10, B4K-19 | POSSIBLE-ARTEFACT. Dependence: the `dgeev` split type of the zero cluster, untested by an exact bracket at this setting; open question [reg: B4K-19; OPEN_QUESTION; UNREVIEWED] | not yet eligible for the article |",
+   "new": "| U7-37 | **[NUMERICAL_OBSERVATION]** Floating-pair rule (a) FAIL at (0.90,0.1,60) [reg: B4K-10; NUMERICAL_OBSERVATION; REVIEWED-CROSS-PROVIDER] [reg: B4K-29; NUMERICAL_OBSERVATION; REVIEWED-SAME-PROVIDER] [reg: B4K-32; DERIVATION; REVIEWED-SAME-PROVIDER] | `publication/2026-12/CLAIMS_REGISTER.md` rows B4K-10, B4K-19, B4K-29, B4K-32 | NEEDS-QUALIFICATION (D2 r7; the D2 r5 verdict POSSIBLE-ARTEFACT rested on the then missing exact bracket). Fixed: §7.4 says \"this FAIL is attributable to a `dgeev` split-type error on that matrix, not to the exact pair\"; the step-3c exact bracket certifies a unique positive real eigenvalue of the exact companion matrix there and `dgeev` reports none, so the dependence on `dgeev` is certified, not open; the FAIL stays counted (5 FAIL, 3 PASS on the 8 $h=0.1$ settings), and the open question keeps its status [reg: B4K-19; OPEN_QUESTION; UNREVIEWED] | not yet eligible for the article |"
+  }
+ ],
+ "edited_line_requirements": [
+  {
+   "contains": [
+    "B4k part",
+    "UNREVIEWED",
+    "B4K-33",
+    "B4K-29",
+    "B4K-32",
+    "still counted"
+   ]
+  },
+  {
+   "contains": [
+    "[reg: B4K-33; NUMERICAL_OBSERVATION; REVIEWED-SAME-PROVIDER]",
+    "2.43–2.48",
+    "not re-adjudicated",
+    "1.320615e-7"
+   ]
+  },
+  {
+   "contains": [
+    "[reg: B4K-33; NUMERICAL_OBSERVATION; REVIEWED-SAME-PROVIDER]",
+    "2.43–2.48",
+    "no B4s verdict changes"
+   ]
+  },
+  {
+   "contains": [
+    "[reg: B4K-29;",
+    "[reg: B4K-32;",
+    "[reg: B4K-10;",
+    "stays counted",
+    "5 FAIL, 3 PASS",
+    "attributable"
+   ],
+   "absent": [
+    "unattributed",
+    "has no bracket"
+   ]
+  },
+  {
+   "contains": [
+    "[reg: B4K-29;",
+    "[reg: B4K-32;",
+    "[reg: B4K-10;",
+    "stays counted",
+    "5 FAIL, 3 PASS",
+    "NEEDS-QUALIFICATION",
+    "Fixed: §7.4 says \"this FAIL is attributable to a `dgeev` split-type error on that matrix, not to the exact pair\""
+   ],
+   "absent": [
+    "unattributed",
+    "untested by an exact bracket"
+   ]
+  }
+ ],
+ "data_values": [
+  {
+   "file": "data/lab/b4k/step3c/bracket.csv",
+   "key_col": "setting",
+   "key": "A",
+   "col": "lam_lo",
+   "value": "3.536115e-08"
+  },
+  {
+   "file": "data/lab/b4k/step3c/bracket.csv",
+   "key_col": "setting",
+   "key": "A",
+   "col": "lam_hi",
+   "value": "3.608875e-08"
+  },
+  {
+   "file": "data/lab/b4k/step3c/bracket.csv",
+   "key_col": "setting",
+   "key": "A",
+   "col": "dgeev_mag",
+   "value": "4.646556e-08"
+  },
+  {
+   "file": "data/lab/b4k/step3c/bracket.csv",
+   "key_col": "setting",
+   "key": "A",
+   "col": "N",
+   "value": "599"
+  },
+  {
+   "file": "data/lab/b4k/step3c/bracket.csv",
+   "key_col": "setting",
+   "key": "B",
+   "col": "lam_lo",
+   "value": "5.323091e-08"
+  },
+  {
+   "file": "data/lab/b4k/step3c/bracket.csv",
+   "key_col": "setting",
+   "key": "B",
+   "col": "lam_hi",
+   "value": "5.432230e-08"
+  },
+  {
+   "file": "data/lab/b4k/step3c/bracket.csv",
+   "key_col": "setting",
+   "key": "B",
+   "col": "dgeev_mag",
+   "value": "1.320616e-07"
+  },
+  {
+   "file": "data/lab/b4k/step3c/bracket.csv",
+   "key_col": "setting",
+   "key": "B",
+   "col": "N",
+   "value": "599"
+  },
+  {
+   "file": "data/lab/b4k/step3b/bracket.csv",
+   "key_col": "setting",
+   "key": "B",
+   "col": "dgeev_mag",
+   "value": "1.223930e-07"
+  }
+ ],
+ "data_counts": [
+  {
+   "files": [
+    "data/lab/b4k/audit/dual_tolerance.csv",
+    "data/lab/b4k/step3b/dual_tolerance.csv"
+   ],
+   "col": "verdict",
+   "equals": "INDEX-ZERO-PROVEN",
+   "count": 15,
+   "rows": 15
+  },
+  {
+   "files": [
+    "data/lab/b4k/audit/dual_tolerance.csv",
+    "data/lab/b4k/step3b/dual_tolerance.csv"
+   ],
+   "col": "holds_step1_rule",
+   "equals": "yes",
+   "count": 4,
+   "rows": 15
+  },
+  {
+   "files": [
+    "data/lab/b4k/audit/dual_tolerance.csv",
+    "data/lab/b4k/step3b/dual_tolerance.csv"
+   ],
+   "col": "holds_prospective_rule",
+   "equals": "yes",
+   "count": 15,
+   "rows": 15
+  }
+ ],
+ "forbidden": [
+  "\\bnovel\\b",
+  "\\bnew theorem\\b",
+  "\\bproves stability\\b",
+  "nonlinear stability (?:is |was |has been )?proven",
+  "\\bcontinuum proven\\b",
+  "\\b(?:is|are) (?:orbitally |nonlinearly |linearly )?stable\\b",
+  "prospective (?:minK )?(?:rule|reading) (?:is|was|has been) adopted",
+  "\\bwe adopt\\b",
+  "\\bcross-provider[- ]reviewed\\b",
+  "\\bpeer[- ]reviewed\\b",
+  "\\bproves? (?:the )?(?:Dynamic-Space|foundational)"
+ ],
+ "forbidden_unless_negated": [
+  "\\bgravit",
+  "\\bproves? (?:\\w+ ){0,2}stability\\b",
+  "\\bcontinuum (?:\\w+ ){0,1}(?:is |was |has been )?proven\\b",
+  "\\bstability (?:is |was |has been )?(?:proven|established)\\b",
+  "\\bbounded(?:ness)? (?:is |was )?(?:proven|established)\\b"
+ ],
+ "required_tag_ids": [
+  "B4K-01",
+  "B4K-02",
+  "B4K-03",
+  "B4K-04",
+  "B4K-05",
+  "B4K-06",
+  "B4K-07",
+  "B4K-08",
+  "B4K-09",
+  "B4K-10",
+  "B4K-11",
+  "B4K-12",
+  "B4K-13",
+  "B4K-14",
+  "B4K-15",
+  "B4K-16",
+  "B4K-17",
+  "B4K-18",
+  "B4K-19",
+  "B4K-20",
+  "B4K-21",
+  "B4K-22",
+  "B4K-23",
+  "B4K-24",
+  "B4K-25",
+  "B4K-26",
+  "B4K-27",
+  "B4K-28",
+  "B4K-29",
+  "B4K-30",
+  "B4K-31",
+  "B4K-32",
+  "B4K-33",
+  "B4K-34",
+  "B4K-35",
+  "B4K-36",
+  "B4K-37",
+  "B4K-38",
+  "B4K-39",
+  "B4K-40",
+  "B4K-41",
+  "B4K-42",
+  "B4K-43",
+  "B4K-44",
+  "B4S-03"
+ ],
+ "unit_requirements": [
+  {
+   "tag": "B4K-01",
+   "first_only": true,
+   "contains": [
+    "K=K^{\\top}",
+    "G=-G^{\\top}",
+    "\\ker K=\\mathrm{span}\\,\\Phi",
+    "S=\\langle\\Phi,\\Phi+GX_1\\rangle\\ne0",
+    "k_r+2k_c+2k_i^-=n(K)-[S<0]",
+    "finite real matrices"
+   ]
+  },
+  {
+   "tag": "B4K-22",
+   "first_only": true,
+   "contains": [
+    "not new as a theorem",
+    "Bronski, Johnson & Kapitula",
+    "arXiv:1207.3764v1",
+    "finite-dimensional"
+   ]
+  },
+  {
+   "tag": "B4K-02",
+   "contains": [
+    "240/240"
+   ]
+  },
+  {
+   "tag": "B4K-15",
+   "first_only": true,
+   "contains": [
+    "linearly in time",
+    "not boundedness",
+    "not nonlinear stability"
+   ]
+  },
+  {
+   "tag": "B4K-18",
+   "first_only": true,
+   "contains": [
+    "15 INDEX-ZERO-PROVEN",
+    "1 UNCERTIFIED",
+    "4 of the 15",
+    "15 of 15",
+    "Neither reading is chosen",
+    "OD-005",
+    "not adopted",
+    "finite-matrix count for the prepared target pairs only"
+   ]
+  },
+  {
+   "tag": "B4K-25",
+   "first_only": true,
+   "contains": [
+    "CONTINUUM-COUNT-CONDITIONAL",
+    "(A1)–(A3)",
+    "(A4)",
+    "conditional, not proven",
+    "l\\ge1",
+    "nonlinear, orbital or asymptotic stability"
+   ]
+  },
+  {
+   "tag": "B4K-26",
+   "first_only": true,
+   "contains": [
+    "(A1)",
+    "(A2)",
+    "(A3)",
+    "(A4",
+    "ASSUMED"
+   ]
+  },
+  {
+   "tag": "B4K-37",
+   "contains": [
+    "reduction of (A4), not a proof",
+    "not proven"
+   ]
+  },
+  {
+   "tag": "B4K-38",
+   "contains": [
+    "reduction of (A2), not a proof",
+    "not proven"
+   ]
+  },
+  {
+   "tag": "B4K-39",
+   "first_only": true,
+   "contains": [
+    "no direction"
+   ]
+  },
+  {
+   "tag": "B4K-32",
+   "first_only": true,
+   "contains": [
+    "stays counted as a FAIL",
+    "5 FAIL, 3 PASS",
+    "not registered"
+   ]
+  },
+  {
+   "tag": "B4K-10",
+   "first_only": true,
+   "contains": [
+    "5 FAIL, 3 PASS",
+    "stays counted"
+   ]
+  },
+  {
+   "tag": "B4K-33",
+   "first_only": true,
+   "contains": [
+    "2.43–2.48",
+    "not re-adjudicated"
+   ]
+  }
+ ],
+ "section_headings": [
+  "Theorem T",
+  "Synthetic control",
+  "Certified verdicts",
+  "Floating-pair rule (a)",
+  "continuum",
+  "Limits",
+  "Open questions",
+  "Model-assumptions register",
+  "N3 scope sentence",
+  "Unregistered statements",
+  "Strongest-claims audit"
+ ]
+}

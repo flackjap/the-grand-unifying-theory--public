@@ -1,0 +1,100 @@
+{
+ "R1": {
+  "argv": [
+   "sh",
+   "sim/lab/c1_virial/run_all.sh"
+  ],
+  "env_overrides": {},
+  "exit": 0,
+  "opfail": "",
+  "prereg_sha256_at_start": "4b2656976449298e061ac7c5ddde11bb264cc832ceff942c1fa3120d4ce45770",
+  "timeout": false,
+  "used_before_s": 493.5,
+  "utc_end": "2026-12-13T10:14:58Z",
+  "utc_start": "2026-12-13T10:14:55Z",
+  "wall_s": 2.9
+ },
+ "R2": {
+  "argv": [
+   "sh",
+   "sim/lab/b2_run_all.sh"
+  ],
+  "env_overrides": {},
+  "exit": 0,
+  "opfail": "",
+  "prereg_sha256_at_start": "4b2656976449298e061ac7c5ddde11bb264cc832ceff942c1fa3120d4ce45770",
+  "timeout": false,
+  "used_before_s": 534.7,
+  "utc_end": "2026-12-13T10:16:40Z",
+  "utc_start": "2026-12-13T10:15:36Z",
+  "wall_s": 63.5
+ },
+ "R3": {
+  "argv": [
+   "sh",
+   "-c",
+   "c++ -std=c++17 -O3 sim/e7_radial.cpp -o $LAB_SCRATCH/d2r8_rev1/wc_R3/original && $LAB_SCRATCH/d2r8_rev1/wc_R3/original > $LAB_SCRATCH/d2r8_rev1/wc_R3/original.txt"
+  ],
+  "env_overrides": {},
+  "exit": 0,
+  "opfail": "",
+  "prereg_sha256_at_start": "4b2656976449298e061ac7c5ddde11bb264cc832ceff942c1fa3120d4ce45770",
+  "timeout": false,
+  "used_before_s": 492.4,
+  "utc_end": "2026-12-13T10:14:55Z",
+  "utc_start": "2026-12-13T10:14:54Z",
+  "wall_s": 1.1
+ },
+ "R4": {
+  "argv": [
+   "sh",
+   "sim/lab/b4k/run_step1.sh"
+  ],
+  "env_overrides": {
+   "B4K_BUILD": "$LAB_SCRATCH/d2r8_rev1/wc_R4/build",
+   "B4K_OUT": "$LAB_SCRATCH/d2r8_rev1/wc_R4/out"
+  },
+  "exit": 0,
+  "opfail": "",
+  "prereg_sha256_at_start": "4b2656976449298e061ac7c5ddde11bb264cc832ceff942c1fa3120d4ce45770",
+  "timeout": false,
+  "used_before_s": 496.4,
+  "utc_end": "2026-12-13T10:15:36Z",
+  "utc_start": "2026-12-13T10:14:58Z",
+  "wall_s": 38.3
+ },
+ "R5": {
+  "argv": [
+   "sh",
+   "sim/lab/b4k/run_step2.sh"
+  ],
+  "env_overrides": {
+   "B4K2_OUT": "$LAB_SCRATCH/d2r8_rev1/wc_R5/out",
+   "B4K2_SCRATCH": "$LAB_SCRATCH/d2r8_rev1/wc_R5/scr"
+  },
+  "exit": 0,
+  "opfail": "",
+  "prereg_sha256_at_start": "4b2656976449298e061ac7c5ddde11bb264cc832ceff942c1fa3120d4ce45770",
+  "timeout": false,
+  "used_before_s": 598.2,
+  "utc_end": "2026-12-13T10:23:27Z",
+  "utc_start": "2026-12-13T10:16:42Z",
+  "wall_s": 404.7
+ },
+ "R6": {
+  "argv": [
+   "sh",
+   "-c",
+   "g++ -O3 -std=c++17 -Wall -o $LAB_SCRATCH/d2r8_rev1/wc_R6/e7bc2 sim/lab/b6d/stage2b/e7_two_body_b6d_bc2.cpp && $LAB_SCRATCH/d2r8_rev1/wc_R6/e7bc2 one G_h32 64 80 0.32 two 37 1000000 1e-11 5000,1000000 bc=two > $LAB_SCRATCH/d2r8_rev1/wc_R6/raw.txt"
+  ],
+  "env_overrides": {},
+  "exit": 0,
+  "opfail": "",
+  "prereg_sha256_at_start": "4b2656976449298e061ac7c5ddde11bb264cc832ceff942c1fa3120d4ce45770",
+  "timeout": false,
+  "used_before_s": 489.0,
+  "utc_end": "2026-12-13T10:14:54Z",
+  "utc_start": "2026-12-13T10:14:50Z",
+  "wall_s": 3.4
+ }
+}

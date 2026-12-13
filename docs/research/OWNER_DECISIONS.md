@@ -2,7 +2,7 @@
 
 Maintained by the research lab. Decisions are resolved only by the owner through the lab's authorization mechanism (`labctl decide`, or a policy change approved with `labctl approve-policy`). A pending decision blocks only the work listed under it.
 
-## Open (4)
+## Open (5)
 
 ### OD-005: For publication wording, may the B4k INDEX-ZERO-PROVEN verdicts that depend on the prospectively fixed minK tolerance (half a printed unit plus 1e-8) be reported as proven, provided the step-1 rule (1e-8) result is shown beside them?
 
@@ -43,6 +43,16 @@ Maintained by the research lab. Decisions are resolved only by the owner through
 - **Can continue meanwhile:** Claude-authored research with fresh-session review (for example B4k step 3c); D2/D3 drafting with claim-ID placeholders; Claims-register mapping of committed review records
 - **Needs a policy change:** no
 - Opened 2026-12-12
+
+### OD-009: Codex and Antigravity are capped and the 12-21 cutoff is eight days away. May technical-report sections that are accepted only by a fresh-session Claude review enter the 12-28 independent-review package, marked clearly as same-provider reviewed? Or must each one get a cross-provider read before the cutoff?
+
+- **Significance:** Most remaining report sections (3 B4k block, 4 corrections, 8–11) will be written while cross-provider capacity is zero. Without a rule, either the package is incomplete or same-provider sections are presented ambiguously.
+- **Options:** A: allow same-provider-reviewed sections into the 12-28 package, labelled as such; the 12-28 independent review serves as their cross-provider read; B: require a cross-provider read of every section before 12-21, and drop any section that does not get one; C: require cross-provider reads only for sections that carry headline claims (Sections 3, 4 and 7); allow the rest with same-provider labels
+- **Recommended:** C (Headline claims already need cross-provider status under the register rule. Sections 8–11 (methods, provenance, reproducibility, open problems) mostly restate registered material, and a mislabel there costs less. Option C puts scarce cross-provider capacity where the risk of overstatement is highest.)
+- **Blocks:** Whether same-provider-only report sections may appear in the 12-28 review package
+- **Can continue meanwhile:** D1 r6 register mapping; Drafting of the remaining technical-report sections with fresh-session review; Literature-only closures
+- **Needs a policy change:** no
+- Opened 2026-12-13
 
 ## Resolved (4)
 

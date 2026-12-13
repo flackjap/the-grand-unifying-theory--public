@@ -1,0 +1,7 @@
+control: retired unreg row U4-8 cited again
+mutation: '[reg: B6D-16; NUMERICAL_OBSERVATION; UNREVIEWED] [reg: B6D-31; NUMERICAL_OBSERVATION; UNREVIEWED]\n' -> '[reg: B6D-16; NUMERICAL_OBSERVATION; UNREVIEWED] [reg: B6D-31; NUMERICAL_OBSERVATION; UNREVIEWED] [unreg: U4-8]\n'
+exit: 1
+expected rules: ['F5']
+FAIL INNER-U1: force: block line 75: unreg U4-8 has no U4 table row
+FAIL F5: force line 75: retired unreg row U4-8 cited
+RESULT: FAIL (2 failures; rules F5,INNER-U1)

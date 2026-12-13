@@ -1,0 +1,7 @@
+control: number 1.9194 altered by one printed digit to 1.9195
+mutation: 'two-centre $x^\\infty-1$ = 1.9194 pp' -> 'two-centre $x^\\infty-1$ = 1.9195 pp'
+exit: 1
+expected rules: ['NT6']
+FAIL NT6: force line 87: number 1.9195 is neither a literal of a register entry named in the unit (B6D-30) nor a checked data-file capture
+FAIL INNER-N1: force: block line 87: number 1.9195 not held by the value map
+RESULT: FAIL (2 failures; rules INNER-N1,NT6)

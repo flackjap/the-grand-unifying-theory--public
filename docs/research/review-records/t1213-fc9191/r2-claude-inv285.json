@@ -1,0 +1,156 @@
+{
+  "schema": "gutlab-review-record/1",
+  "task_id": "t1213-fc9191",
+  "task_title": "D2 r9 (size-bounded, single section): technical-report Section 8 'Numerical methods, controls, error budgets', backed by a pre-registered margin-versus-stated-error-budget audit of the draft-cited thr",
+  "track": "D",
+  "task_author_provider": "claude",
+  "reviewer_provider": "claude",
+  "reviewer_model": "claude-opus-5-5",
+  "reviewer_session": "d0cecc6c-23cd-4a70-b584-a3cd19948e4e",
+  "invocation_id": 285,
+  "reviewed_at": "2026-12-13T13:06:43+01:00",
+  "independence": "same-provider",
+  "revision": 2,
+  "reviewed_patch_sha256": "8cf7ed69ae6ab936cf1b2abaa7bf60175dd9b30eedf8a3fc39ab4b8bae6ad68b",
+  "integrated_revision": true,
+  "commit_sha": "ee82989355b1b238aaf1aef29799d182e18141fa",
+  "pr": "https://github.com/flackjap/the-grand-unifying-theory/pull/87",
+  "verdict": "accept",
+  "review": {
+    "verdict": "accept",
+    "summary": "Revision 2 of D2 r9 (Section 8) reproduces and is within scope. I recommend accept, with four minor findings and two suggestions, none critical or major.\n\n**What I confirmed by re-running:**\n- The PREREG.md SHA-256 matches its recorded hash, 108fb176…193a.\n- `section8_margins.py --check` reproduces both table.csv and posthoc.csv.\n- `check_section8.py` passes, with 88 units and 0 failures.\n- All 29 of the author's negative controls fail as they should, and my control log is byte-identical to the committed one.\n- `make verify`, `make stage0-verify` and `make replay-check` all pass. I ran them in a scratch copy, and the author had not run `make replay-check`.\n\n**What I checked by hand:** I re-derived every PH-D and PH-A+D figure from the raw committed CSVs:\n- stage2/verdict.csv\n- stage2b/verdict.csv and control.csv\n- stage2c/rescore.csv\n- b4s/spectrum_summary.csv\n- b1/summary.csv\n\nEvery figure matches. Each anchor cell is the actual argmax or value cell. An anchor control I added fails as it should: moving the I16 anchor to G_ref makes the script exit 1.\n\n**Governance:** The patch touches only the 14 files in scope_paths. In TECHNICAL_REPORT.md it adds the header line and the Section 8 block and removes nothing. No frozen file, threshold or registered verdict is modified. The labels of record are those the frozen rule gives. The false revision-1 statement is withdrawn, and NO-BUDGET-STATED is now scoped to the frozen assignment.\n\n**Remaining issues:**\n- **Undisclosed box-size rung for I16 (minor).** The set of 12 binding cells over which the B6D-04 maxima are taken includes a committed box-size rung at R0=36 (G_ref against G_r80). It moves X1, X2 and X3 by 0.58, 0.69 and 0.94 pp, far more than any of the margins.\n  - Under the frozen rule's wording ('a set that contains it'), this rung would turn the I16 label of record, and the PH-A+D results for I16 and I17, from EXCEEDS into WITHIN.\n  - The rung moves values away from the cutoff, and the author's own practice uses box rungs only at the cell's own grid spacing h. So this is a contestable applicability call, not an error. It should still be disclosed, as was done for I20.\n- **Checker coverage (minor).** The section checker does not compare the numbers in the §8.4 prose, or the post-hoc note column, against the CSVs. It also misses some semantic corruptions, including one in a failure-criterion class ('unreliable and should be withdrawn').\n\nThe current text is accurate.",
+    "findings": [
+      {
+        "id": "RV2-F1",
+        "severity": "minor",
+        "target": "publication/2026-12/TECHNICAL_REPORT.md §8.3/§8.3a/§8.4 (I16–I18); docs/lab/D2_R9_REPORT.md 'I16–I19 under PH-A+D'; data/lab/d2_report/section8/POSTHOC.md PH-D construction",
+        "finding": "The I16 label of record and the PH-A+D results for I16 and I17 depend on an omitted box-size rung, and this is not disclosed.\n\n- **The omitted rung.** The B6D-04 maxima are taken over 12 binding cells, which include G_r80 (L_rho=80). That set contains a committed L_rho rung (G_ref against G_r80) for the same quantity at the same R0=36 under the origin-centred condition. It is much larger than every margin: 0.579 pp for X1, 0.694 pp for X2 and 0.944 pp for X3.\n- **Effect under the frozen rule.** Item 2 admits a figure 'on a set that contains it'. Read that way, B for I16 becomes 0.579, which exceeds m=0.0654, so the label of record would read WITHIN. Under PH-A+D, I16 and I17 would also become WITHIN.\n- **Why it is not an error.** PH-D takes only the rungs of the value's own cell (G_h16 and G_h32 have no box-size neighbour). The frozen I23 and I24 assignment used box rungs at the cell's own h. The rung also moves the value away from the cutoff, since a larger box gives a smaller deviation. So this is a contestable applicability judgement.\n- **What is missing.** The direction caveat was given for I20 but not here. The task report says that under PH-A+D 'the X1 and X2 holds are' robust at the rungs of their own cells. That is literally true but leaves out the dominant box sensitivity of B6D-04 at R0=36.\n- **I23 is unaffected.** Its corresponding rung at R0=24 (two-centre, G_ref against G_r80, X3) is 0.0207 pp, below its margin of 0.0263.",
+        "evidence": "data/lab/b6d/stage2/verdict.csv, section `cell`, R0=36, column `converged`:\n\n| Grid | X1-1_pct | X2-1_pct | X3-1_pct |\n|---|---|---|---|\n| G_ref | 0.93018232 | 1.08661 | -1.8365386 |\n| G_r80 | 0.35132672 | 0.39252102 | -0.89284117 |\n\nThe B6D-04 register line (CLAIMS_REGISTER.md:511) lists 'all 12 binding cells (G_ref, G_h32, G_h16, G_r80 × R0 = 24, 30, 36)'. PREREG_STAGE2.md:26-31 marks G_r80 as binding. stage2b/verdict.csv Q1-cell X3 R0=24 gives G_ref 1.9015 and G_r80 1.8808.",
+        "confidence": "medium",
+        "requested_action": "Make no change to the labels of record. Add a disclosed caveat to §8.3 or §8.4 and to the task report:\n\n- EXCEEDS labels also reflect the frozen assignment, just as NO-BUDGET-STATED does.\n- For I16 to I18, the binding set contains a committed L_rho rung at R0=36 of 0.58, 0.69 and 0.94 pp. Read under 'a set that contains it', it would make I16 (and I17 under PH-A+D) WITHIN.\n- That rung moves the value away from the cutoff.\n\nAlso qualify the task-report phrase 'while the X1 and X2 holds are' accordingly."
+      },
+      {
+        "id": "RV2-F2",
+        "severity": "minor",
+        "target": "sim/lab/d2_report/check_section8.py; sim/lab/d2_report/run_negative_controls_section8.py",
+        "finding": "The checker misses several corruptions of the kind it exists to catch.\n\n- **Numbers are not checked.** It does not compare the numbers in the §8.4 prose bullets, or the Note column of §8.3a, against table.csv or posthoc.csv.\n- **Some semantic corruptions pass.** I wrote seven corruptions of my own, and all seven pass (exit 0). One, which replaces 'Within the stated budget, so not robust at that budget, and not refuted' with 'The verdict is unreliable and should be withdrawn', reports a WITHIN label as grounds for withdrawal. That is close to the task's failure criterion. V1 only matches refut*, falsif* and similar stems.\n- **The real text is fine.** I checked every number in the current §8.1 and §8.4 prose by hand against the CSVs and the register.",
+        "evidence": "My script data/lab/scratch/rv/ctl/mk.py runs `check_section8.py --report <copy> --no-chain` on each corrupted copy. Every one exits 0 with '88 units, 0 failures -> PASS':\n\n- C1: the I20 caveat that the rung moves away from the cutoff, deleted.\n- C2: 'Neither is refuted' replaced by 'Both verdicts are thereby shown to be fragile'.\n- C3: the r_max rung changed from 1.24e-4 to 1.24e-6.\n- C4: 'L are smaller than the h-rungs' inverted.\n- C5: the PH-D/I21 note kind changed from L to G.\n- C6: '(0.0044 and 0.0026 pp)' changed to '(0.044 and 0.026 pp)'.\n- C7: the withdrawal wording above.",
+        "confidence": "high",
+        "requested_action": "Make two changes:\n\n- Add a rule that binds the numbers quoted in §8.4 and the §8.3a notes to the CSVs.\n- Extend V1 to wording such as 'unreliable', 'withdrawn', 'should be retracted' or 'invalid' applied to a verdict, and add C3, C6 and C7 as negative controls.\n\nAlternatively, state these coverage limits explicitly in README_SECTION8.md."
+      },
+      {
+        "id": "RV2-F3",
+        "severity": "minor",
+        "target": "docs/lab/D2_R9_REPORT.md Checks; AUTHOR_RESULT commands_run",
+        "finding": "The author did not run `make replay-check` at the head revision, and the success criteria require all three repository checks. The author reported this honestly. I ran it at the head revision in a scratch copy, and it passes, so the gap is closed for this review. The runner should still record it at integration.",
+        "evidence": "In my scratch copy, `make replay-check` printed 'REPLAY REGRESSION CHECKS: 82 passed, 0 failed' and 'BOUNDARY SELF-TEST SUMMARY: 11/11 discriminating controls passed'. The --self-test-fail step exited with status 1 as required, and the overall exit was 0.",
+        "confidence": "high",
+        "requested_action": "Record the replay-check summary line at integration on the exact head commit."
+      },
+      {
+        "id": "RV2-F4",
+        "severity": "suggestion",
+        "target": "data/lab/d2_report/section8/POSTHOC.md (PH-D construction, B1 ladders)",
+        "finding": "POSTHOC.md gives the B1 radius ladder as {40, 80}. In fact b1/summary.csv also has a radius-160 run ('large') and a CFL rung ('half_step'). The '160' neighbour of baseline was not used. Its q0 equals baseline exactly, so no figure or label changes.",
+        "evidence": "In data/lab/b1/summary.csv, the q0 column for the baseline, small, large and half_step rows is 69.5860856726 in every row.",
+        "confidence": "high",
+        "requested_action": "Correct the ladder description to {40, 80, 160}. You may also add the zero-valued radius-160 rung for completeness."
+      },
+      {
+        "id": "RV2-F5",
+        "severity": "suggestion",
+        "target": "publication/2026-12/TECHNICAL_REPORT.md §8.4 (I10 bullet)",
+        "finding": "The direction of each rung relative to the cutoff is noted for I20 but not for I10. For I10 the r_max rung moves min K_1 towards 0 as the box grows: 1.73e-4 at r_max=40 and 4.86e-5 at r_max=60. That makes I10 the more informative WITHIN result, and the reader cannot see the contrast with I20.",
+        "evidence": "data/lab/b4s/spectrum_summary.csv, setting 0.700/1/0.100: minK is 1.726606e-04 at r_max 40.0 and 4.861231e-05 at r_max 60.0.",
+        "confidence": "high",
+        "requested_action": "Add a one-clause note to the I10 bullet giving the direction (towards the cutoff with increasing r_max). This is a reported observation, not an extrapolation."
+      }
+    ],
+    "reproduced": [
+      {
+        "cmd": "shasum -a 256 data/lab/d2_report/section8/PREREG.md",
+        "matched": true,
+        "notes": "108fb1763352729b8af732b7ef1187ee84640b000ab2df8c53c7ed106f10193a, equal to PREREG.sha256.txt and to the hash quoted in the section."
+      },
+      {
+        "cmd": "python3 -I sim/lab/d2_report/section8_margins.py --check",
+        "matched": true,
+        "notes": "REPRODUCED (table.csv), REPRODUCED (posthoc.csv); exit 0."
+      },
+      {
+        "cmd": "python3 -I sim/lab/d2_report/check_section8.py",
+        "matched": true,
+        "notes": "88 units, 0 failures, PASS. The chained check_section10.py exits 0."
+      },
+      {
+        "cmd": "python3 -I sim/lab/d2_report/run_negative_controls_section8.py",
+        "matched": true,
+        "notes": "The positive control exits 0 and NC1–NC29 all exit 1. My log is byte-identical (cmp) to data/lab/d2_report/section8/negative_controls.log."
+      },
+      {
+        "cmd": "Scratch copy with the I16 anchor moved to G_ref in POSTHOC.md, then section8_margins.py --check",
+        "matched": true,
+        "notes": "Discriminating control. It exits 1 with 'anchor mismatch for I16: csv 0.93018232 vs value 0.9346', so the anchor check works."
+      },
+      {
+        "cmd": "Manual re-derivation of every PH-D and PH-A+D figure from stage2/verdict.csv, stage2b/verdict.csv and control.csv, stage2c/rescore.csv, b4s/spectrum_summary.csv and b1/summary.csv",
+        "matched": true,
+        "notes": "All 12 added figures match:\n\n- I16 0.004447, I17 0.002576, I18 0.05529, I19 1.07631\n- I03 9.64e-8, I09 1.3206e-7, I10 1.24048e-4\n- I20 23.18 (47.03−23.85)\n- I21 0.0146, I22 0.0064, I25 0.02972, I26 0.01207\n\nThe argmax cells agree with the 'max at' notes in the `bound ALL` rows."
+      },
+      {
+        "cmd": "check_section8.py --report <corrupted copy> --no-chain on seven reviewer corruptions (data/lab/scratch/rv/ctl/mk.py)",
+        "matched": false,
+        "notes": "All seven pass (exit 0) when they should fail. See RV2-F2."
+      },
+      {
+        "cmd": "make verify (scratch copy)",
+        "matched": true,
+        "notes": "SUMMARY: 30 passed, 0 failed."
+      },
+      {
+        "cmd": "make stage0-verify (scratch copy)",
+        "matched": true,
+        "notes": "stage0-verify: VERIFIED OK at both optimization levels; negative control PASS at both."
+      },
+      {
+        "cmd": "make replay-check (scratch copy)",
+        "matched": true,
+        "notes": "The author did not run this. REPLAY REGRESSION CHECKS: 82 passed, 0 failed; the boundary self-test passed 11/11; --self-test-fail exited 1 as required; overall exit 0."
+      }
+    ],
+    "claim_dispositions": [
+      {
+        "statement": "Labels of record: of 29 items, 4 MARGIN-EXCEEDS (I01, I02, I16, I23), 9 MARGIN-WITHIN (I11, I15, I17, I18, I19, I24, I27, I28, I29), 16 NO-BUDGET-STATED.",
+        "disposition": "supported_with_caveats",
+        "notes": "Reproduced exactly from the frozen PREREG by --check. The caveat is that the I16 EXCEEDS label reflects the frozen assignment. A committed box-size rung of 0.579 pp in the same binding set at R0=36 is not assigned (RV2-F1)."
+      },
+      {
+        "statement": "NO-BUDGET-STATED reflects the frozen assignment, not a verified absence. For 11 of 16 items, committed figures of the rule's kinds exist (I12–I14 under PH-B; I03, I09, I10, I20, I21, I22, I25, I26 under PH-D). I04–I08 were not swept.",
+        "disposition": "supported",
+        "notes": "I verified the PH-D figures from the raw CSVs. The B2 items are honestly labelled as not swept."
+      },
+      {
+        "statement": "Under PH-D: I03, I09, I21, I22, I25 and I26 EXCEED; I10 (4.86e-5 against 1.24e-4) and I20 (13.85 against 23.18, the rung moving away from the cutoff) are WITHIN; neither is refuted.",
+        "disposition": "supported",
+        "notes": "All the arithmetic is reproduced. The caveats for I03, I09 and I20 are present. A direction note for I10 would help (RV2-F5)."
+      },
+      {
+        "statement": "Under PH-A+D: I16 (0.0654 against 0.00445) and I17 (0.0108 against 0.00258) EXCEED; I18 (0.0082 against 0.0553) and I19 (0.0065 against 1.076) are WITHIN.",
+        "disposition": "supported_with_caveats",
+        "notes": "Correct as scoped to the value cell's own rungs. The larger box-size rung in the same binding set at R0=36 (0.58 to 0.94 pp, moving away from the cutoff) is not disclosed. It would make I16 and I17 WITHIN under the frozen rule's 'set that contains it' wording (RV2-F1)."
+      },
+      {
+        "statement": "Within a stated budget that applies without qualification: I11 B4K-03, I15 B6C-02, I24 B6D-16 G_ref, and I27 and I28 B6D-30; none is refuted.",
+        "disposition": "supported",
+        "notes": "The values match the register and the CSVs. I15's capped value of 1.9932 at G_r52/36 and the same-cell difference of 0.0133 are confirmed in stage2/verdict.csv."
+      },
+      {
+        "statement": "The checker passes on the real section (88 units), and all 29 corruptions make it fail.",
+        "disposition": "supported_with_caveats",
+        "notes": "Reproduced exactly. Seven further semantic and numeric corruptions of my own pass the checker undetected (RV2-F2)."
+      }
+    ],
+    "independence_note": "I wrote none of the work under review. What I re-ran myself:\n\n- The PREREG hash check, `section8_margins.py --check`, `check_section8.py` and the 29-control runner. My control log is byte-identical to the committed one.\n- An anchor-corruption control in a scratch copy.\n- `make verify`, `make stage0-verify` and `make replay-check`, all in a scratch copy under `data/lab/scratch/rv`. The author did not run `make replay-check`.\n\nWhat I re-derived by hand from the raw committed CSVs:\n\n- All 12 PH-D and PH-A+D figures and their anchor cells.\n- The argmax cells of the B6D-04 and B6D-15 maxima.\n- The I15 and I19 cap differences.\n- The numbers in the §8.1 and §8.4 prose, checked against the register lines.\n\nFrom the binding-cell set I found the undisclosed box-size rung at R0=36 (RV2-F1), and I confirmed that I23 is unaffected. I also wrote seven new checker corruptions.\n\nEvery write I made went to the scratch area. No references are cited in this work, so there was nothing external to verify. This is a same-provider (Claude) review."
+  },
+  "note": "Recorded verbatim by the lab runner from its local invocation log, under owner decision OD-003 (option A). This record is provenance only. It does not change the status of any claim; claims-register updates require a reviewed lab PR."
+}

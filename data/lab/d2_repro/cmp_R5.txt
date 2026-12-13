@@ -1,0 +1,32 @@
+# R5 comparison log (rule: results.csv verdict cells string-identical (byte identity for BYTE-IDENTICAL))
+command: sh sim/lab/b4k/run_step2.sh  env overrides: {'B4K2_OUT': '$LAB_SCRATCH/d2r8/wc_R5/out', 'B4K2_SCRATCH': '$LAB_SCRATCH/d2r8/wc_R5/scr'}
+wall_s=380.4 exit=0 timeout=False opfail=''
+VERDICT CELLS omega=0.7 r_max=40.0: status=RUN verdict=INDEX-ZERO-PROVEN P_certified=0 rule_a=PASS rule_a_prime=CONSISTENT rule_b=MAG-DISAGREE rule_c_stored_vs_expected=AGREE rule_c_stored_vs_this_dgeev=AGREE AT_vs_A=SAME failed_binding_checks=none
+VERDICT CELLS omega=0.9 r_max=40.0: status=RUN verdict=INDEX-ZERO-PROVEN P_certified=0 rule_a=PASS rule_a_prime=CONSISTENT rule_b=MAG-DISAGREE rule_c_stored_vs_expected=AGREE rule_c_stored_vs_this_dgeev=AGREE AT_vs_A=SAME failed_binding_checks=none
+VERDICT CELLS omega=0.3 r_max=40.0: status=RUN verdict=INDEX-ZERO-PROVEN P_certified=0 rule_a=N/A rule_a_prime=CONSISTENT rule_b=MAG-DISAGREE rule_c_stored_vs_expected=AGREE rule_c_stored_vs_this_dgeev=AGREE AT_vs_A=SAME failed_binding_checks=none
+VERDICT CELLS omega=0.7 r_max=60.0: status=RUN verdict=INDEX-ZERO-PROVEN P_certified=0 rule_a=PASS rule_a_prime=CONSISTENT rule_b=MAG-DISAGREE rule_c_stored_vs_expected=AGREE rule_c_stored_vs_this_dgeev=AGREE AT_vs_A=SAME failed_binding_checks=none
+VERDICT CELLS omega=0.474 r_max=60.0: status=RUN verdict=INDEX-ZERO-PROVEN P_certified=0 rule_a=N/A rule_a_prime=CONSISTENT rule_b=AGREE rule_c_stored_vs_expected=AGREE rule_c_stored_vs_this_dgeev=AGREE AT_vs_A=SAME failed_binding_checks=none
+VERDICT CELLS omega=0.9 r_max=60.0: status=RUN verdict=INDEX-ZERO-PROVEN P_certified=0 rule_a=N/A rule_a_prime=CONSISTENT rule_b=AGREE rule_c_stored_vs_expected=AGREE rule_c_stored_vs_this_dgeev=AGREE AT_vs_A=SAME failed_binding_checks=none
+VERDICT CELLS omega=0.3 r_max=60.0: status=RUN verdict=INDEX-ZERO-PROVEN P_certified=0 rule_a=N/A rule_a_prime=CONSISTENT rule_b=MAG-DISAGREE rule_c_stored_vs_expected=AGREE rule_c_stored_vs_this_dgeev=AGREE AT_vs_A=SAME failed_binding_checks=none
+results.csv byte-identical: False (committed 0e3a5fb925139e95ce6bc5e4070ef067b4c834dc75852a2e05d73c18e64dde31 rerun d26fb746ff1249758de22da0949010dede3afca9aa1422b290923ac615d1c7df)
+INFO non-binding columns (excl. cert_seconds) differing: 0
+INFO BYTE-IDENTICAL checks.csv 41bca12fb016d854fbcd52ec8a4396489dd62f15b20a6b2bdd3971453eafff1c
+INFO DIFFERS bracket.csv committed=755076bfc2c0ba67e5a963c804f1d4e86762f55c94dab90f1648b726551d14b5 rerun=74351dcbd1e7d2a392d200fca24e8edbc45f67627ba2e7b636d795fab764bfa3 HPU=False numeric_diffs=1 first=line 2 21.0 vs 21.3 exceeds 0.05
+INFO bracket.csv rows 7 vs 7; columns differing in any row: ['seconds_hi', 'seconds_lo']
+INFO summary.txt lines except RUNTIME/CERTIFY-elapsed identical: True
+INFO scratch k0_export_w300_r40.txt same
+INFO scratch k0_export_w300_r60.txt same
+INFO scratch k0_export_w474_r60.txt same
+INFO scratch k0_export_w700_r40.txt same
+INFO scratch k0_export_w700_r60.txt same
+INFO scratch k0_export_w900_r40.txt same
+INFO scratch k0_export_w900_r60.txt same
+INFO scratch dgeev_w300_r40.txt DIFFERS
+INFO scratch dgeev_w300_r60.txt DIFFERS
+INFO scratch dgeev_w474_r60.txt DIFFERS
+INFO scratch dgeev_w700_r40.txt DIFFERS
+INFO scratch dgeev_w700_r60.txt DIFFERS
+INFO scratch dgeev_w900_r40.txt DIFFERS
+INFO scratch dgeev_w900_r60.txt DIFFERS
+INFO scratch synthetic_control.csv same
+VERDICT R5: REPRODUCED-WITHIN-TOLERANCE

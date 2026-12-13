@@ -1,0 +1,6 @@
+control: 'is shown to fail' in the joint limit (reviewer mutation m1)
+mutation: 'is neither shown to hold nor shown to fail, under either exterior condition; that both' -> 'is shown to fail under the two-centre condition; that both'
+exit: 1
+expected rules: ['F2']
+FAIL F2: force line 88: X3 bound asserted to fail or hold in the limit: 'in the joint $(L,h)$ limit the B6C-12 bound $\\lvert X_3-1\\rvert\\le1.9\\%$ is shown to fail under the two-centre condition'
+RESULT: FAIL (1 failures; rules F2)

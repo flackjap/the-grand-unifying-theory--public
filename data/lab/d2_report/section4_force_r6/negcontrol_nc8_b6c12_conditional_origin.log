@@ -1,0 +1,7 @@
+control: B6C-12 wording conditioned on the origin-centred condition alone
+mutation: 'with the origin-centred Robin exterior condition for $\\sigma$ (one of two computational choices, neither selected)' -> 'Conditional on the origin-centred Robin exterior condition for $\\sigma$'
+exit: 1
+expected rules: ['F2', 'F4']
+FAIL F2: force line 96: forbidden superseded wording '(?i)conditional on the origin-centred Robin exterior condition'
+FAIL F4: force line 96: B6C-12 wording lacks 'neither selected'
+RESULT: FAIL (2 failures; rules F2,F4)

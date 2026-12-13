@@ -1,0 +1,6 @@
+control: edit outside the edited regions (Section 3 heading)
+mutation: '### 3.1 Model and premises' -> '### 3.1 Model and its premises'
+exit: 1
+expected rules: ['S0R6']
+FAIL S0R6: text outside the edited regions differs from the pre-task report
+RESULT: FAIL (1 failures; rules S0R6)

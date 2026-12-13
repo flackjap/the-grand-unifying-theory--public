@@ -1,0 +1,15 @@
+# R4 comparison log (rule: 3 files byte else HPU; summary.txt lines except RUNTIME string-identical)
+command: sh sim/lab/b4k/run_step1.sh  env overrides: {'B4K_OUT': '$LAB_SCRATCH/d2r8_rev1/wc_R4/out', 'B4K_BUILD': '$LAB_SCRATCH/d2r8_rev1/wc_R4/build'}
+wall_s=38.3 exit=0 timeout=False opfail=''
+BYTE-IDENTICAL synthetic_control.csv b6a5e047d6019e415e485ef6b6235e02e8bfa573d961855c201132978821641a
+BYTE-IDENTICAL k0_export_w0474_h02_r40.txt 202aab184726aeec4f7893e71448beb2d4ad29705b4f74da585c1ace58d38a9b
+BYTE-IDENTICAL inertia_w0474_h02_r40.txt 0c085c33435b38a161e12140b818dc45f1d9057a24379970c3a9b2920d4d3f03
+summary.txt all lines except RUNTIME string-identical: True (26 lines); rerun ['RUNTIME build=1s synthetic=1s export=0s certify=36s total=38s']
+INFO rerun line: SYNTHETIC batch A(preregistered,binding) cases=240 match=240 mismatch=0 ambiguous=0 premise_rejections=0
+INFO rerun line: SYNTHETIC batch A(preregistered,binding) coverage: S>0=230 S<0=10 P=0=61 (of which S<0: 1) P=1_real_pair=63 k_c>=1=63 k_i^->=1=0 -> SUFFICIENT
+INFO rerun line: SYNTHETIC batch A(preregistered,binding) wrong-rule mismatches: W1(n-[S>0])=240 W2(n)=10 W3(n-1)=230 -> DISCRIMINATING
+INFO rerun line: SYNTHETIC batch A(preregistered,binding) result: PASS
+INFO rerun line: PREDICTION (certified steps P3.3-P3.5 only) P = k_r + 2k_c + 2k_i^- for (K~_0, G) = n(K~_0) - n(S) = 1 - 1 = 0
+INFO rerun line: FAILED CHECKS: |dsyev minK - stored| <= 1e-8
+INFO rerun line: VERDICT (pre-registered, binding, this setting only): UNCERTIFIED
+VERDICT R4: REPRODUCED-WITHIN-TOLERANCE

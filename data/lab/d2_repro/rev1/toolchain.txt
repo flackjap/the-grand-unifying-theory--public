@@ -1,0 +1,10 @@
+c++ --version: Apple clang version 21.0.0 (clang-2100.3.34.2)
+g++ --version: Apple clang version 21.0.0 (clang-2100.3.34.2)
+clang++ --version: Apple clang version 21.0.0 (clang-2100.3.34.2)
+python3: 3.14.8
+uname -srm: Darwin 25.6.0 arm64
+LAPACK/BLAS: Apple Accelerate framework (linked by sim/lab/b4k scripts with -framework Accelerate on Darwin; VECLIB_MAXIMUM_THREADS=1); C1a, B1, B2 and B6d binaries link no LAPACK
+sw_vers: ProductName: macOS ProductVersion: 26.6.2 BuildVersion: 25G83
+snapshot: sanitized working-directory snapshot (not a git checkout; no commit id available); PREREG sha256 4b2656976449298e061ac7c5ddde11bb264cc832ceff942c1fa3120d4ce45770
+total item wall time: 513.9 s (cap 1800 s)
+cumulative with first run: 1002.9 s (cap 1800 s, wall-clock)

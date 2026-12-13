@@ -193,3 +193,19 @@ All additions are additive. No r1–r4 check, tolerance or control changes.
 - **R16** (revision 1). In the claims of B6D-21 … B6D-37 and the r5 notes of B6C-12, B6D-05, B6D-16, B6D-17 and B6D-20, every sentence with a hold/fail/pass word must be in `limit_sentences.approved`. A sentence that mentions a limit with such a word and no negation is rejected even if approved. Approved sentences that have disappeared are reported as stale.
 - New flag: `--drop-crosswalk LOCATOR` removes one crosswalk row in memory. `--flip-text` also works on the coverage row (`--flip-text B6d OLD NEW`) and on the r5 note rows.
 - Controls and logs: `docs/lab/D1_R5_REPORT.md` §5 (14 controls, each exit 1).
+
+## r6 (task D1 r6, 2026-12-13): B6d stage 2c/2d records, B4k steps 3c and 5, two model assumptions
+
+All additions are additive. No r1-r5 check, tolerance or control is changed, and every earlier control still exits 1 (re-run in memory; logs not regenerated).
+- `review_mapping_r6.json` defines four artifacts. `B6d-s2c` (record t1212-bd74a9 r1, cross-provider) promotes B6D-23 and B6D-24. `B6d-s2d` (record t1212-999423 r0, while the report is labelled r2) gives no accepting record; this is blocking and is reported, not worked around. `B4k-s3c` (t1212-b1a18a r0) and `B4k-s5` (t1212-bb57b0 r0) are same-provider artifacts. The file also lists three other records.
+- `value_map_r6.json` holds the numeric specs for B4K-29 ... B4K-44, one assertion (B4K-34), the R15 `crosswalk` spec with rule-based extraction, and the R18 `r6_words` spec.
+- `r5_rows_sha256.json` was made by `make_r5_rows_sha256.py` from the unedited r5 register (265 rows, register SHA-256 `41bd240c...`). **R17** requires the Claim, Kind, Scope and Source cells of every r5 row to be unchanged.
+- **R18** checks two things. First, the required verdict words (step 3c CERTIFIED and OUTSIDE, FAIL stays counted; step 5 ONE-SIDED-DERIVED, REDUCED-TO-STATED-CONDITION and CONFIRMED) must be in the claim and on the cited report line. Second, in the r6 entries and r6 sections, every proof or stability word must be negated in its own clause, and no sentence may let the 1.9% bound hold or fail.
+- New flag: `--tamper-sums PATH` alters the first hash of a manifest in memory (a rule (h) control).
+
+Commands (from the repository root):
+
+    python3 -IB sim/lab/d1_register/make_r5_rows_sha256.py publication/2026-12/CLAIMS_REGISTER.md   # run once, before any r6 edit
+    python3 -I sim/lab/d1_register/check_register.py --brief --log data/lab/d1_register/check_pass_r6.log   # exit 0
+
+Negative controls (each exit 1; flags and logs in `docs/lab/D1_R6_REPORT.md` section 7): `check_r6_negcontrol_{promote,step5_corrupt,drop_crosswalk,r5_cell,hash,s2d_promote,overclaim,verdict_word,stability}.log`.

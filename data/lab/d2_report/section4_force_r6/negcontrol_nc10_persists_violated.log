@@ -1,0 +1,6 @@
+control: 'persists in the limit, so the bound is violated' (reviewer mutation m5)
+mutation: 'it does not establish that the infinite-domain value is independent of the exterior condition, and it selects neither condition.' -> 'the excess persists in the limit, so the bound is violated.'
+exit: 1
+expected rules: ['F2']
+FAIL F2: force line 89: X3 bound asserted to fail or hold in the limit: 'the excess persists in the limit, so the bound is violated.'
+RESULT: FAIL (1 failures; rules F2)

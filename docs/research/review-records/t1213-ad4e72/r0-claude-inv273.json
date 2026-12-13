@@ -1,0 +1,179 @@
+{
+  "schema": "gutlab-review-record/1",
+  "task_id": "t1213-ad4e72",
+  "task_title": "D2 r7 (size-bounded, single block): technical-report Section 3 B4k part (Theorem T, certified finite-matrix index verdicts under both minK rules, step 3c brackets, step 5 conditional continuum count) ",
+  "track": "D",
+  "task_author_provider": "claude",
+  "reviewer_provider": "claude",
+  "reviewer_model": "claude-opus-5-5",
+  "reviewer_session": "a828a411-9c00-4983-bba7-da55c0289630",
+  "invocation_id": 273,
+  "reviewed_at": "2026-12-13T10:01:56+01:00",
+  "independence": "same-provider",
+  "revision": 0,
+  "reviewed_patch_sha256": "a82a308c85086e5587e49a3f3d12369b0c405642d3797070fa0d0ac0f88cc085",
+  "integrated_revision": true,
+  "commit_sha": "179df26d48fd917599592ee633d2d589c4c1f972",
+  "pr": "https://github.com/flackjap/the-grand-unifying-theory/pull/85",
+  "verdict": "accept",
+  "review": {
+    "verdict": "accept",
+    "summary": "The D2 r7 patch is in scope and does what the task asked. It changes 9 files, all under scope_paths. No register, frozen file, existing checker, value map or log is touched. The new block D2-SECTION-3-B4K (§3.13–§3.23) sits between the Section 3 END marker and the Section 4 force BEGIN marker.\n\nI reconstructed the pre-task report by reverse-applying the patch. Its git blob hash is f6af974a, matching the patch index line, and its SHA-256 is 5b0c7848…, matching the checker's pre-task hash. So rule S really does compare against the pre-task file, and only line 4 and pre-task lines 114, 199, 492 and 597 changed outside the block.\n\nI compared the block statements by hand with the register rows. The tags match verbatim. Theorem T's premises and count formula match B4K-01, and the non-novelty statement (B4K-22) sits next to it. The 15/1 verdicts appear with the 4 of 15 and 15 of 15 counts side by side, and neither minK rule is adopted. The rule (a) tally of 5 FAIL, 3 PASS is kept, and the attribution of the (0.90,0.1,60) FAIL follows B4K-32 without the unregistered reading that it is also a modulus error. The continuum material stays CONDITIONAL, and the (A2)/(A4) reductions are stated as reductions, not proofs. The arithmetic adds up: 2+1+1 = 4 of 15, 4+1 = 5 FAIL, and the B4K-31 ratio intervals recompute correctly.\n\nMy re-runs reproduce the author's results exactly. The checker passes, all 9 negative controls discriminate, and both logs are byte-identical to the committed ones. make verify, make replay-check and make stage0-verify all pass.\n\nI found no critical or major problems. The minor ones:\n- One limits sentence in §3.18 (\"Nothing about the continuum is proven\") says less than the register supports.\n- The SHA256SUMS file mixes two path bases.\n- Some labels in the task report are misclassified.\n- check_section4_force_r6.py passed before the patch and fails after it, including a semantic sub-rule (INNER-A1). The author disclosed this but calls the failures \"by design\".\n- The checker's forbidden-phrase list misses an implicit continuum-stability claim. My mutation \"the soliton is therefore spectrally stable in the continuum\" passed it.",
+    "findings": [
+      {
+        "id": "R1",
+        "severity": "minor",
+        "target": "publication/2026-12/TECHNICAL_REPORT.md:269 (§3.18, second bullet); AUTHOR_RESULT claim 7",
+        "finding": "'Nothing about the continuum is proven' is broader than the register and contradicts the block's own §3.17. The register holds derived continuum statements at REVIEWED-SAME-PROVIDER: the L² compactness failure (B4K-23), the energy-space hypotheses (B4K-24), the one-sided Dirichlet-ball bound (B4K-36), the unconditional n^-(K|X_pos,rad) ≥ 1 (B4K-37) and the kernel-blindness of Dirichlet balls (B4K-40). What is not proven is the continuum count, and any continuum stability. This is a scope error in the conservative direction, but it says less than the register supports.",
+        "evidence": "§3.17 lines 253, 254, 257, 258 and 262 tag B4K-23, -24, -36, -37 and -40 as DERIVATION; the B4K-37 claim text says 'n^-(K|X_pos,rad) ≥ 1 is derived unconditionally'. Line 269 says 'Nothing about the continuum is proven'.",
+        "confidence": "high",
+        "requested_action": "Reword to something like 'No continuum count and no continuum stability is proven; the derived continuum statements are limited to B4K-23, -24, -36, -37, -38 and -40.' Make the same change to author claim 7."
+      },
+      {
+        "id": "R2",
+        "severity": "minor",
+        "target": "docs/lab/D2_R7_REPORT.md §4; AUTHOR_RESULT claim 8 and negative_results[0]",
+        "finding": "The report says all earlier checkers 'fail by design'. But check_section4_force_r6.py passed on the pre-task file and now fails with S0R6 and the semantic sub-rule INNER-A1 (check_section7 A1 for U7-37). That is a PASS→FAIL regression caused by the author's U7-37 verdict change, not only a stale hash. It is disclosed and cannot be fixed without editing a frozen value map. The new checker's rule S pins the exact U7-37 and §7.4 text, so the fix phrase is effectively covered.",
+        "evidence": "Reviewer run: check_section4_force_r6.py --report <pre-task copy> → 'RESULT: PASS (0 failures)'; on the revised file → 'FAIL S0R6', 'FAIL INNER-A1: s7: U7-37: fix phrase not found…'. check_section7.py A1 reads vm['audit_fixes'].get('U7-37'), which is absent from value_map_section7.json.",
+        "confidence": "high",
+        "requested_action": "State explicitly that check_section4_force_r6 went from PASS to FAIL and that the A1/INNER-A1 part comes from the U7-37 verdict change, not from a hash. Ask the owner whether a versioned successor of check_section7 should be authorised."
+      },
+      {
+        "id": "R3",
+        "severity": "minor",
+        "target": "data/lab/d2_report/section3_b4k/SHA256SUMS.txt",
+        "finding": "The file mixes path bases: six entries are repo-root-relative and two (the logs) are relative to their own directory. `shasum -c` fails from either directory. When each entry is checked from its correct base, all 8 hashes match.",
+        "evidence": "From data/lab/d2_report/section3_b4k: 6 entries 'FAILED open or read'. From the root, the first 6 entries are OK. cmp of both logs against my re-runs: identical.",
+        "confidence": "high",
+        "requested_action": "Use one path base, for example repo-root-relative paths for the logs as well."
+      },
+      {
+        "id": "R4",
+        "severity": "minor",
+        "target": "docs/lab/D2_R7_REPORT.md §2, §3",
+        "finding": "Classification misuse: some factual records are labelled MODEL_ASSUMPTION. These are the old→new line records ('Pre-task line 4 …'), the list of register IDs cited and the OD status statement. They are observations or records, not model assumptions.",
+        "evidence": "§3 entries such as '- **[MODEL_ASSUMPTION]** Pre-task line 114 (§3.6, B4S-03 bullet); revised-file line 114.' and the §2 bullet listing the cited register IDs.",
+        "confidence": "medium",
+        "requested_action": "Relabel these as NUMERICAL_OBSERVATION (a record checked by rule S) or another fitting category."
+      },
+      {
+        "id": "R5",
+        "severity": "suggestion",
+        "target": "sim/lab/d2_report/value_map_section3_b4k.json ('forbidden', 'forbidden_unless_negated')",
+        "finding": "The forbidden-phrase screen misses implicit continuum or spectral stability claims. The current text contains none, but the checker would not catch one: a mutation replacing a B4K-30 scope clause with 'the soliton is therefore spectrally stable in the continuum' passes with exit 0.",
+        "evidence": "Reviewer mutation script data/lab/scratch/rev/mut.py, case stable_soliton: 'exit 0 RESULT PASS'. Other mutations were caught: tally (C,N), minK count (C,N), ratio (N), adoption wording (C), dropped 'conditional' (C), 'is linearly stable' (F).",
+        "confidence": "high",
+        "requested_action": "In a later version of the checker, add patterns such as '\\bspectrally stable\\b', 'stable in the continuum' and an un-negated '\\bstable\\b'. Do not alter the present pass result."
+      },
+      {
+        "id": "R6",
+        "severity": "suggestion",
+        "target": "docs/lab/D2_R7_REPORT.md §5",
+        "finding": "The register's own B4K-11 claim text still says 'the (0.90,0.1,60) FAIL has no bracket and is unattributed (B4K-19)'. The block's B4K-11 bullet rightly leaves that clause out, but the stale register text is not listed for a later D1 task. The B4K-01 text 'Novelty is unknown and not claimed (B4K-20)' is likewise superseded by B4K-22.",
+        "evidence": "CLAIMS_REGISTER.md line 497 (B4K-11) and line 487 (B4K-01), compared with report lines 242 and 215–216.",
+        "confidence": "high",
+        "requested_action": "Add these register-level stale clauses to the list of items left for later tasks."
+      },
+      {
+        "id": "R7",
+        "severity": "suggestion",
+        "target": "publication/2026-12/TECHNICAL_REPORT.md §7.11 locators; register C1A-01 note",
+        "finding": "The inserted block shifts later line locators by +119 lines (U7-5, U7-7, C1A-01 note :351). The author disclosed this and correctly did not edit those regions.",
+        "evidence": "docs/lab/D2_R7_REPORT.md §5; my diff of pre-task against revised shows a 119-line insertion after pre-task line 205.",
+        "confidence": "high",
+        "requested_action": "Queue a locator-refresh task."
+      }
+    ],
+    "reproduced": [
+      {
+        "cmd": "python3 -I sim/lab/d2_report/check_section3_b4k.py --log data/lab/scratch/rev/check.log",
+        "matched": true,
+        "notes": "RESULT PASS (0 failing checks). Log byte-identical (cmp) to the committed check_pass.log."
+      },
+      {
+        "cmd": "python3 -I sim/lab/d2_report/run_negative_controls_section3_b4k.py --log data/lab/scratch/rev/nc.log",
+        "matched": true,
+        "notes": "RESULT ALL CONTROLS DISCRIMINATE (9 controls). Log byte-identical to the committed negative_controls.log."
+      },
+      {
+        "cmd": "patch -R (report hunk of PATCH.diff) on a scratch copy; shasum -a 256; git hash-object",
+        "matched": true,
+        "notes": "Pre-task reconstruction: sha256 5b0c7848… (equals the value-map pre_task_report_sha256), git blob f6af974a (equals the PATCH.diff index line). Revised blob 09658861 matches. Only lines 4, 114, 199, 492 and 597 plus the inserted block differ."
+      },
+      {
+        "cmd": "python3 -I data/lab/scratch/rev/mut.py (7 reviewer mutations run through check_section3_b4k.py --report)",
+        "matched": false,
+        "notes": "Discriminating controls of my own. 6 of 7 caught: tally 4F/4P (C,N), step-1 count 5 of 15 (C,N), ratio digit (N), adoption wording (C), dropped 'conditional' (C), 'is linearly stable' (F). Not caught: 'spectrally stable in the continuum' (exit 0) → finding R5. The status-upgrade mutation did not run because its pattern was not unique."
+      },
+      {
+        "cmd": "make verify",
+        "matched": true,
+        "notes": "SUMMARY: 30 passed, 0 failed"
+      },
+      {
+        "cmd": "make replay-check",
+        "matched": true,
+        "notes": "exit 0; REPLAY REGRESSION CHECKS: 82 passed, 0 failed; BOUNDARY SELF-TEST SUMMARY: 11/11 discriminating controls passed. The '81 passed, 1 failed' line is the required --self-test-fail control."
+      },
+      {
+        "cmd": "make stage0-verify",
+        "matched": true,
+        "notes": "stage0-verify: VERIFIED OK, both optimization levels (exit 0)"
+      },
+      {
+        "cmd": "check_section3.py / check_section7.py / check_section4_force_r6.py --report on the pre-task and revised files",
+        "matched": true,
+        "notes": "Matches the author's disclosure on the revised file. Additional fact: check_section4_force_r6 PASSES on the pre-task file and FAILS on the revised one (S0R6, INNER-A1) → finding R2."
+      },
+      {
+        "cmd": "shasum -a 256 -c SHA256SUMS.txt (each entry from its correct base)",
+        "matched": true,
+        "notes": "All 8 hashes match; the file mixes path bases → finding R3."
+      }
+    ],
+    "claim_dispositions": [
+      {
+        "statement": "68 block units plus 4 corrected units each carry one label; 88 tags match the register verbatim; 311 number tokens are traced.",
+        "disposition": "supported",
+        "notes": "Re-run reproduces this exactly. I spot-checked B4K-01, -03, -04, -06, -08…-13, -16, -22…-42 by hand against the register claim texts."
+      },
+      {
+        "statement": "Outside the block and the 5 listed lines, the report is byte-identical to the pre-task file.",
+        "disposition": "supported",
+        "notes": "Independently confirmed by reverse-applying the patch and checking against the git blob hash in the patch index."
+      },
+      {
+        "statement": "All 9 negative controls exit 1 with their expected rules.",
+        "disposition": "supported",
+        "notes": "Reproduced. My extra mutations found one gap in the forbidden-phrase screen (R5)."
+      },
+      {
+        "statement": "The dual-tolerance CSVs give 15 INDEX-ZERO-PROVEN, 4 of 15 under the step-1 rule and 15 of 15 under the prospective rule; the step-3c bracket cells match B4K-29/30/31.",
+        "disposition": "supported",
+        "notes": "Rule D re-run passes. The counts are consistent with B4K-04/06/09/13 (2+1+1 = 4)."
+      },
+      {
+        "statement": "The pre-task §3.6/§3.12 B4S-03 wording lacked the B4K-33 caveat, and the §7.4/§7.12 'unattributed' wording is contradicted by B4K-29/B4K-32; both are corrected and the FAIL stays counted.",
+        "disposition": "supported",
+        "notes": "The old and new texts were checked. The B4K-32 clause about the cluster-correspondence premise is kept. The U7-37 verdict change follows the pre-existing §7.12 definition and the precedent of U7-23/U7-36."
+      },
+      {
+        "statement": "Theorem T is not new: it is the finite-dimensional case of the BJK theorem (arXiv:1207.3764v1) and also follows from Lin–Zeng (arXiv:1703.04016).",
+        "disposition": "supported_with_caveats",
+        "notes": "I retrieved both arXiv abstract pages. 1207.3764v1 is Bronski, Johnson & Kapitula, 'An Instability Index Theory for Quadratic Pencils and Applications' (2012). 1703.04016 is Lin & Zeng, 'Instability, index theorem, and exponential trichotomy for Linear Hamiltonian PDEs'. The theorem numbers (3.1, 2.3, eq. 2.13) and the exact constraint form could not be checked from the abstracts. I did check the algebra: S = ⟨Φ,(I−GK⁻¹G)Φ⟩ follows from KX₁ = −GΦ. The claim restates the register at REVIEWED-SAME-PROVIDER."
+      },
+      {
+        "statement": "The continuum l=0 count remains CONTINUUM-COUNT-CONDITIONAL on (A1)–(A4); nothing about nonlinear or orbital stability, l≥1 or the continuum is proven by B4k.",
+        "disposition": "supported_with_caveats",
+        "notes": "The conditional count and the nonlinear and l≥1 parts are correct. 'Nothing about the continuum is proven' is too broad, because B4K-23/24/36/37/40 are derived continuum statements (R1)."
+      },
+      {
+        "statement": "The earlier checkers fail on the revised file by design and were not edited.",
+        "disposition": "supported_with_caveats",
+        "notes": "They were not edited (confirmed from the patch). But check_section4_force_r6 passed pre-task, and its INNER-A1 failure comes from the verdict change, not from a hash (R2)."
+      }
+    ],
+    "independence_note": "I did not write this work. I read TASK.json, AUTHOR_RESULT.json, the full patch, AGENTS.md and the neutrality standard myself. I rebuilt the pre-task TECHNICAL_REPORT.md in scratch by reverse-applying the patch and confirmed its SHA-256 and git blob hash. I compared every corrected line and most block bullets by hand with the register claim texts, kinds and statuses, and recomputed the tally and count arithmetic and the B4K-31 ratio intervals. I re-derived that the BJK constraint (C−BA⁻¹B)|ker A with A=K, B=G, C=I equals S as defined in B4K-01. I fetched both arXiv abstract pages; the PDF body could not be parsed, so the theorem numbers remain unverified. I re-ran the new checker, its negative controls, the three make targets and the three earlier checkers on both the pre-task and revised files. I also wrote and ran 7 of my own mutation controls. All my outputs went to data/lab/scratch/rev/. A __pycache__ directory that my run of the earlier checkers created under sim/lab/d2_report was deleted. The make targets rebuilt gitignored binaries, as in the author's run."
+  },
+  "note": "Recorded verbatim by the lab runner from its local invocation log, under owner decision OD-003 (option A). This record is provenance only. It does not change the status of any claim; claims-register updates require a reviewed lab PR."
+}

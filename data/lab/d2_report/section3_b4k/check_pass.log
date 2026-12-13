@@ -1,0 +1,26 @@
+check_section3_b4k.py (D2 r7)
+sha256 publication/2026-12/TECHNICAL_REPORT.md 7078522246f4385e19d7e6da910f28dd7a3b14c18228e888441d664cd89111b1
+sha256 publication/2026-12/CLAIMS_REGISTER.md da60321bada86fd23452d219f189af3a2eabb14aecc8a323de10866ffe3069ec
+sha256 sim/lab/d2_report/value_map_section3_b4k.json 26146101d37db1adf48ea7a0f918f47d357dcb7062d9fd2eb5baa19aa6f24739
+ok   P block at lines 206-323, after the Section-3 END marker and before Section 4
+ok   S outside the block and the 5 listed lines the file is byte-identical to the pre-task file (sha256 5b0c7848b0ebb9fddbd403c167030b714f2b5757aa5178c311dc7081e806fa77)
+ok   L 72 of 72 units carry exactly one label (68 block units, 4 edited units)
+ok   G 88 register tags match the register verbatim
+ok   U 9 U3K rows defined
+ok   D data/lab/b4k/step3c/bracket.csv [setting=A].lam_lo = 3.536115e-08
+ok   D data/lab/b4k/step3c/bracket.csv [setting=A].lam_hi = 3.608875e-08
+ok   D data/lab/b4k/step3c/bracket.csv [setting=A].dgeev_mag = 4.646556e-08
+ok   D data/lab/b4k/step3c/bracket.csv [setting=A].N = 599
+ok   D data/lab/b4k/step3c/bracket.csv [setting=B].lam_lo = 5.323091e-08
+ok   D data/lab/b4k/step3c/bracket.csv [setting=B].lam_hi = 5.432230e-08
+ok   D data/lab/b4k/step3c/bracket.csv [setting=B].dgeev_mag = 1.320616e-07
+ok   D data/lab/b4k/step3c/bracket.csv [setting=B].N = 599
+ok   D data/lab/b4k/step3b/bracket.csv [setting=B].dgeev_mag = 1.223930e-07
+ok   D count verdict==INDEX-ZERO-PROVEN: 15 of 15 rows
+ok   D count holds_step1_rule==yes: 4 of 15 rows
+ok   D count holds_prospective_rule==yes: 15 of 15 rows
+ok   N 311 number tokens checked against register claim texts and 8 value-map data values
+ok   F 11 + 5 phrase patterns screened
+ok   C all 45 required entries cited by tag
+ok   C 13 unit requirements, 5 edited-line requirements
+RESULT PASS (0 failing checks; rules: -)

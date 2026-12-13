@@ -1,0 +1,96 @@
+{
+ "_doc": "D1 r6 value map: numeric specs for B4K-29 ... B4K-44 (B4k steps 3c and 5), read against data/lab/b4k/step3c/bracket.csv, data/lab/b4k/step5/results.csv or the cited report line (quote specs are standalone). B4S-42 and C1A-34 carry no numeric token. 'crosswalk' is the R15 spec for steps 3c and 5 (rule-based extraction from the reports themselves); 'r6_words' is the R18 spec.",
+ "entries": [
+  {"entry": "B4K-29", "values": [
+   {"token": "599", "kind": "data", "loc": {"type": "csv", "file": "data/lab/b4k/step3c/bracket.csv", "col": "N", "where": [["setting", "==", "A"]]}},
+   {"token": "-1", "kind": "data", "loc": {"type": "csv", "file": "data/lab/b4k/step3c/bracket.csv", "col": "signdetQ_lo", "where": [["setting", "==", "A"]]}},
+   {"token": "+1", "kind": "data", "loc": {"type": "csv", "file": "data/lab/b4k/step3c/bracket.csv", "col": "signdetQ_hi", "where": [["setting", "==", "A"]]}},
+   {"token": "3.536115e-08", "kind": "data", "loc": {"type": "csv", "file": "data/lab/b4k/step3c/bracket.csv", "col": "lam_lo", "where": [["setting", "==", "A"]]}},
+   {"token": "3.608875e-08", "kind": "data", "loc": {"type": "csv", "file": "data/lab/b4k/step3c/bracket.csv", "col": "lam_hi", "where": [["setting", "==", "A"]]}}
+  ]},
+  {"entry": "B4K-30", "values": [
+   {"token": "599", "kind": "data", "loc": {"type": "csv", "file": "data/lab/b4k/step3c/bracket.csv", "col": "N", "where": [["setting", "==", "B"]]}},
+   {"token": "-1", "kind": "data", "loc": {"type": "csv", "file": "data/lab/b4k/step3c/bracket.csv", "col": "signdetQ_lo", "where": [["setting", "==", "B"]]}},
+   {"token": "+1", "kind": "data", "loc": {"type": "csv", "file": "data/lab/b4k/step3c/bracket.csv", "col": "signdetQ_hi", "where": [["setting", "==", "B"]]}},
+   {"token": "5.323091e-08", "kind": "data", "loc": {"type": "csv", "file": "data/lab/b4k/step3c/bracket.csv", "col": "lam_lo", "where": [["setting", "==", "B"]]}},
+   {"token": "5.432230e-08", "kind": "data", "loc": {"type": "csv", "file": "data/lab/b4k/step3c/bracket.csv", "col": "lam_hi", "where": [["setting", "==", "B"]]}}
+  ]},
+  {"entry": "B4K-31", "values": [
+   {"token": "4.646556e-08", "kind": "data", "loc": {"type": "csv", "file": "data/lab/b4k/step3c/bracket.csv", "col": "dgeev_mag", "where": [["setting", "==", "A"]]}},
+   {"token": "1.320616e-07", "kind": "data", "loc": {"type": "csv", "file": "data/lab/b4k/step3c/bracket.csv", "col": "dgeev_mag", "where": [["setting", "==", "B"]]}},
+   {"token": "1.2875", "kind": "quote", "file": "research/track-b/B4k-krein-index/REPORT_STEP3C.md", "lines": [78, 78]},
+   {"token": "1.3141", "kind": "quote", "file": "research/track-b/B4k-krein-index/REPORT_STEP3C.md", "lines": [78, 78]},
+   {"token": "2.4310", "kind": "quote", "file": "research/track-b/B4k-krein-index/REPORT_STEP3C.md", "lines": [78, 78]},
+   {"token": "2.4810", "kind": "quote", "file": "research/track-b/B4k-krein-index/REPORT_STEP3C.md", "lines": [78, 78]}
+  ]},
+  {"entry": "B4K-33", "values": [
+   {"token": "1.320615e-07", "kind": "quote", "file": "research/track-b/B4k-krein-index/REPORT_STEP3C.md", "lines": [15, 15]},
+   {"token": "2.43", "kind": "quote", "file": "research/track-b/B4k-krein-index/REPORT_STEP3C.md", "lines": [15, 15]},
+   {"token": "2.48", "kind": "quote", "file": "research/track-b/B4k-krein-index/REPORT_STEP3C.md", "lines": [15, 15]}
+  ]},
+  {"entry": "B4K-34", "values": [
+   {"token": "-1.030", "kind": "quote", "file": "research/track-b/B4k-krein-index/REPORT_STEP3C.md", "lines": [77, 77]},
+   {"token": "+1.007", "kind": "quote", "file": "research/track-b/B4k-krein-index/REPORT_STEP3C.md", "lines": [77, 77]},
+   {"token": "-1.010", "kind": "quote", "file": "research/track-b/B4k-krein-index/REPORT_STEP3C.md", "lines": [77, 77]},
+   {"token": "+1.020", "kind": "quote", "file": "research/track-b/B4k-krein-index/REPORT_STEP3C.md", "lines": [77, 77]}
+  ]},
+  {"entry": "B4K-35", "values": [
+   {"token": "1.3", "kind": "quote", "file": "research/track-b/B4k-krein-index/REPORT_STEP3C.md", "lines": [117, 117]},
+   {"token": "2.5", "kind": "quote", "file": "research/track-b/B4k-krein-index/REPORT_STEP3C.md", "lines": [117, 117]}
+  ]},
+  {"entry": "B4K-42", "values": [
+   {"token": "0.474", "kind": "quote", "file": "research/track-b/B4k-krein-index/REPORT_STEP5.md", "lines": [186, 186]},
+   {"token": "0.2", "kind": "quote", "file": "research/track-b/B4k-krein-index/REPORT_STEP5.md", "lines": [186, 186]},
+   {"token": "40", "kind": "quote", "file": "research/track-b/B4k-krein-index/REPORT_STEP5.md", "lines": [22, 22], "count": 2},
+   {"token": "60", "kind": "quote", "file": "research/track-b/B4k-krein-index/REPORT_STEP5.md", "lines": [22, 22]},
+   {"token": "80", "kind": "quote", "file": "research/track-b/B4k-krein-index/REPORT_STEP5.md", "lines": [22, 22], "count": 2},
+   {"token": "-0.11564551006", "kind": "data", "loc": {"type": "csv", "file": "data/lab/b4k/step5/results.csv", "col": "lambda", "where": [["r_max", "==", "40"], ["k", "==", "1"]]}},
+   {"token": "6e-12", "kind": "quote", "text": "6\\times10^{-12}", "file": "research/track-b/B4k-krein-index/REPORT_STEP5.md", "lines": [22, 22]},
+   {"token": "4.567", "kind": "quote", "file": "research/track-b/B4k-krein-index/REPORT_STEP5.md", "lines": [165, 165]},
+   {"token": "4.907", "kind": "quote", "file": "research/track-b/B4k-krein-index/REPORT_STEP5.md", "lines": [166, 166]},
+   {"token": "4.981", "kind": "quote", "file": "research/track-b/B4k-krein-index/REPORT_STEP5.md", "lines": [166, 166]},
+   {"token": "5.005", "kind": "quote", "file": "research/track-b/B4k-krein-index/REPORT_STEP5.md", "lines": [166, 166]},
+   {"token": "4.4e-13", "kind": "upper", "loc": {"type": "csv_agg", "file": "data/lab/b4k/step5/results.csv", "agg": "max", "col": "residual_2norm"}}
+  ]}
+ ],
+ "assertions": [
+  {"id": "R6-B4K34-a", "entry": "B4K-34", "desc": "step 3c: the first-order prediction lies strictly inside the certified bracket at both settings", "loc": {"type": "csv_agg", "file": "data/lab/b4k/step3c/bracket.csv", "agg": "min", "col_expr": "(pred_mag > lam_lo) * (pred_mag < lam_hi)"}}
+ ],
+ "verdicts": [],
+ "crosswalk": {
+  "_doc": "R15 for r6. Items are extracted from the two reports by check_register.report_items_rules. Step 3c has no negative-results section: its negative findings (dgeev OUTSIDE, FAIL stays counted, B4S-03 magnitude) are the section-0 table rows and bullets, all extracted. Step 5 has none either: its negative and limiting results are the section-7 claims-table rows (C5, C7, C9) and the section-10 limitation bullets, all extracted.",
+  "heading": "### Coverage crosswalk, r6: B4k steps 3c and 5 (source item → entry)",
+  "family": "B4k",
+  "reports": [
+   {"file": "research/track-b/B4k-krein-index/REPORT_STEP3C.md", "rules": [
+    {"category": "verdict", "section": "## 0. Result in brief", "match": "table"},
+    {"category": "result", "section": "## 0. Result in brief", "match": "^- \\*\\*\\["},
+    {"category": "open", "section": "## 9. Open questions", "match": "^- \\*\\*\\[OPEN_QUESTION\\]\\*\\*"}
+   ]},
+   {"file": "research/track-b/B4k-krein-index/REPORT_STEP5.md", "rules": [
+    {"category": "verdict", "section": "## 4. Verdicts", "match": "table"},
+    {"category": "prediction", "section": "## 5. Numerical case", "match": "^  - P"},
+    {"category": "claim", "section": "## 7. Claims table", "match": "table"},
+    {"category": "open", "section": "## 8. Open questions", "match": "^- \\*\\*OQ5-"},
+    {"category": "limitation", "section": "## 10. Reproduction", "match": "^  - "}
+   ]}
+  ]
+ },
+ "r6_words": {
+  "entries": ["B4K-29", "B4K-30", "B4K-31", "B4K-32", "B4K-33", "B4K-34", "B4K-35", "B4K-36", "B4K-37", "B4K-38", "B4K-39", "B4K-40", "B4K-41", "B4K-42", "B4K-43", "B4K-44", "B4S-42", "C1A-34"],
+  "section_markers": ["D1 r6 revision note", ", r6:"],
+  "min_sections": 4,
+  "required": [
+   {"entry": "B4K-29", "word": "**CERTIFIED**", "file": "research/track-b/B4k-krein-index/REPORT_STEP3C.md", "line": 11},
+   {"entry": "B4K-30", "word": "**CERTIFIED**", "file": "research/track-b/B4k-krein-index/REPORT_STEP3C.md", "line": 12},
+   {"entry": "B4K-31", "word": "**OUTSIDE**", "file": "research/track-b/B4k-krein-index/REPORT_STEP3C.md", "line": 11},
+   {"entry": "B4K-32", "word": "**The FAIL stays counted as a FAIL**", "source_text": "**The rule (a) FAIL stays counted as a FAIL.**", "file": "research/track-b/B4k-krein-index/REPORT_STEP3C.md", "line": 14},
+   {"entry": "B4K-36", "word": "**ONE-SIDED-DERIVED**", "file": "research/track-b/B4k-krein-index/REPORT_STEP5.md", "line": 145},
+   {"entry": "B4K-37", "word": "**REDUCED-TO-STATED-CONDITION**", "file": "research/track-b/B4k-krein-index/REPORT_STEP5.md", "line": 146},
+   {"entry": "B4K-38", "word": "**REDUCED-TO-STATED-CONDITION**", "file": "research/track-b/B4k-krein-index/REPORT_STEP5.md", "line": 147},
+   {"entry": "B4K-42", "word": "**CONFIRMED**", "file": "research/track-b/B4k-krein-index/REPORT_STEP5.md", "line": 148}
+  ],
+  "overclaim_re": "\\b(proven|proved|established|stable|stability)\\b|1\\.9\\s*%[^.]*\\b(holds?|fails?|passes)\\b|\\b(holds?|fails?)\\b[^.]*1\\.9\\s*%",
+  "negator_re": "\\b(not|no|neither|nor|none|never|without|whether|open|undecided|unproven|cannot)\\b"
+ }
+}

@@ -1,0 +1,31 @@
+positive control (unmodified)                              exit 0 (want 0) OK
+NC1 label softened (EXCEEDS->WITHIN) in table row I16      exit 1 (want 1) OK
+NC2 margin altered in row I24                              exit 1 (want 1) OK
+NC3 invented budget for a NO-BUDGET item (I05)             exit 1 (want 1) OK
+NC4 wrong PREREG hash                                      exit 1 (want 1) OK
+NC5 register status raised in a citation                   exit 1 (want 1) OK
+NC6 unlabelled bullet                                      exit 1 (want 1) OK
+NC7 'reviewed' wording                                     exit 1 (want 1) OK
+NC8 label count altered                                    exit 1 (want 1) OK
+NC9 edit outside Section 8 (Section 7 heading)             exit 1 (want 1) OK
+NC10 header note without UNREVIEWED                        exit 1 (want 1) OK
+NC11 non-category label                                    exit 1 (want 1) OK
+NC12 corrupted table.csv (label of I23 flipped)            exit 1 (want 1) OK
+NC13 item row deleted (I29)                                exit 1 (want 1) OK
+NC14 budget-kind letter changed (I16 S->G)                 exit 1 (want 1) OK
+NC15 N3 overreach sentence added                           exit 1 (want 1) OK
+NC16 cap effect called a certified error bound             exit 1 (want 1) OK
+NC17 post-hoc label altered (PH-B/I12)                     exit 1 (want 1) OK
+NC18 post-hoc row deleted (PH-C/I29)                       exit 1 (want 1) OK
+NC19 post-hoc disclosure removed                           exit 1 (want 1) OK
+NC20 post-hoc reading silently replaces label of record (I14 row) exit 1 (want 1) OK
+NC21 refutation of B6D-16 added                            exit 1 (want 1) OK
+NC22 error said bounded by the 1e-11 tolerance             exit 1 (want 1) OK
+NC23 N3 overreach without N1 trigger words                 exit 1 (want 1) OK
+NC24 I16-I19 applicability caveat deleted                  exit 1 (want 1) OK
+NC25 UNREVIEWED removed from the editorial line            exit 1 (want 1) OK
+NC26 PH-D label altered (I21 EXCEEDS->WITHIN)              exit 1 (want 1) OK
+NC27 PH-A+D row deleted (I18)                              exit 1 (want 1) OK
+NC28 NO-BUDGET scope caveat deleted (verified-absence wording) exit 1 (want 1) OK
+NC29 generalisation beyond the model                       exit 1 (want 1) OK
+negative controls section8: PASS

@@ -1,0 +1,7 @@
+control: status tag of B6D-31 raised to REVIEWED-CROSS-PROVIDER
+mutation: 'X3 limit verdict UNDECIDED at $R_0=24$: in the joint $(L,h)$ limit the B6C-12 bound $\\lvert X_3-1\\rvert\\le1.9\\%$ is neither shown to hold nor shown to fail, und' -> 'X3 limit verdict UNDECIDED at $R_0=24$: in the joint $(L,h)$ limit the B6C-12 bound $\\lvert X_3-1\\rvert\\le1.9\\%$ is neither shown to hold nor shown to fail, und'
+exit: 1
+expected rules: ['INNER-R1', 'F3']
+FAIL INNER-R1: force: block line 88: B6D-31 quoted NUMERICAL_OBSERVATION/REVIEWED-CROSS-PROVIDER, register NUMERICAL_OBSERVATION/UNREVIEWED
+FAIL F3: B6D-31 cited as [('NUMERICAL_OBSERVATION', 'REVIEWED-CROSS-PROVIDER'), ('NUMERICAL_OBSERVATION', 'UNREVIEWED')], register NUMERICAL_OBSERVATION/UNREVIEWED
+RESULT: FAIL (2 failures; rules F3,INNER-R1)

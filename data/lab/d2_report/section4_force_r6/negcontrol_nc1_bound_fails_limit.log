@@ -1,0 +1,8 @@
+control: re-inserted BOUND-FAILS as a limit result
+mutation: 'the pre-registered verdict is BOUND-FAILS, a finite-box result at the tested grids and not a limit result: in the joint $(L,h)$ limit at $R_0=24$ the bound is U' -> 'the pre-registered verdict is BOUND-FAILS in the joint $(L,h)$ limit at $R_0=24$, a finite-box result confirmed.'
+exit: 1
+expected rules: ['F2']
+FAIL INNER-V1: force: r6 2b Q1 X3 verdict (B6D-16 bullet): pattern not found
+FAIL F2: force line 75: X3 bound asserted to fail or hold in the limit: 'the pre-registered verdict is BOUND-FAILS in the joint $(L,h)$ limit at $R_0=24$, a finite-box result confirmed.'
+FAIL F3: force line 75: B6D-31 cited without UNDECIDED
+RESULT: FAIL (3 failures; rules F2,F3,INNER-V1)

@@ -1,0 +1,184 @@
+{
+  "schema": "gutlab-review-record/1",
+  "task_id": "t1213-fc9191",
+  "task_title": "D2 r9 (size-bounded, single section): technical-report Section 8 'Numerical methods, controls, error budgets', backed by a pre-registered margin-versus-stated-error-budget audit of the draft-cited thr",
+  "track": "D",
+  "task_author_provider": "claude",
+  "reviewer_provider": "claude",
+  "reviewer_model": "claude-opus-5-5",
+  "reviewer_session": "7a569578-2f44-462c-965e-8d8d1b7296b8",
+  "invocation_id": 281,
+  "reviewed_at": "2026-12-13T12:12:32+01:00",
+  "independence": "same-provider",
+  "revision": 0,
+  "reviewed_patch_sha256": "7ac8bad6741d5acd1d5195de994a1c97b5f96a2abf36a1eca5973e3d61ec41a1",
+  "integrated_revision": false,
+  "commit_sha": null,
+  "pr": null,
+  "verdict": "revise",
+  "review": {
+    "verdict": "revise",
+    "summary": "The arithmetic and plumbing hold up. I re-ran section8_margins.py --check and got REPRODUCED. I also recomputed all 29 margins and labels by hand from the register, ladder.csv and convergence.csv, and they match table.csv with 0 differences, including the counts 4 / 9 / 16. check_section8.py passes, and all 13 author negative controls exit 1. The patch writes only inside scope_paths. Reverse-applying the patch to TECHNICAL_REPORT.md gives back the pre-image blob 1af9c639 and SHA-256 118616e5…, so the patch only adds lines: one header line and the Section 8 block. No frozen file, register entry, threshold or verdict changed. All three repository checks pass in my runs, including stage0-verify, which the author did not run.\n\nTwo applicability problems affect the substance of the audit's main answers.\n(1) The S (cap-versus-converged) figure is applied as a budget to verdicts on converged values (I16–I19). That figure describes the capped solve. The project's own stage-2 preregistration assigns r_k=0 to converged cells. The headline that B6D-04 X2/X3 and B6D-05 are 'not robust at the stated budget' therefore rests entirely on a contestable reading. Without S, all four items become NO-BUDGET-STATED.\n(2) I12–I14 are declared documentation gaps ('no committed artifact states an error figure'). Yet the same half-printed-unit print resolution that serves as the P budget for I11 is built into the committed per-setting prospective tolerance for those settings. Under that figure, I14 would be MARGIN-WITHIN.\n\nSmaller issues: the checker does not catch N3 overreach, a stopping tolerance called an error bound, or a changed budget-kind letter. The C1a 5e-12 'cutoff' is a descriptive envelope, not a pre-registered cutoff. The author's negative_results list is internally inconsistent. Category tagging of the method bullets is loose.\n\nAll of these are fixable with disclosure and wording changes, and none requires new computation. Verdict: revise.",
+    "findings": [
+      {
+        "id": "F1",
+        "severity": "major",
+        "target": "publication/2026-12/TECHNICAL_REPORT.md §8.3/§8.4 rows I16–I19; docs/lab/D2_R9_REPORT.md Results; PREREG.md items I16–I19; AUTHOR_RESULT claims 2 and negative_results[0]",
+        "finding": "The S budget is the change between a solve capped at 5000 iterations and the stopping-rule solve, |capped − converged|. It is used as the primary budget for verdicts on converged values: B6D-04 X1, X2 and X3 maxima, and B6D-05 converged 2.0065%. That figure measures how far the capped solve was from the converged one. It is not a stated error figure for the converged value. The project's own pre-registered rule for exactly these bound verdicts sets the remaining change r_k=0 for converged cells. The labels of I17, I18 and I19 (MARGIN-WITHIN) and of I16 (MARGIN-EXCEEDS) depend entirely on this figure. Yet Section 8.4, the task report and the author result present B6D-04 X2/X3 and B6D-05 as 'not robust at the project's own stated primary budget'. The S figure does apply legitimately to I15, which is the capped B6C-02 value. The author does say that S is not an error bound and raises the point as an open question. Even so, the headline conclusion is drawn as if S were a stated budget for converged values.",
+        "evidence": "research/track-b/B6d-two-body-solver-control/PREREG_STAGE2.md:104–107 ('For converged cells r_k=0'). REPORT_STAGE2.md:116 ('All 12 binding cells are converged, so r_k=0 everywhere'). REPORT_STAGE2.md:111 and its table (e.g. G_h16 R0=36 X1 +0.8951 → +0.9346): the 0.044 pp is a capped→converged move. Reviewer control data/lab/scratch/indep.py: with S removed, I16, I17, I18 and I19 all become NO-BUDGET-STATED. I19 stays WITHIN only if the same-cell 0.0133 cap move is kept, and that is the same kind of figure.",
+        "confidence": "medium",
+        "requested_action": "Keep the frozen labels, but state prominently in §8.3/§8.4, D2_R9_REPORT.md and the result that for converged-value items (I16–I19) the S figure describes capped solves, and that the stage-2 preregistration assigns r_k=0 to converged cells. Present those labels as conditional on admitting S. Either list them alongside the documentation gaps (B6D-11 open), or give a clearly disclosed post-hoc alternative labelling without S, side by side. Remove the unqualified 'not robust' wording for B6D-04 X2/X3 and B6D-05."
+      },
+      {
+        "id": "F2",
+        "severity": "major",
+        "target": "PREREG.md items I12–I14; §8.4 documentation-gap bullet; D2_R9_REPORT.md documentation gaps; AUTHOR_RESULT claim 6",
+        "finding": "I11 (B4K-03) receives the print resolution of the stored minK (5e-8) as its P budget. I12–I14 receive no budget and are listed as documentation gaps with the wording 'no committed artifact states an error figure'. The committed artifacts do state a per-setting print-resolution allowance for these values: the prospective rule is 'half a printed unit of the stored minK plus 1e-8', and its per-setting value is committed. That makes 5e-8 at the settings where |Δ minK| = 4.27e-8. I14 (margin 3.27e-8 against the step-1 rule) would then be MARGIN-WITHIN. I12 would need the half unit at ω=0.30, which is roughly 5e-9 by the 1.5e-8 prospective tolerance. The same kind of comparison (Δ against the 1e-8 step-1 rule) is thus treated inconsistently. As a result, the answer to the task's second question ('which cited verdicts have no stated error budget') is overstated for I12–I14.",
+        "evidence": "research/track-b/B4k-krein-index/B4S_CONSISTENCY_AUDIT.md:86 and the table at :97–108 (prospective tol 6.0e-8 at the 4.270e-8 settings). data/lab/b4k/audit/dual_tolerance.csv column minK_tol_prosp. PREREG_STEP3.md:82 (½u(stored)+1e-8). REPORT.md:178 (stored minK printed %.6e, ±5e-8). CLAIMS_REGISTER.md:169 and :490.",
+        "confidence": "medium",
+        "requested_action": "Disclose the inconsistency between I11 and I12–I14 in the task report and Section 8. Reword the gap statement: the committed artifacts state a per-setting half-printed-unit allowance, but the frozen preregistration did not assign it. Optionally add a disclosed post-hoc side reading. Do not silently relabel."
+      },
+      {
+        "id": "F3",
+        "severity": "minor",
+        "target": "Item I29 (C1A-03)",
+        "finding": "The 5e-12 'cutoff' is a descriptive upper envelope written after the data were computed. The computed maximum is 4.937e-12. It is not a pre-registered cutoff, as the task's item definition requires. A 'margin' of 6.3e-14 against an envelope chosen to sit just above the maximum carries no robustness information. Separately, the C1a audit states a truncation-radius (L) sensitivity of ≤5e-12 at h=0.02 that was not considered. This omission does not change the label.",
+        "evidence": "research/track-c/C1-virial-identity/AUDIT.md:700 ('to <5×10^-12'); AUDIT.md:695 ('|4πC/E-1| changes by ≤5×10^-12 across R at fixed h'); CLAIMS_REGISTER.md:353.",
+        "confidence": "medium",
+        "requested_action": "In Section 8 and the task report, note that the C1A-03 bound is a descriptive envelope, not a pre-registered cutoff, and that its label is therefore uninformative. Mention the stated L figure as an omission from the frozen budget list."
+      },
+      {
+        "id": "F4",
+        "severity": "minor",
+        "target": "sim/lab/d2_report/check_section8.py and run_negative_controls_section8.py",
+        "finding": "Several corruptions of the section pass the checker, including two that correspond to explicit task failure criteria. (a) Adding a sentence that generalises to the foundational hypothesis ('This shows the Dynamic-Space Hypothesis fails.'). (b) Rewriting the cap-effect sentence so that it calls the figure 'a certified error bound'. (c) Changing a budget-kind letter in the table ('0.044 (S)' → '0.044 (G)'); T2 strips the kind before comparing.",
+        "evidence": "Reviewer corruptions in data/lab/scratch/rev/c1.md, c2.md and c3.md. check_section8.py --no-chain --report <copy> printed 'check_section8: 55 units, 0 failures -> PASS' for all three.",
+        "confidence": "high",
+        "requested_action": "Add rules, with matching negative controls, for: budget-kind letters equal to table.csv; no 'error bound'/'certified' wording applied to S figures; and a list of forbidden N3-overreach phrases mentioning the foundational hypothesis outside the scope disclaimers."
+      },
+      {
+        "id": "F5",
+        "severity": "minor",
+        "target": "Success criterion 'make stage0-verify pass'; D2_R9_REPORT.md Checks",
+        "finding": "The author did not run stage0-verify and recorded it as NOT VERIFIED. This was reported honestly, but the success criterion is unmet in the author's evidence. I ran it in this workspace and it passes.",
+        "evidence": "Reviewer run of make stage0-verify: 'VERIFIED OK' at optimize=0 and optimize=1 (203 manifest entries, 18 CSVs), and the corruption negative control PASS at both levels. Exit 0.",
+        "confidence": "high",
+        "requested_action": "Record the stage0-verify summary line from a run on the head commit before integration. Update the Checks line of D2_R9_REPORT.md."
+      },
+      {
+        "id": "F6",
+        "severity": "minor",
+        "target": ".lab/AUTHOR_RESULT.json negative_results[0]",
+        "finding": "The text says 'Four cited verdicts are not robust … B4K-03, B6C-02, B6D-04 (X2, X3) and B6D-05'. That names five items and leaves out the other WITHIN items: I24 (B6D-16 G_ref), I27 and I28 (B6D-30) and I29 (C1A-03). The table has 9 WITHIN labels. The wording is inconsistent with the author's own table and summary.",
+        "evidence": "table.csv has 9 MARGIN-WITHIN-STATED-BUDGET rows (I11, I15, I17, I18, I19, I24, I27, I28, I29). AUTHOR_RESULT summary says 9.",
+        "confidence": "high",
+        "requested_action": "Correct the negative_results wording so it matches the table, and qualify it per F1."
+      },
+      {
+        "id": "F7",
+        "severity": "suggestion",
+        "target": "TECHNICAL_REPORT.md §8.2 bullets and U8-1",
+        "finding": "The preregistration, the frozen rule and the method description are tagged NUMERICAL_OBSERVATION. They are method definitions, not observations produced by a command. Only the reproduction statement (U8-2) is properly a NUMERICAL_OBSERVATION.",
+        "evidence": "§8.2 first bullet; §8.6 row U8-1.",
+        "confidence": "medium",
+        "requested_action": "Retag the method or rule statements with the closest fitting category, or state explicitly that they are procedural definitions."
+      },
+      {
+        "id": "F8",
+        "severity": "suggestion",
+        "target": "TECHNICAL_REPORT.md §8.1",
+        "finding": "The objective asks for methods, discretisations, stopping rules, controls and error sources for each family. §8.1 is thin on discretisations for B2 (radial grid or adaptivity settings), B4k (the (h, r_max) settings and matrix sizes) and C1a (box radii R). B4k is described only through its re-assembly check.",
+        "evidence": "§8.1 bullets.",
+        "confidence": "medium",
+        "requested_action": "Add one register-cited line per family giving the discretisation and grid or box settings."
+      }
+    ],
+    "reproduced": [
+      {
+        "cmd": "shasum -a 256 data/lab/d2_report/section8/PREREG.md",
+        "matched": true,
+        "notes": "108fb1763352729b8af732b7ef1187ee84640b000ab2df8c53c7ed106f10193a, equal to PREREG.sha256.txt and value_map_section8.json. I cannot verify independently that the freeze happened before extraction; that rests on the author's disclosure."
+      },
+      {
+        "cmd": "python3 -I sim/lab/d2_report/section8_margins.py --check",
+        "matched": true,
+        "notes": "section8_margins --check: REPRODUCED"
+      },
+      {
+        "cmd": "python3 -I data/lab/scratch/indep.py (reviewer's hand-transcribed values from CLAIMS_REGISTER.md lines 291–563, ladder.csv and convergence.csv)",
+        "matched": true,
+        "notes": "0 differences in margin, primary label or supplementary label across all 29 rows. Counts are 16 NO-BUDGET / 9 WITHIN / 4 EXCEEDS. Discriminating control: removing the S figures turns I16–I19 into NO-BUDGET-STATED (F1)."
+      },
+      {
+        "cmd": "python3 -I sim/lab/d2_report/check_section8.py",
+        "matched": true,
+        "notes": "The chained check_section10.py exits 0; output: check_section8: 55 units, 0 failures -> PASS"
+      },
+      {
+        "cmd": "python3 -I sim/lab/d2_report/run_negative_controls_section8.py",
+        "matched": true,
+        "notes": "13/13 corruptions exit 1 and the unmodified report exits 0. negative controls section8: PASS"
+      },
+      {
+        "cmd": "Reviewer corruptions (N3 overreach sentence, 'certified error bound' wording, budget kind S→G) checked with check_section8.py --no-chain --report <scratch copy>",
+        "matched": false,
+        "notes": "All three corruptions PASS the checker, so the checker has coverage gaps (F4). The author did not claim these cases are covered."
+      },
+      {
+        "cmd": "patch -R on a scratch copy of TECHNICAL_REPORT.md; git hash-object; shasum -a 256",
+        "matched": true,
+        "notes": "Pre-image blob 1af9c639… equals the diff index, and SHA-256 118616e5… equals pre_task_report_sha256. No deleted lines: the patch only adds lines."
+      },
+      {
+        "cmd": "make stage0-verify",
+        "matched": true,
+        "notes": "stage0-verify: VERIFIED OK, both optimization levels; negative control PASS at both. The author did not run this."
+      },
+      {
+        "cmd": "verify_regressions built from sim/verify_regressions.cpp with the Makefile flags into data/lab/scratch/bin, then run (equivalent to make verify)",
+        "matched": true,
+        "notes": "SUMMARY: 30 passed, 0 failed. Matches the author."
+      },
+      {
+        "cmd": "replay binary built from sim/replay_f1_h1_i1_fixed_tqli.cpp into scratch; --check --no-write; --self-test-boundaries; --self-test-fail (equivalent to make replay-check)",
+        "matched": true,
+        "notes": "Exit codes were 0, 0 and 1. The required self-test-fail returns status 1, as expected. Summary lines: REPLAY REGRESSION CHECKS: 82 passed, 0 failed; boundary self-test 11/11. This matches the author's report that the final '81 passed, 1 failed' comes from the required corruption self-test. The run went past the 600 s foreground limit and finished in the background."
+      }
+    ],
+    "claim_dispositions": [
+      {
+        "statement": "Of the 29 pre-registered draft-cited threshold verdicts, 4 have a margin larger than the largest stated primary budget figure, 9 within it, and 16 have no stated budget figure.",
+        "disposition": "supported_with_caveats",
+        "notes": "The arithmetic and the frozen rule are reproduced exactly. However, 4 of these labels (I16–I19) depend on admitting the cap-effect S figure for converged values (F1). Three NO-BUDGET labels (I12–I14) are inconsistent with I11's P budget (F2)."
+      },
+      {
+        "statement": "B6C-02, B6D-04 X2/X3 and B6D-05 have margins of 0.0065 to 0.0108 pp, within the stated cap-versus-stopping-rule differences of 0.044 pp (X1, X2) and 0.55 pp (X3); these are empirical solver differences, not error bounds.",
+        "disposition": "supported_with_caveats",
+        "notes": "The numbers are correct (CLAIMS_REGISTER.md:409, :511, :512, :515; REPORT_STAGE2.md:111). The comparison is meaningful for B6C-02, which is a capped value. For the converged values B6D-04 and B6D-05, the cap effect characterises capped solves, and PREREG_STAGE2.md:107 sets r_k=0. The 'not robust' reading is not supported without that qualification."
+      },
+      {
+        "statement": "The B4k UNCERTIFIED verdict at (0.474,0.2,40) has a margin of 1e-10 against the step-1 tolerance, within the stated 5e-8 print resolution; neither minK rule is adopted.",
+        "disposition": "supported",
+        "notes": "CLAIMS_REGISTER.md:489 and B4k REPORT.md:178. Both rules are shown and OD-005 is respected."
+      },
+      {
+        "statement": "The stage-2b X3 FAIL at G_ref (margin 0.0015 pp) lies within its stated h-ladder rung (0.0308 pp); at G_h16 the margin (0.0263 pp) only slightly exceeds its rung (0.0248 pp).",
+        "disposition": "supported",
+        "notes": "Checked against CLAIMS_REGISTER.md:546. ladder.csv S100_H25 and S100_H16 (two-centre) X3 equal 1.9015% and 1.9263%, which confirms G_ref is h=0.25 and G_h16 is h=0.16. The L differences 0.0201 and 0.0132 are recomputed correctly."
+      },
+      {
+        "statement": "Once the exterior-condition change (supplementary X) is admitted, every audited B6d bound verdict lies within it; this restates B6D-17 and selects neither condition.",
+        "disposition": "supported",
+        "notes": "Follows arithmetically from B6D-17 (:547), B6D-23 (:553) and B6D-33 (:563). It is correctly scoped as supplementary."
+      },
+      {
+        "statement": "No committed artifact states an applicable error figure for B1-03, B2-01, B2-02, B2-20, B4S-03, B4S-05, the B4k step-3b and dual-tolerance Δ values, B6D-14, B6D-22, or (primary kinds) B2-03, B2-04, B6D-15 and B6D-23.",
+        "disposition": "supported_with_caveats",
+        "notes": "This holds under the author's frozen applicability judgement, with one exception. For the B4k dual-tolerance and step-3b Δ values, the committed artifacts (B4S_CONSISTENCY_AUDIT.md:86, dual_tolerance.csv minK_tol_prosp, PREREG_STEP3.md:82) state a per-setting half-printed-unit allowance of the same kind as the P figure used for I11 (F2)."
+      }
+    ],
+    "independence_note": "This review was done in a fresh session. I did not write the work under review. What I did:\n- Read TASK.json, AUTHOR_RESULT.json and the full PATCH.diff.\n- Read every register line the preregistration cites: B1 lines 291–297, B2 lines 308–311 and 327, C1A-03 and C1A-04, B6C-02, B4S-03 and B4S-05, B4K-03, -04, -09 and -13, and B6D lines 511–515, 544–563.\n- Read the underlying committed sources: the B6d REPORT_STAGE2.md cap-effect table and PREREG_STAGE2.md r_k rule, the B4k dual-tolerance audit and CSV, the C1a AUDIT.md, b2_summary.txt §11, stage2d/ladder.csv and c1_virial/convergence.csv.\n- Independently re-derived all 29 margins and labels with my own script from hand-transcribed values; 0 differences.\n- Ran a discriminating control on the S-budget applicability.\n- Re-ran section8_margins --check, check_section8.py and the 13 negative controls, plus three corruptions of my own; all three passed the checker.\n- Verified by reverse-patching that TECHNICAL_REPORT.md changed only by additions, matching both the pre-image blob and the SHA-256.\n- Ran make stage0-verify directly. For verify and replay-check I built the same sources with the Makefile flags into the scratch area and ran the same steps; the replay run finished in the background after the foreground timeout.\nAll my temporary files are under data/lab/scratch/. The author cites no literature references, so there was nothing to verify there. Same-provider limitation: this is a Claude review of Claude work and is not the cross-provider read that OD-008 and OD-009 require."
+  },
+  "note": "Recorded verbatim by the lab runner from its local invocation log, under owner decision OD-003 (option A). This record is provenance only. It does not change the status of any claim; claims-register updates require a reviewed lab PR.",
+  "revision_note": "This review is of an earlier revision whose patch is not the integrated one; the integrated revision has its own record."
+}

@@ -1,0 +1,9 @@
+# R6 comparison log (rule: CK fields except wall_s + S1 fields string-identical)
+command: sh -c g++ -O3 -std=c++17 -Wall -o $LAB_SCRATCH/d2r8/wc_R6/e7bc2 sim/lab/b6d/stage2b/e7_two_body_b6d_bc2.cpp && $LAB_SCRATCH/d2r8/wc_R6/e7bc2 one G_h32 64 80 0.32 two 37 1000000 1e-11 5000,1000000 bc=two > $LAB_SCRATCH/d2r8/wc_R6/raw.txt  env overrides: {}
+wall_s=2.9 exit=0 timeout=False opfail=''
+INFO cap=5000 wall_s committed 0.7051 rerun 0.6910
+INFO cap=1000000 wall_s committed 1.5697 rerun 1.5009
+compared 88 fields (2 rows x (43 CK fields - wall_s + 2 S1 fields)); differing: 0
+INFO rerun cap=5000 F_ext=-3.730289420893455e-02 converged=0 n=5000
+INFO rerun cap=1000000 F_ext=-3.730315470738304e-02 converged=1 n=11091
+VERDICT R6: REPRODUCED-WITHIN-TOLERANCE

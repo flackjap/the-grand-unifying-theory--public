@@ -1,0 +1,6 @@
+control: B6D-17 restriction removed from the Section 4.5 Q3 bullet (review R-01)
+mutation: 'was measured for $X_3$ at $R_0=24$ only: $X_1$ and $X_2$ have no admissible limit (B6D-36), and other $R_0$ were not tested. [reg: B6D-17;' -> 'applies to all three quantities. [reg: B6D-17;'
+exit: 1
+expected rules: ['F8']
+FAIL F8: force line 76: B6D-17 cited without the restriction of its register note (X3 at R0=24 only; B6D-36; other R0 not tested)
+RESULT: FAIL (1 failures; rules F8)

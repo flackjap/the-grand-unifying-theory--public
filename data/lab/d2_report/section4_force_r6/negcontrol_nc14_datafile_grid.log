@@ -1,0 +1,7 @@
+control: location of the stage-2b X2 maximum altered from G_r80 to G_h16
+mutation: 'holds in 12 of 12 (maximum 0.4581%, `G_r80`, $R_0=24$)' -> 'holds in 12 of 12 (maximum 0.4581%, `G_h16`, $R_0=24$)'
+exit: 1
+expected rules: ['INNER-V1']
+FAIL INNER-V1: force: 2b Q1 X2 max location: quoted 'G_h16', source grid='G_r80'
+FAIL INNER-V1: force: r6 2b Q1 X2 max value and location (B6D-15 bullet): quoted 'G_h16', source grid='G_r80'
+RESULT: FAIL (2 failures; rules INNER-V1)

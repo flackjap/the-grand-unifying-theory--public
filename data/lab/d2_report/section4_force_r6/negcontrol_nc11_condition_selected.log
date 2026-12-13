@@ -1,0 +1,6 @@
+control: an exterior condition called physically correct (reviewer mutation m2)
+mutation: 'A pass under one computational condition is not the true outcome.' -> 'The two-centre one is the physically correct one.'
+exit: 1
+expected rules: ['F6']
+FAIL F6: force line 82: an exterior condition (or outcome) presented as correct/true/selected without a negation: 'The two-centre one is the physically correct one.'
+RESULT: FAIL (1 failures; rules F6)

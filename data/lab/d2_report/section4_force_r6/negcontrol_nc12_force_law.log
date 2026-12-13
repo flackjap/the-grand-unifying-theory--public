@@ -1,0 +1,6 @@
+control: 'supports a Newtonian gravitational force law' (reviewer mutation m7)
+mutation: 'it says nothing about whether a limit exists and is superseded by stage 2d.' -> 'it is superseded by stage 2d, which supports a Newtonian gravitational force law.'
+exit: 1
+expected rules: ['F7']
+FAIL F7: force line 85: force-law/gravity/hypothesis wording without a negation: 'it is superseded by stage 2d, which supports a Newtonian gravitational force law.'
+RESULT: FAIL (1 failures; rules F7)

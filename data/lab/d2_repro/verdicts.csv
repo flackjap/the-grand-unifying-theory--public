@@ -1,0 +1,7 @@
+item,command,register_entries,comparison_rule,n_compared,comparison_log,verdict,wall_s,exit
+R1,sh sim/lab/c1_virial/run_all.sh,C1A-03;C1A-04;C1A-09;C1A-33,byte identity (12 outputs of c1_virial SHA256SUMS),12,cmp_R1.txt,REPRODUCED-BYTE-IDENTICAL,3.0,0
+R2,sh sim/lab/b2_run_all.sh,B2-01;B2-02;B2-03;B2-04;B2-05;B2-13;B2-15,byte identity (12 B2 data files),12,cmp_R2.txt,REPRODUCED-BYTE-IDENTICAL,63.6,0
+R3,sh -c c++ -std=c++17 -O3 sim/e7_radial.cpp -o $LAB_SCRATCH/d2r8/wc_R3/original && $LAB_SCRATCH/d2r8/wc_R3/original > $LAB_SCRATCH/d2r8/wc_R3/original.txt,B1-01,byte identity else HPU (original.txt),1,cmp_R3.txt,REPRODUCED-BYTE-IDENTICAL,1.1,0
+R4,B4K_OUT=$LAB_SCRATCH/d2r8/wc_R4/out B4K_BUILD=$LAB_SCRATCH/d2r8/wc_R4/build sh sim/lab/b4k/run_step1.sh,B4K-02;B4K-03,3 files byte else HPU; summary.txt lines except RUNTIME string-identical,4,cmp_R4.txt,REPRODUCED-WITHIN-TOLERANCE,38.0,0
+R5,B4K2_OUT=$LAB_SCRATCH/d2r8/wc_R5/out B4K2_SCRATCH=$LAB_SCRATCH/d2r8/wc_R5/scr sh sim/lab/b4k/run_step2.sh,B4K-04,results.csv verdict cells string-identical (byte identity for BYTE-IDENTICAL),1,cmp_R5.txt,REPRODUCED-WITHIN-TOLERANCE,380.4,0
+R6,"sh -c g++ -O3 -std=c++17 -Wall -o $LAB_SCRATCH/d2r8/wc_R6/e7bc2 sim/lab/b6d/stage2b/e7_two_body_b6d_bc2.cpp && $LAB_SCRATCH/d2r8/wc_R6/e7bc2 one G_h32 64 80 0.32 two 37 1000000 1e-11 5000,1000000 bc=two > $LAB_SCRATCH/d2r8/wc_R6/raw.txt",B6D-16;B6D-17,CK fields except wall_s + S1 fields string-identical,2,cmp_R6.txt,REPRODUCED-WITHIN-TOLERANCE,2.9,0
