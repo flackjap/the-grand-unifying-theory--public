@@ -1,0 +1,8 @@
+PASS C1: det P(lam) == lam^2 (lam^2+1)^2 at 8 points (degree 6)
+PASS C2: rank P(i) = 2 (expected 2)
+PASS C3: (M-i)z0 = 0 and (M-i)z1 = z0
+PASS C4: P(i)v0 = 0 and P'(i)v0 = 0 (Keldysh chain v0, v1 = 0)
+PASS C5: Gram(E on E_i) = [[0j, -2j], [2j, (2+0j)]], det = (-4+0j) < 0 => n^-(E|E_i) = 1
+PASS C6: -iP'(i): v0^*(.)v0 = 0j; 2x2 block [[(2-0j), -2j], [2j, (2-0j)]], det 0, trace 4, (3,3) entry 2 => PSD, n^- = 0
+PASS C7: n^-(K) - [S<0] = 2; energy-form count 2 (agrees); pencil-form (3.8) count 0 (disagrees)
+RESULT: PASS (7/7 checks)

@@ -1,0 +1,171 @@
+{
+  "schema": "gutlab-review-record/1",
+  "task_id": "t1214-5a204a",
+  "task_title": "D2 r12 (size-bounded, single section): technical-report Section 11 'Open problems', backed by a pre-registered open-question consistency audit that compares every Track B/C register OPEN_QUESTION entr",
+  "track": "D",
+  "task_author_provider": "claude",
+  "reviewer_provider": "claude",
+  "reviewer_model": "claude-opus-5-5",
+  "reviewer_session": "bc703a03-b8e4-408f-9493-b89fc6bf0114",
+  "invocation_id": 322,
+  "reviewed_at": "2026-12-14T13:36:09+01:00",
+  "independence": "same-provider",
+  "revision": 1,
+  "reviewed_patch_sha256": "05446bc7501018fc7d1fa6647b738b33ce2e99dc0f6b5aec5bef36b0ebcafdb1",
+  "integrated_revision": true,
+  "commit_sha": "bf37479940ca3cb3684197ccc27f98b2450bd735",
+  "pr": "https://github.com/flackjap/the-grand-unifying-theory/pull/94",
+  "verdict": "accept",
+  "review": {
+    "verdict": "accept",
+    "summary": "Revision r1 of D2 r12 holds up under independent re-execution, and I found no unresolved critical or major problems.\n\n**Hashes and the write fence.** The register, article and PREREG SHA-256 values match P1. I removed the Section-11 block and the one header note from the current report. The result is byte-identical to the base blob in the patch (git blob e4da3394…, SHA-256 2e429e89…). So no text outside the markers or the note line changed. All 15 patched files are within scope_paths, and the patch contains no binary files.\n\n**Extraction and search.** My own math-aware parser of the register gives 61 in-scope OPEN_QUESTION entries, with the same ID set, kinds and statuses as audit.csv. A naive split gives 59, as the report says. My own S1 citation search over the reconstructed pre-task report and the article reproduces all 120 hits and the same 6 NOT-CITED entries.\n\n**Regeneration and checks.** Run in scratch, audit_search.py and make_audit_csv.py regenerate search_hits.csv, settled_scan.csv and audit.csv byte-identically. check_section11 passes, and all 15 negative controls plus both positive controls behave as claimed.\n\n**Section 11 tags and wording.** All 114 register tags in Section 11 match the register. Every 'answered / partly answered / conditional' phrase I checked agrees with the register's per-entry notes and claim cells: B4K-17, B4K-19, B4K-20, B4K-27, B4S-23, B4S-24, B6C-15, B6C-16, B6C-17, B6D-10, B6D-20, C1A-24 and the parked items. The r1 fixes for F1 and F4–F6 are correct.\n\n**Audit verdicts.** All three STALE-OPEN verdicts (TR:155, TR:156, TR:620; ART:89, ART:116) are right. I read every settled-language line that cites an in-scope open entry and found no missed OVERSTATED case. Erratum E1 (B4K-19, B6C-15 and B6C-16 retyped to PARTIAL) follows the register notes and changes no verdict.\n\n**Mandatory checks.** My re-runs pass: make verify 30/0, make replay-check 82/0 with 11/11 boundary controls and the required failing self-test, and make stage0-verify VERIFIED OK at both optimization levels.\n\n**Remaining findings (minor or suggestions).**\n- Rule O1, and the labelling and tag rules, only inspect bullet and table rows. An injected editorial or prose line saying an open item is 'proven' passes, but the success criterion says 'no line'. The current text is clean by my manual scan.\n- Deviation D1 adds 'never' as a negator. The frozen PREREG does not list it, so D1 is not purely 'stricter': 'never seriously doubted, proven' now passes.\n- A malformed tag such as '[reg:ID; …]' is silently ignored.\n- The mandatory checks could not be run on an exact head SHA, and the PREREG freeze ordering cannot be verified here. Both are disclosed and left for the integrator.",
+    "findings": [
+      {
+        "id": "R1",
+        "severity": "minor",
+        "target": "sim/lab/d2_report/check_section11.py (rules O1, L1, R1: unit definition)",
+        "finding": "The checker applies settled-language, label and tag checks only to statement units (lines starting '- ' or table rows). The task's success criterion says the checker verifies that 'no line in Section 11 applies settled-result language … to an OPEN_QUESTION entry'. An '*Editorial:*' line or a plain prose line inside the block is not checked, so an overstatement placed there would pass. The current Section 11 has no such violation: my manual scan of its non-unit lines (4 editorial lines, headings) found only negated uses ('not resolved').",
+        "evidence": "Mutation editorial_inject ('*Editorial:* The continuum $l=0$ count (B4S-23) is proven.') -> check_section11 exit 0. Mutation plain_para_inject ('The continuum $l=0$ count of B4S-23 is now proven and settled.') -> exit 0. Both via python3 -I data/lab/scratch/rev/ctrl.py.",
+        "confidence": "high",
+        "requested_action": "Under a dated deviation, extend O1 to every non-heading line in the block that names an in-scope OPEN_QUESTION ID, or else require every non-editorial line to be a unit. Add a negative control for an injected editorial or prose line. This can be done now or queued for the follow-up task."
+      },
+      {
+        "id": "R2",
+        "severity": "minor",
+        "target": "Deviation D1 (docs/lab/D2_R12_REPORT.md §7; check_section11.py NEG)",
+        "finding": "D1 is described as making O1 'stricter, not weaker'. It also adds 'never' to the negator list, and the frozen PREREG P7 list (not, no, nor, neither, un-) does not contain it. This widens the exemption, so 'never … proven' now passes. Section 11 does not use 'never', so the pass did not depend on it. The deviation note is still inaccurate on this point.",
+        "evidence": "Mutation never_doubted ('…; never seriously doubted, proven.') -> exit 0. NEG = re.compile(r\"(?i)^(not|no|nor|neither|never|un-)$\") in check_section11.py. The PREREG P7 O1 text lists not, no, nor, neither and un- only.",
+        "confidence": "high",
+        "requested_action": "Either remove 'never' from NEG, or state in D1 that adding 'never' is a widening relative to PREREG P7 and add a control for it."
+      },
+      {
+        "id": "R3",
+        "severity": "suggestion",
+        "target": "check_section11.py R1 tag parsing",
+        "finding": "Tags that do not match the exact '[reg: ' form (for example '[reg:B4K-27; OPEN_QUESTION; UNREVIEWED]', which carries a wrong status) are silently ignored. Rule A2 catches this only when the entry is cited nowhere else in the section.",
+        "evidence": "Mutation malformed_tag_dup, which replaces the B4K-27 tag in the §11.4 OQ5 line with a malformed one that has the wrong status: exit 0, because B4K-27 is also correctly cited in §11.8.",
+        "confidence": "high",
+        "requested_action": "Flag any '[reg' substring that does not parse as a well-formed tag."
+      },
+      {
+        "id": "R4",
+        "severity": "suggestion",
+        "target": "Rule O1 term list and semantics",
+        "finding": "O1 is lexical. 'there is no doubt: established' passes, because 'no' falls inside the three-word window, which the PREREG permits. Words such as 'demonstrated' and phrases such as 'Fully answered' or 'answers it unconditionally' are not screened at all. The author discloses the limitation in general terms ('not only proven').",
+        "evidence": "Mutations no_doubt, demonstrated, answered_fully and unconditional_answer each give exit 0.",
+        "confidence": "high",
+        "requested_action": "Disclose the limitation more fully in the README. Optionally add 'demonstrat*', 'fully answered' and 'unconditional*' under a stricter deviation."
+      },
+      {
+        "id": "R5",
+        "severity": "minor",
+        "target": "docs/lab/D2_R12_REPORT.md §6 and F7",
+        "finding": "The success criterion requires make verify, make replay-check and make stage0-verify on the exact head, and P0 relies on the PREREG having been frozen before drafting. The snapshot has no git history, so neither can be established here. The author discloses both.",
+        "evidence": "Report §6 and F7. My re-runs pass on the working tree.",
+        "confidence": "high",
+        "requested_action": "The integrator re-runs the three gates on the exact head and confirms that the commit with PREREG.md and PREREG.sha256.txt precedes the Section-11 drafting commit."
+      }
+    ],
+    "reproduced": [
+      {
+        "cmd": "python3 -I sim/lab/d2_report/check_section11.py",
+        "matched": true,
+        "notes": "check_section11: 70 units, 61 in-scope open entries, 61 audit rows (CONSISTENT 52, NOT-CITED 6, STALE-OPEN 3), 0 failures -> PASS"
+      },
+      {
+        "cmd": "python3 -I sim/lab/d2_report/run_negative_controls_section11.py",
+        "matched": true,
+        "notes": "15 mutations caught; unmodified state and PC2 pass. The script works on tempdir copies and does not mutate tracked files."
+      },
+      {
+        "cmd": "python3 -I data/lab/scratch/regen11/audit_search.py --outdir data/lab/scratch/regen11; python3 -I data/lab/scratch/regen11/make_audit_csv.py; cmp vs committed",
+        "matched": true,
+        "notes": "Pre-task SHA matches P1; 61 entries; 94 settled-scan lines. search_hits.csv, settled_scan.csv and audit.csv are all byte-identical to the committed files."
+      },
+      {
+        "cmd": "python3 -I data/lab/scratch/rev/indep.py (own math-aware register parser, tag check, pre-task reconstruction)",
+        "matched": true,
+        "notes": "61 in-scope entries with the same ID set as audit.csv; kinds and statuses match; all Section-11 [reg:] tags match the register. The only reported 'mismatch' is the literal format example `[reg: ID; KIND; STATUS]` in an editorial line. Reconstructed pre-task report SHA-256 2e429e89…, 929 lines."
+      },
+      {
+        "cmd": "git hash-object data/lab/scratch/rev/pre_report.md; git hash-object publication/2026-12/TECHNICAL_REPORT.md",
+        "matched": true,
+        "notes": "e4da3394… equals the patch pre-image index and c3a11d40… equals the post-image. Text outside the block and the note is identical to base. The patch has no '-' lines for the report."
+      },
+      {
+        "cmd": "python3 -I data/lab/scratch/rev/s1.py (own S1 citation search incl. ranges)",
+        "matched": true,
+        "notes": "120 hits, the same tr_lines and article_lines for all 61 rows, and the same NOT-CITED set (B6-10, B6-12, B6-14, B6-16, B6C-15, B6C-16)."
+      },
+      {
+        "cmd": "naive '|' split extraction",
+        "matched": true,
+        "notes": "Gives 59, as the report states."
+      },
+      {
+        "cmd": "python3 -I data/lab/scratch/rev/ctrl.py (10 discriminating mutations)",
+        "matched": false,
+        "notes": "'not only proven but resolved' is caught. Seven mutations pass the checker: never-negated, 'no doubt: established', editorial inject, prose inject, 'Fully answered', 'answers it unconditionally', and a malformed duplicate tag. 'demonstrated' also passes because it is outside the term list, and 'un-proven' passes as intended. These are the basis of findings R1–R4. The current Section 11 text contains none of these patterns."
+      },
+      {
+        "cmd": "make verify",
+        "matched": true,
+        "notes": "SUMMARY: 30 passed, 0 failed (exit 0)"
+      },
+      {
+        "cmd": "make replay-check",
+        "matched": true,
+        "notes": "REPLAY REGRESSION CHECKS: 82 passed, 0 failed; BOUNDARY SELF-TEST SUMMARY: 11/11; --self-test-fail exited 1 as required (exit 0)"
+      },
+      {
+        "cmd": "make stage0-verify",
+        "matched": true,
+        "notes": "stage0-verify: VERIFIED OK, both optimization levels (exit 0). Built binaries removed afterwards; sim/ listing is back to its prior state."
+      },
+      {
+        "cmd": "python3 -I -B sim/lab/d2_report/check_section10.py; check_section8.py",
+        "matched": true,
+        "notes": "Both fail, as disclosed: section10 fails S0 on changed register and article; section8 fails T1. Pre-existing, not caused by this task."
+      }
+    ],
+    "claim_dispositions": [
+      {
+        "statement": "Audit verdicts over the 61 in-scope OPEN_QUESTION entries are unchanged by revision r1: 52 CONSISTENT, 0 OVERSTATED, 3 STALE-OPEN (B4K-17, B4S-23, B4S-24), 6 NOT-CITED.",
+        "disposition": "supported",
+        "notes": "I regenerated the audit byte-identically, independently reproduced extraction and S1, and read the STALE-OPEN lines (TR:155, 156, 620; ART:89, 116) and every settled-scan line citing an in-scope entry. I did not see the r0 audit, so the 'unchanged' part rests on the author's diff, but the counts and verdicts are reproduced."
+      },
+      {
+        "statement": "Erratum E1: the frozen P3 map typed B4K-19 as FULL and B6C-15/B6C-16 as CONDITIONAL. The register per-entry notes (lines 982, 826, 827) say 'Answered in part' and 'Partly answered'. Under the P3 definitions all three are PARTIAL. The corrected counts are 4 FULL, 3 CONDITIONAL and 9 PARTIAL.",
+        "disposition": "supported",
+        "notes": "Register lines 826, 827 and 982 read as quoted. The other P3 types agree with notes 850, 852, 854, 855, 861, 862, 966 and 984. No verdict depends on the retyping."
+      },
+      {
+        "statement": "Section 11 no longer describes B4K-19, B6C-15 or B6C-16 as answered beyond what the register states. B4K-27 is now given as partly answered by step 5, as its register note states, where r0 said step 5 does not answer it.",
+        "disposition": "supported",
+        "notes": "Compared with the register notes and the claim cells of B4K-29/31/32/10, B6D-02/07/08/09/11/12 and B4K-36…40/44. The wording matches, including the numbers 0.044 pp and 0.55 pp."
+      },
+      {
+        "statement": "check_section11.py passes on the revised Section 11: 70 units, 61 in-scope open entries, 61 audit rows, 0 failures.",
+        "disposition": "supported",
+        "notes": "Re-run with identical output."
+      },
+      {
+        "statement": "After deviation D1 (explicit negator list), all 15 negative-control mutations are caught, including 'unconditionally proven', 'no longer open, proven' and 'under premises shown to hold'. The negated positive control 'not proven' passes.",
+        "disposition": "supported_with_caveats",
+        "notes": "Reproduced. However, D1 also adds 'never', which is not in the PREREG list, so the rule is not purely stricter (R2). O1 also skips non-unit lines (R1)."
+      },
+      {
+        "statement": "Only lines inside the Section-11 markers changed in revision r1, and the register, article and PREREG SHA-256 values are unchanged.",
+        "disposition": "supported_with_caveats",
+        "notes": "Hashes verified, and the whole-patch invariant verified via the base blob hash. I cannot see the r0 state, so the r0→r1 line list is not independently checked."
+      },
+      {
+        "statement": "The mandatory checks pass on the working tree: make verify 30 passed, 0 failed; make replay-check 82 passed, 0 failed, boundary self-test 11/11, --self-test-fail exits 1 as required; make stage0-verify VERIFIED OK at both optimization levels.",
+        "disposition": "supported_with_caveats",
+        "notes": "Reproduced on the working tree. This is not an exact head SHA, which is unavailable here (R5)."
+      }
+    ],
+    "independence_note": "I worked as a fresh-session Claude reviewer, so this is a same-provider review only. I independently wrote and ran these scripts in data/lab/scratch/rev and data/lab/scratch/regen11:\n- my own math-aware register parser, which reproduced the 61-entry extraction, the 59 count from a naive split, and the kind and status match for every Section-11 tag and audit row;\n- a reconstruction of the pre-task report, checked against the patch's base git blob (e4da3394) and post-image blob (c3a11d40);\n- my own S1 citation search including ranges, which reproduced all 120 hits and the NOT-CITED set;\n- a scratch regeneration of audit_search.py and make_audit_csv.py, which gave byte-identical outputs.\n\nI also manually read every STALE-OPEN draft line and every settled-language line that cites an in-scope entry. I compared every 'answered' phrase in Section 11 with the register's per-entry notes and claim cells. I wrote 10 discriminating O1/R1 mutations beyond the author's controls. I re-ran check_section11, the negative controls, make verify, make replay-check and make stage0-verify, and I confirmed that the earlier section checkers fail as disclosed. Built binaries were removed and no __pycache__ was left behind. The task cites no external references, so I did no literature verification."
+  },
+  "note": "Recorded verbatim by the lab runner from its local invocation log, under owner decision OD-003 (option A). This record is provenance only. It does not change the status of any claim; claims-register updates require a reviewed lab PR."
+}

@@ -1,0 +1,62 @@
+entry_id,kind,status,verdict,tr_lines,article_lines,answering_entries,answer_type,reason
+B1-15,OPEN_QUESTION,UNREVIEWED,CONSISTENT,165,-,-,NONE,"every citing line presents it as open, no unsupported answer"
+B1-16,OPEN_QUESTION,UNREVIEWED,CONSISTENT,159,-,-,NONE,"every citing line presents it as open, no unsupported answer"
+B1-17,OPEN_QUESTION,UNREVIEWED,CONSISTENT,70;159;645,-,-,NONE,"every citing line presents it as open, no unsupported answer"
+B1-18,OPEN_QUESTION,UNREVIEWED,CONSISTENT,165,-,B2-01,PARTIAL,"TR:165 open; P3 PARTIAL (six rows only, B2-01)"
+B2-22,OPEN_QUESTION,UNREVIEWED,CONSISTENT,157,-,B4K-24;B4K-25,PARTIAL,"TR:157 presents the Hessian/GSS question as open; P3 PARTIAL (l=0 part only, conditional)"
+B2-23,OPEN_QUESTION,UNREVIEWED,CONSISTENT,157,-,-,NONE,"every citing line presents it as open, no unsupported answer"
+B2-24,OPEN_QUESTION,UNREVIEWED,CONSISTENT,162,-,-,NONE,"every citing line presents it as open, no unsupported answer"
+B2-25,OPEN_QUESTION,UNREVIEWED,CONSISTENT,162;200,-,-,NONE,"every citing line presents it as open, no unsupported answer"
+B2-26,OPEN_QUESTION,UNREVIEWED,CONSISTENT,159;645,-,-,NONE,"every citing line presents it as open, no unsupported answer"
+B2-27,OPEN_QUESTION,UNREVIEWED,CONSISTENT,164,-,-,NONE,"every citing line presents it as open, no unsupported answer"
+B2-28,OPEN_QUESTION,UNREVIEWED,CONSISTENT,165;654;715,-,-,NONE,"every citing line presents it as open, no unsupported answer"
+B2-29,OPEN_QUESTION,UNREVIEWED,CONSISTENT,162;726,-,-,NONE,"every citing line presents it as open, no unsupported answer"
+B2-30,OPEN_QUESTION,UNREVIEWED,CONSISTENT,164,-,B4K-38,PARTIAL,TR:164 open; P3 PARTIAL
+B2-31,OPEN_QUESTION,UNREVIEWED,CONSISTENT,164,-,-,NONE,"every citing line presents it as open, no unsupported answer"
+B2-42,OPEN_QUESTION,UNREVIEWED,CONSISTENT,163,-,-,NONE,"every citing line presents it as open, no unsupported answer"
+C1A-19,OPEN_QUESTION,REVIEWED-CROSS-PROVIDER,CONSISTENT,479;533;540,107,-,NONE,"every citing line presents it as open, no unsupported answer"
+C1A-20,OPEN_QUESTION,UNREVIEWED,CONSISTENT,479;541,-,-,NONE,"every citing line presents it as open, no unsupported answer"
+C1A-21,OPEN_QUESTION,REVIEWED-CROSS-PROVIDER,CONSISTENT,479;519,39,-,NONE,TR:519 and ART:39 present it as open; C1N-01 'unknown whether novel' is not an answer
+C1A-22,OPEN_QUESTION,UNREVIEWED,CONSISTENT,479;542,-,-,NONE,"every citing line presents it as open, no unsupported answer"
+C1A-23,OPEN_QUESTION,REVIEWED-CROSS-PROVIDER,CONSISTENT,479;543,107,-,NONE,"every citing line presents it as open, no unsupported answer"
+C1A-24,OPEN_QUESTION,REVIEWED-CROSS-PROVIDER,CONSISTENT,479;544,-,-,PARTIAL,"TR:544 states only the still-open parts, as the amended register cell does"
+B6-09,OPEN_QUESTION,REVIEWED-SAME-PROVIDER,CONSISTENT,435,69,-,NONE,"every citing line presents it as open, no unsupported answer"
+B6-10,OPEN_QUESTION,UNREVIEWED,NOT-CITED,-,-,-,NONE,no draft line cites it; S3 attaches no sentence
+B6-11,OPEN_QUESTION,UNREVIEWED,CONSISTENT,436,-,-,NONE,"every citing line presents it as open, no unsupported answer"
+B6-12,OPEN_QUESTION,UNREVIEWED,NOT-CITED,-,-,B6C-05,FULL,no draft line cites it; P3 FULL answer B6C-05 is itself cited (ART:65)
+B6-13,OPEN_QUESTION,UNREVIEWED,CONSISTENT,435,69;109,-,NONE,"every citing line presents it as open, no unsupported answer"
+B6-14,OPEN_QUESTION,UNREVIEWED,NOT-CITED,-,-,-,NONE,no draft line cites it; S3 attaches no sentence
+B6-15,OPEN_QUESTION,UNREVIEWED,CONSISTENT,436,-,-,NONE,"every citing line presents it as open, no unsupported answer"
+B6-16,OPEN_QUESTION,UNREVIEWED,NOT-CITED,-,-,-,NONE,no draft line cites it; S3 attaches no sentence
+B6C-15,OPEN_QUESTION,UNREVIEWED,NOT-CITED,-,-,B6D-08;B6D-09,PARTIAL,no draft line cites it; P3 CONDITIONAL answer B6D-08 with B6D-09 [erratum E1 r1: frozen P3 typed this CONDITIONAL; register note says partly answered -> PARTIAL; verdict unchanged]
+B6C-16,OPEN_QUESTION,UNREVIEWED,NOT-CITED,-,-,B6D-08;B6D-07;B6D-09,PARTIAL,no draft line cites it; P3 CONDITIONAL answer B6D-08/B6D-07 with B6D-09 [erratum E1 r1: frozen P3 typed this CONDITIONAL; register note says partly answered -> PARTIAL; verdict unchanged]
+B6C-17,OPEN_QUESTION,UNREVIEWED,CONSISTENT,432,-,B6D-18,FULL,"TR:432 states 'reduced, not removed' (B6D-18)"
+B6C-18,OPEN_QUESTION,UNREVIEWED,CONSISTENT,433,-,-,NONE,"every citing line presents it as open, no unsupported answer"
+B6C-19,OPEN_QUESTION,UNREVIEWED,CONSISTENT,433,-,-,NONE,"every citing line presents it as open, no unsupported answer"
+B4S-19,OPEN_QUESTION,UNREVIEWED,CONSISTENT,160,-,-,NONE,"every citing line presents it as open, no unsupported answer"
+B4S-20,OPEN_QUESTION,UNREVIEWED,CONSISTENT,158,-,-,NONE,"every citing line presents it as open, no unsupported answer"
+B4S-21,OPEN_QUESTION,UNREVIEWED,CONSISTENT,160,-,-,NONE,"every citing line presents it as open, no unsupported answer"
+B4S-22,OPEN_QUESTION,UNREVIEWED,CONSISTENT,161,-,-,NONE,"every citing line presents it as open, no unsupported answer"
+B4S-23,OPEN_QUESTION,UNREVIEWED,STALE-OPEN,155;237;274,-,B4K-25;B4K-22,CONDITIONAL,TR:155 (§3.8) asks whether the l=0 count is n(K0)-1=0 as fully open; the conditional continuum count B4K-25 (and the index theorem identified in B4K-22) is not mentioned on the line
+B4S-24,OPEN_QUESTION,REVIEWED-CROSS-PROVIDER,STALE-OPEN,156,89,B4K-25,CONDITIONAL,"TR:156 (§3.8) and ART:89 present the continuum zero-mode/Jordan structure as fully open; B4K-25 gives the generalized kernel span{(Phi,0),(X1,Phi)} under (A1)-(A3); not mentioned"
+B4S-25,OPEN_QUESTION,UNREVIEWED,CONSISTENT,166,-,-,NONE,"every citing line presents it as open, no unsupported answer"
+B4S-26,OPEN_QUESTION,UNREVIEWED,CONSISTENT,166;708,-,-,NONE,"every citing line presents it as open, no unsupported answer"
+B4S-27,OPEN_QUESTION,UNREVIEWED,CONSISTENT,66;164;644;717,-,-,NONE,"every citing line presents it as open, no unsupported answer"
+B4S-28,OPEN_QUESTION,UNREVIEWED,CONSISTENT,161,-,-,NONE,"every citing line presents it as open, no unsupported answer"
+B4S-29,OPEN_QUESTION,UNREVIEWED,CONSISTENT,161,-,-,NONE,"every citing line presents it as open, no unsupported answer"
+B4S-30,OPEN_QUESTION,UNREVIEWED,CONSISTENT,166,-,-,NONE,"every citing line presents it as open, no unsupported answer"
+B4S-31,OPEN_QUESTION,UNREVIEWED,CONSISTENT,166,-,-,NONE,"every citing line presents it as open, no unsupported answer"
+B4K-17,OPEN_QUESTION,REVIEWED-CROSS-PROVIDER,STALE-OPEN,278;620,81;107;116,B4K-25;B4K-26,CONDITIONAL,TR:620 (§7.4) and ART:116 present the continuum l=0 count as fully open ('do not answer' / 'remains an open question') without B4K-25's conditional answer on the line; TR:278 and ART:81/107 do state it
+B4K-18,OPEN_QUESTION,UNREVIEWED,CONSISTENT,231;279;616;707;744;832,-,-,NONE,"every citing line presents it as open, no unsupported answer"
+B4K-19,OPEN_QUESTION,UNREVIEWED,CONSISTENT,250;614;719,-,B4K-32,PARTIAL,"TR:250/614/719 cite B4K-32; TR:250 says 'answered in part', the register's own note wording (per-entry note: 'Answered in part by step 3c'); not fully open, not overstated [erratum E1 r1: frozen P3 typed this FULL; register note says partly answered -> PARTIAL; verdict unchanged]"
+B4K-20,OPEN_QUESTION,UNREVIEWED,CONSISTENT,220,-,B4K-22;C1N-02,FULL,TR:220 states the answer B4K-22 (special case of a published theorem)
+B6D-10,OPEN_QUESTION,UNREVIEWED,CONSISTENT,397;432,-,B6D-15;B6D-16,FULL,TR:432 states the finite-grid answer B6D-15/B6D-16
+B6D-11,OPEN_QUESTION,UNREVIEWED,CONSISTENT,397;425;430;462;595;720;747;795;831,-,-,NONE,"every citing line presents it as open, no unsupported answer"
+B6D-12,OPEN_QUESTION,UNREVIEWED,CONSISTENT,397;431;604,-,-,NONE,"every citing line presents it as open, no unsupported answer"
+B4K-27,OPEN_QUESTION,REVIEWED-SAME-PROVIDER,CONSISTENT,280,81;107,B4K-36;B4K-37;B4K-38,PARTIAL,TR:280 and ART:81 state the partial step-5 reductions B4K-36..38; ART:107 states 'open'
+B4K-28,OPEN_QUESTION,UNREVIEWED,CONSISTENT,281,-,-,NONE,"every citing line presents it as open, no unsupported answer"
+B4K-35,OPEN_QUESTION,UNREVIEWED,CONSISTENT,282,-,-,NONE,"every citing line presents it as open, no unsupported answer"
+B4K-44,OPEN_QUESTION,UNREVIEWED,CONSISTENT,283,-,-,NONE,"every citing line presents it as open, no unsupported answer"
+B6D-20,OPEN_QUESTION,UNREVIEWED,CONSISTENT,397;430;434;595;607;702;720;721;928,-,B6D-22;B6D-23;B6D-24,PARTIAL,"cited as open (TR:430/434/595/702/928); P3 PARTIAL so STALE-OPEN cannot apply; see side finding SF-1 (TR:607/720/721 say the B6c tests were not re-scored under the two-centre condition, which B6D-22..24 did)"
+B6D-28,OPEN_QUESTION,UNREVIEWED,CONSISTENT,425;430;434;595,-,-,NONE,"every citing line presents it as open, no unsupported answer"
+B6D-37,OPEN_QUESTION,UNREVIEWED,CONSISTENT,397;434;595;702,-,-,NONE,"every citing line presents it as open, no unsupported answer"

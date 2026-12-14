@@ -1,0 +1,9 @@
+claim,kind,verdict,evidence
+B6D-13,NUMERICAL_OBSERVATION,NOT_CHECKED,Archived gate receipt consistent but no fresh comparison
+B6D-14,NUMERICAL_OBSERVATION,CONFIRMED,V4 recomputes both PASS control scores
+B6D-15,NUMERICAL_OBSERVATION,CONFIRMED,V2 reproduces both bounds and archived convergence flags
+B6D-16,NUMERICAL_OBSERVATION,CONFIRMED_WITH_CAVEATS,V2 recovers both exceedances from archive and V3 is operationally unchecked
+B6D-17,NUMERICAL_OBSERVATION,CONFIRMED,V2 reproduces all 36 sensitivity statuses
+B6D-18,NUMERICAL_OBSERVATION,CONFIRMED,V2 reproduces all 12 binding drift statuses
+B6D-19,MODEL_ASSUMPTION,CONFIRMED,V1 verifies the equal-charge analytic coefficient and computational role
+B6D-20,OPEN_QUESTION,CONFIRMED_WITH_CAVEATS,Historical stage-2b open points qualified by later registered results

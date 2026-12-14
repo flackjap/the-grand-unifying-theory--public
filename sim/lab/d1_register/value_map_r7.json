@@ -1,0 +1,225 @@
+{
+ "_doc": "D1 r7 specs for checks R19-R22 of check_register.py. R19: r6 row snapshot (r6_rows_sha256.json). R20: every status equals r6_status_baseline.json. R21: each r7 per-entry note carries its exact verdict word, the word is on the cited line of the verification report, and required correction phrases are present. R22: no asserted 'factor one' equality in the register, technical report or article; required and forbidden technical-report wording.",
+ "r7_heading": "### Per-entry notes, r7: cross-provider verification verdicts",
+ "sources": [
+  "research/track-b/B4k-krein-index/xp-verify/REPORT.md",
+  "research/track-b/B6d-two-body-solver-control/xverify-stage2b/VERIFICATION.md"
+ ],
+ "required": [
+  {
+   "entry": "B4K-20",
+   "word": "ERROR-FOUND",
+   "file": "research/track-b/B4k-krein-index/xp-verify/REPORT.md",
+   "line": 9,
+   "cite": "XP:9",
+   "also": [
+    {
+     "line": 100,
+     "source_text": "V1 / B4K-22, B4K-20",
+     "cite": "XP:100"
+    }
+   ]
+  },
+  {
+   "entry": "B4K-22",
+   "word": "ERROR-FOUND",
+   "file": "research/track-b/B4k-krein-index/xp-verify/REPORT.md",
+   "line": 9,
+   "cite": "XP:9",
+   "phrases": [
+    "S/\\lVert\\Phi\\rVert^2",
+    "orthonormal basis",
+    "n^-(\\mathbf D)=[S<0]",
+    "SPECIAL-CASE-OF-PUBLISHED",
+    "P3(c)",
+    "**Correction (DERIVATION; premises:",
+    "withdrawn",
+    "not new as a theorem",
+    "imaginary Jordan chain",
+    "first-order energy form",
+    "bjk38_jordan_control.py",
+    "retrieved as TeX source"
+   ]
+  },
+  {
+   "entry": "B4K-23",
+   "word": "CONFIRMED-WITH-CORRECTION",
+   "file": "research/track-b/B4k-krein-index/xp-verify/REPORT.md",
+   "line": 10,
+   "cite": "XP:10",
+   "phrases": [
+    "operator residual",
+    "reduced inverse",
+    "**Correction (DERIVATION"
+   ]
+  },
+  {
+   "entry": "B4K-24",
+   "word": "CONFIRMED",
+   "file": "research/track-b/B4k-krein-index/xp-verify/REPORT.md",
+   "line": 11,
+   "cite": "XP:11"
+  },
+  {
+   "entry": "B4K-25",
+   "word": "CONFIRMED-WITH-CORRECTION",
+   "file": "research/track-b/B4k-krein-index/xp-verify/REPORT.md",
+   "line": 12,
+   "cite": "XP:12",
+   "phrases": [
+    "form index is specified",
+    "phase zero is separated",
+    "weak pairing",
+    "Coulombic",
+    "*nonzero* imaginary",
+    "CONDITIONAL_CONSTRUCTION",
+    "No stability claim"
+   ]
+  },
+  {
+   "entry": "B4K-26",
+   "word": "CONFIRMED",
+   "file": "research/track-b/B4k-krein-index/xp-verify/REPORT.md",
+   "line": 13,
+   "cite": "XP:13"
+  },
+  {
+   "entry": "B6D-13",
+   "word": "NOT_CHECKED",
+   "file": "research/track-b/B6d-two-body-solver-control/xverify-stage2b/VERIFICATION.md",
+   "line": 45,
+   "cite": "XV:45"
+  },
+  {
+   "entry": "B6D-14",
+   "word": "CONFIRMED",
+   "file": "research/track-b/B6d-two-body-solver-control/xverify-stage2b/VERIFICATION.md",
+   "line": 46,
+   "cite": "XV:46"
+  },
+  {
+   "entry": "B6D-15",
+   "word": "CONFIRMED",
+   "file": "research/track-b/B6d-two-body-solver-control/xverify-stage2b/VERIFICATION.md",
+   "line": 47,
+   "cite": "XV:47"
+  },
+  {
+   "entry": "B6D-16",
+   "word": "CONFIRMED_WITH_CAVEATS",
+   "file": "research/track-b/B6d-two-body-solver-control/xverify-stage2b/VERIFICATION.md",
+   "line": 48,
+   "cite": "XV:48"
+  },
+  {
+   "entry": "B6D-17",
+   "word": "CONFIRMED",
+   "file": "research/track-b/B6d-two-body-solver-control/xverify-stage2b/VERIFICATION.md",
+   "line": 49,
+   "cite": "XV:49"
+  },
+  {
+   "entry": "B6D-18",
+   "word": "CONFIRMED",
+   "file": "research/track-b/B6d-two-body-solver-control/xverify-stage2b/VERIFICATION.md",
+   "line": 50,
+   "cite": "XV:50"
+  },
+  {
+   "entry": "B6D-19",
+   "word": "CONFIRMED",
+   "file": "research/track-b/B6d-two-body-solver-control/xverify-stage2b/VERIFICATION.md",
+   "line": 51,
+   "cite": "XV:51"
+  },
+  {
+   "entry": "B6D-20",
+   "word": "CONFIRMED_WITH_CAVEATS",
+   "file": "research/track-b/B6d-two-body-solver-control/xverify-stage2b/VERIFICATION.md",
+   "line": 52,
+   "cite": "XV:52",
+   "phrases": [
+    "UNDECIDED",
+    "stays open",
+    "stage 2d"
+   ]
+  }
+ ],
+ "factor_one_re": "factor[- ]one|coefficient exactly one|\\bequals?\\s+\\$?S\\$?\\s+exactly|\\bequal\\s+to\\s+\\$?S\\$?\\s+exactly|\\bwith\\s+\\$?S\\$?\\s+exactly|\\bis\\s+exactly\\s+\\$?S\\$?(?![A-Za-z0-9_\\\\])",
+ "factor_one_negator_re": "\\b(false|withdrawn|ERROR-FOUND|superseded|not|no longer|earlier draft|r4 (?:wording|phrase))\\b",
+ "factor_one_files": [
+  "publication/2026-12/CLAIMS_REGISTER.md",
+  "publication/2026-12/TECHNICAL_REPORT.md",
+  "publication/2026-12/POPULAR_SCIENCE_ARTICLE.md"
+ ],
+ "tr_required": [
+  [
+   "### 3.13",
+   "S/\\lVert\\Phi\\rVert^2"
+  ],
+  [
+   "### 3.13",
+   "P3(c)"
+  ],
+  [
+   "### 3.13",
+   "ERROR-FOUND"
+  ],
+  [
+   "### 3.17",
+   "CONFIRMED-WITH-CORRECTION, `research/track-b/B4k-krein-index/xp-verify/REPORT.md:10`"
+  ],
+  [
+   "### 3.17",
+   "CONFIRMED-WITH-CORRECTION, `research/track-b/B4k-krein-index/xp-verify/REPORT.md:12`"
+  ],
+  [
+   "### 4.5",
+   "NOT_CHECKED"
+  ],
+  [
+   "### 7.2",
+   "UNDECIDED (B6D-30, B6D-31)"
+  ],
+  [
+   "### 7.2",
+   "stays open"
+  ],
+  [
+   "### 7.2",
+   "CONFIRMED_WITH_CAVEATS"
+  ],
+  [
+   "### 3.13",
+   "imaginary Jordan chain"
+  ],
+  [
+   "### 3.17",
+   "no nonzero purely imaginary eigenvalue"
+  ],
+  [
+   "### 3.17",
+   "[\\,dQ/d\\omega|_{\\sigma(\\infty)=1}<0\\,]$; and the chain"
+  ]
+ ],
+ "tr_forbidden": [
+  [
+   "### 7.2",
+   "needs a new pre-registered stage"
+  ],
+  [
+   "### 7.2",
+   "no admissible limit"
+  ],
+  [
+   "### 4.5",
+   "no admissible limit"
+  ],
+  [
+   "### 4.5",
+   "the regression gate passes"
+  ]
+ ],
+ "factor_one_clause_split_re": "[,;:]\\s+|\\s+(?:and|but|while|whereas|so|although|though|yet)\\s+|\\s+[—–]\\s+",
+ "_doc_r7rev": "r7 revision (R7-REV-03): factor_one_re also matches the pre-r7 TR wording equals S exactly (with or without dollar signs) and related forms; the negator must occur in the same clause as the match (clauses split by factor_one_clause_split_re), so an unrelated not elsewhere in the sentence cannot whitelist an assertion. R7-REV-05: B4K-20 verdict word is checked on XP:9, and XP:100 is checked as the affected-entry line through also. R7-REV-02: B4K-22 note must carry the Jordan-chain qualification."
+}

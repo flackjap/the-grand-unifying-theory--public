@@ -1,0 +1,9 @@
+{
+ "task": "D2 r12",
+ "pre_task_report_sha256": "2e429e89653c9679e715b1d2c0af1fea88e384a1397527a707727c0e515b9552",
+ "register_sha256": "8e2651bb546506885cc9cdb12e432b867b3cd38192a85bbac51c07d5cd2a1717",
+ "article_sha256": "bd57064c9264722ca588e2e5cb56e1cd795cb271d7f8d3ec9eca787fff9ab8d9",
+ "prereg_sha256": "2ca3d2489be88390733489e1d515677cf729cb49d2892f4ad8c9e987e6648430",
+ "families": ["B1", "B2", "B4S", "B4K", "B6", "B6C", "B6D", "C1A", "C1N"],
+ "expected_in_scope_open_questions": 61
+}

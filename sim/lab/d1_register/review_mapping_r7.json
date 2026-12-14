@@ -1,0 +1,13 @@
+{
+ "_doc": "D1 r7 review mapping. Loaded after review_mapping_r6.json; strictly additive (it may not redefine any earlier artifact, record or entry). r7 adds no artifact and no entry mapping, so no status can change through it. It only accounts for the five t1213 review-record directories, none of which is the record of a task that produced a registered artifact (closes review finding R7-03 of t1214-813bfc). The two cross-provider verifications mapped in r7 (B4k xp-verify REPORT.md, B6d xverify-stage2b VERIFICATION.md) are verification reports, not review records under the D1 r2 rule; they are cited in the r7 per-entry notes only and promote nothing (OD-006 and OD-010 are open).",
+ "status_rule_sha256": "2bf92c72b003ecd1b28d80671c604f4d8fffbe9f0906779718da43cfbd1c2ab2",
+ "artifacts": {},
+ "other_records": {
+  "t1213-bd64a8": "D1 r6 (this register, r6): r0 accept, same-provider, integrated, PR #83. A review of the register revision, not of a research artifact; under the rule only the record of the task that produced an entry's artifact can promote it, so it promotes no entry.",
+  "t1213-bb42eb": "D2 r6 (technical-report Section 4 force part and Section 7.2): r0 revise, r1 accept, same-provider, integrated, PR #84. A review of draft text, not of a registered artifact; promotes no register entry.",
+  "t1213-ad4e72": "D2 r7 (technical-report Section 3 B4k part): r0 accept, same-provider, integrated, PR #85. A review of draft text, not of a registered artifact; promotes no register entry.",
+  "t1213-a5a06d": "D2 r8 (reproduction audit of committed commands): r0 revise, r1 accept, same-provider, integrated, PR #86. Not the task of any registered artifact; promotes no register entry.",
+  "t1213-fc9191": "D2 r9 (technical-report Section 8 error budgets): r0 revise, r1 revise, r2 accept, same-provider, integrated, PR #87. A review of draft text, not of a registered artifact; promotes no register entry."
+ },
+ "entries": {}
+}

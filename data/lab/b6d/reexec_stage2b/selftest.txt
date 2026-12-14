@@ -1,0 +1,6 @@
+SELFTEST none                                     PASS  {'I3': 'REPRODUCED-WITHIN-TOLERANCE', 'I4': 'REPRODUCED-WITHIN-TOLERANCE', 'I5': 'REPRODUCED-BYTE-IDENTICAL', 'I8': 'REPRODUCED-BYTE-IDENTICAL'}
+SELFTEST ladder E_tot last digit                  PASS  {'I4': 'NOT-REPRODUCED'}
+SELFTEST pilot t_p_s (excluded timing field)      PASS  {'I3': 'REPRODUCED-WITHIN-TOLERANCE'}
+SELFTEST ladder wall_s (excluded timing field)    PASS  {'I4': 'REPRODUCED-WITHIN-TOLERANCE'}
+SELFTEST verdict 1.9263 -> 1.9264                 PASS  {'I5': 'NOT-REPRODUCED', 'I8': 'NOT-REPRODUCED'}
+SELFTEST SUMMARY: PASS

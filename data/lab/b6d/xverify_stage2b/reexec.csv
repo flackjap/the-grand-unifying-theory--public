@@ -1,0 +1,4 @@
+check,grid,R0,status,reason
+V3,G_ref,24,NOT_CHECKED,Preregistration commit unavailable in snapshot without Git metadata
+V3,G_h16,24,NOT_CHECKED,Preregistration commit unavailable in snapshot without Git metadata
+V4,G_ref,0,NOT_CHECKED,Fresh gate comparison withheld pending preregistration commit

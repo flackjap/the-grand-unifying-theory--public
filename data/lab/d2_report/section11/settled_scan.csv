@@ -1,0 +1,95 @@
+doc,line,terms,inscope_open_ids_cited,text_head
+TR,55,established,-,"| Excitation ladder X0–X5 | **[MODEL_ASSUMPTION]** X0 imposed spherical reduction; X1 numerical at sampled points; X2 not established; X3 criteria, one finite-t"
+TR,56,established,-,"| Geometric facets | **[MODEL_ASSUMPTION]** Dimensionality 3+1, flat topology, Minkowski background metric and causal structure, and spherical coordinates are s"
+TR,57,resolved,-,"| Result type | **[DERIVATION]** Conditional existence under the ansatz at sampled points, energetic and slope criteria evaluated at sampled points, and linear "
+TR,65,proof,-,| X1 existence under the ansatz | **[NUMERICAL_OBSERVATION]** Numerically supported at sampled points only: B1 reproduces the archived branch with the archived 
+TR,66,established,B4S-27,"| X2 validation against the unrestricted equations | **[OPEN_QUESTION]** NOT ESTABLISHED: B1 does not test it, and an independent three-dimensional check is an "
+TR,70,established,B1-17,"| X4 symmetry-breaking | **[NUMERICAL_OBSERVATION]** Spectral criterion at $l=1,2$ and four $\omega$ only: binding verdict INCONCLUSIVE; the discrete $K_1$, $K_"
+TR,71,established,-,| X5 spontaneous formation | **[OPEN_QUESTION]** NOT ESTABLISHED: formation from unrestricted initial data is untested in B1 and not addressed by B2 or B4s. | n
+TR,73,proven;resolved,-,"- **[DERIVATION]** Result type: existence under the ansatz plus criterion-based evidence, not a stability result; the slope criterion is not a proven sufficient"
+TR,105,proven,-,"- **[DERIVATION]** Formal weak-field limit: under Schrödinger–Newton scaling and term-by-term differentiability, $1-\tilde E/\tilde Q\simeq\varepsilon^2/6$ and "
+TR,107,proven,-,- **[DERIVATION]** For this coupled system with massless $\sigma$ the slope criterion $dQ/d\omega<0$ is not a proven sufficient condition for stability: no theo
+TR,114,resolved,-,"- **[NUMERICAL_OBSERVATION]** Binding verdicts: under the pre-registered decision rule as written, all 12 $(\omega,l)$ cells are INCONCLUSIVE, because in every "
+TR,115,resolved,-,- **[NUMERICAL_OBSERVATION]** Non-binding: under the tolerance reading alone all 12 cells meet the NO RESOLVED GROWING MODE conditions and no cell meets the GRO
+TR,118,resolved,-,- **[NUMERICAL_OBSERVATION]** The binding verdicts are not bit-reproducible: on a rerun individual verdicts may move between INCONCLUSIVE and NO RESOLVED GROWIN
+TR,145,confirm,-,"- **[NUMERICAL_OBSERVATION]** Withdrawn (RETRACTED, not asserted): the r2 statement that B2 ""does not confirm"" the large-charge relation. [reg: B2-39; NUMERICAL"
+TR,166,novel,B4S-25;B4S-26;B4S-30;B4S-31,"- **[OPEN_QUESTION]** Open: the resonance width and Krein signature of the $\omega=0.90$ mode, a rounding-floor-aware refinement rule for future pre-registratio"
+TR,170,resolved,-,"- **[DERIVATION]** No unrestricted, nonlinear, orbital, asymptotic or continuum stability is claimed: the absence of resolved growing modes in B4s is a necessar"
+TR,171,established,-,"- **[DERIVATION]** Jordan-block growth linear in $t$ is neither excluded by spectral stability nor in contradiction with it, and the continuum Jordan structure "
+TR,172,established,-,"- **[MODEL_ASSUMPTION]** The only direct dynamical evidence is one finite-time, spherically symmetric perturbation of one family member; X2, X4 for the full 3D "
+TR,201,resolved,-,"| U-A4 | **[NUMERICAL_OBSERVATION]** 12 binding INCONCLUSIVE verdicts, 12 tolerance-only NO RESOLVED readings, maximum Re λ 1.320615e-7. [reg: B4S-01; NUMERICAL"
+TR,213,shown,-,"*Editorial:* The minK-tolerance wording is the open owner decision `OD-005`. Wherever a verdict depends on it, both readings are shown side by side and neither "
+TR,228,shown,-,### 3.15 Certified verdicts on the 16 B4s $l=0$ settings (both minK rules shown; neither adopted)
+TR,230,proven,-,"- **[NUMERICAL_OBSERVATION]** Gloss used throughout: ""INDEX-ZERO-PROVEN"" means only that the finite-matrix count $k_r+2k_c+2k_i^-$ is zero for the exact-kernel,"
+TR,231,proven,B4K-18,- **[NUMERICAL_OBSERVATION]** Coverage of the 16 B4s $l=0$ verdict settings: 15 INDEX-ZERO-PROVEN (a zero finite-matrix count for the prepared target pairs only
+TR,232,proven,-,"- **[NUMERICAL_OBSERVATION]** Binding pre-registered verdict at (0.474,0.2,40): UNCERTIFIED. The re-assembly check failed with $\Delta$ = 1.01e-8 against the pr"
+TR,233,proven,-,"- **[NUMERICAL_OBSERVATION]** Step 2, seven $h$ = 0.2 settings: the binding verdicts are INDEX-ZERO-PROVEN at all 7 (0 INDEX-MISMATCH, 0 UNCERTIFIED, 0 NOT RUN)"
+TR,234,proven,-,"- **[NUMERICAL_OBSERVATION]** Step 3a, five $h$ = 0.1 settings: binding verdicts 5 × INDEX-ZERO-PROVEN (finite-matrix counts for the target pairs only), with $S"
+TR,235,proven,-,"- **[NUMERICAL_OBSERVATION]** Step 3b, at (0.30,0.1,60), (0.70,0.1,60) and (0.90,0.1,60): binding verdicts 3 × INDEX-ZERO-PROVEN (finite-matrix counts for the t"
+TR,250,answered,B4K-19,"- **[OPEN_QUESTION]** The open question whether the (0.90,0.1,60) FAIL is also a `dgeev` split-type error is answered in part by the step-3c entries B4K-29, B4K"
+TR,256,confirmed,-,"- **[DERIVATION]** $L^2$ compactness fails: for the $l=0$ M-FLS pencil on $(L^2_{\rm rad})^3$, Weyl's theorem gives $\sigma_{\rm ess}(K)=[0,\infty)$; the $\sigm"
+TR,258,confirmed;proven,-,"- **[CONDITIONAL_CONSTRUCTION]** Q2 verdict CONTINUUM-COUNT-CONDITIONAL (pre-registered rule P5): under the assumptions (A1)–(A3), in $\mathbf X$, $k_r+2k_c+2k_"
+TR,261,proof;proven,-,"- **[DERIVATION]** Step 5, reduction of (A4), not a proof (verdict REDUCED-TO-STATED-CONDITION): $n^-(K|\mathbf X_{\rm pos,rad})\ge1$ is derived unconditionally"
+TR,262,proof;proven,-,"- **[DERIVATION]** Step 5, reduction of (A2), not a proof (verdict REDUCED-TO-STATED-CONDITION): the $v$ channel satisfies $K_V=L_\omega\ge0$ with $\ker K_V=\ma"
+TR,266,confirmed,-,"- **[NUMERICAL_OBSERVATION]** Step 5, Q4 numerics verdict CONFIRMED, for the finite-difference matrices only: all binding predictions P1–P6 pass at $\omega$ = 0"
+TR,272,proven,-,"- **[DERIVATION]** Nothing about the continuum is proven: the certified finite-difference counts are not continuum evidence in either direction (B4K-39, and the"
+TR,278,answered,B4K-17,"- **[OPEN_QUESTION]** The continuum $l=0$ count, which the finite-matrix counts do not answer; the register records it as answered conditionally only (B4K-25, B"
+TR,280,settled,B4K-27,"- **[OPEN_QUESTION]** Do $n^-$ and $\dim\ker$ of the Dirichlet-box $K_0$ converge to those of $K$ on $\mathbf X_{\rm pos,rad}$ (`OQ-1`)? Is (A2) true (`OQ-2`)? "
+TR,283,settled,B4K-44,- **[OPEN_QUESTION]** Does $(C_{\rm Rob})$ hold for some $R$ and $\theta$ (`OQ5-1`)? What is a quantitative $R_*$ (`OQ5-2`)? Is plain Neumann bracketing really 
+TR,298,established,-,"| Geometric facets | **[MODEL_ASSUMPTION]** As in §3.2: dimensionality, topology, background metric and spherical coordinates are supplied; the effective metric"
+TR,322,proven,-,"| U3K-A2 | **[NUMERICAL_OBSERVATION]** 15 INDEX-ZERO-PROVEN (finite-matrix counts for the target pairs), 1 UNCERTIFIED of the 16 $l=0$ settings. [reg: B4K-12; N"
+TR,325,proven,-,| U3K-A5 | **[CONDITIONAL_CONSTRUCTION]** Continuum $l=0$ count. [reg: B4K-25; CONDITIONAL_CONSTRUCTION; REVIEWED-SAME-PROVIDER] [reg: B4K-26; MODEL_ASSUMPTION;
+TR,342,established,-,"- **[ESTABLISHED]** Literature input, not computed in this project: consistent self-coupling of a free massless spin-two field fixes the Einstein nonlinearities"
+TR,364,established,-,| Excitation ladder X0–X5 | **[MODEL_ASSUMPTION]** X0 imposed spherical S1 profiles superposed in an axisymmetric reduction; X2 not established because $\psi$ i
+TR,365,established,-,"| Geometric facets | **[MODEL_ASSUMPTION]** Dimensionality, flat background and trivial topology are supplied; an effective metric is not computed from the fiel"
+TR,415,shown,-,"- **[NUMERICAL_OBSERVATION]** Stage 2d, X3 limit verdict UNDECIDED at $R_0=24$: in the joint $(L,h)$ limit the B6C-12 bound $\lvert X_3-1\rvert\le1.9\%$ is neit"
+TR,423,shown,-,"- **[CONDITIONAL_CONSTRUCTION]** Proposed wording (D2 r6, following the r5 register note of B6C-12): ""On the tested finite grids $L_\rho\ge64$, $L_z=80$ (grids "
+TR,426,resolved,-,- **[MODEL_ASSUMPTION]** Neither exterior condition is designated correct. An article sentence citing B6C-12 must state it as a finite-grid statement with the o
+TR,432,answered,B6C-17;B6D-10,- **[OPEN_QUESTION]** Registered as answered on the tested grids only (the entries keep the kind OPEN_QUESTION as the record of the question): whether the B6C-1
+TR,484,established,-,- **[DERIVATION]** The identity also follows from the on-shell trace identity $T^\mu{}_\mu=-\tfrac{1}{2}\Box\sigma^2-\Box\lvert\psi\rvert^2$ (classical scale in
+TR,488,demonstration,-,### 4.12 Numerical demonstration and its convergence floor
+TR,490,demonstration,-,"- **[NUMERICAL_OBSERVATION]** On the spherical ground-state branch at $\omega$ = 0.30, 0.45, 0.60, 0.75 and 0.90, $\lvert4\pi C/E-1\rvert<5\times10^{-12}$ at th"
+TR,498,confirmation,-,"- **[DERIVATION]** For an ODE trajectory with its explicit surface terms included, Gauss, the first virial identity and Pohozaev are exact integral consequences"
+TR,517,novel,-,"- **[DERIVATION]** Rule output of the C1 novelty matrix, row R1, at the register's status: the identity is classified REFORMULATED (`Step 0`, the trace-identity"
+TR,535,demonstration,-,"| Result type | **[MODEL_ASSUMPTION]** A derivation under sufficient premises plus a computational demonstration of it; not an existence, stability or formation"
+TR,543,established,C1A-23,- **[OPEN_QUESTION]** Open: a rigorous necessity statement for P4/P5; only sufficiency is established. [reg: C1A-23; OPEN_QUESTION; REVIEWED-CROSS-PROVIDER]
+TR,545,established,-,"- **[CONDITIONAL_CONSTRUCTION]** If stationary spinning massless-hair FLS solutions exist and satisfy P5a/P5b, they obey $4\pi C\sigma_\infty=E$; their existenc"
+TR,583,established,-,"- **[DERIVATION]** Absence of a test (a ladder level that was never run) is recorded as NOT ESTABLISHED, which is not a negative result about the level itself. "
+TR,590,shown,-,"- **[NUMERICAL_OBSERVATION]** Joint $(L,h)$ limit at $R_0=24$: the X3 limit verdict is UNDECIDED; the bound is neither shown to hold nor shown to fail, under ei"
+TR,595,confirmed_with_caveats,B6D-11;B6D-20;B6D-28;B6D-37,"- **[OPEN_QUESTION]** No rigorous bound on the algebraic solver error exists, so neither finite-grid excess above 1.9% (the 0.0015 pp excess at `G_ref` and the "
+TR,617,proven,-,"- **[NUMERICAL_OBSERVATION]** Of the 16 B4s $l=0$ verdict settings, 15 are INDEX-ZERO-PROVEN, 1 is UNCERTIFIED and 0 are untested; under the step-1 minK rule on"
+TR,625,confirmation,-,"- **[DERIVATION]** For a correctly coded, accurately integrated decaying solution the printed `1.000000` cannot fail; it is an implementation and consistency ch"
+TR,630,novel,-,"- **[DERIVATION]** The literature position is unknown whether novel for the specific M-FLS identity, and no novelty is claimed. [reg: C1N-01; DERIVATION; UNREVI"
+TR,642,established,-,### 7.7 (f) Excitation-ladder levels that are not established
+TR,644,established,B4S-27,- **[OPEN_QUESTION]** X2 (validation against the unrestricted equations) is NOT ESTABLISHED: an independent three-dimensional check is open. [reg: B4S-27; OPEN_
+TR,645,established,B1-17;B2-26,"- **[OPEN_QUESTION]** X4 (symmetry-breaking stability of the full 3D dynamics) is NOT ESTABLISHED; at $l=1,2$ and four $\omega$ there are only finite-matrix spe"
+TR,647,established,-,- **[OPEN_QUESTION]** X5 (spontaneous formation from unrestricted initial data) is NOT ESTABLISHED: it is untested in B1 and not addressed by B2 or B4s. [unreg:
+TR,717,established,B4S-27,"| U7-35 | **[OPEN_QUESTION]** Ladder levels X2, X4, X5 not established [reg: B4S-27; OPEN_QUESTION; UNREVIEWED] | `publication/2026-12/TECHNICAL_REPORT.md:64` |"
+TR,726,established,B2-29,| U7-44 | **[NUMERICAL_OBSERVATION]** Global slope test fails on the coarse 77-gap pool [reg: B2-20; NUMERICAL_OBSERVATION; UNREVIEWED] | `publication/2026-12/C
+TR,744,shown,B4K-18,- **[NUMERICAL_OBSERVATION]** B4k re-assembly check: the pre-registered step-1 minK tolerance 1e-8 lies below the 5e-8 print resolution of the stored field. Bot
+TR,796,shown,-,- **[MODEL_ASSUMPTION]** Scope of NO-BUDGET-STATED. That label reflects the frozen budget assignment of `PREREG.md`. It is not a verified absence of error figur
+TR,838,established,-,"- **[NUMERICAL_OBSERVATION]** Not swept, so absence not verified: B2-01, B2-02, B2-03, B2-04 and B2-20 (I04–I08). The B2 files inspected (`data/lab/b2_convergen"
+TR,866,confirmation,-,"- **[MODEL_ASSUMPTION]** The committed outputs, `SHA256SUMS` files and report values at this snapshot are the reference; every re-run ran in a scratch copy of t"
+TR,871,confirmation,-,- **[NUMERICAL_OBSERVATION]** The first run's per-item records stayed in scratch and are not available. A timestamped confirmation run of the same six frozen it
+TR,881,proven,-,| R5 | **[NUMERICAL_OBSERVATION]** B4k step 2: `B4K2_OUT=… B4K2_SCRATCH=… sh sim/lab/b4k/run_step2.sh`; the binding verdict cells of all 7 rows of `results.csv`
+TR,898,established,-,- **[OPEN_QUESTION]** The B6d string comparison was tested only with the committed runner flags (`-O3`); the B1 output was also tested only at `-O3`. Whether ot
+TR,924,confirmation,-,"| U10-9 | **[NUMERICAL_OBSERVATION]** Timestamped confirmation run (revision r1) with the same six verdicts | `data/lab/d2_repro/rev1/runs.json`, `data/lab/d2_r"
+TR,927,resolved,-,"| U10-12 | **[NUMERICAL_OBSERVATION]** Information only: the regenerated CRLF bytes of `gate.csv`, `control.csv`, `verdict.csv` and `drift.csv` have exactly the"
+TR,928,established,B6D-20,"| U10-13 | **[OPEN_QUESTION]** Not established by the stage-2b re-execution: solver accuracy or the algebraic error of the converged solves (B6D-20), continuum "
+ART,9,resolved,-,"*Editorial:* PROVISIONAL DRAFT (task D3 r2, 2026-12-14, a correction of the D3 r1 draft of 2026-12-11 to the current register; author: Claude, research-author r"
+ART,23,established,-,"Physics already has two very different pictures of a wave. A sound wave is a wave *in* something: air molecules push on their neighbours, and the pattern travel"
+ART,25,established,-,"The founding question sits close to the second picture, but pushes it further. Could the things we call particles, and not only the ripples that travel between "
+ART,31,established,-,"Suppose you want a lump of field energy that keeps itself together, without walls. Mathematics is unforgiving here. For a broad class of simple static field the"
+ART,33,established,-,"The project studied one such construction, which it calls M-FLS, made of two fields on ordinary flat spacetime [reg: C1A-01]. One, σ, is a real field with no ma"
+ART,39,established,C1A-21,"The project does not claim novelty for this ""virial identity"" <!-- fp-ok: negated --> [reg: C1A-02]. The project's derivation for this model combines two ingred"
+ART,51,established,-,The classical test for this type of object asks whether the charge decreases as the internal frequency increases [ESTABLISHED: ref needed]. For this coupled sys
+ART,53,resolved,-,"The project therefore ran a pre-registered numerical test of the linearized equations, which describe what happens to very small disturbances [reg: B4S-01]. Fou"
+ART,65,shown,-,There is more fine print. Every one of the 140 σ computations in that test stopped at an iteration cap rather than at its convergence tolerance [reg: B6C-05]. R
+ART,67,established,-,"Now to the part a reader most wants: Einstein's gravity. General relativity describes gravity by a spin-2 field, the metric of spacetime, whose waves have two p"
+ART,77,proof,-,"Theorem T is not new as a theorem [reg: B4K-22]. A pre-registered literature check found that it is the finite-dimensional, real-coefficient special case of an "
+ART,79,proven,-,"Applied to the project's actual finite matrices, which describe only spherically symmetric (radial, l = 0) disturbances, the rule gives a mixed picture that dep"
+ART,81,established,B4K-17;B4K-27,"What about the real, continuous equations rather than their finite approximations? Here the honest word is *conditional*, and the scope is narrow. The continuum"
+ART,103,resolved,-,"The same discipline applies to this article. Substantive sentences are meant to carry a tag, and a script checks every tag against the register and its eligibil"
+ART,107,established,C1A-19;C1A-23;B4K-17;B4K-27,The list of open problems is longer than the list of results [OPEN_QUESTION]. Whether the linearized count holds in the continuum without extra assumptions is o
+ART,111,confirm,-,"All of the successes and failures above are scoped to the model classes and computational settings actually tested, and they neither confirm nor exclude the fou"
+ART,116,confirm;established,B4K-17,"In the one model studied most deeply, all twelve binding verdicts of the pre-registered linear spectral test of its particle-like lumps were inconclusive [reg: "

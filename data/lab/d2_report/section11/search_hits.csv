@@ -1,0 +1,121 @@
+entry_id,doc,line,mentions_answer,settled_terms,text_head
+B1-15,TR,165,-,-,"- **[OPEN_QUESTION]** Open: the continuum radiated-energy fraction of the perturbed soliton, independent convergence of the shooting branch, and the origin of t"
+B1-16,TR,159,-,-,"- **[OPEN_QUESTION]** Open: direct dynamical tests beyond the one source test, non-spherical perturbations and long-time behaviour, in particular at the branch "
+B1-17,TR,70,-,established,"| X4 symmetry-breaking | **[NUMERICAL_OBSERVATION]** Spectral criterion at $l=1,2$ and four $\omega$ only: binding verdict INCONCLUSIVE; the discrete $K_1$, $K_"
+B1-17,TR,159,-,-,"- **[OPEN_QUESTION]** Open: direct dynamical tests beyond the one source test, non-spherical perturbations and long-time behaviour, in particular at the branch "
+B1-17,TR,645,-,established,"- **[OPEN_QUESTION]** X4 (symmetry-breaking stability of the full 3D dynamics) is NOT ESTABLISHED; at $l=1,2$ and four $\omega$ there are only finite-matrix spe"
+B1-18,TR,165,-,-,"- **[OPEN_QUESTION]** Open: the continuum radiated-energy fraction of the perturbed soliton, independent convergence of the shooting branch, and the origin of t"
+B2-22,TR,157,-,-,"- **[OPEN_QUESTION]** Open: the phase-space Hessian of M-FLS, its negative index and kernel in the $\ell=0$ and $\ell\ge1$ sectors, and whether the GSS assumpti"
+B2-23,TR,157,-,-,"- **[OPEN_QUESTION]** Open: the phase-space Hessian of M-FLS, its negative index and kernel in the $\ell=0$ and $\ell\ge1$ sectors, and whether the GSS assumpti"
+B2-24,TR,162,-,-,"- **[OPEN_QUESTION]** Open: the $\omega\to0$ asymptotics and normalization limits, rigorous between-sample control and the discharge of P-reg, P-err, P-pos, P-L"
+B2-25,TR,162,-,-,"- **[OPEN_QUESTION]** Open: the $\omega\to0$ asymptotics and normalization limits, rigorous between-sample control and the discharge of P-reg, P-err, P-pos, P-L"
+B2-25,TR,200,-,-,"| U-A3 | **[NUMERICAL_OBSERVATION]** $C/\sqrt Q=0.689382$ at the lowest row, 2.51% below $1/\sqrt2$, monotone approach. [reg: B2-15; NUMERICAL_OBSERVATION; REVI"
+B2-26,TR,159,-,-,"- **[OPEN_QUESTION]** Open: direct dynamical tests beyond the one source test, non-spherical perturbations and long-time behaviour, in particular at the branch "
+B2-26,TR,645,-,established,"- **[OPEN_QUESTION]** X4 (symmetry-breaking stability of the full 3D dynamics) is NOT ESTABLISHED; at $l=1,2$ and four $\omega$ there are only finite-matrix spe"
+B2-27,TR,164,-,-,"- **[OPEN_QUESTION]** Open: the radial versus full-space kernel, excited (noded) states, and the deep-low-end slope sensitivity. [reg: B2-30; OPEN_QUESTION; UNR"
+B2-28,TR,165,-,-,"- **[OPEN_QUESTION]** Open: the continuum radiated-energy fraction of the perturbed soliton, independent convergence of the shooting branch, and the origin of t"
+B2-28,TR,654,-,-,"- **[NUMERICAL_OBSERVATION]** Negative result (B2), partial: the independent solver reproduces all six historical rows within the 0.5% target (maximum relative "
+B2-28,TR,715,-,-,"| U7-33 | **[NUMERICAL_OBSERVATION]** B2: three table entries differ beyond printed rounding, although all six rows are reproduced within the 0.5% target [reg: "
+B2-29,TR,162,-,-,"- **[OPEN_QUESTION]** Open: the $\omega\to0$ asymptotics and normalization limits, rigorous between-sample control and the discharge of P-reg, P-err, P-pos, P-L"
+B2-29,TR,726,-,established,| U7-44 | **[NUMERICAL_OBSERVATION]** Global slope test fails on the coarse 77-gap pool [reg: B2-20; NUMERICAL_OBSERVATION; UNREVIEWED] | `publication/2026-12/C
+B2-30,TR,164,-,-,"- **[OPEN_QUESTION]** Open: the radial versus full-space kernel, excited (noded) states, and the deep-low-end slope sensitivity. [reg: B2-30; OPEN_QUESTION; UNR"
+B2-31,TR,164,-,-,"- **[OPEN_QUESTION]** Open: the radial versus full-space kernel, excited (noded) states, and the deep-low-end slope sensitivity. [reg: B2-30; OPEN_QUESTION; UNR"
+B2-42,TR,163,-,-,- **[OPEN_QUESTION]** Open: whether Schrödinger–Newton orbital stability transfers to the full two-field system as $\omega\to1$. [reg: B2-42; OPEN_QUESTION; UNR
+C1A-19,TR,479,-,-,"- **[MODEL_ASSUMPTION]** Reading $4\pi C\sigma_\infty=E$ as ""$M_g=M_i$"" is not part of the derivation: it adds the model identification of the scalar charge as "
+C1A-19,TR,533,-,-,"| Excitation ladder X0–X5 | **[MODEL_ASSUMPTION]** X0: the identity needs no symmetry reduction, but all numerics impose spherical symmetry · X1: spherical node"
+C1A-19,TR,540,-,-,"- **[OPEN_QUESTION]** Open: numerical check of the identity on non-spherical (axisymmetric, spinning) stationary solutions. [reg: C1A-19; OPEN_QUESTION; REVIEWE"
+C1A-19,ART,107,-,established,The list of open problems is longer than the list of results [OPEN_QUESTION]. Whether the linearized count holds in the continuum without extra assumptions is o
+C1A-20,TR,479,-,-,"- **[MODEL_ASSUMPTION]** Reading $4\pi C\sigma_\infty=E$ as ""$M_g=M_i$"" is not part of the derivation: it adds the model identification of the scalar charge as "
+C1A-20,TR,541,-,-,"- **[OPEN_QUESTION]** Open: a time-averaged identity for periodic non-radiating states, and the definition of the scalar monopole of a moving or radiating sourc"
+C1A-21,TR,479,-,-,"- **[MODEL_ASSUMPTION]** Reading $4\pi C\sigma_\infty=E$ as ""$M_g=M_i$"" is not part of the derivation: it adds the model identification of the scalar charge as "
+C1A-21,TR,519,-,-,- **[OPEN_QUESTION]** Open: has the explicit relation (scalar charge times asymptotic value equals energy) for massless-hair FLS Q-balls been published? The mat
+C1A-21,ART,39,-,established,"The project does not claim novelty for this ""virial identity"" <!-- fp-ok: negated --> [reg: C1A-02]. The project's derivation for this model combines two ingred"
+C1A-22,TR,479,-,-,"- **[MODEL_ASSUMPTION]** Reading $4\pi C\sigma_\infty=E$ as ""$M_g=M_i$"" is not part of the derivation: it adds the model identification of the scalar charge as "
+C1A-22,TR,542,-,-,"- **[OPEN_QUESTION]** Open: whether local (not only integrated) Nordström equivalence of the $\sigma$-sector holds, and how it relates to the historical post-Ne"
+C1A-23,TR,479,-,-,"- **[MODEL_ASSUMPTION]** Reading $4\pi C\sigma_\infty=E$ as ""$M_g=M_i$"" is not part of the derivation: it adds the model identification of the scalar charge as "
+C1A-23,TR,543,-,established,- **[OPEN_QUESTION]** Open: a rigorous necessity statement for P4/P5; only sufficiency is established. [reg: C1A-23; OPEN_QUESTION; REVIEWED-CROSS-PROVIDER]
+C1A-23,ART,107,-,established,The list of open problems is longer than the list of results [OPEN_QUESTION]. Whether the linearized count holds in the continuum without extra assumptions is o
+C1A-24,TR,479,-,-,"- **[MODEL_ASSUMPTION]** Reading $4\pi C\sigma_\infty=E$ as ""$M_g=M_i$"" is not part of the derivation: it adds the model identification of the scalar charge as "
+C1A-24,TR,544,-,-,- **[OPEN_QUESTION]** Open: review state of C1a; the fresh same-provider review and the exact-head gates stay open. [reg: C1A-24; OPEN_QUESTION; REVIEWED-CROSS-
+B6-09,TR,435,-,-,"- **[OPEN_QUESTION]** Open: the combined long-range interaction when both $\sigma$-exchange and tensor exchange act, and whether any equation of this model clas"
+B6-09,ART,69,-,-,"The plain summary is therefore negative. In the work registered so far, this model does not produce relativistic gravity, and it does not produce a spin-2 field"
+B6-11,TR,436,-,-,"- **[OPEN_QUESTION]** Open: sensitivity of the interaction energy and free-fall accelerations to the adiabatic initial-data construction, and the origin of the "
+B6-13,TR,435,-,-,"- **[OPEN_QUESTION]** Open: the combined long-range interaction when both $\sigma$-exchange and tensor exchange act, and whether any equation of this model clas"
+B6-13,ART,69,-,-,"The plain summary is therefore negative. In the work registered so far, this model does not produce relativistic gravity, and it does not produce a spin-2 field"
+B6-13,ART,109,-,-,"On gravity, the gap is wider still. The model has a long-range scalar attraction, but no derived spin-2 sector, no derived light bending and no relativistic gra"
+B6-15,TR,436,-,-,"- **[OPEN_QUESTION]** Open: sensitivity of the interaction energy and free-fall accelerations to the adiabatic initial-data construction, and the origin of the "
+B6C-17,TR,432,B6D-18,answered,- **[OPEN_QUESTION]** Registered as answered on the tested grids only (the entries keep the kind OPEN_QUESTION as the record of the question): whether the B6C-1
+B6C-18,TR,433,-,-,"- **[OPEN_QUESTION]** Open: whether the post-hoc box limit of $F_{\rm corr}/F_N$ survives a proper box and grid extrapolation with a converged solver, and the s"
+B6C-19,TR,433,-,-,"- **[OPEN_QUESTION]** Open: whether the post-hoc box limit of $F_{\rm corr}/F_N$ survives a proper box and grid extrapolation with a converged solver, and the s"
+B4S-19,TR,160,-,-,"- **[OPEN_QUESTION]** Open: other frequencies (the branch ends), sectors $l\ge3$, and the continuum near $\lambda=0$. [reg: B4S-19; OPEN_QUESTION; UNREVIEWED] ["
+B4S-20,TR,158,-,-,"- **[OPEN_QUESTION]** Open: nonlinear, orbital and asymptotic stability of the M-FLS soliton. [reg: B4S-20; OPEN_QUESTION; UNREVIEWED]"
+B4S-21,TR,160,-,-,"- **[OPEN_QUESTION]** Open: other frequencies (the branch ends), sectors $l\ge3$, and the continuum near $\lambda=0$. [reg: B4S-19; OPEN_QUESTION; UNREVIEWED] ["
+B4S-22,TR,161,-,-,"- **[OPEN_QUESTION]** Open: a rigorous version of D7, a growth-rate-bounding time-domain check, and the zero of the fixed-wall discrete slope. [reg: B4S-22; OPE"
+B4S-23,TR,155,-,-,"- **[OPEN_QUESTION]** Open $l=0$ question: is the number of unstable $l=0$ eigenvalues given by a Hamiltonian–Krein count $n(K_0)-1=0$, with which function spac"
+B4S-23,TR,237,-,-,"- **[NUMERICAL_OBSERVATION]** The B4k→B4s consistency audit finds 0 CONTRADICTED, and NEEDS-QUALIFICATION at 6 technical-report locations and 4 register entries"
+B4S-23,TR,274,-,-,"- **[NUMERICAL_OBSERVATION]** The archived B4s $h$ = 0.1 split types and the stored B4s `dsyev` counts are output on unstored matrices; the B4S-04, B4S-05 ($l=0"
+B4S-24,TR,156,-,-,- **[OPEN_QUESTION]** Open: the continuum Jordan-chain structure and the zero-eigenvalue multiplicity of the $l=0$ phase mode for a massless partner field. [reg
+B4S-24,ART,89,-,-,An earlier version of the linear-stability report stated a continuum result about how a zero mode changes multiplicity; it was withdrawn because the argument ga
+B4S-25,TR,166,-,novel,"- **[OPEN_QUESTION]** Open: the resonance width and Krein signature of the $\omega=0.90$ mode, a rounding-floor-aware refinement rule for future pre-registratio"
+B4S-26,TR,166,-,novel,"- **[OPEN_QUESTION]** Open: the resonance width and Krein signature of the $\omega=0.90$ mode, a rounding-floor-aware refinement rule for future pre-registratio"
+B4S-26,TR,708,-,-,| U7-26 | **[NUMERICAL_OBSERVATION]** B4s cells all INCONCLUSIVE [reg: B4S-01; NUMERICAL_OBSERVATION; REVIEWED-CROSS-PROVIDER] [reg: B4S-14; NUMERICAL_OBSERVATI
+B4S-27,TR,66,-,established,"| X2 validation against the unrestricted equations | **[OPEN_QUESTION]** NOT ESTABLISHED: B1 does not test it, and an independent three-dimensional check is an "
+B4S-27,TR,164,-,-,"- **[OPEN_QUESTION]** Open: the radial versus full-space kernel, excited (noded) states, and the deep-low-end slope sensitivity. [reg: B2-30; OPEN_QUESTION; UNR"
+B4S-27,TR,644,-,established,- **[OPEN_QUESTION]** X2 (validation against the unrestricted equations) is NOT ESTABLISHED: an independent three-dimensional check is open. [reg: B4S-27; OPEN_
+B4S-27,TR,717,-,established,"| U7-35 | **[OPEN_QUESTION]** Ladder levels X2, X4, X5 not established [reg: B4S-27; OPEN_QUESTION; UNREVIEWED] | `publication/2026-12/TECHNICAL_REPORT.md:64` |"
+B4S-28,TR,161,-,-,"- **[OPEN_QUESTION]** Open: a rigorous version of D7, a growth-rate-bounding time-domain check, and the zero of the fixed-wall discrete slope. [reg: B4S-22; OPE"
+B4S-29,TR,161,-,-,"- **[OPEN_QUESTION]** Open: a rigorous version of D7, a growth-rate-bounding time-domain check, and the zero of the fixed-wall discrete slope. [reg: B4S-22; OPE"
+B4S-30,TR,166,-,novel,"- **[OPEN_QUESTION]** Open: the resonance width and Krein signature of the $\omega=0.90$ mode, a rounding-floor-aware refinement rule for future pre-registratio"
+B4S-31,TR,166,-,novel,"- **[OPEN_QUESTION]** Open: the resonance width and Krein signature of the $\omega=0.90$ mode, a rounding-floor-aware refinement rule for future pre-registratio"
+B4K-17,TR,278,B4K-25;B4K-26,answered,"- **[OPEN_QUESTION]** The continuum $l=0$ count, which the finite-matrix counts do not answer; the register records it as answered conditionally only (B4K-25, B"
+B4K-17,TR,620,-,-,"- **[OPEN_QUESTION]** Open: the continuum $l=0$ count, which the finite-matrix counts do not answer. [reg: B4K-17; OPEN_QUESTION; REVIEWED-CROSS-PROVIDER]"
+B4K-17,ART,81,B4K-25;B4K-26,established,"What about the real, continuous equations rather than their finite approximations? Here the honest word is *conditional*, and the scope is narrow. The continuum"
+B4K-17,ART,107,B4K-25,established,The list of open problems is longer than the list of results [OPEN_QUESTION]. Whether the linearized count holds in the continuum without extra assumptions is o
+B4K-17,ART,116,-,confirm;established,"In the one model studied most deeply, all twelve binding verdicts of the pre-registered linear spectral test of its particle-like lumps were inconclusive [reg: "
+B4K-18,TR,231,-,proven,- **[NUMERICAL_OBSERVATION]** Coverage of the 16 B4s $l=0$ verdict settings: 15 INDEX-ZERO-PROVEN (a zero finite-matrix count for the prepared target pairs only
+B4K-18,TR,279,-,-,- **[OPEN_QUESTION]** Which minK tolerance reading governs report wording (owner decision `OD-005`). [reg: B4K-18; OPEN_QUESTION; UNREVIEWED]
+B4K-18,TR,616,-,-,"- **[NUMERICAL_OBSERVATION]** Negative result: the binding verdict at (0.474,0.2,40) is UNCERTIFIED, because the re-assembly check failed with $\Delta$ = 1.01e-"
+B4K-18,TR,707,-,-,"| U7-25 | **[NUMERICAL_OBSERVATION]** UNCERTIFIED verdict at (0.474,0.2,40) [reg: B4K-03; NUMERICAL_OBSERVATION; REVIEWED-CROSS-PROVIDER] | `publication/2026-12"
+B4K-18,TR,744,-,shown,- **[NUMERICAL_OBSERVATION]** B4k re-assembly check: the pre-registered step-1 minK tolerance 1e-8 lies below the 5e-8 print resolution of the stored field. Bot
+B4K-18,TR,832,-,-,"- **[NUMERICAL_OBSERVATION]** Inconsistency in the frozen budget assignment, disclosed: I11 receives the 5e-8 print resolution as its P figure, while I12–I14 re"
+B4K-19,TR,250,B4K-32,answered,"- **[OPEN_QUESTION]** The open question whether the (0.90,0.1,60) FAIL is also a `dgeev` split-type error is answered in part by the step-3c entries B4K-29, B4K"
+B4K-19,TR,614,B4K-32,-,"- **[NUMERICAL_OBSERVATION]** Negative result: step 3b adds one rule (a) FAIL at (0.90,0.1,60), where `dgeev` returns a conjugate pair; across steps 3a and 3b t"
+B4K-19,TR,719,B4K-32,-,"| U7-37 | **[NUMERICAL_OBSERVATION]** Floating-pair rule (a) FAIL at (0.90,0.1,60) [reg: B4K-10; NUMERICAL_OBSERVATION; REVIEWED-CROSS-PROVIDER] [reg: B4K-29; N"
+B4K-20,TR,220,B4K-22,-,- **[OPEN_QUESTION]** The earlier open question whether Theorem T is new or a special case of known Hamiltonian–Krein index theorems keeps its kind and status a
+B6D-10,TR,397,B6D-15;B6D-16,-,*Editorial:* Stage-2b verdicts (B6D-13 … B6D-20) are results on the tested finite grids; the register classifies the FAIL (B6D-16) and BOUNDARY-SENSITIVE (B6D-1
+B6D-10,TR,432,B6D-15;B6D-16,answered,- **[OPEN_QUESTION]** Registered as answered on the tested grids only (the entries keep the kind OPEN_QUESTION as the record of the question): whether the B6C-1
+B6D-11,TR,397,-,-,*Editorial:* Stage-2b verdicts (B6D-13 … B6D-20) are results on the tested finite grids; the register classifies the FAIL (B6D-16) and BOUNDARY-SENSITIVE (B6D-1
+B6D-11,TR,425,-,-,"- **[NUMERICAL_OBSERVATION]** The excesses are 0.0263 pp and 0.0015 pp; post hoc they grow under $h$-refinement at one box size (Richardson value +1.939%), but "
+B6D-11,TR,430,-,-,"- **[OPEN_QUESTION]** Open: a rigorous bound on the algebraic error of the converged $\sigma$-solves, which matters for the 0.0015 pp excess at `G_ref`; the sto"
+B6D-11,TR,462,-,-,| U4-25 | **[NUMERICAL_OBSERVATION]** Stage-2b Q1 verdicts (finite-box results at the tested grids). [reg: B6D-15; NUMERICAL_OBSERVATION; UNREVIEWED] [reg: B6D-
+B6D-11,TR,595,-,confirmed_with_caveats,"- **[OPEN_QUESTION]** No rigorous bound on the algebraic solver error exists, so neither finite-grid excess above 1.9% (the 0.0015 pp excess at `G_ref` and the "
+B6D-11,TR,720,-,-,"| U7-38 | **[NUMERICAL_OBSERVATION]** Stage-2a test (a) FAIL with converged $\sigma$-solves at G_r52, $R_0=36$ [reg: B6D-05; NUMERICAL_OBSERVATION; UNREVIEWED] "
+B6D-11,TR,747,-,-,"- **[MODEL_ASSUMPTION]** B6d: ""converged"" means that SOR stopped at a max-update below 1e-11. This is a stopping rule, not an error bound, and a bound on the al"
+B6D-11,TR,795,-,-,"- **[MODEL_ASSUMPTION]** Applicability caveat on I16–I19, which are converged values. Their S figures (0.044 pp, 0.55 pp and the same-cell 0.0133 pp) are capped"
+B6D-11,TR,831,-,-,"- **[NUMERICAL_OBSERVATION]** Conditional reading, not a robustness finding: the stage-2a $X_2$ and $X_3$ bound holds and the test (a) failure at `G_r52` are co"
+B6D-12,TR,397,-,-,*Editorial:* Stage-2b verdicts (B6D-13 … B6D-20) are results on the tested finite grids; the register classifies the FAIL (B6D-16) and BOUNDARY-SENSITIVE (B6D-1
+B6D-12,TR,431,-,-,- **[OPEN_QUESTION]** Open: why the fitted $h$-order of $F_{\rm corr}$ stays inadmissible after convergence. [reg: B6D-12; OPEN_QUESTION; UNREVIEWED]
+B6D-12,TR,604,-,-,- **[OPEN_QUESTION]** Open: why the fitted $h$-order of $F_{\rm corr}$ stays inadmissible after convergence. [reg: B6D-12; OPEN_QUESTION; UNREVIEWED]
+B4K-27,TR,280,B4K-36;B4K-37;B4K-38,settled,"- **[OPEN_QUESTION]** Do $n^-$ and $\dim\ker$ of the Dirichlet-box $K_0$ converge to those of $K$ on $\mathbf X_{\rm pos,rad}$ (`OQ-1`)? Is (A2) true (`OQ-2`)? "
+B4K-27,ART,81,B4K-37;B4K-38,established,"What about the real, continuous equations rather than their finite approximations? Here the honest word is *conditional*, and the scope is narrow. The continuum"
+B4K-27,ART,107,-,established,The list of open problems is longer than the list of results [OPEN_QUESTION]. Whether the linearized count holds in the continuum without extra assumptions is o
+B4K-28,TR,281,-,-,"- **[OPEN_QUESTION]** What GSS, KKS and Pelinovsky require exactly and whether they need an $L^2$ spectral gap that fails here (`OQ-4`); whether Lin–Zeng's expo"
+B4K-35,TR,282,-,-,"- **[OPEN_QUESTION]** Why does Accelerate `dgeev` misplace these near-zero clusters by factors of 1.3–2.5, and what backward-error bound (a pseudospectrum of th"
+B4K-44,TR,283,-,settled,- **[OPEN_QUESTION]** Does $(C_{\rm Rob})$ hold for some $R$ and $\theta$ (`OQ5-1`)? What is a quantitative $R_*$ (`OQ5-2`)? Is plain Neumann bracketing really 
+B6D-20,TR,397,-,-,*Editorial:* Stage-2b verdicts (B6D-13 … B6D-20) are results on the tested finite grids; the register classifies the FAIL (B6D-16) and BOUNDARY-SENSITIVE (B6D-1
+B6D-20,TR,430,-,-,"- **[OPEN_QUESTION]** Open: a rigorous bound on the algebraic error of the converged $\sigma$-solves, which matters for the 0.0015 pp excess at `G_ref`; the sto"
+B6D-20,TR,434,-,-,"- **[OPEN_QUESTION]** Open, as registered: whether $\lvert X_3-1\rvert\le1.9\%$ holds in the limit at $R_0=24$ (needs a smaller $U$, that is, a new pre-register"
+B6D-20,TR,595,-,confirmed_with_caveats,"- **[OPEN_QUESTION]** No rigorous bound on the algebraic solver error exists, so neither finite-grid excess above 1.9% (the 0.0015 pp excess at `G_ref` and the "
+B6D-20,TR,607,-,-,"- **[NUMERICAL_OBSERVATION]** Under the two-centre exterior condition the G_r52, $R_0=36$ cell becomes −0.240% ($X_1$), −0.303% ($X_2$) and +0.040% ($X_3$); the"
+B6D-20,TR,702,-,-,| U7-20 | **[NUMERICAL_OBSERVATION]** $X_3$ bound fails under the two-centre condition on the tested finite grids (a finite-box result) [reg: B6D-16; NUMERICAL_
+B6D-20,TR,720,-,-,"| U7-38 | **[NUMERICAL_OBSERVATION]** Stage-2a test (a) FAIL with converged $\sigma$-solves at G_r52, $R_0=36$ [reg: B6D-05; NUMERICAL_OBSERVATION; UNREVIEWED] "
+B6D-20,TR,721,-,-,"| U7-39 | **[NUMERICAL_OBSERVATION]** Stage-2a tests (b) and (c) FAIL, capped and converged, on secondary grids [reg: B6D-06; NUMERICAL_OBSERVATION; UNREVIEWED]"
+B6D-20,TR,928,-,established,"| U10-13 | **[OPEN_QUESTION]** Not established by the stage-2b re-execution: solver accuracy or the algebraic error of the converged solves (B6D-20), continuum "
+B6D-28,TR,425,-,-,"- **[NUMERICAL_OBSERVATION]** The excesses are 0.0263 pp and 0.0015 pp; post hoc they grow under $h$-refinement at one box size (Richardson value +1.939%), but "
+B6D-28,TR,430,-,-,"- **[OPEN_QUESTION]** Open: a rigorous bound on the algebraic error of the converged $\sigma$-solves, which matters for the 0.0015 pp excess at `G_ref`; the sto"
+B6D-28,TR,434,-,-,"- **[OPEN_QUESTION]** Open, as registered: whether $\lvert X_3-1\rvert\le1.9\%$ holds in the limit at $R_0=24$ (needs a smaller $U$, that is, a new pre-register"
+B6D-28,TR,595,-,confirmed_with_caveats,"- **[OPEN_QUESTION]** No rigorous bound on the algebraic solver error exists, so neither finite-grid excess above 1.9% (the 0.0015 pp excess at `G_ref` and the "
+B6D-37,TR,397,-,-,*Editorial:* Stage-2b verdicts (B6D-13 … B6D-20) are results on the tested finite grids; the register classifies the FAIL (B6D-16) and BOUNDARY-SENSITIVE (B6D-1
+B6D-37,TR,434,-,-,"- **[OPEN_QUESTION]** Open, as registered: whether $\lvert X_3-1\rvert\le1.9\%$ holds in the limit at $R_0=24$ (needs a smaller $U$, that is, a new pre-register"
+B6D-37,TR,595,-,confirmed_with_caveats,"- **[OPEN_QUESTION]** No rigorous bound on the algebraic solver error exists, so neither finite-grid excess above 1.9% (the 0.0015 pp excess at `G_ref` and the "
+B6D-37,TR,702,-,-,| U7-20 | **[NUMERICAL_OBSERVATION]** $X_3$ bound fails under the two-centre condition on the tested finite grids (a finite-box result) [reg: B6D-16; NUMERICAL_

@@ -1,0 +1,137 @@
+{
+  "schema": "gutlab-review-record/1",
+  "task_id": "t1214-9a2297",
+  "task_title": "B4k steps 4–5 independent cross-provider verification (size-bounded, no new computation of physics): re-derive the conditional continuum l=0 count and its premises (B4K-22…B4K-26) and the step-5 reduc",
+  "track": "B",
+  "task_author_provider": "codex",
+  "reviewer_provider": "antigravity",
+  "reviewer_model": "gemini-4-neon-high",
+  "reviewer_session": "a7b2d56f-e59b-455b-aa48-d8767e6fca8e",
+  "invocation_id": 292,
+  "reviewed_at": "2026-12-14T08:42:06+01:00",
+  "independence": "cross-provider",
+  "revision": 0,
+  "reviewed_patch_sha256": "00ec92c25f029f37038b6444d11a732f034c4ade12253ab1656c840d365830ea",
+  "integrated_revision": false,
+  "commit_sha": null,
+  "pr": null,
+  "verdict": "revise",
+  "review": {
+    "claim_dispositions": [
+      {
+        "disposition": "supported_with_caveats",
+        "notes": "Both retrieved index theorems yield finite-dimensional Theorem T and n^-(D)=[S<0]. However, BJK arXiv:1207.3764v1 section 2 ('Notation', lines 913-931 of QuadraticPencil13.tex) explicitly defines S|_E in an orthonormal basis of E, so BJK's D = S/||Phi||^2 != S when ||Phi|| != 1 (verified by exact rational counterexample: ||Phi||^2=4, S=-32, D_BJK=-8). Thus REPORT_STEP4.md's factor-1 equality claim is a false normalization equality triggering PROTOCOL.md Rule 2 (ERROR-FOUND), not CONFIRMED-WITH-CORRECTION.",
+        "statement": "V1 / B4K-22 — CONFIRMED-WITH-CORRECTION. Both retrieved index theorems yield finite-dimensional Theorem T. The constraint form has matrix [S] in the chosen phase basis. The corresponding compressed operator has eigenvalue S/‖Φ‖²."
+      },
+      {
+        "disposition": "supported",
+        "notes": "Independently re-derived sigma_ess(K)=[0,infinity) via radial unitary reduction and Weyl's theorem (Teschl Theorem 6.19), verified the W-channel singular sequence with O(|k|/R + R^-2) operator residual, and confirmed the S-compactness contradiction proving BJK (h1) and (h2) fail for C=I in L^2_rad.",
+        "statement": "V2 / B4K-23 — CONFIRMED-WITH-CORRECTION. The essential spectrum of K is [0,∞), and the two BJK compactness premises fail for this realization."
+      },
+      {
+        "disposition": "supported",
+        "notes": "Independently re-derived the background exponential/Coulomb decay bounds, Holder/Sobolev estimates (Evans section 5.6.1 Thm 1 eq. (10), p=2, n=3), coercive-plus-compact Rellich splitting (Evans section 5.7 Thm 1), closed inclusion T and dual adjoint T*=identity on P* intersect H giving J*=-J on D(J)=D(T*)xD(T) (H1), and Remark 2.3 yielding (H3) from dim ker L < infinity and dense D(J).",
+        "statement": "V3 / B4K-24 — CONFIRMED. The energy-space realization satisfies Lin–Zeng (H1)–(H3)."
+      },
+      {
+        "disposition": "supported_with_caveats",
+        "notes": "Independently verified D(JL), weak differentiation under (A1) using local L^6 trilinear continuity on balls, chain termination under (A3), exact sign S^infty = dQ/domega with Q=2*omega*int f^2, agreement with Lin-Zeng Theorem 2.3 (2.13) and Proposition 2.7(ii), and the N3-scoped draft wording. Minor caveats: REPORT_STEP4.md line 187's misattribution of embedded eigenvalues to Lin-Zeng Remark 2.10 (actually R:subtlety on k^{<=0} vs k^-) and line 18's imprecise (A1) target space were not flagged, and V4's label differs between REPORT.md (DERIVATION) and AUTHOR_RESULT.json (CONDITIONAL_CONSTRUCTION).",
+        "statement": "V4 / B4K-25 — CONFIRMED-WITH-CORRECTION. Under (A1)–(A3), the phase chain has length two, S∞=dQ/dω along the fixed-asymptote branch, and the zero quotient contributes one to the index exactly when the slope is negative."
+      },
+      {
+        "disposition": "supported",
+        "notes": "Checked against retrieved Lin-Zeng arXiv:1703.04016v4 Theorem 2.3 and Proposition 2.1: no spectral isolation or absence of embedded eigenvalues is required, threshold states with 1/r tails lie in dot H^1_rad and are covered by (A2), states outside P do not enter E_0 in X, and v_0, v_1 lie in D(JL) under the standing background and (A1)-(A3).",
+        "statement": "V5 / B4K-26 — CONFIRMED. The premise list suffices with the standing background and the derived operator domain."
+      },
+      {
+        "disposition": "supported",
+        "notes": "Independently verified zero-extension isometry H^1_{0,rad}(B_R)^3 -> P, form preservation, monotonicity in R, and Gram-matrix continuity under C_{c,rad}^infty approximation of a maximal negative plane yielding eventual equality without quantifying R_*.",
+        "statement": "V6 / B4K-36 — CONFIRMED. Continuum Dirichlet-ball negative indices increase monotonically to eventual equality with the whole-space index."
+      },
+      {
+        "disposition": "supported",
+        "notes": "Independently verified sigma_0 > 0 via compactly supported negative-part test, ODE uniqueness on (0,infinity), and the exact 1/6 double-integral estimate at r=0; confirmed q(f,0,-eps*f) = -4*sqrt(2)*eps*int(sigma_0*f^3) + eps^2*int(|grad f|^2+2f^4) < 0 for small eps > 0 and q(X_omega) = Q' - 2*int(f^2) under (A1).",
+        "statement": "V7 / B4K-37 — CONFIRMED. The test direction (f,0,−εf) gives n⁻≥1, and under (A1) the derivative direction satisfies q(Xω)=Q′−2∫f²."
+      },
+      {
+        "disposition": "supported",
+        "notes": "Independently verified the ground-state identity q_V(v)=int f^2 |grad(v/f)|^2 on C_{c,rad}^infty, density extension to H^1_rad, local H^1(B_R) convergence of v_j/f -> v/f giving ker K_V = span{f}, and block direct sum K = K_{UW} + K_V yielding (A2) <=> ker_P K_{UW} = {0}.",
+        "statement": "V8 / B4K-38 — CONFIRMED. The phase block is nonnegative with kernel span{f}, so (A2) is equivalent to trivial kernel of K_UW."
+      }
+    ],
+    "findings": [
+      {
+        "confidence": "high",
+        "evidence": "In retrieved BJK arXiv:1207.3764v1 (QuadraticPencil13.tex, section 2 'Notation', lines 913-931), S|_E is explicitly defined as the matrix S_ij = <e_i, S e_j> in an orthonormal basis {e_1,...,e_n} of E (equivalently P_E S P_E: E -> E). For ker K = span{Phi} with ||Phi|| != 1, BJK's D = (C - B A^{-1} B)|_{ker A} equals S/||Phi||^2, not S (exact rational control with K=diag(-1,0,2), Phi=(0,2,0), w=3/2 gives S=-32 and D_BJK=-8=S/4 != S). Therefore REPORT_STEP4.md lines 13, 69, 77, 82 (and section 8 line 277 for B4K-20) asserting D equals S 'exactly (factor 1)' contain a false normalization equality (and line 71's claim that lambda=0 contributes 0 by eq. e:kindex is also mathematically false because (3.8) applies only to the reduced problem (3.7) after projecting out E_0). PROTOCOL.md line 23 Rule 2 explicitly places 'ERROR-FOUND if a substantive assertion is false as written under its stated premises, including a wrong theorem formula or false normalization equality' ahead of Rule 4 (CONFIRMED-WITH-CORRECTION). REPORT.md lines 56, 82, 86 nevertheless assigned CONFIRMED-WITH-CORRECTION, did not cite BJK section 2's orthonormal-basis definition, proposed a repair ('the form matrix in the basis Phi is [S]') that disagrees with BJK's notation for S|_E, and omitted affected register entry B4K-20 (REPORT_STEP4.md line 277).",
+        "finding": "V1 (B4K-22) misreads BJK's orthonormal-basis definition of D and fails to apply PROTOCOL.md Rule 2 (ERROR-FOUND) mechanically to REPORT_STEP4.md's false factor-1 normalization equality.",
+        "id": "F1",
+        "requested_action": "Keep PROTOCOL.md and PROTOCOL.sha256.txt unchanged, document the r1 correction to the mechanical application of Rule 2 for V1 (ERROR-FOUND for the false factor-1 equality D=S and the erroneous lambda=0 justification at REPORT_STEP4.md line 71, while noting that n^-(D)=[S<0] and Q1's SPECIAL-CASE-OF-PUBLISHED verdict still hold under PREREG_STEP4.md rule P3(c) 'up to a positive factor'), cite BJK section 2 Notation (orthonormal basis) showing D = S/||Phi||^2, and list the exact REPORT_STEP4.md line locators (13, 55-57, 69, 71, 75-82, 277), affected register entries (B4K-22, B4K-20), and minimal corrected statement.",
+        "severity": "major",
+        "target": "research/track-b/B4k-krein-index/xp-verify/REPORT.md (lines 56, 80-86) and .lab/AUTHOR_RESULT.json (lines 5-11)"
+      },
+      {
+        "confidence": "high",
+        "evidence": ".lab/TASK.json success criterion 6 requires that make verify, make replay-check, and make stage0-verify all exit 0 and be recorded by their summary lines only. AUTHOR_RESULT.json sets status='partial' and cites a blocker claiming those checks are pending on the integration runner because the sanitized snapshot has no .git directory (repeated at REPORT.md line 164). Independently running all three commands in this exact snapshot succeeded with exit code 0: make verify (SUMMARY: 30 passed, 0 failed), make replay-check (11/11 discriminating controls passed, negative control exited 1 as required, exit 0), and make stage0-verify (VERIFIED OK at both optimize=0 and optimize=1, exit 0). Only the Git head SHA is absent from the snapshot.",
+        "finding": "Mandatory repository verification checks (make verify, make replay-check, make stage0-verify) were skipped by the author, leaving AUTHOR_RESULT.json as status='partial' despite all three passing in this snapshot.",
+        "id": "F2",
+        "requested_action": "Run make verify, make replay-check, and make stage0-verify (followed by make clean so no compiled binaries remain), record their summary lines only (without closed benchmark names or raw stage0-verify logs) and toolchain versions in REPORT.md and AUTHOR_RESULT.json, and update AUTHOR_RESULT.json status from 'partial' to complete while noting only that the Git head SHA is supplied at integration.",
+        "severity": "major",
+        "target": ".lab/AUTHOR_RESULT.json (lines 2, 72-98, 129) and research/track-b/B4k-krein-index/xp-verify/REPORT.md (line 164)"
+      },
+      {
+        "confidence": "high",
+        "evidence": "REPORT_STEP4.md line 187 states that Lin-Zeng count eigenvalues embedded in the continuous spectrum '(their section 2.4 and Remark 2.10, as read)'. In retrieved arXiv:1703.04016v4 (Lin-Zeng-Hamiltonian-2021-6-7.tex, lines 1280-1289), Remark 2.10 (label R:subtlety) is exclusively about why k^{<=0} cannot be replaced by k^- when <L., .> is degenerate on E_{i mu} or tilde E_0; it does not mention embedded eigenvalues. Embedded eigenvalues are discussed in the prose immediately following Remark 2.10 (lines 1291-1295, introducing Proposition 2.1 P:finite-dim-E) and later in Remarks 2.15 and 2.16 (R:Grillakis90). REPORT.md line 74 lists Remark 2.10 in the source table without flagging the misattribution in REPORT_STEP4.md line 187.",
+        "finding": "Missed locator error in REPORT_STEP4.md line 187: Lin-Zeng Remark 2.10 is about k^{<=0} vs k^- degeneracy, not embedded eigenvalues.",
+        "id": "F3",
+        "requested_action": "Add REPORT_STEP4.md line 187's Remark 2.10 misattribution to the V4 findings, citing the section 2.4 prose after Remark 2.10 / Proposition 2.1 (and Remark 2.15) for embedded eigenvalues, and reserving Remark 2.10 for the k^{<=0} vs k^- degeneracy point.",
+        "severity": "minor",
+        "target": "research/track-b/B4k-krein-index/xp-verify/REPORT.md (lines 74, 121)"
+      },
+      {
+        "confidence": "high",
+        "evidence": "(1) REPORT.md line 59 classifies V4 as DERIVATION in the verdict table, whereas AUTHOR_RESULT.json line 28 classifies V4 as CONDITIONAL_CONSTRUCTION. (2) .lab/TASK.json expected_evidence calls for a findings list with line locators; REPORT.md embeds corrections in prose paragraphs without a consolidated findings list or affected register entry IDs. (3) REPORT_STEP4.md line 18 states '(A1) the background family is C^1 in omega into X' (the 6-component phase space, without subtracting the asymptote 1 from sigma_0), whereas REPORT_STEP4.md line 172 and REPORT.md line 141 correctly specify (f, sigma_0 - 1) into H^1_rad x dot H^1_rad; REPORT.md fixes this silently without recording line 18 as a minor locator correction.",
+        "finding": "Minor reporting inconsistencies: V4 claim label mismatch between REPORT.md and AUTHOR_RESULT.json, absence of a consolidated findings table, and unflagged imprecise (A1) wording at REPORT_STEP4.md line 18.",
+        "id": "F4",
+        "requested_action": "Align V4's classification label between REPORT.md and AUTHOR_RESULT.json, add a concise consolidated findings table with exact line locators, affected register IDs, and minimal repairs, and include REPORT_STEP4.md line 18's (A1) target-space clarification.",
+        "severity": "minor",
+        "target": "research/track-b/B4k-krein-index/xp-verify/REPORT.md (lines 59, 86, 94, 121, 141) and .lab/AUTHOR_RESULT.json (line 28)"
+      },
+      {
+        "confidence": "medium",
+        "evidence": "REPORT.md lines 75-76 and AUTHOR_RESULT.json lines 113-123 mark Evans (AMS GSM 19, 1998) and Teschl (AMS GSM 157, 2014) verified: true with direct university PDF URLs that returned HTTP 403 via curl in this egress-restricted sandbox. Independent web search confirmed all cited section, theorem, and equation numbers (Evans section 5.6.1 Thm 1 eq. (10), section 5.7 Thm 1; Teschl section 6.4 Lemma 6.17, Thm 6.19) are exact.",
+        "finding": "Direct PDF URLs cited for Evans (1998) and Teschl (2014) returned HTTP 403 via curl in the sandbox; theorem locators are accurate as verified via web search.",
+        "id": "F5",
+        "requested_action": "Optionally clarify that the textbook citations were verified via the web/literature tool while the two primary arXiv sources are directly retrievable via arxiv.org.",
+        "severity": "suggestion",
+        "target": "research/track-b/B4k-krein-index/xp-verify/REPORT.md (lines 75-76) and .lab/AUTHOR_RESULT.json (lines 113-123)"
+      }
+    ],
+    "independence_note": "Independently downloaded both primary arXiv sources (BJK arXiv:1207.3764v1 TeX and PDF; Lin-Zeng arXiv:1703.04016v4 TeX and PDF) into $LAB_SCRATCH and verified every cited theorem, remark, equation, and notation paragraph directly from the LaTeX sources; independently verified Evans (1998) and Teschl (2014) theorem locators via web search; independently re-derived V1-V8 from scratch (including background decay, S-compactness contradiction for BJK (h2), Holder/Sobolev/Rellich estimates, dual adjoint J*=-J on D(T*)xD(T), local L^6 weak differentiation for KX_omega=G Phi, chain termination and sign S^infty=Q'(omega), Dirichlet-ball monotonicity and eventual equality, strict positivity of sigma_0 with the 1/6 origin bound, test direction q(f,0,-eps*f), and local H^1 ground-state kernel argument); ran pure-Python exact rational discriminating controls for V1 (showing D_BJK = S/||Phi||^2 != S when ||Phi|| != 1), V4, and V7; re-verified all SHA-256 hashes and deliverable byte counts; and independently ran make verify, make replay-check, and make stage0-verify (followed by make clean). Did not read protected step-4/step-5 review records and respected all scope and governance rules.",
+    "reproduced": [
+      {
+        "cmd": "(cd research/track-b/B4k-krein-index/xp-verify && shasum -a 256 -c PROTOCOL.sha256.txt) && (cd research/track-b/B4k-krein-index && tail -n 4 xp-verify/PROTOCOL.md | shasum -a 256 -c) && wc -c research/track-b/B4k-krein-index/xp-verify/*",
+        "matched": true,
+        "notes": "PROTOCOL.md and all four pinned artifacts (REPORT_STEP4.md, REPORT_STEP5.md, PREREG_STEP4.md, PREREG_STEP5.md) verified OK against their SHA-256 hashes; total byte count across the three deliverables is 26,142 bytes (2506 + 78 + 23558)."
+      },
+      {
+        "cmd": "curl -fsSL https://arxiv.org/e-print/1207.3764v1 (extracted QuadraticPencil13.tex) & https://arxiv.org/e-print/1703.04016v4 (extracted Lin-Zeng-Hamiltonian-2021-6-7.tex) + Python numbering check",
+        "matched": false,
+        "notes": "Both arXiv sources downloaded and confirmed BJK Theorem 3.1 (thm:index), Lemma 2.1, eqs (3.1)-(3.4), (3.7)-(3.11), Remark 3.3, and Lin-Zeng Theorem 2.3, eqs (2.10)-(2.13), Remarks 2.1-2.4. Discrepancies found: (1) BJK section 2 Notation explicitly defines S|_E in an orthonormal basis, so D = S/||Phi||^2 != S; (2) Lin-Zeng Remark 2.10 (R:subtlety) concerns k^{<=0} vs k^- degeneracy, not embedded eigenvalues."
+      },
+      {
+        "cmd": "make verify; make replay-check; make stage0-verify (followed by make clean)",
+        "matched": false,
+        "notes": "Author skipped all three checks and marked status='partial'. All three ran cleanly and exited 0 in this snapshot: make verify (SUMMARY: 30 passed, 0 failed); make replay-check (11/11 discriminating controls passed, --self-test-fail exited 1 on 1/82 corruption as required, exit 0); make stage0-verify (VERIFIED OK at both optimize=0 and optimize=1, exit 0). Toolchain: Apple clang 21.0.0, Python 3.14.8."
+      },
+      {
+        "cmd": "Pure-Python exact rational discriminating controls (fractions.Fraction) for V1, V4, and V7",
+        "matched": true,
+        "notes": "Control 1 (K=diag(-1,0,2), Phi=(0,2,0), w=3/2) gave ||Phi||^2=4, S=-32, D_BJK=-8=S/||Phi||^2 != S, with kr=0 = n^-(K)-[S<0]; Control 2 (w=1/5) gave S=84/25>0 and kr=1 = n^-(K)-[S<0]; Control 3 verified S^infty = 2f^2 + 4wf df = dQ/domega and q(X_omega) = dQ/domega - 2f^2."
+      }
+    ],
+    "summary": "The independent functional-analysis re-derivations in V2-V8 (including the S-compactness contradiction for BJK (h2), the closed-inclusion dual-domain proof of Lin-Zeng (H1), the weak-pairing chain and S^infty=dQ/domega sign verification, the premise audit, and all three step-5 reductions) and the N3-scoped draft wording of B4K-25 are mathematically rigorous and survived independent verification, with all changes strictly inside scope_paths and no frozen or pinned files altered. Two major fixable findings require revision: (F1) V1 misreads BJK section 2's orthonormal-basis definition of S|_E (under which D = S/||Phi||^2 != S), offers an inaccurate repair, omits affected register entry B4K-20, and fails to apply PROTOCOL.md Rule 2 (ERROR-FOUND for a false normalization equality) mechanically; (F2) the author skipped make verify, make replay-check, and make stage0-verify leaving AUTHOR_RESULT.json as status='partial', whereas all three commands run and exit 0 in this exact snapshot. Minor findings cover a missed Remark 2.10 locator error in REPORT_STEP4.md line 187, a V4 label discrepancy, and a missing consolidated findings list.",
+    "verdict": "revise"
+  },
+  "note": "Recorded verbatim by the lab runner from its local invocation log, under owner decision OD-003 (option A). This record is provenance only. It does not change the status of any claim; claims-register updates require a reviewed lab PR.",
+  "revision_note": "This review is of an earlier revision whose patch is not the integrated one; the integrated revision has its own record."
+}

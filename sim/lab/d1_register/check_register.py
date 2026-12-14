@@ -134,6 +134,10 @@ R4_ROWS = os.path.join(HERE, 'r4_rows_sha256.json')           # r5: R14 snapshot
 VALUE_MAP_R6 = os.path.join(HERE, 'value_map_r6.json')        # r6: B4K step 3c/5 entries, B4S-42, C1A-34, R15/R18 specs
 MAPPING_R6 = os.path.join(HERE, 'review_mapping_r6.json')     # r6: stage 2c/2d and step 3c/5 artifacts (additive)
 R5_ROWS = os.path.join(HERE, 'r5_rows_sha256.json')           # r6: R17 snapshot of r5 rows
+VALUE_MAP_R7 = os.path.join(HERE, 'value_map_r7.json')        # r7: R21/R22 specs (verification verdict words)
+MAPPING_R7 = os.path.join(HERE, 'review_mapping_r7.json')     # r7: other records only (additive)
+R6_ROWS = os.path.join(HERE, 'r6_rows_sha256.json')           # r7: R19 snapshot of r6 rows
+R6_STATUS = os.path.join(HERE, 'r6_status_baseline.json')     # r7: R20 status baseline (no promotion)
 BASELINE = os.path.join(HERE, 'r1_status_baseline.json')       # r2: r1 statuses
 RANK = {'UNREVIEWED': 0, 'REVIEWED-SAME-PROVIDER': 1, 'REVIEWED-CROSS-PROVIDER': 2}
 
@@ -1456,6 +1460,119 @@ def check_r6_words(text, spec, log):
     return failures
 
 
+def r7_rows(text, heading):
+    """R21 (r7): {ID: (verdict cell, note cell)} of the 3-column r7 per-entry table, up to the next heading."""
+    i = text.find(heading)
+    if i < 0:
+        return None
+    rows = {}
+    for line in text[i + len(heading):].split('\n')[1:]:
+        if line.startswith('#'):
+            break
+        if line.startswith('| '):
+            cells = [c.strip() for c in split_row(line)]
+            if len(cells) == 3 and re.match(r'^[A-Z0-9]+-\d+$', cells[0]):
+                rows[cells[0]] = (cells[1], cells[2])
+    return rows
+
+
+def tr_section(text, head):
+    i = text.find('\n' + head)
+    if i < 0:
+        return None
+    rest = text[i + 1:]
+    m = re.search(r'\n#{2,3} ', rest[len(head):])
+    return rest if not m else rest[:len(head) + m.start()]
+
+
+def check_r7(text, spec, status_base, log):
+    """R20-R22 (r7). R20: every register status equals the r6 baseline. R21: every r7 note carries its exact
+    verdict word, the word is on the cited line of the verification report, the note cites that line, and the
+    required correction phrases are present. R22: 'factor one' is never asserted (each occurrence is negated in
+    its sentence, or sits in a 7-cell row whose Reviews cell withdraws it); required/forbidden TR wording."""
+    failures = []
+    cur = {}
+    for line in text.split('\n'):
+        if line.startswith('| '):
+            cells = split_row(line)
+            eid = cells[0].strip().strip('*') if len(cells) == 7 else ''
+            if re.match(r'^[A-Z0-9]+(-[A-Za-z0-9]+)+$', eid):
+                cur[eid] = cells[5].strip()
+    for eid, st in sorted(status_base.items()):
+        if cur.get(eid) != st:
+            failures.append('R20: %s status %r differs from the r6 baseline %r' % (eid, cur.get(eid), st))
+    log('R20: %d of %d statuses equal the r6 baseline' % (len(status_base) - len(failures), len(status_base)))
+    n0 = len(failures)
+    rows = r7_rows(text, spec['r7_heading'])
+    if rows is None:
+        failures.append('R21: r7 per-entry table not found')
+        rows = {}
+    head = text[text.find(spec['r7_heading']):] if spec['r7_heading'] in text else ''
+    for src in spec['sources']:
+        if src not in head[:2000]:
+            failures.append('R21: r7 notes do not cite %s' % src)
+    for need in spec['required']:
+        eid = need['entry']
+        if eid not in rows:
+            failures.append('R21: r7 note of %s missing' % eid)
+            continue
+        verdict, note = rows[eid]
+        if verdict != need['word']:
+            failures.append('R21: %s verdict %r is not exactly %r' % (eid, verdict, need['word']))
+        src = rd(need['file']).split('\n')[need['line'] - 1]
+        if need.get('source_text', '| %s |' % need['word']) not in src:
+            failures.append('R21: %r not on %s:%d' % (need.get('source_text', need['word']), need['file'], need['line']))
+        if need['cite'] not in note:
+            failures.append('R21: %s note does not cite %s' % (eid, need['cite']))
+        for extra in need.get('also', []):
+            # r7 revision (R7-REV-05): an additional cited line (e.g. the line naming the affected entry) must carry
+            # its source text and be cited by the note; the verdict word itself is checked on need['line'] above.
+            xsrc = rd(extra.get('file', need['file'])).split('\n')[extra['line'] - 1]
+            if extra['source_text'] not in xsrc:
+                failures.append('R21: %r not on %s:%d' % (extra['source_text'], extra.get('file', need['file']),
+                                                         extra['line']))
+            if extra['cite'] not in note:
+                failures.append('R21: %s note does not cite %s' % (eid, extra['cite']))
+        for ph in need.get('phrases', []):
+            if ph not in note:
+                failures.append('R21: %s note lacks %r' % (eid, ph))
+    log('R21: %d r7 notes checked (verdict words, source lines, citations, correction phrases)' % len(spec['required'])
+        if len(failures) == n0 else 'R21: %d problems' % (len(failures) - n0))
+    n0 = len(failures)
+    f1 = re.compile(spec['factor_one_re'], re.I)
+    negr = re.compile(spec['factor_one_negator_re'])
+    csplit = re.compile(spec['factor_one_clause_split_re'])
+    n_occ = 0
+    for path in spec['factor_one_files']:
+        body = text if path.endswith('CLAIMS_REGISTER.md') else rd(path)
+        for line in body.split('\n'):
+            if not f1.search(line):
+                continue
+            cells = split_row(line) if line.startswith('| ') else []
+            withdrawn = len(cells) == 7 and re.search(r'factor one.{0,3} withdrawn', cells[6]) is not None
+            for s in SENT_SPLIT.split(line):
+                # r7 revision (R7-REV-03): the negator must stand in the same clause as the match, so an unrelated
+                # 'not' elsewhere in the sentence cannot whitelist an asserted factor-one / 'equals S exactly' claim.
+                for c in csplit.split(s):
+                    if f1.search(c):
+                        n_occ += 1
+                        if not (withdrawn or negr.search(c)):
+                            failures.append('R22: %s asserts the factor-one equality: %r' % (path, c.strip()[:160]))
+    tr = rd('publication/2026-12/TECHNICAL_REPORT.md')
+    for head_, ph in spec['tr_required']:
+        sec = tr_section(tr, head_)
+        if sec is None or ph not in sec:
+            failures.append('R22: technical report %s lacks %r' % (head_, ph))
+    for head_, ph in spec['tr_forbidden']:
+        sec = tr_section(tr, head_) or ''
+        if ph in sec:
+            failures.append('R22: technical report %s still says %r' % (head_, ph))
+    log('R22: %d factor-one occurrences, all negated or withdrawn; %d required and %d forbidden TR phrases checked'
+        % (n_occ, len(spec['tr_required']), len(spec['tr_forbidden'])) if len(failures) == n0
+        else 'R22: %d problems' % (len(failures) - n0))
+    return failures
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('--corrupt', help='ENTRY:TOKEN negative control')
@@ -1482,6 +1599,13 @@ def main():
                     help='r5 negative control: remove the crosswalk row of LOCATOR (e.g. REPORT_STAGE2D.md:27) in memory')
     ap.add_argument('--tamper-sums', metavar='PATH',
                     help='r6 negative control: alter the first hash line of the manifest PATH in memory')
+    ap.add_argument('--r7-verdict', nargs=2, metavar=('ENTRY', 'WORD'),
+                    help='r7 negative control: replace the verdict cell of ENTRY in the r7 notes in memory')
+    ap.add_argument('--r7-drop-note', metavar='ENTRY', help='r7 negative control: remove the r7 note of ENTRY in memory')
+    ap.add_argument('--r7-factor-one', action='store_true',
+                    help='r7 negative control: reinstate the factor-one equality in TR section 3.13 in memory')
+    ap.add_argument('--r7-tr-inject', metavar='TEXT',
+                    help='r7 revision negative control: insert bullet TEXT at the end of TR section 3.13 in memory')
     ap.add_argument('--brief', action='store_true', help="do not print per-token 'ok' lines")
     args = ap.parse_args()
     out = []
@@ -1588,6 +1712,50 @@ def main():
             if key in mapping[k]:
                 pre0.append('review_mapping_r6.json redefines %s %s of an earlier mapping' % (k, key))
         mapping[k].update(mapping6[k])
+    with open(MAPPING_R7, encoding='utf-8') as fh:
+        mapping7 = json.load(fh)
+    if mapping7['status_rule_sha256'] != mapping['status_rule_sha256']:
+        pre0.append('review_mapping_r7.json records a different status-rule hash than review_mapping_r2.json')
+    for k in ('artifacts', 'other_records', 'entries'):
+        for key in mapping7[k]:
+            if key in mapping[k]:
+                pre0.append('review_mapping_r7.json redefines %s %s of an earlier mapping' % (k, key))
+        mapping[k].update(mapping7[k])
+    with open(VALUE_MAP_R7, encoding='utf-8') as fh:
+        vmap7 = json.load(fh)
+    if args.r7_verdict or args.r7_drop_note:
+        tgt = args.r7_verdict[0] if args.r7_verdict else args.r7_drop_note
+        i7 = reg_text.find(vmap7['r7_heading'])
+        lines = reg_text[i7:].split('\n')
+        hit = False
+        for i, l in enumerate(lines):
+            if l.startswith('| %s |' % tgt) and len(split_row(l)) == 3:
+                cells = split_row(l)
+                if args.r7_verdict:
+                    cells[1] = ' %s ' % args.r7_verdict[1]
+                    lines[i] = '|' + '|'.join(cells) + '|'
+                    log('NEGATIVE CONTROL: r7 verdict of %s -> %s in memory (only R21 can catch it)' % (tgt, args.r7_verdict[1]))
+                else:
+                    lines[i] = ''
+                    log('NEGATIVE CONTROL: r7 note of %s removed in memory (only R21 can catch it)' % tgt)
+                hit = True
+                break
+        if not hit:
+            pre0.append('r7 control target %s not found' % tgt)
+        reg_text = reg_text[:i7] + '\n'.join(lines)
+    if args.r7_factor_one:
+        trp = 'publication/2026-12/TECHNICAL_REPORT.md'
+        trt = rd(trp)
+        k = trt.find('\n### 3.14')
+        TAMPER[trp] = trt[:k] + '\n- BJK\'s constraint equals $S$ exactly (factor one).' + trt[k:]
+        log('NEGATIVE CONTROL: factor-one equality reinstated in TR section 3.13 in memory (only R22 can catch it)')
+    if args.r7_tr_inject:
+        # r7 revision negative control (R7-REV-03): insert an arbitrary bullet at the end of TR section 3.13
+        trp = 'publication/2026-12/TECHNICAL_REPORT.md'
+        trt = TAMPER.get(trp, rd(trp))
+        k = trt.find('\n### 3.14')
+        TAMPER[trp] = trt[:k] + '\n- ' + args.r7_tr_inject + trt[k:]
+        log('NEGATIVE CONTROL: bullet %r inserted in TR section 3.13 in memory' % args.r7_tr_inject)
     if args.tamper_sums:
         # r6 negative control: flip the first hex digit of the first hash line of a manifest, in memory only
         t = rd(args.tamper_sums)
@@ -1698,6 +1866,20 @@ def main():
     # R15 for r6 (B4k steps 3c and 5) and R18 (verdict words and overclaim guard)
     failures += check_crosswalk(reg_text, vmap6['crosswalk'], log)
     failures += check_r6_words(reg_text, vmap6['r6_words'], log)
+    # R19 (r7): the Claim, Kind, Scope and Source cells of every r6 row are byte-identical to the r6 snapshot,
+    # which make_r6_rows_sha256.py took from the unedited r6 register before any r7 edit.
+    with open(R6_ROWS, encoding='utf-8') as fh:
+        r6rows = json.load(fh)['rows']
+    n19 = 0
+    for eid, h in sorted(r6rows.items()):
+        if cur.get(eid) != h:
+            failures.append('%s: Claim/Kind/Scope/Source differ from the r6 snapshot (R19)' % eid)
+        else:
+            n19 += 1
+    log('R19: %d of %d r6 rows unchanged in Claim, Kind, Scope and Source' % (n19, len(r6rows)))
+    with open(R6_STATUS, encoding='utf-8') as fh:
+        r6status = json.load(fh)['status']
+    failures += check_r7(reg_text, vmap7, r6status, log)
     records = load_records(mapping, drop_task=args.drop_record)
     failures += check_reviews(reg_text, mapping, baseline, records, cited_override, log)
     log('files read (SHA-256):')

@@ -1,0 +1,4 @@
+timing.csv (information only)
+committed __command__ sum 164.223 s; regenerated __command__ sum 193.278 s
+job set identical: True; regenerated jobs 74, committed 74
+regenerated exits non-zero or killed: []

@@ -1,0 +1,9 @@
+item I3 file pilot.csv
+committed data/lab/b6d/stage2b/pilot.csv
+regenerated $LAB_SCRATCH/b6d2b_reexec/out/pilot.csv
+prereg sha256 at compare: 3ddf33ebd4fdd7a03528eb89cc9cd100b5a76d070d9c16dee0f2c3680c2cf035 (frozen 3ddf33ebd4fdd7a03528eb89cc9cd100b5a76d070d9c16dee0f2c3680c2cf035)
+raw bytes identical: False; LF-normalized bytes identical: False
+sha256 committed a80bf0230eb5911bd8178688b8a3145fe91cf63b08d65d8742782d13a6848c97 regenerated raw f9b2d86ab299338eb2ecd92b1cd904e97609b73379ce4c4aff8f556d9ceb8076 regenerated LF 54a941771ff884b837219f283b24648bd29c45dfd5ceba2c5fe27c96f0997926
+rows committed=2 regenerated=2; compared-field differences=0; excluded fields ['T_proj_s', 't_p_s', 'utc'] differing in 3 cells
+max relative difference of differing numeric compared fields (information only): 0.000e+00
+VERDICT I3 REPRODUCED-WITHIN-TOLERANCE

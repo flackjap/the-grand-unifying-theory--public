@@ -1,0 +1,18 @@
+positive control (unmodified)                 exit 0 (want 0) OK
+NC1 wrong status tag                          exit 1 (want 1) OK
+NC2 wrong kind tag                            exit 1 (want 1) OK
+NC3 dropped audit row                         exit 1 (want 1) OK
+NC4 edit outside Section 11                   exit 1 (want 1) OK
+NC5 injected 'proven' on an open item         exit 1 (want 1) OK
+NC6 unlabelled unit                           exit 1 (want 1) OK
+NC7 verdict outside the set                   exit 1 (want 1) OK
+NC8 unknown U11 row cited                     exit 1 (want 1) OK
+NC9 open entry missing from Section 11        exit 1 (want 1) OK
+NC10 PREREG edited after hashing              exit 1 (want 1) OK
+NC11 work-in-progress wording                 exit 1 (want 1) OK
+NC12 article edited                           exit 1 (want 1) OK
+NC13 'unconditionally proven' on an open item exit 1 (want 1) OK
+NC14 'no longer open, proven' on an open item exit 1 (want 1) OK
+NC15 'under premises shown to hold' on an open item exit 1 (want 1) OK
+PC2 negated 'not proven' on an open item (must pass) exit 0 (want 0) OK
+negative controls section11: 15 mutations, PASS (all caught, both positive controls pass)

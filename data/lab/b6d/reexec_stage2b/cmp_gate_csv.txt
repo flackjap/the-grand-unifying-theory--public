@@ -1,0 +1,10 @@
+item I1 file gate.csv
+committed data/lab/b6d/stage2b/gate.csv
+regenerated $LAB_SCRATCH/b6d2b_reexec/out/gate.csv
+prereg sha256 at compare: 3ddf33ebd4fdd7a03528eb89cc9cd100b5a76d070d9c16dee0f2c3680c2cf035 (frozen 3ddf33ebd4fdd7a03528eb89cc9cd100b5a76d070d9c16dee0f2c3680c2cf035)
+raw bytes identical: False; LF-normalized bytes identical: True
+sha256 committed 62a6631d0ddce681f0ed513752f24fc99f601fc380782291775bcfffedeca7d3 regenerated raw 9b8cedea4b97d4b5f1e7cd46f8aee0c20c55b381f2e2c63ae836e71764eefe62 regenerated LF 62a6631d0ddce681f0ed513752f24fc99f601fc380782291775bcfffedeca7d3
+rows committed=12 regenerated=12; compared-field differences=0; excluded fields [] differing in 0 cells
+max relative difference of differing numeric compared fields (information only): 0.000e+00
+regenerated gate SUMMARY PASS: True; IDENTICAL rows: 10
+VERDICT I1 REPRODUCED-BYTE-IDENTICAL

@@ -1,0 +1,21 @@
+W5 independent verification of B4k step 5 (B4K-42)
+LAPACK library: /System/Library/Frameworks/Accelerate.framework/Accelerate (methods: dsyevr_ MRRR + dsytrf_ Bunch-Kaufman)
+Pure-Python methods: banded LDL^T inertia + shifted inverse iteration + direct V-block Rayleigh quotient
+Committed CSV: data/lab/b4k/step5/results.csv (sha256=b49cf5de7a39b410f0b096d2fe2a97a949732d00913cd36b259e8dadbb34d1b0)
+Tolerances: |delta_lambda| <= 1.0e-10, residual <= 1.0e-09, delta_inertia == 0
+
+=== r_max=40 (N=199, n=597, bw=6, export_sha256=202aab184726aeec4f7893e71448beb2d4ad29705b4f74da585c1ace58d38a9b) ===
+  Shift s=(l6+l7)/2 = 1.491370168586e-01: dsytrf_ neg=6 (zero=0, min|eig(D)|=2.10e+00); pure-Py banded LDL^T neg=6 (min|piv|=3.35e-01); expected=6
+  Shift s=-1e-6: dsytrf_ neg=1, pure-Py neg=1 (expected=1)
+  Shift s=+1e-6: dsytrf_ neg=2, pure-Py neg=2 (expected=2)
+  Pure-Python inverse iteration (zero-LAPACK): lambda_1=-1.156455100595359e-01 (resid=9.35e-15, |diff vs CSV|=8.66e-14); lambda_3=8.014359494600120e-03 (resid=9.44e-15, |diff vs CSV|=2.70e-14)
+  Direct V-block Rayleigh quotient on exported a (phase mode, zero-LAPACK): rq=-2.371203833029475e-13, resid=3.89e-13, |rq - dsyevr_l2|=7.23e-16, |rq - CSV_l2|=1.63e-13
+  k=1: csv=-1.156455100594493e-01  dsyevr=-1.156455100595481e-01  |diff|=9.88e-14  resid=7.45e-14  class=U (ref=U)
+  k=2: csv=-4.003517928860731e-13  dsyevr=-2.363975142716836e-13  |diff|=1.64e-13  resid=9.51e-14  class=V (ref=V)
+  k=3: csv= 8.014359494627109e-03  dsyevr= 8.014359494599829e-03  |diff|=2.73e-14  resid=7.50e-14  class=W (ref=W)
+  k=4: csv= 3.145109287745282e-02  dsyevr= 3.145109287737766e-02  |diff|=7.52e-14  resid=8.41e-14  class=W (ref=W)
+  k=5: csv= 6.892519423309498e-02  dsyevr= 6.892519423306828e-02  |diff|=2.67e-14  resid=7.10e-14  class=W (ref=W)
+  k=6: csv= 1.189071014516086e-01  dsyevr= 1.189071014516301e-01  |diff|=2.15e-14  resid=7.74e-14  class=W (ref=W)
+  r_max=40 checks: max|dsyevr - CSV|=1.64e-13 (tol 1.0e-10), max_resid=9.51e-14 (tol 1.0e-09), inertia_exact_match=PASS
+
+OVERALL W5 INDEPENDENT CHECK: PASS

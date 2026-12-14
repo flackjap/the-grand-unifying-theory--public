@@ -1,0 +1,63 @@
+item I8 binding draft-cited results (PREREG P5)
+binding strings committed=60 regenerated=60; groups {'verdict Q1 X1': 1, 'verdict Q1 X2': 1, 'verdict Q1 X3': 1, 'verdict Q1-cell X3 EXCEEDED': 2, 'verdict Q3-cell': 36, 'verdict Q3 X1': 1, 'verdict Q3 X2': 1, 'verdict Q3 X3': 1, 'verdict Q2': 1, 'drift binding': 12, 'summary Q1 line': 3}
+SAME verdict Q1 X1 | Q1 | X1 | binding | all | 0.4340 | 1.0 | BOUND-HOLDS
+SAME verdict Q1 X2 | Q1 | X2 | binding | all | 0.4581 | 1.1 | BOUND-HOLDS
+SAME verdict Q1 X3 | Q1 | X3 | binding | all | 1.9263 | 1.9 | BOUND-FAILS
+SAME verdict Q1-cell X3 EXCEEDED | Q1-cell | X3 | G_ref | 24 | 1.9015 | 1.9 | EXCEEDED
+SAME verdict Q1-cell X3 EXCEEDED | Q1-cell | X3 | G_h16 | 24 | 1.9263 | 1.9 | EXCEEDED
+SAME verdict Q3-cell | Q3-cell | X1 | G_ref | 24 | 0.2829 | 0.0654 | SENSITIVE
+SAME verdict Q3-cell | Q3-cell | X1 | G_ref | 30 | 0.6226 | 0.0654 | SENSITIVE
+SAME verdict Q3-cell | Q3-cell | X1 | G_ref | 36 | 1.1583 | 0.0654 | SENSITIVE
+SAME verdict Q3-cell | Q3-cell | X1 | G_h32 | 24 | 0.2836 | 0.0654 | SENSITIVE
+SAME verdict Q3-cell | Q3-cell | X1 | G_h32 | 30 | 0.6240 | 0.0654 | SENSITIVE
+SAME verdict Q3-cell | Q3-cell | X1 | G_h32 | 36 | 1.1608 | 0.0654 | SENSITIVE
+SAME verdict Q3-cell | Q3-cell | X1 | G_h16 | 24 | 0.2820 | 0.0654 | SENSITIVE
+SAME verdict Q3-cell | Q3-cell | X1 | G_h16 | 30 | 0.6208 | 0.0654 | SENSITIVE
+SAME verdict Q3-cell | Q3-cell | X1 | G_h16 | 36 | 1.1552 | 0.0654 | SENSITIVE
+SAME verdict Q3-cell | Q3-cell | X1 | G_r80 | 24 | 0.1320 | 0.0654 | SENSITIVE
+SAME verdict Q3-cell | Q3-cell | X1 | G_r80 | 30 | 0.2972 | 0.0654 | SENSITIVE
+SAME verdict Q3-cell | Q3-cell | X1 | G_r80 | 36 | 0.5670 | 0.0654 | SENSITIVE
+SAME verdict Q3-cell | Q3-cell | X2 | G_ref | 24 | 0.3033 | 0.0108 | SENSITIVE
+SAME verdict Q3-cell | Q3-cell | X2 | G_ref | 30 | 0.6934 | 0.0108 | SENSITIVE
+SAME verdict Q3-cell | Q3-cell | X2 | G_ref | 36 | 1.3504 | 0.0108 | SENSITIVE
+SAME verdict Q3-cell | Q3-cell | X2 | G_h32 | 24 | 0.3041 | 0.0108 | SENSITIVE
+SAME verdict Q3-cell | Q3-cell | X2 | G_h32 | 30 | 0.6952 | 0.0108 | SENSITIVE
+SAME verdict Q3-cell | Q3-cell | X2 | G_h32 | 36 | 1.3537 | 0.0108 | SENSITIVE
+SAME verdict Q3-cell | Q3-cell | X2 | G_h16 | 24 | 0.3023 | 0.0108 | SENSITIVE
+SAME verdict Q3-cell | Q3-cell | X2 | G_h16 | 30 | 0.6912 | 0.0108 | SENSITIVE
+SAME verdict Q3-cell | Q3-cell | X2 | G_h16 | 36 | 1.3461 | 0.0108 | SENSITIVE
+SAME verdict Q3-cell | Q3-cell | X2 | G_r80 | 24 | 0.1380 | 0.0108 | SENSITIVE
+SAME verdict Q3-cell | Q3-cell | X2 | G_r80 | 30 | 0.3186 | 0.0108 | SENSITIVE
+SAME verdict Q3-cell | Q3-cell | X2 | G_r80 | 36 | 0.6263 | 0.0108 | SENSITIVE
+SAME verdict Q3-cell | Q3-cell | X3 | G_ref | 24 | 0.3841 | 0.0082 | SENSITIVE
+SAME verdict Q3-cell | Q3-cell | X3 | G_ref | 30 | 0.9125 | 0.0082 | SENSITIVE
+SAME verdict Q3-cell | Q3-cell | X3 | G_ref | 36 | 1.8438 | 0.0082 | SENSITIVE
+SAME verdict Q3-cell | Q3-cell | X3 | G_h32 | 24 | 0.3848 | 0.0082 | SENSITIVE
+SAME verdict Q3-cell | Q3-cell | X3 | G_h32 | 30 | 0.9144 | 0.0082 | SENSITIVE
+SAME verdict Q3-cell | Q3-cell | X3 | G_h32 | 36 | 1.8478 | 0.0082 | SENSITIVE
+SAME verdict Q3-cell | Q3-cell | X3 | G_h16 | 24 | 0.3830 | 0.0082 | SENSITIVE
+SAME verdict Q3-cell | Q3-cell | X3 | G_h16 | 30 | 0.9099 | 0.0082 | SENSITIVE
+SAME verdict Q3-cell | Q3-cell | X3 | G_h16 | 36 | 1.8384 | 0.0082 | SENSITIVE
+SAME verdict Q3-cell | Q3-cell | X3 | G_r80 | 24 | 0.1751 | 0.0082 | SENSITIVE
+SAME verdict Q3-cell | Q3-cell | X3 | G_r80 | 30 | 0.4238 | 0.0082 | SENSITIVE
+SAME verdict Q3-cell | Q3-cell | X3 | G_r80 | 36 | 0.8773 | 0.0082 | SENSITIVE
+SAME verdict Q3 X1 | Q3 | X1 | binding | all | 1.1608 | 0.0654 | BOUNDARY-SENSITIVE
+SAME verdict Q3 X2 | Q3 | X2 | binding | all | 1.3537 | 0.0108 | BOUNDARY-SENSITIVE
+SAME verdict Q3 X3 | Q3 | X3 | binding | all | 1.8478 | 0.0082 | BOUNDARY-SENSITIVE
+SAME verdict Q2 | Q2 | B3/OQ2 | box-ladder | all | REDUCED 12/12 INCREASED 0 | >=75% REDUCED & 0 INCREASED | B3 SUPPORTED
+SAME drift binding | X2 | rho | 24 | 0.4983 | 0.0145 | 0.029 | REDUCED | 1
+SAME drift binding | X2 | rho | 30 | 1.0813 | 0.0683 | 0.063 | REDUCED | 1
+SAME drift binding | X2 | rho | 36 | 2.1273 | 0.0696 | 0.033 | REDUCED | 1
+SAME drift binding | X2 | z | 24 | 0.0279 | 0.0011 | 0.040 | REDUCED | 1
+SAME drift binding | X2 | z | 30 | 0.0610 | 0.0036 | 0.060 | REDUCED | 1
+SAME drift binding | X2 | z | 36 | 0.1125 | 0.0064 | 0.057 | REDUCED | 1
+SAME drift binding | X3 | rho | 24 | 0.6224 | 0.0504 | 0.081 | REDUCED | 1
+SAME drift binding | X3 | rho | 30 | 1.5120 | 0.0481 | 0.032 | REDUCED | 1
+SAME drift binding | X3 | rho | 36 | 2.9966 | 0.0550 | 0.018 | REDUCED | 1
+SAME drift binding | X3 | z | 24 | 0.0777 | 0.0035 | 0.044 | REDUCED | 1
+SAME drift binding | X3 | z | 30 | 0.2233 | 0.0093 | 0.042 | REDUCED | 1
+SAME drift binding | X3 | z | 36 | 0.5538 | 0.0174 | 0.032 | REDUCED | 1
+SAME summary Q1 line |   X1 bound 1.0%: BOUND-HOLDS | max 0.4340% at G_r80 R0=24 | margin 0.5660 pp | cells {'HOLDS': 12}
+SAME summary Q1 line |   X2 bound 1.1%: BOUND-HOLDS | max 0.4581% at G_r80 R0=24 | margin 0.6419 pp | cells {'HOLDS': 12}
+SAME summary Q1 line |   X3 bound 1.9%: BOUND-FAILS | max 1.9263% at G_h16 R0=24 | margin -0.0263 pp | cells {'EXCEEDED': 2, 'HOLDS': 10}
+VERDICT I8 REPRODUCED-BYTE-IDENTICAL

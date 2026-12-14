@@ -1,0 +1,85 @@
+article sha256 bd57064c9264722ca588e2e5cb56e1cd795cb271d7f8d3ec9eca787fff9ab8d9
+R1 L6 [B4S-01] In the one model studied most closely, a pre-registered test of how its particle-like objects respond to very small disturbances, run on finite computational gr
+R1 L6 [B4S-13] Even a clean result from that kind of test would not show that the objects survive disturbance in general .
+R1 L6 [B4K-01] Its main mathematical statement was a counting theorem for finite matrices whose novelty is not claimed  .
+R1 L53 [B4S-01] The project therefore ran a pre-registered numerical test of the linearized equations, which describe what happens to very small disturbances .
+R1 L53 [B4S-01] Four frequencies and three kinds of disturbance (spherical, dipole-like and quadrupole-like) were examined, twelve cells in all .
+R1 L53 [B4S-01] Under the decision rule written down in advance, all twelve came out INCONCLUSIVE .
+R1 L53 [B4S-01] A strict reading and a tolerance reading of the refinement test disagreed in every cell, and the rule sent such disagreements to "inconclusive" .
+R1 L53 [B4S-01, B4S-02] No cell met the conditions for a growing disturbance under either reading, and no cell received a binding "no resolved growing mode" verdict .
+R1 L53 [B4K-33, B4S-03] Over the 48 settings used for the verdicts, the largest computed growth rate (the real part of an eigenvalue) was about 1.3 × 10⁻⁷, far below the pre-registered
+R1 L55 [B4S-13] Even a clean result there would only have been necessary, not sufficient .
+R1 L55 [B4S-13] The absence of growing modes in a linearized, discretized problem does not establish nonlinear, orbital or long-term stability .
+R1 L55 [B4S-10] A time-domain run at one frequency, with three random starting disturbances, grew in a way consistent with dominant linear-in-time growth over the window studie
+R1 L55 [B4S-11] A companion control showed that this kind of fit cannot rule out small growing components .
+R2 L61 [-] If matter is a disturbance of a shared structure, two lumps should feel each other through it .
+R1 L61 [B6C-02] In this model's two-body computations they attract each other through the massless σ field .
+R2 L61 [-] The interaction energy and the force in the project's two-body code come from the model's own equations, not from an inserted force law, although the initial da
+R2 L63 [-] How close to Newton's inverse-square law is that force?
+R1 L63 [B6C-14] A carefully specified test computed the force between two lumps in a constrained configuration, in which the ψ fields were held fixed and only σ was allowed to 
+R1 L63 [B6C-14] No true static two-body solution exists in this setting, so exact agreement between the force and the slope of the energy is not even expected .
+R1 L63 [B6C-12, B6D-31] Under further conditions (computational boxes with a radial extent of at least 64 units and a length of 80 units along the axis, four named grids, a capped iter
+R2 L63 [-] The register records this three-bound result as a conditional construction .
+R1 L63 [B6C-12, B6D-24] With the origin-centred Robin condition, the historical statement that the force ratio to Newton is approximately one survives only as a box-dependent observati
+R1 L65 [B6C-05] Every one of the 140 σ computations in that test stopped at an iteration cap rather than at its convergence tolerance .
+R1 L65 [B6D-03] Re-running with converged σ fields at the reference grid moved one test away from agreement, though the values stayed within the stated bounds .
+R1 L65 [B6D-17, B6D-19] Most importantly, on the tested finite grids the results depend on the exterior boundary condition, which is a computational choice rather than physics  .
+R1 L65 [B6D-04] With the original, origin-centred choice and converged σ fields, all three bounds hold in all twelve binding cells, with thin margins  .
+R1 L65 [B6D-15, B6D-19] With a second, equally admissible two-centre choice, the picture splits: the force-to-Newton bound and the monopole-control bound still hold in all twelve bindi
+R1 L65 [B6D-16] On those finite grids the third bound, on the energy-slope comparison, fails: it is exceeded narrowly, with values of 1.9015% and 1.9263% against the 1.9% cutof
+R1 L65 [B6D-17, B6D-33] On those grids all three tested quantities change by more than the comparison margin when the boundary condition is swapped; at separation 24 the energy-slope g
+R1 L65 [B6D-19] Neither condition is selected as the correct one  .
+R1 L65 [B6C-12, B6D-16, B6D-33] So, on the tested finite grids and of the two exterior conditions tested, the combined three-bound result of B6C-12 held with the origin-centred Robin condition
+R1 L65 [B6D-30, B6D-31] In the joint limit of larger boxes and finer grids, computed only at separation 24, the energy-slope bound is neither shown to hold nor shown to fail under eith
+R1 L65 [B6D-32] There the two conditions agree within the stated uncertainty, which selects neither condition and does not show that the value on an unbounded domain is indepen
+R1 L65 [B6D-31] Nothing is stated about that limit at the separations 30 and 36  .
+R1 L65 [B6D-15, B6D-36] On the four binding grids the force-to-Newton bound on its own has so far held under both tested conditions, but the two-centre evidence for it is not yet revie
+R2 L75 [-] The most mathematical part of the work concerns a counting rule.
+R1 L75 [B4K-12, B4S-07] When the project linearized the equations around a lump whose internal phase rotates and approximated them on a finite grid, it obtained large matrix problems w
+R1 L75 [B4K-01] The project stated and checked a rule, which it called Theorem T, that counts certain eigenvalues signalling possible instability in such a finite matrix proble
+R1 L75 [B4K-01] It applies to finite real matrices that satisfy stated conditions, and to nothing else .
+R1 L77 [B4K-22] Theorem T is not new as a theorem .
+R1 L77 [B4K-22] A pre-registered literature check found that it is the finite-dimensional, real-coefficient special case of an instability-index theorem by Bronski, Johnson and
+R1 L77 [B4K-02] The counting rule itself passed a discriminating synthetic test: 240 out of 240 matches, while deliberately wrong counting rules failed .
+R1 L79 [B4K-12] Applied to the project's actual finite matrices, which describe only spherically symmetric (radial, l = 0) disturbances, the rule gives a mixed picture that dep
+R1 L79 [B4K-03] At one setting, the pre-registered verdict is UNCERTIFIED, because a re-assembly check narrowly missed its pre-registered tolerance .
+R1 L79 [B4K-12] Across 16 settings of this radial finite-matrix problem, the outcome depends on which numerical tolerance is used to read printed values: under the prospective 
+R1 L79 [B4K-12] Either way, that verdict name means only that a finite-matrix count is zero for specially prepared target matrices .
+R1 L79 [B4K-12] It is not a statement about boundedness, about the continuum, or about nonlinear stability .
+R1 L79 [B4K-15] A count of zero still allows a disturbance that grows linearly in time  .
+R1 L79 [B4K-10] On the unprepared, "floating" versions of the same matrices, a separate pre-registered rule, read from one standard floating-point eigenvalue routine, failed at
+R1 L79 [B4K-29, B4K-32] At one of those settings exact arithmetic later found the positive real eigenvalue the rule looks for, which the routine had reported as another type; that fail
+R1 L79 [B4K-16] At one coarse setting the floating matrix has a nonzero count of two .
+R1 L81 [B4K-23, B4K-25] The continuum work concerns only spherically symmetric (radial, l = 0) disturbances of a radial lump without nodes, at internal frequencies between zero and one
+R1 L81 [B4K-23] In the obvious function space for those disturbances, the theorem's compactness premises fail, so it gives no count there .
+R1 L81 [B4K-24] In a better-adapted energy space, a specified space of radial disturbances with finite energy, the structural hypotheses of the Lin–Zeng theorem can be derived 
+R1 L81 [B4K-25] A count of the radial eigenvalues in that space then follows, but only under three assumptions .
+R1 L81 [B4K-26] In plain words, they say that the family of lumps changes smoothly as the frequency changes (A1), that the lump's phase symmetry generates the only radial direc
+R1 L81 [B4K-26] A fourth assumption (A4) is needed for the zero count: the energy operator has exactly one negative direction, and that same slope is negative, so the charge de
+R1 L81 [B4K-25] Under all four, the count excludes two kinds of eigenvalue for radial disturbances: eigenvalues off the imaginary axis, which would signal exponentially growing
+R1 L81 [B4K-25] It does not remove the zero eigenvalue that comes from the phase symmetry itself: that symmetry zero mode remains, and its contribution enters the count as a se
+R1 L81 [B4K-25, B4K-26] Assumption (A1) is a background model assumption, (A2) to (A4) are assumed, not derived, and the continuum count is conditional, not established   .
+R1 L81 [B4K-26] The finite-box numbers computed earlier are consistent with (A3) and (A4) at the sampled frequencies, but no argument given so far transfers them to the continu
+R1 L81 [B4K-25] Even if the assumptions held, it would be a statement about linear eigenvalues of radial disturbances only .
+R1 L81 [B4K-25] It would imply nothing about nonspherical disturbances (l of one or more), and nothing about nonlinear, orbital or asymptotic stability .
+R1 L81 [B4K-12, B4K-15] Absence of growing eigenvalues also does not by itself rule out disturbances that grow slowly, for example linearly in time; that limitation is recorded for the
+R1 L81 [B4K-37, B4K-38, B4K-41] Later work narrowed these premises without settling them: at least one negative direction of the energy operator is now derived, while (A2) and the claim of at 
+R1 L81 [B4K-39] The certified finite-matrix counts transfer to the continuum in no direction by any derived argument, so they are not continuum evidence either way .
+R1 L81 [B4K-17, B4K-27] Whether the box approximations converge to the continuum, and whether the assumptions are true, remain open questions .
+R1 L89 [B4S-33] An earlier version of the linear-stability report stated a continuum result about how a zero mode changes multiplicity; it was withdrawn because the argument ga
+R1 L89 [B4S-24] The continuum structure of that mode is now an open question instead .
+R1 L91 [B6C-05, B6C-12] The capped solver and the box dependence of the two-body runs with the origin-centred Robin condition, described above, belong on this list too .
+R1 L91 [B6C-12, B6D-16, B6D-17, B6D-31] So does the finding that, on the tested finite grids and of the two exterior conditions tested, the combined three-bound result held with the origin-centred Rob
+R1 L99 [B4S-01] First, decision rules were written down before the computation, so that a disappointing outcome could not be quietly redefined as success; the inconclusive stab
+R1 L99 [B4K-02, B4S-06] Second, controls were built to fail on purpose: analysis scripts had to reject corrupted inputs, and counting rules were tested against deliberately wrong alter
+R2 L101 [-] In one cross-provider review of a lattice benchmark submission, the reviewer found that a proposed bridge between two levels of description could not work as st
+R1 L107 [B4K-17, B4K-27] Whether the linearized count holds in the continuum without extra assumptions is open .
+R1 L107 [B4K-25, B4S-13] Nonlinear stability is not established for any lump of this model in the registered work .
+R1 L116 [B4S-01] In the one model studied most deeply, all twelve binding verdicts of the pre-registered linear spectral test of its particle-like lumps were inconclusive .
+R1 L116 [B4S-13] The absence of growing modes would in any case not establish nonlinear stability .
+R1 L116 [B4K-01] The counting rule the project used is a finite-matrix theorem whose novelty is not claimed  .
+R1 L116 [B4K-17] Its continuum counterpart remains an open question .
+R1 L116 [B4K-03, B4S-01] These results are scoped to the classical two-field model on flat spacetime and neither confirm nor exclude the foundational hypothesis  .
+R1 L121 [B4K-22, B6D-16, B6D-17, B6D-31] The gravity caveats of Section 5, the Theorem T literature identification of Section 6, the finite-grid boundary dependence of the two-body bounds and their und
+R1 L121 [B6D-24] The condition dependence of the registered origin-centred two-body failures is cross-provider reviewed, but this draft states it in the body only .
+R1 sentences: 77; R2 keyword candidates: 6

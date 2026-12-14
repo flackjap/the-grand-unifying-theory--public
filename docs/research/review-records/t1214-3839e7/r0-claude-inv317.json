@@ -1,0 +1,166 @@
+{
+  "schema": "gutlab-review-record/1",
+  "task_id": "t1214-3839e7",
+  "task_title": "B6d stage 2b fresh re-execution audit (finishing, size-bounded, pre-registered): close the V3/V4 NOT_CHECKED items of the stage-2b cross-provider verification and reproduction gap G4 of technical repo",
+  "track": "B",
+  "task_author_provider": "claude",
+  "reviewer_provider": "claude",
+  "reviewer_model": "claude-opus-5-5",
+  "reviewer_session": "3f5ec0c4-ea02-462c-a0a4-fb936fdf4ffa",
+  "invocation_id": 317,
+  "reviewed_at": "2026-12-14T12:27:19+01:00",
+  "independence": "same-provider",
+  "revision": 0,
+  "reviewed_patch_sha256": "c656a886f57e08c953fde473f5344a59d5de3e0617172ec79465f6ea3edb5bc6",
+  "integrated_revision": true,
+  "commit_sha": "0cc4813a91485f1719eefb7cf5c6500f1fa5e1a0",
+  "pr": "https://github.com/flackjap/the-grand-unifying-theory/pull/93",
+  "verdict": "accept",
+  "review": {
+    "verdict": "accept",
+    "summary": "I independently re-ran the committed B6d stage-2b pipeline (build, gate, control, pilot, six ladders, collect, analyze) directly via sim/lab/b6d/stage2b/run_stage2b.py, with LAB_SCRATCH and B6D2B_OUT in a fresh scratch directory and without the author's driver. All phases exited 0 and no solve failed or was killed; the longest phase (G_h16) took 150.7 s. My own comparison script gives the same result as the author's. gate.csv, control.csv, verdict.csv and drift.csv are byte-identical to the committed files after CRLF→LF normalization, and summary.txt is raw byte-identical. pilot.csv differs only in utc, t_p_s and T_proj_s; ladder.csv differs only in wall_s (120 of 120 data rows). The fresh gate is PASS with 10 of 10 IDENTICAL. analyze reads the regenerated ladder.csv from B6D2B_OUT, so the matching verdicts reflect the fresh run. Run on my outputs, the author's comparator gives the same 8 verdicts and correctly catches 6 extra mutations (row swap, dropped row, non-binding drift cell, summary whitespace, gate FAIL, res_max digit). The PREREG hash matches. The checker's S0 failures predate the patch: the reverse-patched copy gives 40 units with the same 3 failures. make verify and make replay-check pass. Every file is inside scope_paths, and no frozen file, threshold, snapshot or register status was changed. The remaining issues are minor wording and labelling problems.",
+    "findings": [
+      {
+        "id": "F1",
+        "severity": "minor",
+        "target": "research/track-b/B6d-two-body-solver-control/reexec-stage2b/REPORT.md §2; data/lab/b6d/reexec_stage2b/runs.json",
+        "finding": "The only evidence that the preregistration was frozen before any output existed is the author's own timestamped log: the hash at 11:12:50Z and the first phase at 11:13:53Z. REEXEC_INVOCATION_START_UTC was set by hand, and the 60-minute invocation length used to compute B6D2B_INVOCATION_LEFT_MIN is assumed rather than documented. I can confirm the hash is unchanged but not the order of events. The report discloses the missing Git metadata.",
+        "evidence": "PREREG.sha256.txt matches the current file hash 3ddf33eb…; runs.json shows prereg_sha_ok true for all 12 phases; the snapshot has no Git metadata.",
+        "confidence": "high",
+        "requested_action": "No fix possible in this snapshot. Optionally note that the 60-minute invocation figure is an assumption."
+      },
+      {
+        "id": "F2",
+        "severity": "minor",
+        "target": "REPORT.md §3.1 last bullet, §4 first bullet, §5 last bullet",
+        "finding": "Some labels are in the wrong category. 'No item, rule, cap or category was changed after the freeze' is labelled NUMERICAL_OBSERVATION; it is a statement about procedure. 'This report changes no register entry' and 'The reproduction is not validation of…' are labelled MODEL_ASSUMPTION; they are governance and scope statements, not model assumptions.",
+        "evidence": "REPORT.md text as patched.",
+        "confidence": "medium",
+        "requested_action": "Relabel these as scope statements, or as a DERIVATION with premises, or drop the label where the categories allow it."
+      },
+      {
+        "id": "F3",
+        "severity": "minor",
+        "target": "publication/2026-12/TECHNICAL_REPORT.md §10.2",
+        "finding": "Row S2B is inserted into the §10.2 table, whose header reads 'Audit verdicts (re-run 2026-12-13)'. The bullet right after it ('No item is NOT-REPRODUCED…; three are byte-identical and three reproduce…') counts only R1–R6 of the D2 r8 audit, so after the new row its scope is ambiguous. The S2B row does say 'Separate audit of 2026-12-14', which limits the confusion.",
+        "evidence": "TECHNICAL_REPORT.md lines around 880–886: the S2B row is followed directly by the R1–R6 summary bullet.",
+        "confidence": "high",
+        "requested_action": "Make it explicit that the following bullet refers to R1–R6, or place S2B in its own sub-table, within §10 conventions."
+      },
+      {
+        "id": "F4",
+        "severity": "minor",
+        "target": "publication/2026-12/TECHNICAL_REPORT.md §10.4 G4 row",
+        "finding": "G4 is relabelled NUMERICAL_OBSERVATION and described as closed, but it still cites [unreg: U10-8], an OPEN_QUESTION listing 'Reproduction gaps G1–G7'. The pointer is slightly inconsistent. The task did not authorize editing U10-8.",
+        "evidence": "Patched G4 row cites U10-8 and U10-11; U10-8 text is unchanged.",
+        "confidence": "medium",
+        "requested_action": "Add a note in the G4 row that U10-8 is cited for history only, or leave this to the cross-provider §10 read."
+      },
+      {
+        "id": "F5",
+        "severity": "suggestion",
+        "target": "TECHNICAL_REPORT.md U10-11; REPORT.md §3.1",
+        "finding": "U10-11 states 'X3 BOUND-FAILS with both exceedances regenerated' without the register's caveat for B6D-16 (CLAIMS_REGISTER.md line 964): the FAIL is a finite-box result at the tested grids and must not be cited as a failure in the joint limit. U10-13 and REPORT §5 do cover the joint limit, so this is not an N3 violation.",
+        "evidence": "CLAIMS_REGISTER.md:964 note on B6D-16.",
+        "confidence": "medium",
+        "requested_action": "Add 'finite-box, tested grids' next to the BOUND-FAILS mention."
+      }
+    ],
+    "reproduced": [
+      {
+        "cmd": "LAB_SCRATCH=$PWD/data/lab/scratch/rev B6D2B_OUT=$PWD/data/lab/scratch/rev/out python3 -I sim/lab/b6d/stage2b/run_stage2b.py {build,gate,control,pilot}; B6D2B_INVOCATION_LEFT_MIN=50 … ladder {G_ref,G_h32,G_r80,G_r52,G_z60,G_h16}; … collect; … analyze",
+        "matched": true,
+        "notes": "All phases exited 0 with failed/killed [] and 120 rows collected with the same S1 pair. Wall times were longer than the author's (G_h16 150.7 s vs 103.8 s); timing is information only."
+      },
+      {
+        "cmd": "python3 -I data/lab/scratch/revtools/cmp.py data/lab/b6d/stage2b data/lab/scratch/rev/out (reviewer-written comparison)",
+        "matched": true,
+        "notes": "gate, control, verdict and drift match after LF normalization; summary.txt is raw identical. Only pilot utc/t_p_s/T_proj_s and ladder wall_s (120 cells) differ. Row counts are 12, 7, 2, 121, 80 and 19, identical on both sides."
+      },
+      {
+        "cmd": "python3 -I data/lab/scratch/revtools/wrap.py (author's cmd_compare with OUT/REC redirected to scratch; 6 new mutations)",
+        "matched": true,
+        "notes": "The unmutated run reproduces the author's 8 verdicts. Swapped rows, a dropped row and a res_max digit change give I4 NOT-REPRODUCED; a non-binding drift cell gives I6 NOT-REPRODUCED; summary whitespace gives I7 NOT-REPRODUCED; a gate FAIL gives I1 NOT-REPRODUCED. The committed reexec_stage2b files were unchanged (hash check)."
+      },
+      {
+        "cmd": "shasum -a 256 PREREG.md vs PREREG.sha256.txt; tail -5 data/lab/b6d/stage2b/SHA256SUMS.txt | shasum -a 256 -c; head -9 (in stage2b dir)",
+        "matched": true,
+        "notes": "The PREREG hash matches. The 5 source lines verify OK. Of the data lines, the 7 CSVs fail and summary.txt and posthoc.txt pass, the pre-existing line-ending pattern (B6D-26). The committed stage2b files are unchanged by my run."
+      },
+      {
+        "cmd": "python3 -I sim/lab/d2_report/check_section10.py (patched) and --report <reverse-patched scratch copy>",
+        "matched": true,
+        "notes": "Patched: 45 units, 3 S0 failures. Pre-patch copy: 40 units, the same 3 S0 failures. There is no new failure."
+      },
+      {
+        "cmd": "make verify",
+        "matched": true,
+        "notes": "SUMMARY: 30 passed, 0 failed"
+      },
+      {
+        "cmd": "make replay-check",
+        "matched": true,
+        "notes": "REPLAY REGRESSION CHECKS: 82 passed, 0 failed; BOUNDARY SELF-TEST SUMMARY: 11/11 discriminating controls passed. The 81/1 line is the expected corruption control."
+      }
+    ],
+    "claim_dispositions": [
+      {
+        "statement": "PREREG frozen (3ddf33eb…) before the first phase; hash checked at the start and end of all 12 phases",
+        "disposition": "supported_with_caveats",
+        "notes": "The hash matches, and runs.json records it at the start and end of every phase. The order of events rests only on the author's own log (F1)."
+      },
+      {
+        "statement": "All 12 phases exit 0; summed 196.1 s; longest 103.8 s; manifest source check 5/5",
+        "disposition": "supported",
+        "notes": "runs.json is consistent, and my independent re-run also exited 0 for every phase. The source manifest lines verify OK."
+      },
+      {
+        "statement": "I1, I2, I5, I6, I7 REPRODUCED-BYTE-IDENTICAL; I3, I4 REPRODUCED-WITHIN-TOLERANCE (timing fields only); I8 60/60",
+        "disposition": "supported",
+        "notes": "Reproduced on a second independent run with my own comparison script."
+      },
+      {
+        "statement": "V4 fresh gate comparison REPRODUCED on this host (PASS, 10/10 IDENTICAL from fresh raw output)",
+        "disposition": "supported",
+        "notes": "My fresh gate.csv is PASS with 10 IDENTICAL. The code shows GA compares fresh raw output with the stage2 ladder.csv, and GB compares fresh bc=two with fresh bc=origin output."
+      },
+      {
+        "statement": "V3 fresh solver re-execution REPRODUCED; X3 BOUND-FAILS 1.9263/1.9015 regenerated at printed precision",
+        "disposition": "supported",
+        "notes": "In my run ladder.csv differs only in wall_s and verdict.csv is identical. Per the register, this is a finite-box result only (F5)."
+      },
+      {
+        "statement": "36 Q3 statuses, 3 BOUNDARY-SENSITIVE verdicts, 12 binding drift REDUCED, Q2 B3 SUPPORTED identical",
+        "disposition": "supported",
+        "notes": "verdict.csv and drift.csv are identical after LF normalization in my run."
+      },
+      {
+        "statement": "Regenerated raw CRLF bytes of gate/control/verdict/drift match manifest hashes (information only)",
+        "disposition": "supported_with_caveats",
+        "notes": "manifest_info.csv is consistent, and the committed CSVs are LF while the regenerated ones are CRLF. I did not separately hash my raw outputs against the manifest; this is information only."
+      },
+      {
+        "statement": "Selftest discriminates real differences from timing noise",
+        "disposition": "supported",
+        "notes": "Confirmed, and extended with 6 extra mutations of my own."
+      },
+      {
+        "statement": "Section checker: before 40 units/3 S0, after 45 units/same 3 S0, no new failure",
+        "disposition": "supported",
+        "notes": "Reproduced on the patched tree and on a reverse-patched scratch copy."
+      },
+      {
+        "statement": "make verify and make replay-check pass",
+        "disposition": "supported",
+        "notes": "I re-ran both; the summary lines match."
+      },
+      {
+        "statement": "Re-run does not establish accuracy, joint limit, BC choice, other hosts, or validation; no register promotion",
+        "disposition": "supported",
+        "notes": "The scope is correct and N3-compliant, and no register file is in the patch."
+      }
+    ],
+    "independence_note": "I re-ran the committed stage-2b pipeline myself, directly via run_stage2b.py with fresh LAB_SCRATCH and B6D2B_OUT under data/lab/scratch/rev, and did not use the author's reexec.py driver. I compared the outputs with a comparison script I wrote, and ran the author's comparator on my outputs (redirected to scratch) with 6 mutations the author had not tried. From the source I checked that analyze reads the regenerated ladder.csv and that the gate compares fresh raw output. I checked the PREREG hash, the manifest source lines, and that the committed stage2b and reexec_stage2b files were unchanged. I ran the section checker on both the patched report and a reverse-patched copy, re-ran make verify and make replay-check, and cross-checked the cited register entries and the V3/V4 definitions in the xverify-stage2b files. I did not run make stage0-verify. I did not test other hosts, compilers or optimization levels."
+  },
+  "note": "Recorded verbatim by the lab runner from its local invocation log, under owner decision OD-003 (option A). This record is provenance only. It does not change the status of any claim; claims-register updates require a reviewed lab PR."
+}

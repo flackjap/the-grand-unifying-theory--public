@@ -1,0 +1,170 @@
+{
+  "schema": "gutlab-review-record/1",
+  "task_id": "t1214-ae60a6",
+  "task_title": "B6d stage 2b independent cross-provider verification (size-bounded, finishing; no new physics questions): re-derive the two-centre Robin condition, independently re-score Q1/Q2/Q3 from the committed d",
+  "track": "B",
+  "task_author_provider": "codex",
+  "reviewer_provider": "claude",
+  "reviewer_model": "claude-opus-5-5",
+  "reviewer_session": "aa292846-28d6-4039-ba08-e38bf61fc68a",
+  "invocation_id": 297,
+  "reviewed_at": "2026-12-14T09:18:55+01:00",
+  "independence": "cross-provider",
+  "revision": 0,
+  "reviewed_patch_sha256": "f073a5a5792c0d89e71eecd5bac4a9559be388380aa8cc73b0fd8ae31d306671",
+  "integrated_revision": true,
+  "commit_sha": "d9e8acdc6a844cf94be0869fd41174dab834c935",
+  "pr": "https://github.com/flackjap/the-grand-unifying-theory/pull/90",
+  "verdict": "accept",
+  "review": {
+    "verdict": "accept",
+    "summary": "The author's verification is correct, honestly reported and in scope. I re-derived the two-centre Robin coefficient and found no sign or factor error. My own scorer, written from the PREREG_STAGE2/2B definitions, reproduces all 72 Q1/Q3 cells, the 18 drift rows and the Q2 verdict with zero mismatches.\n\nI also did what the author withheld (V3 and the B6D-13 gate). I rebuilt the stage-2b solver in scratch and re-ran the 8 solves behind the two EXCEEDED cells: all 704 compared fields are string-identical to the committed ladder rows, and X3 recomputes to 1.901506% (G_ref) and 1.926301% (G_h16), both EXCEEDED. Re-running the pre-registered option-off gate (single0 and R=29,30,31) gives 336/336 fields identical to the stage-2a rows. Option-on single0 equals option-off. Fresh bccheck runs reproduce control.csv byte for byte (K1 p=2.006, K2=23.852). The author's untested reexec.py wrapper also runs correctly end to end with a stub for `git show`: 704 IDENTICAL plus 2 MATCH.\n\nV5 digests reproduce: 7 CSVs match only after LF→CRLF conversion and 2 text files match raw. No frozen file, threshold or acceptance criterion was touched, and all 12 patched files are inside scope_paths. On a scratch copy of the patched tree, make verify gives 30 passed, 0 failed, and make replay-check exits 0 with 82 passed, 0 failed.\n\nThe remaining issues are minor:\n- The committed reexec.csv and verdicts.csv understate the evidence, because the author treated the missing git commit as an operational blocker.\n- One of the V6 mismatches is overstated.\n- kappa_check.csv is not bit-reproducible across Python/libm versions.\n- The claim that the pre-registration was written before scoring cannot be verified in this snapshot.",
+    "findings": [
+      {
+        "id": "F1",
+        "severity": "minor",
+        "target": "data/lab/b6d/xverify_stage2b/reexec.csv; data/lab/b6d/xverify_stage2b/verdicts.csv rows B6D-13, B6D-16; VERIFICATION.md V3",
+        "finding": "V3 (re-execution of the two EXCEEDED cells) and the B6D-13 gate re-run were left NOT_CHECKED because the snapshot has no git and the pre-registration could not be committed first. This is honestly disclosed and allowed by the task's NOT_CHECKED rule. But the committed artifacts therefore lack the central check the task was created for. This review closes the gap: the re-execution reproduces bit-for-bit, and the author's wrapper works.",
+        "evidence": "Reviewer re-execution in data/lab/scratch/review: 8 solves (G_ref and G_h16, single0 plus R=23,24,25, bc=two), 704/704 CK+S1 fields string-identical to data/lab/b6d/stage2b/ladder.csv (wall_s excluded). Recomputed X3 deviation: G_ref 1.901506%, G_h16 1.926301%, both EXCEEDED. GA option-off (single0, R=29,30,31): 336/336 identical to stage-2a rows. GB: single0 bc=two equals origin at both caps. sim/lab/b6d/xverify_stage2b/reexec.py run with a scratch `git show` stub: rc=0, 704 IDENTICAL, 2 MATCH.",
+        "confidence": "high",
+        "requested_action": "Once the pre-registration is committed, run `python3 -I sim/lab/b6d/xverify_stage2b/reexec.py <commit>` on a git-enabled checkout, update reexec.csv, and move B6D-13 to CONFIRMED and B6D-16 to CONFIRMED (keeping the algebraic-error caveat). Alternatively, the integrator can cite this cross-provider review record as the V3 and gate evidence."
+      },
+      {
+        "id": "F2",
+        "severity": "minor",
+        "target": "VERIFICATION.md V6 [OPEN_QUESTION] bullet; AUTHOR_RESULT negative_results item 2 (second sentence)",
+        "finding": "The author says TECHNICAL_REPORT §7.2 'describes a joint-limit attempt as future work after reporting the later attempt.' The text does not say that. It says that whether |X3-1|≤1.9% holds in the limit 'needs a new pre-registered stage', which stays correct after the UNDECIDED verdict (B6D-31). Line 433 says the same explicitly ('needs a smaller U, that is, a new pre-registered stage'). Calling this a mismatch overstates it. The other V6 item, 'no admissible limit' vs B6D-36's 'no admissible extrapolation under the frozen rule', is a valid minor wording mismatch.",
+        "evidence": "publication/2026-12/TECHNICAL_REPORT.md:590-594 (UNDECIDED bullet precedes the open-question bullet); :433; CLAIMS_REGISTER.md B6D-31, B6D-36.",
+        "confidence": "high",
+        "requested_action": "Reword the V6 item to say that §7.2 is consistent with B6D-31, or drop it as a mismatch. Keep the 'no admissible limit' item."
+      },
+      {
+        "id": "F3",
+        "severity": "minor",
+        "target": "data/lab/b6d/xverify_stage2b/kappa_check.csv and its SHA256SUMS line",
+        "finding": "kappa_check.csv cannot be reproduced bit-for-bit. Re-running audit.py on a scratch copy (Python 3.14.8, macOS arm64) gives values that differ in the last ulps (e.g. 0.014503808668934953 vs committed ...958). Its SHA-256 entry therefore cannot be re-verified by regeneration. Conclusions are unchanged (finest max error 3.44e-10). rescore.csv and digests.csv regenerate byte-identically.",
+        "evidence": "cmp of the regenerated vs committed kappa_check.csv: first difference at line 2, 36 differing lines. `shasum -c SHA256SUMS.txt` passes on the committed files.",
+        "confidence": "high",
+        "requested_action": "Note in VERIFICATION.md that kappa_check.csv is platform-dependent at the ulp level, or write rounded values so the digest can be regenerated."
+      },
+      {
+        "id": "F4",
+        "severity": "suggestion",
+        "target": "VERIFICATION.md V1; sim/lab/b6d/xverify_stage2b/audit.py coefficients()",
+        "finding": "The V1 finite-difference check validates a Python re-implementation of kappa, not the compiled bc_alpha_lat/bc_alpha_ax code, which is checked only by reading it. I read the code and found it correct. A fresh bccheck run exercises the actual code and reproduces control.csv exactly.",
+        "evidence": "e7_two_body_b6d_bc2.cpp:266-287, 326-335. Reviewer bccheck on G_ref and G_c125 at R=36 reproduces control.csv rows exactly (two: 7.704211e-07 and 1.918054e-07; origin: 1.837619e-05 and 9.021457e-06).",
+        "confidence": "high",
+        "requested_action": "Optionally cite the fresh bccheck comparison in V1/V4 as direct evidence that the compiled coefficient is implemented correctly."
+      },
+      {
+        "id": "F5",
+        "severity": "minor",
+        "target": "PREREG_XVERIFY.md ordering claim",
+        "finding": "The claim that the pre-registration was written and hashed before scoring cannot be verified in the snapshot. There is no git history and all files carry the same mtime. The hash matches the file but does not establish ordering.",
+        "evidence": "shasum matches PREREG_XVERIFY.sha256.txt; all files in xverify-stage2b/ have mtime Dec 14 09:18.",
+        "confidence": "medium",
+        "requested_action": "At integration, commit the pre-registration in its own commit before the results commit, or state that the ordering rests on the author's statement."
+      },
+      {
+        "id": "F6",
+        "severity": "minor",
+        "target": "Success criterion 'make verify and make replay-check pass'",
+        "finding": "The author did not run make verify or make replay-check. I ran both on a scratch copy of the patched tree and both pass. They still need to be re-run at the final committed head.",
+        "evidence": "make verify: 'SUMMARY: 30 passed, 0 failed'. make replay-check: rc=0, 'REPLAY REGRESSION CHECKS: 82 passed, 0 failed', boundary self-test 11/11, --self-test-fail exited 1 as required.",
+        "confidence": "high",
+        "requested_action": "Run both at the final head after commit and record their summary lines."
+      }
+    ],
+    "reproduced": [
+      {
+        "cmd": "python3 -I data/lab/scratch/review/myscore.py $PWD (independent scorer; imports neither run_stage2b.py nor rescore.py)",
+        "matched": true,
+        "notes": "72 Q1/Q3 cells and 18 drift rows: 0 mismatches. Q2 REDUCED 12/12, INCREASED 0. X3 R0=24: G_ref 1.901506%, G_h32 1.870652%, G_h16 1.926301%, G_r80 1.880812%."
+      },
+      {
+        "cmd": "g++ -O3 -std=c++17 -Wall -o data/lab/scratch/review/bin/e7bc2 sim/lab/b6d/stage2b/e7_two_body_b6d_bc2.cpp; python3 -I data/lab/scratch/review/rerun.py $PWD data/lab/scratch/review/rerun_ladder.csv",
+        "matched": true,
+        "notes": "8 solves in 28 s wall. 704 fields compared, 0 differences against the committed ladder rows. Rescored X3: 1.901506% (G_ref) and 1.926301% (G_h16), both EXCEEDED."
+      },
+      {
+        "cmd": "python3 -I data/lab/scratch/review/gate.py $PWD 29,30,31 (option off) and single0 bc=two vs stage-2a",
+        "matched": true,
+        "notes": "GA 336/336 identical. Option-off at R=23,24,25 also 336/336 identical. GB identical at both caps."
+      },
+      {
+        "cmd": "e7bc2 bccheck G_ref 64 80 0.25 36; e7bc2 bccheck G_c125 64 80 0.125 36",
+        "matched": true,
+        "notes": "Identical to control.csv. K1=2.006, K2=23.852."
+      },
+      {
+        "cmd": "PATH=<stub git>:$PATH LAB_SCRATCH=data/lab/scratch/review/lab python3 -I sim/lab/b6d/xverify_stage2b/reexec.py STUB",
+        "matched": true,
+        "notes": "rc=0. 704 IDENTICAL, 2 MATCH."
+      },
+      {
+        "cmd": "(scratch copy) python3 -I sim/lab/b6d/xverify_stage2b/rescore.py; python3 -I sim/lab/b6d/xverify_stage2b/audit.py",
+        "matched": true,
+        "notes": "rescore.csv and digests.csv are byte-identical. kappa_check.csv differs only at ulp level (F3)."
+      },
+      {
+        "cmd": "shasum -a 256 of the 9 stage-2b data files, raw and LF->CRLF",
+        "matched": true,
+        "notes": "7 CSVs match only after CRLF conversion; 2 text files match raw. Agrees with digests.csv and B6D-26."
+      },
+      {
+        "cmd": "make verify; make replay-check (scratch copy of patched tree)",
+        "matched": true,
+        "notes": "verify: 30 passed, 0 failed. replay-check: rc=0, 82 passed, 0 failed, 11/11 boundary self-tests, self-test-fail rc=1 as required."
+      }
+    ],
+    "claim_dispositions": [
+      {
+        "statement": "The implemented outward Robin coefficient is exact for the massless equal-charge point pair. Unequal charges generally require charge-dependent weights. The boundary update uses a first-order one-sided normal derivative.",
+        "disposition": "supported",
+        "notes": "Re-derived κ=Σs_X/r_X³/Σ1/r_X and checked that the code's α equals it, with correct outward signs on all three faces. The unequal-charge difference formula is verified. The update's O(h²) residual is consistent with K1. Holds for m_σ=0 only."
+      },
+      {
+        "statement": "B6D-15, B6D-17 and B6D-18 were confirmed from the archives (bounds hold 12/12; 36/36 SENSITIVE; 12/12 REDUCED).",
+        "disposition": "supported",
+        "notes": "Reproduced by my own scorer with zero mismatches, and the register values match."
+      },
+      {
+        "statement": "B6D-16 was confirmed with caveats. The archived 1.9% bound was exceeded at R0=24 on G_h16 (1.9263%) and G_ref (1.9015%). Fresh reproduction remains unchecked.",
+        "disposition": "supported_with_caveats",
+        "notes": "This review has now done the fresh reproduction: bit-identical rows and X3 1.901506% and 1.926301%. The remaining caveat is that the algebraic solver error is unbounded (B6D-11). Finite-box scope per B6D-33."
+      },
+      {
+        "statement": "B6D-14 was confirmed from archived controls (K1 2.006003878, K2 23.852137487). B6D-13 remains operationally unchecked.",
+        "disposition": "supported_with_caveats",
+        "notes": "B6D-14 is confirmed, also by a fresh bccheck. This review re-executed GA (336/336) and GB, so the evidence now supports CONFIRMED for B6D-13."
+      },
+      {
+        "statement": "B6D-19 was confirmed as a modelling premise. Both exterior conditions are computational choices and the comparison selects neither.",
+        "disposition": "supported",
+        "notes": "Consistent with PREREG_STAGE2B and the code."
+      },
+      {
+        "statement": "B6D-20 was confirmed as a historical inventory of open points, with caveats.",
+        "disposition": "supported",
+        "notes": "Later rows B6D-21–33 document the follow-up."
+      },
+      {
+        "statement": "Seven archived CSVs match the frozen manifest only after LF-to-CRLF conversion; both text files match raw.",
+        "disposition": "supported",
+        "notes": "Independently recomputed."
+      },
+      {
+        "statement": "Technical report §§4.5 and 7.2 say X1/X2 have 'no admissible limit', broader than B6D-36; §7.2 describes a joint-limit attempt as future work after reporting the later attempt.",
+        "disposition": "supported_with_caveats",
+        "notes": "The first half is valid. The second half is overstated (F2)."
+      },
+      {
+        "statement": "The pre-registration was written and hashed before scoring.",
+        "disposition": "not_checked",
+        "notes": "Cannot be verified without git history (F5)."
+      }
+    ],
+    "independence_note": "Everything below I did myself, in this session, in the scratch area, without relying on the author's outputs.\n- Re-derived kappa for all three faces and the unequal-charge difference formula. Read the solver's boundary code (e7_two_body_b6d_bc2.cpp:258-336).\n- Checked the estimator formulas algebraically against analyze.py tail() and the stage-2 Q().\n- Wrote my own scorer from the pre-registration definitions. It imports neither run_stage2b.py nor the author's rescore.py.\n- Rebuilt the solver. Re-executed the 8 solves behind the two EXCEEDED cells (bit-identical) and rescored X3 from the fresh rows.\n- Re-ran the gate (GA at R=29–31 plus single0, and GB) and an extra option-off check at R=23–25. Re-ran bccheck on G_ref and G_c125.\n- Ran the author's reexec.py through a git-show stub. Re-ran the author's rescore.py and audit.py on a scratch copy and diffed the outputs.\n- Recomputed the V5 digests with separate code. Verified the frozen manifest and the patch scope.\n- Ran make verify and make replay-check on a scratch copy of the patched tree.\n- Compared the register and draft passages with the recomputed values.\n\nTotal solver compute was about 200 s, within the 900 s cap. One stray `cat` command I started by mistake waited on stdin until its background time limit stopped it. It used no compute and produced no result. There were no references to check. I wrote nothing outside data/lab/scratch/."
+  },
+  "note": "Recorded verbatim by the lab runner from its local invocation log, under owner decision OD-003 (option A). This record is provenance only. It does not change the status of any claim; claims-register updates require a reviewed lab PR."
+}

@@ -1,0 +1,9 @@
+item I5 file verdict.csv
+committed data/lab/b6d/stage2b/verdict.csv
+regenerated $LAB_SCRATCH/b6d2b_reexec/out/verdict.csv
+prereg sha256 at compare: 3ddf33ebd4fdd7a03528eb89cc9cd100b5a76d070d9c16dee0f2c3680c2cf035 (frozen 3ddf33ebd4fdd7a03528eb89cc9cd100b5a76d070d9c16dee0f2c3680c2cf035)
+raw bytes identical: False; LF-normalized bytes identical: True
+sha256 committed 006cb2a35074f73445493339b9ee6f90e626ad06053239d4d611fd65c0b51a1a regenerated raw 87664d302d0d26eff792b9efcc7d1967d6aa0a07829fc0dfa394451805db6cfc regenerated LF 006cb2a35074f73445493339b9ee6f90e626ad06053239d4d611fd65c0b51a1a
+rows committed=80 regenerated=80; compared-field differences=0; excluded fields [] differing in 0 cells
+max relative difference of differing numeric compared fields (information only): 0.000e+00
+VERDICT I5 REPRODUCED-BYTE-IDENTICAL

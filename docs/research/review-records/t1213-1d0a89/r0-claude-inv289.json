@@ -1,0 +1,146 @@
+{
+  "schema": "gutlab-review-record/1",
+  "task_id": "t1213-1d0a89",
+  "task_title": "D3 r2 (size-bounded, correction only): align the popular article's two-body scalar-force and finite-matrix-index passages with the registered B6d stage 2c/2d and B4k step 3c/5 results, backed by a pre",
+  "track": "D",
+  "task_author_provider": "claude",
+  "reviewer_provider": "claude",
+  "reviewer_model": "claude-opus-5-5",
+  "reviewer_session": "172f7e2c-5a87-4abc-a8d1-8830a005fd3f",
+  "invocation_id": 289,
+  "reviewed_at": "2026-12-14T08:15:14+01:00",
+  "independence": "same-provider",
+  "revision": 0,
+  "reviewed_patch_sha256": "6d8b7979fae743fb62c183a0f4f344efd8902ccac6babd39d4700e7010723552",
+  "integrated_revision": true,
+  "commit_sha": "2011926509f1ba4dd35f5c656c770b347fb924bb",
+  "pr": "https://github.com/flackjap/the-grand-unifying-theory/pull/88",
+  "verdict": "accept",
+  "review": {
+    "verdict": "accept",
+    "summary": "I recommend accepting the D3 r2 correction, but the task outcome is still \"partial\": one success criterion (all negative controls rejected) is not met. That failure comes from control C33, which was already broken before this patch and needs an owner decision.\n\n**The correction itself is faithful.**\n- A sentence-level diff of the old article (rebuilt by reverse-applying the patch; its sha256 is bea96daf…8d54b, matching the report's §1) against the new one shows that only the editorial line and the 12 rows classed STALE-INCOMPLETE changed. No CURRENT sentence was touched.\n- I checked every rewritten sentence against the live register (sha256 da60321b…069ec):\n  - B6C-12 now carries the joint-limit UNDECIDED reading (B6D-31) recommended by its r6 note.\n  - The origin-centred test-(c) failures at G_r52 and G_z60 (R0=36) are exactly the B6D-06 failures that B6D-24 shows depend on the exterior condition. B6D-24 is cross-provider reviewed and is cited as [reg].\n  - The B6D-16 fail and the B6D-17 boundary sensitivity are scoped to the finite grids (B6D-33, with values 0.3830 and 0.0773 pp at h=0.16 that match the register).\n  - The joint-limit sentences quote B6D-30, B6D-31 and B6D-32 faithfully, including that the result selects neither condition and that point estimates above 1.9% are not a failure verdict.\n  - On the B4k side, the dgeev split-type attribution, with the FAIL still counted, matches B4K-29 and B4K-32. The 2.43–2.48 factor matches B4K-33. The step-5 narrowing matches B4K-37, B4K-38, B4K-39 and B4K-41: I checked REPORT_STEP5 §3.5, and existence of R_ext follows from (S3).\n- Tag eligibility is correct. Every [reg] tag points to a REVIEWED entry. Every UNREVIEWED entry is cited as [reg-unrev] with the visible marker. No headline zone changed.\n- I found no new number, no new claim and no N3 generalization beyond the model.\n\n**Reproduction.**\n- The checker passes, and my log is byte-identical to the author's: 4,981 body words, inside [3000, 5000].\n- The enumeration reproduces exactly: 70 R1 sentences and 6 R2 candidates before the edit, 77 R1 after.\n- The controls output is byte-identical to the author's: 51 of 52 rejected, C33 NOT DISCRIMINATING.\n- Discriminating control: I ran the controls with the pre-patch article and the pre-patch run_controls.py (sha256 e0539e18…). C33 is NOT DISCRIMINATING there too. The cause is that REFERENCES.md now marks Giulini2018 \"Content checked\" (2026-12-12). So the author's diagnosis is right, and changing the corruption to repair it is forbidden by the task.\n- In a scratch copy of the repository, the mandatory checks all pass: make verify 30 passed, 0 failed; make replay-check 82 passed, 0 failed, with 11/11 boundary controls; make stage0-verify VERIFIED OK at both optimization levels.\n\n**Remaining issues are minor wording problems:**\n- The row-30 rewrite cites B6D-36 without its R0=24 scope.\n- Row 9 says \"located exactly\" where B4K-30 certifies an interval.\n- Row 27 says \"so this is a finite-box result\", inferring for all three quantities from evidence measured for X3 at R0=24 only.",
+    "findings": [
+      {
+        "id": "F1",
+        "severity": "minor",
+        "target": "publication/2026-12/POPULAR_SCIENCE_ARTICLE.md L65, rewritten row 30",
+        "finding": "The new clause 'this quantity has no admissible extrapolation to the joint limit under the pre-registered rule' drops the R0=24 scope of B6D-36. The frozen extrapolation rule was applied only to the R0=24 ladder, so for separations 30 and 36 the register says nothing rather than 'no admissible extrapolation'. This is a small scope overreach under the task's own SCOPE-OVERREACH rubric. Two sentences earlier the article does say 'Nothing is stated about that limit at the separations 30 and 36', which softens it.",
+        "evidence": "B6D-36 scope cell: 'As B6D-21, at $R_0=24$ only, on the nine grids … no statement for other $R_0$.' New sentence: '… and this quantity has no admissible extrapolation to the joint limit under the pre-registered rule [reg-unrev: B6D-15, B6D-36]'.",
+        "confidence": "high",
+        "requested_action": "In a follow-up edit, insert 'at separation 24' (about 3 words; the body has 19 words of margin)."
+      },
+      {
+        "id": "F2",
+        "severity": "minor",
+        "target": "publication/2026-12/POPULAR_SCIENCE_ARTICLE.md L53, rewritten row 9",
+        "finding": "'the eigenvalue later located exactly on the same finite matrix' overstates the precision. B4K-30 certifies, by exact sign evaluations, that a unique positive real eigenvalue lies in an interval about 2% wide. Its value is not known exactly. That interval width is why the ratio is a range (2.43–2.48).",
+        "evidence": "B4K-30: 'unique positive real eigenvalue λ* between 5.323091e-08 and 5.432230e-08'. B4K-33: 'a factor 2.43–2.48 above the unique positive real eigenvalue certified there'.",
+        "confidence": "high",
+        "requested_action": "Replace 'located exactly' with 'certified by exact arithmetic' or 'pinned down by exact arithmetic'."
+      },
+      {
+        "id": "F3",
+        "severity": "suggestion",
+        "target": "publication/2026-12/POPULAR_SCIENCE_ARTICLE.md L65, rewritten row 27",
+        "finding": "'so this is a finite-box result' draws a conclusion about the whole BOUNDARY-SENSITIVE verdict (three quantities, all separations) from evidence measured for X3 at R0=24 only. The B6D-17 r6 note does label the whole verdict finite-box, so the sentence is consistent with the register. But the note also records that 'This was measured for X3 at R0=24 only. X1 and X2 have no admissible limit (B6D-36), and other R0 were not tested', and the article leaves out that limitation.",
+        "evidence": "B6D-17 r6 note; B6D-33 claim, which is scoped to verdicts 'at $R_0=24$'.",
+        "confidence": "medium",
+        "requested_action": "Optional, if the word budget allows: change to 'so at that separation this is a finite-box result'."
+      },
+      {
+        "id": "F4",
+        "severity": "minor",
+        "target": "sim/lab/d3_article/run_controls.py control C33 / success criterion 'ALL CONTROLS REJECTED: yes'",
+        "finding": "A success criterion is not met: C33 is NOT DISCRIMINATING. I confirmed independently that the patch did not cause this. The same result appears on the pre-patch article with the pre-patch run_controls.py, because REFERENCES.md now marks Giulini2018 'Content checked'. As a result, no control currently exercises the checker's content-checked rule. The author reported this honestly and did not work around it. Under the task's rules the patch cannot fix it, so I rate it minor for this patch, but it needs an owner decision before the control suite is complete again.",
+        "evidence": "Scratch reverse-patch run (article sha256 bea96daf…, run_controls.py sha256 e0539e18…): C33 NOT DISCRIMINATING, 'ALL CONTROLS REJECTED: NO'. REFERENCES.md line 12: Giulini2018 'Content checked, 2026-12-12 (C2 r1)'.",
+        "confidence": "high",
+        "requested_action": "Owner: authorize a repair of C33, for example a synthetic below-content-checked reference row in the control's scratch copy. Until then, the integration record should state that the controls criterion is unmet, for a reason that predates this patch."
+      },
+      {
+        "id": "F5",
+        "severity": "suggestion",
+        "target": "docs/lab/D3_R2_REPORT.md §1",
+        "finding": "The claim that §1 was written before any article edit cannot be checked from the snapshot, because there is no git history. The recorded starting hashes do match the files obtained by reverse-applying the patch.",
+        "evidence": "Reverse-patch hashes computed in scratch; the workspace is not a git repository.",
+        "confidence": "medium",
+        "requested_action": "In future, commit the pre-registration in a separate commit before the edit so the ordering can be audited."
+      }
+    ],
+    "reproduced": [
+      {
+        "cmd": "python3 -I sim/lab/d3_article/check_article.py --log $LAB_SCRATCH/rev_check.log",
+        "matched": true,
+        "notes": "PASS (0 failures), 4981 body words. The log is byte-identical to check_pass.log."
+      },
+      {
+        "cmd": "python3 -I sim/lab/d3_article/run_controls.py (in a scratch tree)",
+        "matched": true,
+        "notes": "controls.txt byte-identical to the committed one: 51 REJECTED, C33 NOT DISCRIMINATING, exit 1."
+      },
+      {
+        "cmd": "Reverse-apply the patch in scratch, then run the checker and run_controls.py",
+        "matched": true,
+        "notes": "Pre-patch hashes match the report's §1. C33 already fails before the patch."
+      },
+      {
+        "cmd": "python3 -I data/lab/d3_article/enumerate_in_scope.py (pre and post)",
+        "matched": true,
+        "notes": "Identical to in_scope_pre.txt (70 R1, 6 R2) and in_scope_post.txt (77 R1)."
+      },
+      {
+        "cmd": "Own sentence-level diff and wider keyword screen (scratch scripts)",
+        "matched": true,
+        "notes": "Only the 12 audited rows and the editorial line changed. No missed in-scope sentence."
+      },
+      {
+        "cmd": "make verify",
+        "matched": true,
+        "notes": "30 passed, 0 failed."
+      },
+      {
+        "cmd": "make replay-check; ./sim/replay_f1_h1_i1_fixed_tqli --check --no-write",
+        "matched": true,
+        "notes": "82 passed, 0 failed; 11/11 boundary controls passed; exit 0."
+      },
+      {
+        "cmd": "make stage0-verify",
+        "matched": true,
+        "notes": "VERIFIED OK at both optimization levels; negative controls PASS."
+      }
+    ],
+    "claim_dispositions": [
+      {
+        "statement": "72 in-scope sentences (70 R1 + 2 R2).",
+        "disposition": "supported",
+        "notes": "The enumeration reproduces exactly, and my wider keyword screen found nothing missed."
+      },
+      {
+        "statement": "60 CURRENT, 12 STALE-INCOMPLETE, 0 STALE-CONTRADICTED.",
+        "disposition": "supported_with_caveats",
+        "notes": "These are editorial judgements, and I agree with them. Row 53 is defensibly CURRENT: the B4K-26 r6 note says the statement stands, and the row-58 rewrite in the same paragraph reports the derived n^- >= 1."
+      },
+      {
+        "statement": "Article now states UNDECIDED joint-limit verdict (B6D-31), finite-grid scoping (B6D-16/17/33), condition dependence (B6D-24); no limit-result framing.",
+        "disposition": "supported_with_caveats",
+        "notes": "Verified against the register. Minor wording issues F1 to F3; none of them presents a limit result."
+      },
+      {
+        "statement": "Checker PASS, 4,981 words.",
+        "disposition": "supported",
+        "notes": "Reproduced, with a byte-identical log."
+      },
+      {
+        "statement": "C33 NOT DISCRIMINATING, not caused by this edit.",
+        "disposition": "supported",
+        "notes": "Confirmed on the pre-patch state."
+      },
+      {
+        "statement": "Mandatory checks pass.",
+        "disposition": "supported",
+        "notes": "Reproduced in a scratch repository copy, not a clean git checkout."
+      }
+    ],
+    "independence_note": "I did not author this work. Everything I re-ran or re-derived was written only under data/lab/scratch/.\n\nRe-runs:\n- check_article.py, run_controls.py and enumerate_in_scope.py: outputs byte-identical to the committed files.\n- The three make checks, in a scratch copy of the repository: all pass.\n\nIndependent controls:\n- I reverse-applied the patch to recover the pre-edit state, confirming its hashes and that C33 already failed before the patch.\n- I wrote my own sentence-level diff and a wider keyword screen.\n\nRegister check: I compared each rewritten sentence with the register cells and r6 notes for B6C-12, B6D-04…37, B4S-03 and B4K-10/29–41, and read REPORT_STEP5 §3.5 to check the premises behind the row-58 rewrite.\n\nNo external references are cited by the patch. This is a same-provider fresh-session review."
+  },
+  "note": "Recorded verbatim by the lab runner from its local invocation log, under owner decision OD-003 (option A). This record is provenance only. It does not change the status of any claim; claims-register updates require a reviewed lab PR."
+}

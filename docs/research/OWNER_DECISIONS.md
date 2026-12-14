@@ -2,7 +2,7 @@
 
 Maintained by the research lab. Decisions are resolved only by the owner through the lab's authorization mechanism (`labctl decide`, or a policy change approved with `labctl approve-policy`). A pending decision blocks only the work listed under it.
 
-## Open (5)
+## Open (6)
 
 ### OD-005: For publication wording, may the B4k INDEX-ZERO-PROVEN verdicts that depend on the prospectively fixed minK tolerance (half a printed unit plus 1e-8) be reported as proven, provided the step-1 rule (1e-8) result is shown beside them?
 
@@ -53,6 +53,16 @@ Maintained by the research lab. Decisions are resolved only by the owner through
 - **Can continue meanwhile:** D1 r6 register mapping; Drafting of the remaining technical-report sections with fresh-session review; Literature-only closures
 - **Needs a policy change:** no
 - Opened 2026-12-13
+
+### OD-010: Under the unchanged D1 status rule (a), a cross-provider accepting record counts only if it belongs to the task that produced the artifact and matches the artifact's revision label. Should the lab keep that rule, or adopt a dated amendment that sets out when other records may count? The cases are a continuation task's own record revision (e.g. t1212-999423 r0 against the stage-2d report's lineage label r2), and an independent cross-provider verification task whose per-claim verdicts cover an earlier artifact's entries (e.g. the B4k steps 4/5 verification planned today for B4K-22…26 and B4K-36…38). Any amendment would come with exact artifact hashes and an independence attestation.
+
+- **Significance:** This decides whether the cross-provider checks done before the 12-21 cutoff can change the register status of entries the drafts already cite. Under the current rule they can only add new entries or force corrections. B4K-25 and B6D-29…37 would stay at their present status in the drafts even after an accepting independent review.
+- **Options:** A: keep the rule unchanged. Independent verifications produce new register entries that the drafts may cite beside the original ones. Original entries keep their status.; B: dated amendment. A record counts for an earlier artifact's entries if it is cross-provider and accepting, its claim dispositions map with full coverage, and rule (h) hash checks prove the reviewed bytes are identical to the cited revision. This covers both continuation records and independent verification tasks.; C: as B, but for continuation records only (revision-lineage mismatch). Independent verification tasks produce new entries, as in A.
+- **Recommended:** B (B ties promotion to verifiable identity of the reviewed bytes, which is the scientifically relevant property, and not to task bookkeeping. It does not relax any coverage or acceptance requirement, and it removes a purely procedural block that keeps independently checked claims labelled same-provider in the drafts. A is the most conservative. It is still workable but duplicates entries and complicates the drafts' citations. Because changing a status rule could look like changing acceptance criteria, only the owner should decide.)
+- **Blocks:** Promotion of B6D-29…B6D-37 on the existing cross-provider accept; Promotion of B4K-22…B4K-26 and B4K-36…B4K-38 on today's planned independent verification, if it is accepted; Draft wording of the review status of B4K-25 and the stage-2d entries
+- **Can continue meanwhile:** The B4k steps 4/5 independent verification itself (its scientific findings stand regardless); Claude-authored technical-report sections 1, 2, 5, 6, 9, 11 and the §7.3 correction; Cross-provider reads of register r6 and technical-report Sections 3 (B4k), 8 and 10; Literature-only closures
+- **Needs a policy change:** no
+- Opened 2026-12-14
 
 ## Resolved (4)
 

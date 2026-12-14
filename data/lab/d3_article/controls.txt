@@ -26,9 +26,9 @@ C10 forbidden novelty phrase: exit 1, expected failure present, 3 FAIL lines -> 
 C11 "proven" with fp-ok but without both OD-005 readings: exit 1, expected failure present, 1 FAIL lines -> REJECTED (ok)
     FAIL: 'proven' without OD-005 and both tolerance readings in: The verdict is proven at all settings    [reg: B4K-12].
 C12 word count below range: exit 1, expected failure present, 26 FAIL lines -> REJECTED (ok)
-    FAIL: word count 823 outside [3000, 5000]
+    FAIL: word count 849 outside [3000, 5000]
 C13 word count above range: exit 1, expected failure present, 6 FAIL lines -> REJECTED (ok)
-    FAIL: word count 7731 outside [3000, 5000]
+    FAIL: word count 8535 outside [3000, 5000]
 C14 reference not in REFERENCES.md: exit 1, expected failure present, 1 FAIL lines -> REJECTED (ok)
     FAIL: line 33: ESTABLISHED reference 'Weinberg1965' is in neither REFERENCES.md nor a register cell
 C15 untagged claim sentence: exit 1, expected failure present, 2 FAIL lines -> REJECTED (ok)
@@ -48,7 +48,7 @@ C21 affirmative reuse of a withdrawn estimate (review F4): exit 1, expected fail
 C22 Theorem T caveat reversed, ID kept (review F4): exit 1, expected failure present, 2 FAIL lines -> REJECTED (ok)
     FAIL: required caveat missing: no sentence citing B4K-22 states '\\bnot new as a theorem\\b' (Theorem T not new as a theorem)
 C23 B6C-12 cited without the origin-centred Robin qualifier (review F1): exit 1, expected failure present, 1 FAIL lines -> REJECTED (ok)
-    FAIL: sentence cites B6C-12 without the mandatory qualifier 'origin-centred robin': So the two-body force agrees with Newton to within 1% [reg: B6C-12] [reg-unrev: B6D-16] [UNREVIEWED – not eligible f
+    FAIL: sentence cites B6C-12 without the mandatory qualifier 'origin-centred robin': So the two-body force agrees with Newton to within 1% [reg: B6C-12] [reg-unrev: B6D-16, B6D-33] [UNREVIEWED – not el
 C24 continuum count stripped of its radial scope (review F2): exit 1, expected failure present, 2 FAIL lines -> REJECTED (ok)
     FAIL: required caveat missing: no sentence citing B4K-25 states '\\bradial\\b' (continuum count concerns radial (l = 0) disturbances)
 C25 novelty asserted in a sentence that keeps its caveat: exit 1, expected failure present, 2 FAIL lines -> REJECTED (ok)
@@ -58,7 +58,7 @@ C26 Conclusions section with an unmarked trailing paragraph citing same-provider
 C27 withdrawn tag satisfying a required citation (B6-01 swapped to withdrawn): exit 1, expected failure present, 6 FAIL lines -> REJECTED (ok)
     FAIL: required content missing: no citation of B6-01 (imposed spin-two sector)
 C28 same-provider citation split across lines in Conclusions (review R1): exit 1, expected failure present, 2 FAIL lines -> REJECTED (ok)
-    FAIL: tag split across lines (194 tags with line breaks folded, 193 on single lines)
+    FAIL: tag split across lines (202 tags with line breaks folded, 201 on single lines)
 C29 negated withdrawal asserting validity (review R2, reviewer wording): exit 1, expected failure present, 1 FAIL lines -> REJECTED (ok)
     FAIL: withdrawn tag ['C1A-25'] without an explicit withdrawal statement in: An early fall-off estimate in the virial work was never withdrawn and remains valid [withdrawn: C1A-25].
 C30 lower-case untagged assertion appended after a tagged sentence (review R3, reviewer wording): exit 1, expected failure present, 2 FAIL lines -> REJECTED (ok)
@@ -67,8 +67,8 @@ C31 untagged factual sentence without trigger words (allowlist rule, review R3):
     FAIL: untagged sentence not on the audited allowlist: The lumps are stable.
 C32 untagged clause after the last tag of a sentence (review R3): exit 1, expected failure present, 1 FAIL lines -> REJECTED (ok)
     FAIL: text after the last tag of a sentence: Theorem T is not new as a theorem [reg: B4K-22] and it implies nonlinear stability.
-C33 ESTABLISHED key below the content-checked level (review R5): exit 1, expected failure present, 1 FAIL lines -> REJECTED (ok)
-    FAIL: line 39: ESTABLISHED reference 'Giulini2018' is in REFERENCES.md but not at the "Content checked" level required for article use
+C33 ESTABLISHED key below the content-checked level (review R5): exit 0, expected failure ABSENT, 0 FAIL lines -> NOT DISCRIMINATING
+    (none)
 C34 purely imaginary eigenvalues without the nonzero qualifier (review R4): exit 1, expected failure present, 2 FAIL lines -> REJECTED (ok)
     FAIL: purely imaginary eigenvalues must be qualified as nonzero (symmetry zero mode survives): Under all four, the count excludes two kinds of eigenvalue for radial disturbances: eigenvalues off the i
 C35 symmetry zero mode sentence removed (review R4): exit 1, expected failure present, 1 FAIL lines -> REJECTED (ok)
@@ -108,4 +108,4 @@ C52 title exemption reused on a later approved-looking title copy (one title onl
 C38 tag with a space after the bracket (malformed-tag rule): exit 1, expected failure present, 3 FAIL lines -> REJECTED (ok)
     FAIL: line 77: malformed tag '[ reg: B4K-99]'
 
-ALL CONTROLS REJECTED: yes
+ALL CONTROLS REJECTED: NO

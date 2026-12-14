@@ -1,0 +1,8 @@
+item I7 file summary.txt
+committed data/lab/b6d/stage2b/summary.txt
+regenerated $LAB_SCRATCH/b6d2b_reexec/out/summary.txt
+prereg sha256 at compare: 3ddf33ebd4fdd7a03528eb89cc9cd100b5a76d070d9c16dee0f2c3680c2cf035 (frozen 3ddf33ebd4fdd7a03528eb89cc9cd100b5a76d070d9c16dee0f2c3680c2cf035)
+raw bytes identical: True; LF-normalized bytes identical: True
+sha256 committed 1aa0ad289211804722630a5015390069b0f0230c9f05fbace4161254e5023dc4 regenerated raw 1aa0ad289211804722630a5015390069b0f0230c9f05fbace4161254e5023dc4 regenerated LF 1aa0ad289211804722630a5015390069b0f0230c9f05fbace4161254e5023dc4
+lines committed=97 regenerated=97 differing=0
+VERDICT I7 REPRODUCED-BYTE-IDENTICAL

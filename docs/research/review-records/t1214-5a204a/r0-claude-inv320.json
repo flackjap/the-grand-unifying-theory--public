@@ -1,0 +1,185 @@
+{
+  "schema": "gutlab-review-record/1",
+  "task_id": "t1214-5a204a",
+  "task_title": "D2 r12 (size-bounded, single section): technical-report Section 11 'Open problems', backed by a pre-registered open-question consistency audit that compares every Track B/C register OPEN_QUESTION entr",
+  "track": "D",
+  "task_author_provider": "claude",
+  "reviewer_provider": "claude",
+  "reviewer_model": "claude-opus-5-5",
+  "reviewer_session": "7c497e59-a75b-41ad-9b88-ad7e51babe55",
+  "invocation_id": 320,
+  "reviewed_at": "2026-12-14T13:09:00+01:00",
+  "independence": "same-provider",
+  "revision": 0,
+  "reviewed_patch_sha256": "4b58ac1565c90beafb62a2e8d4d2965e80107562b7e50f627b16fe124a77d588",
+  "integrated_revision": false,
+  "commit_sha": null,
+  "pr": null,
+  "verdict": "revise",
+  "review": {
+    "verdict": "revise",
+    "summary": "Most of the audit holds up. I independently confirmed the main reproducible claims. Extraction rule E gives 61 in-scope OPEN_QUESTION entries (59 with a naive '|' split), and the ID set and kind/status values match audit.csv. My own S1 citation search gives the same 120 hits as search_hits.csv. The pre-task report SHA-256 (2e429e89…) is reproduced by removing the Section-11 block and the header note. The register, article and PREREG hashes match. check_section11.py passes, all 12 negative controls are caught, and verify, replay and stage0 all pass. The three STALE-OPEN verdicts (B4K-17, B4S-23, B4S-24) are justified by the register's own per-entry notes (\"answered conditionally\"). I found no OVERSTATED wording in the lines I read. The patch stays within scope_paths, and no frozen file or threshold is touched.\n\nOne major finding needs fixing. Section 11 describes three open items as answered beyond what the register says, which matches a stated failure criterion. For B4K-19, Section 11 says \"The register answers it in B4K-32\", but the register's per-entry note says \"Answered in part by step 3c (same-provider review only)\". For B6C-15/B6C-16, Section 11 says \"Conditional answer in the register\", but the register notes say \"Partly answered\", and for B6C-15 that \"the algebraic σ error itself stays unbounded and open\". The cause is in the frozen P3 answer map: it calls itself \"fixed from the register alone\" but types these entries FULL/CONDITIONAL against the register's own notes. None of the 61 verdicts changes (B4K-19 stays CONSISTENT; B6C-15/16 stay NOT-CITED). The fix is a wording change in Section 11, plus a disclosed erratum about P3 in the task report. Minor issues: the O1 negation exemption is too broad (\"unconditionally proven\" and \"no longer open, proven\" pass the checker); there are small label and caveat inconsistencies; and the claim that P3 was frozen before the search cannot be verified because there is no git history.",
+    "findings": [
+      {
+        "id": "F1",
+        "severity": "major",
+        "target": "publication/2026-12/TECHNICAL_REPORT.md §11.4 (B4K-19 line) and §11.5 (B6C-15/B6C-16 line)",
+        "finding": "Section 11 describes open items as answered, or conditionally answered, beyond what the register states. B4K-19: 'The register answers it in B4K-32'. B6C-15/16: 'Conditional answer in the register: …'. The register's own per-entry notes say B4K-19 is 'Answered in part by step 3c (same-provider review only)', and B6C-15/B6C-16 are 'Partly answered' (B6C-15: 'The algebraic σ error itself stays unbounded and open'; B6C-16: 'Open: the remaining F_corr order (B6D-12) and the algebraic error (B6D-11)'). This matches the task failure criterion 'any open problem described as answered … beyond what the register states'.",
+        "evidence": "CLAIMS_REGISTER.md line 982 (B4K-19 note: 'Answered in part by step `3c`'), line 826 (B6C-15: 'Partly answered … stays unbounded and open'), line 827 (B6C-16: 'Partly answered … Open: …'). Current TECHNICAL_REPORT.md Section 11 lines in §11.4 and §11.5 quoted above. The pre-task TR:250 says 'answered in part', which matches the register exactly.",
+        "confidence": "high",
+        "requested_action": "Reword the B4K-19 line to 'answered in part by step 3c (B4K-29, B4K-31, B4K-32; same-provider review only); the FAIL stays counted'. Reword the B6C-15/16 line to 'partly answered in the register: the cap's effect on the scored quantities is measured (B6D-08, B6D-07); the algebraic σ error (B6D-11) and the F_corr order (B6D-12) stay open'. Re-run check_section11.py."
+      },
+      {
+        "id": "F2",
+        "severity": "minor",
+        "target": "data/lab/d2_report/section11/PREREG.md P3; docs/lab/D2_R12_REPORT.md §2, §3, SF-3",
+        "finding": "The frozen P3 answer map says it was 'fixed from the register alone', but it types B4K-19 as FULL and B6C-15/B6C-16 as CONDITIONAL, which contradicts the register's per-entry notes ('answered in part' / 'partly answered'). The task report repeats these counts (5 FULL, 5 CONDITIONAL). SF-3 calls TR:250's 'answered in part' 'conservative', although it is the register's own wording. No verdict changes, because the precedence rules give the same outcomes, but the map is the source of F1.",
+        "evidence": "PREREG P3 table rows B4K-19 (FULL), B6C-15 and B6C-16 (CONDITIONAL), compared with register lines 826, 827 and 982. In D2_R12_REPORT.md, §2 says '5 FULL … 5 CONDITIONAL' and §4 SF-3 says 'conservative, not overstated'.",
+        "confidence": "high",
+        "requested_action": "Leave PREREG frozen. Add a dated erratum to the task report's Deviations section: say that P3 misclassified these three entries relative to the register notes, show that no verdict changes, and correct SF-3 and the §2 counts."
+      },
+      {
+        "id": "F3",
+        "severity": "minor",
+        "target": "sim/lab/d2_report/check_section11.py rule O1 (NEG regex)",
+        "finding": "The negation exemption `un\\w*` (and 'no' within the three preceding words) is too broad. Settled-result language on an open item escapes the checker when it is preceded by 'unconditionally', 'under' or 'no longer'. The PREREG wording ('un- within the three preceding words') allows this. The current Section 11 does not exploit the gap; the only settled word used is 'not resolved here'.",
+        "evidence": "Reviewer mutation of the B2-27 line (data/lab/scratch/rev/ctrl.py): '…; this is unconditionally proven.' → exit 0; '…: no longer open, proven.' → exit 0; '…, under premises shown to hold.' → exit 0. The plain '… are established.' → exit 1 (caught).",
+        "confidence": "high",
+        "requested_action": "Under a dated deviation note, restrict the negators to an explicit list (not, no, nor, neither, never, un-proven/unproven, unresolved, unestablished, unsettled) and exclude 'no longer'. Add a negative control 'unconditionally proven'."
+      },
+      {
+        "id": "F4",
+        "severity": "minor",
+        "target": "publication/2026-12/TECHNICAL_REPORT.md §11.2 (B2-22 line)",
+        "finding": "The line says 'the Lin–Zeng structural hypotheses are derived to hold in the energy space' and drops the register caveat in B4K-24 that 'The compactness step is written as a sketch of a standard argument'. The article (ART:81) keeps this caveat.",
+        "evidence": "Register row B4K-24: '… is derived to hold … The compactness step is written as a sketch of a standard argument.'",
+        "confidence": "high",
+        "requested_action": "Add 'with the compactness step only sketched (B4K-24)'."
+      },
+      {
+        "id": "F5",
+        "severity": "minor",
+        "target": "publication/2026-12/TECHNICAL_REPORT.md §11.8 Track A bullet vs §11.9 row U11-3",
+        "finding": "The same unregistered statement U11-3 is labelled [OPEN_QUESTION] in the §11.8 bullet and [MODEL_ASSUMPTION] in the U11 table. The statement is a scope exclusion, not an open question.",
+        "evidence": "§11.8: '- **[OPEN_QUESTION]** Track A (J1.1 review family, `J1R`) open questions are out of scope here … [unreg: U11-3]'; §11.9 row U11-3: '**[MODEL_ASSUMPTION]** Track A (`J1R`) is outside this section's scope.'",
+        "confidence": "high",
+        "requested_action": "Use one label consistently. MODEL_ASSUMPTION, or an Editorial line, fits a scope pointer."
+      },
+      {
+        "id": "F6",
+        "severity": "suggestion",
+        "target": "publication/2026-12/TECHNICAL_REPORT.md §11.1 (B1-17), §11.6 (B6D-20)",
+        "finding": "Small additions or omissions beyond the register tags. The B1-17 line adds 'the finite-matrix l=1,2 spectra of B4s do not answer it' without a B4S tag. The B6D-20 line says the re-scoring is answered by 'B6D-22 … B6D-24' but tags only B6D-22 and B6D-24 (B6D-23 is untagged).",
+        "evidence": "Section 11 text compared with the register rows B1-17 and B6D-20 (note line 966).",
+        "confidence": "medium",
+        "requested_action": "Tag the B4S entries the B1-17 remark relies on (or drop the remark), and add the [reg: B6D-23; …] tag."
+      },
+      {
+        "id": "F7",
+        "severity": "minor",
+        "target": "PREREG freeze timing / exact-head gates",
+        "finding": "The claim that PREREG and the P3 map were frozen before the draft search and before drafting rests only on a self-written timestamp in PREREG.sha256.txt. Without git history it cannot be verified. The author ran the mandatory checks on a working tree, not on an exact head SHA, and disclosed this.",
+        "evidence": "The snapshot is not a git repository. PREREG.sha256.txt has the line 'frozen 2026-12-14T11:57:13Z …'. The hash itself matches (2ca3d248…8430).",
+        "confidence": "medium",
+        "requested_action": "The integrator should confirm commit ordering and run the three gates on the exact head at integration."
+      }
+    ],
+    "reproduced": [
+      {
+        "cmd": "python3 -I sim/lab/d2_report/check_section11.py",
+        "matched": true,
+        "notes": "check_section11: 70 units, 61 in-scope open entries, 61 audit rows (CONSISTENT 52, NOT-CITED 6, STALE-OPEN 3), 0 failures -> PASS; identical to check_pass.log"
+      },
+      {
+        "cmd": "python3 -I sim/lab/d2_report/run_negative_controls_section11.py",
+        "matched": true,
+        "notes": "negative controls section11: 12 mutations, PASS (all caught); positive control exit 0"
+      },
+      {
+        "cmd": "python3 -I data/lab/scratch/rev/ext.py CLAIMS_REGISTER.md audit.csv (reviewer's own math-aware splitter, independent of split_row)",
+        "matched": true,
+        "notes": "61 entries (B4S 13, B2 11, B6 8, B4K 8, C1A 6, B6D 6, B6C 5, B1 4, C1N 0); naive split 59; same ID set as audit.csv; kind/status all match; only other in-family row mentioning OPEN_QUESTION is B4K-26 (MODEL_ASSUMPTION)"
+      },
+      {
+        "cmd": "python3 -I data/lab/scratch/rev/s1.py (independent S1 token+range search over reconstructed pre-task report and article)",
+        "matched": true,
+        "notes": "120 hits, identical set to search_hits.csv"
+      },
+      {
+        "cmd": "reconstruct pre-task report (current minus header note line 10 and lines 931-1039), sha256",
+        "matched": true,
+        "notes": "929 lines, 2e429e89…9552 = PREREG P1; register 8e2651bb…1717 and article bd57064c…b8d9 unchanged; PREREG 2ca3d248…8430 matches"
+      },
+      {
+        "cmd": "python3 -I data/lab/scratch/rev/ctrl.py (discriminating O1 mutations)",
+        "matched": false,
+        "notes": "Counterexamples: 'unconditionally proven', 'no longer open, proven', 'under premises shown' on an open item are NOT caught (exit 0); plain 'established' caught; R2 relabel caught; header edit outside S11 note caught (S0)"
+      },
+      {
+        "cmd": "g++ -O3 … sim/verify_regressions.cpp -o scratch; run (equivalent of make verify, binary in scratch)",
+        "matched": true,
+        "notes": "SUMMARY: 30 passed, 0 failed"
+      },
+      {
+        "cmd": "g++ … sim/replay_f1_h1_i1_fixed_tqli.cpp -o scratch; --check --no-write; --self-test-boundaries; --self-test-fail (equivalent of make replay-check)",
+        "matched": true,
+        "notes": "REPLAY REGRESSION CHECKS: 82 passed, 0 failed; boundary self-test 11/11; self-test-fail exit 1 as required"
+      },
+      {
+        "cmd": "stage0-verify command sequence from Makefile (PYTHONDONTWRITEBYTECODE=1)",
+        "matched": true,
+        "notes": "stage0-verify: VERIFIED OK, both optimization levels; all four steps exit 0"
+      }
+    ],
+    "claim_dispositions": [
+      {
+        "statement": "Extraction rule E yields 61 in-scope entries; a naive '|' split yields 59 because of LaTeX '|' in B4K-27 and B4K-44.",
+        "disposition": "supported",
+        "notes": "Reproduced with an independent splitter: 61 and 59, and the ID sets match."
+      },
+      {
+        "statement": "Audit verdicts: 52 CONSISTENT, 0 OVERSTATED, 3 STALE-OPEN (B4K-17, B4S-23, B4S-24), 6 NOT-CITED.",
+        "disposition": "supported_with_caveats",
+        "notes": "Counts reproduced by the checker. STALE-OPEN is justified by the register notes (lines 855, 861, 862). NOT-CITED is consistent with my independent S1 search. Caveat: the P3 map behind the answer typing misclassifies B4K-19, B6C-15 and B6C-16 (F2), although no verdict changes."
+      },
+      {
+        "statement": "STALE-OPEN rests on TR:620 and ART:116 (B4K-17), TR:155 (B4S-23), and TR:156 and ART:89 (B4S-24).",
+        "disposition": "supported",
+        "notes": "I read each line in the reconstructed pre-task report and the article. None mentions B4K-25, and each presents the question as open."
+      },
+      {
+        "statement": "No OVERSTATED finding within the S1/S3 lines.",
+        "disposition": "supported_with_caveats",
+        "notes": "I spot-read ART:39, 63, 65, 69, 81, 107, 109 and 116, TR:220, 250 and 432, and topic searches for the NOT-CITED entries. I found no unsupported answer. The result is scoped to the lines the procedure reached, as the author says."
+      },
+      {
+        "statement": "SF-1: report lines 607, 720 and 721 say 'not re-scored', but B6D-22…24 re-scored the tests.",
+        "disposition": "supported",
+        "notes": "Register B6D-22 and B6D-24 confirm the re-scoring and the change of verdict."
+      },
+      {
+        "statement": "Section 11 tags all match the register, all 61 entries are cited, there is no un-negated settled-result or work-in-progress wording, and the outside text is byte-identical.",
+        "disposition": "supported_with_caveats",
+        "notes": "The checker passes and the outside text is reproduced. However, Section 11 describes B4K-19 and B6C-15/16 as answered or conditionally answered beyond what the register notes say (F1). The O1 negation exemption has loopholes (F3)."
+      },
+      {
+        "statement": "All 12 negative controls are caught.",
+        "disposition": "supported",
+        "notes": "Re-run; all exit 1 and the unmodified state exits 0."
+      },
+      {
+        "statement": "check_section10.py and check_section8.py already fail on the snapshot before this task.",
+        "disposition": "not_checked",
+        "notes": "Not re-run, and it does not affect this task's acceptance."
+      },
+      {
+        "statement": "make verify, make replay-check and make stage0-verify each exit 0.",
+        "disposition": "supported_with_caveats",
+        "notes": "Re-run as equivalent commands, with binaries built in scratch to avoid writing into sim/: 30/0, 82/0 plus controls, VERIFIED OK at both levels. There is no exact head SHA because there is no git repository."
+      }
+    ],
+    "independence_note": "I wrote my own register row splitter that tracks '$' and backticks and does not import check_register.split_row. With it I re-derived the 61 in-scope entries, the naive count of 59, and the kind/status of every entry. I wrote my own S1 citation and range search over the reconstructed pre-task report and the article, and it matched all 120 hits. I reconstructed the pre-task report from the current file and confirmed its SHA-256, along with the register, article and PREREG hashes. I read every STALE-OPEN line and a sample of the CONSISTENT and NOT-CITED evidence lines against the register claim cells and per-entry notes; that reading turned up the P3 and register discrepancies for B4K-19, B6C-15 and B6C-16. I re-ran the checker and the negative controls, and ran my own discriminating O1 mutations, which exposed the negation loophole. I rebuilt and ran the verify and replay binaries in the scratch area and ran the stage0 command sequence. All my files are under data/lab/scratch/rev. The task makes no literature references, so none needed checking."
+  },
+  "note": "Recorded verbatim by the lab runner from its local invocation log, under owner decision OD-003 (option A). This record is provenance only. It does not change the status of any claim; claims-register updates require a reviewed lab PR.",
+  "revision_note": "This review is of an earlier revision whose patch is not the integrated one; the integrated revision has its own record."
+}

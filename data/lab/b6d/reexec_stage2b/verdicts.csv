@@ -1,0 +1,10 @@
+item,file,verdict,raw_bytes_identical,lf_normalized_bytes_identical,compared_fields_identical,note
+I1,gate.csv,REPRODUCED-BYTE-IDENTICAL,0,1,1,gate PASS=True IDENTICAL=10
+I2,control.csv,REPRODUCED-BYTE-IDENTICAL,0,1,1,
+I3,pilot.csv,REPRODUCED-WITHIN-TOLERANCE,0,0,1,
+I4,ladder.csv,REPRODUCED-WITHIN-TOLERANCE,0,0,1,
+I5,verdict.csv,REPRODUCED-BYTE-IDENTICAL,0,1,1,
+I6,drift.csv,REPRODUCED-BYTE-IDENTICAL,0,1,1,
+I7,summary.txt,REPRODUCED-BYTE-IDENTICAL,1,1,1,
+I8,binding,REPRODUCED-BYTE-IDENTICAL,,,1,60 binding strings
+I9,timing.csv,INFORMATION-ONLY,,,,job set identical=True

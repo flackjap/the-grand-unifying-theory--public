@@ -1,0 +1,123 @@
+{
+  "schema": "gutlab-review-record/1",
+  "task_id": "t1214-9a2297",
+  "task_title": "B4k steps 4–5 independent cross-provider verification (size-bounded, no new computation of physics): re-derive the conditional continuum l=0 count and its premises (B4K-22…B4K-26) and the step-5 reduc",
+  "track": "B",
+  "task_author_provider": "codex",
+  "reviewer_provider": "antigravity",
+  "reviewer_model": "gemini-4-neon-high",
+  "reviewer_session": "89fee258-40d1-42f1-8955-d34e57575171",
+  "invocation_id": 294,
+  "reviewed_at": "2026-12-14T08:57:05+01:00",
+  "independence": "cross-provider",
+  "revision": 1,
+  "reviewed_patch_sha256": "b2e81a41e272ecf3336b5c06a52b14cb8a6b70831e320cc07334cf07073a2a57",
+  "integrated_revision": true,
+  "commit_sha": "e9b3d82727a6c37e1a13617e295578741c7a40fb",
+  "pr": "https://github.com/flackjap/the-grand-unifying-theory/pull/89",
+  "verdict": "accept",
+  "review": {
+    "claim_dispositions": [
+      {
+        "disposition": "supported",
+        "notes": "Independently verified against retrieved arXiv:1207.3764v1 (QuadraticPencil13.tex §2 Notation, Lemma 2.1, §3 (3.1)–(3.11), Theorem 3.1 thm:index, Remark 3.3, and preamble labelenumi=(alph)) and arXiv:1703.04016v4 (Lin-Zeng-Hamiltonian-2021-6-7.tex §2.1, Theorem 2.3, (2.10)–(2.13)), plus exact rational discriminating controls (discrim_controls.py Control 1a–1b). Confirmed BJK's orthonormal compression yields D = S/||Phi||^2 != S for unnormalized Phi, confirmed BJK (3.7) removes the generalized zero space while n^-(L|_{E_0}) = [S<0] != 0 when S<0 (refuting REPORT_STEP4.md line 71's reliance on e:kindex at lambda=0), confirmed frozen Rule 2 mandates ERROR-FOUND, and confirmed Q1's SPECIAL-CASE-OF-PUBLISHED survives under PREREG_STEP4.md P3(c).",
+        "statement": "V1 / B4K-22 — ERROR-FOUND. The BJK orthonormal compression is D = S/‖Φ‖². Its negative index is [S < 0], so the finite-dimensional theorem correspondence and the SPECIAL-CASE-OF-PUBLISHED verdict survive."
+      },
+      {
+        "disposition": "supported",
+        "notes": "Independently re-derived the radial unitary w -> sqrt(4*pi)*r*w, essential bands [1-omega^2, infinity) and [0, infinity), explicit half-line W-channel singular sequences h_R(r) with (-d_r^2 - k^2) residual O(|k|/R + R^-2), finiteness of ker_{L^2} K subset ker_P K (from V3), and the BJK §3 weighted reduced-inverse contradiction P_{ker K^perp} B T^+ B|_{ker K^perp} (checked on a non-commuting singular rational matrix pair in discrim_controls.py Control 2). Verdict CONFIRMED-WITH-CORRECTION follows Rule 4 cleanly.",
+        "statement": "V2 / B4K-23 — CONFIRMED-WITH-CORRECTION. The essential spectrum is [0,∞), and both BJK compactness premises fail."
+      },
+      {
+        "disposition": "supported",
+        "notes": "Independently re-derived the Holder-Sobolev bounds (2/3+1/6+1/6=1 and 1/3+1/2+1/6=1), local L^2(B_R) control ||w||_{L^2(B_R)} <= |B_R|^{1/3}||w||_6, Rellich compactness on balls plus decaying tail norms, Weyl's theorem on the Riesz representative giving (H2) via Lin-Zeng Remark 2.2, the closed-inclusion dual-domain proof of J^* = -J on D(J) = (P^* cap H) x (P cap H) with P cap H = (H^1_rad)^3, and (H3) via Lin-Zeng Remark 2.3 (verified against retrieved lin_zeng.tex).",
+        "statement": "V3 / B4K-24 — CONFIRMED. The energy-space realization satisfies Lin–Zeng (H1)–(H3)."
+      },
+      {
+        "disposition": "supported",
+        "notes": "Independently re-derived D(JL) = L^{-1}(D(J)), weak differentiation of the stationary equations under (A1) using bounded multilinear forms on H^1_rad x dot-H^1_rad (via H^1 -> L^2 cap L^{12/5} cap L^3 cap L^6 and dot-H^1 -> L^6), KX_omega = G*Phi, v_1 = (-X_omega, Phi) in D(JL), <Lv_1, v_1> = Q'(omega) with Q = 2*omega*int f^2 (checked symbolically in discrim_controls.py Control 3), termination under (A3), E_0 = span{v_0, v_1}, k_0^{<=0} = [Q'<0] by Lin-Zeng (2.12), and count (2.13). Confirmed all three pinned-report corrections (REPORT_STEP4.md lines 18 vs 172, 181, and 20/187); minor section-locator wording noted in R1-F1.",
+        "statement": "V4 / B4K-25 — CONFIRMED-WITH-CORRECTION. Under (A1)–(A3) the phase chain has length two, S∞ equals the fixed-asymptote charge derivative, and the zero quotient contributes [Q′ < 0]. With (A4) the nonzero spectral count vanishes."
+      },
+      {
+        "disposition": "supported",
+        "notes": "Independently audited Lin-Zeng Theorem 2.3 in retrieved lin_zeng.tex: requires only (H1)-(H3), adds no spectral isolation requirement at 0 and no exclusion of embedded eigenvalues or non-P threshold states; energy-admissible 1/r-tail threshold solutions in P are already governed by (A2); v_0, v_1 lie in D(JL) = L^{-1}(D(J)). The premise list (A1)-(A4) with standing background and derived energy realization is complete.",
+        "statement": "V5 / B4K-26 — CONFIRMED. The premises suffice with the standing background and the derived operator domain."
+      },
+      {
+        "disposition": "supported",
+        "notes": "Independently re-derived isometric zero extension H^1_{0,rad}(B_R)^3 -> P, nested monotonicity, compactly supported smooth approximation of an orthonormal basis of a maximal negative plane M subset P, entrywise Gram-matrix convergence preserving negative definiteness and dimension m inside a common ball B_{R_*}, and the m=0 boundary case. Confirmed no quantitative R_* is supplied.",
+        "statement": "V6 / B4K-36 — CONFIRMED. The continuum Dirichlet-ball negative indices are monotone and eventually equal the whole-space index."
+      },
+      {
+        "disposition": "supported",
+        "notes": "Independently re-derived sigma_0 >= 0 via compactly supported negative-part testing, strict positivity sigma_0 > 0 via ODE uniqueness on (0,infty) and double-integration contraction factor 1/6 at r=0, q(f,0,-eps*f) = -4*sqrt(2)*eps*int sigma_0*f^3 + eps^2*int(|grad f|^2 + 2*f^4) < 0 for small eps > 0, and q(X_omega) = 4*omega*int f*d_omega f = Q' - 2*int f^2 (confirmed in discrim_controls.py Control 3).",
+        "statement": "V7 / B4K-37 — CONFIRMED. The test direction gives n⁻ ≥ 1, and under (A1) q(Xω) = Q′ − 2‖f‖₂²."
+      },
+      {
+        "disposition": "supported",
+        "notes": "Independently re-derived the ground-state identity q_V(v) = int f^2 |grad(v/f)|^2 on C_{c,rad}^infty, density/continuity giving q_V >= 0, local H^1(B_R) convergence v_j/f -> v/f closing the sketch gap of REPORT_STEP5.md line 49 and yielding ker K_V = span{f}, and the direct-sum split K = K_{UW} (+) K_V reducing (A2) to ker K_{UW} = {0} in H^1_rad x dot-H^1_rad and n^-(q) = 1 to n^-(K_{UW}) <= 1.",
+        "statement": "V8 / B4K-38 — CONFIRMED. The phase block has kernel span{f}, so (A2) is equivalent to trivial kernel of K_UW."
+      }
+    ],
+    "findings": [
+      {
+        "confidence": "high",
+        "evidence": "In retrieved arXiv:1703.04016v4 (Lin-Zeng-Hamiltonian-2021-6-7.tex), Remark 2.10 (line 1280) and Proposition 2.1 (line 1297) are in §2.4, whereas Remark 2.15 (line 1939, after Theorem 2.5) is in §2.5 ('Structural stability/instability'). REPORT.md line 105 reads 'For embedded eigenvalues cite Lin–Zeng §2.4 after Remark 2.10, Proposition 2.1 and Remark 2.15', which is ambiguous as to Remark 2.15's subsection, and the retrieved-sources table at REPORT.md line 27 omits Proposition 2.1 and §2.5 Remark 2.15.",
+        "finding": "Minor subsection-locator ambiguity for Lin–Zeng Remark 2.15 (§2.5, not §2.4) and omission of Proposition 2.1 / Remark 2.15 from the summary locator list in REPORT.md line 27.",
+        "id": "R1-F1",
+        "requested_action": "Optional non-blocking clarification in a later pass: write '§2.4 after Remark 2.10, §2.4 Proposition 2.1, and §2.5 Remark 2.15' in REPORT.md lines 27 and 105.",
+        "severity": "minor",
+        "target": "research/track-b/B4k-krein-index/xp-verify/REPORT.md:27,105"
+      },
+      {
+        "confidence": "high",
+        "evidence": ".lab/PATCH.diff creates three files inside scope_paths (PROTOCOL.md, PROTOCOL.sha256.txt, REPORT.md), whereas .lab/AUTHOR_RESULT.json lines 68–70 list only ['research/track-b/B4k-krein-index/xp-verify/REPORT.md'] (the revision-1 delta relative to r0), though commands_run line 105 reports all three deliverables totaling 29,167 bytes.",
+        "finding": "AUTHOR_RESULT.json files_changed lists only the revision-1 modified file rather than all three files present in the cumulative patch.",
+        "id": "R1-F2",
+        "requested_action": "Ensure integration/PR metadata records all three files created by the cumulative patch (non-blocking bookkeeping note).",
+        "severity": "minor",
+        "target": ".lab/AUTHOR_RESULT.json:68-70"
+      },
+      {
+        "confidence": "medium",
+        "evidence": "Web search confirmed that Evans (1998, AMS GSM 19) §5.6.1 Thm 1 (Gagliardo–Nirenberg–Sobolev) and §5.7 Thm 1 (Rellich–Kondrachov), and Teschl (2014, AMS GSM 157) §6.4 Lemma 6.17 (Weyl criterion) and Thm 6.19 (compact resolvent difference), match the cited textbook facts; however, the direct URLs cited in REPORT.md (third-party djvu.online scan for Evans and mat.univie.ac.at for Teschl) could not be fetched directly inside this review sandbox.",
+        "finding": "Third-party textbook scan link (djvu.online) cited for Evans (1998); textbook theorem numbers were independently confirmed via web search, though direct PDF/scan fetches were not possible in this review sandbox.",
+        "id": "R1-F3",
+        "requested_action": "Prefer canonical publisher/AMS identifiers over third-party scan hosts for standard textbooks in future revisions (non-blocking).",
+        "severity": "suggestion",
+        "target": "research/track-b/B4k-krein-index/xp-verify/REPORT.md:28-29"
+      }
+    ],
+    "independence_note": "Independently retrieved both primary arXiv TeX/PDF sources (arXiv:1207.3764v1 QuadraticPencil13.tex and arXiv:1703.04016v4 Lin-Zeng-Hamiltonian-2021-6-7.tex) into $LAB_SCRATCH/lit and verified every cited theorem, equation, remark, and enumerate-label convention directly against the source files. Independently re-derived all eight verification items V1–V8 (including profile tail ODE bounds, half-line Weyl sequences and weighted congruence contradiction, Holder–Sobolev/Rellich compactness and closed-inclusion dual-domain proof of J* = -J, weak multilinear differentiation under (A1) and phase chain termination, Lin–Zeng Theorem 2.3 premise completeness, Dirichlet-ball monotonicity/eventual equality, sigma_0 > 0 with r=0 contraction factor 1/6, and local H^1 closure of ker K_V = span{f}). Wrote and ran exact-rational discriminating controls in $LAB_SCRATCH/discrim_controls.py testing V1's unnormalized BJK compression D = S/||Phi||^2 and nontrivial n^-(L|_{E_0}) = [S<0], V2's non-commuting weighted reduced-inverse congruence P_{ker K^perp} B T^+ B, and V4/V7's exact sign and factor identities. Independently verified all protocol and pinned-artifact SHA-256 hashes, patch scope, register entry IDs in CLAIMS_REGISTER.md, and re-ran make verify, make replay-check, and make stage0-verify (both Python 3.9.6 failure and Python 3.14.8 pass) cleanly inside $LAB_SCRATCH. Did not read the protected step-4 or step-5 review records.",
+    "reproduced": [
+      {
+        "cmd": "(cd research/track-b/B4k-krein-index/xp-verify && shasum -a 256 -c PROTOCOL.sha256.txt) && (cd research/track-b/B4k-krein-index && tail -n 4 xp-verify/PROTOCOL.md | shasum -a 256 -c) && wc -c research/track-b/B4k-krein-index/xp-verify/{PROTOCOL.md,PROTOCOL.sha256.txt,REPORT.md}",
+        "matched": true,
+        "notes": "PROTOCOL.md and all four pinned artifacts (REPORT_STEP4.md, REPORT_STEP5.md, PREREG_STEP4.md, PREREG_STEP5.md) verified OK; total size 29,167 bytes (2506 + 78 + 26583) matches AUTHOR_RESULT.json exactly."
+      },
+      {
+        "cmd": "make verify (in clean $LAB_SCRATCH/check_run copy)",
+        "matched": true,
+        "notes": "Exited 0. SUMMARY: 30 passed, 0 failed. Apple clang version 21.0.0."
+      },
+      {
+        "cmd": "make replay-check (in clean $LAB_SCRATCH/check_run copy)",
+        "matched": true,
+        "notes": "Exited 0. BOUNDARY SELF-TEST SUMMARY: 11/11 discriminating controls passed; --self-test-fail exited with status 1 (81 passed, 1 failed) as required."
+      },
+      {
+        "cmd": "make stage0-verify (in clean $LAB_SCRATCH/check_run copy with Python 3.14.8; also tested /usr/bin/python3 3.9.6)",
+        "matched": true,
+        "notes": "Python 3.14.8 exited 0: VERIFIED OK and NEGATIVE CONTROL PASS at optimize=0 and optimize=1. /usr/bin/python3 (3.9.6) reproduced the TypeError on the union type annotation Path | None. make clean removed compiled binaries from scratch; sim/ in workspace remains clean."
+      },
+      {
+        "cmd": "python3 $LAB_SCRATCH/discrim_controls.py",
+        "matched": true,
+        "notes": "Reviewer's independent exact-rational discriminating controls passed: verified D_BJK = S/||Phi||^2 != S on unnormalized Phi (both G=0 and coupled n^-(K)=1, S<0 cases), verified n^-(L|_{E_0}) = 1 when S<0, verified exact singular weighted congruence K(P_{ker K^perp} B T^+ B g) = g for non-commuting SPD B, and verified exact V4/V7 charge-derivative and quadratic-form algebraic identities."
+      }
+    ],
+    "summary": "Accept. Revision 1 resolves the prior Rule 2 misapplication on V1 (now ERROR-FOUND) while preserving the frozen protocol hash and all four pinned-artifact hashes. Every mathematical re-derivation (V1–V8), every BJK and Lin–Zeng theorem/equation citation, all pinned-report line locators, N3 scoping, model-assumptions register entries, and the surviving draft wording of B4K-25 were independently verified and hold up rigorously. All three repository checks passed cleanly in scratch (with the missing Git metadata / head SHA in the sanitized snapshot honestly flagged for integration). Only two minor bookkeeping/locator points and one non-blocking citation-link suggestion were noted; no critical or major findings remain.",
+    "verdict": "accept"
+  },
+  "note": "Recorded verbatim by the lab runner from its local invocation log, under owner decision OD-003 (option A). This record is provenance only. It does not change the status of any claim; claims-register updates require a reviewed lab PR."
+}
