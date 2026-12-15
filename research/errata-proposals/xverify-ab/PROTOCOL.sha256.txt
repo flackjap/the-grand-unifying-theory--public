@@ -1,0 +1,1 @@
+e29872ba2a4f4c519160bf2072452c459c9a74cf405d8664a858b10b56220e91  research/errata-proposals/xverify-ab/PROTOCOL.md

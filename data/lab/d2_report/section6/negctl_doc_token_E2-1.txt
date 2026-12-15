@@ -1,0 +1,9 @@
+# r1 negative control of the document-token check (analyze.py, review F-05)
+# command: sed 's/3\.3333/3.3334/' on both reimpl_archived_seeds_O3.txt and historical_binary_output_O3.txt (scratch copies), then
+#   python3 -I sim/lab/d2_section6/analyze.py --dir $S --reimpl-out $S/re.txt --hist-out $S/hi.txt  (ens_e2_*.csv copied to $S)
+# expected: byte-identity still True, E2-1 NOT-REPRODUCED via the token check
+printed output of reimplementation == historical binary (byte-identical, all lines): True
+doc_line=75 test=E2-1 tokens=6 missing=['3.3333']
+CONTROL E2-1: NOT-REPRODUCED
+CONTROL E2-2: REPRODUCED
+CONTROL E2-3: REPRODUCED

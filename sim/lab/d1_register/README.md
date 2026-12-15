@@ -209,3 +209,25 @@ Commands (from the repository root):
     python3 -I sim/lab/d1_register/check_register.py --brief --log data/lab/d1_register/check_pass_r6.log   # exit 0
 
 Negative controls (each exit 1; flags and logs in `docs/lab/D1_R6_REPORT.md` section 7): `check_r6_negcontrol_{promote,step5_corrupt,drop_crosswalk,r5_cell,hash,s2d_promote,overclaim,verdict_word,stability}.log`.
+
+## r8 (task D1 r8, 2026-12-15): B6 cross-provider source verification verdicts
+
+All additions are additive. No r1-r7 check, tolerance or control is changed, and the r7 controls still exit 1 (re-run in memory; logs not regenerated).
+- `r7_rows_sha256.json` and `r7_status_baseline.json` were made by `make_r7_rows_sha256.py` from the unedited r7 register (283 rows, register SHA-256 `8e2651bb...`) before any r8 edit. **R23** requires the Claim, Kind, Scope and Source cells of every r7 row to be unchanged and no row to be added. **R24** requires every status to equal the r7 baseline.
+- `review_mapping_r8.json` accounts for seven further review-record directories (`other_records` only; no artifact, no entry mapping).
+- `value_map_r8.json` holds the R25/R26 specs. **R25**: the table "Per-entry notes, r8: B6 cross-provider verification verdicts" holds exactly the 15 verified cells. Each verdict cell equals the word on the cited line of `research/track-b/B6-derived-vs-assumed/xverify/VERIFICATION.md` (the source line must start with `| ID | WORD |`). The note cites that line as `B6V:n` and every additional supporting line, whose text is checked, and it carries the required correction phrases. **R26**: required and forbidden wording in technical-report sections 4.1 and 7.6 and rows U7-41 and U7-42. Each listed correction phrase must stand in an article sentence citing its entry, and the earlier wording may not stand in any such sentence. The tokens "repulsive", "wrong at first order" and "suppression is robust" may not appear anywhere in the technical report or the article.
+- `b6_07_order_check.py` is the numeric check of the B6-07 order-of-error derivation against `data/lab/c1_virial/alpha_b_control.csv` (log `data/lab/d1_register/b6_07_order_check.log`).
+- New flags: `--r8-verdict ENTRY WORD`, `--r8-drop-note ENTRY`, `--r8-cite ENTRY OLD NEW`, `--r8-tr-inject HEADING TEXT`, `--r8-article-revert NEW OLD` (all in memory only).
+- Revision 1 (cross-provider review F1-F3), all additive: **R25** also requires the complete set of `B6V:n` / `B6V:n–m` tokens of each note to equal the spec's verdict cite plus its `also` cites (no changed, widened or added citation), rejects duplicate r8 notes (new parser `r8_rows_strict`; `r7_rows` is unchanged) and applies per-note `forbid` phrases. **R24** also rejects duplicate register rows. **R26** gains `article_each` rules that every article sentence citing B6-02, B6-04, B6-05, B6-07, B6-19, B6-22 or B6-23 must meet (required and forbidden phrases, `if_contains` [trigger, required]), also for entries the article does not cite today, more required/forbidden §4.1 and §7.6 phrases, and the global forbidden token "static force estimate". New flags `--r8-dup-note ENTRY WORD` and `--r8-dup-row ENTRY`. `run_r8_negcontrols.py` runs all 23 r8 controls and accepts each only on exit 1 with its expected failure text.
+
+Commands (from the repository root):
+
+    python3 -IB sim/lab/d1_register/make_r7_rows_sha256.py publication/2026-12/CLAIMS_REGISTER.md   # run once, before any r8 edit
+    python3 -IB sim/lab/d1_register/check_register.py --brief --log data/lab/d1_register/check_pass_r8.log   # exit 0
+    python3 -I sim/lab/d1_register/b6_07_order_check.py data/lab/c1_virial/alpha_b_control.csv   # exit 0
+
+Negative controls (each exit 1; flags and logs in `docs/lab/D1_R8_REPORT.md` section 5): `check_r8_negcontrol_{verdict_word,drop_note,cite_line,repulsive,first_order,robust,promote,article_b602,article_b605,b619_tr}.log`, and from revision 1 `check_r8_negcontrol_{cite_support,cite_range,dup_note,dup_note_same,dup_row,b605_static_force_tr,b605_static_force_note,article_b605_force,article_b619_denial,article_b622_premise,article_b607_order,article_b623_force,article_b604_quote}.log`. All 23 are run by:
+
+    python3 -IB sim/lab/d1_register/run_r8_negcontrols.py   # exit 0: "30 of 30 behave as required", positive "1 of 1" (revision 2)
+
+Revision 2 (task t1215-19c1fb; review of t1215-b8afee F2, F3; all additive and stricter). **R25** parses every complete `B6V` citation expression, and comma, semicolon, `and` and `&` continuations become cited line tokens. A malformed or glued `B6V:` mention fails. **R26** `suppression_rules` (`value_map_r8.json`): any article sentence or TR `[reg: …B6-23…]` line asserting suppression must say "displayed comparison" and "unlike estimators", and must not generalise it. New controls: `cite_append_comma`, `cite_append_and`, `cite_glued`, `article_b623_all_separations`, `article_b623_generalised`, `article_b623_robust` and `tr_b623_screen`, plus the positive control `b623_restricted` (must exit 0). Pre-registration: `data/lab/d1_register/PREREG_R8_REV2.md` (+ `.sha256`). Mandatory make targets were run only in a scratch copy; see `docs/lab/D1_R8_REPORT.md` §11.

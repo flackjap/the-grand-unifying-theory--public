@@ -1,0 +1,76 @@
+python3 -I sim/lab/errata_xverify_ab/replay.py from repository root. Commands below in fresh LAB_SCRATCH copy with identical paths. SHA-256.
+docs/Faza_A_B_Mikrodinamicki_Model_MFLS_E7.md 25777b646e2299504b146f9d122ac75b14b3dd79233d45981d24761293b02fb8
+sim/e7_radial.cpp 52234e530cee0fedf5e5c3a2415db8125b31bdfd5e294f6f7993c742b0a46e66
+sim/lab/b1/run.py b8bdd161f937e252500f95f5d38a5c9cebf90b8708c8a0697e63253416ad0f72
+sim/lab/c1_virial/run_all.sh d775b21b2cec792bc212cdd04c68aa8ba2c51b4f192a630a0cf5c9566d780e5f
+sim/lab/c1_virial/c1_virial.cpp dbfcd182613cb177649d2cb3ed612d706efb323780a1902a835275e5b0156f3f
+c++ --version && python3 --version seconds 0.134 exit 0 stdout+stderr add636be685aa4174284bef827a770ad308ff07aff1c7051d7dbcbe0d0bc5e51
+Apple clang version 21.0.0 (clang-2100.3.34.2) Target: arm64-apple-darwin25.6.0 Thread model: posix InstalledDir: /Library/Developer/CommandLineTools/usr/bin Python 3.9.6
+c++ -O3 -std=c++17 sim/e7_radial.cpp -o radial && ./radial >original.txt seconds 1.526 exit 0 stdout+stderr 63bfcc1480d0ff037260f772df557cafca922b28a2e2df0244feace6fd13280e
+
+original.txt de42c25286ee5c7f6bf48944bac9a69faaf0361d26f61f2fdc98dfa8636b68ec data/lab/b1/original.txt de42c25286ee5c7f6bf48944bac9a69faaf0361d26f61f2fdc98dfa8636b68ec identical True
+c++ -O3 -std=c++17 family.cpp -o family && ./family >repeat.txt 2>family.txt seconds 0.955 exit 0 stdout+stderr 71f4344220a4c220820acdf4dc31b022373cf2cca2e77d6228da994e04282c7c
+
+family.txt 84b52cb1821347bef722bdd9afaee1becf63e153020f87c1f90a5f767eb6d2e9 repeat.txt de42c25286ee5c7f6bf48944bac9a69faaf0361d26f61f2fdc98dfa8636b68ec
+python3 -I sim/lab/b1/run.py seconds 1.814 exit 0 stdout+stderr 4939145570ac73bdf0f7152845c7140d6c833f94235ee2d2c735cbb828babb7f
+
+sh sim/lab/c1_virial/run_all.sh seconds 2.852 exit 0 stdout+stderr 99eac8413ddf28fa46764f01384977f0e220d81d78b1c300c57bbf8aefe67949
+done: outputs in data/lab/c1_virial
+data/lab/b1/summary.csv fad04b3f458b18ac03192b25f2facf26daeca1eaacfb54cccc330f2563659bfe data/lab/b1/summary.csv 17ece87af7ece5f69233365ba1663e0c4c8ee90382df35ae6303be7a5e7631e0 identical False
+data/lab/b1/timeseries.csv 3c6bd487a881e5c7403b25fbc8e43b57a5827e798c44935f29b00cbbd3f4343b data/lab/b1/timeseries.csv 492a4d8f272c5eae5e1adfa7aba62c47753a69d724bfa06ec80b3b38aa0b0faf identical False
+data/lab/c1_virial/nonsolution_controls.csv 24e0a136505377be6235d0452641e208f818cd82d34b7165d41f6194efb10773 data/lab/c1_virial/nonsolution_controls.csv 24e0a136505377be6235d0452641e208f818cd82d34b7165d41f6194efb10773 identical True
+data/lab/c1_virial/alpha_b_control.csv 518de4f79ced61ee9450da26dfa623b29f2ba6d1e197b44cbe61194edba63174 data/lab/c1_virial/alpha_b_control.csv 518de4f79ced61ee9450da26dfa623b29f2ba6d1e197b44cbe61194edba63174 identical True
+data/lab/c1_virial/psi_tail.csv 034f52256324ed21ed819d744abd4ec460aea6c89b0383d3afdcf3d4650060f3 data/lab/c1_virial/psi_tail.csv 034f52256324ed21ed819d744abd4ec460aea6c89b0383d3afdcf3d4650060f3 identical True
+data/lab/c1_virial/run_log.txt 6c04e58c6251b8d1ca9104d148d2a8b94d9c664abbdfa678c8b4ee08cacf80ef data/lab/c1_virial/run_log.txt 6c04e58c6251b8d1ca9104d148d2a8b94d9c664abbdfa678c8b4ee08cacf80ef identical True
+summary.csv equal after newline normalization True
+timeseries.csv equal after newline normalization True
+baseline below 0.003%, total, first and last outside 183 641 32.0 146.25
+archive charge differences from 69.584 0.0020999999999986585 0.00019999999999242846
+archive excursions % [(0.0, 0.0), (20.0, 0.0), (40.0, 0.004742326412883984), (60.0, 0.005173446995888289), (80.0, 0.004167498968898665), (100.0, 0.0035926715249133463), (120.0, 0.0035926715249133463), (140.0, 0.0033052578029308982), (160.0, 0.0027304303589455797)]
+small absolute loss difference 0.003388348400001462
+large absolute loss difference 0.01874750500000033
+half_step absolute loss difference 0.0010593152999973654
+data/lab/b2_source_match.csv 5cdaf31f3b724cc05753ba48feade79443647218e838ec2a09defe9d294b679b
+205 forward, two-sided chord -405.14939253722736 -630.7510352033534
+206 forward, two-sided chord -216.3841269665894 -313.485198606731
+207 forward, two-sided chord -93.89613297557186 -115.03985957442696
+208 forward, two-sided chord -69.32131219819027 -72.63740890635032
+data/lab/b2_mfls_branch.csv b05d1b0b4bc61e23d4deb3e7a96fb30be41dfc95cb376fd6b5dc97ddf49368b6
+data/lab/b2_refine.csv 842f0c2225d392e8b6bcd7a16f930668967615a5087dc4968ffbb973b16580b7
+data/lab/b2_lowp.csv 3b9cb22289371ab59ff45a45628b907527c43bf000dcf0b03d497db7ffbb1ded
+data/lab/b2_subnormal.csv ab30e1067ccf6bf63dd24b6b9d15b957ceecc8f3e44ff9f3e280416fe2d66180
+data/lab/b2_prec.csv 3b07df9b893206860767a193b2e0a87937deb037a5710e6fbb95dc6107dcc1ac
+ratio_direct 0.9562192792 0.9871271397 eta 0.03180890468050965
+pred_report_formula 0.9566381023 0.9872542275 eta 0.03149981583923425
+pred_corrected_mapping 0.9562192792 0.9871271397 eta 0.03180890468050965
+tail exponent 5.781898
+research/errata-proposals/ERRATA_CANDIDATES.md 9e8086b8da058f162114fe94e90b65813391233f814c8298c5a4b70caa1cdfe6
+01 38 '1. postojanje i realno-vremenska dinamička stabilnost 3D lokalizovanih pobuđenosti konačne energije;' offset 0
+02 212 ' ostaje trajno lokalizovan sa očuvanim nabojem jezgra $Q(r<20) = 69.584$ ' offset 227
+03 212 '(promena $< 0.003\\%$)' offset 300
+04 212 'izračuje samo $0.14\\%$ viška energije' offset 188
+05 56 ' rešavanjem nelinearnih PDE nastaju stabilni solitoni za sve $\\tilde{\\omega}\\in(0,1)$.' offset 120
+06 211 '**[F] Energetska i klasična stabilnost:** Na čitavoj grani važi $\\tilde{E}/\\tilde{Q} < 1$ ' offset 2
+06 211 ' i Vakhitov–Kolokolovljev kriterijum $d\\tilde{Q}/d\\tilde{\\omega} < 0$. U granici slabog polja ' offset 160
+06 211 ' sistem se matematički tačno svodi na **Šredinger–Njutnovu jednačinu** ' offset 324
+06 211 ', za koju je orbitalna stabilnost strogo dokazana' offset 451
+07 200 ' dobijena su rešenja kroz ceo opseg unutrašnjih frekvencija $\\tilde{\\omega} \\in [0.22, 0.95]$:' offset 43
+08 213 '**[F] Tačan EP odnos:** Kroz raspon od $16.5\\times$ u masi i $43\\times$ u naboju, $4\\pi \\tilde{C}_\\sigma / \\tilde{E} = 1.000000$ na svih šest decimala.' offset 2
+09 214 ' tačan odnos pada na $M_g/M_i = 1/(1 + 2\\alpha_b I_{f^2}/\\tilde{E})$, što između $\\tilde{\\omega}=0.376$ ($M_g/M_i = 0.9566$) i $\\tilde{\\omega}=0.830$ ($M_g/M_i = 0.9873$) daje Eötvösov parametar $\\eta = 3.15 \\times 10^{-2}$ ' offset 216
+10 139 'Izvan jezgra $f(\\tilde{r})$ opada eksponencijalno kao $e^{-\\sqrt{1-\\tilde{\\omega}^2}\\,\\tilde{r}}/\\tilde{r}$ ' offset -1
+11 55 ' $4\\pi K_\\sigma C_\\sigma = \\sigma_0 \\partial E/\\partial\\sigma_0 = E$ za svaku pobuđenost.' offset 277
+40 'tačan slabi princip ekvivalencije u mirovanju ($M_{\\rm grav}/M_{\\rm inert}=1.000000$ ' offset -1
+262 '$\\eta = 3.15\\times 10^{-2}$' offset 111
+202 '$d\\tilde{Q}/d\\tilde{\\omega}$' offset 187
+205 '$-882.6$' offset 90
+209 '$-74.4$' offset 87
+data/lab/errata_xverify_ab/branch.csv 01ed0ab0beb01123130953734d294591082cdb32db39ebb023ff322b33ec1321
+data/lab/errata_xverify_ab/charge.csv 16ff95fce31a0e5a769bb9839457aad808c009886d70525f8dedb08d37f6c0d7
+data/lab/errata_xverify_ab/residuals.csv c1399e7c0be8dae38ba4f747e08afdd14fcf6f96542e3094f835239a20eec530
+data/lab/errata_xverify_ab/slopes.csv 4190204cc73b9e45ab59e5a59be74099d0bc8f08a1fa42c2dc182e8f9263b599
+mkdir precision && c++ -O2 -std=c++17 -Wall -Wextra -o precise precision.cpp && ./precise all precision >precision.log seconds 1.868 exit 0 stdout+stderr 73bd057a192b45d6900b31f98167f124608b384538e41a36776aa59b1643c13e
+
+precision.log 6c04e58c6251b8d1ca9104d148d2a8b94d9c664abbdfa678c8b4ee08cacf80ef precision/nonsolution_controls.csv f4b7b45b51805adfa95c77563611f27784b19756c792e5199ab9c5913f18fb9e
+b5 max abs dev at extended print precision 1.1102230246251565e-16
+Cache-file diagnostics from system tool wrappers omitted from displayed output, included in stream digests.
+Replay manifest and all four CSV files match the reference byte for byte.

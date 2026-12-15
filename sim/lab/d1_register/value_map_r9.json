@@ -1,0 +1,691 @@
+{
+ "_doc": "D1 r9 (2026-12-15): specs for the numeric tokens of C1N-05 ... C1N-08 and E2S-01 ... E2S-10 (D2 r14 Section 6 audit). Additive; every quote spec is standalone. r9_new_ids lists the only rows that may be absent from the r7 snapshot and the r8 status baseline (R23/R24/R27).",
+ "entries": [
+  {
+   "entry": "C1N-06",
+   "values": [
+    {
+     "token": "6",
+     "kind": "const",
+     "why": "denominator of the exponent 1/6 in the expansion 2sqrt(N)+M_1 N^(1/6)+o(N^(1/6)); not a data value",
+     "count": 2
+    }
+   ]
+  },
+  {
+   "entry": "E2S-03",
+   "values": [
+    {
+     "token": "400",
+     "kind": "data",
+     "loc": {
+      "type": "csv_agg",
+      "file": "data/lab/d2_report/section6/ens_e2_1.csv",
+      "agg": "count"
+     }
+    },
+    {
+     "token": "1.0022",
+     "kind": "data",
+     "loc": {
+      "type": "csv",
+      "file": "data/lab/d2_report/section6/ensemble_summary.csv",
+      "where": [
+       [
+        "item",
+        "==",
+        "boost_ratio"
+       ]
+      ],
+      "col": "archived"
+     }
+    },
+    {
+     "token": "0.5600",
+     "kind": "data",
+     "loc": {
+      "type": "csv",
+      "file": "data/lab/d2_report/section6/ensemble_summary.csv",
+      "where": [
+       [
+        "item",
+        "==",
+        "boost_ratio"
+       ]
+      ],
+      "col": "arch_quantile"
+     }
+    },
+    {
+     "token": "0.0100",
+     "kind": "data",
+     "loc": {
+      "type": "csv",
+      "file": "data/lab/d2_report/section6/ensemble_summary.csv",
+      "where": [
+       [
+        "item",
+        "==",
+        "rest_dtp"
+       ]
+      ],
+      "col": "arch_quantile"
+     }
+    }
+   ]
+  },
+  {
+   "entry": "E2S-04",
+   "values": [
+    {
+     "token": "400",
+     "kind": "data",
+     "loc": {
+      "type": "csv_agg",
+      "file": "data/lab/d2_report/section6/ens_e2_2.csv",
+      "agg": "count"
+     }
+    },
+    {
+     "token": "2500",
+     "kind": "quote",
+     "file": "sim/e2_poisson_causal_network.cpp",
+     "lines": [
+      143,
+      143
+     ],
+     "standalone": true
+    },
+    {
+     "token": "1.9969",
+     "kind": "data",
+     "loc": {
+      "type": "csv",
+      "file": "data/lab/d2_report/section6/ensemble_summary.csv",
+      "where": [
+       [
+        "item",
+        "==",
+        "d2"
+       ]
+      ],
+      "col": "archived"
+     }
+    },
+    {
+     "token": "3.0269",
+     "kind": "data",
+     "loc": {
+      "type": "csv",
+      "file": "data/lab/d2_report/section6/ensemble_summary.csv",
+      "where": [
+       [
+        "item",
+        "==",
+        "d3"
+       ]
+      ],
+      "col": "archived"
+     }
+    },
+    {
+     "token": "4.0512",
+     "kind": "data",
+     "loc": {
+      "type": "csv",
+      "file": "data/lab/d2_report/section6/ensemble_summary.csv",
+      "where": [
+       [
+        "item",
+        "==",
+        "d4"
+       ]
+      ],
+      "col": "archived"
+     }
+    },
+    {
+     "token": "0.4250",
+     "kind": "data",
+     "loc": {
+      "type": "csv",
+      "file": "data/lab/d2_report/section6/ensemble_summary.csv",
+      "where": [
+       [
+        "item",
+        "==",
+        "d2"
+       ]
+      ],
+      "col": "arch_quantile"
+     }
+    },
+    {
+     "token": "0.7650",
+     "kind": "data",
+     "loc": {
+      "type": "csv",
+      "file": "data/lab/d2_report/section6/ensemble_summary.csv",
+      "where": [
+       [
+        "item",
+        "==",
+        "d3"
+       ]
+      ],
+      "col": "arch_quantile"
+     }
+    },
+    {
+     "token": "0.8675",
+     "kind": "data",
+     "loc": {
+      "type": "csv",
+      "file": "data/lab/d2_report/section6/ensemble_summary.csv",
+      "where": [
+       [
+        "item",
+        "==",
+        "d4"
+       ]
+      ],
+      "col": "arch_quantile"
+     }
+    },
+    {
+     "token": "-0.0002",
+     "kind": "data",
+     "loc": {
+      "type": "csv",
+      "file": "data/lab/d2_report/section6/ensemble_summary.csv",
+      "where": [
+       [
+        "item",
+        "==",
+        "dMM_bias_d2"
+       ]
+      ],
+      "col": "mean"
+     }
+    },
+    {
+     "token": "+0.0015",
+     "kind": "data",
+     "loc": {
+      "type": "csv",
+      "file": "data/lab/d2_report/section6/ensemble_summary.csv",
+      "where": [
+       [
+        "item",
+        "==",
+        "dMM_bias_d3"
+       ]
+      ],
+      "col": "mean"
+     }
+    },
+    {
+     "token": "+0.0008",
+     "kind": "data",
+     "loc": {
+      "type": "csv",
+      "file": "data/lab/d2_report/section6/ensemble_summary.csv",
+      "where": [
+       [
+        "item",
+        "==",
+        "dMM_bias_d4"
+       ]
+      ],
+      "col": "mean"
+     }
+    }
+   ]
+  },
+  {
+   "entry": "E2S-05",
+   "values": [
+    {
+     "token": "400",
+     "kind": "data",
+     "loc": {
+      "type": "csv_agg",
+      "file": "data/lab/d2_report/section6/ens_e2_2.csv",
+      "agg": "count"
+     }
+    },
+    {
+     "token": "23",
+     "kind": "data",
+     "loc": {
+      "type": "csv",
+      "file": "data/lab/d2_report/section6/ensemble_summary.csv",
+      "where": [
+       [
+        "item",
+        "==",
+        "L20"
+       ]
+      ],
+      "col": "archived"
+     }
+    },
+    {
+     "token": "54",
+     "kind": "data",
+     "loc": {
+      "type": "csv",
+      "file": "data/lab/d2_report/section6/ensemble_summary.csv",
+      "where": [
+       [
+        "item",
+        "==",
+        "L40"
+       ]
+      ],
+      "col": "archived"
+     }
+    },
+    {
+     "token": "80",
+     "kind": "data",
+     "loc": {
+      "type": "csv",
+      "file": "data/lab/d2_report/section6/ensemble_summary.csv",
+      "where": [
+       [
+        "item",
+        "==",
+        "L60"
+       ]
+      ],
+      "col": "archived"
+     }
+    },
+    {
+     "token": "155",
+     "kind": "data",
+     "loc": {
+      "type": "csv",
+      "file": "data/lab/d2_report/section6/ensemble_summary.csv",
+      "where": [
+       [
+        "item",
+        "==",
+        "L120"
+       ]
+      ],
+      "col": "archived"
+     }
+    },
+    {
+     "token": "0.0200",
+     "kind": "data",
+     "loc": {
+      "type": "csv",
+      "file": "data/lab/d2_report/section6/ensemble_summary.csv",
+      "where": [
+       [
+        "item",
+        "==",
+        "L120"
+       ]
+      ],
+      "col": "arch_quantile"
+     }
+    },
+    {
+     "token": "24.505",
+     "kind": "data",
+     "loc": {
+      "type": "csv",
+      "file": "data/lab/d2_report/section6/ensemble_summary.csv",
+      "where": [
+       [
+        "item",
+        "==",
+        "L20"
+       ]
+      ],
+      "col": "mean"
+     }
+    },
+    {
+     "token": "51.495",
+     "kind": "data",
+     "loc": {
+      "type": "csv",
+      "file": "data/lab/d2_report/section6/ensemble_summary.csv",
+      "where": [
+       [
+        "item",
+        "==",
+        "L40"
+       ]
+      ],
+      "col": "mean"
+     }
+    },
+    {
+     "token": "79.19",
+     "kind": "data",
+     "loc": {
+      "type": "csv",
+      "file": "data/lab/d2_report/section6/ensemble_summary.csv",
+      "where": [
+       [
+        "item",
+        "==",
+        "L60"
+       ]
+      ],
+      "col": "mean"
+     }
+    },
+    {
+     "token": "162.143",
+     "kind": "data",
+     "loc": {
+      "type": "csv",
+      "file": "data/lab/d2_report/section6/ensemble_summary.csv",
+      "where": [
+       [
+        "item",
+        "==",
+        "L120"
+       ]
+      ],
+      "col": "mean"
+     }
+    },
+    {
+     "token": "-1.7711",
+     "kind": "const",
+     "why": "M_1, mean of the GUE Tracy-Widom distribution, as rounded in Bornemann arXiv:2301.02022 Eq. (10) and the C1 matrix R3b; input of the comparison, not a data value"
+    },
+    {
+     "token": "6",
+     "kind": "const",
+     "why": "denominator of the exponent 1/6 in the expansion 2sqrt(N)+M_1 N^(1/6)+o(N^(1/6)); not a data value",
+     "count": 2
+    },
+    {
+     "token": "200",
+     "kind": "quote",
+     "file": "docs/Faza_E2_Kauzalna_Mreza_i_Lorencova_Simetrija.md",
+     "lines": [
+      92,
+      95
+     ],
+     "standalone": true
+    },
+    {
+     "token": "1800",
+     "kind": "quote",
+     "file": "docs/Faza_E2_Kauzalna_Mreza_i_Lorencova_Simetrija.md",
+     "lines": [
+      92,
+      95
+     ],
+     "standalone": true
+    },
+    {
+     "token": "800",
+     "kind": "quote",
+     "file": "docs/Faza_E2_Kauzalna_Mreza_i_Lorencova_Simetrija.md",
+     "lines": [
+      92,
+      95
+     ],
+     "standalone": true
+    },
+    {
+     "token": "7200",
+     "kind": "quote",
+     "file": "docs/Faza_E2_Kauzalna_Mreza_i_Lorencova_Simetrija.md",
+     "lines": [
+      92,
+      95
+     ],
+     "standalone": true
+    },
+    {
+     "token": "+5.25",
+     "kind": "data",
+     "loc": {
+      "type": "csv",
+      "file": "data/lab/d2_report/section6/consistency.csv",
+      "where": [
+       [
+        "id",
+        "==",
+        "C-E2-2-L20"
+       ]
+      ],
+      "col": "z"
+     }
+    },
+    {
+     "token": "+3.45",
+     "kind": "data",
+     "loc": {
+      "type": "csv",
+      "file": "data/lab/d2_report/section6/consistency.csv",
+      "where": [
+       [
+        "id",
+        "==",
+        "C-E2-2-L60"
+       ]
+      ],
+      "col": "z"
+     }
+    }
+   ]
+  },
+  {
+   "entry": "E2S-06",
+   "values": [
+    {
+     "token": "400",
+     "kind": "data",
+     "loc": {
+      "type": "csv_agg",
+      "file": "data/lab/d2_report/section6/ens_e2_3.csv",
+      "agg": "count"
+     }
+    },
+    {
+     "token": "100",
+     "kind": "quote",
+     "file": "sim/e2_poisson_causal_network.cpp",
+     "lines": [
+      232,
+      232
+     ],
+     "standalone": true
+    },
+    {
+     "token": "+8.13",
+     "kind": "data",
+     "loc": {
+      "type": "csv",
+      "file": "data/lab/d2_report/section6/consistency.csv",
+      "where": [
+       [
+        "id",
+        "==",
+        "C-E2-3-cont-light"
+       ]
+      ],
+      "col": "z"
+     }
+    },
+    {
+     "token": "+3.76",
+     "kind": "data",
+     "loc": {
+      "type": "csv",
+      "file": "data/lab/d2_report/section6/consistency.csv",
+      "where": [
+       [
+        "id",
+        "==",
+        "C-E2-3-cont-mass_rest"
+       ]
+      ],
+      "col": "z"
+     }
+    },
+    {
+     "token": "+7.41",
+     "kind": "data",
+     "loc": {
+      "type": "csv",
+      "file": "data/lab/d2_report/section6/consistency.csv",
+      "where": [
+       [
+        "id",
+        "==",
+        "C-E2-3-cont-mass_boost"
+       ]
+      ],
+      "col": "z"
+     }
+    },
+    {
+     "token": "+3.27",
+     "kind": "data",
+     "loc": {
+      "type": "csv",
+      "file": "data/lab/d2_report/section6/consistency.csv",
+      "where": [
+       [
+        "id",
+        "==",
+        "C-E2-3-boost-minus-rest-0"
+       ]
+      ],
+      "col": "z"
+     }
+    }
+   ]
+  },
+  {
+   "entry": "E2S-07",
+   "values": [
+    {
+     "token": "0.08",
+     "kind": "quote",
+     "file": "sim/e2_poisson_causal_network.cpp",
+     "lines": [
+      230,
+      230
+     ],
+     "standalone": true
+    },
+    {
+     "token": "24",
+     "kind": "quote",
+     "file": "sim/e2_poisson_causal_network.cpp",
+     "lines": [
+      231,
+      231
+     ],
+     "standalone": true,
+     "text": "L = 24.0"
+    },
+    {
+     "token": "0.0160743",
+     "kind": "data",
+     "loc": {
+      "type": "csv",
+      "file": "data/lab/d2_report/section6/e2_3_quadrature.csv",
+      "where": [
+       [
+        "field",
+        "==",
+        "mass_rest"
+       ]
+      ],
+      "col": "panels48"
+     }
+    },
+    {
+     "token": "0.0168915",
+     "kind": "data",
+     "loc": {
+      "type": "csv",
+      "file": "data/lab/d2_report/section6/e2_3_quadrature.csv",
+      "where": [
+       [
+        "field",
+        "==",
+        "mass_boost"
+       ]
+      ],
+      "col": "panels48"
+     }
+    },
+    {
+     "token": "0.0144",
+     "kind": "quote",
+     "file": "docs/Faza_E2_Kauzalna_Mreza_i_Lorencova_Simetrija.md",
+     "lines": [
+      103,
+      103
+     ],
+     "standalone": true
+    }
+   ]
+  },
+  {
+   "entry": "E2S-09",
+   "values": [
+    {
+     "token": "24",
+     "kind": "quote",
+     "file": "sim/e2_poisson_causal_network.cpp",
+     "lines": [
+      231,
+      231
+     ],
+     "standalone": true,
+     "text": "L = 24.0"
+    },
+    {
+     "token": "0.08",
+     "kind": "quote",
+     "file": "sim/e2_poisson_causal_network.cpp",
+     "lines": [
+      230,
+      230
+     ],
+     "standalone": true
+    }
+   ]
+  }
+ ],
+ "assertions": [],
+ "r9_new_ids": [
+  "C1N-05",
+  "C1N-06",
+  "C1N-07",
+  "C1N-08",
+  "E2S-01",
+  "E2S-02",
+  "E2S-03",
+  "E2S-04",
+  "E2S-05",
+  "E2S-06",
+  "E2S-07",
+  "E2S-08",
+  "E2S-09",
+  "E2S-10"
+ ],
+ "r9_new_status": "UNREVIEWED",
+ "r9_section6_markers": [
+  "<!-- D2-SECTION-6-BEGIN -->",
+  "<!-- D2-SECTION-6-END -->"
+ ]
+}

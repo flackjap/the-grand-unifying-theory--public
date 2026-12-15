@@ -1,0 +1,15 @@
+{
+ "_doc": "D1 r8 review mapping. Loaded after review_mapping_r7.json; strictly additive (it may not redefine any earlier artifact, record or entry). r8 adds no artifact and no entry mapping, so no status can change through it. It only accounts for the seven review-record directories committed after r7 (t1213-1d0a89 and six t1214 directories). None of them is the record of a task that produced a registered artifact: each reviews a draft revision, a register revision, or a verification/re-execution report, and the register cites such reports in per-entry notes only. The B6 cross-provider source verification mapped in r8 (research/track-b/B6-derived-vs-assumed/xverify/VERIFICATION.md, PR #95) is a verification report, not a review record under the D1 r2 rule; it is cited in the r8 per-entry notes only and promotes nothing (OD-010 is open).",
+ "status_rule_sha256": "2bf92c72b003ecd1b28d80671c604f4d8fffbe9f0906779718da43cfbd1c2ab2",
+ "artifacts": {},
+ "other_records": {
+  "t1213-1d0a89": "D3 r2 (popular-article two-body and finite-matrix-index passages): r0 accept, same-provider, integrated, PR #88. A review of draft text, not of a registered artifact; promotes no register entry.",
+  "t1214-9a2297": "B4k steps 4-5 independent cross-provider verification (xp-verify REPORT.md): r0 revise, r1 accept, integrated, PR #89. The record reviews a verification report, which the register cites in r7 notes only; it is not the record of the task that produced the B4k artifact, so it promotes no entry (OD-010 open).",
+  "t1214-ae60a6": "B6d stage 2b independent cross-provider verification (xverify-stage2b VERIFICATION.md): r0 accept, integrated, PR #90. Reviews a verification report cited in r7 notes only; promotes no register entry (OD-006 open).",
+  "t1214-581e15": "D1 r7 (this register, r7): r0 revise, r1 accept, integrated, PR #91. A review of the register revision, not of a research artifact; promotes no entry.",
+  "t1214-db8edc": "B4k step 5 independent cross-provider verification, remaining entries: r0 accept, integrated, PR #92. Reviews a verification report that this register does not yet map; promotes no register entry.",
+  "t1214-3839e7": "B6d stage 2b fresh re-execution audit (reexec-stage2b): r0 accept, integrated, PR #93. Reviews a re-execution audit that this register does not yet map; not the record of the task that produced the B6d stage-2b artifact; promotes no register entry.",
+  "t1214-5a204a": "D2 r12 (technical-report Section 11 open problems): r0 revise, r1 accept, integrated, PR #94. A review of draft text, not of a registered artifact; promotes no register entry."
+ },
+ "entries": {}
+}

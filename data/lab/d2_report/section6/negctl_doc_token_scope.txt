@@ -1,0 +1,19 @@
+# r2 discriminating control of per-test token scoping (analyze.py, review R1-04)
+# command: on scratch copies of both reimpl_archived_seeds_O3.txt and historical_binary_output_O3.txt:
+#   sed 's/3\.3333/3.3334/' (removes the token from the E2-1 block), then append the line 'scope-control token 3.3333'
+#   (which lands in the E2-3 block); ens_e2_*.csv copied to $S; then
+#   python3 -I sim/lab/d2_section6/analyze.py --dir $S --reimpl-out $S/re.txt --hist-out $S/hi.txt
+# expected: scoped check (r2) flags 3.3333 missing from E2-1 -> NOT-REPRODUCED;
+#   the r1 pooled logic (scratch variant with the three token sets united) would not flag it.
+## scoped (r2, committed analyze.py)
+printed output of reimplementation == historical binary (byte-identical, all lines): True
+doc_line=75 test=E2-1 tokens=6 missing=['3.3333']
+CONTROL E2-1: NOT-REPRODUCED
+CONTROL E2-2: REPRODUCED
+CONTROL E2-3: REPRODUCED
+## pooled (r1 logic, scratch variant only, not committed)
+printed output of reimplementation == historical binary (byte-identical, all lines): True
+doc_line=75 test=E2-1 tokens=6 missing=none
+CONTROL E2-1: REPRODUCED
+CONTROL E2-2: REPRODUCED
+CONTROL E2-3: REPRODUCED

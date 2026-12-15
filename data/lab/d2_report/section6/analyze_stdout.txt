@@ -1,0 +1,46 @@
+id | item | rule | value | verdict
+CTRL-E2-3 | archived-seed re-execution | PREREG 2 | see control_comparison.txt | REPRODUCED
+CTRL-E2-2 | archived-seed re-execution | PREREG 2 | see control_comparison.txt | REPRODUCED
+CTRL-E2-1 | archived-seed re-execution | PREREG 2 | see control_comparison.txt | REPRODUCED
+T-rest_dtp | archived rest_dtp=1.1915 position in seed ensemble | PREREG 5 TYPICAL/ATYPICAL | quantile 0.0100 | ATYPICAL
+T-rest_dtm | archived rest_dtm=1.2048 position in seed ensemble | PREREG 5 TYPICAL/ATYPICAL | quantile 0.0375 | TYPICAL
+T-rest_ratio | archived rest_ratio=0.9889 position in seed ensemble | PREREG 5 TYPICAL/ATYPICAL | quantile 0.3475 | TYPICAL
+T-boost_dtp | archived boost_dtp=1.2544 position in seed ensemble | PREREG 5 TYPICAL/ATYPICAL | quantile 0.5300 | TYPICAL
+T-boost_dtm | archived boost_dtm=1.2517 position in seed ensemble | PREREG 5 TYPICAL/ATYPICAL | quantile 0.4750 | TYPICAL
+T-boost_ratio | archived boost_ratio=1.0022 position in seed ensemble | PREREG 5 TYPICAL/ATYPICAL | quantile 0.5600 | TYPICAL
+T-d2 | archived d2=1.9969 position in seed ensemble | PREREG 5 TYPICAL/ATYPICAL | quantile 0.4250 | TYPICAL
+T-d3 | archived d3=3.0269 position in seed ensemble | PREREG 5 TYPICAL/ATYPICAL | quantile 0.7650 | TYPICAL
+T-d4 | archived d4=4.0512 position in seed ensemble | PREREG 5 TYPICAL/ATYPICAL | quantile 0.8675 | TYPICAL
+T-L20 | archived L20=23.0 position in seed ensemble | PREREG 5 TYPICAL/ATYPICAL | quantile 0.2288 | TYPICAL
+T-L40 | archived L40=54.0 position in seed ensemble | PREREG 5 TYPICAL/ATYPICAL | quantile 0.8413 | TYPICAL
+T-L60 | archived L60=80.0 position in seed ensemble | PREREG 5 TYPICAL/ATYPICAL | quantile 0.6125 | TYPICAL
+T-L120 | archived L120=155.0 position in seed ensemble | PREREG 5 TYPICAL/ATYPICAL | quantile 0.0200 | TYPICAL
+T-quad | archived quad=-1.8712 position in seed ensemble | PREREG 5 TYPICAL/ATYPICAL | quantile 0.8775 | TYPICAL
+T-light | archived light=+0.0110 position in seed ensemble | PREREG 5 TYPICAL/ATYPICAL | quantile 0.8925 | TYPICAL
+T-mass_rest | archived mass_rest=+0.0155 position in seed ensemble | PREREG 5 TYPICAL/ATYPICAL | quantile 0.5225 | TYPICAL
+T-mass_boost | archived mass_boost=+0.0228 position in seed ensemble | PREREG 5 TYPICAL/ATYPICAL | quantile 0.8125 | TYPICAL
+C-E2-1-paired-dtp | boost minus rest <dtp> (paired) | PREREG 5 |mean-exp|<=3SE | mean=0.000538808 exp=0 se=0.00162 z=+0.33 | CONSISTENT
+C-E2-1-paired-dtm | boost minus rest <dtm> (paired) | PREREG 5 |mean-exp|<=3SE | mean=-0.000920176 exp=0 se=0.00162 z=-0.57 | CONSISTENT
+C-E2-1-lnratio-rest | ln(rest ratio) | PREREG 5 |mean-exp|<=3SE | mean=-0.0012121 exp=0 se=0.00114 z=-1.07 | CONSISTENT
+C-E2-1-lnratio-boost | ln(boost ratio) | PREREG 5 |mean-exp|<=3SE | mean=-6.20061e-05 exp=0 se=0.00112 z=-0.06 | CONSISTENT
+C-E2-2-f2 | f_meas d=2 vs f0(d) | PREREG 5 |mean-exp|<=3SE | mean=0.25005 exp=0.25 se=0.00016 z=+0.31 | CONSISTENT
+C-E2-2-f3 | f_meas d=3 vs f0(d) | PREREG 5 |mean-exp|<=3SE | mean=0.114186 exp=0.114286 se=0.000155 z=-0.64 | CONSISTENT
+C-E2-2-f4 | f_meas d=4 vs f0(d) | PREREG 5 |mean-exp|<=3SE | mean=0.0500028 exp=0.05 se=9.88e-05 z=+0.03 | CONSISTENT
+C-E2-2-L20 | E[L_max] N=200 vs 2sqrtN+M1 N^(1/6) | PREREG 5 |mean-exp|<=3SE | mean=24.505 exp=24.0013 se=0.096 z=+5.25 | INCONSISTENT
+C-E2-2-L40 | E[L_max] N=800 vs 2sqrtN+M1 N^(1/6) | PREREG 5 |mean-exp|<=3SE | mean=51.495 exp=51.1723 se=0.124 z=+2.61 | CONSISTENT
+C-E2-2-L60 | E[L_max] N=1800 vs 2sqrtN+M1 N^(1/6) | PREREG 5 |mean-exp|<=3SE | mean=79.1925 exp=78.6757 se=0.15 z=+3.45 | INCONSISTENT
+C-E2-2-L120 | E[L_max] N=7200 vs 2sqrtN+M1 N^(1/6) | PREREG 5 |mean-exp|<=3SE | mean=162.143 exp=161.923 se=0.187 z=+1.17 | CONSISTENT
+C-E2-3-cont-quad | E2-3 quad mean vs continuum Box phi | PREREG 5 |mean-exp|<=3SE | mean=-2.00792 exp=-2 se=0.00611 z=-1.30 | CONSISTENT
+C-E2-3-quad-quad | E2-3 quad mean vs exact finite-setup expectation | PREREG 5 |mean-exp|<=3SE | mean=-2.00792 exp=-1.99653 se=0.00611 z=-1.86 | CONSISTENT
+C-E2-3-cont-light | E2-3 light mean vs continuum Box phi | PREREG 5 |mean-exp|<=3SE | mean=0.00277953 exp=0 se=0.000342 z=+8.13 | INCONSISTENT
+C-E2-3-quad-light | E2-3 light mean vs exact finite-setup expectation | PREREG 5 |mean-exp|<=3SE | mean=0.00277953 exp=0.00323969 se=0.000342 z=-1.35 | CONSISTENT
+C-E2-3-cont-mass_rest | E2-3 mass_rest mean vs continuum Box phi | PREREG 5 |mean-exp|<=3SE | mean=0.0154303 exp=0.0144 se=0.000274 z=+3.76 | INCONSISTENT
+C-E2-3-quad-mass_rest | E2-3 mass_rest mean vs exact finite-setup expectation | PREREG 5 |mean-exp|<=3SE | mean=0.0154303 exp=0.0160743 se=0.000274 z=-2.35 | CONSISTENT
+C-E2-3-cont-mass_boost | E2-3 mass_boost mean vs continuum Box phi | PREREG 5 |mean-exp|<=3SE | mean=0.0169451 exp=0.0144 se=0.000344 z=+7.41 | INCONSISTENT
+C-E2-3-quad-mass_boost | E2-3 mass_boost mean vs exact finite-setup expectation | PREREG 5 |mean-exp|<=3SE | mean=0.0169451 exp=0.0168915 se=0.000344 z=+0.16 | CONSISTENT
+C-E2-3-boost-minus-rest-0 | massive wave boost minus rest (paired) vs 0 | PREREG 5 |mean-exp|<=3SE | mean=0.00151481 exp=0 se=0.000463 z=+3.27 | INCONSISTENT
+C-E2-3-boost-minus-rest-quad | massive wave boost minus rest (paired) vs quadrature difference | PREREG 5 |mean-exp|<=3SE | mean=0.00151481 exp=0.000817275 se=0.000463 z=+1.51 | CONSISTENT
+S1 | 'recovers exact Lorentz-invariant d'Alembertian' | PREREG 5 S1 | E2-3 items | UNSUPPORTED
+S2 | 'naturally protects c_g = c_gamma' | PREREG 5 S2 (code inspection) | multi-field propagation in code: False | UNSUPPORTED
+S3 | 'no preferred frame' (ensemble property of supplied sprinkling) | PREREG 5 S3 | E2-1 items | SUPPORTED
+S4 | everpresent-Lambda row; entanglement material | out of scope | - | NOT-ASSESSED

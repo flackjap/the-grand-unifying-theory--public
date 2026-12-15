@@ -2,7 +2,7 @@
 
 Maintained by the research lab. Decisions are resolved only by the owner through the lab's authorization mechanism (`labctl decide`, or a policy change approved with `labctl approve-policy`). A pending decision blocks only the work listed under it.
 
-## Open (6)
+## Open (7)
 
 ### OD-005: For publication wording, may the B4k INDEX-ZERO-PROVEN verdicts that depend on the prospectively fixed minK tolerance (half a printed unit plus 1e-8) be reported as proven, provided the step-1 rule (1e-8) result is shown beside them?
 
@@ -63,6 +63,16 @@ Maintained by the research lab. Decisions are resolved only by the owner through
 - **Can continue meanwhile:** The B4k steps 4/5 independent verification itself (its scientific findings stand regardless); Claude-authored technical-report sections 1, 2, 5, 6, 9, 11 and the §7.3 correction; Cross-provider reads of register r6 and technical-report Sections 3 (B4k), 8 and 10; Literature-only closures
 - **Needs a policy change:** no
 - Opened 2026-12-14
+
+### OD-011: The negative-control suite of the popular-article checker has a stale control. C33 tested whether the checker rejects an ESTABLISHED citation to a reference key below the content-checked level. Since C2 r1 (2026-12-12), every key in REFERENCES.md is content-checked, so the corrupted copy is now a valid citation and C33 no longer discriminates (51 of 52 controls are rejected). Since D3 r2, the checker-control success criterion is recorded as unmet. May the lab repair C33?
+
+- **Significance:** No control currently exercises the checker's rule that ESTABLISHED claims must cite a content-checked reference. That rule guards against citing unverified literature in the article intended for release. Until C33 is repaired or retired, every later D3 task also fails its 'all controls rejected' criterion, for a reason unrelated to its own edit.
+- **Options:** A: Authorize a dated, reviewed repair of C33. Its corruption uses a synthetic below-content-checked reference row added to the control's scratch copy of REFERENCES.md. Before/after runs show it is rejected with the repair and not rejected without it. The checker's rule itself is unchanged.; B: Retire C33 with a dated note, and accept that this rule goes untested by controls until a new control is authorized.; C: Leave C33 as is, and record the controls criterion as unmet in every D3 task until release.
+- **Recommended:** A (Option A restores a discriminating test of an existing rule without changing the rule, any threshold or any verdict. The corruption is the only change, and it is confined to a scratch copy of REFERENCES.md. The fresh-session reviewer of D3 r2 independently confirmed the cause and asked for this decision. Option B or C would leave the citation-level rule untested before the 12-28 review package.)
+- **Blocks:** Restoring 'all controls rejected' for the popular-article checker; Whether later D3 article tasks can meet their controls success criterion
+- **Can continue meanwhile:** B4k step-3c cross-provider verification (planned now); Technical-report Sections 1, 2, 5 and 9; D1 register mapping; All Track B finishing verifications
+- **Needs a policy change:** no
+- Opened 2026-12-15
 
 ## Resolved (4)
 

@@ -1,0 +1,6 @@
+# Exact finite-setup expectation of the E2-3 estimator by composite Gauss-Legendre quadrature
+# field, panels=24 (order 8), panels=48 (order 8), |diff|, continuum Box phi
+quad -1.9965337955 -1.9965337955 2.04e-14 -2.0000
+light 0.0032396926 0.0032396926 4.62e-16 +0.0000
+mass_rest 0.0160742701 0.0160742701 3.82e-17 +0.0144
+mass_boost 0.0168915450 0.0168915450 6.42e-16 +0.0144

@@ -1,0 +1,21 @@
+$ python3 -IB sim/lab/d1_register/check_register.py --brief '--r8-article-revert' 'If matter is a disturbance' 'The massive-mediator control shows the two lumps pushing each other apart at short range [reg: B6-23]. If matter is a disturbance'
+NEGATIVE CONTROL: article text 'If matter is a disturbance' reverted to 'The massive-mediator control shows the two lumps pushing each other apart at short range [reg: B6-23]. If matter is a disturbance' in memory (only R26 can catch it)
+entries=283 numeric_tokens=864 data_checks=410 bound_checks=16 quote_checks=352 declared_consts=4 assertions=37 reference_keys=4
+R14: 248 of 248 r4 rows unchanged in Claim, Kind, Scope and Source
+R15: 52 source items (negative=14, open=12, verdict=26), 52 crosswalk rows
+R16: 87 sentences in 22 texts, 28 with verdict words, all approved and none affirming a limit hold/fail
+R17: 265 of 265 r5 rows unchanged in Claim, Kind, Scope and Source
+R15: 38 source items (claim=11, limitation=4, open=7, prediction=7, result=3, verdict=6), 38 crosswalk rows
+R18: 8 verdict words checked; 246 sentences in 23 texts (5 r6 sections), 9 with proof/stability/bound words, all negated
+R19: 283 of 283 r6 rows unchanged in Claim, Kind, Scope and Source
+R20: 283 of 283 statuses equal the r6 baseline
+R21: 14 r7 notes checked (verdict words, source lines, citations, correction phrases)
+R22: 5 factor-one occurrences, all negated or withdrawn; 12 required and 4 forbidden TR phrases checked
+R23: 283 of 283 r7 rows unchanged in Claim, Kind, Scope and Source
+R24: 283 of 283 statuses equal the r7 baseline
+R25: 15 r8 notes checked (exact set, verdict words, source lines, citations, correction phrases)
+R26: 1 problems
+status rule: hash 2bf92c72b003ecd1 matches the value recorded before any r2 status change
+FAIL: R26: article sentence citing B6-23 lacks 'trial': The massive-mediator control shows the two lumps pushing each other apart at short range [reg: B6-23].
+RESULT: FAIL (1 problems)
+exit status: 1; expected failure text present: True

@@ -1,0 +1,27 @@
+=== TEST E2-1: Regular Lattice vs Poisson Causal Network Under Lorentz Boost (beta = 0.80, D = 3.0) ===
+  Structure                  Rest <dt_+>  Rest <dt_->  Rest ratio  |  Boost <dt_+>  Boost <dt_->  Boost ratio
+  Regular Cubic Lattice        2.0000       2.0000      1.0000     |      3.3333        1.6667       2.0000  <-- BROKEN!
+  Poisson Causal Network       1.1915       1.2048      0.9889     |      1.2544        1.2517       1.0022  <-- INVARIANT!
+
+MR,1,20261122,1.1914671568327946,1.2047999893374339,0.98893357186036202,1.2544145128249813,1.2516828582349682,1.0021823855556071,3712,3677
+=== TEST E2-2: Emergent Dimension & Proper Time Purely from Causal Order (ZERO Coordinates!) ===
+  True d = 2 (1+1D) | Ordering frac f_meas = 0.250574 (exact 0.250000) -> Emergent d_MM = 1.9969
+  True d = 3 (2+1D) | Ordering frac f_meas = 0.111828 (exact 0.114286) -> Emergent d_MM = 3.0269
+  True d = 4 (3+1D) | Ordering frac f_meas = 0.047889 (exact 0.050000) -> Emergent d_MM = 4.0512
+
+  Emergent Proper Time from Longest Causal Chain (1+1D diamond, rho = 1, ZERO coordinates):
+    True tau   N_events   Longest chain L_max   tau_emerg = L_max/sqrt(2)   tau_emerg / tau   (BDJ finite-N pred)
+      20.0       200              23.0                   16.26                 0.8132            (0.8486)
+      40.0       800              54.0                   38.18                 0.9546            (0.9046)
+      60.0      1800              80.0                   56.57                 0.9428            (0.9272)
+     120.0      7200             155.0                  109.60                 0.9133            (0.9541)
+
+MR,2,987654321,0.25057382953181273,1.996942568649219,0.11182809123649459,3.0268543773694905,0.047888595438175273,4.0512228011928606,23,54,80,155
+=== TEST E2-3: Emergent Lorentz-Invariant Wave Operator (Benincasa-Dowker Box_CS) ===
+  Quadratic field 0.5*(t^2 - x^2)              | Box_CS =  -1.8712 +/- 0.1222 | Exact =  -2.0000
+  Lightlike wave cos(0.20*(t - x))             | Box_CS =  +0.0110 +/- 0.0076 | Exact =  +0.0000
+  Massive wave cos(0.12*t) [rest]              | Box_CS =  +0.0155 +/- 0.0055 | Exact =  +0.0144
+  Same wave BOOSTED (beta=0.80, D=3.0)         | Box_CS =  +0.0228 +/- 0.0068 | Exact =  +0.0144
+  -> Discrete relational causal-set wave operator recovers exact Lorentz-invariant d'Alembertian!
+
+MR,3,314159265,-1.8711892397177456,0.12218449458733863,0.010954916095600634,0.0075840867407120857,0.01549162101124003,0.005476376900868757,0.022822573842320105,0.0067973181812704371

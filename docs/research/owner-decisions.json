@@ -269,5 +269,31 @@
     "needs_policy_change": false,
     "opened": "2026-12-14",
     "resolution": null
+  },
+  "OD-011": {
+    "question": "The negative-control suite of the popular-article checker has a stale control. C33 tested whether the checker rejects an ESTABLISHED citation to a reference key below the content-checked level. Since C2 r1 (2026-12-12), every key in REFERENCES.md is content-checked, so the corrupted copy is now a valid citation and C33 no longer discriminates (51 of 52 controls are rejected). Since D3 r2, the checker-control success criterion is recorded as unmet. May the lab repair C33?",
+    "significance": "No control currently exercises the checker's rule that ESTABLISHED claims must cite a content-checked reference. That rule guards against citing unverified literature in the article intended for release. Until C33 is repaired or retired, every later D3 task also fails its 'all controls rejected' criterion, for a reason unrelated to its own edit.",
+    "options": [
+      "A: Authorize a dated, reviewed repair of C33. Its corruption uses a synthetic below-content-checked reference row added to the control's scratch copy of REFERENCES.md. Before/after runs show it is rejected with the repair and not rejected without it. The checker's rule itself is unchanged.",
+      "B: Retire C33 with a dated note, and accept that this rule goes untested by controls until a new control is authorized.",
+      "C: Leave C33 as is, and record the controls criterion as unmet in every D3 task until release."
+    ],
+    "recommended": "A",
+    "reasoning": "Option A restores a discriminating test of an existing rule without changing the rule, any threshold or any verdict. The corruption is the only change, and it is confined to a scratch copy of REFERENCES.md. The fresh-session reviewer of D3 r2 independently confirmed the cause and asked for this decision. Option B or C would leave the citation-level rule untested before the 12-28 review package.",
+    "blocks": [
+      "Restoring 'all controls rejected' for the popular-article checker",
+      "Whether later D3 article tasks can meet their controls success criterion"
+    ],
+    "continues": [
+      "B4k step-3c cross-provider verification (planned now)",
+      "Technical-report Sections 1, 2, 5 and 9",
+      "D1 register mapping",
+      "All Track B finishing verifications"
+    ],
+    "id": "OD-011",
+    "status": "OPEN",
+    "needs_policy_change": false,
+    "opened": "2026-12-15",
+    "resolution": null
   }
 }

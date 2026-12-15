@@ -1,0 +1,437 @@
+{
+ "_doc": "D1 r8 specs for checks R23-R26 of check_register.py. R23: r7 row snapshot (r7_rows_sha256.json). R24: every status equals r7_status_baseline.json. R25: the r8 per-entry table holds exactly the 15 verified B6 cells; each note carries its exact verdict word, the word is on the cited VERIFICATION.md line, the note cites that line (and every additional supporting line, whose text is checked), and the required correction phrases are present. R26: required and forbidden draft wording in technical-report sections 4.1 and 7.6, rows U7-41 and U7-42, and every article sentence citing B6-02, B6-04, B6-05, B6-07, B6-19, B6-22 or B6-23; forbidden tokens anywhere in the technical report and article. Revision 1 (review F1-F3): R25 also requires the complete set of B6V citation tokens of each note to equal the cite plus 'also' cites (no added, widened or changed citation), rejects duplicate r8 notes and applies per-note forbidden phrases ('forbid'); R24 rejects duplicate register rows; R26 'article_each' rules apply to every article sentence citing the entry (require all, forbid case-insensitively, if_contains [trigger, required]), including entries the article does not cite today. Revision 2 (review F2, F3): R25 parses every B6V citation expression completely (comma, semicolon, 'and' and '&' continuations are expanded into line tokens; unparseable B6V mentions fail); R26 'suppression_rules' require the displayed-comparison and unlike-estimator qualification, and forbid generalisers, in every article sentence and TR line citing B6-23 that asserts suppression.",
+ "r8_heading": "### Per-entry notes, r8: B6 cross-provider verification verdicts",
+ "sources": [
+  "research/track-b/B6-derived-vs-assumed/xverify/VERIFICATION.md"
+ ],
+ "required": [
+  {
+   "entry": "B6-01",
+   "word": "CONFIRMED",
+   "file": "research/track-b/B6-derived-vs-assumed/xverify/VERIFICATION.md",
+   "line": 13,
+   "cite": "B6V:13"
+  },
+  {
+   "entry": "B6-02",
+   "word": "CONFIRMED-WITH-CORRECTION",
+   "file": "research/track-b/B6-derived-vs-assumed/xverify/VERIFICATION.md",
+   "line": 14,
+   "cite": "B6V:14",
+   "also": [
+    {
+     "line": 40,
+     "source_text": "Identifying $G_h=G_\\sigma$ gives $K_h=K_\\sigma/4$",
+     "cite": "B6V:40"
+    }
+   ],
+   "phrases": [
+    "equal G values by convention",
+    "$K_h=K_\\sigma/4$",
+    "**Correction.**"
+   ]
+  },
+  {
+   "entry": "B6-03",
+   "word": "CONFIRMED",
+   "file": "research/track-b/B6-derived-vs-assumed/xverify/VERIFICATION.md",
+   "line": 15,
+   "cite": "B6V:15"
+  },
+  {
+   "entry": "B6-04",
+   "word": "CONFIRMED-WITH-CORRECTION",
+   "file": "research/track-b/B6-derived-vs-assumed/xverify/VERIFICATION.md",
+   "line": 16,
+   "cite": "B6V:16",
+   "also": [
+    {
+     "line": 44,
+     "source_text": "40.9402 mas/year",
+     "cite": "B6V:44"
+    }
+   ],
+   "phrases": [
+    "**quoted figure only**",
+    "**40.94**",
+    "not reproduced"
+   ]
+  },
+  {
+   "entry": "B6-05",
+   "word": "ERROR-FOUND",
+   "file": "research/track-b/B6-derived-vs-assumed/xverify/VERIFICATION.md",
+   "line": 17,
+   "cite": "B6V:17",
+   "also": [
+    {
+     "line": 69,
+     "source_text": "This is an explicit separation-dependent estimator",
+     "cite": "B6V:69"
+    },
+    {
+     "line": 71,
+     "source_text": "**22.80%**",
+     "cite": "B6V:71"
+    }
+   ],
+   "phrases": [
+    "2.71% to 19.74%",
+    "**TEST 3A only**",
+    "**TEST 3B also reports forces outside it**",
+    "**explicit charge estimator**",
+    "sim/e7_two_body.cpp:736–740",
+    "**TEST 3A like-charge interaction-energy estimate**",
+    "computed separately"
+   ],
+   "forbid": [
+    "static force estimate"
+   ]
+  },
+  {
+   "entry": "B6-06",
+   "word": "CONFIRMED",
+   "file": "research/track-b/B6-derived-vs-assumed/xverify/VERIFICATION.md",
+   "line": 18,
+   "cite": "B6V:18",
+   "also": [
+    {
+     "line": 56,
+     "source_text": "Take AB:51–55",
+     "cite": "B6V:56–65"
+    }
+   ]
+  },
+  {
+   "entry": "B6-07",
+   "word": "ERROR-FOUND",
+   "file": "research/track-b/B6-derived-vs-assumed/xverify/VERIFICATION.md",
+   "line": 19,
+   "cite": "B6V:19",
+   "also": [
+    {
+     "line": 77,
+     "source_text": "with $s^2=1-a$",
+     "cite": "B6V:77"
+    },
+    {
+     "line": 80,
+     "source_text": "r_{\\rm print}-r_{\\rm true}=\\frac{k a^2}",
+     "cite": "B6V:77–82"
+    }
+   ],
+   "phrases": [
+    "**ratio error starts at second order, relative error in its departure from unity at first order**",
+    "**Correction (DERIVATION; premises:",
+    "found no disagreement",
+    "b6_07_order_check.py",
+    "1.138e-4 to 6.015e-4",
+    "historical formula provenance is kept"
+   ]
+  },
+  {
+   "entry": "B6-08",
+   "word": "CONFIRMED",
+   "file": "research/track-b/B6-derived-vs-assumed/xverify/VERIFICATION.md",
+   "line": 20,
+   "cite": "B6V:20"
+  },
+  {
+   "entry": "B6-13",
+   "word": "CONFIRMED",
+   "file": "research/track-b/B6-derived-vs-assumed/xverify/VERIFICATION.md",
+   "line": 21,
+   "cite": "B6V:21",
+   "phrases": [
+    "Existence clause only"
+   ]
+  },
+  {
+   "entry": "B6-18",
+   "word": "CONFIRMED",
+   "file": "research/track-b/B6-derived-vs-assumed/xverify/VERIFICATION.md",
+   "line": 22,
+   "cite": "B6V:22",
+   "phrases": [
+    "`RETRACTED`"
+   ]
+  },
+  {
+   "entry": "B6-19",
+   "word": "MISSING-PREMISE",
+   "file": "research/track-b/B6-derived-vs-assumed/xverify/VERIFICATION.md",
+   "line": 23,
+   "cite": "B6V:23",
+   "also": [
+    {
+     "line": 67,
+     "source_text": "Under the additional static spherical vacuum condition",
+     "cite": "B6V:67"
+    }
+   ],
+   "phrases": [
+    "**static source-free spherical exterior at the integration endpoint**",
+    "superseded"
+   ],
+   "forbid": []
+  },
+  {
+   "entry": "B6-20",
+   "word": "CONFIRMED",
+   "file": "research/track-b/B6-derived-vs-assumed/xverify/VERIFICATION.md",
+   "line": 24,
+   "cite": "B6V:24"
+  },
+  {
+   "entry": "B6-21",
+   "word": "CONFIRMED",
+   "file": "research/track-b/B6-derived-vs-assumed/xverify/VERIFICATION.md",
+   "line": 25,
+   "cite": "B6V:25",
+   "also": [
+    {
+     "line": 90,
+     "source_text": "arXiv:gr-qc/0411023v3",
+     "cite": "B6V:90"
+    }
+   ]
+  },
+  {
+   "entry": "B6-22",
+   "word": "MISSING-PREMISE",
+   "file": "research/track-b/B6-derived-vs-assumed/xverify/VERIFICATION.md",
+   "line": 26,
+   "cite": "B6V:26",
+   "also": [
+    {
+     "line": 84,
+     "source_text": "Lorentz covariance alone supplies no bound on B",
+     "cite": "B6V:84"
+    }
+   ],
+   "phrases": [
+    "**static monopole and a subleading disformal term**",
+    "bounded $B$ at the vacuum"
+   ]
+  },
+  {
+   "entry": "B6-23",
+   "word": "MISSING-PREMISE",
+   "file": "research/track-b/B6-derived-vs-assumed/xverify/VERIFICATION.md",
+   "line": 27,
+   "cite": "B6V:27",
+   "also": [
+    {
+     "line": 73,
+     "source_text": "Energy sign alone does not determine",
+     "cite": "B6V:73"
+    }
+   ],
+   "phrases": [
+    "**positive trial energy difference**",
+    "**restricted to the displayed comparison across unlike estimators**",
+    "slope or stress test",
+    "withdrawn"
+   ],
+   "forbid": [
+    "repulsive"
+   ]
+  }
+ ],
+ "tr_sections": [
+  [
+   "### 4.1 Derived versus imposed",
+   [
+    "equal G values by convention",
+    "39.2 mas/yr is a quoted figure only",
+    "40.94 mas/yr",
+    "explicit charge estimator",
+    "is the range of TEST 3A only",
+    "TEST 3B also reports forces outside it",
+    "static source-free spherical exterior at the integration endpoint",
+    "static monopole and the disformal term is subleading",
+    "ratio error starts at second order",
+    "relative error in the departure from unity is first order",
+    "positive trial energy differences",
+    "TEST 3A like-charge interaction-energy estimate",
+    "not applied to the anti-charge energy, to TEST 3B or to the stress-tensor force",
+    "- **[DERIVATION]** Premises (D1 r8 note of B6-07)",
+    "- **[NUMERICAL_OBSERVATION]** Check of that closed form at the single value $\\alpha_b=0.01$ only",
+    "- **[DERIVATION]** Energy sign alone does not determine $-dE/dR$",
+    "- **[NUMERICAL_OBSERVATION]** Calculated, as transcribed from the B6 verification (B6V:44"
+   ],
+   [
+    "defined to equal the value of the scalar-sector coupling",
+    "are exact for the model's exterior",
+    "but not an assumption",
+    "static force estimate",
+    "$G_{\\rm eff}^{(h)}$ it is cancelled"
+   ]
+  ],
+  [
+   "### 7.6 (e) B6: interactions and sectors imposed rather than derived",
+   [
+    "ratio error starts at second order",
+    "relative error in the departure from unity is first order",
+    "displayed comparison across unlike estimators",
+    "no robust Yukawa suppression is established",
+    "positive trial energy differences",
+    "- **[DERIVATION]** Solved directly later (C1A-09) and compared analytically",
+    "- **[DERIVATION]** Energy sign alone does not determine $-dE/dR$"
+   ],
+   [
+    "the qualitative Yukawa suppression is robust"
+   ]
+  ]
+ ],
+ "tr_rows": [
+  [
+   "U7-41",
+   [
+    "D1 r8 (B6-07, ERROR-FOUND)",
+    "ratio error starts at second order",
+    "relative error in the departure from unity is first order"
+   ],
+   []
+  ],
+  [
+   "U7-42",
+   [
+    "D1 r8 (B6-23, MISSING-PREMISE)",
+    "displayed comparison across unlike estimators",
+    "positive trial energy differences"
+   ],
+   [
+    "adds that \"the qualitative Yukawa suppression is robust\""
+   ]
+  ]
+ ],
+ "article_cites": {
+  "B6-02": [
+   [
+    "same G value as the scalar sector"
+   ],
+   [
+    "set by hand to equal the scalar value"
+   ]
+  ],
+  "B6-04": [
+   [],
+   []
+  ],
+  "B6-05": [
+   [
+    "explicit charge correction to the interaction energy"
+   ],
+   []
+  ],
+  "B6-07": [
+   [],
+   []
+  ],
+  "B6-19": [
+   [],
+   []
+  ],
+  "B6-22": [
+   [],
+   []
+  ],
+  "B6-23": [
+   [],
+   []
+  ]
+ },
+ "forbidden_tokens": {
+  "files": [
+   "publication/2026-12/TECHNICAL_REPORT.md",
+   "publication/2026-12/POPULAR_SCIENCE_ARTICLE.md"
+  ],
+  "tokens": [
+   "(?i)\\brepulsive\\b",
+   "(?i)wrong at first order",
+   "(?i)suppression is robust",
+   "(?i)static force estimate"
+  ]
+ },
+ "article_each": {
+  "B6-02": {
+   "forbid": [
+    "set by hand to equal the scalar value"
+   ]
+  },
+  "B6-04": {
+   "if_contains": [
+    [
+     "39.2",
+     "quoted figure"
+    ]
+   ]
+  },
+  "B6-05": {
+   "require": [
+    "charge correction to the interaction energy"
+   ],
+   "forbid": [
+    "static force estimate",
+    "correction to the force"
+   ]
+  },
+  "B6-07": {
+   "require": [
+    "second order",
+    "departure from unity"
+   ],
+   "forbid": [
+    "wrong at first order"
+   ]
+  },
+  "B6-19": {
+   "require": [
+    "static source-free spherical exterior"
+   ],
+   "forbid": [
+    "no assumption",
+    "not an assumption",
+    "exact for the model"
+   ]
+  },
+  "B6-22": {
+   "require": [
+    "static monopole",
+    "subleading disformal"
+   ],
+   "forbid": [
+    "no scalar model",
+    "rules out every scalar",
+    "rules out all scalar"
+   ]
+  },
+  "B6-23": {
+   "require": [
+    "trial"
+   ],
+   "forbid": [
+    "repulsive",
+    "repel",
+    "suppression is robust",
+    "robust Yukawa"
+   ]
+  }
+ },
+ "suppression_rules": {
+  "B6-23": {
+   "_doc": "Revision 2 (review F3). Applied to every article sentence citing B6-23 and to every technical-report line carrying a [reg: ...B6-23...] tag. If the trigger (a suppression verb) matches, every phrase in 'require' must be present and the generaliser regex must not match after the exact 'exempt' phrases (the two existing negated/withdrawn mentions) are removed. Source: VERIFICATION.md:27 \"Restrict suppression to the displayed comparison across unlike estimators.\"",
+   "trigger": "(?i)\\b(suppress|screen|damp|weaken|attenuat)\\w*",
+   "require": [
+    "displayed comparison",
+    "unlike estimators"
+   ],
+   "generaliser": "(?i)\\b(robust\\w*|all separations|every separation|any separation|in general|generally|always)\\b",
+   "exempt": [
+    "no robust Yukawa suppression",
+    "asserting robust suppression is withdrawn"
+   ]
+  }
+ }
+}

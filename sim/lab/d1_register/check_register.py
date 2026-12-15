@@ -119,7 +119,8 @@ STATUSES = {'UNREVIEWED', 'REVIEWED-SAME-PROVIDER', 'REVIEWED-CROSS-PROVIDER',
 # coverage-table row label -> register ID prefix
 FAMILIES = {'B1': 'B1-', 'B2': 'B2-', 'C1a': 'C1A-', 'B6': 'B6-', 'B6c': 'B6C-', 'J1R': 'J1R-',
             'B4s': 'B4S-', 'B4k': 'B4K-', 'B6d': 'B6D-',   # r3: B4K-, B6D- families
-            'C1n': 'C1N-'}   # r4: C1 novelty-matrix family
+            'C1n': 'C1N-',   # r4: C1 novelty-matrix family
+            'E2s': 'E2S-'}   # r9: E2 Section 6 audit family (D2 r14)
 HERE = os.path.dirname(os.path.abspath(__file__))
 VALUE_MAP = os.path.join(HERE, 'value_map.json')
 VALUE_MAP_R2 = os.path.join(HERE, 'value_map_r2.json')        # r2: B4S entries
@@ -138,6 +139,13 @@ VALUE_MAP_R7 = os.path.join(HERE, 'value_map_r7.json')        # r7: R21/R22 spec
 MAPPING_R7 = os.path.join(HERE, 'review_mapping_r7.json')     # r7: other records only (additive)
 R6_ROWS = os.path.join(HERE, 'r6_rows_sha256.json')           # r7: R19 snapshot of r6 rows
 R6_STATUS = os.path.join(HERE, 'r6_status_baseline.json')     # r7: R20 status baseline (no promotion)
+VALUE_MAP_R8 = os.path.join(HERE, 'value_map_r8.json')        # r8: R25/R26 specs (B6 verification verdict words)
+MAPPING_R8 = os.path.join(HERE, 'review_mapping_r8.json')     # r8: other records only (additive)
+R7_ROWS = os.path.join(HERE, 'r7_rows_sha256.json')           # r8: R23 snapshot of r7 rows
+R7_STATUS = os.path.join(HERE, 'r7_status_baseline.json')     # r8: R24 status baseline (no promotion)
+VALUE_MAP_R9 = os.path.join(HERE, 'value_map_r9.json')        # r9: C1N-05..08, E2S-01..10 specs; declared new rows
+R8_STATUS = os.path.join(HERE, 'r8_status_baseline.json')     # r9: R27 status baseline of the unedited r8 register
+TECH_REPORT = 'publication/2026-12/TECHNICAL_REPORT.md'           # r9: R28 Section 6 tag check
 BASELINE = os.path.join(HERE, 'r1_status_baseline.json')       # r2: r1 statuses
 RANK = {'UNREVIEWED': 0, 'REVIEWED-SAME-PROVIDER': 1, 'REVIEWED-CROSS-PROVIDER': 2}
 
@@ -190,18 +198,18 @@ def parse_meta(text):
     return meta
 
 
-ID_RE = re.compile(r'\b((?:B1|B2|C1A|C1N|B6C|B6D|B6|J1R|B4S|B4K)-)(\d+)\b')
+ID_RE = re.compile(r'\b((?:B1|B2|C1A|C1N|B6C|B6D|B6|J1R|B4S|B4K|E2S)-)(\d+)\b')
 
 
 def expand_ids(cell):
     """Entry IDs named in a coverage-table cell; 'X-a … X-b' denotes a range."""
     cell = re.sub(r'`[^`]*`', ' ', cell)
     out = []
-    for m in re.finditer(r'\b((?:B1|B2|C1A|C1N|B6C|B6D|B6|J1R|B4S|B4K)-)(\d+)\s*(?:…|\.\.\.)\s*\1(\d+)\b', cell):
+    for m in re.finditer(r'\b((?:B1|B2|C1A|C1N|B6C|B6D|B6|J1R|B4S|B4K|E2S)-)(\d+)\s*(?:…|\.\.\.)\s*\1(\d+)\b', cell):
         lo, hi = int(m.group(2)), int(m.group(3))
         width = len(m.group(2))
         out += ['%s%0*d' % (m.group(1), width, k) for k in range(lo, hi + 1)]
-    cell = re.sub(r'\b((?:B1|B2|C1A|C1N|B6C|B6D|B6|J1R|B4S|B4K)-)(\d+)\s*(?:…|\.\.\.)\s*\1(\d+)\b', ' ', cell)
+    cell = re.sub(r'\b((?:B1|B2|C1A|C1N|B6C|B6D|B6|J1R|B4S|B4K|E2S)-)(\d+)\s*(?:…|\.\.\.)\s*\1(\d+)\b', ' ', cell)
     out += [m.group(1) + m.group(2) for m in ID_RE.finditer(cell)]
     return out
 
@@ -1476,6 +1484,51 @@ def r7_rows(text, heading):
     return rows
 
 
+def r8_rows_strict(text, heading):
+    """R25 (r8, revision 1): like r7_rows, but also returns the IDs that occur more than once in the table, so a
+    duplicate row cannot silently overwrite an earlier one. r7_rows itself is unchanged."""
+    i = text.find(heading)
+    if i < 0:
+        return None, []
+    rows, dups = {}, []
+    for line in text[i + len(heading):].split('\n')[1:]:
+        if line.startswith('#'):
+            break
+        if line.startswith('| '):
+            cells = [c.strip() for c in split_row(line)]
+            if len(cells) == 3 and re.match(r'^[A-Z0-9]+-\d+$', cells[0]):
+                if cells[0] in rows:
+                    dups.append(cells[0])
+                rows[cells[0]] = (cells[1], cells[2])
+    return rows, dups
+
+
+B6V_TOKEN = re.compile(r'B6V:\s*\d+(?:\s*[–\-]\s*\d+)?')
+# revision 2 (review F2): a complete citation expression is 'B6V:' plus one item (line or range) and any number of
+# continuations ', item', '; item', ' and item' or ' & item'. Every listed item is expanded into its own token, so an
+# appended line number ('B6V:13, 999') is a cited line and fails the exact-set test. A 'B6V:' mention that does not
+# start a well-formed expression, or an expression glued to further characters ('B6V:13a', 'B6V:13.5', 'B6V:13-'),
+# is reported as unparseable.
+B6V_ITEM = r'\d+(?:\s*[–\-]\s*\d+)?'
+B6V_SEP = r'\s*(?:,|;|&|\band\b)\s*'
+B6V_EXPR = re.compile(r'B6V:\s*(' + B6V_ITEM + r'(?:' + B6V_SEP + B6V_ITEM + r')*)')
+
+
+def b6v_citations(note):
+    """R25 (r8, revision 2): all B6V line tokens of a note, and the unparseable B6V citation fragments."""
+    toks, bad, starts = set(), [], set()
+    for m in B6V_EXPR.finditer(note):
+        starts.add(m.start())
+        if re.match(r'[0-9A-Za-z–\-]|\.\d', note[m.end():m.end() + 2]):
+            bad.append(note[m.start():m.end() + 6])
+        for it in re.split(B6V_SEP, m.group(1)):
+            toks.add('B6V:' + re.sub(r'\s+', '', it).replace('-', '–'))
+    for m in re.finditer(r'B6V\s*[:0-9]', note):
+        if m.start() not in starts:
+            bad.append(note[m.start():m.start() + 20])
+    return toks, bad
+
+
 def tr_section(text, head):
     i = text.find('\n' + head)
     if i < 0:
@@ -1573,6 +1626,245 @@ def check_r7(text, spec, status_base, log):
     return failures
 
 
+def check_r8(text, spec, status_base, log, r9_new=()):
+    """R24-R26 (r8). R24: every register status equals the r7 baseline. R25: the r8 per-entry table holds exactly
+    the verified B6 cells; every note carries its exact verdict word, the word is on the cited line of the B6
+    verification report, the note cites that line and every additional supporting line (whose text is checked),
+    and the required correction phrases are present. R26: required/forbidden wording in TR sections and U7 rows,
+    in every article sentence citing a listed entry, and forbidden tokens anywhere in the technical report and
+    article."""
+    failures = []
+    cur = {}
+    for line in text.split('\n'):
+        if line.startswith('| '):
+            cells = split_row(line)
+            eid = cells[0].strip().strip('*') if len(cells) == 7 else ''
+            if re.match(r'^[A-Z0-9]+(-[A-Za-z0-9]+)+$', eid):
+                if eid in cur:
+                    failures.append('R24: register row %s occurs more than once' % eid)
+                cur[eid] = cells[5].strip()
+    for eid, st in sorted(status_base.items()):
+        if cur.get(eid) != st:
+            failures.append('R24: %s status %r differs from the r7 baseline %r' % (eid, cur.get(eid), st))
+    for eid in sorted(set(cur) - set(status_base) - set(r9_new)):   # r9: only the declared r9 rows are exempt
+        failures.append('R24: %s is not in the r7 baseline (r8 adds no entry; not a declared r9 row)' % eid)
+    log('R24: %d of %d statuses equal the r7 baseline' % (len(status_base) - len(failures), len(status_base)))
+    n0 = len(failures)
+    rows, dups = r8_rows_strict(text, spec['r8_heading'])
+    if rows is None:
+        failures.append('R25: r8 per-entry table not found')
+        rows = {}
+    for eid in dups:
+        failures.append('R25: r8 table has more than one note for %s' % eid)
+    head = text[text.find(spec['r8_heading']):] if spec['r8_heading'] in text else ''
+    for src in spec['sources']:
+        if src not in head[:2000]:
+            failures.append('R25: r8 notes do not cite %s' % src)
+    want = set(n['entry'] for n in spec['required'])
+    for extra in sorted(set(rows) - want):
+        failures.append('R25: r8 table has a note for %s, which the verification does not check' % extra)
+    for need in spec['required']:
+        eid = need['entry']
+        if eid not in rows:
+            failures.append('R25: r8 note of %s missing' % eid)
+            continue
+        verdict, note = rows[eid]
+        if verdict != need['word']:
+            failures.append('R25: %s verdict %r is not exactly %r' % (eid, verdict, need['word']))
+        src = rd(need['file']).split('\n')[need['line'] - 1]
+        if not src.startswith('| %s | %s |' % (eid, need['word'])):
+            failures.append('R25: %r not on %s:%d' % ('| %s | %s |' % (eid, need['word']), need['file'], need['line']))
+        if not re.search(re.escape(need['cite']) + r'(?![0-9])', note):
+            failures.append('R25: %s note does not cite %s' % (eid, need['cite']))
+        for extra in need.get('also', []):
+            xsrc = rd(extra.get('file', need['file'])).split('\n')[extra['line'] - 1]
+            if extra['source_text'] not in xsrc:
+                failures.append('R25: %r not on %s:%d' % (extra['source_text'], extra.get('file', need['file']),
+                                                         extra['line']))
+            if not re.search(re.escape(extra['cite']) + r'(?![0-9])', note):
+                failures.append('R25: %s note does not cite %s' % (eid, extra['cite']))
+        # revision 1: the complete set of B6V citation tokens must equal the expected set (verdict line plus
+        # every supporting line), so a changed, widened or added citation fails even if the expected one remains
+        want_cites = set([need['cite']] + [x['cite'] for x in need.get('also', [])])
+        got_cites, bad_cites = b6v_citations(note)
+        for c in bad_cites:
+            failures.append('R25: %s note has an unparseable B6V citation %r' % (eid, c))
+        for c in sorted(got_cites - want_cites):
+            failures.append('R25: %s note cites %s, which its spec does not list' % (eid, c))
+        for c in sorted(want_cites - got_cites):
+            failures.append('R25: %s note lacks the exact citation token %s' % (eid, c))
+        for ph in need.get('phrases', []):
+            if ph not in note:
+                failures.append('R25: %s note lacks %r' % (eid, ph))
+        for ph in need.get('forbid', []):
+            if ph in note:
+                failures.append('R25: %s note still says %r' % (eid, ph))
+    log('R25: %d r8 notes checked (exact set, verdict words, source lines, citations, correction phrases)'
+        % len(spec['required']) if len(failures) == n0 else 'R25: %d problems' % (len(failures) - n0))
+    n0 = len(failures)
+    trp = 'publication/2026-12/TECHNICAL_REPORT.md'
+    arp = 'publication/2026-12/POPULAR_SCIENCE_ARTICLE.md'
+    tr = rd(trp)
+    for head_, req, forb in spec['tr_sections']:
+        sec = tr_section(tr, head_)
+        if sec is None:
+            failures.append('R26: technical report section %r not found' % head_)
+            continue
+        for ph in req:
+            if ph not in sec:
+                failures.append('R26: technical report %s lacks %r' % (head_, ph))
+        for ph in forb:
+            if ph in sec:
+                failures.append('R26: technical report %s still says %r' % (head_, ph))
+    for rid, req, forb in spec['tr_rows']:
+        rl = [l for l in tr.split('\n') if l.startswith('| %s |' % rid)]
+        if len(rl) != 1:
+            failures.append('R26: technical report row %s found %d times' % (rid, len(rl)))
+            continue
+        for ph in req:
+            if ph not in rl[0]:
+                failures.append('R26: technical report row %s lacks %r' % (rid, ph))
+        for ph in forb:
+            if ph in rl[0]:
+                failures.append('R26: technical report row %s still says %r' % (rid, ph))
+    art = rd(arp)
+    n_art = 0
+    seen = set()
+    for para in art.split('\n'):
+        for s in SENT_SPLIT.split(para):
+            for eid, (req, forb) in sorted(spec['article_cites'].items()):
+                if not re.search(re.escape(eid) + r'(?![0-9])', s):
+                    continue
+                n_art += 1
+                for ph in req:
+                    if ph in s:
+                        seen.add((eid, ph))
+                for ph in forb:
+                    if ph in s:
+                        failures.append('R26: article sentence citing %s still says %r' % (eid, ph))
+                # revision 1: rules that every sentence citing the entry must meet, also for entries the article
+                # does not cite today, so a newly introduced citation needs the corrected qualification
+                each = spec.get('article_each', {}).get(eid, {})
+                for ph in each.get('require', []):
+                    if ph not in s:
+                        failures.append('R26: article sentence citing %s lacks %r: %s' % (eid, ph, s[:120]))
+                for ph in each.get('forbid', []):
+                    if ph.lower() in s.lower():
+                        failures.append('R26: article sentence citing %s says %r: %s' % (eid, ph, s[:120]))
+                for trig, ph in each.get('if_contains', []):
+                    if trig in s and ph not in s:
+                        failures.append('R26: article sentence citing %s says %r without %r' % (eid, trig, ph))
+    # revision 2 (review F3): a sentence (article) or tagged line (technical report) citing the entry that asserts
+    # suppression must carry the displayed-comparison qualification and must not generalise it
+    n_sup = 0
+    for eid, sr in sorted(spec.get('suppression_rules', {}).items()):
+        units = [('article sentence', s) for para in art.split('\n') for s in SENT_SPLIT.split(para)
+                 if re.search(re.escape(eid) + r'(?![0-9])', s)]
+        units += [('technical report line %d' % (i + 1), l) for i, l in enumerate(tr.split('\n'))
+                  if re.search(r'\[reg(?:-unrev)?:[^\]]*' + re.escape(eid) + r'(?![0-9])', l)]
+        for where, u in units:
+            if not re.search(sr['trigger'], u):
+                continue
+            n_sup += 1
+            for ph in sr['require']:
+                if ph not in u:
+                    failures.append('R26: %s citing %s asserts suppression without %r: %s' % (where, eid, ph, u[:120]))
+            rest = u
+            for ex in sr.get('exempt', []):
+                rest = rest.replace(ex, '')
+            for m in re.finditer(sr['generaliser'], rest):
+                failures.append('R26: %s citing %s generalises the suppression with %r: %s'
+                                % (where, eid, m.group(0), u[:120]))
+    log('R26 (rev2): %d sentences or lines citing an entry with a suppression rule assert suppression' % n_sup)
+    for eid in sorted(spec.get('article_each', {})):
+        if eid not in spec['article_cites']:
+            failures.append('R26: article_each lists %s, which article_cites does not' % eid)
+    for eid, (req, forb) in sorted(spec['article_cites'].items()):
+        for ph in req:
+            # the corrected wording must stand in a sentence that cites the entry
+            if (eid, ph) not in seen:
+                failures.append('R26: no article sentence citing %s says %r' % (eid, ph))
+    n_tok = 0
+    for path in spec['forbidden_tokens']['files']:
+        body = tr if path == trp else (art if path == arp else rd(path))
+        for pat in spec['forbidden_tokens']['tokens']:
+            for m in re.finditer(pat, body):
+                n_tok += 1
+                ln = body.count('\n', 0, m.start()) + 1
+                failures.append('R26: %s:%d contains the withdrawn token %r' % (path, ln, m.group(0)))
+    log('R26: %d TR sections, %d TR rows, %d article sentences citing listed entries, %d forbidden-token hits'
+        % (len(spec['tr_sections']), len(spec['tr_rows']), n_art, n_tok) if len(failures) == n0
+        else 'R26: %d problems' % (len(failures) - n0))
+    return failures
+
+
+def check_r9(text, spec, log):
+    """R27-R28 (r9). R27: every row of the unedited r8 register keeps its status (r8_status_baseline.json); the
+    rows added in r9 are exactly the declared ones and each has the declared status; each declared row's
+    Reviews cell names its provenance note. R28: Section 6 of the technical report lies between its markers;
+    every [reg: ID; KIND; STATUS] tag there quotes the register exactly; every declared r9 row is cited there;
+    the N3 scope sentence is present."""
+    failures = []
+    with open(R8_STATUS, encoding='utf-8') as fh:
+        base = json.load(fh)['status']
+    file_sha(os.path.relpath(R8_STATUS, ROOT))   # r9 rev1 (review F-04): log the repo-relative path only
+    cur, kind = {}, {}
+    for line in text.split('\n'):
+        if line.startswith('| '):
+            cells = split_row(line)
+            eid = cells[0].strip().strip('*') if len(cells) == 7 else ''
+            if re.match(r'^[A-Z0-9]+(-[A-Za-z0-9]+)+$', eid):
+                cur[eid] = (cells[5].strip(), cells[6].strip())
+                kind[eid] = cells[2].strip()
+    n_ok = 0
+    for eid, st in sorted(base.items()):
+        if eid not in cur or cur[eid][0] != st:
+            failures.append('R27: %s status %r differs from the r8 baseline %r' % (eid, cur.get(eid, (None,))[0], st))
+        else:
+            n_ok += 1
+    new = set(cur) - set(base)
+    want = set(spec['r9_new_ids'])
+    for eid in sorted(new - want):
+        failures.append('R27: %s is new but not a declared r9 row' % eid)
+    for eid in sorted(want - new):
+        failures.append('R27: declared r9 row %s is missing' % eid)
+    for eid in sorted(new & want):
+        if cur[eid][0] != spec['r9_new_status']:
+            failures.append('R27: r9 row %s has status %r, not %r' % (eid, cur[eid][0], spec['r9_new_status']))
+        note = 'PN-E2S-R9' if eid.startswith('E2S-') else 'PN-C1N-R9'
+        if note not in cur[eid][1]:
+            failures.append('R27: r9 row %s does not name %s' % (eid, note))
+    log('R27: %d of %d r8 statuses unchanged; %d declared r9 rows present' % (n_ok, len(base), len(new & want)))
+    n0 = len(failures)
+    tr = rd(TECH_REPORT)
+    b, e = spec['r9_section6_markers']
+    if tr.count(b) != 1 or tr.count(e) != 1 or tr.find(b) > tr.find(e):
+        failures.append('R28: Section 6 markers missing or out of order in %s' % TECH_REPORT)
+    else:
+        sec = tr[tr.find(b):tr.find(e)]
+        tags = re.findall(r'\[reg: ([^\]]+)\]', sec)
+        cited = set()
+        for tg in tags:
+            for part in tg.split(' · '):
+                f = [x.strip() for x in part.split(';')]
+                if len(f) != 3:
+                    failures.append('R28: malformed tag %r' % part)
+                    continue
+                eid, kd, st = f
+                cited.add(eid)
+                if eid not in cur:
+                    failures.append('R28: tag names absent entry %s' % eid)
+                elif kind[eid] != kd or cur[eid][0] != st:
+                    failures.append('R28: tag %r does not quote the register (%s; %s)' % (part, kind[eid], cur[eid][0]))
+        for eid in sorted(want - cited):
+            failures.append('R28: declared r9 row %s is not cited in Section 6' % eid)
+        if 'nothing in this section bears on M-FLS' not in sec:
+            failures.append('R28: Section 6 lacks the N3 scope sentence')
+        log('R28: %d register tags in Section 6 checked' % len(tags))
+    log('R27/R28: %d problems' % len(failures))
+    return failures
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('--corrupt', help='ENTRY:TOKEN negative control')
@@ -1604,6 +1896,19 @@ def main():
     ap.add_argument('--r7-drop-note', metavar='ENTRY', help='r7 negative control: remove the r7 note of ENTRY in memory')
     ap.add_argument('--r7-factor-one', action='store_true',
                     help='r7 negative control: reinstate the factor-one equality in TR section 3.13 in memory')
+    ap.add_argument('--r8-verdict', nargs=2, metavar=('ENTRY', 'WORD'),
+                    help='r8 negative control: replace the verdict cell of ENTRY in the r8 notes in memory')
+    ap.add_argument('--r8-drop-note', metavar='ENTRY', help='r8 negative control: remove the r8 note of ENTRY in memory')
+    ap.add_argument('--r8-cite', nargs=3, metavar=('ENTRY', 'OLD', 'NEW'),
+                    help='r8 negative control: replace citation OLD by NEW in the r8 note of ENTRY in memory')
+    ap.add_argument('--r8-tr-inject', nargs=2, metavar=('HEADING', 'TEXT'),
+                    help='r8 negative control: insert bullet TEXT at the end of the TR section HEADING in memory')
+    ap.add_argument('--r8-article-revert', nargs=2, metavar=('NEW', 'OLD'),
+                    help='r8 negative control: replace corrected article text NEW by the earlier OLD in memory')
+    ap.add_argument('--r8-dup-note', nargs=2, metavar=('ENTRY', 'WORD'),
+                    help='r8 negative control: append a second r8 note of ENTRY with verdict WORD in memory')
+    ap.add_argument('--r8-dup-row', metavar='ENTRY',
+                    help='r8 negative control: duplicate the register row of ENTRY in memory')
     ap.add_argument('--r7-tr-inject', metavar='TEXT',
                     help='r7 revision negative control: insert bullet TEXT at the end of TR section 3.13 in memory')
     ap.add_argument('--brief', action='store_true', help="do not print per-token 'ok' lines")
@@ -1723,6 +2028,88 @@ def main():
         mapping[k].update(mapping7[k])
     with open(VALUE_MAP_R7, encoding='utf-8') as fh:
         vmap7 = json.load(fh)
+    # r8: other review records (additive, no artifact or entry) and the R25/R26 specs
+    with open(MAPPING_R8, encoding='utf-8') as fh:
+        mapping8 = json.load(fh)
+    if mapping8['status_rule_sha256'] != mapping['status_rule_sha256']:
+        pre0.append('review_mapping_r8.json records a different status-rule hash than review_mapping_r2.json')
+    for k in ('artifacts', 'other_records', 'entries'):
+        for key in mapping8[k]:
+            if key in mapping[k]:
+                pre0.append('review_mapping_r8.json redefines %s %s of an earlier mapping' % (k, key))
+        mapping[k].update(mapping8[k])
+    with open(VALUE_MAP_R8, encoding='utf-8') as fh:
+        vmap8 = json.load(fh)
+    if args.r8_verdict or args.r8_drop_note or args.r8_cite:
+        tgt = (args.r8_verdict or args.r8_cite or [args.r8_drop_note])[0]
+        i8 = reg_text.find(vmap8['r8_heading'])
+        lines = reg_text[i8:].split('\n')
+        hit = False
+        for i, l in enumerate(lines):
+            if l.startswith('| %s |' % tgt) and len(split_row(l)) == 3:
+                cells = split_row(l)
+                if args.r8_verdict:
+                    cells[1] = ' %s ' % args.r8_verdict[1]
+                    log('NEGATIVE CONTROL: r8 verdict of %s -> %s in memory (only R25 can catch it)' % (tgt, args.r8_verdict[1]))
+                elif args.r8_cite:
+                    if args.r8_cite[1] not in cells[2]:
+                        break
+                    cells[2] = cells[2].replace(args.r8_cite[1], args.r8_cite[2])
+                    log('NEGATIVE CONTROL: r8 note of %s cites %s instead of %s in memory (only R25 can catch it)'
+                        % (tgt, args.r8_cite[2], args.r8_cite[1]))
+                lines[i] = '' if args.r8_drop_note else '|' + '|'.join(cells) + '|'
+                if args.r8_drop_note:
+                    log('NEGATIVE CONTROL: r8 note of %s removed in memory (only R25 can catch it)' % tgt)
+                hit = True
+                break
+        if not hit:
+            pre0.append('r8 control target %s not found' % tgt)
+        reg_text = reg_text[:i8] + '\n'.join(lines)
+    if args.r8_dup_note:
+        tgt, word = args.r8_dup_note
+        i8 = reg_text.find(vmap8['r8_heading'])
+        lines = reg_text[i8:].split('\n')
+        hit = False
+        for i, l in enumerate(lines):
+            if l.startswith('| %s |' % tgt) and len(split_row(l)) == 3:
+                cells = split_row(l)
+                cells[1] = ' %s ' % word
+                lines.insert(i + 1, '|' + '|'.join(cells) + '|')
+                log('NEGATIVE CONTROL: second r8 note of %s with verdict %s appended in memory (only R25 can catch it)'
+                    % (tgt, word))
+                hit = True
+                break
+        if not hit:
+            pre0.append('r8 control target %s not found' % tgt)
+        reg_text = reg_text[:i8] + '\n'.join(lines)
+    if args.r8_dup_row:
+        lines = reg_text.split('\n')
+        hit = [i for i, l in enumerate(lines) if l.startswith('| %s |' % args.r8_dup_row) and len(split_row(l)) == 7]
+        if len(hit) != 1:
+            pre0.append('r8 control row %s found %d times' % (args.r8_dup_row, len(hit)))
+        else:
+            lines.insert(hit[0] + 1, lines[hit[0]])
+            reg_text = '\n'.join(lines)
+            log('NEGATIVE CONTROL: register row %s duplicated in memory (R24 must catch it)' % args.r8_dup_row)
+    if args.r8_tr_inject:
+        trp = 'publication/2026-12/TECHNICAL_REPORT.md'
+        trt = TAMPER.get(trp, rd(trp))
+        sec = tr_section(trt, args.r8_tr_inject[0])
+        if sec is None:
+            pre0.append('r8 control section %s not found' % args.r8_tr_inject[0])
+        else:
+            k = trt.find(sec) + len(sec.rstrip('\n'))
+            TAMPER[trp] = trt[:k] + '\n- ' + args.r8_tr_inject[1] + trt[k:]
+            log('NEGATIVE CONTROL: bullet %r inserted at the end of TR %s in memory (only R26 can catch it)'
+                % (args.r8_tr_inject[1], args.r8_tr_inject[0]))
+    if args.r8_article_revert:
+        arp = 'publication/2026-12/POPULAR_SCIENCE_ARTICLE.md'
+        art = TAMPER.get(arp, rd(arp))
+        if args.r8_article_revert[0] not in art:
+            pre0.append('r8 article control text not found')
+        TAMPER[arp] = art.replace(args.r8_article_revert[0], args.r8_article_revert[1], 1)
+        log('NEGATIVE CONTROL: article text %r reverted to %r in memory (only R26 can catch it)'
+            % tuple(args.r8_article_revert))
     if args.r7_verdict or args.r7_drop_note:
         tgt = args.r7_verdict[0] if args.r7_verdict else args.r7_drop_note
         i7 = reg_text.find(vmap7['r7_heading'])
@@ -1830,6 +2217,15 @@ def main():
     cited_override = {}
     if args.cited_revision:
         cited_override[args.cited_revision[0]] = int(args.cited_revision[1])
+    # r9: specs of the new C1N/E2S rows are added; nothing earlier is replaced or relaxed
+    with open(VALUE_MAP_R9, encoding='utf-8') as fh:
+        vmap9 = json.load(fh)
+    for e in vmap9['entries']:
+        for sp in e['values']:
+            if sp['kind'] == 'quote' and not sp.get('standalone'):
+                pre.append('value_map_r9.json: quote spec %s/%s is not standalone' % (e['entry'], sp['token']))
+    vmap['entries'] += vmap9['entries']
+    vmap['assertions'] += vmap9['assertions']
     failures = pre + check(reg_text, vmap, corrupt=args.corrupt, inject=args.inject,
                            replace=args.replace, retag=args.retag, log=log)
     # R14 (r5): the Claim, Kind, Scope and Source cells of every r4 row are byte-identical to the r4 snapshot.
@@ -1880,6 +2276,23 @@ def main():
     with open(R6_STATUS, encoding='utf-8') as fh:
         r6status = json.load(fh)['status']
     failures += check_r7(reg_text, vmap7, r6status, log)
+    # R23 (r8): the Claim, Kind, Scope and Source cells of every r7 row are byte-identical to the r7 snapshot,
+    # which make_r7_rows_sha256.py took from the unedited r7 register before any r8 edit.
+    with open(R7_ROWS, encoding='utf-8') as fh:
+        r7rows = json.load(fh)['rows']
+    n23 = 0
+    for eid, h in sorted(r7rows.items()):
+        if cur.get(eid) != h:
+            failures.append('%s: Claim/Kind/Scope/Source differ from the r7 snapshot (R23)' % eid)
+        else:
+            n23 += 1
+    for eid in sorted(set(cur) - set(r7rows) - set(vmap9['r9_new_ids'])):   # r9: only declared r9 rows exempt
+        failures.append('%s: row not in the r7 snapshot (R23; r8 adds no entry; not a declared r9 row)' % eid)
+    log('R23: %d of %d r7 rows unchanged in Claim, Kind, Scope and Source' % (n23, len(r7rows)))
+    with open(R7_STATUS, encoding='utf-8') as fh:
+        r7status = json.load(fh)['status']
+    failures += check_r8(reg_text, vmap8, r7status, log, r9_new=vmap9['r9_new_ids'])
+    failures += check_r9(reg_text, vmap9, log)
     records = load_records(mapping, drop_task=args.drop_record)
     failures += check_reviews(reg_text, mapping, baseline, records, cited_override, log)
     log('files read (SHA-256):')

@@ -1,0 +1,1 @@
+fb93bdd4b4122073346f762c4fbfcadb02cdf1d120f8af2ef76641ce06f55bd5  research/track-b/B6-derived-vs-assumed/xverify/PROTOCOL.md

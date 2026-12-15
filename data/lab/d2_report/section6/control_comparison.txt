@@ -1,0 +1,39 @@
+# Control: reimplementation at archived seeds vs historical binary vs document tables
+printed output of reimplementation == historical binary (byte-identical, all lines): True
+rest_dtp    doc=1.1915    reimpl=1.1915    doc_line=76 present=True match=True
+rest_dtm    doc=1.2048    reimpl=1.2048    doc_line=76 present=True match=True
+rest_ratio  doc=0.9889    reimpl=0.9889    doc_line=76 present=True match=True
+boost_dtp   doc=1.2544    reimpl=1.2544    doc_line=76 present=True match=True
+boost_dtm   doc=1.2517    reimpl=1.2517    doc_line=76 present=True match=True
+boost_ratio doc=1.0022    reimpl=1.0022    doc_line=76 present=True match=True
+d2          doc=1.9969    reimpl=1.9969    doc_line=84 present=True match=True
+d3          doc=3.0269    reimpl=3.0269    doc_line=85 present=True match=True
+d4          doc=4.0512    reimpl=4.0512    doc_line=86 present=True match=True
+f2          doc=0.250574  reimpl=0.250574  doc_line=84 present=True match=True
+f3          doc=0.111828  reimpl=0.111828  doc_line=85 present=True match=True
+f4          doc=0.047889  reimpl=0.047889  doc_line=86 present=True match=True
+L20         doc=23.0      reimpl=23.0      doc_line=92 present=True match=True
+L40         doc=54.0      reimpl=54.0      doc_line=93 present=True match=True
+L60         doc=80.0      reimpl=80.0      doc_line=94 present=True match=True
+L120        doc=155.0     reimpl=155.0     doc_line=95 present=True match=True
+quad        doc=-1.8712   reimpl=-1.8712   doc_line=101 present=True match=True
+light       doc=+0.0110   reimpl=+0.0110   doc_line=102 present=True match=True
+mass_rest   doc=+0.0155   reimpl=+0.0155   doc_line=103 present=True match=True
+mass_boost  doc=+0.0228   reimpl=+0.0228   doc_line=104 present=True match=True
+# r1 extension (r2: scoped per test block): decimal tokens of each test's document table rows vs that test's printed output block
+doc_line=75 test=E2-1 tokens=6 missing=none
+doc_line=76 test=E2-1 tokens=6 missing=none
+doc_line=84 test=E2-2 tokens=3 missing=none
+doc_line=85 test=E2-2 tokens=3 missing=none
+doc_line=86 test=E2-2 tokens=3 missing=none
+doc_line=92 test=E2-2 tokens=5 missing=none
+doc_line=93 test=E2-2 tokens=5 missing=none
+doc_line=94 test=E2-2 tokens=5 missing=none
+doc_line=95 test=E2-2 tokens=5 missing=none
+doc_line=101 test=E2-3 tokens=3 missing=none
+doc_line=102 test=E2-3 tokens=4 missing=none
+doc_line=103 test=E2-3 tokens=4 missing=none
+doc_line=104 test=E2-3 tokens=5 missing=none
+CONTROL E2-1: REPRODUCED
+CONTROL E2-2: REPRODUCED
+CONTROL E2-3: REPRODUCED
