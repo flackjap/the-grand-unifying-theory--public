@@ -1,0 +1,190 @@
+{
+  "schema": "gutlab-review-record/1",
+  "task_id": "t1215-a78a54",
+  "task_title": "B4k step 3c independent cross-provider verification (finishing, size-bounded, pre-registered; no new physics questions): independently re-derive the sign route and re-evaluate the exact det Q signs at",
+  "track": "B",
+  "task_author_provider": "codex",
+  "reviewer_provider": "claude",
+  "reviewer_model": "claude-opus-5-5",
+  "reviewer_session": "77e63132-a678-41be-8449-3be3bd88a3de",
+  "invocation_id": 350,
+  "reviewed_at": "2026-12-15T11:47:23+01:00",
+  "independence": "cross-provider",
+  "revision": 0,
+  "reviewed_patch_sha256": "9ac4b472320e1ac9a0a8537c69c76e33259a8e60c6950ef5b8d69fd196676ac1",
+  "integrated_revision": false,
+  "commit_sha": null,
+  "pr": null,
+  "verdict": "revise",
+  "review": {
+    "verdict": "revise",
+    "summary": "The computation holds up. I reproduced everything the author ran. In the scratch area, `run.sh` rebuilt both exports with the expected SHA-256 values and produced the same 8 enclosures, ratios and percentages. My own decimal-interval code, which reads the export file itself and eliminates in the reverse ordering, gives the same 8 signs and agrees with the author's magnitudes (A-lo: −5.372026e3717, which equals −0.51128·2^12351). I also checked the inherited premise the author left uncertified: n₋(K)=1 and K nonsingular hold at both settings. `sign.py` is correct on inspection and matches exact determinants on 295 of 300 random pencils; the other 5 raised an exception rather than returning a wrong sign. The W1 derivations are correct step by step, W3 reproduces, `make verify` passes, nothing outside scope_paths was written, and no frozen file was touched. The verdict is revise because of one scoring problem. B4K-32 and the B4K-19 partial answer are marked CONFIRMED only after the author reads \"split-type\" in a global sense. The author's own W4 says that a pair-specific type reading also needs the cluster-correspondence premise, and the register caveat ties that premise only to the modulus reading. There are also several minor transparency and locator issues.",
+    "findings": [
+      {
+        "id": "F1",
+        "severity": "major",
+        "target": "data/lab/b4k/xp_verify_step3c/verdicts.csv rows B4K-32 and B4K-19 (partial); REPORT.md W4",
+        "finding": "B4K-32 and the B4K-19 partial answer are scored CONFIRMED only by reinterpreting the register's term \"split-type error\" as a global count discrepancy. By the author's own analysis, the literal pair-specific reading needs the unstated cluster-correspondence premise, and the register caveat restricts that premise to the modulus reading. Under the first-applicable rule, the verdict should be MISSING-PREMISE, or at least CONFIRMED-WITH-CORRECTION with proposed wording, not CONFIRMED.",
+        "evidence": "REPORT.md W4: 'Read split-type in lines 604 and 1062 as the global type/count discrepancy … Identifying the particular reported pair as a perturbation of the exact real pair needs a correspondence argument, even for a pair-specific type interpretation.' Register line 604 (B4K-32): 'Reading the FAIL also as a dgeev modulus error presumes that the dgeev cluster pair corresponds to ±λ*', so the premise is tied to the modulus reading only. Project usage makes split type a property of a specific cluster: REPORT_STEP3.md:174 'misreports the zero-cluster split type', PREREG_STEP3.md:108 '(c) stored split type' of the zero cluster. The verdicts.csv reason 'Pairwise attribution requires the caveat already given' is inaccurate, because the caveat given covers the modulus only. No repair wording is supplied for B4K-32 or B4K-19, even though the drafts cite these lines.",
+        "confidence": "medium",
+        "requested_action": "Re-apply the fixed rule to B4K-32 and to the B4K-19 partial answer. Either score them MISSING-PREMISE or CONFIRMED-WITH-CORRECTION with minimal wording, for example: 'The rule (a) FAIL is attributable to dgeev failing to report the T0-forced positive real eigenvalue (a positive-real count discrepancy). Reading it as a wrong split type of the particular near-zero cluster, or as a modulus error, presumes that dgeev's cluster pair corresponds to ±λ*.' Alternatively, state explicitly why the register's wording admits only the global reading."
+      },
+      {
+        "id": "F2",
+        "severity": "minor",
+        "target": "REPORT.md W2 and verdicts.csv B4K-30",
+        "finding": "At setting B, the displayed decimal lower bound 5.323091e-08 from step 3c and the register lies above the certified dyadic end point 0x1.c94p-25 = 5.32309059e-08. The step-3c end-point signs therefore do not, on their own, certify the literal bracket in B4K-30. It is certified only by this verification's extra inner sign at 0x1.ca6cp-25, which is −1. The report does this check but never states the gap plainly.",
+        "evidence": "Exact conversion: float.fromhex('0x1.c94p-25') = 5.3230905905365944e-08 < 5.323091e-08. Setting A's displayed bounds happen to be outward (3.5361154e-08 > 3.536115e-08 and 3.6088750e-08 < 3.608875e-08). REPORT.md only says the inner intervals avoid 'reliance on nearest decimal formatting'.",
+        "confidence": "high",
+        "requested_action": "State explicitly that step 3c printed its decimals with nearest rounding, that at B the printed lower bound is inward by about 4e-15, and that the literal B4K-30 interval rests on this verification's inner_lo sign. Recommend outward-rounded decimals or hex end points in future register text."
+      },
+      {
+        "id": "F3",
+        "severity": "minor",
+        "target": "REPORT.md model-assumptions register, Boundary conditions row",
+        "finding": "The locator 'B4s source lines 12, 563–567' is partly wrong. Lines 563–567 of sim/lab/b4s/b4s_spectral.cpp describe the D5 Jordan-chain solvability check, not the boundary conditions. Line 12 is correct.",
+        "evidence": "sed -n '563,567p' sim/lab/b4s/b4s_spectral.cpp prints '// ---- r1 (revision) check D5: discrete Jordan-chain solvability scalar …'.",
+        "confidence": "high",
+        "requested_action": "Replace 563–567 with the lines that implement the parity and odd-ghost boundary conditions, or cite line 12 only."
+      },
+      {
+        "id": "F4",
+        "severity": "suggestion",
+        "target": "sim/lab/b4k/xp_verify_step3c/control.py",
+        "finding": "The required control passes, but it is weak as a test of the elimination code. It uses one 3×3 pencil with a single elimination step and no fill. The 'wrong formula' is det(JQ), which differs from det Q by the trivial factor det J = −1 and so is reversed by construction. The direct-determinant route does not use Lemma B1, so this control does not exercise the code path that produces the signs. My random-pencil stress test (below) supports the code, but rigor-only mutations such as swapped interval end points cannot be detected numerically at 4096 bits. Rigor rests on code inspection, which I did and which found no error.",
+        "evidence": "Reviewer stress.py: 295/300 random band gyroscopic pencils (sizes 3–18, bandwidth ≤6) agree in sign and enclosure with an exact Fraction determinant; 5 raised an unresolved-pivot or determinant exception, never a wrong sign. The mutant without the z² term gave 171 bad results. Mutants 'sub_no_reverse' and 'inv_swapped' were not detected, as expected for rigor-only bugs. The mutant with −zG is invariant because det Q(z)ᵀ = det(z²I − zG + K), as the author notes.",
+        "confidence": "high",
+        "requested_action": "Optionally add a comparison against exact determinants on random multi-site band pencils to control.py, and note in the report that rounding direction is guaranteed by inspection, not by the control."
+      },
+      {
+        "id": "F5",
+        "severity": "suggestion",
+        "target": "REPORT.md W1 'B3 and location'; AUTHOR_RESULT claims",
+        "finding": "n(K_0^fl)=1 and nonsingularity were inherited, which the task allows. Independent re-certification is cheap with the author's own machinery: an interval LDLᵀ at z=0 takes about 5 s. I did it and both premises hold. Recording this would remove the only inherited premise in the uniqueness and location argument.",
+        "evidence": "Reviewer rev_sign.py at z=0, reversed site ordering, 1400-digit directed-rounding decimal intervals: exactly 1 negative pivot at each setting, every pivot interval excluding 0, det K < 0. By Sylvester's law of inertia this gives n₋(K)=1 and K nonsingular for both exports (hashes 1b14b1d4…71181c and cf2ca27f…27cdb01).",
+        "confidence": "high",
+        "requested_action": "Optional: add the z=0 inertia certificate to run.py and move B3's input from MODEL_ASSUMPTION (inherited) to NUMERICAL_OBSERVATION."
+      },
+      {
+        "id": "F6",
+        "severity": "suggestion",
+        "target": "REPORT.md headings and claim labels",
+        "finding": "Some category labels are odd. The protocol is labelled CONDITIONAL_CONSTRUCTION, and the claim that the archive provenance is unproved is labelled DERIVATION when it is really a provenance or OPEN_QUESTION statement. This is harmless to the substance.",
+        "evidence": "'**CONDITIONAL_CONSTRUCTION (protocol).**'; AUTHOR_RESULT claim 4 kind DERIVATION.",
+        "confidence": "medium",
+        "requested_action": "Relabel: protocol as methodology, not a claim; archive identity as OPEN_QUESTION, with the evidence from REPORT_STEP3B.md:125 and PREREG_STEP3.md:109."
+      },
+      {
+        "id": "F7",
+        "severity": "suggestion",
+        "target": "REPORT.md CONDITIONAL_CONSTRUCTION (protocol) paragraph",
+        "finding": "The claim that the protocol was hashed before any evaluation cannot be checked from the snapshot, which has no git metadata or timestamps. `run.sh` proves only that the protocol and its pins were unchanged at the start and end of the final run. The author openly discloses replacing an incomplete protocol file before evaluation.",
+        "evidence": "`shasum -a 256 -c PROTOCOL.sha256.txt`: OK; all 7 pins OK before and after my rerun. No history is available.",
+        "confidence": "high",
+        "requested_action": "None required. The integrator may want to confirm commit order if that matters."
+      }
+    ],
+    "reproduced": [
+      {
+        "cmd": "LAB_SCRATCH=$LAB_SCRATCH/review sh sim/lab/b4k/xp_verify_step3c/run.sh",
+        "matched": true,
+        "notes": "Exit 0 in about 90 s. Control signs +,−,−,+ and the wrong formula reversed all four. Export hashes 1b14b1d4…71181c (A) and cf2ca27f…27cdb01 (B) match. All 8 signs.csv rows are identical to the committed file except elapsed seconds (cmp OK). Ratios (12875,13141) and (24310,24810)×1e-4; percents (−1030,1007) and (−1010,1020)×1e-3; inner ratios (12907,13107) and (24371,24746). Protocol and pins OK before and after."
+      },
+      {
+        "cmd": "python3 -I rev_sign.py <export A> 0x1.2fcp-25,0x1.36p-25,0x1.3088p-25,0x1.3538p-25 1400 (and the same for B with 0x1.c94p-25,0x1.d2ap-25,0x1.ca6cp-25,0x1.d174p-25)",
+        "matched": true,
+        "notes": "Reviewer's own code: own parser, reversed interleaved ordering, libmpdec ROUND_FLOOR/ROUND_CEILING intervals at 1400 digits, no repo imports. Signs A −,+,−,+ and B −,+,−,+. Relative widths below 1e-1326. Magnitudes agree with the author's enclosures, e.g. A-lo −5.372026e3717 = −0.5112834·2^12351. About 14 s per point."
+      },
+      {
+        "cmd": "python3 -I rev_sign.py <export A> 0,4.646556e-8,1.77e-8 1400; python3 -I rev_sign.py <export B> 0 1400",
+        "matched": true,
+        "notes": "Discriminating controls. At z=0, exactly 1 negative LDLᵀ pivot with no pivot interval containing 0 at both settings, which independently re-certifies n₋(K)=1 and nonsingular K. At A, sign det Q(4.646556e-8)=+1, so the dgeev modulus lies above the unique root, and sign det Q(1.77e-8)=−1. Both agree with the claimed location."
+      },
+      {
+        "cmd": "python3 -I -B stress.py sim/lab/b4k/xp_verify_step3c",
+        "matched": true,
+        "notes": "Author's sign.determinant against exact Fraction determinants: 295/300 correct, 5 raised an exception, 0 wrong. The mutant without z² was caught (171 wrong). The endpoint-swap and inverse-swap mutants are undetectable at 4096 bits (rigor-only); their correctness was checked by inspection. The −zG mutant is invariant (transpose)."
+      },
+      {
+        "cmd": "python3 -I -c '<Fraction recomputation of W3 from bracket.csv/results.csv values>'",
+        "matched": true,
+        "notes": "Ratio A [1.2875,1.3141] (exact 1.28754–1.31403), B [2.4310,2.4810] (exact 2.43107–2.48092); archive value also [2.4310,2.4810]. Percent A [−1.030,+1.007], B [−1.010,+1.020]. Prediction inside and modulus outside at both settings."
+      },
+      {
+        "cmd": "make verify (scratch copy of unchanged Makefile and sim/verify_regressions.cpp)",
+        "matched": true,
+        "notes": "SUMMARY: 30 passed, 0 failed. I did not run make replay-check or make stage0-verify; the patch adds only 10 new files under scope_paths, and both are left to the integration runner."
+      },
+      {
+        "cmd": "shasum -a 256 -c PROTOCOL.sha256.txt; tail -7 PROTOCOL.md | shasum -a 256 -c -; shasum -a 256 <durable files>",
+        "matched": true,
+        "notes": "Protocol eb3e6318…a0a2 OK. All 7 pins OK, including PREREG_STEP3C 99ec6860…d1 and REPORT_STEP3C cbf8c4ae…45. Durable-file hashes match the patch's SHA256SUMS.txt."
+      }
+    ],
+    "claim_dispositions": [
+      {
+        "statement": "Each exported companion matrix has exactly one algebraically simple positive real eigenvalue under the inherited inertia premises (W1: companion identity, T/T0, B1, B3, location).",
+        "disposition": "supported",
+        "notes": "I re-derived each step. det(zI−A)=det Q(z) by the Schur complement. A^T E = −EA with E = K⊕I. Root spaces are E-orthogonal when s+t̄≠0. Right-half-plane blocks contribute dim(Re>0) = k_r + 2k_c, and the imaginary axis contributes 2k_i^-. T0 then gives k_r=1. B1: JQ is symmetric under (D) and (Gp), and det J = (−1)^N. The location step uses det Q(0) = det K < 0 and a monic polynomial. The inherited premise n₋(K)=1 and nonsingularity was independently re-certified by the reviewer."
+      },
+      {
+        "statement": "Both settings reproduce the endpoint sign pattern (−1,+1), including interior signs establishing the literal decimal brackets.",
+        "disposition": "supported",
+        "notes": "Reproduced by the author's code and by my independent decimal-interval code with a different elimination order. Caveat F2: at B the literal decimal lower bound depends on the new inner sign, not on the step-3c end points."
+      },
+      {
+        "statement": "The frozen modulus ratios reproduce [1.2875,1.3141] and [2.4310,2.4810]; both first-order predictions lie inside their brackets (−1.030/+1.007 %, −1.010/+1.020 %).",
+        "disposition": "supported",
+        "notes": "Recomputed independently with exact Fractions and outward rounding."
+      },
+      {
+        "statement": "B4K-33 MISSING-PREMISE: identity of the archived B4s matrix with the re-export is unproved.",
+        "disposition": "supported",
+        "notes": "REPORT_STEP3B.md:125 says the archived matrices were not stored. PREREG_STEP3.md:109 records archived/export differences at 2 of 7 step-2 settings. The rule order places this under MISSING-PREMISE. The proposed wording is reasonable."
+      },
+      {
+        "statement": "B4K-35 CONFIRMED-WITH-CORRECTION: a backward-error bound and a pseudospectrum are distinct objects; review status needs dating.",
+        "disposition": "supported",
+        "notes": "The correction is an exposition repair. The proposed wording adds the correspondence condition."
+      },
+      {
+        "statement": "B4K-32 CONFIRMED and B4K-19 partial CONFIRMED.",
+        "disposition": "supported_with_caveats",
+        "notes": "The global count discrepancy is established. The CONFIRMED verdict depends on a non-literal reading of 'split-type', and the author's own W4 identifies a correspondence premise for the pair-specific reading. See F1."
+      },
+      {
+        "statement": "B4K-29, B4K-30, B4K-31 and B4K-34 CONFIRMED.",
+        "disposition": "supported",
+        "notes": "Gates, signs, ratios and percentages reproduced. B4K-30 subject to the F2 transparency note."
+      },
+      {
+        "statement": "Independence: the sign code does not import, call or copy certify_step2/3*/peval/bracket_jobs/bracket_summary.",
+        "disposition": "supported",
+        "notes": "grep finds no references. The method is a direct interval band LU of Q with integer scaling, unlike certify_step2's exact Bareiss inertia of JQ."
+      },
+      {
+        "statement": "The protocol was hashed before any evaluation and is unchanged at the end.",
+        "disposition": "supported_with_caveats",
+        "notes": "Unchanged at the end: verified. Hashed before evaluation: not verifiable from a snapshot without history (F7)."
+      },
+      {
+        "statement": "make verify: SUMMARY 30 passed, 0 failed; replay-check and stage0-verify left to the runner.",
+        "disposition": "supported",
+        "notes": "Reproduced in a scratch copy. Leaving the other two checks to the runner follows the task's allowance, since the patch adds only new scoped files."
+      },
+      {
+        "statement": "No frozen file modified; all writes within scope_paths; patch size bounded.",
+        "disposition": "supported",
+        "notes": "The patch adds 10 new text files, all under the three scope_paths; no binaries, about 24 KB. All pinned files hash-verified as unchanged."
+      },
+      {
+        "statement": "Citations (internal repository reports and register lines).",
+        "disposition": "supported_with_caveats",
+        "notes": "All cited internal locators exist and say what they are cited for, except the B4s boundary-condition locator 563–567 (F3). No external references are claimed."
+      }
+    ],
+    "independence_note": "I re-derived W1 by hand: the companion Schur-complement identity, E-skewness of A, root-space orthogonality and block signature, the T/T0 count (including the zero-block energy S), Lemma B1 parity, the B2 derivative formula, and the location argument. I re-ran the author's run.sh in my own scratch subdirectory, and the outputs matched. I wrote a separate sign evaluator from scratch in data/lab/scratch/review/rev_sign.py. It has its own parser, uses the reversed site ordering, and does decimal interval arithmetic with directed rounding. It reproduced all 8 signs and independently re-certified n₋(K)=1 and nonsingular K at both settings, a premise the author inherited. I evaluated discriminating points at the dgeev modulus and below the root. I stress-tested and mutation-tested the author's sign.py against exact determinants, recomputed W3 with Fractions, checked the protocol and pin hashes, and re-ran make verify in a scratch copy. I did not run make replay-check, make stage0-verify or dgeev, and I did not use the original certify_* code. All my files are in data/lab/scratch/review."
+  },
+  "note": "Recorded verbatim by the lab runner from its local invocation log, under owner decision OD-003 (option A). This record is provenance only. It does not change the status of any claim; claims-register updates require a reviewed lab PR.",
+  "revision_note": "This review is of an earlier revision whose patch is not the integrated one; the integrated revision has its own record."
+}

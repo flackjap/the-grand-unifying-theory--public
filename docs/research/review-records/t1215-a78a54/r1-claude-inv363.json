@@ -1,0 +1,162 @@
+{
+  "schema": "gutlab-review-record/1",
+  "task_id": "t1215-a78a54",
+  "task_title": "B4k step 3c independent cross-provider verification (finishing, size-bounded, pre-registered; no new physics questions): independently re-derive the sign route and re-evaluate the exact det Q signs at",
+  "track": "B",
+  "task_author_provider": "codex",
+  "reviewer_provider": "claude",
+  "reviewer_model": "claude-opus-5-5",
+  "reviewer_session": "5437f38e-a993-4ab7-929e-aabfdcf8e79d",
+  "invocation_id": 363,
+  "reviewed_at": "2026-12-16T08:04:41+01:00",
+  "independence": "cross-provider",
+  "revision": 1,
+  "reviewed_patch_sha256": "4664e7ab84036cbe7865ebd952e5bf94a4f2aa88a266900874d5623a7ebdd704",
+  "integrated_revision": true,
+  "commit_sha": "b1aeede3e7b1cb341967a6628561fe4375de0441",
+  "pr": "https://github.com/flackjap/the-grand-unifying-theory/pull/99",
+  "verdict": "accept",
+  "review": {
+    "verdict": "accept",
+    "summary": "The verification holds up under an independent check. I re-ran the author's pipeline (`sh sim/lab/b4k/xp_verify_step3c/run.sh`, writing to scratch). It exits 0. Both re-exports match the pinned hashes (1b14b1d4…71181c, cf2ca27f…27cdb01). All 8 sign records match the committed signs.csv apart from elapsed seconds. The protocol and its 7 pins verify before and after the run.\n\nI then wrote my own exact determinant from scratch, using a different method from the author's 4096-bit interval LU. It scales Q(z) to integers, runs a band LU modulo many 256-bit primes, and rebuilds the value with the Chinese remainder theorem (CRT) up to a Hadamard bound. It gives (−,+) at both pinned endpoint pairs for A and for B. It also gives − at B inner_lo (0x1.ca6cp-25). The exact value lies inside the author's recorded enclosure at all 5 points where I checked containment.\n\nI also re-certified the inherited inertia premise by an exact, independent route: the sign changes of all 1797 leading principal minors, each rebuilt exactly by CRT. Each exported K is nonsingular with n₋=1 and n₊=1796. det K<0 at both settings.\n\nW3 recomputed with exact rationals gives ratio ranges [1.2875, 1.3141] and [2.4310, 2.4810] and percentage ranges [−1.030, +1.007] and [−1.010, +1.020]. The B printed lower bound is rounded inward by 4.09e-15, and the extra inner sign covers that gap.\n\nI re-derived the W1 algebra and found it correct: the companion identity, E-skewness of A with E=K⊕I, the T0 count with k_r counting positive real eigenvalues by algebraic multiplicity, Lemma B1 under (D) and (Gp), the B2 crossing derivative, and the location argument from det Q(0)=det K<0 and monicity. (D) and (Gp) hold on the actual exports.\n\nThe verdicts follow the fixed rule and are defensible. One exception: B4K-30 arguably belongs in CONFIRMED-WITH-CORRECTION rather than CONFIRMED, because the register's 'therefore' from the dyadic signs does not reach the inward-rounded decimal lower bound. That is minor.\n\nThe patch adds only 10 new text files, all under scope_paths, about 28.6 kB in total. No frozen file, threshold or register was edited. make verify, run in a scratch copy, gives 'SUMMARY: 30 passed, 0 failed'. No critical or major problems were found.",
+    "findings": [
+      {
+        "id": "F1",
+        "severity": "minor",
+        "target": "data/lab/b4k/xp_verify_step3c/verdicts.csv row B4K-30; REPORT.md W2 paragraph on displayed bounds",
+        "finding": "B4K-30 is scored CONFIRMED, but under the fixed rule order CONFIRMED-WITH-CORRECTION seems to apply first. The register text says the dyadic end-point signs 'therefore' place λ* between 5.323091e-08 and 5.432230e-08. The dyadic lower end point 0x1.c94p-25 = 5.3230905905e-08 lies below the printed lower bound, so the cited evidence (REPORT_STEP3C.md:12, bracket.csv row B) does not establish the literal decimal interval. Only the verifier's extra inner_lo sign does. The claim is true, but the register wording needs a notation fix, and the author's own report already asks for one ('Use hex endpoints or outward-rounded decimals in future register text').",
+        "evidence": "Exact rational recomputation: printed lam_lo − dyadic lo = +4.0946e-15 at B (inward) and −4.0049e-15 at A (outward). verdicts.csv B4K-30 reason: 'the negative inner_lo sign certify the inward-rounded printed lower bound'. Protocol rule 4: 'CONFIRMED-WITH-CORRECTION for valid substance needing only locator, notation or exposition repair'.",
+        "confidence": "medium",
+        "requested_action": "Either rescore B4K-30 as CONFIRMED-WITH-CORRECTION by the unchanged rule, with proposed wording such as 'between 0x1.c94p-25 (≈5.323090e-08, outward) and 5.432230e-08; the printed 5.323091e-08 is certified separately by an interior sign', or state explicitly in the report why rule 5 applies (the literal statement is true as written) even though the cited step-3c evidence does not reach the printed lower bound."
+      },
+      {
+        "id": "F2",
+        "severity": "minor",
+        "target": "REPORT.md Methodology; PROTOCOL.sha256.txt",
+        "finding": "The claim that the protocol was hashed before any evaluation cannot be checked from the snapshot. The report admits this, and also says an incomplete first protocol file was replaced. Hash checks before and after the run prove the content is unchanged, not the ordering. The report states this limitation honestly, so it is not a governance failure.",
+        "evidence": "REPORT.md: 'The pre-evaluation timing is an author statement that cannot be independently dated from this snapshot.' shasum -c PROTOCOL.sha256.txt: OK. The tail -7 pin check passes before and after run.sh.",
+        "confidence": "high",
+        "requested_action": "No change required. At integration, the runner can record the commit order (protocol commit before results commit) if git history makes that possible."
+      },
+      {
+        "id": "F3",
+        "severity": "suggestion",
+        "target": "sim/lab/b4k/xp_verify_step3c/control.py; REPORT.md W2 control paragraph",
+        "finding": "The 'wrong formula' control (dropping the parity term, i.e. computing sign det(JQ)) is trivially discriminating, because the production code computes det Q directly and never uses the Lemma B1 parity route. The control that actually tests the production sign code is the set of 12 multi-site comparisons against an exact cofactor expansion. Both pass, but the report could say more clearly which control tests which component.",
+        "evidence": "sign.py determinant() runs a band LU of Q(z) with no J or parity term. control.py builds 'wrong' as the JQ matrix itself. Rerun output: '-3/2 1 wrong -1 … 12 multi-site enclosures and pivot patterns passed'.",
+        "confidence": "high",
+        "requested_action": "Optionally add one sentence: Lemma B1 is re-derived in W1 but not used by the evaluation code, which encloses det Q directly; the cofactor-expansion controls are the discriminating test of that code."
+      },
+      {
+        "id": "F4",
+        "severity": "suggestion",
+        "target": "REPORT.md W1 (T and T0 paragraphs)",
+        "finding": "The T0 derivation is correct as far as I can check, but it is very compressed (for example 'In dual bases, sums and differences give equal positive and negative dimensions'). It is self-contained by design. A reader would find it easier to audit with one or two more intermediate lines, or with a verified pointer to an established finite-dimensional Hamiltonian–Krein count. Any such reference must be retrieved and checked before it is cited.",
+        "evidence": "I independently re-derived A^T E = −E A with E=K⊕I, mutual E-orthogonality of root spaces with s+t̄≠0, the isotropic-half argument for Re s>0, and n₋(E)=n₋(K). All agree with the report.",
+        "confidence": "medium",
+        "requested_action": "Optional expository expansion. No change to any conclusion."
+      }
+    ],
+    "reproduced": [
+      {
+        "cmd": "LAB_SCRATCH=$LAB_SCRATCH/rev1 sh sim/lab/b4k/xp_verify_step3c/run.sh",
+        "matched": true,
+        "notes": "Exit 0 in 1:38.7 total. Protocol and 7 pins OK before and after. Original control (signs + − − + at ±3/2, ±1/2, with the wrong variant reversed) and 12 multi-site controls pass. Export SHA-256 values match both pins. K inertia is (1, 1796) for A and B. 8 enclosures; cut -d, -f1-8 of the regenerated signs.csv is identical to the committed data/lab/b4k/xp_verify_step3c/signs.csv. Per-evaluation times 10.6–10.8 s, similar to the reported times. Ratio, percentage and archive output lines identical to REPORT.md."
+      },
+      {
+        "cmd": "python3 -I $LAB_SCRATCH/rev1/indep/ctrl.py $LAB_SCRATCH/rev1/indep  (reviewer's own multi-modular CRT determinant; control)",
+        "matched": true,
+        "notes": "Exact equality with (z²−1)(z²+3)(z²+4) at 5 points. A non-skew-G variant gives the opposite sign at ±3/2 and 7/5, so it is rejected. 20 random banded dyadic matrices (n = 9–15, half-band 6, mantissas up to 2^40, scales down to 2^-60) agree exactly with a pivoted Fraction Gaussian elimination."
+      },
+      {
+        "cmd": "python3 -I $LAB_SCRATCH/rev1/indep/moddet.py <export_w900> 0x1.2fcp-25 0x1.36p-25 0 ; same for <export_w300> 0x1.c94p-25 0x1.d2ap-25 0x1.ca6cp-25 0",
+        "matched": true,
+        "notes": "Exact signs: A lo −1, A hi +1, det K(A) −1. B lo −1, B hi +1, B inner_lo −1, det K(B) −1. Band 6. 685 and 832 moduli of 256 bits, covering log2 Hadamard bounds of 175208 and 212944 bits, with no bad primes. About 35–66 s per evaluation."
+      },
+      {
+        "cmd": "python3 -I $LAB_SCRATCH/rev1/indep/contain.py … A lo inner_lo inner_hi ; … B hi inner_hi",
+        "matched": true,
+        "notes": "For all 5 checked points, the exact det Q value lies inside the author's recorded [lo,hi]·1e-9·2^exp2 enclosure."
+      },
+      {
+        "cmd": "python3 -I $LAB_SCRATCH/rev1/indep/inertia_ctrl.py, then python3 -I $LAB_SCRATCH/rev1/indep/inertia.py … <export_w900> <export_w300>",
+        "matched": true,
+        "notes": "Control: 6 congruence-built matrices Bᵀ diag(d) B recover n₋ = 5, 6, 6, 3, 3, 3 exactly. Exports: every leading principal minor is exactly nonzero (CRT). Sign changes give n₋=1 and n₊=1796 for both A and B. This independently confirms that K_0^fl is nonsingular with n=1."
+      },
+      {
+        "cmd": "python3 -I -c '<exact Fraction recomputation of W3 from bracket.csv and step3b/results.csv>'",
+        "matched": true,
+        "notes": "Ratio A raw [1.287536, 1.314029], outward [1.2875, 1.3141]. Ratio B raw [2.431074, 2.480921], outward [2.4310, 2.4810]. Percentages A [−1.02957, +1.00686], outward [−1.030, +1.007]. Percentages B [−1.00963, +1.01998], outward [−1.010, +1.020]. The dyadic end points equal floor/ceil on the 2^-36 grid of p/1.01 and p·1.01. Printed-minus-dyadic: A lo −4.0049e-15 (outward), B lo +4.0946e-15 (inward)."
+      },
+      {
+        "cmd": "make verify (in $LAB_SCRATCH/rev1/mk with a copy of the unchanged Makefile and sim/verify_regressions.cpp)",
+        "matched": true,
+        "notes": "SUMMARY: 30 passed, 0 failed. I did not run make replay-check or make stage0-verify. As the author noted, they are left to the runner because the patch adds only new files under the task's scope paths."
+      },
+      {
+        "cmd": "shasum -a 256 -c research/track-b/B4k-krein-index/xp-verify-step3c/PROTOCOL.sha256.txt; shasum -a 256 -c data/lab/b4k/xp_verify_step3c/SHA256SUMS.txt; shasum -a 256 -c data/lab/b4k/step3c/SHA256SUMS.txt",
+        "matched": true,
+        "notes": "All durable files and pins verify. The scratch export entries in the manifest resolve against my regenerated exports (hashes printed by run.py match)."
+      },
+      {
+        "cmd": "grep -c '^new file mode' .lab/PATCH.diff; grep for certify_step/peval/bracket_jobs/bracket_summary in sim/lab/b4k/xp_verify_step3c/",
+        "matched": true,
+        "notes": "10 new files and no modified or deleted files, all under scope_paths. No forbidden imports or references."
+      }
+    ],
+    "claim_dispositions": [
+      {
+        "statement": "Each exported K is nonsingular with exactly one negative and 1796 positive pivots.",
+        "disposition": "supported",
+        "notes": "Reproduced with the author's interval LDLᵀ, and confirmed by my own exact method: the sign sequence of all leading principal minors rebuilt by CRT gives n₋=1 and n₊=1796, with det K<0 at both A and B."
+      },
+      {
+        "statement": "Each companion matrix has exactly one algebraically simple positive real eigenvalue.",
+        "disposition": "supported",
+        "notes": "I re-derived the companion identity, E-skewness and the T0 count. k_r counts positive real eigenvalues by algebraic multiplicity, and the λ→−λ partner sits inside the paired block. With n₋(K)=1 and K nonsingular, k_r=1, k_c=0 and k_i⁻=0. This is a DERIVATION scoped to the two finite rounded pairs."
+      },
+      {
+        "statement": "Both endpoint sign patterns are negative then positive. The additional interior signs certify the literal decimal brackets, including the inward-rounded lower bound at B.",
+        "disposition": "supported",
+        "notes": "My independent exact multi-modular CRT determinant gives (−,+) at A and at B, − at B inner_lo, and + at A inner_hi and B inner_hi. The author's enclosures contain the exact values. B's printed lower bound is inward by 4.09e-15, and inner_lo 0x1.ca6cp-25 ≈ 5.3367e-08 lies above it."
+      },
+      {
+        "statement": "The outward-rounded modulus ratios are [1.2875,1.3141] and [2.4310,2.4810]. Both printed first-order predictions are interior.",
+        "disposition": "supported",
+        "notes": "Recomputed independently with exact Fractions. The percentages [−1.030, +1.007] and [−1.010, +1.020] also reproduce."
+      },
+      {
+        "statement": "B4K-32 and the partial answer to B4K-19 require a cluster-correspondence premise for their pair-specific split-type attribution.",
+        "disposition": "supported_with_caveats",
+        "notes": "Defensible under rule 3. The global positive-real count discrepancy is certain. Saying that the dgeev near-zero imaginary pair is the miscomputed ±λ* needs a correspondence argument (e.g. backward error or pseudospectrum) that nobody has given. This is a judgment about how far the original wording reaches, not a demonstrated falsehood, and the author labels it that way. The citations to PREREG_STEP3.md:108–109, REPORT_STEP3.md:174 and register lines 604 and 1062 check out."
+      },
+      {
+        "statement": "Whether the original archived B4s matrix equals the B re-export remains unresolved.",
+        "disposition": "supported",
+        "notes": "REPORT_STEP3B.md:125 states that archived matrices were not stored, and PREREG_STEP3.md:109 warns of historical mismatches. This supports MISSING-PREMISE for B4K-33's phrase 'bit-identical matrix' as applied to the archive."
+      },
+      {
+        "statement": "Verdicts: B4K-29 CONFIRMED, B4K-31 CONFIRMED, B4K-34 CONFIRMED, B4K-35 CONFIRMED-WITH-CORRECTION, B4K-33 MISSING-PREMISE.",
+        "disposition": "supported",
+        "notes": "Each is consistent with the evidence I reproduced and with the fixed rule order. For B4K-35, the conflation of a backward-error bound with a pseudospectrum is a genuine expository issue."
+      },
+      {
+        "statement": "Verdict B4K-30 CONFIRMED.",
+        "disposition": "supported_with_caveats",
+        "notes": "The substance is confirmed, but rule 4 (CONFIRMED-WITH-CORRECTION) arguably applies because the register's inference from the dyadic signs does not reach the printed lower decimal bound. See F1."
+      },
+      {
+        "statement": "make verify: SUMMARY: 30 passed, 0 failed; replay-check and stage0-verify left to the runner because the patch adds only scoped new files.",
+        "disposition": "supported",
+        "notes": "I re-ran make verify in a scratch copy and got the same summary. The stated reason for leaving the other two checks to the runner is consistent with the patch, which contains only new files."
+      },
+      {
+        "statement": "Protocol hashed before any evaluation.",
+        "disposition": "supported_with_caveats",
+        "notes": "Content unchanged is verified. Chronology cannot be verified from the snapshot, and the author discloses this. See F2."
+      }
+    ],
+    "independence_note": "Everything I re-ran or wrote went to the scratch area ($LAB_SCRATCH/rev1). (1) Re-ran the author's full run.sh with the unchanged B4s exporter and compared the outputs field by field. (2) Wrote from scratch a different exact method: integer scaling plus band LU modulo hundreds of 256-bit primes plus CRT, sized by a Hadamard bound, in pure Python. It imports none of the author's or step-2/3 certification code. I first validated it on a known pencil, on a deliberately wrong non-skew-G variant, and against an exact pivoted Fraction elimination on 20 random banded dyadic matrices. I then used it to obtain exact det Q signs at all four pinned end points, B inner_lo and z=0, and to confirm the exact value lies inside 5 of the author's enclosures. (3) Wrote an exact inertia check (leading-minor sign changes, each minor rebuilt by CRT), validated it on congruence-constructed matrices, and re-certified n₋(K)=1 with K nonsingular at both settings. (4) Recomputed all W3 ratios and percentages with exact Fractions, plus the inward and outward rounding of the printed bounds. (5) Re-derived by hand the companion determinant identity, A^T E = −E A, the T0 count, Lemma B1 under (D) and (Gp), the B2 crossing derivative and the end-point location logic. I also checked that (D) and (Gp) hold on the actual exports. (6) Checked that the cited repository lines exist and say what they are cited for. (7) Re-ran make verify in a scratch copy. No external literature is cited by the author, so there was none to verify. I did not re-run dgeev, per the task."
+  },
+  "note": "Recorded verbatim by the lab runner from its local invocation log, under owner decision OD-003 (option A). This record is provenance only. It does not change the status of any claim; claims-register updates require a reviewed lab PR."
+}
