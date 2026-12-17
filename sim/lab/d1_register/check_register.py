@@ -107,6 +107,7 @@ import math
 import os
 import re
 import sys
+import unicodedata   # r10 r2: R29a ID normalisation
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..', '..'))
 REGISTER = os.path.join(ROOT, 'publication', '2026-12', 'CLAIMS_REGISTER.md')
@@ -146,6 +147,9 @@ R7_STATUS = os.path.join(HERE, 'r7_status_baseline.json')     # r8: R24 status b
 VALUE_MAP_R9 = os.path.join(HERE, 'value_map_r9.json')        # r9: C1N-05..08, E2S-01..10 specs; declared new rows
 R8_STATUS = os.path.join(HERE, 'r8_status_baseline.json')     # r9: R27 status baseline of the unedited r8 register
 TECH_REPORT = 'publication/2026-12/TECHNICAL_REPORT.md'           # r9: R28 Section 6 tag check
+VALUE_MAP_R10 = os.path.join(HERE, 'value_map_r10.json')      # r10: R29-R31 specs (B4k step-3c/step-5 verification verdicts)
+MAPPING_R10 = os.path.join(HERE, 'review_mapping_r10.json')   # r10: other records only (additive)
+R9_STATUS = os.path.join(HERE, 'r9_status_baseline.json')     # r10: R29 status baseline of the unedited r9 register
 BASELINE = os.path.join(HERE, 'r1_status_baseline.json')       # r2: r1 statuses
 RANK = {'UNREVIEWED': 0, 'REVIEWED-SAME-PROVIDER': 1, 'REVIEWED-CROSS-PROVIDER': 2}
 
@@ -1865,6 +1869,676 @@ def check_r9(text, spec, log):
     return failures
 
 
+def md_heading(line):
+    """r10 r3 (PREREG_R10_ADDENDUM_R3.md section 2, review F1): True iff the line opens a CommonMark ATX heading:
+    at most three leading spaces, 1-6 '#', then a space, a tab or the end of the line. '#6 | ...' and a
+    four-space-indented '## ...' are not headings."""
+    return re.match(r'^ {0,3}#{1,6}(?:[ \t]|$)', line) is not None
+
+
+MD_BREAK_RE = r'^ {0,3}(?:#{1,6}(?:[ \t]|$)|\||```|~~~|<|(?:[-*_=][ \t]*){3,}$|=+[ \t]*$)'
+MD_ITEM_RE = r'^[ \t]*(?:[-*+]|\d{1,9}[.)])(?:[ \t]+|$)'
+
+
+def md_blocks(text):
+    """r10 r3 (PREREG_R10_ADDENDUM_R3.md section 2, review F2): logical Markdown blocks [(first line, last line,
+    joined text)]. Blockquote markers are stripped; a blank line ends a block; a heading, a line starting with '|',
+    a fence, a thematic break / setext underline or a line starting with '<' is a block of its own; a list-item
+    marker starts a new block; any other line is a soft-wrapped continuation joined with one space. Whitespace runs
+    are collapsed. An approximation of CommonMark paragraph continuation (see the addendum, section 5)."""
+    out, cur, first = [], [], 0
+
+    def flush(last):
+        if cur:
+            out.append((first, last, re.sub(r'\s+', ' ', ' '.join(cur)).strip()))
+            cur.clear()
+
+    for k, raw in enumerate(text.split('\n'), 1):
+        s = re.sub(r'^ {0,3}(?:>[ \t]?)+', '', raw)
+        if not s.strip():
+            flush(k - 1)
+            continue
+        if re.match(MD_BREAK_RE, s):
+            flush(k - 1)
+            out.append((k, k, re.sub(r'\s+', ' ', s).strip()))
+            continue
+        if re.match(MD_ITEM_RE, s) or not cur:
+            flush(k - 1)
+            first = k
+        cur.append(s.strip())
+    flush(len(text.split('\n')))
+    return out
+
+
+SENT_RE = r'(?<=[.;])\s+|(?<=[?!])\s*'
+
+
+def sentences(text):
+    """r10 r4 (PREREG_R10_ADDENDUM_R4.md section 2, review F2): the one sentence splitter of R31, R31a, R31b and R31d.
+    A boundary follows '.' or ';' plus whitespace, or directly follows '?' or '!', so a question or exclamation that
+    names the premise cannot qualify a separate unconditional sentence. (Before r4: '.;' in R31/R31a/R31d, '.;?'
+    in R31b, each requiring whitespace.)"""
+    return [x for x in re.split(SENT_RE, text) if x]
+
+
+def md_heading_level(line):
+    """r10 r4 (review F1): the ATX level (1-6) of a real Markdown heading line, else 0."""
+    m = re.match(r'^ {0,3}(#{1,6})(?:[ \t]|$)', line)
+    return len(m.group(1)) if m else 0
+
+
+def section_end(line, level):
+    """r10 r4 (review F1): True iff the line ends a section opened by a heading of the given level, i.e. it is a
+    real ATX heading of that level or higher (fewer '#'). Deeper headings stay inside the section."""
+    k = md_heading_level(line)
+    return 0 < k <= level
+
+
+def check_r31d(tr, ts, log):
+    """R31d (r10 r3, review F2): the R31/R31a/R31b lexical guards applied again to each logical Markdown block of
+    the technical report, so that a soft line break cannot separate the scope, the attribution or a forbidden
+    phrase. The physical-line R31/R31a/R31b loops in check_r10 are unchanged."""
+    failures = []
+    n_blk = n_multi = n_attr = n_pre = 0
+    for a, b, blk in md_blocks(tr):
+        n_blk += 1
+        n_multi += b > a
+        where = 'lines %d-%d' % (a, b) if b > a else 'line %d' % a
+        for rx in ts['forbidden_re']:
+            m = re.search(rx, blk)
+            if m:
+                failures.append('R31d: technical report block at %s says %r' % (where, m.group(0)))
+        for sent in sentences(blk):
+            if re.search(ts['presup_re'], sent):
+                n_pre += 1
+                for cl in re.split(r',\s+', sent):
+                    if re.search(ts['presup_re'], cl) and not re.search(ts['presup_affirm_re'], cl):
+                        failures.append('R31d: block at %s presupposes cluster correspondence unconditionally: %s'
+                                        % (where, cl[:140]))
+                for rx in ts['deny_re']:
+                    if re.search(rx, sent):
+                        failures.append('R31d: block at %s denies the cluster-correspondence premise: %s'
+                                        % (where, sent[:140]))
+        if not re.search(ts['attribution_scope_re'], blk):
+            continue
+        for sent in sentences(blk):
+            plain = re.search(ts['attribution_re'], sent, re.I)
+            if plain or re.search(ts['attribution_ext_re'], sent, re.I):
+                n_attr += 1
+                if not re.search(ts['affirm_re'], sent):
+                    failures.append('R31d: block at %s attributes without an affirmative conditional on the '
+                                    'cluster-correspondence premise: %s' % (where, sent[:140]))
+                if plain and ts['attribution_need'] not in sent:
+                    failures.append('R31d: block at %s attributes the FAIL without the %s: %s'
+                                    % (where, ts['attribution_need'], sent[:140]))
+                for rx in ts['deny_re']:
+                    if re.search(rx, sent):
+                        failures.append('R31d: block at %s denies the cluster-correspondence premise: %s'
+                                        % (where, sent[:140]))
+    log('R31d (r3): %d logical blocks (%d soft-wrapped over several lines); %d attribution and %d presupposition '
+        'sentences, all conditional' % (n_blk, n_multi, n_attr, n_pre)
+        if not failures else 'R31d: %d problems' % len(failures))
+    return failures
+
+
+ARTICLE = 'publication/2026-12/POPULAR_SCIENCE_ARTICLE.md'
+R31E_FORBIDDEN = [
+    # r10 r4 (PREREG_R10_ADDENDUM_R4.md section 2): superseded wording that the step-3c verification marks
+    # MISSING-PREMISE (archive-matrix identity, V3C:6; split type of a particular pair, V3C:5 and V3C:9)
+    r'on the same finite matrix',
+    r'reported as another type',
+    r'attributable to the routine on that one matrix',
+    r'is a `dgeev` value on the bit-identical matrix',
+    r'attributable to a `dgeev` split-type error on (?:this|that) (?:exact )?(?:exported )?matrix',
+]
+R31E_ARTICLE_REQUIRE = [
+    # r4: the corrected article sentences (lines 53 and 79) keep their caveats; see D1_R10_REPORT.md section 12
+    'located exactly on a rebuilt matrix not shown to be identical',
+    'blaming it on one computed pair would need an unshown match with that eigenvalue',
+]
+
+
+def check_r31e(log):
+    """R31e (r10 r4, PREREG_R10_ADDENDUM_R4.md section 2): grep for the superseded archive-identity and split-type
+    wording in every physical line and every logical Markdown block of the technical report and the article; the
+    corrected article sentences must keep their caveats."""
+    failures = []
+    n = 0
+    for path in (TECH_REPORT, ARTICLE):
+        text = rd(path)
+        units = [('line %d' % k, l) for k, l in enumerate(text.split('\n'), 1)]
+        units += [('block at lines %d-%d' % (a, b), blk) for a, b, blk in md_blocks(text)]
+        for where, u in units:
+            n += 1
+            for rx in R31E_FORBIDDEN:
+                m = re.search(rx, u)
+                if m:
+                    failures.append('R31e: %s %s says %r' % (os.path.basename(path), where, m.group(0)))
+    art = rd(ARTICLE)
+    for ph in R31E_ARTICLE_REQUIRE:
+        if art.count(ph) != 1:
+            failures.append('R31e: article contains %r %d times, not once' % (ph, art.count(ph)))
+    log('R31e (r4): %d forbidden patterns, 0 hits in %d lines and logical blocks of the technical report and the '
+        'article; %d required article caveats present' % (len(R31E_FORBIDDEN), n, len(R31E_ARTICLE_REQUIRE))
+        if not failures else 'R31e: %d problems' % len(failures))
+    return sorted(set(failures))
+
+
+def r10_rows(text, heading):
+    """R30 (r10): occurrences of the heading, and [(item, entry cell, verdict, locator, note)] of the 5-column
+    r10 table up to the next heading. Duplicates are kept, so they can be detected."""
+    n = text.count(heading)
+    i = text.find(heading)
+    if i < 0:
+        return n, []
+    rows = []
+    lev = md_heading_level(heading)
+    for line in text[i + len(heading):].split('\n')[1:]:
+        if section_end(line, lev):   # r10 r4 (review F1): deeper headings stay in the section; r3: md_heading(line)
+            break
+        if line.startswith('| '):
+            cells = [c.strip() for c in split_row(line)]
+            if len(cells) == 5 and re.match(r'^(S3C-\d+|W\d+)$', cells[0]):
+                rows.append(tuple(cells))
+    return n, rows
+
+
+def r10_source_verdict(spec):
+    """R30 (r10): the verdict word parsed from the cited verification line, or None if the line does not name
+    the declared entry. csv: field 2, with field 1 equal to source_id; md: the bold third table cell, the
+    line naming every declared entry in backticks."""
+    lines = rd(spec['file']).split('\n')
+    if not 1 <= spec['line'] <= len(lines):
+        return None
+    ln = lines[spec['line'] - 1]
+    if spec['format'] == 'csv':
+        f = ln.split(',', 3)
+        return f[1] if len(f) == 4 and f[0] == spec['source_id'] else None
+    cells = [c.strip() for c in ln.strip().strip('|').split('|')]
+    if len(cells) < 4 or not all('`%s`' % e in cells[1] for e in spec['entries']):
+        return None
+    m = re.match(r'^\*\*([^*]+)\*\*$', cells[2])
+    return m.group(1) if m else None
+
+
+CLAIM_HEADER = ['ID', 'Claim', 'Kind', 'Scope', 'Source', 'Status', 'Reviews / PRs']
+R10_HEADER = ['Item', 'Entry', 'Verdict (exact)', 'Verdict line', 'r10 note']
+R29A_ID_RE = r'^[A-Z0-9]+(-[A-Za-z0-9]+)+$'
+DELIM_RE = r'^:?-+:?$'
+
+
+def norm_id(cell):
+    """R29a (r10 r2): a first cell normalised for ID recognition: NFKC, Unicode dashes -> '-', whitespace, '*' and
+    backticks stripped."""
+    s = unicodedata.normalize('NFKC', cell)
+    for d in '‐‑‒–—―−﹣－':
+        s = s.replace(d, '-')
+    return s.strip().strip('*`').strip()
+
+
+def table_body(lines, start, ncols):
+    """R29a/R30b (r10 r2): the line indices of a GFM table body after the header at `start`: the delimiter row is
+    lines[start+1]; the body runs to the first blank line or heading. Returns (delimiter ok, [body indices])."""
+    ok = start + 1 < len(lines)
+    if ok:
+        d = [c.strip() for c in split_row(lines[start + 1])]
+        ok = len(d) == ncols and all(re.match(DELIM_RE, c) for c in d)
+    body = []
+    j = start + 2
+    while j < len(lines) and lines[j].strip() and not md_heading(lines[j]):   # r3 (F1): was lstrip().startswith('#')
+        body.append(j)
+        j += 1
+    return ok, body
+
+
+def canonical_row(line, ncols):
+    """R29a/R30b (r10 r2): canonical source form `| c1 | ... | cn |` with exactly n cells."""
+    return line.startswith('| ') and line.endswith(' |') and len(split_row(line)) == ncols
+
+
+def check_r29a(text, base, log):
+    """R29a (r10 r2, PREREG_R10_ADDENDUM_R2.md section 2): whitespace-independent structure of the claim table."""
+    failures = []
+    lines = text.split('\n')
+    heads = [i for i, l in enumerate(lines) if '|' in l and [c.strip() for c in split_row(l)] == CLAIM_HEADER]
+    if len(heads) != 1:
+        failures.append('R29a: claim-table header found %d times' % len(heads))
+        log('R29a: %d problems' % len(failures))
+        return failures
+    ok, body = table_body(lines, heads[0], 7)
+    if not ok:
+        failures.append('R29a: claim-table delimiter row malformed')
+    seen = {}
+    for j in body:
+        l = lines[j]
+        cells = split_row(l)
+        eid = norm_id(cells[0]) if cells else ''
+        if not canonical_row(l, 7):
+            failures.append('R29a: claim-table line %d is not a canonical 7-cell row: %r' % (j + 1, l[:60]))
+            continue
+        if eid not in base:
+            failures.append('R29a: claim-table line %d has ID %r, not in the r9 baseline' % (j + 1, eid))
+            continue
+        seen[eid] = seen.get(eid, 0) + 1
+        if cells[5].strip() != base[eid]:
+            failures.append('R29a: %s status %r differs from the r9 baseline %r' % (eid, cells[5].strip(), base[eid]))
+    for eid in sorted(e for e, k in seen.items() if k > 1):
+        failures.append('R29a: claim-table ID %s occurs %d times' % (eid, seen[eid]))
+    for eid in sorted(set(base) - set(seen)):
+        failures.append('R29a: r9 baseline ID %s has no canonical claim-table row' % eid)
+    inside = set(body) | {heads[0], heads[0] + 1}
+    n_out = 0
+    for i, l in enumerate(lines):
+        if i in inside or '|' not in l:
+            continue
+        cells = split_row(l)
+        if len(cells) >= 6 and re.match(R29A_ID_RE, norm_id(cells[0])):
+            n_out += 1
+            failures.append('R29a: line %d outside the claim table looks like a claim row (%d cells, ID %r)'
+                            % (i + 1, len(cells), norm_id(cells[0])))
+    log('R29a (r2): claim table has %d body lines, %d distinct baseline IDs, %d claim-like lines outside it'
+        % (len(body), len(seen), n_out) if not failures else 'R29a: %d problems' % len(failures))
+    return failures
+
+
+def check_r30b(text, spec, log):
+    """R30b (r10 r2, PREREG_R10_ADDENDUM_R2.md section 2): the r10 table holds exactly the declared rows in canonical
+    5-cell form and no other pipe line occurs in the r10 section."""
+    failures = []
+    i = text.find(spec['r10_heading'])
+    if i < 0:
+        return ['R30b: r10 heading missing']
+    lines = text[i:].split('\n')
+    lev = md_heading_level(lines[0])   # r4 (F1): the section ends only at a heading of level <= the r10 heading's
+    end = next((k for k in range(1, len(lines)) if section_end(lines[k], lev)), len(lines))
+    lines = lines[:end]
+    heads = [k for k, l in enumerate(lines) if '|' in l and [c.strip() for c in split_row(l)] == R10_HEADER]
+    if len(heads) != 1:
+        failures.append('R30b: r10 table header found %d times' % len(heads))
+        log('R30b: %d problems' % len(failures))
+        return failures
+    ok, body = table_body(lines, heads[0], 5)
+    if not ok:
+        failures.append('R30b: r10 table delimiter row malformed')
+    want = [r['item'] for r in spec['rows']]
+    got = []
+    for k in body:
+        l = lines[k]
+        cells = [c.strip() for c in split_row(l)]
+        if not canonical_row(l, 5):
+            failures.append('R30b: r10 table line %r is not a canonical 5-cell row' % l[:60])
+        elif cells[0] not in want:
+            failures.append('R30b: r10 table has an undeclared item %r' % cells[0])
+        else:
+            got.append(cells[0])
+    for it in sorted(set(x for x in got if got.count(x) > 1)):
+        failures.append('R30b: r10 table item %s occurs %d times' % (it, got.count(it)))
+    for it in sorted(set(want) - set(got)):
+        failures.append('R30b: declared r10 item %s has no canonical row' % it)
+    inside = set(body) | {heads[0], heads[0] + 1}
+    for k, l in enumerate(lines):
+        if k not in inside and '|' in l:
+            failures.append('R30b: stray pipe line in the r10 section: %r' % l[:60])
+    log('R30b (r2): r10 table has %d body lines, exactly the %d declared items' % (len(body), len(want))
+        if not failures else 'R30b: %d problems' % len(failures))
+    return failures
+
+
+def check_r10(text, spec, log):
+    """R29-R31 (r10). R29: every register status equals r9_status_baseline.json and the set of register rows
+    equals the baseline set (no row added, removed or duplicated). R30: the r10 per-entry table holds exactly the
+    declared rows; each verdict cell equals the declared word, which is byte-exactly the verdict parsed from the
+    cited verification line; each note cites its locator and tokens, has the required and lacks the forbidden
+    phrases; each mapped entry's Reviews cell names its r10 note. R31: technical-report wording: no sentence near
+    the (0.90,0.1,60) FAIL attributes it to a split-type error without the cluster-correspondence premise;
+    forbidden superseded phrases are absent; required phrases are present; the dated header exists; every
+    [reg: ...] tag of the edited sections quotes the register's Kind and Status exactly."""
+    failures = []
+    with open(R9_STATUS, encoding='utf-8') as fh:
+        base = json.load(fh)['status']
+    file_sha(os.path.relpath(R9_STATUS, ROOT))
+    cur, kind, seen = {}, {}, {}
+    for line in text.split('\n'):
+        if line.startswith('| '):
+            cells = split_row(line)
+            eid = cells[0].strip().strip('*') if len(cells) == 7 else ''
+            if re.match(r'^[A-Z0-9]+(-[A-Za-z0-9]+)+$', eid):
+                seen[eid] = seen.get(eid, 0) + 1
+                cur[eid] = (cells[5].strip(), cells[6].strip())
+                kind[eid] = cells[2].strip()
+    for eid in sorted(e for e, k in seen.items() if k > 1):
+        failures.append('R29: register row %s occurs %d times' % (eid, seen[eid]))
+    n_ok = 0
+    for eid, st in sorted(base.items()):
+        if eid not in cur:
+            failures.append('R29: register row %s of the r9 baseline is missing' % eid)
+        elif cur[eid][0] != st:
+            failures.append('R29: %s status %r differs from the r9 baseline %r' % (eid, cur[eid][0], st))
+        else:
+            n_ok += 1
+    for eid in sorted(set(cur) - set(base)):
+        failures.append('R29: register row %s is not in the r9 baseline (r10 adds no entry)' % eid)
+    log('R29: %d of %d statuses equal the r9 baseline; %d register rows' % (n_ok, len(base), len(cur)))
+    failures += check_r29a(text, base, log)   # r10 r2 (review F1), additive
+    n0 = len(failures)
+    nh, rows = r10_rows(text, spec['r10_heading'])
+    if nh != 1:
+        failures.append('R30: r10 per-entry heading found %d times' % nh)
+    items = [r[0] for r in rows]
+    for it in sorted(set(i for i in items if items.count(i) > 1)):
+        failures.append('R30: r10 table has more than one row for %s' % it)
+    want = {r['item']: r for r in spec['rows']}
+    for it in sorted(set(items) - set(want)):
+        failures.append('R30: r10 table has an undeclared row %s' % it)
+    got = {r[0]: r for r in rows}
+    for it, need in sorted(want.items()):
+        if it not in got:
+            failures.append('R30: r10 note %s (%s) missing' % (it, need['entry_cell']))
+            continue
+        _, ecell, verdict, loc, note = got[it]
+        if ecell != need['entry_cell']:
+            failures.append('R30: %s entry cell %r is not %r' % (it, ecell, need['entry_cell']))
+        if verdict != need['word']:
+            failures.append('R30: %s verdict %r is not exactly %r' % (it, verdict, need['word']))
+        src = r10_source_verdict(need)
+        if src != need['word']:
+            failures.append('R30: %s:%d gives verdict %r for %s, not %r'
+                            % (need['file'], need['line'], src, need['entry_cell'], need['word']))
+        if src != verdict:
+            failures.append('R30: %s verdict cell %r differs from the source verdict %r' % (it, verdict, src))
+        if loc != '`%s:%d`' % (need['file'], need['line']):
+            failures.append('R30: %s locator %r is not `%s:%d`' % (it, loc, need['file'], need['line']))
+        for c in need['cite']:
+            if c not in note:
+                failures.append('R30: %s note does not cite %s' % (it, c))
+        for ph in need['require'] + need.get('require_r1', []):   # require_r1: R30a (r1), additive
+            if ph not in note:
+                failures.append('R30: %s note lacks %r' % (it, ph))
+        for ph in need['forbid']:
+            if ph in note:
+                failures.append('R30: %s note says %r' % (it, ph))
+        for eid in need['entries']:
+            rev = cur.get(eid, ('', ''))[1]
+            if not re.search(r'r10 note: [^·]*\b%s(?: [^·(]*)? \(no status change\)' % re.escape(need['word']), rev):
+                failures.append('R30: Reviews cell of %s does not name its r10 note (%s)' % (eid, need['word']))
+    log('R30: %d r10 notes checked (exact set, verdict words against source lines, locators, citations, phrases)'
+        % len(rows) if len(failures) == n0 else 'R30: %d problems' % (len(failures) - n0))
+    failures += check_r30b(text, spec, log)   # r10 r2 (review F2), additive
+    n0 = len(failures)
+    tr = rd(TECH_REPORT)
+    ts = spec['tr']
+    if not any(l.startswith(ts['header']) for l in tr.split('\n')):
+        failures.append('R31: dated r10 header line missing from the technical report')
+    n_attr = 0
+    n_r1 = [0, 0]   # r1 (PREREG_R10_ADDENDUM_R1.md): R31a attribution sentences, R31b presupposition sentences
+    for k, line in enumerate(tr.split('\n'), 1):
+        for rx in ts['forbidden_re']:
+            m = re.search(rx, line)
+            if m:
+                failures.append('R31: technical report line %d says %r' % (k, m.group(0)))
+        for sent in sentences(line):   # R31b (r1): presuppositions of the misplacement question
+            if re.search(ts['presup_re'], sent):
+                n_r1[1] += 1
+                # clause level: a condition elsewhere in the sentence does not qualify the misplacement clause
+                for cl in re.split(r',\s+', sent):
+                    if re.search(ts['presup_re'], cl) and not re.search(ts['presup_affirm_re'], cl):
+                        failures.append('R31b: technical report line %d presupposes cluster correspondence '
+                                        'unconditionally: %s' % (k, cl[:140]))
+                for rx in ts['deny_re']:
+                    if re.search(rx, sent):
+                        failures.append('R31b: technical report line %d denies the cluster-correspondence '
+                                        'premise: %s' % (k, sent[:140]))
+        if not re.search(ts['attribution_scope_re'], line):
+            continue
+        for sent in sentences(line):   # R31a (r1): affirmative conditional, no denial
+            if re.search(ts['attribution_re'], sent, re.I) or re.search(ts['attribution_ext_re'], sent, re.I):
+                n_r1[0] += 1
+                if not re.search(ts['affirm_re'], sent):
+                    failures.append('R31a: technical report line %d attributes without an affirmative conditional '
+                                    'on the cluster-correspondence premise: %s' % (k, sent[:140]))
+                for rx in ts['deny_re']:
+                    if re.search(rx, sent):
+                        failures.append('R31a: technical report line %d denies the cluster-correspondence '
+                                        'premise: %s' % (k, sent[:140]))
+        for sent in sentences(line):
+            if re.search(ts['attribution_re'], sent, re.I):
+                n_attr += 1
+                if ts['attribution_need'] not in sent:
+                    failures.append('R31: technical report line %d attributes the FAIL without the %s: %s'
+                                    % (k, ts['attribution_need'], sent[:140]))
+    for sp in ts['sections'] + ts.get('sections_r1', []):   # sections_r1: R31c (r1), additive
+        sec = tr_section(tr, sp['head'])
+        if sec is None:
+            failures.append('R31: technical report section %r not found' % sp['head'])
+            continue
+        for ph in sp['phrases']:
+            if ph not in sec:
+                failures.append('R31: technical report %s lacks %r' % (sp['head'].strip(), ph))
+    for rw in ts['rows']:
+        rl = [l for l in tr.split('\n') if l.startswith('| %s |' % rw['row'])]
+        if len(rl) != 1:
+            failures.append('R31: technical report row %s found %d times' % (rw['row'], len(rl)))
+            continue
+        for ph in rw['phrases']:
+            if ph not in rl[0]:
+                failures.append('R31: technical report row %s lacks %r' % (rw['row'], ph))
+    n_tags = 0
+    for head in ts['tag_sections']:
+        sec = tr_section(tr, head) or ''
+        for tg in re.findall(r'\[reg: ([^\]]+)\]', sec):
+            for part in tg.split(' · '):
+                f = [x.strip() for x in part.split(';')]
+                if len(f) != 3:
+                    continue   # short-form tags ([reg: ID]) carry no Kind/Status to compare
+                n_tags += 1
+                eid, kd, st = f
+                if eid not in cur:
+                    failures.append('R31: tag in %s names absent entry %s' % (head.strip(), eid))
+                elif kind[eid] != kd or cur[eid][0] != st:
+                    failures.append('R31: tag %r in %s does not quote the register (%s; %s)'
+                                    % (part, head.strip(), kind[eid], cur[eid][0]))
+    log('R31: header, %d forbidden patterns, %d attribution sentences (all conditional), %d sections, %d rows, '
+        '%d register tags checked' % (len(ts['forbidden_re']), n_attr, len(ts['sections']), len(ts['rows']), n_tags)
+        if len(failures) == n0 else 'R31: %d problems' % (len(failures) - n0))
+    log('R31a/R31b (r1): %d attribution sentences affirmatively conditional and undenied; %d presupposition '
+        'sentences conditional on cluster correspondence; %d r1 sections' % (n_r1[0], n_r1[1], len(ts.get('sections_r1', []))))
+    failures += check_r31d(tr, ts, log)   # r10 r3 (review F2), additive
+    failures += check_r31e(log)   # r10 r4 (new task: article and report wording), additive
+    log('R29-R31: %d problems' % len(failures))
+    return failures
+
+
+# ---------------------------------------------------------------- r11 (D1 r11 with D2 r17), additive
+R10_STATUS = os.path.join(HERE, 'r10_status_baseline.json')    # r11: R32 baseline of the unedited r10 register
+VALUE_MAP_R11 = os.path.join(HERE, 'value_map_r11.json')      # r11: R33/R34 draft-wording and value specs
+MAPPING_R11 = os.path.join(HERE, 'review_mapping_r11.json')   # r11: verdict map (B6D-21 ... B6D-37); no record
+R11_ID_RE = r'^[A-Z0-9]+(-[A-Za-z0-9]+)+$'
+
+
+def r11_section(text, heading):
+    """R33 (r11): (number of heading occurrences, lines after the first occurrence up to the next real heading)."""
+    n = sum(1 for l in text.split('\n') if l.strip() == heading)
+    lines = text.split('\n')
+    idx = [i for i, l in enumerate(lines) if l.strip() == heading]
+    if not idx:
+        return n, []
+    out = []
+    for l in lines[idx[0] + 1:]:
+        if md_heading_level(l):
+            break
+        out.append(l)
+    return n, out
+
+
+def check_r11(text, vmap, rmap, log):
+    """R32-R34 (r11, PREREG_R11.md section 4). R32: every register status and the SHA-256 of every row's
+    Claim/Kind/Scope/Source cells equal r10_status_baseline.json; same row set; no duplicate; the dated r11 revision
+    note exists once. R33: the r11 notes table has exactly the 17 declared rows; each verdict cell equals the
+    declared word, byte-exactly the verdict field of the declared verdicts.csv line and of the declared
+    VERIFICATION.md table line; the locator is exact; required phrases present, forbidden phrases absent; each
+    Reviews/PRs cell carries its r11 flag; every decimal in the block is a value-map literal held by its source.
+    R34: technical-report and article wording (header, forbidden patterns, required phrases, exact tags,
+    the R_0=36 joint-limit sentence rule, the article restriction)."""
+    failures = []
+    with open(R10_STATUS, encoding='utf-8') as fh:
+        base = json.load(fh)
+    file_sha(os.path.relpath(R10_STATUS, ROOT))
+    cur, kind, rowline, seen = {}, {}, {}, {}
+    for line in text.split('\n'):
+        if line.startswith('| '):
+            cells = split_row(line)
+            eid = cells[0].strip().strip('*') if len(cells) == 7 else ''
+            if re.match(R11_ID_RE, eid):
+                seen[eid] = seen.get(eid, 0) + 1
+                h = hashlib.sha256('\x1f'.join(c.strip() for c in cells[1:5]).encode('utf-8')).hexdigest()
+                cur[eid] = (cells[5].strip(), h, cells[6])
+                kind[eid] = cells[2].strip()
+                rowline[eid] = line
+    for eid in sorted(e for e, k in seen.items() if k > 1):
+        failures.append('R32: register row %s occurs %d times' % (eid, seen[eid]))
+    n_st = n_cell = 0
+    for eid, st in sorted(base['status'].items()):
+        if eid not in cur:
+            failures.append('R32: register row %s of the r10 baseline is missing' % eid)
+            continue
+        if cur[eid][0] != st:
+            failures.append('R32: %s status %r differs from the r10 baseline %r' % (eid, cur[eid][0], st))
+        else:
+            n_st += 1
+        if cur[eid][1] != base['cells_sha256'][eid]:
+            failures.append('R32: %s Claim/Kind/Scope/Source cells differ from the r10 baseline' % eid)
+        else:
+            n_cell += 1
+    for eid in sorted(set(cur) - set(base['status'])):
+        failures.append('R32: register row %s is not in the r10 baseline (r11 adds no entry)' % eid)
+    nrev = sum(1 for l in text.split('\n') if l.startswith(rmap['revision_heading']))
+    if nrev != 1:
+        failures.append('R32: r11 revision note heading found %d times' % nrev)
+    log('R32: %d of %d statuses and %d of %d Claim/Kind/Scope/Source cell hashes equal the r10 baseline; '
+        '%d register rows' % (n_st, len(base['status']), n_cell, len(base['cells_sha256']), len(cur)))
+    # R33: notes table
+    n0 = len(failures)
+    nh, sec = r11_section(text, rmap['notes_heading'])
+    if nh != 1:
+        failures.append('R33: r11 notes heading found %d times' % nh)
+    rows = []
+    for l in sec:
+        if l.startswith('|'):
+            c = [x.strip() for x in split_row(l)]
+            if c and c[0] not in ('Item',) and not re.match(r'^-+$', c[0]):
+                rows.append(c)
+    items = [r[0] for r in rows]
+    want = {r['item']: r for r in rmap['rows']}
+    for it in sorted(set(i for i in items if items.count(i) > 1)):
+        failures.append('R33: r11 table has more than one row for %s' % it)
+    for it in sorted(set(items) - set(want)):
+        failures.append('R33: r11 table has an undeclared row %s' % it)
+    if len(rmap['rows']) != 17:
+        failures.append('R33: review_mapping_r11.json declares %d rows, not 17' % len(rmap['rows']))
+    csv_lines = rd(rmap['verdicts_csv']).split('\n')
+    ver_lines = rd(rmap['verification']).split('\n')
+    bad_words = [re.compile(p, re.I) for p in rmap['forbidden_note_re']]
+    for it, need in sorted(want.items()):
+        got = [r for r in rows if r[0] == it]
+        if not got:
+            failures.append('R33: r11 note %s missing' % it)
+            continue
+        r = got[0]
+        if len(r) != 4:
+            failures.append('R33: r11 note %s has %d cells, not 4' % (it, len(r)))
+            continue
+        _, verdict, loc, note = r
+        if verdict != need['word']:
+            failures.append('R33: %s verdict %r is not exactly %r' % (it, verdict, need['word']))
+        f = next(csv.reader([csv_lines[need['csv_line'] - 1]]))
+        if f[0] != need['entry'] or f[2] != verdict:
+            failures.append('R33: %s:%d gives %r for %s, not the note verdict %r'
+                            % (rmap['verdicts_csv'], need['csv_line'], f[2], f[0], verdict))
+        vc = [x.strip() for x in split_row(ver_lines[need['ver_line'] - 1])]
+        if len(vc) < 3 or vc[0].strip('*') != need['entry'] or vc[2].strip('`') != verdict:
+            failures.append('R33: VERIFICATION.md:%d does not give verdict %r for %s'
+                            % (need['ver_line'], verdict, need['entry']))
+        want_loc = '`%s:%d` · `VERIFICATION.md:%d`' % (rmap['verdicts_csv'], need['csv_line'], need['ver_line'])
+        if loc != want_loc:
+            failures.append('R33: %s locator %r is not %r' % (it, loc, want_loc))
+        for ph in need['require']:
+            if ph not in note:
+                failures.append('R33: %s note lacks %r' % (it, ph))
+        for rx in bad_words:
+            m = rx.search(note)
+            if m:
+                failures.append('R33: %s note says %r' % (it, m.group(0)))
+        eid = need['entry']
+        if eid not in cur or need['reviews_flag'] not in cur[eid][2]:
+            failures.append('R33: Reviews/PRs cell of %s lacks %r' % (eid, need['reviews_flag']))
+    block = '\n'.join(sec)
+    masked = block
+    for v in vmap['values']:
+        if v['literal'] not in block:
+            continue
+        masked = masked.replace(v['literal'], ' ')
+        src = rowline.get(v['register'], '') if 'register' in v else rd(v['file'])
+        if v['literal'] not in src:
+            failures.append('R33: value %r is not held by its source %s' % (v['literal'], v.get('register', v.get('file'))))
+    masked = re.sub(r'§\d+(?:\.\d+)*', ' ', masked)   # section references are not values
+    for m in re.finditer(r'\d+\.\d+', masked):
+        failures.append('R33: r11 notes contain the unmapped number %r' % m.group(0))
+    log('R33: %d r11 notes checked (exact set, verdict words against verdicts.csv and VERIFICATION.md lines, '
+        'locators, phrases, Reviews flags, values)' % len(rows) if len(failures) == n0
+        else 'R33: %d problems' % (len(failures) - n0))
+    # R34: draft wording
+    n0 = len(failures)
+    tr = rd(TECH_REPORT)
+    art = rd(ARTICLE)
+    if not any(l.startswith(vmap['tr_header']) for l in tr.split('\n')):
+        failures.append('R34: dated r11 header line missing from the technical report')
+    forb = [re.compile(p) for p in vmap['forbidden_re']]
+    joint = re.compile(vmap['joint36']['subject_re'])
+    neg = re.compile(vmap['joint36']['negation_re'])
+    nu = 0
+    for path, body in ((TECH_REPORT, tr), (ARTICLE, art)):
+        units = [('line %d' % k, l) for k, l in enumerate(body.split('\n'), 1)]
+        units += [('block at lines %d-%d' % (a, b), blk) for a, b, blk in md_blocks(body)]
+        for where, u in units:
+            nu += 1
+            for rx in forb:
+                m = rx.search(u)
+                if m:
+                    failures.append('R34: %s %s says %r' % (os.path.basename(path), where, m.group(0)))
+            for s in sentences(u):
+                if joint.search(s) and not neg.search(s):
+                    failures.append('R34: %s %s states a joint limit at R_0=36 without a negation: %r'
+                                    % (os.path.basename(path), where, s[:120]))
+    n_tags = 0
+    for un in vmap['tr_units']:
+        hits = [l for l in tr.split('\n') if un['anchor'] in l]
+        if len(hits) != 1:
+            failures.append('R34: technical report unit %s found %d times' % (un['name'], len(hits)))
+            continue
+        for ph in un['require']:
+            if ph not in hits[0]:
+                failures.append('R34: technical report unit %s lacks %r' % (un['name'], ph))
+        for tg in re.findall(r'\[reg: ([^\]]+)\]', hits[0]):
+            fl = [x.strip() for x in tg.split(';')]
+            if len(fl) != 3:
+                continue
+            n_tags += 1
+            if fl[0] not in cur:
+                failures.append('R34: tag in %s names absent entry %s' % (un['name'], fl[0]))
+            elif kind[fl[0]] != fl[1] or cur[fl[0]][0] != fl[2]:
+                failures.append('R34: tag %r in %s does not quote the register (%s; %s)'
+                                % (tg, un['name'], kind[fl[0]], cur[fl[0]][0]))
+    for ph in vmap['article_require']:
+        if art.count(ph) != 1:
+            failures.append('R34: article contains %r %d times, not once' % (ph, art.count(ph)))
+    log('R34: header, %d forbidden patterns and the R_0=36 joint-limit rule over %d lines and blocks of the '
+        'technical report and the article, %d units, %d register tags, %d article phrases'
+        % (len(forb), nu, len(vmap['tr_units']), n_tags, len(vmap['article_require']))
+        if len(failures) == n0 else 'R34: %d problems' % (len(failures) - n0))
+    log('R32-R34: %d problems' % len(failures))
+    return failures
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('--corrupt', help='ENTRY:TOKEN negative control')
@@ -1911,6 +2585,31 @@ def main():
                     help='r8 negative control: duplicate the register row of ENTRY in memory')
     ap.add_argument('--r7-tr-inject', metavar='TEXT',
                     help='r7 revision negative control: insert bullet TEXT at the end of TR section 3.13 in memory')
+    ap.add_argument('--r10-verdict', nargs=2, metavar=('ITEM', 'WORD'),
+                    help='r10 negative control: replace the verdict cell of ITEM in the r10 notes in memory')
+    ap.add_argument('--r10-drop-note', metavar='ITEM', help='r10 negative control: remove the r10 note ITEM in memory')
+    ap.add_argument('--r10-dup-note', metavar='ITEM', help='r10 negative control: duplicate the r10 note ITEM in memory')
+    ap.add_argument('--r10-note-replace', nargs=3, metavar=('ITEM', 'OLD', 'NEW'),
+                    help='r10 negative control: replace OLD by NEW in the r10 note ITEM (all cells) in memory')
+    ap.add_argument('--r10-tr-replace', nargs=2, metavar=('OLD', 'NEW'),
+                    help='r10 negative control: replace OLD by NEW in the technical report in memory')
+    ap.add_argument('--r10-drop-row', metavar='ENTRY',
+                    help='r10 negative control: delete the register row of ENTRY in memory')
+    ap.add_argument('--r10-reg-replace', nargs=2, metavar=('OLD', 'NEW'),
+                    help='r10 r2 negative control: replace one exact occurrence of OLD by NEW in the register in memory')
+    ap.add_argument('--r10-art-replace', nargs=2, metavar=('OLD', 'NEW'),
+                    help='r10 r4 control: replace one exact occurrence of OLD by NEW in the article in memory')
+    ap.add_argument('--r11-reg-replace', nargs=2, metavar=('OLD', 'NEW'),
+                    help='r11 negative control: replace one exact occurrence of OLD by NEW in the register in memory')
+    ap.add_argument('--r11-tr-replace', nargs=2, metavar=('OLD', 'NEW'),
+                    help='r11 negative control: replace one exact occurrence of OLD by NEW in the technical report')
+    ap.add_argument('--r11-art-replace', nargs=2, metavar=('OLD', 'NEW'),
+                    help='r11 negative control: replace one exact occurrence of OLD by NEW in the article in memory')
+    ap.add_argument('--r11-promote', nargs=2, metavar=('ENTRY', 'STATUS'),
+                    help='r11 negative control: set the status cell of register row ENTRY in memory')
+    ap.add_argument('--r11-r34-sources', nargs=2, metavar=('TR', 'ART'),
+                    help='r11 addendum 1 positive control: read the technical report and the article from these files '
+                         '(for example the reconstructed pre-correction drafts in data/lab/scratch/) in memory')
     ap.add_argument('--brief', action='store_true', help="do not print per-token 'ok' lines")
     args = ap.parse_args()
     out = []
@@ -2040,6 +2739,122 @@ def main():
         mapping[k].update(mapping8[k])
     with open(VALUE_MAP_R8, encoding='utf-8') as fh:
         vmap8 = json.load(fh)
+    # r10: other review records only (additive; may not redefine anything earlier)
+    with open(MAPPING_R10, encoding='utf-8') as fh:
+        mapping10 = json.load(fh)
+    if mapping10['status_rule_sha256'] != mapping['status_rule_sha256']:
+        pre0.append('review_mapping_r10.json records a different status-rule hash than review_mapping_r2.json')
+    if mapping10['artifacts'] or mapping10['entries']:
+        pre0.append('review_mapping_r10.json must add no artifact and no entry mapping')
+    for k in ('artifacts', 'other_records', 'entries'):
+        for key in mapping10[k]:
+            if key in mapping[k]:
+                pre0.append('review_mapping_r10.json redefines %s %s of an earlier mapping' % (k, key))
+        mapping[k].update(mapping10[k])
+    with open(VALUE_MAP_R10, encoding='utf-8') as fh:
+        vmap10 = json.load(fh)
+    if args.r10_verdict or args.r10_drop_note or args.r10_dup_note or args.r10_note_replace:
+        tgt = (args.r10_verdict or args.r10_note_replace or [args.r10_drop_note or args.r10_dup_note])[0]
+        i10 = reg_text.find(vmap10['r10_heading'])
+        lines = reg_text[i10:].split('\n')
+        hit = False
+        for i, l in enumerate(lines):
+            if l.startswith('| %s |' % tgt) and len(split_row(l)) == 5:
+                cells = split_row(l)
+                if args.r10_verdict:
+                    cells[2] = ' %s ' % args.r10_verdict[1]
+                    lines[i] = '|' + '|'.join(cells) + '|'
+                    log('NEGATIVE CONTROL: r10 verdict of %s -> %s in memory (R30 must catch it)' % (tgt, args.r10_verdict[1]))
+                elif args.r10_note_replace:
+                    if args.r10_note_replace[1] not in l:
+                        break
+                    lines[i] = l.replace(args.r10_note_replace[1], args.r10_note_replace[2])
+                    log('NEGATIVE CONTROL: r10 note %s: %r -> %r in memory (R30 must catch it)'
+                        % (tgt, args.r10_note_replace[1], args.r10_note_replace[2]))
+                elif args.r10_drop_note:
+                    lines[i] = ''
+                    log('NEGATIVE CONTROL: r10 note %s removed in memory (R30 must catch it)' % tgt)
+                else:
+                    lines.insert(i + 1, l)
+                    log('NEGATIVE CONTROL: r10 note %s duplicated in memory (R30 must catch it)' % tgt)
+                hit = True
+                break
+        if not hit:
+            pre0.append('r10 control target %s not found' % tgt)
+        reg_text = reg_text[:i10] + '\n'.join(lines)
+    if args.r10_drop_row:
+        lines = reg_text.split('\n')
+        hit = [i for i, l in enumerate(lines) if l.startswith('| %s |' % args.r10_drop_row) and len(split_row(l)) == 7]
+        if len(hit) != 1:
+            pre0.append('r10 control row %s found %d times' % (args.r10_drop_row, len(hit)))
+        else:
+            del lines[hit[0]]
+            reg_text = '\n'.join(lines)
+            log('NEGATIVE CONTROL: register row %s deleted in memory (R29 must catch it)' % args.r10_drop_row)
+    if args.r10_reg_replace:   # r10 r2 (PREREG_R10_ADDENDUM_R2.md section 3)
+        if reg_text.count(args.r10_reg_replace[0]) != 1:
+            pre0.append('r10 register control text found %d times' % reg_text.count(args.r10_reg_replace[0]))
+        else:
+            reg_text = reg_text.replace(args.r10_reg_replace[0], args.r10_reg_replace[1], 1)
+            log('NEGATIVE CONTROL: register text replaced in memory (R29a/R30b must catch it): %r -> %r'
+                % (args.r10_reg_replace[0][:60], args.r10_reg_replace[1][:60]))
+    if args.r10_tr_replace:
+        trt = TAMPER.get(TECH_REPORT, rd(TECH_REPORT))
+        if trt.count(args.r10_tr_replace[0]) != 1:
+            pre0.append('r10 TR control text found %d times' % trt.count(args.r10_tr_replace[0]))
+        TAMPER[TECH_REPORT] = trt.replace(args.r10_tr_replace[0], args.r10_tr_replace[1], 1)
+        log('NEGATIVE CONTROL: technical report text replaced in memory (R31 must catch it): %r -> %r'
+            % (args.r10_tr_replace[0][:80], args.r10_tr_replace[1][:80]))
+    if args.r10_art_replace:   # r10 r4 (PREREG_R10_ADDENDUM_R4.md section 3)
+        art = TAMPER.get(ARTICLE, rd(ARTICLE))
+        if art.count(args.r10_art_replace[0]) != 1:
+            pre0.append('r10 article control text found %d times' % art.count(args.r10_art_replace[0]))
+        TAMPER[ARTICLE] = art.replace(args.r10_art_replace[0], args.r10_art_replace[1], 1)
+        log('NEGATIVE CONTROL: article text replaced in memory (R31e must catch it): %r -> %r'
+            % (args.r10_art_replace[0][:80], args.r10_art_replace[1][:80]))
+    # r11 (PREREG_R11.md section 4): spec files and in-memory negative controls, additive
+    with open(MAPPING_R11, encoding='utf-8') as fh:
+        mapping11 = json.load(fh)
+    if mapping11['status_rule_sha256'] != mapping['status_rule_sha256']:
+        pre0.append('review_mapping_r11.json records a different status-rule hash than review_mapping_r2.json')
+    if mapping11['artifacts'] or mapping11['entries'] or mapping11['other_records']:
+        pre0.append('review_mapping_r11.json must add no artifact, record or entry mapping')
+    with open(VALUE_MAP_R11, encoding='utf-8') as fh:
+        vmap11 = json.load(fh)
+    if args.r11_reg_replace:
+        if reg_text.count(args.r11_reg_replace[0]) != 1:
+            pre0.append('r11 register control text found %d times' % reg_text.count(args.r11_reg_replace[0]))
+        else:
+            reg_text = reg_text.replace(args.r11_reg_replace[0], args.r11_reg_replace[1], 1)
+            log('NEGATIVE CONTROL: register text replaced in memory (R32/R33 must catch it): %r -> %r'
+                % (args.r11_reg_replace[0][:60], args.r11_reg_replace[1][:60]))
+    if args.r11_promote:
+        lines = reg_text.split('\n')
+        hit = 0
+        for i, l in enumerate(lines):
+            c = split_row(l) if l.startswith('| ') else []
+            if len(c) == 7 and c[0].strip().strip('*') == args.r11_promote[0]:
+                c[5] = ' %s ' % args.r11_promote[1]
+                lines[i] = '|' + '|'.join(c) + '|'
+                hit += 1
+        if hit != 1:
+            pre0.append('r11 promote target %s found %d times' % (args.r11_promote[0], hit))
+        reg_text = '\n'.join(lines)
+        log('NEGATIVE CONTROL: status of %s set to %s in memory (R32 must catch it)' % tuple(args.r11_promote))
+    if args.r11_r34_sources:   # r11 addendum 1 (PREREG_R11_ADDENDUM_1.md section 3): positive control, in memory
+        for src, path in zip(args.r11_r34_sources, (TECH_REPORT, ARTICLE)):
+            rd(path)
+            with open(src, encoding='utf-8') as fh:
+                TAMPER[path] = fh.read()
+            log('POSITIVE CONTROL: %s read from %s in memory (R34 must flag it)' % (os.path.basename(path), src))
+    for flag, path in ((args.r11_tr_replace, TECH_REPORT), (args.r11_art_replace, ARTICLE)):
+        if flag:
+            t = TAMPER.get(path, rd(path))
+            if t.count(flag[0]) != 1:
+                pre0.append('r11 control text found %d times in %s' % (t.count(flag[0]), path))
+            TAMPER[path] = t.replace(flag[0], flag[1], 1)
+            log('NEGATIVE CONTROL: %s text replaced in memory (R34 must catch it): %r -> %r'
+                % (os.path.basename(path), flag[0][:80], flag[1][:80]))
     if args.r8_verdict or args.r8_drop_note or args.r8_cite:
         tgt = (args.r8_verdict or args.r8_cite or [args.r8_drop_note])[0]
         i8 = reg_text.find(vmap8['r8_heading'])
@@ -2293,6 +3108,8 @@ def main():
         r7status = json.load(fh)['status']
     failures += check_r8(reg_text, vmap8, r7status, log, r9_new=vmap9['r9_new_ids'])
     failures += check_r9(reg_text, vmap9, log)
+    failures += check_r10(reg_text, vmap10, log)   # r10: R29-R31 (additive)
+    failures += check_r11(reg_text, vmap11, mapping11, log)   # r11: R32-R34 (additive)
     records = load_records(mapping, drop_task=args.drop_record)
     failures += check_reviews(reg_text, mapping, baseline, records, cited_override, log)
     log('files read (SHA-256):')

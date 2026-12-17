@@ -1,0 +1,46 @@
+# D3 r3 sentence-level diff (splitter: split_sentences of sim/lab/d3_article/check_article.py)
+# command: python3 -I data/lab/d3_article/r3/edits.py
+post-edit article sha256 e16d654b87a6990fbffe4775be5929512b41422ca10a8d928074afaa886a5172
+reconstructed pre-edit article sha256 48e50dfd3f42e9486b15fa9afbe8765e377f72852a25ea3c3038bb3e6603fd58 (pinned 48e50dfd3f42e9486b15fa9afbe8765e377f72852a25ea3c3038bb3e6603fd58): MATCH
+body sentences: pre 240, post 240
+
+CHANGED  finding=S042  body-words +0
+  - The project's equations are identified as a special case of their model [reg-unrev: B1-13] [UNREVIEWED – not eligible for release text].
+  + The project's stationary radial equations are a special case of their model [reg-unrev: B1-13] [UNREVIEWED – not eligible for release text].
+
+CHANGED  finding=S069  body-words +2
+  - At the lowest frequency sampled, the ratio of C to the square root of the charge is 2.51% below the value of a large-charge estimate by Levin and Rubakov, once both are put in the same normalization, and the gap shrinks steadily as the frequency decreases over the sampled rows; a finite sample is not a limit [reg: B2-15, B2-43].
+  + At the lowest frequency of the 31-row sample, the ratio of C to the square root of the charge is 2.51% below the value of a large-charge estimate by Levin and Rubakov, once both are put in the same normalization, and the gap shrinks steadily as the frequency decreases over those rows; a finite sample is not a limit [reg: B2-15, B2-43].
+
+CHANGED  finding=S089  body-words +5
+  - In this model's two-body computations they attract each other through the massless σ field [reg: B6C-02].
+  + In this model's constrained in-phase two-body computations, at sampled separations, they attract each other through the massless σ field [reg: B6C-02, B6C-14].
+
+CHANGED  finding=S096  body-words +0
+  - Under further conditions (computational boxes with a radial extent of at least 64 units and a length of 80 units along the axis, four named grids, a capped iterative solver, the constrained in-phase configuration just described, only the three sampled separations 24, 30 and 36 units, and with the origin-centred Robin condition at the outer edge of the box), three bounds held at every sampled point of those finite grids: the corrected midplane force is attractive and within 1% of the Newtonian value, its on-grid part is within 1.1% of a simple monopole control, and the slope of the energy is within 1.9% of the corrected force, while in the joint limit of larger boxes and finer grids, examined only at separation 24, the third bound is undecided [reg: B6C-12] [reg-unrev: B6D-31] [UNREVIEWED – not eligible for release text].
+  + Under further conditions (computational boxes with a radial extent of at least 64 units and a half-length of 80 units along the axis, four named grids, a capped iterative solver, the constrained in-phase configuration just described, only the three sampled separations 24, 30 and 36 units, and with the origin-centred Robin condition at the outer edge of the box), three bounds held at every sampled point of those finite grids: the corrected midplane force is attractive and within 1% of the Newtonian value, its on-grid part is within 1.1% of a simple monopole control, and the slope of the energy is within 1.9% of the corrected force, while in the joint limit of larger boxes and finer grids, examined only at separation 24, the third bound is undecided [reg: B6C-12] [reg-unrev: B6D-31] [UNREVIEWED – not eligible for release text].
+
+CHANGED  finding=S098  body-words +1
+  - With the origin-centred Robin condition, the historical statement that the force ratio to Newton is approximately one survives only as a box-dependent observation at the level of 1 to 2%, and the energy-slope comparison fails its 2% test for some smaller boxes; these failures depend on the exterior condition, being absent on the same grids under the two-centre condition described below, and they cannot be stated as condition-independent [reg: B6C-12, B6D-24].
+  + With the origin-centred Robin condition, the historical statement that the force ratio to Newton is approximately one survives only as a box-dependent observation at the level of 1 to 2%, and the energy-slope comparison fails its 2% test for some smaller boxes; with converged σ fields these failures depend on the exterior condition, being absent on the same grids under the two-centre condition, and they cannot be stated as condition-independent [reg: B6C-12, B6D-24].
+
+CHANGED  finding=S112  body-words -1
+  - On the four binding grids the force-to-Newton bound on its own has so far held under both tested conditions, but the two-centre evidence for it is not yet reviewed, and this quantity has no admissible extrapolation to the joint limit under the pre-registered rule [reg-unrev: B6D-15, B6D-36] [UNREVIEWED – not eligible for release text].
+  + On the four binding grids the force-to-Newton bound on its own has held with converged σ fields under both tested conditions, on evidence not yet reviewed, and at separation 24 this quantity has no admissible extrapolation to the joint limit under the pre-registered rule [reg-unrev: B6D-04, B6D-15, B6D-36] [UNREVIEWED – not eligible for release text].
+
+CHANGED  finding=S139  body-words +0
+  - Across 16 settings of this radial finite-matrix problem, the outcome depends on which numerical tolerance is used to read printed values: under the prospective reading, 15 of the 15 tested settings return the verdict the protocol calls INDEX-ZERO-PROVEN, under the stricter step-1 reading only 4 of the 15 do, and owner decision OD-005, which would choose between the readings, is still open [reg: B4K-12].
+  + Across 16 settings of this radial finite-matrix problem, the outcome at the other 15 depends on which numerical tolerance is used to read printed values: under the prospective reading, all 15 return the verdict the protocol calls INDEX-ZERO-PROVEN, under the stricter step-1 reading only 4 of the 15 do, and owner decision OD-005, which would choose between the readings, is still open [reg: B4K-12].
+
+CHANGED  finding=S205  body-words -8
+  - The model has a long-range scalar attraction, but no derived spin-2 sector, no derived light bending and no relativistic gravity [reg: B6-03] [reg-unrev: B6-01] [UNREVIEWED – not eligible for release text].
+  + The model has no derived spin-2 sector and no derived light bending [reg: B6-03] [reg-unrev: B6-01] [UNREVIEWED – not eligible for release text].
+
+CHANGED  finding=S206  body-words +2
+  - Whether any version of this model class could supply one is open [reg-unrev: B6-13] [UNREVIEWED – not eligible for release text].
+  + Whether any equation of this model class could fix the tensor coupling is open [reg-unrev: B6-13] [UNREVIEWED – not eligible for release text].
+
+changed 9, added 0, removed 0; changes not tied to a finding: 0
+findings with a changed sentence: S042, S069, S089, S096, S098, S112, S139, S205, S206 (9 of 9)
+net body-word change over changed sentences: +1
+RESULT: OK (every changed body sentence belongs to exactly the APPLIED findings; nothing else changed)

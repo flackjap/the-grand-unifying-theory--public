@@ -1,0 +1,36 @@
+$ python3 -IB sim/lab/d1_register/check_register.py --brief '--r10-reg-replace' '| B4K-32 | Derivation (premises: B4K-29, B4K-31, and the frozen step-`3b` `dgeev …[1129 chars]…  conditional on cluster correspondence, FAIL stays counted |' '|B4K-32 | Derivation (premises: B4K-29, B4K-31, and the frozen step-`3b` `dgeev` …[1129 chars]…  conditional on cluster correspondence, FAIL stays counted |'
+NEGATIVE CONTROL: register text replaced in memory (R29a/R30b must catch it): '| B4K-32 | Derivation (premises: B4K-29, B4K-31, and the fro' -> '|B4K-32 | Derivation (premises: B4K-29, B4K-31, and the froz'
+R29: 296 of 297 statuses equal the r9 baseline; 296 register rows
+R29a: 2 problems
+R30: 1 problems
+R30b (r2): r10 table has 13 body lines, exactly the 13 declared items
+R31: 5 problems
+R31a/R31b (r1): 8 attribution sentences affirmatively conditional and undenied; 2 presupposition sentences conditional on cluster correspondence; 3 r1 sections
+R31d (r3): 886 logical blocks (9 soft-wrapped over several lines); 8 attribution and 2 presupposition sentences, all conditional
+R31e (r4): 5 forbidden patterns, 0 hits in 2202 lines and logical blocks of the technical report and the article; 2 required article caveats present
+R29-R31: 9 problems
+FAIL: coverage table B4k col 1 names absent entry B4K-32
+FAIL: coverage table B4k col 2 names absent entry B4K-32
+FAIL: R15: REPORT_STEP3C.md:14 maps to absent entry B4K-32
+FAIL: R18: entry B4K-32 not found
+FAIL: R18: B4K-32 lacks the verdict word '**The FAIL stays counted as a FAIL**'
+FAIL: B4K-32: Claim/Kind/Scope/Source differ from the r6 snapshot (R19)
+FAIL: R20: B4K-32 status None differs from the r6 baseline 'REVIEWED-SAME-PROVIDER'
+FAIL: B4K-32: Claim/Kind/Scope/Source differ from the r7 snapshot (R23)
+FAIL: R24: B4K-32 status None differs from the r7 baseline 'REVIEWED-SAME-PROVIDER'
+FAIL: R27: B4K-32 status None differs from the r8 baseline 'REVIEWED-SAME-PROVIDER'
+FAIL: R29: register row B4K-32 of the r9 baseline is missing
+FAIL: R29a: claim-table line 614 is not a canonical 7-cell row: '|B4K-32 | Derivation (premises: B4K-29, B4K-31, and the froz'
+FAIL: R29a: r9 baseline ID B4K-32 has no canonical claim-table row
+FAIL: R30: Reviews cell of B4K-32 does not name its r10 note (MISSING-PREMISE)
+FAIL: R31: tag in ### 3.16 names absent entry B4K-32
+FAIL: R31: tag in ### 3.23 names absent entry B4K-32
+FAIL: R31: tag in ### 7.4 names absent entry B4K-32
+FAIL: R31: tag in ### 7.12 names absent entry B4K-32
+FAIL: R31: tag in ### 11.4 names absent entry B4K-32
+FAIL: mapping names absent entry B4K-32
+FAIL: B4K-32: row in '### Per-entry notes, r2: artifacts without a revision label' names an absent entry
+FAIL: register header does not quote the current counts line '| B4k-s3c | 0 → 2 | 0 → 0 | 0 → 4 | 0 → 0 | 0 → 0 | 0 → 0 | 0 → 0 | 0 → 6 |'
+FAIL: register header does not quote the current counts line '| ALL | 133 → 190 | 3 → 2 | 0 → 36 | 0 → 0 | 0 → 45 | 0 → 0 | 19 → 23 | 155 → 296 |'
+RESULT: FAIL (23 problems)
+exit status: 1; expected failure text present: True

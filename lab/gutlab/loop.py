@@ -8,6 +8,7 @@ from __future__ import annotations
 
 import datetime as dt
 import fcntl
+import fnmatch
 import json
 import os
 import re
@@ -30,6 +31,67 @@ class Stop(Exception):
     def __init__(self, msg: str, kind: str = "BUDGET"):
         super().__init__(msg)
         self.kind = kind
+
+
+class TaskError(Exception):
+    """A recoverable, task-level error: the task is HELD for operator recovery and the run continues.
+    Only errors known to be confined to one task's own workspace may use it. Isolation, authorization,
+    disclosure, policy-integrity and repository-integrity failures must never be raised as TaskError:
+    they end the run (fail closed)."""
+
+
+class BasePatchConflict(TaskError):
+    """A task's base patch (its previous revision or a continue_from source) does not apply to current main."""
+
+
+ACTIVE = ("OPEN", "IN_PROGRESS", "DEFERRED", "HELD")   # tasks that own their write scope
+_WILD = re.compile(r"[*?\[]")
+
+
+def _scope_split(g: str) -> tuple[list[str], str | None]:
+    """A scope glob's literal directory prefix and its first wildcard segment (None for an exact path)."""
+    segs = g.strip("/").split("/")
+    for i, seg in enumerate(segs):
+        if _WILD.search(seg):
+            return segs[:i], seg
+    return segs, None
+
+
+def scopes_overlap(a: str, b: str) -> bool:
+    """True when two write scopes could create or change the same path and at least one of them is a
+    wildcard (an artifact area). Two identical exact paths are a shared edit target, not a conflict:
+    such edits are revalidated when each patch is applied (2026-12-17)."""
+    pa, wa = _scope_split(a)
+    pb, wb = _scope_split(b)
+    if wa is None and wb is None:
+        return False
+    if wa is None or wb is None:   # an exact path against an artifact area: a conflict only if it lies inside
+        exact, (pre, wild) = (pa, (pb, wb)) if wa is None else (pb, (pa, wa))
+        if exact[:len(pre)] != pre or len(exact) <= len(pre):
+            return False
+        return wild == "**" or fnmatch.fnmatchcase(exact[len(pre)], wild)
+    n = min(len(pa), len(pb))
+    if pa[:n] != pb[:n]:
+        return False
+    if len(pa) != len(pb):   # one area is inside the other
+        shorter_wild = wa if len(pa) < len(pb) else wb
+        deeper = pb if len(pa) < len(pb) else pa
+        return shorter_wild == "**" or fnmatch.fnmatchcase(deeper[n], shorter_wild)
+    if "**" in (wa, wb):
+        return True
+    la, lb = _WILD.split(wa)[0], _WILD.split(wb)[0]   # literal prefixes of sibling patterns
+    return la.startswith(lb) or lb.startswith(la)
+
+
+def fill_task_id(obj, tid: str):
+    """Replace the {task_id} placeholder (task-specific artifact namespaces) in every string of a spec."""
+    if isinstance(obj, str):
+        return obj.replace("{task_id}", tid)
+    if isinstance(obj, list):
+        return [fill_task_id(x, tid) for x in obj]
+    if isinstance(obj, dict):
+        return {k: fill_task_id(v, tid) for k, v in obj.items()}
+    return obj
 
 
 def today() -> str:
@@ -310,9 +372,13 @@ class Lab:
                          f"(invocations today: {used}/{self.cfg['per_provider_daily'].get(n)}; usage is estimated)")
         lines += ["", "## Open owner decisions (do not repeat; plan around them)"]
         lines += [f"- {d['id']}: {d['question']} — blocks: {'; '.join(d['blocks'])}" for d in decisions.open_items()] or ["- none"]
-        lines += ["", "## Open / deferred tasks"]
+        lines += ["", "## Open / deferred / held tasks",
+                  "HELD tasks await an operator or owner decision: do not re-plan or continue them. A new task "
+                  "may not write into an artifact area an active task owns (listed after each task); give "
+                  "independent work its own directory, for example one containing {task_id}."]
         for t in self.state.open_tasks():
-            lines.append(f"- {t['id']} [{t['status']}/{t['step']}] {t['title']}")
+            scope = ", ".join((t["spec"] or {}).get("scope_paths") or [])
+            lines.append(f"- {t['id']} [{t['status']}/{t['step']}] {t['title']} — writes: {scope}")
         lines += ["", "## Recent outcomes"]
         for r in self.state.conn.execute(
                 "SELECT id,title,status,outcome,pr_url FROM tasks ORDER BY updated DESC LIMIT 15"):
@@ -352,9 +418,30 @@ class Lab:
     # ------------------------------------------------------------------
     # task execution (resumable)
     # ------------------------------------------------------------------
+    def scope_conflicts(self, task: dict, tid: str) -> list[str]:
+        """Pre-dispatch check (2026-12-17): a new task may not write into an artifact area that an active
+        task (open, in progress, deferred or held) already owns. Its own continue_from source is exempt.
+        Run before any provider quota is spent; the coordinator re-plans with a separate namespace."""
+        src = str(task.get("continue_from") or "").strip()
+        out = []
+        for o in self.state.open_tasks():
+            if o["id"] in (tid, src) or o["status"] not in ACTIVE:
+                continue
+            for a in task.get("scope_paths") or []:
+                for b in (o["spec"] or {}).get("scope_paths") or []:
+                    if scopes_overlap(a, b):
+                        out.append(f"write scope {a} overlaps {b} of active task {o['id']} ({o['status']})")
+        return out
+
     def new_task(self, task: dict) -> str:
         tid = f"t{dt.date.today():%m%d}-{uuid.uuid4().hex[:6]}"
+        task = fill_task_id(task, tid)
         errs = self.validate(task)
+        conflicts = self.scope_conflicts(task, tid)
+        if conflicts:
+            self.state.event("scope_conflict", self.run_id, tid, conflicts=conflicts)
+            errs += ["scope conflict (use a task-specific namespace, e.g. a directory containing {task_id}): "
+                     + "; ".join(conflicts)]
         self.state.upsert_task(tid, run_id=self.run_id, track=task["track"], title=task["title"][:200],
                                spec=task, author=task["author"], reviewer=task["reviewer"],
                                context_set=task["context_set"], status="OPEN", step="PLANNED")
@@ -378,7 +465,10 @@ class Lab:
             return
         if t["step"] == "REVIEWING":       # interrupted mid-review: redo the review (V6)
             self.state.upsert_task(tid, step="AUTHORED")
-        self.state.upsert_task(tid, run_id=self.run_id, status="IN_PROGRESS")
+        if t.get("outcome"):   # an earlier outcome (e.g. a deferral) must not read as current (2026-12-17)
+            self.state.event("task_resumed", self.run_id, tid, previous_status=t["status"],
+                             previous_outcome=t["outcome"][:500], step=t["step"])
+        self.state.upsert_task(tid, run_id=self.run_id, status="IN_PROGRESS", outcome="")
         while True:
             t = self.state.task(tid)
             step = t["step"]
@@ -408,7 +498,7 @@ class Lab:
                 self.finish(tid, "FAILED", f"unexpected step {step!r}")
                 return
             t2 = self.state.task(tid)
-            if t2["status"] in ("FAILED", "DEFERRED", "REJECTED", "BLOCKED", "DONE"):
+            if t2["status"] in ("FAILED", "DEFERRED", "REJECTED", "BLOCKED", "DONE", "HELD"):
                 return
 
     def pick_author(self, spec: dict) -> str | None:
@@ -434,7 +524,12 @@ class Lab:
         self._last_ws[(tid, kind)] = ws
         workspace.make_snapshot(self.policy, t["context_set"], ws)
         if patch:
-            workspace.apply_patch(ws, patch)
+            try:
+                workspace.apply_patch(ws, patch)
+            except RuntimeError as e:
+                if "git apply failed" not in str(e):
+                    raise
+                raise BasePatchConflict(str(e)) from e
         return ws
 
     def _continuation(self, t: dict) -> tuple[str | None, dict]:
@@ -498,7 +593,25 @@ class Lab:
                 base_patch = prev.read_text()
                 files["PREVIOUS_PATCH_APPLIED.txt"] = "Your previous patch is already applied in this workspace.\n"
         build = lambda: self._ws(tid, "author", base_patch)  # noqa: E731
-        ws = build()
+        try:
+            ws = build()
+        except BasePatchConflict as e:
+            # The base patch no longer applies to current main, typically because overlapping work was
+            # merged since it was written (2026-12-16). This is a task-level operational failure: it must
+            # never end the run.
+            why = f"base patch no longer applies to current main: {e}"[:400]
+            self.state.event("base_patch_conflict", self.run_id, tid, revision=t["revision"], detail=why)
+            if t["revision"]:
+                self.hold(tid, "the previous revision's patch no longer applies to current main (overlapping "
+                          "work was merged since). The patch, review and result are preserved; recovery needs "
+                          "an operator or owner decision. " + why)
+                return
+            # continue_from: start fresh, and say why the earlier patch was not carried over
+            files["CONTINUATION.json"] = dict(files.get("CONTINUATION.json") or {}, applied=False,
+                                              reason=why, message="")
+            base_patch = None
+            build = lambda: self._ws(tid, "author", None)  # noqa: E731
+            ws = build()
         out = self.invoke(author, "author", tid, ws, "result", files, rebuild=build)
         ws = self._last_ws[(tid, "author")]
         if not out.ok:
@@ -635,6 +748,13 @@ class Lab:
             self.consecutive_failures += 1
             self.finish(tid, "FAILED", f"{role} invocation failed: {out.error}"[:400])
 
+    def hold(self, tid: str, reason: str):
+        """Park a task for operator recovery. A HELD task keeps its step, patch and records; the runner
+        never resumes it and it cannot be a continue_from source until `labctl release-task`."""
+        self.state.upsert_task(tid, status="HELD", outcome=("held (operational): " + reason)[:600])
+        self.state.event("task_held", self.run_id, tid, reason=reason[:600])
+        self.log(f"  task {tid} HELD: {reason[:200]}")
+
     def finish(self, tid: str, status: str, outcome: str, keep_step: str | None = None):
         f = {"status": status, "outcome": outcome}
         if keep_step:
@@ -709,7 +829,10 @@ class Lab:
                     tid = self.new_task(plan["task"])
                     if self.state.task(tid)["status"] == "REJECTED":
                         continue
-                self.run_task(tid)
+                try:
+                    self.run_task(tid)
+                except TaskError as e:   # recoverable and confined to this task: hold it, go on
+                    self.hold(tid, f"recoverable task error: {e}")
         except Stop as s:
             status, note = s.kind, str(s)
             self.log(f"stopping: {s}")

@@ -1,0 +1,116 @@
+# D1 r11 section-checker runs. Read-only checkers, unchanged. 'before' = the same checker run on a scratch copy of the tree holding the unedited r10 register, report and article ($LAB_SCRATCH/tree); 'after' = this tree.
+
+$ python3 -IB sim/lab/d2_report/check_section7.py
+exit 1 (before: exit 1); FAIL lines before: 12, after: 12
+FAIL lines new in r11 (diff before -> after):
+  none (identical FAIL list)
+full FAIL list after:
+FAIL S0: text after the Section-7 end marker
+FAIL S0: stripping the Section-7 block and note does not give the pre-task file
+FAIL A1: U7-37: NEEDS-QUALIFICATION without 'Fixed:'
+FAIL A1: U7-37: fix phrase not found in the block outside the audit table
+FAIL A1: U7-42: NEEDS-QUALIFICATION without 'Fixed:'
+FAIL A1: U7-42: fix phrase not found in the block outside the audit table
+FAIL N1: block line 17: number 0.3830 not held by the value map
+FAIL N1: block line 17: number 0.1590 not held by the value map
+FAIL N1: block line 17: number 0.0773 not held by the value map
+FAIL N1: block line 17: number 1.25 not held by the value map
+FAIL N1: block line 19: number 0.125 not held by the value map
+FAIL N1: block line 68: number −1.1673 not held by the value map
+
+$ python3 -IB sim/lab/d2_report/check_section4_force.py
+exit 1 (before: exit 1); FAIL lines before: 63, after: 63
+FAIL lines new in r11 (diff before -> after):
+  none (identical FAIL list)
+full FAIL list after:
+FAIL S0: stripping block and note does not give the pre-task file
+FAIL U2: block line 76: two-centre/stage-2b statement without an unreg U4 citation
+FAIL U2: block line 77: two-centre/stage-2b statement without an unreg U4 citation
+FAIL U2: block line 78: two-centre/stage-2b statement without an unreg U4 citation
+FAIL U2: block line 79: two-centre/stage-2b statement without an unreg U4 citation
+FAIL U2: block line 81: two-centre/stage-2b statement without an unreg U4 citation
+FAIL U2: block line 86: two-centre/stage-2b statement without an unreg U4 citation
+FAIL U2: block line 87: two-centre/stage-2b statement without an unreg U4 citation
+FAIL U2: block line 88: two-centre/stage-2b statement without an unreg U4 citation
+FAIL U2: block line 91: two-centre/stage-2b statement without an unreg U4 citation
+FAIL U2: block line 94: two-centre/stage-2b statement without an unreg U4 citation
+FAIL U2: block line 95: two-centre/stage-2b statement without an unreg U4 citation
+FAIL U2: block line 96: two-centre/stage-2b statement without an unreg U4 citation
+FAIL U2: block line 100: two-centre/stage-2b statement without an unreg U4 citation
+FAIL U2: block line 101: two-centre/stage-2b statement without an unreg U4 citation
+FAIL U2: block line 116: two-centre/stage-2b statement without an unreg U4 citation
+FAIL V1: 2b gate summary row: pattern not found
+FAIL V1: 2b Q1 X1 verdict (U4-7): pattern not found
+FAIL V1: 2b Q1 X2 verdict (U4-7): pattern not found
+FAIL V1: 2b Q1 X1 max location (U4-7): pattern not found
+FAIL V1: 2b Q1 X2 max location (U4-7): pattern not found
+FAIL V1: 2b Q1 X3 verdict (U4-8): pattern not found
+FAIL V1: 2b Q1 X3 exceeded (U4-8): pattern not found
+FAIL V1: 2b Q3 status (U4-9): pattern not found
+FAIL V1: 2b Q3 status (U4-9) b: pattern not found
+FAIL V1: 2b Q3 total (U4-9): pattern not found
+FAIL N1: block line 15: number 39.2 not held by the value map
+FAIL N1: block line 15: number 40.94 not held by the value map
+FAIL N1: block line 18: number 2.71 not held by the value map
+FAIL N1: block line 18: number 19.74 not held by the value map
+FAIL N1: block line 18: number 22.80 not held by the value map
+FAIL N1: block line 21: number +1.856 not held by the value map
+FAIL N1: block line 23: number 1.138 not held by the value map
+FAIL N1: block line 23: number 6.015 not held by the value map
+FAIL N1: block line 85: number 2.0065 not held by the value map
+FAIL N1: block line 86: number 1.9312 not held by the value map
+FAIL N1: block line 87: number 2.0065 not held by the value map
+FAIL N1: block line 87: number −0.2402 not held by the value map
+FAIL N1: block line 91: number 1.9194 not held by the value map
+FAIL N1: block line 91: number 0.0303 not held by the value map
+FAIL N1: block line 91: number 1.9234 not held by the value map
+FAIL N1: block line 91: number 0.0951 not held by the value map
+FAIL N1: block line 93: number 0.125 not held by the value map
+FAIL N1: block line 94: number 0.3830 not held by the value map
+FAIL N1: block line 94: number 0.1590 not held by the value map
+FAIL N1: block line 94: number 0.0773 not held by the value map
+FAIL N1: block line 94: number 1.25 not held by the value map
+FAIL N1: block line 94: number 0.3841 not held by the value map
+FAIL N1: block line 94: number 0.1593 not held by the value map
+FAIL N1: block line 94: number 0.0774 not held by the value map
+FAIL N1: block line 95: number 3.992 not held by the value map
+FAIL N1: block line 95: number 2.931 not held by the value map
+FAIL N1: block line 95: number 1.949 not held by the value map
+FAIL N1: block line 95: number 2.000 not held by the value map
+FAIL N2: block line 83: number 1.9 in a stage-2b unit not held by the value map
+FAIL N2: block line 83: number 24 in a stage-2b unit not held by the value map
+FAIL N2: block line 102: number 1.9 in a stage-2b unit not held by the value map
+FAIL N2: block line 102: number 24 in a stage-2b unit not held by the value map
+FAIL N2: block line 135: number 24 in a stage-2b unit not held by the value map
+FAIL N2: block line 139: number 1.9 in a stage-2b unit not held by the value map
+FAIL N2: block line 139: number 24 in a stage-2b unit not held by the value map
+FAIL N2: block line 139: number 24 in a stage-2b unit not held by the value map
+FAIL N2: block line 140: number 24 in a stage-2b unit not held by the value map
+
+$ python3 -IB sim/lab/d2_report/check_section4_force_r6.py
+exit 1 (before: exit 1); FAIL lines before: 17, after: 20
+FAIL lines new in r11 (diff before -> after):
+> FAIL NT6: s7 line 35: number −0.240 is neither a literal of a register entry named in the unit (B6D-05,B6D-20,B6D-22,B6D-23,B6D-24,B6D-31,U7-15) nor a checked data-file capture
+> FAIL NT6: s7 line 35: number −0.303 is neither a literal of a register entry named in the unit (B6D-05,B6D-20,B6D-22,B6D-23,B6D-24,B6D-31,U7-15) nor a checked data-file capture
+> FAIL NT6: s7 line 35: number +0.040 is neither a literal of a register entry named in the unit (B6D-05,B6D-20,B6D-22,B6D-23,B6D-24,B6D-31,U7-15) nor a checked data-file capture
+full FAIL list after:
+FAIL S0R6: text outside the edited regions differs from the pre-task report
+FAIL NT6: force line 15: number 44 is neither a literal of a register entry named in the unit (B6-04) nor a checked data-file capture
+FAIL NT6: force line 15: number 40.94 is neither a literal of a register entry named in the unit (B6-04) nor a checked data-file capture
+FAIL NT6: force line 18: number 1 is neither a literal of a register entry named in the unit (B6-05) nor a checked data-file capture
+FAIL NT6: force line 18: number 22.80 is neither a literal of a register entry named in the unit (B6-05) nor a checked data-file capture
+FAIL NT6: force line 22: number 2 is neither a literal of a register entry named in the unit (B6-07) nor a checked data-file capture
+FAIL NT6: force line 23: number 1 is neither a literal of a register entry named in the unit (C1A-09) nor a checked data-file capture
+FAIL NT6: force line 23: number 6 is neither a literal of a register entry named in the unit (C1A-09) nor a checked data-file capture
+FAIL NT6: s7 line 35: number −0.240 is neither a literal of a register entry named in the unit (B6D-05,B6D-20,B6D-22,B6D-23,B6D-24,B6D-31,U7-15) nor a checked data-file capture
+FAIL NT6: s7 line 35: number −0.303 is neither a literal of a register entry named in the unit (B6D-05,B6D-20,B6D-22,B6D-23,B6D-24,B6D-31,U7-15) nor a checked data-file capture
+FAIL NT6: s7 line 35: number +0.040 is neither a literal of a register entry named in the unit (B6D-05,B6D-20,B6D-22,B6D-23,B6D-24,B6D-31,U7-15) nor a checked data-file capture
+FAIL INNER-V1: force: r6 2b gate summary (B6D-13 bullet): pattern not found
+FAIL INNER-N1: force: block line 15: number 40.94 not held by the value map
+FAIL INNER-N1: force: block line 18: number 22.80 not held by the value map
+FAIL INNER-N1: force: block line 23: number 1.138 not held by the value map
+FAIL INNER-N1: force: block line 23: number 6.015 not held by the value map
+FAIL INNER-A1: s7: U7-37: NEEDS-QUALIFICATION without 'Fixed:'
+FAIL INNER-A1: s7: U7-37: fix phrase not found in the block outside the audit table
+FAIL INNER-A1: s7: U7-42: NEEDS-QUALIFICATION without 'Fixed:'
+FAIL INNER-A1: s7: U7-42: fix phrase not found in the block outside the audit table

@@ -1,0 +1,31 @@
+$ python3 -IB sim/lab/d1_register/check_register.py --brief '--r10-drop-note' 'S3C-5'
+NEGATIVE CONTROL: r10 note S3C-5 removed in memory (R30 must catch it)
+R29: 297 of 297 statuses equal the r9 baseline; 297 register rows
+R29a (r2): claim table has 297 body lines, 297 distinct baseline IDs, 0 claim-like lines outside it
+R30: 1 problems
+R30b: 17 problems
+R31: header, 6 forbidden patterns, 4 attribution sentences (all conditional), 5 sections, 3 rows, 162 register tags checked
+R31a/R31b (r1): 8 attribution sentences affirmatively conditional and undenied; 2 presupposition sentences conditional on cluster correspondence; 3 r1 sections
+R31d (r3): 886 logical blocks (9 soft-wrapped over several lines); 8 attribution and 2 presupposition sentences, all conditional
+R31e (r4): 5 forbidden patterns, 0 hits in 2202 lines and logical blocks of the technical report and the article; 2 required article caveats present
+R29-R31: 18 problems
+FAIL: R30: r10 note S3C-5 (B4K-33) missing
+FAIL: R30b: declared r10 item S3C-5 has no canonical row
+FAIL: R30b: declared r10 item S3C-6 has no canonical row
+FAIL: R30b: declared r10 item S3C-7 has no canonical row
+FAIL: R30b: declared r10 item S3C-8 has no canonical row
+FAIL: R30b: declared r10 item W1 has no canonical row
+FAIL: R30b: declared r10 item W2 has no canonical row
+FAIL: R30b: declared r10 item W3 has no canonical row
+FAIL: R30b: declared r10 item W4 has no canonical row
+FAIL: R30b: declared r10 item W5 has no canonical row
+FAIL: R30b: stray pipe line in the r10 section: '| S3C-6 | B4K-34 | CONFIRMED | `data/lab/b4k/xp_verify_step3'
+FAIL: R30b: stray pipe line in the r10 section: '| S3C-7 | B4K-35 | CONFIRMED-WITH-CORRECTION | `data/lab/b4k'
+FAIL: R30b: stray pipe line in the r10 section: '| S3C-8 | B4K-19 (partial) | MISSING-PREMISE | `data/lab/b4k'
+FAIL: R30b: stray pipe line in the r10 section: '| W1 | B4K-39 | CONFIRMED-WITH-CORRECTION | `research/track-'
+FAIL: R30b: stray pipe line in the r10 section: '| W2 | B4K-40 | CONFIRMED | `research/track-b/B4k-krein-inde'
+FAIL: R30b: stray pipe line in the r10 section: '| W3 | B4K-41 | CONFIRMED-WITH-CORRECTION | `research/track-'
+FAIL: R30b: stray pipe line in the r10 section: '| W4 | B4K-43, B4K-44 | CONFIRMED | `research/track-b/B4k-kr'
+FAIL: R30b: stray pipe line in the r10 section: '| W5 | B4K-42 | CONFIRMED | `research/track-b/B4k-krein-inde'
+RESULT: FAIL (18 problems)
+exit status: 1; expected failure text present: True

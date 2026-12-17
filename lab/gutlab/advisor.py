@@ -412,8 +412,13 @@ def catch_up_candidates(state: State, repo: Path, a: dict) -> tuple[list[dict], 
 
 def open_catch_ups(state: State) -> list[dict]:
     """READY catch-up handoffs whose guidance has not arrived yet (listed in later daily manifests)."""
-    got = {json.loads(r["data"]).get("path") for r in
-           state.conn.execute("SELECT data FROM events WHERE kind='guidance_processed'")}
+    # Only ACCEPTED guidance closes a catch-up. A rejected or quarantined file at the expected path leaves
+    # it open, so a corrected version can still close it (2026-12-17).
+    got = set()
+    for r in state.conn.execute("SELECT data FROM events WHERE kind='guidance_processed'"):
+        d = json.loads(r["data"])
+        if d.get("verdict") == "ACCEPTED":
+            got.add(d.get("path"))
     out = []
     for d in _published_events(state):
         if d.get("handoff_kind") == "catch_up" and d.get("status") == "READY" and d.get("expected_guidance_path") not in got:

@@ -1,0 +1,434 @@
+{
+ "_doc": "D1 r10 specs for checks R29-R31 (PREREG_R10.md section 3). R29: statuses and row set equal r9_status_baseline.json. R30: the r10 per-entry table holds exactly these rows; each verdict cell equals 'word', which must also be the parsed verdict on file:line (csv: field 2 with field 1 == source_id; md: bold third cell, line names every entry); the note cites 'cite' tokens and contains 'require', not 'forbid'; each entry's Reviews cell names its r10 note. R31: technical-report wording.",
+ "r10_heading": "### Per-entry notes, r10: B4k step-3c and step-5 cross-provider verification verdicts (D1 r10, 2026-12-17)",
+ "rows": [
+  {
+   "item": "S3C-1",
+   "entry_cell": "B4K-29",
+   "entries": [
+    "B4K-29"
+   ],
+   "word": "CONFIRMED",
+   "file": "data/lab/b4k/xp_verify_step3c/verdicts.csv",
+   "line": 2,
+   "format": "csv",
+   "source_id": "B4K-29",
+   "cite": [
+    "XP3C:46–55"
+   ],
+   "require": [],
+   "forbid": [],
+   "require_r1": []
+  },
+  {
+   "item": "S3C-2",
+   "entry_cell": "B4K-30",
+   "entries": [
+    "B4K-30"
+   ],
+   "word": "CONFIRMED",
+   "file": "data/lab/b4k/xp_verify_step3c/verdicts.csv",
+   "line": 3,
+   "format": "csv",
+   "source_id": "B4K-30",
+   "cite": [
+    "XP3C:55"
+   ],
+   "require": [
+    "inner point"
+   ],
+   "forbid": [],
+   "require_r1": [
+    "NUMERICAL_OBSERVATION (verifier's run, XP3C:38)",
+    "DERIVATION (premises: T0"
+   ]
+  },
+  {
+   "item": "S3C-3",
+   "entry_cell": "B4K-31",
+   "entries": [
+    "B4K-31"
+   ],
+   "word": "CONFIRMED",
+   "file": "data/lab/b4k/xp_verify_step3c/verdicts.csv",
+   "line": 4,
+   "format": "csv",
+   "source_id": "B4K-31",
+   "cite": [
+    "XP3C:61–68"
+   ],
+   "require": [],
+   "forbid": [],
+   "require_r1": [
+    "NUMERICAL_OBSERVATION (verifier's run, XP3C:38)",
+    "NUMERICAL_OBSERVATION (XP3C:68)"
+   ]
+  },
+  {
+   "item": "S3C-4",
+   "entry_cell": "B4K-32",
+   "entries": [
+    "B4K-32"
+   ],
+   "word": "MISSING-PREMISE",
+   "file": "data/lab/b4k/xp_verify_step3c/verdicts.csv",
+   "line": 5,
+   "format": "csv",
+   "source_id": "B4K-32",
+   "cite": [
+    "XP3C:72",
+    "XP3C:74"
+   ],
+   "require": [
+    "not shown false",
+    "cluster-correspondence premise",
+    "**The rule (a) FAIL stays counted as a FAIL**",
+    "count mismatch",
+    "CONDITIONAL_CONSTRUCTION",
+    "The attribution could hold"
+   ],
+   "forbid": [
+    "refut",
+    "is wrong",
+    "is false"
+   ],
+   "require_r1": [
+    "as recorded in B4K-10, zero reported positive real eigenvalues"
+   ]
+  },
+  {
+   "item": "S3C-5",
+   "entry_cell": "B4K-33",
+   "entries": [
+    "B4K-33"
+   ],
+   "word": "MISSING-PREMISE",
+   "file": "data/lab/b4k/xp_verify_step3c/verdicts.csv",
+   "line": 6,
+   "format": "csv",
+   "source_id": "B4K-33",
+   "cite": [
+    "XP3C:76"
+   ],
+   "require": [
+    "not a refutation",
+    "original archive matrix identity is unknown",
+    "cluster-correspondence premise",
+    "B4S-03 verdict is unaffected"
+   ],
+   "forbid": [],
+   "require_r1": []
+  },
+  {
+   "item": "S3C-6",
+   "entry_cell": "B4K-34",
+   "entries": [
+    "B4K-34"
+   ],
+   "word": "CONFIRMED",
+   "file": "data/lab/b4k/xp_verify_step3c/verdicts.csv",
+   "line": 7,
+   "format": "csv",
+   "source_id": "B4K-34",
+   "cite": [
+    "XP3C:61–68"
+   ],
+   "require": [],
+   "forbid": [],
+   "require_r1": [
+    "NUMERICAL_OBSERVATION (verifier's run, XP3C:38)"
+   ]
+  },
+  {
+   "item": "S3C-7",
+   "entry_cell": "B4K-35",
+   "entries": [
+    "B4K-35"
+   ],
+   "word": "CONFIRMED-WITH-CORRECTION",
+   "file": "data/lab/b4k/xp_verify_step3c/verdicts.csv",
+   "line": 8,
+   "format": "csv",
+   "source_id": "B4K-35",
+   "cite": [
+    "XP3C:77"
+   ],
+   "require": [
+    "backward error",
+    "pseudospectrum",
+    "distinct objects",
+    "Dated status (2026-12-17)",
+    "t1215-a78a54",
+    "Nothing is promoted",
+    "remains open"
+   ],
+   "forbid": [],
+   "require_r1": [
+    "itself presupposes the cluster-correspondence premise",
+    "discrepancy between magnitudes only"
+   ]
+  },
+  {
+   "item": "S3C-8",
+   "entry_cell": "B4K-19 (partial)",
+   "entries": [
+    "B4K-19"
+   ],
+   "word": "MISSING-PREMISE",
+   "file": "data/lab/b4k/xp_verify_step3c/verdicts.csv",
+   "line": 9,
+   "format": "csv",
+   "source_id": "B4K-19 (partial)",
+   "cite": [
+    "XP3C:72",
+    "XP3C:74"
+   ],
+   "require": [
+    "not a refutation",
+    "not shown false",
+    "cluster-correspondence premise",
+    "**The FAIL stays counted.**",
+    "count mismatch hold"
+   ],
+   "forbid": [],
+   "require_r1": [
+    "B4K-19 stays an OPEN_QUESTION",
+    "including B4K-10's zero reported positive-real count",
+    "The unresolved question (OPEN_QUESTION, XP3C:75)"
+   ]
+  },
+  {
+   "item": "W1",
+   "entry_cell": "B4K-39",
+   "entries": [
+    "B4K-39"
+   ],
+   "word": "CONFIRMED-WITH-CORRECTION",
+   "file": "research/track-b/B4k-krein-index/xp-verify-step5/REPORT.md",
+   "line": 19,
+   "format": "md",
+   "cite": [
+    "XP5:19",
+    "XP5:303–304"
+   ],
+   "require": [
+    "index half ($n^-=1$) of (A4)",
+    "The slope half of (A4), $dQ/d\\omega|_{\\sigma(\\infty)=1}<0$, stays a separate assumption",
+    "any finite set of finite-radius Dirichlet-ball counts"
+   ],
+   "forbid": [],
+   "require_r1": []
+  },
+  {
+   "item": "W2",
+   "entry_cell": "B4K-40",
+   "entries": [
+    "B4K-40"
+   ],
+   "word": "CONFIRMED",
+   "file": "research/track-b/B4k-krein-index/xp-verify-step5/REPORT.md",
+   "line": 20,
+   "format": "md",
+   "cite": [
+    "XP5:20"
+   ],
+   "require": [],
+   "forbid": [],
+   "require_r1": [
+    "premises, XP5:83 and XP5:108",
+    "V8: $K^V=L_\\omega\\ge0$"
+   ]
+  },
+  {
+   "item": "W3",
+   "entry_cell": "B4K-41",
+   "entries": [
+    "B4K-41"
+   ],
+   "word": "CONFIRMED-WITH-CORRECTION",
+   "file": "research/track-b/B4k-krein-index/xp-verify-step5/REPORT.md",
+   "line": 21,
+   "format": "md",
+   "cite": [
+    "XP5:21",
+    "XP5:305–306"
+   ],
+   "require": [
+    "$\\theta\\in(0,1]$",
+    "$H^1_{\\rm rad}(B_R)^2$",
+    "$\\lvert\\nabla u\\rvert^2$",
+    "Non-strict (E)",
+    "exterior Hardy identity",
+    "$w(R^-)=w(R^+)$",
+    "radial restriction bound",
+    "stays unevaluated"
+   ],
+   "forbid": [],
+   "require_r1": [
+    "$\\|w|_{B_R}\\|_{H^1(B_R)}\\le\\sqrt{1+R^2/2}\\,\\|w\\|_{\\dot H^1}$"
+   ]
+  },
+  {
+   "item": "W4",
+   "entry_cell": "B4K-43, B4K-44",
+   "entries": [
+    "B4K-43",
+    "B4K-44"
+   ],
+   "word": "CONFIRMED",
+   "file": "research/track-b/B4k-krein-index/xp-verify-step5/REPORT.md",
+   "line": 22,
+   "format": "md",
+   "cite": [
+    "XP5:22"
+   ],
+   "require": [],
+   "forbid": [],
+   "require_r1": []
+  },
+  {
+   "item": "W5",
+   "entry_cell": "B4K-42",
+   "entries": [
+    "B4K-42"
+   ],
+   "word": "CONFIRMED",
+   "file": "research/track-b/B4k-krein-index/xp-verify-step5/REPORT.md",
+   "line": 23,
+   "format": "md",
+   "cite": [
+    "XP5:23"
+   ],
+   "require": [],
+   "forbid": [],
+   "require_r1": []
+  }
+ ],
+ "tr": {
+  "header": "> **D1 r10 corrections (lab task D1 r10 with D2 r16, 2026-12-17), correction only, no status change.**",
+  "attribution_scope_re": "B4K-32|B4K-19|\\(0\\.90,0\\.1,60\\)|U3K-A3|U7-37",
+  "attribution_re": "attribut\\w*\\s+(?:it\\s+|the\\s+FAIL\\s+|this\\s+FAIL\\s+)?to\\s+(?:a\\s+|the\\s+)?(?:wrong\\s+)?(?:`dgeev`\\s+)?split[- ]type|dependence on `dgeev` is certified|split-type attribution only",
+  "attribution_need": "cluster-correspondence premise",
+  "forbidden_re": [
+   "irreducible assumed content of \\(A4\\)",
+   "(?:review|verification) of steps `?3b`? and `?3c`?[^.]*pending",
+   "records the cross-provider review[^.]*as pending",
+   "backward-error (?:bound )?\\((?:a )?pseudospectrum",
+   "backward-error bound, that is a pseudospectrum",
+   "`dgeev` value on the bit-identical matrix"
+  ],
+  "sections": [
+   {
+    "head": "### 3.16 ",
+    "phrases": [
+     "cluster-correspondence premise",
+     "The FAIL stays counted as a FAIL",
+     "5 FAIL, 3 PASS",
+     "original archive matrix identity is unknown",
+     "MISSING-PREMISE, not as a refutation"
+    ]
+   },
+   {
+    "head": "### 3.17 ",
+    "phrases": [
+     "index half ($n^-=1$) of (A4)",
+     "the slope half, $dQ/d\\omega|_{\\sigma(\\infty)=1}<0$, stays a separate assumption",
+     "$\\theta\\in(0,1]$",
+     "$H^1_{\\rm rad}(B_R)^2$",
+     "$w(R^-)=w(R^+)$"
+    ]
+   },
+   {
+    "head": "### 3.19 ",
+    "phrases": [
+     "backward error",
+     "pseudospectrum",
+     "Dated status (2026-12-17)",
+     "t1215-a78a54"
+    ]
+   },
+   {
+    "head": "### 7.4 ",
+    "phrases": [
+     "cluster-correspondence premise",
+     "The FAIL stays counted as a FAIL"
+    ]
+   },
+   {
+    "head": "### 11.4 ",
+    "phrases": [
+     "cluster-correspondence premise",
+     "Dated status (2026-12-17)",
+     "the FAIL stays counted (B4K-10)"
+    ]
+   }
+  ],
+  "rows": [
+   {
+    "row": "U3K-A3",
+    "phrases": [
+     "cluster-correspondence premise",
+     "the FAIL stays counted (B4K-10)"
+    ]
+   },
+   {
+    "row": "U3K-A4",
+    "phrases": [
+     "original archive matrix identity is unknown"
+    ]
+   },
+   {
+    "row": "U7-37",
+    "phrases": [
+     "cluster-correspondence premise",
+     "the FAIL stays counted"
+    ]
+   }
+  ],
+  "tag_sections": [
+   "### 3.6 ",
+   "### 3.12 ",
+   "### 3.16 ",
+   "### 3.17 ",
+   "### 3.19 ",
+   "### 3.23 ",
+   "### 7.4 ",
+   "### 7.12 ",
+   "### 11.4 "
+  ],
+  "_doc_r1": "D1 r10 revision r1 (PREREG_R10_ADDENDUM_R1.md; additive). R31a: every in-scope sentence matching attribution_re or attribution_ext_re must match affirm_re and must not match any deny_re. R31b: every technical-report sentence matching presup_re must match presup_affirm_re and must not match any deny_re. R31c: sections_r1 phrases. R30a: per-row require_r1 phrases. Lexical guards only.",
+  "attribution_ext_re": "split[- ]type attribution|attribut\\w*[^.;]{0,120}?split[- ]type",
+  "affirm_re": "(?:conditional on|holds only under|only under|presumes|presupposes|requires|needs|[Gg]iven) the cluster-correspondence premise",
+  "deny_re": [
+   "(?:\\bnot\\b|n't\\b|\\bno longer\\b|\\bnever\\b|\\bwithout\\b|\\bindependent(?:ly)? of\\b|\\bregardless of\\b|\\birrespective of\\b|\\bnor\\b)[^.;]{0,80}cluster[- ]correspondence",
+   "cluster[- ]correspondence premise[^.;]{0,60}\\b(?:is|was|being|are)\\s+(?:unnecessary|not needed|superfluous|dispensable|irrelevant|not required)"
+  ],
+  "presup_re": "misplac\\w*|1\\.3–2\\.5",
+  "presup_affirm_re": "[Ii]f (?:they|it|so|the computed pairs?|the near-zero `dgeev` pairs?) (?:do |does )?correspond|[Cc]onditional on (?:the )?cluster[- ]correspondence|(?:conditional on|holds only under|only under|presumes|presupposes|requires|needs|[Gg]iven) the cluster-correspondence premise",
+  "sections_r1": [
+   {
+    "head": "### 3.16 ",
+    "phrases": [
+     "B4K-10 (the frozen step-3b `dgeev` output there has zero reported positive real eigenvalues",
+     "Whether that premise holds is the unresolved question",
+     "the particular `dgeev` pair corresponds to $\\pm\\lambda^*$, the cluster-correspondence premise, is the unresolved"
+    ]
+   },
+   {
+    "head": "### 3.19 ",
+    "phrases": [
+     "correspond to the certified roots $\\pm\\lambda^*$",
+     "If the computed pairs do correspond",
+     "discrepancy between magnitudes only"
+    ]
+   },
+   {
+    "head": "### 11.4 ",
+    "phrases": [
+     "if they do correspond, what explains",
+     "with B4K-10's zero reported positive-real count"
+    ]
+   }
+  ]
+ }
+}

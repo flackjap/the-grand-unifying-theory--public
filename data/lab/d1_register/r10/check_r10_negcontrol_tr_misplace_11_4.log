@@ -1,0 +1,16 @@
+$ python3 -IB sim/lab/d1_register/check_register.py --brief '--r10-tr-replace' '- **[OPEN_QUESTION]** Whether the near-zero `dgeev` pairs correspond to the certified roots $\\pm\\lambda^*$ (the cluster-correspondence premise, not shown) and, if they do correspond, what explains their moduli of [1.2875, 1.3141] and [2.4310, 2.4810] times $\\lambda^*$ (B4K-31); reading those ratios as `dgeev` misplacement of the particular clusters requires the cluster-correspondence premise. Also, conditional on cluster correspondence, a comparison' '- **[OPEN_QUESTION]** Why Accelerate `dgeev` misplaces the near-zero clusters by factors of 1.3–2.5, and, conditional on cluster correspondence, a comparison'
+NEGATIVE CONTROL: technical report text replaced in memory (R31 must catch it): '- **[OPEN_QUESTION]** Whether the near-zero `dgeev` pairs correspond to the cert' -> '- **[OPEN_QUESTION]** Why Accelerate `dgeev` misplaces the near-zero clusters by'
+R29: 297 of 297 statuses equal the r9 baseline; 297 register rows
+R29a (r2): claim table has 297 body lines, 297 distinct baseline IDs, 0 claim-like lines outside it
+R30: 13 r10 notes checked (exact set, verdict words against source lines, locators, citations, phrases)
+R30b (r2): r10 table has 13 body lines, exactly the 13 declared items
+R31: 2 problems
+R31a/R31b (r1): 8 attribution sentences affirmatively conditional and undenied; 2 presupposition sentences conditional on cluster correspondence; 3 r1 sections
+R31d: 1 problems
+R31e (r4): 5 forbidden patterns, 0 hits in 2202 lines and logical blocks of the technical report and the article; 2 required article caveats present
+R29-R31: 3 problems
+FAIL: R31b: technical report line 1065 presupposes cluster correspondence unconditionally: - **[OPEN_QUESTION]** Why Accelerate `dgeev` misplaces the near-zero clusters by factors of 1.3–2.5
+FAIL: R31: technical report ### 11.4 lacks 'if they do correspond, what explains'
+FAIL: R31d: block at line 1065 presupposes cluster correspondence unconditionally: - **[OPEN_QUESTION]** Why Accelerate `dgeev` misplaces the near-zero clusters by factors of 1.3–2.5
+RESULT: FAIL (3 problems)
+exit status: 1; expected failure text present: True

@@ -1,0 +1,11 @@
+$ python3 -IB sim/lab/d1_register/check_register.py --brief --r11-tr-replace 'the two-centre passes cannot be stated as the true outcome, and neither condition is designated correct.' 'the two-centre passes cannot be stated as the true outcome, and the two-centre condition is the correct one.'
+NEGATIVE CONTROL: TECHNICAL_REPORT.md text replaced in memory (R34 must catch it): 'the two-centre passes cannot be stated as the true outcome, and neither conditio' -> 'the two-centre passes cannot be stated as the true outcome, and the two-centre c'
+R32: 297 of 297 statuses and 297 of 297 Claim/Kind/Scope/Source cell hashes equal the r10 baseline; 297 register rows
+R33: 17 r11 notes checked (exact set, verdict words against verdicts.csv and VERIFICATION.md lines, locators, phrases, Reviews flags, values)
+R34: 3 problems
+R32-R34: 3 problems
+FAIL: R34: TECHNICAL_REPORT.md line 689 says 'two-centre condition is the correct'
+FAIL: R34: TECHNICAL_REPORT.md block at lines 689-689 says 'two-centre condition is the correct'
+FAIL: R34: technical report unit P1 (§7.3) lacks 'neither condition is designated correct'
+RESULT: FAIL (3 problems)
+CONTROL tr_twocentre_correct: exit 1, expected "says 'two-centre condition is the correct'" present -> REJECTED (as required)

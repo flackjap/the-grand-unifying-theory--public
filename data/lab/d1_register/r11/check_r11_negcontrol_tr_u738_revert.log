@@ -1,0 +1,11 @@
+$ python3 -IB sim/lab/d1_register/check_register.py --brief --r11-tr-replace '(re-scored in stage 2c, the F1 cell PASSES' '(the two-centre values of U7-15 were not re-scored; the F1 cell PASSES'
+NEGATIVE CONTROL: TECHNICAL_REPORT.md text replaced in memory (R34 must catch it): '(re-scored in stage 2c, the F1 cell PASSES' -> '(the two-centre values of U7-15 were not re-scored; the F1 cell PASSES'
+R32: 297 of 297 statuses and 297 of 297 Claim/Kind/Scope/Source cell hashes equal the r10 baseline; 297 register rows
+R33: 17 r11 notes checked (exact set, verdict words against verdicts.csv and VERIFICATION.md lines, locators, phrases, Reviews flags, values)
+R34: 3 problems
+R32-R34: 3 problems
+FAIL: R34: TECHNICAL_REPORT.md line 804 says 'not re-scored'
+FAIL: R34: TECHNICAL_REPORT.md block at lines 804-804 says 'not re-scored'
+FAIL: R34: technical report unit P3 (U7-38) lacks 're-scored in stage 2c'
+RESULT: FAIL (3 problems)
+CONTROL tr_u738_revert: exit 1, expected "says 'not re-scored'" present -> REJECTED (as required)

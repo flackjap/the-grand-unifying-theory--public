@@ -1,0 +1,13 @@
+{
+ "_doc": "D1 r10 review mapping. Loaded after review_mapping_r8.json; strictly additive (it may not redefine any earlier artifact, record or entry). r10 adds no artifact and no entry mapping, so no status can change through it. It only accounts for the five review-record directories committed after r9. None of them is the record of a task that produced a registered artifact under a family whose status it could change: each reviews a verification report, a register/draft revision or a draft section. The two B4k verification reports mapped in r10 are cited in the r10 per-entry notes only and promote nothing (OD-010 open).",
+ "status_rule_sha256": "2bf92c72b003ecd1b28d80671c604f4d8fffbe9f0906779718da43cfbd1c2ab2",
+ "artifacts": {},
+ "other_records": {
+  "t1215-092a33": "B6 independent cross-provider source verification (VERIFICATION.md): r0 accept, cross-provider, integrated, PR #95. Reviews a verification report that the register cites in r8 notes only; promotes no entry.",
+  "t1215-19c1fb": "D1 r8 + D2 r13 finish (register and draft corrections): r0 accept, cross-provider, integrated, PR #96. A review of a register/draft revision, not of a registered artifact; promotes no entry.",
+  "t1215-1daa8e": "D2 r14 + D1 r9 (technical-report Section 6 and its E2 re-execution audit): r0 revise, r1 revise, r2 accept, cross-provider, integrated, PR #98. This is the record of the task that produced E2S-01 ... E2S-10. Its review text is withheld (failed the disclosure screen), so under rule (e) no entry of that artifact could be promoted; r10 is correction only and adds no artifact mapping, so the E2S entries stay UNREVIEWED. A dated artifact mapping is left to a later D1 task.",
+  "t1215-769a7e": "Independent cross-provider verification of the A-B errata candidates: r0 revise, r1 accept, integrated, PR #97. Reviews a verification report that r10 does not map (left for a follow-up task); promotes no entry.",
+  "t1215-a78a54": "B4k step 3c independent cross-provider verification (xp-verify-step3c REPORT.md): r0 revise, r1 accept, integrated, PR #99. Reviews a verification report, which the register cites in r10 notes only; it is not the record of the task that produced the step-3c artifact, so it promotes no entry (OD-010 open)."
+ },
+ "entries": {}
+}

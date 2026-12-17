@@ -1,9 +1,9 @@
 D3 article check: publication/2026-12/POPULAR_SCIENCE_ARTICLE.md
-register publication/2026-12/CLAIMS_REGISTER.md sha256 da60321bada86fd23452d219f189af3a2eabb14aecc8a323de10866ffe3069ec (283 entries)
+register publication/2026-12/CLAIMS_REGISTER.md sha256 9a702dbf1986321d0a255ed844bd782eac65da94bf1ee74399df1eb65a898534 (297 entries)
 phrases sha256 58fa02b13d46be2f0cc83f08176bb0aae3133d8f33c308f12cab4679412a90d0 (41 plain, 2 @od005)
-article sha256 bd57064c9264722ca588e2e5cb56e1cd795cb271d7f8d3ec9eca787fff9ab8d9
+article sha256 e16d654b87a6990fbffe4775be5929512b41422ca10a8d928074afaa886a5172
 headline zones: 2
-body word count: 4981 (range 3000-5000)
+body word count: 4999 (range 3000-5000)
 citations ESTABLISHED LPS2018                      1
 citations ESTABLISHED ref needed                   12
 citations HYPOTHESIS                              3
@@ -11,8 +11,8 @@ citations OPEN_QUESTION                              4
 citations PLACEHOLDER                              3
 citations PROVENANCE                              33
 citations reg        REVIEWED-CROSS-PROVIDER      72
-citations reg        REVIEWED-SAME-PROVIDER       46
-citations reg-unrev  UNREVIEWED                   55
+citations reg        REVIEWED-SAME-PROVIDER       47
+citations reg-unrev  UNREVIEWED                   56
 citations withdrawn  RETRACTED                    3
 distinct register IDs cited in reg/reg-unrev tags (withdrawn mentions excluded): 79
 distinct register IDs mentioned in withdrawn tags: 3

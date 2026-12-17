@@ -1,0 +1,11 @@
+$ python3 -I sim/lab/d3_article/check_article.py
+body word count: 4998 (range 3000-5000)
+RESULT: PASS (0 failures)
+exit 0
+
+$ python3 -I sim/lab/d3_article/run_controls.py   (run on a scratch copy of this tree, $LAB_SCRATCH/tree, so data/lab/d3_article/controls.txt is not rewritten)
+exit 1
+controls rejected: 51
+C33 ESTABLISHED key below the content-checked level (review R5): exit 0, expected failure ABSENT, 0 FAIL lines -> NOT DISCRIMINATING
+ALL CONTROLS REJECTED: NO
+C33 is the known stale, pre-existing non-discriminating control (OD-011); it is not repaired here and no article-checker file was changed. All other 51 of 52 controls are rejected.

@@ -105,6 +105,12 @@ if a.role == "coordinator":
         out["decision"] = "stop"; out["stop_reason"] = "fake: backlog exhausted"
 elif a.role == "author":
     target = Path("research/lab-dryrun/NOTE.md")
+    try:   # write to the task's own evidence path when it names a dry-run namespace (2026-12-17 tests)
+        ev = (json.loads((lab / "TASK.json").read_text()).get("expected_evidence") or [""])[0]
+        if ev.startswith("research/lab-dryrun") and ev.endswith(".md"):
+            target = Path(ev)
+    except (OSError, ValueError):
+        pass
     if mode == "escape_scope":
         target = Path("docs/Faza_A_B_Mikrodinamicki_Model_MFLS_E7.md")
     target.parent.mkdir(parents=True, exist_ok=True)

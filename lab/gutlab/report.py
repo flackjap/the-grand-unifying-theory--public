@@ -65,8 +65,14 @@ def operational(state: State, day: str) -> str:
             L.append(f"  - {oc}")
     fails = [i for i in inv if i["status"] != "OK"]
     L += ["", "### Failures, interruptions, deviations"]
-    L += [f"- invocation {i['id']} {i['provider']}/{i['role']}: {i['status']} — {(i['error'] or '')[:200]}"
-          for i in fails] or ["- none"]
+    fl = [f"- run `{r['id']}` ended {r['status']}: {(r['note'] or '')[:300]}"
+          for r in runs if r["status"] in ("ERROR", "INTERRUPTED")]   # a crash is a failure even with no failed invocation
+    fl += [f"- invocation {i['id']} {i['provider']}/{i['role']}: {i['status']} — {(i['error'] or '')[:200]}"
+           for i in fails]
+    for r in state.conn.execute("SELECT task_id, data FROM events WHERE kind='task_held' "
+                                "AND date(t,'unixepoch','localtime')=? ORDER BY id", (day,)):
+        fl.append(f"- task {r['task_id']} HELD for recovery: {json.loads(r['data']).get('reason', '')[:300]}")
+    L += fl or ["- none"]
     L += ["", "### Advisor guidance (GPT-6.2)"]
     gl = [dict(r) for r in state.conn.execute(
         "SELECT e.kind, e.data FROM events e WHERE e.kind IN ('guidance_processed','guidance_disposition',"

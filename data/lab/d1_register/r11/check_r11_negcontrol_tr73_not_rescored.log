@@ -1,0 +1,11 @@
+$ python3 -IB sim/lab/d1_register/check_register.py --brief --r11-tr-replace 'The B6c tests were re-scored under that condition in stage 2c' 'The B6c tests were not re-scored under that condition'
+NEGATIVE CONTROL: TECHNICAL_REPORT.md text replaced in memory (R34 must catch it): 'The B6c tests were re-scored under that condition in stage 2c' -> 'The B6c tests were not re-scored under that condition'
+R32: 297 of 297 statuses and 297 of 297 Claim/Kind/Scope/Source cell hashes equal the r10 baseline; 297 register rows
+R33: 17 r11 notes checked (exact set, verdict words against verdicts.csv and VERIFICATION.md lines, locators, phrases, Reviews flags, values)
+R34: 3 problems
+R32-R34: 3 problems
+FAIL: R34: TECHNICAL_REPORT.md line 689 says 'not re-scored'
+FAIL: R34: TECHNICAL_REPORT.md block at lines 689-689 says 'not re-scored'
+FAIL: R34: technical report unit P1 (§7.3) lacks 'The B6c tests were re-scored under that condition in stage 2c'
+RESULT: FAIL (3 problems)
+CONTROL tr73_not_rescored: exit 1, expected "says 'not re-scored'" present -> REJECTED (as required)

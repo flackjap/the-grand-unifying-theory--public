@@ -1,0 +1,95 @@
+{
+ "_doc": "D1 r11 value map and draft-wording spec for R33/R34 (PREREG_R11.md sections 3-4). values: every decimal literal of the r11 notes block, each held by its register row. tr_units: the corrected technical-report units P1-P4 (anchor occurs on exactly one line) with required phrases; every [reg: ID; KIND; STATUS] tag on those lines must quote the register. forbidden_re: superseded or over-claiming wording, searched in every line and logical block of the technical report and the article. joint36: a sentence matching subject_re must match negation_re. article_require: the P6 restriction, each exactly once. Addendum 1 (PREREG_R11_ADDENDUM_1.md): P1 also requires the double-rounding wording (addendum 2: phrase without a repeated number); the superseded rounding explanation is forbidden.",
+ "values": [
+  {
+   "literal": "2.0065%",
+   "register": "B6D-23"
+  },
+  {
+   "literal": "−0.2402%",
+   "register": "B6D-23"
+  },
+  {
+   "literal": "1.9312%",
+   "register": "B6D-22"
+  }
+ ],
+ "tr_header": "> **D1 r11 corrections (lab task D1 r11 with D2 r17, 2026-12-17), correction only, no status change.**",
+ "tr_units": [
+  {
+   "name": "P1 (§7.3)",
+   "anchor": "- **[NUMERICAL_OBSERVATION]** Under the two-centre exterior condition the G_r52, $R_0=36$ cell becomes",
+   "require": [
+    "The B6c tests were re-scored under that condition in stage 2c",
+    "all B6c tests and the F1 cell PASS under the two-centre condition",
+    "stay negative results for the origin-centred condition",
+    "depend on the computational exterior condition",
+    "neither condition is designated correct",
+    "computed only for $X_3$ at $R_0=24$, where it is UNDECIDED",
+    "no joint-limit result exists at $R_0=36$",
+    "[reg: B6D-22;",
+    "[reg: B6D-23;",
+    "[reg: B6D-24;",
+    "[reg: B6D-31;",
+    "[unreg: U7-15]",
+    "That $X_3$ value is a double rounding",
+    "not a direct three-decimal rounding of the underlying value"
+   ]
+  },
+  {
+   "name": "P2 (U7-15)",
+   "anchor": "| U7-15 |",
+   "require": [
+    "the B6c tests were re-scored there in stage 2c",
+    "PASS under the two-centre condition on the tested finite grids",
+    "`publication/2026-12/CLAIMS_REGISTER.md` rows B6D-22, B6D-23",
+    "not yet eligible for the article"
+   ]
+  },
+  {
+   "name": "P3 (U7-38)",
+   "anchor": "| U7-38 |",
+   "require": [
+    "POSSIBLE-ARTEFACT",
+    "Dependence:",
+    "re-scored in stage 2c",
+    "depends on the computational exterior condition",
+    "neither condition is designated correct",
+    "no joint-limit result exists at $R_0=36$",
+    "[reg: B6D-23;",
+    "[reg: B6D-24;",
+    "[reg: B6D-20; OPEN_QUESTION; UNREVIEWED]"
+   ]
+  },
+  {
+   "name": "P4 (U7-39)",
+   "anchor": "| U7-39 |",
+   "require": [
+    "POSSIBLE-ARTEFACT",
+    "Dependence:",
+    "re-scored in stage 2c",
+    "(b) and (c) PASS under the two-centre condition on the tested finite grids",
+    "depend on the computational exterior condition",
+    "neither condition is designated correct",
+    "[reg: B6D-22;",
+    "[reg: B6D-24;",
+    "[reg: B6D-20; OPEN_QUESTION; UNREVIEWED]"
+   ]
+  }
+ ],
+ "forbidden_re": [
+  "not\\s+(?:been\\s+|yet\\s+)?re-scored",
+  "\\bpass(?:es|ed)?\\s+in\\s+the\\s+limit",
+  "two-centre (?:exterior )?condition is the (?:physically )?(?:correct|true|right)",
+  "joint[- ](?:\\(L,h\\) )?limit (?:result|verdict) (?:at|for) \\$R_0=36\\$ (?:is|was)",
+  "1\\.5-fold, so this is a finite-box result",
+  "rounded to three decimals as in the stage-2b report"
+ ],
+ "joint36": {
+  "subject_re": "joint[- ].{0,80}(?:\\$R_0=36\\$|separations? (?:30 and )?36)",
+  "negation_re": "\\b(?:[Nn]o|not|[Nn]othing|only|[Nn]either)\\b"
+ },
+ "article_require": [
+  "when the boundary condition is swapped; for the energy-slope quantity at separation 24 only, the gap shrinks from 0.3830 to 0.0773 percentage points as the box grows 1.5-fold: a finite-box result there [reg-unrev: B6D-17, B6D-33]"
+ ]
+}

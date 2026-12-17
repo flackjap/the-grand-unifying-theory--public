@@ -1177,6 +1177,162 @@ class ResilienceTests(unittest.TestCase):
         self.assertIsNone(base)
 
 
+    # -- base patch conflicts (2026-12-16) ----------------------------------------
+    CONFLICT = ("diff --git a/{p} b/{p}\nnew file mode 100644\n--- /dev/null\n+++ b/{p}\n@@ -0,0 +1 @@\n+x\n")
+
+    def test_revision_whose_patch_no_longer_applies_holds_the_task_not_the_run(self):
+        lab = fresh_lab()
+        tid = lab.new_task(dict(SPEC, scope_paths=["research/lab-dryrun-held/**"]))
+        # A revision round whose previous patch adds a file that current main already has, as when
+        # overlapping work was merged in the meantime.
+        (paths.WORKSPACES / tid).mkdir(parents=True, exist_ok=True)
+        (paths.WORKSPACES / tid / "patch.diff").write_text(self.CONFLICT.format(p="AGENTS.md"))
+        lab.state.upsert_task(tid, status="IN_PROGRESS", step="AUTHORING", revision=1, author="claude",
+                              review={"verdict": "revise", "findings": []})
+        status = lab.run(max_iterations=2)
+        self.assertNotEqual(status, "ERROR")
+        t = lab.state.task(tid)
+        self.assertEqual(t["status"], "HELD")                 # recoverable, not reclassified as a failure
+        self.assertEqual(t["step"], "AUTHORING")
+        self.assertIn("no longer applies to current main", t["outcome"])
+        self.assertTrue(t["outcome"].startswith("held (operational)"))
+        self.assertTrue((paths.WORKSPACES / tid / "patch.diff").exists())   # the submitted patch is preserved
+        kinds = [r[0] for r in lab.state.conn.execute("SELECT kind FROM events")]
+        self.assertIn("base_patch_conflict", kinds)
+        # the run went on to the next task
+        done = lab.state.conn.execute("SELECT COUNT(*) FROM tasks WHERE status='DONE'").fetchone()[0]
+        self.assertEqual(done, 1)
+
+    def test_continue_from_whose_patch_no_longer_applies_starts_fresh(self):
+        lab = fresh_lab()
+        # In scope and clean, but written against a main that has since changed: its hunk no longer
+        # matches (here the file it edits is gone).
+        path = "research/lab-dryrun/GONE.md"
+        stale = (f"diff --git a/{path} b/{path}\n--- a/{path}\n+++ b/{path}\n@@ -1 +1 @@\n-old\n+new\n")
+        src = lab.new_task(dict(SPEC))
+        (paths.WORKSPACES / src).mkdir(parents=True, exist_ok=True)
+        (paths.WORKSPACES / src / "patch.diff").write_text(stale)
+        lab.state.upsert_task(src, status="REJECTED", step="AUTHORED", outcome="rejected by reviewer")
+        spec = dict(SPEC, title="Dry-run: stale continuation", continue_from=src)
+        lab2 = Lab(dry_run=True, policy=test_policy(), state=lab.state, log=lambda *_: None)
+        tid = lab2.new_task(spec)
+        base, note = lab2._continuation(lab2.state.task(tid))
+        self.assertTrue(note["applied"], note)      # in scope and clean, but stale against main
+        status = lab2.run(max_iterations=1)
+        self.assertNotEqual(status, "ERROR")
+        self.assertEqual(lab2.state.task(tid)["status"], "DONE")   # authored from scratch
+        ev = lab2.state.conn.execute("SELECT data FROM events WHERE kind='base_patch_conflict'").fetchall()
+        self.assertEqual(len(ev), 1)
+        self.assertEqual(json.loads(ev[0][0])["revision"], 0)
+
+
+class ScopeAndRecoveryTests(unittest.TestCase):
+    """2026-12-17: task-scope collisions, task-level error isolation, HELD tasks and stale outcomes."""
+
+    def test_scope_overlap_rules(self):
+        from gutlab.loop import scopes_overlap as ov
+        a = "research/track-b/B4k-krein-index/xp-verify-step3c/**"
+        self.assertTrue(ov(a, a))                                                  # the 12-16 collision
+        self.assertTrue(ov("data/lab/b4k/**", "data/lab/b4k/xp_verify_step3c/**"))  # nested areas
+        self.assertTrue(ov(a, "research/track-b/B4k-krein-index/xp-verify-step3c/PROTOCOL.md"))
+        self.assertFalse(ov(a, "research/track-b/B4k-krein-index/xp-verify-step5/**"))
+        self.assertFalse(ov("research/x/xp-verify-step3c-t1215-a78a54/**", "research/x/xp-verify-step3c-t1215-023286/**"))
+        self.assertFalse(ov("publication/2026-12/TECHNICAL_REPORT.md", "publication/2026-12/TECHNICAL_REPORT.md"))
+        self.assertFalse(ov("sim/lab/b4k/step5_*.py", "sim/lab/b4k/run_step5.sh"))
+        self.assertTrue(ov("sim/lab/b4k/step5_*.py", "sim/lab/b4k/step5_eigs.py"))
+        self.assertTrue(ov("sim/lab/b4k/step*.py", "sim/lab/b4k/step5_*.py"))
+
+    def test_colliding_task_is_rejected_before_dispatch(self):
+        lab = fresh_lab()
+        area = ["research/lab-dryrun/xv/**", "data/lab/xv/**"]
+        first = lab.new_task(dict(SPEC, scope_paths=area, author="codex", reviewer="claude"))
+        second = lab.new_task(dict(SPEC, title="Dry-run: second verifier", scope_paths=area,
+                                   author="antigravity", reviewer="claude"))
+        self.assertEqual(lab.state.task(first)["status"], "OPEN")
+        t = lab.state.task(second)
+        self.assertEqual(t["status"], "REJECTED")
+        self.assertIn("scope conflict", t["outcome"])
+        self.assertIn(first, t["outcome"])
+        self.assertEqual(lab.state.conn.execute("SELECT COUNT(*) FROM invocations").fetchone()[0], 0)  # no quota spent
+        # a continuation of its own source is not a conflict
+        lab.state.upsert_task(first, status="REJECTED")
+        cont = lab.new_task(dict(SPEC, title="Dry-run: continuation", scope_paths=area, continue_from=first))
+        self.assertEqual(lab.state.task(cont)["status"], "OPEN")
+
+    def test_independent_tasks_with_task_id_namespaces_both_integrate(self):
+        lab = fresh_lab()
+        ns = dict(SPEC, scope_paths=["research/lab-dryrun/xv-{task_id}/**"],
+                  expected_evidence=["research/lab-dryrun/xv-{task_id}/NOTE.md"])
+        t1 = lab.new_task(dict(ns, author="codex", reviewer="claude"))
+        t2 = lab.new_task(dict(ns, title="Dry-run: second verifier", author="claude", reviewer="codex"))
+        for tid in (t1, t2):
+            t = lab.state.task(tid)
+            self.assertEqual(t["status"], "OPEN", t["outcome"])
+            self.assertEqual(t["spec"]["scope_paths"], [f"research/lab-dryrun/xv-{tid}/**"])
+        lab.run(max_iterations=2)
+        for tid in (t1, t2):
+            self.assertEqual(lab.state.task(tid)["status"], "DONE", lab.state.task(tid)["outcome"])
+            patch = (paths.WORKSPACES / tid / "patch.diff").read_text()
+            self.assertIn(f"research/lab-dryrun/xv-{tid}/NOTE.md", patch)
+
+    def test_recoverable_task_error_holds_the_task_and_the_run_continues(self):
+        from gutlab.loop import TaskError
+        lab = fresh_lab()
+        bad = lab.new_task(dict(SPEC, scope_paths=["research/lab-dryrun-bad/**"]))
+        real = Lab.run_task
+
+        def flaky(self_, tid):
+            if tid == bad:
+                raise TaskError("workspace for this task could not be built")
+            return real(self_, tid)
+        with unittest.mock.patch.object(Lab, "run_task", flaky):
+            status = lab.run(max_iterations=2)
+        self.assertEqual(status, "COMPLETED")
+        self.assertEqual(lab.state.task(bad)["status"], "HELD")
+        done = lab.state.conn.execute("SELECT COUNT(*) FROM tasks WHERE status='DONE'").fetchone()[0]
+        self.assertEqual(done, 1)                               # unrelated work went on
+        md = report.compose(lab.state, time.strftime("%Y-%m-%d"), "x", "lab-t", "READY")
+        self.assertIn(f"task {bad} HELD for recovery", md)
+
+    def test_unexpected_error_still_ends_the_run(self):
+        lab = fresh_lab()
+        lab.new_task(dict(SPEC))
+        with unittest.mock.patch.object(Lab, "run_task", side_effect=RuntimeError("repository state unknown")):
+            with self.assertRaises(RuntimeError):
+                lab.run(max_iterations=2)
+        run = lab.state.conn.execute("SELECT id, status FROM runs ORDER BY started DESC").fetchone()
+        self.assertEqual(run["status"], "ERROR")
+        md = report.compose(lab.state, time.strftime("%Y-%m-%d"), "x", "lab-t", "INCOMPLETE")
+        self.assertIn(f"run `{run['id']}` ended ERROR", md)    # a crash is reported as a failure
+
+    def test_held_task_is_neither_resumed_nor_continued(self):
+        lab = fresh_lab()
+        held = lab.new_task(dict(SPEC, scope_paths=["research/lab-dryrun-held/**"]))
+        lab.state.upsert_task(held, status="HELD", step="AUTHORING", outcome="held by operator: test")
+        lab.run(max_iterations=1)
+        self.assertEqual(lab.state.task(held)["status"], "HELD")
+        self.assertEqual(lab.state.conn.execute("SELECT COUNT(*) FROM invocations WHERE role='author' AND task_id=?",
+                                                (held,)).fetchone()[0], 0)
+        cont = lab.new_task(dict(SPEC, title="Dry-run: continue held", scope_paths=["research/lab-dryrun-c/**"],
+                                 continue_from=held))
+        base, note = lab._continuation(lab.state.task(cont))
+        self.assertIsNone(base)
+        # and a new task may not write into the held task's area
+        clash = lab.new_task(dict(SPEC, title="Dry-run: clash", scope_paths=["research/lab-dryrun-held/x/**"]))
+        self.assertEqual(lab.state.task(clash)["status"], "REJECTED")
+
+    def test_resumed_task_does_not_keep_a_stale_outcome(self):
+        lab = fresh_lab()
+        tid = lab.new_task(dict(SPEC))
+        stale = "planned author claude unavailable; deferred, not reassigned"
+        lab.state.upsert_task(tid, status="DEFERRED", outcome=stale)
+        lab.run(max_iterations=1)
+        t = lab.state.task(tid)
+        self.assertEqual(t["status"], "DONE")
+        self.assertNotIn("unavailable", t["outcome"])
+        ev = [json.loads(r[0]) for r in lab.state.conn.execute("SELECT data FROM events WHERE kind='task_resumed'")]
+        self.assertEqual(ev[0]["previous_outcome"], stale)
+
 class ReadinessTests(unittest.TestCase):
     """Owner authorization 2026-12-11: review readiness of the evidence is independent of how the
     research runs ended (execution_status); catch-up handoffs recover evidence that earlier non-READY
@@ -1330,7 +1486,13 @@ class ReadinessTests(unittest.TestCase):
         self.assertIsNone(advisor.publish_catch_up(self.pol, self.cfg, self.st))          # no duplicate review
         man = self._day()                                    # the next daily handoff points to the open catch-up
         self.assertEqual([c["report_run_id"] for c in man["open_catch_up_handoffs"]], [cu["run_id"]])
-        # guidance addressed to the catch-up is accepted like any other
+        # guidance that fails validation (no report_ref) does not close the catch-up (2026-12-17)
+        bad = f"# Review of {cu['run_id']}\n## Follow-up\n1. x\n## Decisions\nnone\n"
+        ext_commit({cu["expected_guidance_path"]: bad}, "advisor")
+        recs = advisor.sync_guidance(self.pol, self.cfg, self.st)
+        self.assertNotEqual([r["verdict"] for r in recs if r["path"] == cu["expected_guidance_path"]], ["ACCEPTED"])
+        self.assertEqual([c["report_run_id"] for c in advisor.open_catch_ups(self.st)], [cu["run_id"]])
+        # a corrected version addressed to the catch-up is accepted like any other, and closes it
         g = f"# Review of {cu['run_id']}\nReviewed report_ref {cu['report_ref'][:12]}.\n## Follow-up\n1. x\n## Decisions\nnone\n"
         ext_commit({cu["expected_guidance_path"]: g}, "advisor")
         recs = advisor.sync_guidance(self.pol, self.cfg, self.st)

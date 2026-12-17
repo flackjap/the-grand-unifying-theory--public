@@ -1,0 +1,53 @@
+$ python3 -IB sim/lab/d1_register/check_register.py --brief --r11-r34-sources data/lab/scratch/r11_precorrection/TECHNICAL_REPORT.md data/lab/scratch/r11_precorrection/POPULAR_SCIENCE_ARTICLE.md
+POSITIVE CONTROL: TECHNICAL_REPORT.md read from data/lab/scratch/r11_precorrection/TECHNICAL_REPORT.md in memory (R34 must flag it)
+POSITIVE CONTROL: POPULAR_SCIENCE_ARTICLE.md read from data/lab/scratch/r11_precorrection/POPULAR_SCIENCE_ARTICLE.md in memory (R34 must flag it)
+R32: 297 of 297 statuses and 297 of 297 Claim/Kind/Scope/Source cell hashes equal the r10 baseline; 297 register rows
+R33: 17 r11 notes checked (exact set, verdict words against verdicts.csv and VERIFICATION.md lines, locators, phrases, Reviews flags, values)
+R34: 44 problems
+R32-R34: 44 problems
+FAIL: R34: dated r11 header line missing from the technical report
+FAIL: R34: TECHNICAL_REPORT.md line 468 says 'not re-scored'
+FAIL: R34: TECHNICAL_REPORT.md line 469 says 'not re-scored'
+FAIL: R34: TECHNICAL_REPORT.md line 688 says 'not re-scored'
+FAIL: R34: TECHNICAL_REPORT.md line 775 says 'not re-scored'
+FAIL: R34: TECHNICAL_REPORT.md line 803 says 'not re-scored'
+FAIL: R34: TECHNICAL_REPORT.md line 804 says 'not re-scored'
+FAIL: R34: TECHNICAL_REPORT.md block at lines 468-468 says 'not re-scored'
+FAIL: R34: TECHNICAL_REPORT.md block at lines 469-469 says 'not re-scored'
+FAIL: R34: TECHNICAL_REPORT.md block at lines 688-688 says 'not re-scored'
+FAIL: R34: TECHNICAL_REPORT.md block at lines 775-775 says 'not re-scored'
+FAIL: R34: TECHNICAL_REPORT.md block at lines 803-803 says 'not re-scored'
+FAIL: R34: TECHNICAL_REPORT.md block at lines 804-804 says 'not re-scored'
+FAIL: R34: POPULAR_SCIENCE_ARTICLE.md line 65 says '1.5-fold, so this is a finite-box result'
+FAIL: R34: POPULAR_SCIENCE_ARTICLE.md block at lines 65-65 says '1.5-fold, so this is a finite-box result'
+FAIL: R34: technical report unit P1 (§7.3) lacks 'The B6c tests were re-scored under that condition in stage 2c'
+FAIL: R34: technical report unit P1 (§7.3) lacks 'all B6c tests and the F1 cell PASS under the two-centre condition'
+FAIL: R34: technical report unit P1 (§7.3) lacks 'stay negative results for the origin-centred condition'
+FAIL: R34: technical report unit P1 (§7.3) lacks 'depend on the computational exterior condition'
+FAIL: R34: technical report unit P1 (§7.3) lacks 'neither condition is designated correct'
+FAIL: R34: technical report unit P1 (§7.3) lacks 'computed only for $X_3$ at $R_0=24$, where it is UNDECIDED'
+FAIL: R34: technical report unit P1 (§7.3) lacks 'no joint-limit result exists at $R_0=36$'
+FAIL: R34: technical report unit P1 (§7.3) lacks '[reg: B6D-22;'
+FAIL: R34: technical report unit P1 (§7.3) lacks '[reg: B6D-23;'
+FAIL: R34: technical report unit P1 (§7.3) lacks '[reg: B6D-24;'
+FAIL: R34: technical report unit P1 (§7.3) lacks '[reg: B6D-31;'
+FAIL: R34: technical report unit P1 (§7.3) lacks 'That $X_3$ value is a double rounding'
+FAIL: R34: technical report unit P1 (§7.3) lacks 'not a direct three-decimal rounding of the underlying value'
+FAIL: R34: technical report unit P2 (U7-15) lacks 'the B6c tests were re-scored there in stage 2c'
+FAIL: R34: technical report unit P2 (U7-15) lacks 'PASS under the two-centre condition on the tested finite grids'
+FAIL: R34: technical report unit P2 (U7-15) lacks '`publication/2026-12/CLAIMS_REGISTER.md` rows B6D-22, B6D-23'
+FAIL: R34: technical report unit P3 (U7-38) lacks 're-scored in stage 2c'
+FAIL: R34: technical report unit P3 (U7-38) lacks 'depends on the computational exterior condition'
+FAIL: R34: technical report unit P3 (U7-38) lacks 'neither condition is designated correct'
+FAIL: R34: technical report unit P3 (U7-38) lacks 'no joint-limit result exists at $R_0=36$'
+FAIL: R34: technical report unit P3 (U7-38) lacks '[reg: B6D-23;'
+FAIL: R34: technical report unit P3 (U7-38) lacks '[reg: B6D-24;'
+FAIL: R34: technical report unit P4 (U7-39) lacks 're-scored in stage 2c'
+FAIL: R34: technical report unit P4 (U7-39) lacks '(b) and (c) PASS under the two-centre condition on the tested finite grids'
+FAIL: R34: technical report unit P4 (U7-39) lacks 'depend on the computational exterior condition'
+FAIL: R34: technical report unit P4 (U7-39) lacks 'neither condition is designated correct'
+FAIL: R34: technical report unit P4 (U7-39) lacks '[reg: B6D-22;'
+FAIL: R34: technical report unit P4 (U7-39) lacks '[reg: B6D-24;'
+FAIL: R34: article contains 'when the boundary condition is swapped; for the energy-slope quantity at separation 24 only, the gap shrinks from 0.3830 to 0.0773 percentage points as the box grows 1.5-fold: a finite-box result there [reg-unrev: B6D-17, B6D-33]' 0 times, not once
+RESULT: FAIL (44 problems)
+CONTROL pc1_precorrection_drafts: exit 1, expected texts 5/5 present -> FLAGGED (as required)

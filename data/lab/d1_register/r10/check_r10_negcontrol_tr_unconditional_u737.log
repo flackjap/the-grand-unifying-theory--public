@@ -1,0 +1,23 @@
+$ python3 -IB sim/lab/d1_register/check_register.py --brief '--r10-tr-replace' 'Fixed (D2 r7; corrected in D1 r10): the step-3c exact bracket certifies' 'Fixed: §7.4 says "this FAIL is attributable to a `dgeev` split-type error on that matrix, not to the exact pair"; the step-3c exact bracket certifies a unique positive real eigenvalue of the exact companion matrix there and `dgeev` reports none, so the dependence on `dgeev` is certified, not open; Fixed (D2 r7; corrected in D1 r10): the step-3c exact bracket certifies'
+NEGATIVE CONTROL: technical report text replaced in memory (R31 must catch it): 'Fixed (D2 r7; corrected in D1 r10): the step-3c exact bracket certifies' -> 'Fixed: §7.4 says "this FAIL is attributable to a `dgeev` split-type error on tha'
+R29: 297 of 297 statuses equal the r9 baseline; 297 register rows
+R29a (r2): claim table has 297 body lines, 297 distinct baseline IDs, 0 claim-like lines outside it
+R30: 13 r10 notes checked (exact set, verdict words against source lines, locators, citations, phrases)
+R30b (r2): r10 table has 13 body lines, exactly the 13 declared items
+R31: 4 problems
+R31a/R31b (r1): 10 attribution sentences affirmatively conditional and undenied; 2 presupposition sentences conditional on cluster correspondence; 3 r1 sections
+R31d: 4 problems
+R31e: 2 problems
+R29-R31: 10 problems
+FAIL: R31a: technical report line 802 attributes without an affirmative conditional on the cluster-correspondence premise: Fixed: §7.4 says "this FAIL is attributable to a `dgeev` split-type error on that matrix, not to the exact pair";
+FAIL: R31a: technical report line 802 attributes without an affirmative conditional on the cluster-correspondence premise: the step-3c exact bracket certifies a unique positive real eigenvalue of the exact companion matrix there and `dgeev` reports none, so the d
+FAIL: R31: technical report line 802 attributes the FAIL without the cluster-correspondence premise: Fixed: §7.4 says "this FAIL is attributable to a `dgeev` split-type error on that matrix, not to the exact pair";
+FAIL: R31: technical report line 802 attributes the FAIL without the cluster-correspondence premise: the step-3c exact bracket certifies a unique positive real eigenvalue of the exact companion matrix there and `dgeev` reports none, so the d
+FAIL: R31d: block at line 802 attributes without an affirmative conditional on the cluster-correspondence premise: Fixed: §7.4 says "this FAIL is attributable to a `dgeev` split-type error on that matrix, not to the exact pair";
+FAIL: R31d: block at line 802 attributes the FAIL without the cluster-correspondence premise: Fixed: §7.4 says "this FAIL is attributable to a `dgeev` split-type error on that matrix, not to the exact pair";
+FAIL: R31d: block at line 802 attributes without an affirmative conditional on the cluster-correspondence premise: the step-3c exact bracket certifies a unique positive real eigenvalue of the exact companion matrix there and `dgeev` reports none, so the d
+FAIL: R31d: block at line 802 attributes the FAIL without the cluster-correspondence premise: the step-3c exact bracket certifies a unique positive real eigenvalue of the exact companion matrix there and `dgeev` reports none, so the d
+FAIL: R31e: TECHNICAL_REPORT.md block at lines 802-802 says 'attributable to a `dgeev` split-type error on that matrix'
+FAIL: R31e: TECHNICAL_REPORT.md line 802 says 'attributable to a `dgeev` split-type error on that matrix'
+RESULT: FAIL (10 problems)
+exit status: 1; expected failure text present: True

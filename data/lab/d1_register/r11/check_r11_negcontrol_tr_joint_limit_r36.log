@@ -1,0 +1,13 @@
+$ python3 -IB sim/lab/d1_register/check_register.py --brief --r11-tr-replace 'where it is UNDECIDED; no joint-limit result exists at $R_0=36$.' 'where it is UNDECIDED; the joint-limit result at $R_0=36$ is UNDECIDED.'
+NEGATIVE CONTROL: TECHNICAL_REPORT.md text replaced in memory (R34 must catch it): 'where it is UNDECIDED; no joint-limit result exists at $R_0=36$.' -> 'where it is UNDECIDED; the joint-limit result at $R_0=36$ is UNDECIDED.'
+R32: 297 of 297 statuses and 297 of 297 Claim/Kind/Scope/Source cell hashes equal the r10 baseline; 297 register rows
+R33: 17 r11 notes checked (exact set, verdict words against verdicts.csv and VERIFICATION.md lines, locators, phrases, Reviews flags, values)
+R34: 5 problems
+R32-R34: 5 problems
+FAIL: R34: TECHNICAL_REPORT.md line 689 says 'joint-limit result at $R_0=36$ is'
+FAIL: R34: TECHNICAL_REPORT.md line 689 states a joint limit at R_0=36 without a negation: 'the joint-limit result at $R_0=36$ is UNDECIDED.'
+FAIL: R34: TECHNICAL_REPORT.md block at lines 689-689 says 'joint-limit result at $R_0=36$ is'
+FAIL: R34: TECHNICAL_REPORT.md block at lines 689-689 states a joint limit at R_0=36 without a negation: 'the joint-limit result at $R_0=36$ is UNDECIDED.'
+FAIL: R34: technical report unit P1 (§7.3) lacks 'no joint-limit result exists at $R_0=36$'
+RESULT: FAIL (5 problems)
+CONTROL tr_joint_limit_r36: exit 1, expected 'states a joint limit at R_0=36 without a negation' present -> REJECTED (as required)

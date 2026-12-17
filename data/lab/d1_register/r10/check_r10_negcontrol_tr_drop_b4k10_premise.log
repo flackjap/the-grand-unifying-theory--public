@@ -1,0 +1,14 @@
+$ python3 -IB sim/lab/d1_register/check_register.py --brief '--r10-tr-replace' 'B4K-10 (the frozen step-3b `dgeev` output there has zero reported positive real eigenvalues: a conjugate pair and no eigenvalue with `WI`=0, `WR`>0); ' ''
+NEGATIVE CONTROL: technical report text replaced in memory (R31 must catch it): 'B4K-10 (the frozen step-3b `dgeev` output there has zero reported positive real ' -> ''
+R29: 297 of 297 statuses equal the r9 baseline; 297 register rows
+R29a (r2): claim table has 297 body lines, 297 distinct baseline IDs, 0 claim-like lines outside it
+R30: 13 r10 notes checked (exact set, verdict words against source lines, locators, citations, phrases)
+R30b (r2): r10 table has 13 body lines, exactly the 13 declared items
+R31: 1 problems
+R31a/R31b (r1): 8 attribution sentences affirmatively conditional and undenied; 2 presupposition sentences conditional on cluster correspondence; 3 r1 sections
+R31d (r3): 886 logical blocks (9 soft-wrapped over several lines); 8 attribution and 2 presupposition sentences, all conditional
+R31e (r4): 5 forbidden patterns, 0 hits in 2202 lines and logical blocks of the technical report and the article; 2 required article caveats present
+R29-R31: 1 problems
+FAIL: R31: technical report ### 3.16 lacks 'B4K-10 (the frozen step-3b `dgeev` output there has zero reported positive real eigenvalues'
+RESULT: FAIL (1 problems)
+exit status: 1; expected failure text present: True

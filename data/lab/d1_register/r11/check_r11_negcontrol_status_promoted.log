@@ -1,0 +1,21 @@
+$ python3 -IB sim/lab/d1_register/check_register.py --brief --r11-promote B6D-22 REVIEWED-CROSS-PROVIDER
+NEGATIVE CONTROL: status of B6D-22 set to REVIEWED-CROSS-PROVIDER in memory (R32 must catch it)
+R32: 296 of 297 statuses and 297 of 297 Claim/Kind/Scope/Source cell hashes equal the r10 baseline; 297 register rows
+R33: 17 r11 notes checked (exact set, verdict words against verdicts.csv and VERIFICATION.md lines, locators, phrases, Reviews flags, values)
+R34: 2 problems
+R32-R34: 3 problems
+FAIL: R20: B6D-22 status 'REVIEWED-CROSS-PROVIDER' differs from the r6 baseline 'UNREVIEWED'
+FAIL: R24: B6D-22 status 'REVIEWED-CROSS-PROVIDER' differs from the r7 baseline 'UNREVIEWED'
+FAIL: R27: B6D-22 status 'REVIEWED-CROSS-PROVIDER' differs from the r8 baseline 'UNREVIEWED'
+FAIL: R29: B6D-22 status 'REVIEWED-CROSS-PROVIDER' differs from the r9 baseline 'UNREVIEWED'
+FAIL: R29a: B6D-22 status 'REVIEWED-CROSS-PROVIDER' differs from the r9 baseline 'UNREVIEWED'
+FAIL: R31: tag 'B6D-22; NUMERICAL_OBSERVATION; UNREVIEWED' in ### 7.12 does not quote the register (NUMERICAL_OBSERVATION; REVIEWED-CROSS-PROVIDER)
+FAIL: R32: B6D-22 status 'REVIEWED-CROSS-PROVIDER' differs from the r10 baseline 'UNREVIEWED'
+FAIL: R34: tag 'B6D-22; NUMERICAL_OBSERVATION; UNREVIEWED' in P1 (§7.3) does not quote the register (NUMERICAL_OBSERVATION; REVIEWED-CROSS-PROVIDER)
+FAIL: R34: tag 'B6D-22; NUMERICAL_OBSERVATION; UNREVIEWED' in P4 (U7-39) does not quote the register (NUMERICAL_OBSERVATION; REVIEWED-CROSS-PROVIDER)
+FAIL: B6D-22: status 'REVIEWED-CROSS-PROVIDER' EXCEEDS the rule outcome 'UNREVIEWED' (rule (d): coverage partial)
+FAIL: B6D-22: mapping-table status cell '— → UNREVIEWED', expected '— → REVIEWED-CROSS-PROVIDER'
+FAIL: register header does not quote the current counts line '| B6d-s2c | 0 → 5 | 0 → 0 | 0 → 0 | 0 → 0 | 0 → 3 | 0 → 0 | 0 → 0 | 0 → 8 |'
+FAIL: register header does not quote the current counts line '| ALL | 133 → 189 | 3 → 2 | 0 → 37 | 0 → 0 | 0 → 46 | 0 → 0 | 19 → 23 | 155 → 297 |'
+RESULT: FAIL (13 problems)
+CONTROL status_promoted: exit 1, expected "R32: B6D-22 status 'REVIEWED-CROSS-PROVIDER' differs from the r10 baseline" present -> REJECTED (as required)

@@ -1,0 +1,25 @@
+$ rsync of the r2 tree (before any r3 edit) to $LAB_SCRATCH/r3/r2tree; cp sim/lab/d1_register/run_r10_negcontrols.py (r3) to r2tree/sim/lab/d1_register/run_r10_negcontrols_r3.py; cd r2tree && python3 -IB sim/lab/d1_register/run_r10_negcontrols_r3.py
+# r3 controls evaluated by the UNMODIFIED r2 checker (exit 0 = the r2 checker accepted the mutation; for p_attr_wrapped_conditional exit 0 is required)
+p_attr_wrapped_conditional exit 0  OK  (positive: expects RESULT: PASS)
+f1_hash_suffix           exit 0  CONTROL FAILED  (expects "R30b: r10 table has an undeclared item 'Extra'")
+f1_hash_only             exit 0  CONTROL FAILED  (expects "R30b: r10 table line '#6")
+f1_indented_hash_suffix  exit 0  CONTROL FAILED  (expects "R30b: r10 table has an undeclared item 'Extra'")
+f1_hash_claim_table      exit 1  CONTROL FAILED  (expects 'R29a: claim-table line')
+f2_attr_single           exit 1  OK  (expects 'R31a: technical report line')
+f2_attr_wrapped          exit 0  CONTROL FAILED  (expects 'R31d: block at lines')
+f2_attr_wrapped_list     exit 0  CONTROL FAILED  (expects 'R31d: block at lines')
+f2_attr_wrapped_quote    exit 0  CONTROL FAILED  (expects 'R31d: block at lines')
+f2_forbidden_wrapped     exit 0  CONTROL FAILED  (expects 'R31d: technical report block at lines')
+# summary: r2 checker accepts 7 of the 9 r3 negative controls (f1_hash_suffix, f1_hash_only, f1_indented_hash_suffix, f2_attr_wrapped, f2_attr_wrapped_list, f2_attr_wrapped_quote, f2_forbidden_wrapped); it rejects f1_hash_claim_table (by another R29a message) and f2_attr_single; the positive control passes under both.
+
+# r4 (PREREG_R10_ADDENDUM_R4.md section 3): the r4 controls against an unmodified copy of the r3 checker (chk_r3) and the r4 checker (chk), run in a scratch copy of the r4 tree by a scratch helper that calls run_r10_negcontrols.r4_controls(); exit 2 for art_* under chk_r3 = the r3 checker has no --r10-art-replace flag (usage error, not a rejection).
+f1_nested_heading_dup_w1       | chk_r3.py exit 0, 0 FAIL lines []  | chk.py exit 1, 4 FAIL lines ['R30', 'R30b'] 
+f1_nested_heading_unindented   | chk_r3.py exit 0, 0 FAIL lines []  | chk.py exit 1, 4 FAIL lines ['R30', 'R30b'] 
+f2_question_then_attr          | chk_r3.py exit 0, 0 FAIL lines []  | chk.py exit 1, 6 FAIL lines ['R31', 'R31a', 'R31d', 'R31e'] 
+f2_attr_then_question          | chk_r3.py exit 1, 4 FAIL lines ['R31', 'R31a', 'R31d']  | chk.py exit 1, 6 FAIL lines ['R31', 'R31a', 'R31d', 'R31e'] 
+f2_exclaim_then_attr           | chk_r3.py exit 0, 0 FAIL lines []  | chk.py exit 1, 6 FAIL lines ['R31', 'R31a', 'R31d', 'R31e'] 
+f2_question_nospace_then_attr  | chk_r3.py exit 0, 0 FAIL lines []  | chk.py exit 1, 6 FAIL lines ['R31', 'R31a', 'R31d', 'R31e'] 
+art_old_53                     | chk_r3.py exit 2, 0 FAIL lines [] usage error | chk.py exit 1, 3 FAIL lines ['R31e'] 
+art_old_79                     | chk_r3.py exit 2, 0 FAIL lines [] usage error | chk.py exit 1, 5 FAIL lines ['R31e'] 
+tr_old_u_a4                    | chk_r3.py exit 1, 2 FAIL lines ['R31', 'R31d']  | chk.py exit 1, 4 FAIL lines ['R31', 'R31d', 'R31e'] 
+p_nested_heading_prose         | chk_r3.py exit 0, 0 FAIL lines []  | chk.py exit 0, 0 FAIL lines [] 

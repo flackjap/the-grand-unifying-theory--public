@@ -1,0 +1,176 @@
+{
+  "schema": "gutlab-review-record/1",
+  "task_id": "t1217-a9bb50",
+  "task_title": "D1 r11 + D2 r17 finish (continue_from t1217-27cbc0; correction only, size-bounded, no new computation): map the merged B6d stage-2c/2d cross-provider verification verdicts (B6D-21…B6D-37) into dated r",
+  "track": "OPS",
+  "task_author_provider": "claude",
+  "reviewer_provider": "antigravity",
+  "reviewer_model": "gemini-4-neon-high",
+  "reviewer_session": "97baacd3-ab88-4e26-b0f9-e2f22ec588e0",
+  "invocation_id": 388,
+  "reviewed_at": "2026-12-17T11:51:37+01:00",
+  "independence": "cross-provider",
+  "revision": 0,
+  "reviewed_patch_sha256": "41c35fa453814a4041ff2235e059daebfff23b83c21ce7f26d8a34b33030c531",
+  "integrated_revision": true,
+  "commit_sha": "dd09fa9199f181e22f6a26bdddbb38fd776653ed",
+  "pr": "https://github.com/flackjap/the-grand-unifying-theory/pull/105",
+  "verdict": "accept",
+  "review": {
+    "claim_dispositions": [
+      {
+        "disposition": "supported",
+        "notes": "Verified programmatically against .lab/TASK.json scope_paths: all 39 files in .lab/PATCH.diff lie inside scope_paths (25 inherited + 14 added in this attempt, matching AUTHOR_RESULT.json files_changed exactly). Zero __pycache__ directories exist outside data/lab/scratch/, and sim/verify_regressions is absent. No frozen file, verification artifact, B6d stage data/manifest, or REFERENCES.md was touched.",
+        "statement": "All 25 files of the applied inherited patch lie inside scope_paths. The out-of-scope execution side effects of t1217-27cbc0 are absent from this workspace."
+      },
+      {
+        "disposition": "supported",
+        "notes": "Reproduced python3 -IB sim/lab/d1_register/make_r11_precorrection.py in a clean scratch copy: RECONSTRUCTION: BYTE-EXACT for both TECHNICAL_REPORT.md (9a0a8664...10ac) and POPULAR_SCIENCE_ARTICLE.md (90b35d81...5166), matching PREREG_R11.md.",
+        "statement": "Reversing every r11 draft edit reproduces the pre-edit TR and article byte-exactly, matching the SHA-256 digests in the frozen PREREG_R11.md."
+      },
+      {
+        "disposition": "supported",
+        "notes": "Reproduced PC1 via run_r11_addendum1_controls.py (exit 1, 44 R34 problems flagging TR lines 468, 469, 688, 775, 803, 804 and article line 65) and check_register.py --brief (exit 0, R34 0 problems). Also independently checked full check_register.py without --brief (exit 0, 932 lines, PASS).",
+        "statement": "The R34 wording rule flags the pre-correction §7.3/U7-15/U7-38/U7-39 (and U4-23/U4-24) text and the pre-correction article §5 sentence. It reports 0 problems on the corrected drafts."
+      },
+      {
+        "disposition": "supported",
+        "notes": "Independently verified X3-1 = 3.947668e-04 (0.03947668%) in data/lab/b6d/stage2c/rescore.csv (row two,c,G_r52,36), four-decimal +0.0395 in REPORT_STAGE2B.md:151 and data/lab/b6d/stage2b/summary.txt:19, and three-decimal +0.040% in REPORT_STAGE2B.md:202. Direct three-decimal rounding is +0.039%; rounding +0.0395% to three decimals yields +0.040%.",
+        "statement": "+0.040% is a double rounding of X3-1 = 3.947668e-04 (0.03947668%): rounding first to 0.0395% and then to three decimals gives +0.040%, whereas direct rounding gives +0.039%."
+      },
+      {
+        "disposition": "supported",
+        "notes": "Independently verified in clean-room Python (without invoking check_register.py): all 297 register row statuses and Claim/Kind/Scope/Source SHA-256 hashes match r10_status_baseline.json, and all 17 r11 notes (r11/B6D-21..B6D-37) match verdicts.csv lines 2-18 and VERIFICATION.md lines 176-192 byte-exactly in verdict word and file:line locator. Note minor Markdown pipe-escaping defect in r11/B6D-35 (F1).",
+        "statement": "All 297 register statuses and Claim/Kind/Scope/Source cell hashes equal the r10 baseline. All 17 r11 verdict words are byte-identical to verdicts.csv lines 2-18 and VERIFICATION.md lines 176-192."
+      },
+      {
+        "disposition": "supported",
+        "notes": "Reproduced run_r11_negcontrols.py (ALL 10 CONTROLS REJECTED: YES) and run_r11_addendum1_controls.py (ALL 5 ADDENDUM-1 CONTROLS BEHAVED AS REQUIRED: YES) on a scratch copy; all regenerated logs are byte-identical to the committed logs in data/lab/d1_register/r11/. Also verified 8 additional adversarial controls (promoting B6D-15 and B6D-29, altering locators, unmapped decimals, forbidden words, editing B6D-26 claim cell, altering Reviews flag, soft-wrapped TR forbidden phrase).",
+        "statement": "The 10 original r11 negative controls and 4 new negative controls are all rejected."
+      },
+      {
+        "disposition": "supported",
+        "notes": "Verified against CLAIMS_REGISTER.md entries B6D-22..B6D-24 and B6D-31, verdicts.csv lines 3-5 and 12, and VERIFICATION.md lines 177-179 and 186. Corrected TR passages (§7.3, U7-15, U7-38, U7-39, U4-23, U4-24) and article §5 L65 preserve finite-grid scope, do not select an exterior condition, claim no joint-limit result at R0=36, and do not generalize beyond the constrained finite-grid B6d model.",
+        "statement": "On the tested finite grids, the stage-2a B6c failures depend on the computational exterior condition. Neither condition is designated correct, and no joint-limit result exists at R0=36. This attempt carries the statement over unchanged from B6D-22…24 and B6D-31."
+      },
+      {
+        "disposition": "supported",
+        "notes": "Independently reproduced all three mandatory checks on a clean scratch copy of the final tree: make verify (SUMMARY: 30 passed, 0 failed), make replay-check (82 passed, 0 failed; boundary self-test 11/11; --self-test-fail exited 1), make stage0-verify (VERIFIED OK, both optimization levels; corruption control rejected at both levels).",
+        "statement": "make verify, make replay-check and make stage0-verify all exit 0 on a scratch copy of the final tree."
+      }
+    ],
+    "findings": [
+      {
+        "confidence": "high",
+        "evidence": "In publication/2026-12/CLAIMS_REGISTER.md line 1368 (r11/B6D-35), the row contains 6 unescaped '|' characters instead of 5 because of '$e|_{\\\\partial\\\\Omega}=O(QL^{-3})$'. In contrast, docs/lab/D1_R11_REPORT.md line 39 escapes it as '$e\\\\vert_{\\\\partial\\\\Omega}=O(QL^{-3})$'. check_register.py did not flag it because split_row() ignores '|' inside '$...$', whereas standard GitHub Flavored Markdown table parsers split the cell on unescaped '|' even inside math delimiters.",
+        "finding": "Unescaped vertical bar '|' inside math in the r11/B6D-35 Markdown table cell of CLAIMS_REGISTER.md breaks standard GFM table rendering.",
+        "id": "F1",
+        "requested_action": "In a future register revision or minor cleanup, replace '$e|_{\\\\partial\\\\Omega}=O(QL^{-3})$' with '$e\\\\vert_{\\\\partial\\\\Omega}=O(QL^{-3})$' in the r11/B6D-35 note row (consistent with D1_R11_REPORT.md).",
+        "severity": "minor",
+        "target": "publication/2026-12/CLAIMS_REGISTER.md:1368"
+      },
+      {
+        "confidence": "high",
+        "evidence": "Running python3 -IB sim/lab/d1_register/run_r10_negcontrols.py on a scratch copy of the final tree exits 1 with 'r10 controls (51 negative, 2 positive): 52 of 53 behave as required; earlier controls: 42 of 42 behave as before'. The single mismatch is tr_old_u_a4 (exit 1, expected \"R31e: TECHNICAL_REPORT.md line 205 says 'is a `dgeev` value on the bit-identical matrix'\"). Inspecting TECHNICAL_REPORT.md confirms that inserting the required 1-line D1 r11 header at line 14 shifted row U-A4 from line 205 to line 206; the underlying R31e check still rejects the tampered text with exit 1 at line 206, so no check was weakened. run_r8_negcontrols.py passes 30/30 negative and 1/1 positive controls.",
+        "finding": "The earlier r10 control runner (run_r10_negcontrols.py) exits 1 on tr_old_u_a4 due to a +1 line-number shift caused by the new TR header line, and this was not run or noted in D1_R11_REPORT.md §7.",
+        "id": "F2",
+        "requested_action": "Record this line-shift behavior of run_r10_negcontrols.py (tr_old_u_a4 still rejected by R31e, shifted from line 205 to 206) alongside the other pre-existing out-of-scope checker notes in D1_R11_REPORT.md §7 in any follow-up. Do not weaken R31e.",
+        "severity": "minor",
+        "target": "docs/lab/D1_R11_REPORT.md §5/§7; sim/lab/d1_register/run_r10_negcontrols.py:264-265"
+      },
+      {
+        "confidence": "high",
+        "evidence": "In docs/lab/D1_R11_REPORT.md: (1) §10 ('Files', line 184) still describes the inherited t1217-27cbc0 state ('four control flags' instead of five including --r11-r34-sources, and lists only 25 files, omitting the 14 files added in §0.3 A7); (2) §3 table column 'Location (unedited TR line)' lists L469 and L470 for U4-23/U4-24 (edited line numbers; unedited lines are 468 and 469, as confirmed by make_r11_precorrection.py and reported in §0.4) alongside unedited lines L688, L775, L803, L804; (3) §4 table numbers its final three rows 10, 12, 11; (4) §0.4 line 58 still says make replay-check 'finished after the structured result of this attempt was submitted, which had reported it as unfinished', whereas AUTHOR_RESULT.json supersedes that earlier partial result and reports all checks finished; (5) §8 cites 'the check results in §5' without mentioning §0.4, and §0.4 omits an explicit [NUMERICAL_OBSERVATION] tag.",
+        "finding": "Minor stale bookkeeping and cross-reference inconsistencies inside docs/lab/D1_R11_REPORT.md (§0.4, §3, §4, §8, §10).",
+        "id": "F3",
+        "requested_action": "Optionally tidy these report bookkeeping details (§10 file list and flag count, §3 unedited line numbers 468/469, §4 row order, §0.4 superseded-result note, §8 reference to §0.4) if a further editorial pass is made; none affects scientific claims or verification validity.",
+        "severity": "minor",
+        "target": "docs/lab/D1_R11_REPORT.md"
+      },
+      {
+        "confidence": "high",
+        "evidence": "Adversarial testing on a scratch copy showed two regex-coverage gaps in R34: (1) replacing 'no joint-limit result exists at $R_0=36$.' with 'no joint-limit result exists at $R_0=36$. The joint limit holds at $R_0=36$ only on finite grids.' exits 0 because joint36.negation_re includes '\\\\bonly\\\\b'; (2) replacing 'test (a) was re-scored there in stage 2c' in U4-23 with 'test (a) was never re-scored there in stage 2c' exits 0 because forbidden_re matches 'not (?:been |yet )?re-scored' (not 'never re-scored') and U4-23/U4-24 are not in tr_units. Neither defect exists in the actual committed drafts, which were verified clean.",
+        "finding": "R34 regex guards admit two synthetic bypass phrasings ('only' in an affirmative R0=36 joint-limit sentence; 'never re-scored' in U4-23/U4-24).",
+        "id": "F4",
+        "requested_action": "In future register revisions, consider tightening joint36.negation_re (requiring 'only' to qualify R_0=24 rather than negating R_0=36) and adding 'never' to forbidden_re (or anchoring U4-23/U4-24 in tr_units).",
+        "severity": "suggestion",
+        "target": "sim/lab/d1_register/value_map_r11.json:80-91"
+      },
+      {
+        "confidence": "high",
+        "evidence": "PREREG_R11.md §6 specifies 'check_register.py (full, log check_pass_r11.log)', whereas check_pass_r11.log records the --brief summary lines R23-R34 plus RESULT (disclosed in its line-1 header; independently verified to match live check_register.py --brief lines R23-R34+RESULT identically, and full check_register.py without --brief exits 0 with 932 lines). AUTHOR_RESULT.json notes_for_reviewer also mislabels check_pass_r11.log's header as an 'error' even though the header accurately describes its contents.",
+        "finding": "check_pass_r11.log stores --brief lines R23-R34 and RESULT rather than the full 932-line output named in PREREG_R11.md §6 (header is self-consistent).",
+        "id": "F5",
+        "requested_action": "No action required; full check_register.py was independently verified passing (exit 0).",
+        "severity": "suggestion",
+        "target": "data/lab/d1_register/r11/check_pass_r11.log"
+      }
+    ],
+    "independence_note": "Independently audited every line of .lab/PATCH.diff (39 files, verifying 0 deletions/modifications in check_register.py and 0 out-of-scope files or __pycache__/build side effects). Independently verified all cited sources of record: research/track-b/B6d-two-body-solver-control/xverify-stage2cd-t1217-ccc35d/VERIFICATION.md, data/lab/b6d/xverify_stage2cd_t1217-ccc35d/verdicts.csv, sim/lab/b6d/stage2b/posthoc.py:55, sim/lab/b6d/stage2b/run_stage2b.py:480-496, REPORT_STAGE2B.md:151,202, data/lab/b6d/stage2b/summary.txt:19, and data/lab/b6d/stage2c/rescore.csv. Wrote clean-room Python audits (independent of check_register.py) verifying all 297 register statuses and Claim/Kind/Scope/Source hashes against r10_status_baseline.json, all 17 r11 notes byte-exactly against verdicts.csv and VERIFICATION.md, LF-only bytes and all 25/25 SHA-256 digests in data/lab/d1_register/r11/SHA256SUMS.txt and PREREG_R11*.sha256, and exhaustive grep across TECHNICAL_REPORT.md and POPULAR_SCIENCE_ARTICLE.md for residual contradictions. Independently re-ran on clean scratch copies: check_register.py (both --brief and full), make_r11_precorrection.py, run_r11_negcontrols.py, run_r11_addendum1_controls.py, run_r11_a1_section_checkers.py (confirming byte-identical logs against data/lab/d1_register/r11/), earlier register control runners run_r8_negcontrols.py and run_r10_negcontrols.py, check_article.py, sim/lab/d3_article/run_controls.py, 10 new adversarial discriminating controls/counterexamples against R32-R34, and all three mandatory repository checks (make verify, make replay-check, make stage0-verify).",
+    "reproduced": [
+      {
+        "cmd": "SHA-256 & LF-byte audit of data/lab/d1_register/r11/{PREREG_R11*.sha256,SHA256SUMS.txt}",
+        "matched": true,
+        "notes": "PREREG_R11.md, PREREG_R11_ADDENDUM_1.md, PREREG_R11_ADDENDUM_2.md all match their .sha256 files; 25/25 entries in SHA256SUMS.txt match; 0 files with CR bytes."
+      },
+      {
+        "cmd": "python3 -IB sim/lab/d1_register/make_r11_precorrection.py (scratch copy)",
+        "matched": true,
+        "notes": "Exit 0; RECONSTRUCTION: BYTE-EXACT matching both pre-edit SHA-256 digests in PREREG_R11.md."
+      },
+      {
+        "cmd": "python3 -IB sim/lab/d1_register/check_register.py --brief and full check_register.py (scratch copy)",
+        "matched": true,
+        "notes": "Both exit 0; R32-R34 0 problems; RESULT: PASS (all numeric tokens mapped and matched). Live --brief R23-R34+RESULT lines match check_pass_r11.log identically; full output has 932 lines."
+      },
+      {
+        "cmd": "python3 -IB sim/lab/d1_register/run_r11_negcontrols.py (scratch copy)",
+        "matched": true,
+        "notes": "Exit 0; ALL 10 CONTROLS REJECTED: YES; all 10 regenerated logs byte-identical to committed logs in data/lab/d1_register/r11/."
+      },
+      {
+        "cmd": "python3 -IB sim/lab/d1_register/run_r11_addendum1_controls.py (scratch copy)",
+        "matched": true,
+        "notes": "Exit 0; ALL 5 ADDENDUM-1 CONTROLS BEHAVED AS REQUIRED: YES (PC1 flagged with 44 R34 problems; NC11-NC14 rejected); all 5 regenerated logs byte-identical to committed logs."
+      },
+      {
+        "cmd": "python3 -IB sim/lab/d1_register/run_r11_a1_section_checkers.py (scratch copy)",
+        "matched": true,
+        "notes": "Exit 0; check_section7.py 12->12, check_section4_force.py 63->63, check_section4_force_r6.py 20->20 (identical FAIL multisets), check_article.py PASS 4998 words; section_checkers_a1.log byte-identical."
+      },
+      {
+        "cmd": "python3 -IB sim/lab/d3_article/check_article.py and run_controls.py (scratch copy)",
+        "matched": true,
+        "notes": "check_article.py exit 0, 4998 words, 0 failures; run_controls.py exit 1 with only pre-existing stale C33 (OD-011) non-discriminating, matching article_check.log."
+      },
+      {
+        "cmd": "python3 -IB sim/lab/d1_register/run_r8_negcontrols.py and run_r10_negcontrols.py (independent earlier-controls check, scratch copy)",
+        "matched": true,
+        "notes": "run_r8_negcontrols.py exit 0 (30/30 negative, 1/1 positive OK). run_r10_negcontrols.py exit 1: 42/42 earlier controls behave as before and 52/53 r10 controls OK; tr_old_u_a4 still exits 1 under R31e but shifted from line 205 to 206 due to the new TR header line (see finding F2)."
+      },
+      {
+        "cmd": "10 independent adversarial discriminating controls on R32-R34 (scratch copy)",
+        "matched": true,
+        "notes": "8/8 targeted mutations rejected (promote B6D-15, promote B6D-29, bad locator on B6D-21, unmapped decimal 1.2345 in r11 note, forbidden 'refut' word, edit B6D-26 claim cell, alter B6D-26 Reviews flag, soft-wrapped 'not\\\\nre-scored' in TR). 2 synthetic regex-coverage counterexamples ('only' in affirmative R0=36 sentence; 'never re-scored' in U4-23) exited 0 and are reported as suggestion F4."
+      },
+      {
+        "cmd": "make verify (clean scratch copy of final tree)",
+        "matched": true,
+        "notes": "Exit 0; SUMMARY: 30 passed, 0 failed."
+      },
+      {
+        "cmd": "make replay-check (clean scratch copy of final tree)",
+        "matched": true,
+        "notes": "Exit 0; REPLAY REGRESSION CHECKS: 82 passed, 0 failed; BOUNDARY SELF-TEST SUMMARY: 11/11 discriminating controls passed; --self-test-fail exited 1 as required."
+      },
+      {
+        "cmd": "make stage0-verify (clean scratch copy of final tree)",
+        "matched": true,
+        "notes": "Exit 0; VERIFIED OK, both optimization levels; corruption control rejected at both levels."
+      }
+    ],
+    "summary": "Accept. All 39 patched files lie strictly inside scope_paths with zero out-of-scope execution side effects (closing R1 of t1217-27cbc0), no frozen files or thresholds were modified, and check_register.py changes are strictly additive. Clean-room verification confirms all 297 register statuses and Claim/Kind/Scope/Source hashes are unchanged, all 17 r11 notes (B6D-21..B6D-37) match verdicts.csv and VERIFICATION.md byte-exactly with exact locators, the B6D-26 (posthoc.py:55) and B6D-35 (VER:123-128, closing R3) corrections are accurately recorded, the TECHNICAL_REPORT.md §7.3/U7-15/U7-38/U7-39 (and U4-23/U4-24) contradictions and double-rounding explanation (closing R2) are resolved within strict finite-grid N3 scope, and POPULAR_SCIENCE_ARTICLE.md §5 L65 is restricted to X3 at R0=24 within the 5000-word cap. All r11 checkers, positive/negative controls, manifests, and mandatory repository checks (make verify, make replay-check, make stage0-verify) pass on clean scratch copies. Three minor bookkeeping/formatting issues (unescaped GFM table pipe in r11/B6D-35, undocumented +1 line-shift in run_r10_negcontrols.py tr_old_u_a4 where R31e still rejects, and stale/out-of-order entries in D1_R11_REPORT.md) and two suggestions are recorded; none is critical or major.",
+    "verdict": "accept"
+  },
+  "note": "Recorded verbatim by the lab runner from its local invocation log, under owner decision OD-003 (option A). This record is provenance only. It does not change the status of any claim; claims-register updates require a reviewed lab PR."
+}

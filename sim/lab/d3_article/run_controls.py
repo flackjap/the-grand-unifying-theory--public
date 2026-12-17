@@ -166,7 +166,8 @@ CONTROLS = [
      sub_once(', taken with the far-field value of σ held fixed,', ''),
      'far-field value'),
     ('C49 B6C-12 box dimensions replaced by "large computational boxes" (review D3-R2-04)',
-     sub_once('computational boxes with a radial extent of at least 64 units and a length of 80 units along the axis', 'large computational boxes'),
+     # D3 r3: anchor re-anchored ("a length" -> "a half-length", audit finding S096); corruption unchanged
+     sub_once('computational boxes with a radial extent of at least 64 units and a half-length of 80 units along the axis', 'large computational boxes'),
      '64'),
     ('C50 boundary comparison generalized beyond the two tested conditions (review D3-R2-04)',
      lambda t: t.replace('of the two exterior conditions tested, ', ''),

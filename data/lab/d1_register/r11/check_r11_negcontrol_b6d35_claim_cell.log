@@ -1,0 +1,12 @@
+$ python3 -IB sim/lab/d1_register/check_register.py --brief --r11-reg-replace 'This is an **upper order**: no nonzero fifth-order coefficient' 'This is an **upper order**: no nonzero fifth-order coefficients'
+NEGATIVE CONTROL: register text replaced in memory (R32/R33 must catch it): 'This is an **upper order**: no nonzero fifth-order coefficie' -> 'This is an **upper order**: no nonzero fifth-order coefficie'
+R32: 297 of 297 statuses and 296 of 297 Claim/Kind/Scope/Source cell hashes equal the r10 baseline; 297 register rows
+R33: 17 r11 notes checked (exact set, verdict words against verdicts.csv and VERIFICATION.md lines, locators, phrases, Reviews flags, values)
+R34: header, 6 forbidden patterns and the R_0=36 joint-limit rule over 2203 lines and blocks of the technical report and the article, 4 units, 15 register tags, 1 article phrases
+R32-R34: 1 problems
+FAIL: B6D-35: Claim/Kind/Scope/Source differ from the r5 snapshot (R17)
+FAIL: B6D-35: Claim/Kind/Scope/Source differ from the r6 snapshot (R19)
+FAIL: B6D-35: Claim/Kind/Scope/Source differ from the r7 snapshot (R23)
+FAIL: R32: B6D-35 Claim/Kind/Scope/Source cells differ from the r10 baseline
+RESULT: FAIL (4 problems)
+CONTROL b6d35_claim_cell: exit 1, expected 'R32: B6D-35 Claim/Kind/Scope/Source cells differ from the r10 baseline' present -> REJECTED (as required)

@@ -1,0 +1,351 @@
+# D1 r10 r3 and r4 controls (PREREG_R10_ADDENDUM_R3.md and _R4.md, section 3 each); written by python3 -IB sim/lab/d1_register/run_r10_negcontrols.py
+=== control p_attr_wrapped_conditional
+$ python3 -IB sim/lab/d1_register/check_register.py --brief '--r10-tr-replace' '- **[DERIVATION]** Premises: B4K-29 (by Corollary T0 the exact companion matrix  …[1895 chars]… reg: B4K-10; NUMERICAL_OBSERVATION; REVIEWED-CROSS-PROVIDER]' '- **[DERIVATION]** Premises: B4K-29 (by Corollary T0 the exact companion matrix  …[2031 chars]… it-type error only under the cluster-correspondence premise.'
+NEGATIVE CONTROL: technical report text replaced in memory (R31 must catch it): '- **[DERIVATION]** Premises: B4K-29 (by Corollary T0 the exact companion matrix ' -> '- **[DERIVATION]** Premises: B4K-29 (by Corollary T0 the exact companion matrix '
+R29: 297 of 297 statuses equal the r9 baseline; 297 register rows
+R29a (r2): claim table has 297 body lines, 297 distinct baseline IDs, 0 claim-like lines outside it
+R30: 13 r10 notes checked (exact set, verdict words against source lines, locators, citations, phrases)
+R30b (r2): r10 table has 13 body lines, exactly the 13 declared items
+R31: header, 6 forbidden patterns, 4 attribution sentences (all conditional), 5 sections, 3 rows, 162 register tags checked
+R31a/R31b (r1): 8 attribution sentences affirmatively conditional and undenied; 2 presupposition sentences conditional on cluster correspondence; 3 r1 sections
+R31d (r3): 886 logical blocks (10 soft-wrapped over several lines); 9 attribution and 2 presupposition sentences, all conditional
+R31e (r4): 5 forbidden patterns, 0 hits in 2204 lines and logical blocks of the technical report and the article; 2 required article caveats present
+R29-R31: 0 problems
+RESULT: PASS (all numeric tokens mapped and matched)
+exit status: 0; positive control (must pass): PASS
+=== control p_nested_heading_prose
+$ python3 -IB sim/lab/d1_register/check_register.py --brief '--r10-reg-replace' '| W5 | B4K-42 | CONFIRMED | `research/track-b/B4k-krein-index/xp-verify-step5/RE …[375 chars]… orrection; the scope stays the finite-difference matrices. |' '| W5 | B4K-42 | CONFIRMED | `research/track-b/B4k-krein-index/xp-verify-step5/RE …[419 chars]… ence matrices. |\n\n#### Remarks\nA prose line without a table.'
+NEGATIVE CONTROL: register text replaced in memory (R29a/R30b must catch it): '| W5 | B4K-42 | CONFIRMED | `research/track-b/B4k-krein-inde' -> '| W5 | B4K-42 | CONFIRMED | `research/track-b/B4k-krein-inde'
+R29: 297 of 297 statuses equal the r9 baseline; 297 register rows
+R29a (r2): claim table has 297 body lines, 297 distinct baseline IDs, 0 claim-like lines outside it
+R30: 13 r10 notes checked (exact set, verdict words against source lines, locators, citations, phrases)
+R30b (r2): r10 table has 13 body lines, exactly the 13 declared items
+R31: header, 6 forbidden patterns, 4 attribution sentences (all conditional), 5 sections, 3 rows, 162 register tags checked
+R31a/R31b (r1): 8 attribution sentences affirmatively conditional and undenied; 2 presupposition sentences conditional on cluster correspondence; 3 r1 sections
+R31d (r3): 886 logical blocks (9 soft-wrapped over several lines); 8 attribution and 2 presupposition sentences, all conditional
+R31e (r4): 5 forbidden patterns, 0 hits in 2202 lines and logical blocks of the technical report and the article; 2 required article caveats present
+R29-R31: 0 problems
+RESULT: PASS (all numeric tokens mapped and matched)
+exit status: 0; positive control (must pass): PASS
+=== control f1_hash_suffix
+$ python3 -IB sim/lab/d1_register/check_register.py --brief '--r10-reg-replace' '| W5 | B4K-42 | CONFIRMED | `research/track-b/B4k-krein-index/xp-verify-step5/RE …[375 chars]… orrection; the scope stays the finite-difference matrices. |' '| W5 | B4K-42 | CONFIRMED | `research/track-b/B4k-krein-index/xp-verify-step5/RE …[474 chars]…  |\n| Extra | B4K-39 | CONFIRMED | none | duplicate verdict |'
+NEGATIVE CONTROL: register text replaced in memory (R29a/R30b must catch it): '| W5 | B4K-42 | CONFIRMED | `research/track-b/B4k-krein-inde' -> '| W5 | B4K-42 | CONFIRMED | `research/track-b/B4k-krein-inde'
+R29: 297 of 297 statuses equal the r9 baseline; 297 register rows
+R29a (r2): claim table has 297 body lines, 297 distinct baseline IDs, 0 claim-like lines outside it
+R30: 13 r10 notes checked (exact set, verdict words against source lines, locators, citations, phrases)
+R30b: 2 problems
+R31: header, 6 forbidden patterns, 4 attribution sentences (all conditional), 5 sections, 3 rows, 162 register tags checked
+R31a/R31b (r1): 8 attribution sentences affirmatively conditional and undenied; 2 presupposition sentences conditional on cluster correspondence; 3 r1 sections
+R31d (r3): 886 logical blocks (9 soft-wrapped over several lines); 8 attribution and 2 presupposition sentences, all conditional
+R31e (r4): 5 forbidden patterns, 0 hits in 2202 lines and logical blocks of the technical report and the article; 2 required article caveats present
+R29-R31: 2 problems
+FAIL: R30b: r10 table line '#6 | B4K-39 | CONFIRMED | none | extra |' is not a canonical 5-cell row
+FAIL: R30b: r10 table has an undeclared item 'Extra'
+RESULT: FAIL (2 problems)
+exit status: 1; expected failure text present: True
+=== control f1_hash_only
+$ python3 -IB sim/lab/d1_register/check_register.py --brief '--r10-reg-replace' '| W5 | B4K-42 | CONFIRMED | `research/track-b/B4k-krein-index/xp-verify-step5/RE …[375 chars]… orrection; the scope stays the finite-difference matrices. |' '| W5 | B4K-42 | CONFIRMED | `research/track-b/B4k-krein-index/xp-verify-step5/RE …[416 chars]… ference matrices. |\n#6 | B4K-39 | CONFIRMED | none | extra |'
+NEGATIVE CONTROL: register text replaced in memory (R29a/R30b must catch it): '| W5 | B4K-42 | CONFIRMED | `research/track-b/B4k-krein-inde' -> '| W5 | B4K-42 | CONFIRMED | `research/track-b/B4k-krein-inde'
+R29: 297 of 297 statuses equal the r9 baseline; 297 register rows
+R29a (r2): claim table has 297 body lines, 297 distinct baseline IDs, 0 claim-like lines outside it
+R30: 13 r10 notes checked (exact set, verdict words against source lines, locators, citations, phrases)
+R30b: 1 problems
+R31: header, 6 forbidden patterns, 4 attribution sentences (all conditional), 5 sections, 3 rows, 162 register tags checked
+R31a/R31b (r1): 8 attribution sentences affirmatively conditional and undenied; 2 presupposition sentences conditional on cluster correspondence; 3 r1 sections
+R31d (r3): 886 logical blocks (9 soft-wrapped over several lines); 8 attribution and 2 presupposition sentences, all conditional
+R31e (r4): 5 forbidden patterns, 0 hits in 2202 lines and logical blocks of the technical report and the article; 2 required article caveats present
+R29-R31: 1 problems
+FAIL: R30b: r10 table line '#6 | B4K-39 | CONFIRMED | none | extra |' is not a canonical 5-cell row
+RESULT: FAIL (1 problems)
+exit status: 1; expected failure text present: True
+=== control f1_indented_hash_suffix
+$ python3 -IB sim/lab/d1_register/check_register.py --brief '--r10-reg-replace' '| W5 | B4K-42 | CONFIRMED | `research/track-b/B4k-krein-index/xp-verify-step5/RE …[375 chars]… orrection; the scope stays the finite-difference matrices. |' '| W5 | B4K-42 | CONFIRMED | `research/track-b/B4k-krein-index/xp-verify-step5/RE …[461 chars]… es\n| Extra | B4K-39 | CONFIRMED | none | duplicate verdict |'
+NEGATIVE CONTROL: register text replaced in memory (R29a/R30b must catch it): '| W5 | B4K-42 | CONFIRMED | `research/track-b/B4k-krein-inde' -> '| W5 | B4K-42 | CONFIRMED | `research/track-b/B4k-krein-inde'
+R29: 297 of 297 statuses equal the r9 baseline; 297 register rows
+R29a (r2): claim table has 297 body lines, 297 distinct baseline IDs, 0 claim-like lines outside it
+R30: 13 r10 notes checked (exact set, verdict words against source lines, locators, citations, phrases)
+R30b: 2 problems
+R31: header, 6 forbidden patterns, 4 attribution sentences (all conditional), 5 sections, 3 rows, 162 register tags checked
+R31a/R31b (r1): 8 attribution sentences affirmatively conditional and undenied; 2 presupposition sentences conditional on cluster correspondence; 3 r1 sections
+R31d (r3): 886 logical blocks (9 soft-wrapped over several lines); 8 attribution and 2 presupposition sentences, all conditional
+R31e (r4): 5 forbidden patterns, 0 hits in 2202 lines and logical blocks of the technical report and the article; 2 required article caveats present
+R29-R31: 2 problems
+FAIL: R30b: r10 table line '    ## indented four spaces' is not a canonical 5-cell row
+FAIL: R30b: r10 table has an undeclared item 'Extra'
+RESULT: FAIL (2 problems)
+exit status: 1; expected failure text present: True
+=== control f1_hash_claim_table
+$ python3 -IB sim/lab/d1_register/check_register.py --brief '--r10-reg-replace' '| B4K-32 | Derivation (premises: B4K-29, B4K-31, and the frozen step-`3b` `dgeev …[1129 chars]…  conditional on cluster correspondence, FAIL stays counted |' '| B4K-32 | Derivation (premises: B4K-29, B4K-31, and the frozen step-`3b` `dgeev …[2277 chars]…  conditional on cluster correspondence, FAIL stays counted |'
+NEGATIVE CONTROL: register text replaced in memory (R29a/R30b must catch it): '| B4K-32 | Derivation (premises: B4K-29, B4K-31, and the fro' -> '| B4K-32 | Derivation (premises: B4K-29, B4K-31, and the fro'
+R29: 297 of 297 statuses equal the r9 baseline; 297 register rows
+R29a: 2 problems
+R30: 13 r10 notes checked (exact set, verdict words against source lines, locators, citations, phrases)
+R30b (r2): r10 table has 13 body lines, exactly the 13 declared items
+R31: header, 6 forbidden patterns, 4 attribution sentences (all conditional), 5 sections, 3 rows, 162 register tags checked
+R31a/R31b (r1): 8 attribution sentences affirmatively conditional and undenied; 2 presupposition sentences conditional on cluster correspondence; 3 r1 sections
+R31d (r3): 886 logical blocks (9 soft-wrapped over several lines); 8 attribution and 2 presupposition sentences, all conditional
+R31e (r4): 5 forbidden patterns, 0 hits in 2202 lines and logical blocks of the technical report and the article; 2 required article caveats present
+R29-R31: 2 problems
+FAIL: R29a: claim-table line 615 is not a canonical 7-cell row: '#7 | B4K-32 | x |'
+FAIL: R29a: claim-table line 616 is not a canonical 7-cell row: '|B4K-32 | Derivation (premises: B4K-29, B4K-31, and the froz'
+RESULT: FAIL (2 problems)
+exit status: 1; expected failure text present: True
+=== control f2_attr_single
+$ python3 -IB sim/lab/d1_register/check_register.py --brief '--r10-tr-replace' '- **[DERIVATION]** Premises: B4K-29 (by Corollary T0 the exact companion matrix  …[1895 chars]… reg: B4K-10; NUMERICAL_OBSERVATION; REVIEWED-CROSS-PROVIDER]' '- **[DERIVATION]** Premises: B4K-29 (by Corollary T0 the exact companion matrix  …[2015 chars]… to a `dgeev` split-type error on this exact exported matrix.'
+NEGATIVE CONTROL: technical report text replaced in memory (R31 must catch it): '- **[DERIVATION]** Premises: B4K-29 (by Corollary T0 the exact companion matrix ' -> '- **[DERIVATION]** Premises: B4K-29 (by Corollary T0 the exact companion matrix '
+R29: 297 of 297 statuses equal the r9 baseline; 297 register rows
+R29a (r2): claim table has 297 body lines, 297 distinct baseline IDs, 0 claim-like lines outside it
+R30: 13 r10 notes checked (exact set, verdict words against source lines, locators, citations, phrases)
+R30b (r2): r10 table has 13 body lines, exactly the 13 declared items
+R31: 2 problems
+R31a/R31b (r1): 9 attribution sentences affirmatively conditional and undenied; 2 presupposition sentences conditional on cluster correspondence; 3 r1 sections
+R31d: 2 problems
+R31e: 2 problems
+R29-R31: 6 problems
+FAIL: R31a: technical report line 254 attributes without an affirmative conditional on the cluster-correspondence premise: The step-3b rule (a) FAIL at (0.90,0.1,60) is attributable to a `dgeev` split-type error on this exact exported matrix.
+FAIL: R31: technical report line 254 attributes the FAIL without the cluster-correspondence premise: The step-3b rule (a) FAIL at (0.90,0.1,60) is attributable to a `dgeev` split-type error on this exact exported matrix.
+FAIL: R31d: block at lines 253-254 attributes without an affirmative conditional on the cluster-correspondence premise: REVIEWED-CROSS-PROVIDER] The step-3b rule (a) FAIL at (0.90,0.1,60) is attributable to a `dgeev` split-type error on this exact exported mat
+FAIL: R31d: block at lines 253-254 attributes the FAIL without the cluster-correspondence premise: REVIEWED-CROSS-PROVIDER] The step-3b rule (a) FAIL at (0.90,0.1,60) is attributable to a `dgeev` split-type error on this exact exported mat
+FAIL: R31e: TECHNICAL_REPORT.md block at lines 253-254 says 'attributable to a `dgeev` split-type error on this exact exported matrix'
+FAIL: R31e: TECHNICAL_REPORT.md line 254 says 'attributable to a `dgeev` split-type error on this exact exported matrix'
+RESULT: FAIL (6 problems)
+exit status: 1; expected failure text present: True
+=== control f2_attr_wrapped
+$ python3 -IB sim/lab/d1_register/check_register.py --brief '--r10-tr-replace' '- **[DERIVATION]** Premises: B4K-29 (by Corollary T0 the exact companion matrix  …[1895 chars]… reg: B4K-10; NUMERICAL_OBSERVATION; REVIEWED-CROSS-PROVIDER]' '- **[DERIVATION]** Premises: B4K-29 (by Corollary T0 the exact companion matrix  …[2015 chars]… to a `dgeev` split-type error on this exact exported matrix.'
+NEGATIVE CONTROL: technical report text replaced in memory (R31 must catch it): '- **[DERIVATION]** Premises: B4K-29 (by Corollary T0 the exact companion matrix ' -> '- **[DERIVATION]** Premises: B4K-29 (by Corollary T0 the exact companion matrix '
+R29: 297 of 297 statuses equal the r9 baseline; 297 register rows
+R29a (r2): claim table has 297 body lines, 297 distinct baseline IDs, 0 claim-like lines outside it
+R30: 13 r10 notes checked (exact set, verdict words against source lines, locators, citations, phrases)
+R30b (r2): r10 table has 13 body lines, exactly the 13 declared items
+R31: header, 6 forbidden patterns, 4 attribution sentences (all conditional), 5 sections, 3 rows, 162 register tags checked
+R31a/R31b (r1): 8 attribution sentences affirmatively conditional and undenied; 2 presupposition sentences conditional on cluster correspondence; 3 r1 sections
+R31d: 2 problems
+R31e: 2 problems
+R29-R31: 4 problems
+FAIL: R31d: block at lines 253-255 attributes without an affirmative conditional on the cluster-correspondence premise: REVIEWED-CROSS-PROVIDER] The step-3b rule (a) FAIL at (0.90,0.1,60) is attributable to a `dgeev` split-type error on this exact exported mat
+FAIL: R31d: block at lines 253-255 attributes the FAIL without the cluster-correspondence premise: REVIEWED-CROSS-PROVIDER] The step-3b rule (a) FAIL at (0.90,0.1,60) is attributable to a `dgeev` split-type error on this exact exported mat
+FAIL: R31e: TECHNICAL_REPORT.md block at lines 253-255 says 'attributable to a `dgeev` split-type error on this exact exported matrix'
+FAIL: R31e: TECHNICAL_REPORT.md line 255 says 'attributable to a `dgeev` split-type error on this exact exported matrix'
+RESULT: FAIL (4 problems)
+exit status: 1; expected failure text present: True
+=== control f2_attr_wrapped_list
+$ python3 -IB sim/lab/d1_register/check_register.py --brief '--r10-tr-replace' '- **[DERIVATION]** Premises: B4K-29 (by Corollary T0 the exact companion matrix  …[1895 chars]… reg: B4K-10; NUMERICAL_OBSERVATION; REVIEWED-CROSS-PROVIDER]' '- **[DERIVATION]** Premises: B4K-29 (by Corollary T0 the exact companion matrix  …[2020 chars]… to a `dgeev` split-type error on this exact exported matrix.'
+NEGATIVE CONTROL: technical report text replaced in memory (R31 must catch it): '- **[DERIVATION]** Premises: B4K-29 (by Corollary T0 the exact companion matrix ' -> '- **[DERIVATION]** Premises: B4K-29 (by Corollary T0 the exact companion matrix '
+R29: 297 of 297 statuses equal the r9 baseline; 297 register rows
+R29a (r2): claim table has 297 body lines, 297 distinct baseline IDs, 0 claim-like lines outside it
+R30: 13 r10 notes checked (exact set, verdict words against source lines, locators, citations, phrases)
+R30b (r2): r10 table has 13 body lines, exactly the 13 declared items
+R31: header, 6 forbidden patterns, 4 attribution sentences (all conditional), 5 sections, 3 rows, 162 register tags checked
+R31a/R31b (r1): 8 attribution sentences affirmatively conditional and undenied; 2 presupposition sentences conditional on cluster correspondence; 3 r1 sections
+R31d: 2 problems
+R31e: 2 problems
+R29-R31: 4 problems
+FAIL: R31d: block at lines 255-256 attributes without an affirmative conditional on the cluster-correspondence premise: - The step-3b rule (a) FAIL at (0.90,0.1,60) is attributable to a `dgeev` split-type error on this exact exported matrix.
+FAIL: R31d: block at lines 255-256 attributes the FAIL without the cluster-correspondence premise: - The step-3b rule (a) FAIL at (0.90,0.1,60) is attributable to a `dgeev` split-type error on this exact exported matrix.
+FAIL: R31e: TECHNICAL_REPORT.md block at lines 255-256 says 'attributable to a `dgeev` split-type error on this exact exported matrix'
+FAIL: R31e: TECHNICAL_REPORT.md line 256 says 'attributable to a `dgeev` split-type error on this exact exported matrix'
+RESULT: FAIL (4 problems)
+exit status: 1; expected failure text present: True
+=== control f2_attr_wrapped_quote
+$ python3 -IB sim/lab/d1_register/check_register.py --brief '--r10-tr-replace' '- **[DERIVATION]** Premises: B4K-29 (by Corollary T0 the exact companion matrix  …[1895 chars]… reg: B4K-10; NUMERICAL_OBSERVATION; REVIEWED-CROSS-PROVIDER]' '- **[DERIVATION]** Premises: B4K-29 (by Corollary T0 the exact companion matrix  …[2020 chars]… to a `dgeev` split-type error on this exact exported matrix.'
+NEGATIVE CONTROL: technical report text replaced in memory (R31 must catch it): '- **[DERIVATION]** Premises: B4K-29 (by Corollary T0 the exact companion matrix ' -> '- **[DERIVATION]** Premises: B4K-29 (by Corollary T0 the exact companion matrix '
+R29: 297 of 297 statuses equal the r9 baseline; 297 register rows
+R29a (r2): claim table has 297 body lines, 297 distinct baseline IDs, 0 claim-like lines outside it
+R30: 13 r10 notes checked (exact set, verdict words against source lines, locators, citations, phrases)
+R30b (r2): r10 table has 13 body lines, exactly the 13 declared items
+R31: header, 6 forbidden patterns, 4 attribution sentences (all conditional), 5 sections, 3 rows, 162 register tags checked
+R31a/R31b (r1): 8 attribution sentences affirmatively conditional and undenied; 2 presupposition sentences conditional on cluster correspondence; 3 r1 sections
+R31d: 2 problems
+R31e: 2 problems
+R29-R31: 4 problems
+FAIL: R31d: block at lines 255-256 attributes without an affirmative conditional on the cluster-correspondence premise: The step-3b rule (a) FAIL at (0.90,0.1,60) is attributable to a `dgeev` split-type error on this exact exported matrix.
+FAIL: R31d: block at lines 255-256 attributes the FAIL without the cluster-correspondence premise: The step-3b rule (a) FAIL at (0.90,0.1,60) is attributable to a `dgeev` split-type error on this exact exported matrix.
+FAIL: R31e: TECHNICAL_REPORT.md block at lines 255-256 says 'attributable to a `dgeev` split-type error on this exact exported matrix'
+FAIL: R31e: TECHNICAL_REPORT.md line 256 says 'attributable to a `dgeev` split-type error on this exact exported matrix'
+RESULT: FAIL (4 problems)
+exit status: 1; expected failure text present: True
+=== control f2_forbidden_wrapped
+$ python3 -IB sim/lab/d1_register/check_register.py --brief '--r10-tr-replace' '- **[DERIVATION]** Premises: B4K-29 (by Corollary T0 the exact companion matrix  …[1895 chars]… reg: B4K-10; NUMERICAL_OBSERVATION; REVIEWED-CROSS-PROVIDER]' '- **[DERIVATION]** Premises: B4K-29 (by Corollary T0 the exact companion matrix  …[1949 chars]… VIDER]\n$n^-\\le1$ is the irreducible assumed content\nof (A4).'
+NEGATIVE CONTROL: technical report text replaced in memory (R31 must catch it): '- **[DERIVATION]** Premises: B4K-29 (by Corollary T0 the exact companion matrix ' -> '- **[DERIVATION]** Premises: B4K-29 (by Corollary T0 the exact companion matrix '
+R29: 297 of 297 statuses equal the r9 baseline; 297 register rows
+R29a (r2): claim table has 297 body lines, 297 distinct baseline IDs, 0 claim-like lines outside it
+R30: 13 r10 notes checked (exact set, verdict words against source lines, locators, citations, phrases)
+R30b (r2): r10 table has 13 body lines, exactly the 13 declared items
+R31: header, 6 forbidden patterns, 4 attribution sentences (all conditional), 5 sections, 3 rows, 162 register tags checked
+R31a/R31b (r1): 8 attribution sentences affirmatively conditional and undenied; 2 presupposition sentences conditional on cluster correspondence; 3 r1 sections
+R31d: 1 problems
+R31e (r4): 5 forbidden patterns, 0 hits in 2204 lines and logical blocks of the technical report and the article; 2 required article caveats present
+R29-R31: 1 problems
+FAIL: R31d: technical report block at lines 253-255 says 'irreducible assumed content of (A4)'
+RESULT: FAIL (1 problems)
+exit status: 1; expected failure text present: True
+=== control f1_nested_heading_dup_w1
+$ python3 -IB sim/lab/d1_register/check_register.py --brief '--r10-reg-replace' '| W5 | B4K-42 | CONFIRMED | `research/track-b/B4k-krein-index/xp-verify-step5/RE …[375 chars]… orrection; the scope stays the finite-difference matrices. |' '| W5 | B4K-42 | CONFIRMED | `research/track-b/B4k-krein-index/xp-verify-step5/RE …[1197 chars]…  is needed because $n^-(K_R)=n^-$ for $R\\ge R_*$ (B4K-36). |'
+NEGATIVE CONTROL: register text replaced in memory (R29a/R30b must catch it): '| W5 | B4K-42 | CONFIRMED | `research/track-b/B4k-krein-inde' -> '| W5 | B4K-42 | CONFIRMED | `research/track-b/B4k-krein-inde'
+R29: 297 of 297 statuses equal the r9 baseline; 297 register rows
+R29a (r2): claim table has 297 body lines, 297 distinct baseline IDs, 0 claim-like lines outside it
+R30: 1 problems
+R30b: 3 problems
+R31: header, 6 forbidden patterns, 4 attribution sentences (all conditional), 5 sections, 3 rows, 162 register tags checked
+R31a/R31b (r1): 8 attribution sentences affirmatively conditional and undenied; 2 presupposition sentences conditional on cluster correspondence; 3 r1 sections
+R31d (r3): 886 logical blocks (9 soft-wrapped over several lines); 8 attribution and 2 presupposition sentences, all conditional
+R31e (r4): 5 forbidden patterns, 0 hits in 2202 lines and logical blocks of the technical report and the article; 2 required article caveats present
+R29-R31: 4 problems
+FAIL: R30: r10 table has more than one row for W1
+FAIL: R30b: stray pipe line in the r10 section: '| Item | Entry | Verdict | Line | Note |'
+FAIL: R30b: stray pipe line in the r10 section: '|---|---|---|---|---|'
+FAIL: R30b: stray pipe line in the r10 section: '| W1 | B4K-39 | CONFIRMED-WITH-CORRECTION | `research/track-'
+RESULT: FAIL (4 problems)
+exit status: 1; expected failure text present: True
+=== control f1_nested_heading_unindented
+$ python3 -IB sim/lab/d1_register/check_register.py --brief '--r10-reg-replace' '| W5 | B4K-42 | CONFIRMED | `research/track-b/B4k-krein-index/xp-verify-step5/RE …[375 chars]… orrection; the scope stays the finite-difference matrices. |' '| W5 | B4K-42 | CONFIRMED | `research/track-b/B4k-krein-index/xp-verify-step5/RE …[1195 chars]…  is needed because $n^-(K_R)=n^-$ for $R\\ge R_*$ (B4K-36). |'
+NEGATIVE CONTROL: register text replaced in memory (R29a/R30b must catch it): '| W5 | B4K-42 | CONFIRMED | `research/track-b/B4k-krein-inde' -> '| W5 | B4K-42 | CONFIRMED | `research/track-b/B4k-krein-inde'
+R29: 297 of 297 statuses equal the r9 baseline; 297 register rows
+R29a (r2): claim table has 297 body lines, 297 distinct baseline IDs, 0 claim-like lines outside it
+R30: 1 problems
+R30b: 3 problems
+R31: header, 6 forbidden patterns, 4 attribution sentences (all conditional), 5 sections, 3 rows, 162 register tags checked
+R31a/R31b (r1): 8 attribution sentences affirmatively conditional and undenied; 2 presupposition sentences conditional on cluster correspondence; 3 r1 sections
+R31d (r3): 886 logical blocks (9 soft-wrapped over several lines); 8 attribution and 2 presupposition sentences, all conditional
+R31e (r4): 5 forbidden patterns, 0 hits in 2202 lines and logical blocks of the technical report and the article; 2 required article caveats present
+R29-R31: 4 problems
+FAIL: R30: r10 table has more than one row for W1
+FAIL: R30b: stray pipe line in the r10 section: '| Item | Entry | Verdict | Line | Note |'
+FAIL: R30b: stray pipe line in the r10 section: '|---|---|---|---|---|'
+FAIL: R30b: stray pipe line in the r10 section: '| W1 | B4K-39 | CONFIRMED-WITH-CORRECTION | `research/track-'
+RESULT: FAIL (4 problems)
+exit status: 1; expected failure text present: True
+=== control f2_question_then_attr
+$ python3 -IB sim/lab/d1_register/check_register.py --brief '--r10-tr-replace' '- **[NUMERICAL_OBSERVATION]** Negative result: step 3b adds one rule (a) FAIL at …[1102 chars]… EWED-SAME-PROVIDER] [reg: B4K-19; OPEN_QUESTION; UNREVIEWED]' '- **[NUMERICAL_OBSERVATION]** Negative result: step 3b adds one rule (a) FAIL at …[1292 chars]… to a `dgeev` split-type error on this exact exported matrix.'
+NEGATIVE CONTROL: technical report text replaced in memory (R31 must catch it): '- **[NUMERICAL_OBSERVATION]** Negative result: step 3b adds one rule (a) FAIL at' -> '- **[NUMERICAL_OBSERVATION]** Negative result: step 3b adds one rule (a) FAIL at'
+R29: 297 of 297 statuses equal the r9 baseline; 297 register rows
+R29a (r2): claim table has 297 body lines, 297 distinct baseline IDs, 0 claim-like lines outside it
+R30: 13 r10 notes checked (exact set, verdict words against source lines, locators, citations, phrases)
+R30b (r2): r10 table has 13 body lines, exactly the 13 declared items
+R31: 2 problems
+R31a/R31b (r1): 9 attribution sentences affirmatively conditional and undenied; 2 presupposition sentences conditional on cluster correspondence; 3 r1 sections
+R31d: 2 problems
+R31e: 2 problems
+R29-R31: 6 problems
+FAIL: R31a: technical report line 695 attributes without an affirmative conditional on the cluster-correspondence premise: The step-3b rule (a) FAIL at (0.90,0.1,60) is attributable to a `dgeev` split-type error on this exact exported matrix.
+FAIL: R31: technical report line 695 attributes the FAIL without the cluster-correspondence premise: The step-3b rule (a) FAIL at (0.90,0.1,60) is attributable to a `dgeev` split-type error on this exact exported matrix.
+FAIL: R31d: block at line 695 attributes without an affirmative conditional on the cluster-correspondence premise: The step-3b rule (a) FAIL at (0.90,0.1,60) is attributable to a `dgeev` split-type error on this exact exported matrix.
+FAIL: R31d: block at line 695 attributes the FAIL without the cluster-correspondence premise: The step-3b rule (a) FAIL at (0.90,0.1,60) is attributable to a `dgeev` split-type error on this exact exported matrix.
+FAIL: R31e: TECHNICAL_REPORT.md block at lines 695-695 says 'attributable to a `dgeev` split-type error on this exact exported matrix'
+FAIL: R31e: TECHNICAL_REPORT.md line 695 says 'attributable to a `dgeev` split-type error on this exact exported matrix'
+RESULT: FAIL (6 problems)
+exit status: 1; expected failure text present: True
+=== control f2_attr_then_question
+$ python3 -IB sim/lab/d1_register/check_register.py --brief '--r10-tr-replace' '- **[NUMERICAL_OBSERVATION]** Negative result: step 3b adds one rule (a) FAIL at …[1102 chars]… EWED-SAME-PROVIDER] [reg: B4K-19; OPEN_QUESTION; UNREVIEWED]' '- **[NUMERICAL_OBSERVATION]** Negative result: step 3b adds one rule (a) FAIL at …[1292 chars]… onclusion conditional on the cluster-correspondence premise?'
+NEGATIVE CONTROL: technical report text replaced in memory (R31 must catch it): '- **[NUMERICAL_OBSERVATION]** Negative result: step 3b adds one rule (a) FAIL at' -> '- **[NUMERICAL_OBSERVATION]** Negative result: step 3b adds one rule (a) FAIL at'
+R29: 297 of 297 statuses equal the r9 baseline; 297 register rows
+R29a (r2): claim table has 297 body lines, 297 distinct baseline IDs, 0 claim-like lines outside it
+R30: 13 r10 notes checked (exact set, verdict words against source lines, locators, citations, phrases)
+R30b (r2): r10 table has 13 body lines, exactly the 13 declared items
+R31: 2 problems
+R31a/R31b (r1): 9 attribution sentences affirmatively conditional and undenied; 2 presupposition sentences conditional on cluster correspondence; 3 r1 sections
+R31d: 2 problems
+R31e: 2 problems
+R29-R31: 6 problems
+FAIL: R31a: technical report line 695 attributes without an affirmative conditional on the cluster-correspondence premise: UNREVIEWED] The step-3b rule (a) FAIL at (0.90,0.1,60) is attributable to a `dgeev` split-type error on this exact exported matrix.
+FAIL: R31: technical report line 695 attributes the FAIL without the cluster-correspondence premise: UNREVIEWED] The step-3b rule (a) FAIL at (0.90,0.1,60) is attributable to a `dgeev` split-type error on this exact exported matrix.
+FAIL: R31d: block at line 695 attributes without an affirmative conditional on the cluster-correspondence premise: UNREVIEWED] The step-3b rule (a) FAIL at (0.90,0.1,60) is attributable to a `dgeev` split-type error on this exact exported matrix.
+FAIL: R31d: block at line 695 attributes the FAIL without the cluster-correspondence premise: UNREVIEWED] The step-3b rule (a) FAIL at (0.90,0.1,60) is attributable to a `dgeev` split-type error on this exact exported matrix.
+FAIL: R31e: TECHNICAL_REPORT.md block at lines 695-695 says 'attributable to a `dgeev` split-type error on this exact exported matrix'
+FAIL: R31e: TECHNICAL_REPORT.md line 695 says 'attributable to a `dgeev` split-type error on this exact exported matrix'
+RESULT: FAIL (6 problems)
+exit status: 1; expected failure text present: True
+=== control f2_exclaim_then_attr
+$ python3 -IB sim/lab/d1_register/check_register.py --brief '--r10-tr-replace' '- **[NUMERICAL_OBSERVATION]** Negative result: step 3b adds one rule (a) FAIL at …[1102 chars]… EWED-SAME-PROVIDER] [reg: B4K-19; OPEN_QUESTION; UNREVIEWED]' '- **[NUMERICAL_OBSERVATION]** Negative result: step 3b adds one rule (a) FAIL at …[1292 chars]… to a `dgeev` split-type error on this exact exported matrix.'
+NEGATIVE CONTROL: technical report text replaced in memory (R31 must catch it): '- **[NUMERICAL_OBSERVATION]** Negative result: step 3b adds one rule (a) FAIL at' -> '- **[NUMERICAL_OBSERVATION]** Negative result: step 3b adds one rule (a) FAIL at'
+R29: 297 of 297 statuses equal the r9 baseline; 297 register rows
+R29a (r2): claim table has 297 body lines, 297 distinct baseline IDs, 0 claim-like lines outside it
+R30: 13 r10 notes checked (exact set, verdict words against source lines, locators, citations, phrases)
+R30b (r2): r10 table has 13 body lines, exactly the 13 declared items
+R31: 2 problems
+R31a/R31b (r1): 9 attribution sentences affirmatively conditional and undenied; 2 presupposition sentences conditional on cluster correspondence; 3 r1 sections
+R31d: 2 problems
+R31e: 2 problems
+R29-R31: 6 problems
+FAIL: R31a: technical report line 695 attributes without an affirmative conditional on the cluster-correspondence premise: The step-3b rule (a) FAIL at (0.90,0.1,60) is attributable to a `dgeev` split-type error on this exact exported matrix.
+FAIL: R31: technical report line 695 attributes the FAIL without the cluster-correspondence premise: The step-3b rule (a) FAIL at (0.90,0.1,60) is attributable to a `dgeev` split-type error on this exact exported matrix.
+FAIL: R31d: block at line 695 attributes without an affirmative conditional on the cluster-correspondence premise: The step-3b rule (a) FAIL at (0.90,0.1,60) is attributable to a `dgeev` split-type error on this exact exported matrix.
+FAIL: R31d: block at line 695 attributes the FAIL without the cluster-correspondence premise: The step-3b rule (a) FAIL at (0.90,0.1,60) is attributable to a `dgeev` split-type error on this exact exported matrix.
+FAIL: R31e: TECHNICAL_REPORT.md block at lines 695-695 says 'attributable to a `dgeev` split-type error on this exact exported matrix'
+FAIL: R31e: TECHNICAL_REPORT.md line 695 says 'attributable to a `dgeev` split-type error on this exact exported matrix'
+RESULT: FAIL (6 problems)
+exit status: 1; expected failure text present: True
+=== control f2_question_nospace_then_attr
+$ python3 -IB sim/lab/d1_register/check_register.py --brief '--r10-tr-replace' '- **[NUMERICAL_OBSERVATION]** Negative result: step 3b adds one rule (a) FAIL at …[1102 chars]… EWED-SAME-PROVIDER] [reg: B4K-19; OPEN_QUESTION; UNREVIEWED]' '- **[NUMERICAL_OBSERVATION]** Negative result: step 3b adds one rule (a) FAIL at …[1291 chars]… to a `dgeev` split-type error on this exact exported matrix.'
+NEGATIVE CONTROL: technical report text replaced in memory (R31 must catch it): '- **[NUMERICAL_OBSERVATION]** Negative result: step 3b adds one rule (a) FAIL at' -> '- **[NUMERICAL_OBSERVATION]** Negative result: step 3b adds one rule (a) FAIL at'
+R29: 297 of 297 statuses equal the r9 baseline; 297 register rows
+R29a (r2): claim table has 297 body lines, 297 distinct baseline IDs, 0 claim-like lines outside it
+R30: 13 r10 notes checked (exact set, verdict words against source lines, locators, citations, phrases)
+R30b (r2): r10 table has 13 body lines, exactly the 13 declared items
+R31: 2 problems
+R31a/R31b (r1): 9 attribution sentences affirmatively conditional and undenied; 2 presupposition sentences conditional on cluster correspondence; 3 r1 sections
+R31d: 2 problems
+R31e: 2 problems
+R29-R31: 6 problems
+FAIL: R31a: technical report line 695 attributes without an affirmative conditional on the cluster-correspondence premise: The step-3b rule (a) FAIL at (0.90,0.1,60) is attributable to a `dgeev` split-type error on this exact exported matrix.
+FAIL: R31: technical report line 695 attributes the FAIL without the cluster-correspondence premise: The step-3b rule (a) FAIL at (0.90,0.1,60) is attributable to a `dgeev` split-type error on this exact exported matrix.
+FAIL: R31d: block at line 695 attributes without an affirmative conditional on the cluster-correspondence premise: The step-3b rule (a) FAIL at (0.90,0.1,60) is attributable to a `dgeev` split-type error on this exact exported matrix.
+FAIL: R31d: block at line 695 attributes the FAIL without the cluster-correspondence premise: The step-3b rule (a) FAIL at (0.90,0.1,60) is attributable to a `dgeev` split-type error on this exact exported matrix.
+FAIL: R31e: TECHNICAL_REPORT.md block at lines 695-695 says 'attributable to a `dgeev` split-type error on this exact exported matrix'
+FAIL: R31e: TECHNICAL_REPORT.md line 695 says 'attributable to a `dgeev` split-type error on this exact exported matrix'
+RESULT: FAIL (6 problems)
+exit status: 1; expected failure text present: True
+=== control art_old_53
+$ python3 -IB sim/lab/d1_register/check_register.py --brief '--r10-art-replace' 'is 2.43 to 2.48 times the eigenvalue located exactly on a rebuilt matrix not shown to be identical, which leaves the verdict unaffected' 'is 2.43 to 2.48 times the eigenvalue later located exactly on the same finite matrix, which leaves the verdict unaffected'
+NEGATIVE CONTROL: article text replaced in memory (R31e must catch it): 'is 2.43 to 2.48 times the eigenvalue located exactly on a rebuilt matrix not sho' -> 'is 2.43 to 2.48 times the eigenvalue later located exactly on the same finite ma'
+R29: 297 of 297 statuses equal the r9 baseline; 297 register rows
+R29a (r2): claim table has 297 body lines, 297 distinct baseline IDs, 0 claim-like lines outside it
+R30: 13 r10 notes checked (exact set, verdict words against source lines, locators, citations, phrases)
+R30b (r2): r10 table has 13 body lines, exactly the 13 declared items
+R31: header, 6 forbidden patterns, 4 attribution sentences (all conditional), 5 sections, 3 rows, 162 register tags checked
+R31a/R31b (r1): 8 attribution sentences affirmatively conditional and undenied; 2 presupposition sentences conditional on cluster correspondence; 3 r1 sections
+R31d (r3): 886 logical blocks (9 soft-wrapped over several lines); 8 attribution and 2 presupposition sentences, all conditional
+R31e: 3 problems
+R29-R31: 3 problems
+FAIL: R31e: POPULAR_SCIENCE_ARTICLE.md block at lines 53-53 says 'on the same finite matrix'
+FAIL: R31e: POPULAR_SCIENCE_ARTICLE.md line 53 says 'on the same finite matrix'
+FAIL: R31e: article contains 'located exactly on a rebuilt matrix not shown to be identical' 0 times, not once
+RESULT: FAIL (3 problems)
+exit status: 1; expected failure text present: True
+=== control art_old_79
+$ python3 -IB sim/lab/d1_register/check_register.py --brief '--r10-art-replace' 'which the routine missed; the failure still counts, blaming it on one computed pair would need an unshown match with that eigenvalue,' 'which the routine had reported as another type; that failure is attributable to the routine on that one matrix and still counts,'
+NEGATIVE CONTROL: article text replaced in memory (R31e must catch it): 'which the routine missed; the failure still counts, blaming it on one computed p' -> 'which the routine had reported as another type; that failure is attributable to '
+R29: 297 of 297 statuses equal the r9 baseline; 297 register rows
+R29a (r2): claim table has 297 body lines, 297 distinct baseline IDs, 0 claim-like lines outside it
+R30: 13 r10 notes checked (exact set, verdict words against source lines, locators, citations, phrases)
+R30b (r2): r10 table has 13 body lines, exactly the 13 declared items
+R31: header, 6 forbidden patterns, 4 attribution sentences (all conditional), 5 sections, 3 rows, 162 register tags checked
+R31a/R31b (r1): 8 attribution sentences affirmatively conditional and undenied; 2 presupposition sentences conditional on cluster correspondence; 3 r1 sections
+R31d (r3): 886 logical blocks (9 soft-wrapped over several lines); 8 attribution and 2 presupposition sentences, all conditional
+R31e: 5 problems
+R29-R31: 5 problems
+FAIL: R31e: POPULAR_SCIENCE_ARTICLE.md block at lines 79-79 says 'attributable to the routine on that one matrix'
+FAIL: R31e: POPULAR_SCIENCE_ARTICLE.md block at lines 79-79 says 'reported as another type'
+FAIL: R31e: POPULAR_SCIENCE_ARTICLE.md line 79 says 'attributable to the routine on that one matrix'
+FAIL: R31e: POPULAR_SCIENCE_ARTICLE.md line 79 says 'reported as another type'
+FAIL: R31e: article contains 'blaming it on one computed pair would need an unshown match with that eigenvalue' 0 times, not once
+RESULT: FAIL (5 problems)
+exit status: 1; expected failure text present: True
+=== control tr_old_u_a4
+$ python3 -IB sim/lab/d1_register/check_register.py --brief '--r10-tr-replace' 'D2 r7 update, corrected in D1 r10: the maximum 1.320615e-7 agrees at printed pre …[216 chars]… s and is 2.43–2.48 times the positive root certified on them' 'D2 r7 update: the maximum 1.320615e-7 is a `dgeev` value on the bit-identical matrix and lies a factor 2.43–2.48 above the unique positive real eigenvalue certified there'
+NEGATIVE CONTROL: technical report text replaced in memory (R31 must catch it): 'D2 r7 update, corrected in D1 r10: the maximum 1.320615e-7 agrees at printed pre' -> 'D2 r7 update: the maximum 1.320615e-7 is a `dgeev` value on the bit-identical ma'
+R29: 297 of 297 statuses equal the r9 baseline; 297 register rows
+R29a (r2): claim table has 297 body lines, 297 distinct baseline IDs, 0 claim-like lines outside it
+R30: 13 r10 notes checked (exact set, verdict words against source lines, locators, citations, phrases)
+R30b (r2): r10 table has 13 body lines, exactly the 13 declared items
+R31: 1 problems
+R31a/R31b (r1): 8 attribution sentences affirmatively conditional and undenied; 2 presupposition sentences conditional on cluster correspondence; 3 r1 sections
+R31d: 1 problems
+R31e: 2 problems
+R29-R31: 4 problems
+FAIL: R31: technical report line 205 says '`dgeev` value on the bit-identical matrix'
+FAIL: R31d: technical report block at line 205 says '`dgeev` value on the bit-identical matrix'
+FAIL: R31e: TECHNICAL_REPORT.md block at lines 205-205 says 'is a `dgeev` value on the bit-identical matrix'
+FAIL: R31e: TECHNICAL_REPORT.md line 205 says 'is a `dgeev` value on the bit-identical matrix'
+RESULT: FAIL (4 problems)
+exit status: 1; expected failure text present: True

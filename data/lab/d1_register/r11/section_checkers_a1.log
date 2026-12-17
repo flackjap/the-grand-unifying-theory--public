@@ -1,0 +1,26 @@
+# D1 r11 addendum 1 checker runs. Read-only checkers, unchanged. before = inherited t1217-27cbc0 state (A1 and A2 reversed in a scratch copy); after = final tree (scratch copy).
+
+$ python3 -IB sim/lab/d2_report/check_section7.py
+exit 1 (before: exit 1); FAIL lines before: 12, after: 12
+summary after: RESULT: FAIL (12 failures; rules A1,N1,S0)
+FAIL lines new in addendum 1: none
+FAIL lines removed in addendum 1: none
+
+$ python3 -IB sim/lab/d2_report/check_section4_force.py
+exit 1 (before: exit 1); FAIL lines before: 63, after: 63
+summary after: RESULT: FAIL (63 failures; rules N1,N2,S0,U2,V1)
+FAIL lines new in addendum 1: none
+FAIL lines removed in addendum 1: none
+
+$ python3 -IB sim/lab/d2_report/check_section4_force_r6.py
+exit 1 (before: exit 1); FAIL lines before: 20, after: 20
+summary after: RESULT: FAIL (20 failures; rules INNER-A1,INNER-N1,INNER-V1,NT6,S0R6)
+FAIL lines new in addendum 1: none
+FAIL lines removed in addendum 1: none
+
+$ python3 -IB sim/lab/d3_article/check_article.py
+exit 0 (before: exit 0); FAIL lines before: 0, after: 0
+summary after: body word count: 4998 (range 3000-5000)
+summary after: RESULT: PASS (0 failures)
+FAIL lines new in addendum 1: none
+FAIL lines removed in addendum 1: none

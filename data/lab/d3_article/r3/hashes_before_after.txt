@@ -1,0 +1,14 @@
+# D3 r3 input hashes before and after the edit (SHA-256). Before: recorded 2026-12-17 11:42 UTC prior to any edit.
+# Expected changes: the article (nine sentences) and run_controls.py (C49 re-anchor only).
+# r1 (review t1217-9d71bd R1/R2): article after-hash updated for the revised S089/S205; all other after-hashes re-verified unchanged.
+publication/2026-12/POPULAR_SCIENCE_ARTICLE.md  before 48e50dfd3f42e9486b15fa9afbe8765e377f72852a25ea3c3038bb3e6603fd58  after e16d654b87a6990fbffe4775be5929512b41422ca10a8d928074afaa886a5172  CHANGED
+publication/2026-12/CLAIMS_REGISTER.md  before 9a702dbf1986321d0a255ed844bd782eac65da94bf1ee74399df1eb65a898534  after 9a702dbf1986321d0a255ed844bd782eac65da94bf1ee74399df1eb65a898534  UNCHANGED
+publication/2026-12/TECHNICAL_REPORT.md  before f12637c11240c4d6b22147a8369b76645d03b2b3e5683ebde352093fa19b5650  after f12637c11240c4d6b22147a8369b76645d03b2b3e5683ebde352093fa19b5650  UNCHANGED
+publication/2026-12/REFERENCES.md  before 09ad8f24df67c175520e7e443f7b7fe676502b0a0e4e81e2d6ec3f93fd88deb8  after 09ad8f24df67c175520e7e443f7b7fe676502b0a0e4e81e2d6ec3f93fd88deb8  UNCHANGED
+publication/2026-12/README.md  before 7ada9fc260f69723753e130e0a978236a30c1550fe11b03cae87f6ba92ee5d05  after 7ada9fc260f69723753e130e0a978236a30c1550fe11b03cae87f6ba92ee5d05  UNCHANGED
+sim/lab/d3_article/check_article.py  before c44bc59391ec934940a2a59518dbf7e2d18eb97d74b53c805992e9eda7f93dbd  after c44bc59391ec934940a2a59518dbf7e2d18eb97d74b53c805992e9eda7f93dbd  UNCHANGED
+sim/lab/d3_article/forbidden_phrases.txt  before 58fa02b13d46be2f0cc83f08176bb0aae3133d8f33c308f12cab4679412a90d0  after 58fa02b13d46be2f0cc83f08176bb0aae3133d8f33c308f12cab4679412a90d0  UNCHANGED
+sim/lab/d3_article/approved_headings.txt  before 24257928f334e4390ff5e272643f77eeb95ddedbb552166ecd0fd5d5308d0dfa  after 24257928f334e4390ff5e272643f77eeb95ddedbb552166ecd0fd5d5308d0dfa  UNCHANGED
+sim/lab/d3_article/run_controls.py  before 8e8c8f6829f11f0f90107f28b3861aaf5271a137b357379794e452a263aa8d02  after fe07dcd441f23fc02d5f103930ee95115c2c7c8bb6c32d1c09ec47fed5bc08a0  CHANGED
+sim/lab/d3_article/untagged_allowlist.txt  before 6a2ce5a05c4d269c799d5f3cec52537c67b10b5b0a7eac70d3f01abd81eb814c  after 6a2ce5a05c4d269c799d5f3cec52537c67b10b5b0a7eac70d3f01abd81eb814c  UNCHANGED
+research/track-d/D3-article-xverify-t1217-d9fe6b/VERIFICATION.md  before a5f20fde63bde8bfd5b0aea1ff9517ccd0412945eea1913bec5adaf70d3e2fd8  after a5f20fde63bde8bfd5b0aea1ff9517ccd0412945eea1913bec5adaf70d3e2fd8  UNCHANGED

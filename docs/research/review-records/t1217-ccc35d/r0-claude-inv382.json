@@ -1,0 +1,181 @@
+{
+  "schema": "gutlab-review-record/1",
+  "task_id": "t1217-ccc35d",
+  "task_title": "B6d stages 2c and 2d independent cross-provider verification (finishing, size-bounded, pre-registered; no new physics questions): independently re-implement the frozen extrapolation and re-scoring rul",
+  "track": "B",
+  "task_author_provider": "antigravity",
+  "reviewer_provider": "claude",
+  "reviewer_model": "claude-opus-5-5",
+  "reviewer_session": "e9ce6e17-9170-4869-8648-d7e11c04dd4c",
+  "invocation_id": 382,
+  "reviewed_at": "2026-12-17T11:00:17+01:00",
+  "independence": "cross-provider",
+  "revision": 0,
+  "reviewed_patch_sha256": "c92f7f51d787346681f21ce10570afbd5064a74fbd2bb47798c629ae4f9df2a0",
+  "integrated_revision": true,
+  "commit_sha": "ff8403d36047dda01d20a3e251a18ef7daa1daa9",
+  "pr": "https://github.com/flackjap/the-grand-unifying-theory/pull/104",
+  "verdict": "accept",
+  "review": {
+    "verdict": "accept",
+    "summary": "The author's verification of B6D-21 to B6D-37 holds up under independent re-implementation. I wrote my own version of the PREREG_STAGE2C §7 rule in scratch. It recomputes X1/X2/X3 from the raw CK rows (16 of 18 cells match the ladder strings; S125_H20 has no raw rows) and reproduces every X3 row of stage2d/extrapolation.csv to 10 decimals when it uses the input mix that PREREG_STAGE2D §6 specifies. Both verdicts come out the same: tc +1.9194±0.0303 pp UNDECIDED, or +1.9234±0.0951 pp UNDECIDED, joint UNDECIDED, and BC-CONSISTENT-LIMIT at ratio 0.032. The X1/X2 rows are inadmissible with the same orders, fallbacks and spans. My own shifted-ladder controls discriminate: +0.15 pp gives BOUND-FAILS, −0.13 pp gives BOUND-HOLDS, and +0.03 pp gives a split verdict. My independent B6c re-scoring reproduces every stage-2c verdict: origin F1 +2.0065% FAIL, two-centre F1 −0.2402% PASS, worst two-centre (c) at G_r52, R0=24 (1.9312%), plus the a2 spreads and the Richardson orders. I verified the manifests for stage 2c (12/12) and stage 2d (16/16), the prereg hashes, and the stage-2b 2/9 raw vs 7/9 CRLF split, including the posthoc.py provenance correction. I rebuilt the unmodified solver and re-ran one gate solve, which matched all 44 fields string-for-string. `make verify` passes in a scratch copy, and the author's scripts regenerate byte-identical outputs. I re-derived the key steps of the B6D-35 audit and they are sound. I confirmed the draft contradictions M1/M2 (TECHNICAL_REPORT.md L688, L775, L803–804) against the drafts. The patch touches only the 15 in-scope files. No frozen file, threshold or verdict of record was changed. The scripts are structurally distinct from run_stage2c.py and the stage2 tests(). The remaining issues are minor: verdict-label consistency for B6D-35, some over-strong rigour wording in W3, B6D-36 process sub-claims confirmed only by transcription, and one over-strong post hoc sentence.",
+    "findings": [
+      {
+        "id": "R1",
+        "severity": "minor",
+        "target": "VERIFICATION.md §3 / verdicts.csv row B6D-35",
+        "finding": "The B6D-35 verdict label does not follow the author's own preregistered vocabulary. PREREG_XVERIFY §3 defines MISSING-PREMISE as a claim that 'relies on one or more unstated or unverified premises required for the stated conclusion'. CONFIRMED-WITH-CORRECTION is defined for wording imprecision or non-fatal qualification errors. The audit itself names unstated or inherited premises of the register entry: D1, which the delta-E step needs and which is omitted from the CLAIMS_REGISTER.md:649 premise list; P5; and the boundary bound e=O(QL^-3), which §6.3 asserts without proof and the verifier supplies. It still assigns CONFIRMED-WITH-CORRECTION and gives no reason why these omissions fall short of the MISSING-PREMISE definition.",
+        "evidence": "PREREG_XVERIFY.md lines 30-33. VERIFICATION.md lines 111, 124-128 ('Unstated or inherited premises explicitly identified: D1 ... omitted from the premise list of CLAIMS_REGISTER.md:649'). REPORT_STAGE2D.md §6.3 ('By D1, δE=∫ψ²e dV'; 'e=O(QL^-3) on the boundary' stated without proof).",
+        "confidence": "medium",
+        "requested_action": "Either reclassify B6D-35 as MISSING-PREMISE, naming D1 as the premise missing from the register entry, or add an explicit rationale. A rationale could say that D1 is stated in the cited report, that the e-bound is now proved, and that P5 bears only on the hedged descriptive comparison sentence, so none of them is 'required for the stated conclusion'. The B6D-26 label should get the same treatment for consistency."
+      },
+      {
+        "id": "R2",
+        "severity": "minor",
+        "target": "VERIFICATION.md §3.1 items 5-6",
+        "finding": "The W3 rigour wording is too strong. The coercivity argument gives an energy or weighted-L2 bound. It does not give a pointwise one. The text says this 'rigorously proves |δE|=O(Q²L^-5)' and that it confirms 'w=O(QR²L^-5) everywhere in Ω'. An H¹/energy bound does not give pointwise control in 3D without a further elliptic-regularity step. The O(QL^-4) pointwise size of G also comes from a multipole scaling argument, not a proof. The δE upper order does follow from the bound plus the stated G scaling, so the conclusion stands. Only the 'rigorous' and 'everywhere' language overreaches.",
+        "evidence": "VERIFICATION.md:113 ('this rigorously proves'). VERIFICATION.md:115 ('confirming w = O(QR²L^-5) everywhere in Ω'). I re-derived the inequality: from ∫(|∇e|²+Ve²)+∮κe² = ∮eG ≤ (∮κe²)^{1/2}(∮G²/κ)^{1/2} it follows that ∮eG ≤ ∮G²/κ. That is correct, but it is an integral bound.",
+        "confidence": "high",
+        "requested_action": "Rephrase as 'an energy-norm bound that, together with the multipole scaling of G, gives the O(L^-5) upper order'. Replace 'everywhere in Ω' with 'in the energy/weighted-L2 norm (pointwise control would need additional elliptic regularity)'."
+      },
+      {
+        "id": "R3",
+        "severity": "minor",
+        "target": "VERIFICATION.md §6.1 row B6D-36 (also applies in part to B6D-29)",
+        "finding": "B6D-36 is marked CONFIRMED in full, but several of its sub-claims are historical process statements that cannot be checked independently in a workspace with no git history. Examples: the r1 analysis exited successfully on an unconverged cell, the r0 fallbacks were removed in r1, and the r1 run made transient out-of-scope writes. The evidence column confirms them only by transcription from REPORT_STAGE2D §7 and the present-day fresh_controls.csv. The numerical parts (X1/X2 inadmissible) were independently confirmed.",
+        "evidence": "VERIFICATION.md:191 cites only 'REPORT_STAGE2D.md §7 DV4/DV7/DV8' and fresh_controls.csv for these sub-claims. The task assumptions note that the workspace has no git history.",
+        "confidence": "medium",
+        "requested_action": "State in the B6D-36 row that the historical process sub-claims are confirmed as accurate transcriptions only and were not independently checked (for lack of history), while the numerical sub-claims were independently recomputed."
+      },
+      {
+        "id": "R4",
+        "severity": "suggestion",
+        "target": "VERIFICATION.md §1.1 'exact printed precision' claim",
+        "finding": "The 10-decimal match of x_inf depends on the input mix. The six stage-2c grids are taken as committed 10-decimal ladder strings, and the three new grids are computed at full precision. This mix is what PREREG_STAGE2D §6 and PREREG_XVERIFY W1 specify, so it is legitimate. My recomputation with full-precision raw rows wherever they exist gives tc x_inf=1.0191936868 against the committed 1.0191936851. Using rounded strings for all nine grids gives 1.0191936886. The differences are about 3e-9, far below any verdict margin.",
+        "evidence": "Reviewer scripts data/lab/scratch/rev/rx.py (all rounded), rx_full.py (raw where available) and rx_mix.py (prereg mix: matches exactly).",
+        "confidence": "high",
+        "requested_action": "Add one sentence noting that exact last-digit agreement depends on the prescribed input mix, and that the extrapolation's sensitivity to input rounding is ~1e-9, which does not affect any verdict."
+      },
+      {
+        "id": "R5",
+        "severity": "suggestion",
+        "target": "VERIFICATION.md §7.1 item 2",
+        "finding": "The post hoc sentence that flipping the origin condition 'requires both substantially larger s and finer h' is stronger than the arithmetic supports. max u_h is 0.022169 pp, below the 0.023360 pp excess, so at fixed x_inf and u_h a reduction of u_L below about 0.0012 pp (about −98%) would flip 'or' on its own. The sentence is labelled non-binding and changes no verdict.",
+        "evidence": "VERIFICATION.md:226. Reproduced numbers: U_or = 0.022169 + 0.072880 + 0.0000017 pp, excess 0.023360 pp.",
+        "confidence": "high",
+        "requested_action": "Rephrase as 'requires u_L to fall by ≳98% (attainable in principle by larger s alone if u_h does not grow; in the tested ladder u_h grows with s, so finer h is likely also needed)'."
+      }
+    ],
+    "reproduced": [
+      {
+        "cmd": "python3 -I data/lab/scratch/rev/rx_mix.py $PWD  (reviewer's own clean-room implementation of PREREG_STAGE2C §7, with the PREREG_STAGE2D §6 input mix)",
+        "matched": true,
+        "notes": "All X3 h-step, L-step and RESULT rows match stage2d/extrapolation.csv to printed precision: tc 1.0191936851, U 3.025e-04, q 1.9492; or 1.0192336007, U 9.505e-04, q 3.9924. Verdicts UNDECIDED/UNDECIDED/UNDECIDED and BC-CONSISTENT-LIMIT at ratio 0.03186. X1/X2 inadmissible with the same orders, fallbacks and spans. The raw-row Xcell cross-check covers 16 of 18 cells with 0 mismatches; S125_H20 has no committed raw rows."
+      },
+      {
+        "cmd": "python3 -I data/lab/scratch/rev/rx.py $PWD / rx_full.py (input-precision sensitivity control)",
+        "matched": false,
+        "notes": "Expected deviation, not an error. Using rounded strings for all nine grids, or raw full precision where available, moves x_inf in the 9th decimal (tc 1.0191936886 / 1.0191936868). Every category and verdict is unchanged."
+      },
+      {
+        "cmd": "python3 -I data/lab/scratch/rev/rx_mix.py $PWD {0.0015,-0.0013,0.0003}  (reviewer negative controls: shifted empirical X3 ladder)",
+        "matched": true,
+        "notes": "+0.15 pp gives BOUND-FAILS for both and the joint verdict. −0.13 pp gives BOUND-HOLDS for both. +0.03 pp gives tc FAILS, or UNDECIDED, joint UNDECIDED. The rule discriminates, and the result agrees with the author's margin table (tc flips after a shift of >0.0109 pp)."
+      },
+      {
+        "cmd": "python3 -I data/lab/scratch/rev/rs.py $PWD  (reviewer's own B6c/F1 re-scoring from stage2 and stage2b ladders)",
+        "matched": true,
+        "notes": "Origin: a1/a2 PASS; a3, a, b, c, c2 and F1 FAIL (F1 +2.0065%). Two-centre: all PASS, F1 −0.2402%, worst (c) G_r52 R0=24 1.9312%, worst X1 G_r80 0.4340%, worst X2 G_r80 0.4581%. a2 spreads 0.0384/0.0314/0.0298%; Richardson +0.4508/−0.2725/−0.1710% with p 0.727/0.372/0.319. All identical to stage2c/summary.txt."
+      },
+      {
+        "cmd": "cd $LAB_SCRATCH/rev/repo && python3 -I sim/lab/b6d/xverify_stage2cd_t1217-ccc35d/xverify_{extrapolate,controls,rescore,manifests}.py",
+        "matched": true,
+        "notes": "All exit 0. Output CSVs are byte-identical to the committed task outputs (cmp), and the task SHA256SUMS.txt verifies 6/6 in both the workspace and the scratch copy. Controls 9/9 PASS. Rescore 206/206. Extrapolation 0/28 disagreements."
+      },
+      {
+        "cmd": "(cd data/lab/b6d/stage2c && shasum -a 256 -c SHA256SUMS.txt); shasum -a 256 -c data/lab/b6d/stage2d/SHA256SUMS.txt; PREREG_STAGE2C/2D sha256 checks; python hashlib raw-vs-CRLF check on the stage2b manifest",
+        "matched": true,
+        "notes": "Stage 2c 12/12 OK, stage 2d 16/16 OK, both prereg hashes OK. Stage 2b: the 7 CSVs match only after LF→CRLF, and summary.txt and posthoc.txt match raw. posthoc.txt is written by sim/lab/b6d/stage2b/posthoc.py:55, which confirms the B6D-26 correction."
+      },
+      {
+        "cmd": "g++ -O3 -std=c++17 -Wall sim/lab/b6d/stage2b/e7_two_body_b6d_bc2.cpp -o $LAB_SCRATCH/rev/bin/e7; e7 one S125_H25 80 100 0.25 two 24 1000000 1e-11 5000,1000000 bc=origin (python subprocess timeout 120 s)",
+        "matched": true,
+        "notes": "Solver SHA-256 6e55f910…72f5. Wall 9.13 s, rc 0. All 42 non-wall CK fields plus S1_omega and S1_C_1d are string-identical to stage2c/ck_rows.csv job S125_H25__two_24__origin__tol1e-11."
+      },
+      {
+        "cmd": "shasum -a 256 -c PREREG_XVERIFY.sha256.txt (in the task research dir)",
+        "matched": true,
+        "notes": "PREREG_XVERIFY.md: OK (ad7ab0e5…3e87). Freeze timing is self-attested; there is no git history."
+      },
+      {
+        "cmd": "cd $LAB_SCRATCH/rev/repo && make verify",
+        "matched": true,
+        "notes": "SUMMARY: 30 passed, 0 failed."
+      }
+    ],
+    "claim_dispositions": [
+      {
+        "statement": "W1: 0/28 disagreements with stage2d/extrapolation.csv; X3 tc +1.9194±0.0303 pp UNDECIDED, or +1.9234±0.0951 pp UNDECIDED, joint UNDECIDED, BC-CONSISTENT-LIMIT (0.032), X1/X2 inadmissible",
+        "disposition": "supported",
+        "notes": "Reproduced with the reviewer's own implementation. The exact last-digit match depends on the prescribed input mix (R4)."
+      },
+      {
+        "statement": "W1 controls 9/9 PASS, including verifier negative controls returning BOUND-FAILS-IN-LIMIT",
+        "disposition": "supported",
+        "notes": "Re-ran the author's script with identical output. The reviewer's own shifted-empirical-ladder controls also discriminate in both directions."
+      },
+      {
+        "statement": "W2: 206/206 rows of stage2c/rescore.csv reproduced; origin F1 2.0065% FAIL, two-centre F1 −0.2402% PASS, all two-centre tests PASS, smallest margin (c) G_r52 R0=24 1.9312%",
+        "disposition": "supported",
+        "notes": "Independently re-scored by the reviewer from the stage2/stage2b ladders. All aggregate outcomes and key values match."
+      },
+      {
+        "statement": "W3: B6D-35 CONFIRMED-WITH-CORRECTION; continuum derivation sound; register wording 'reference and error fields harmonic outside the box' should name Φ and φ; inherited premises D1, P5 and the coercivity bound named",
+        "disposition": "supported_with_caveats",
+        "notes": "The reviewer re-derived the Robin sign convention (Be=G), the weighted flux identity, the coercivity inequality, 4πE(0)=∮ΦG=0, and the inner-stress integral = −2. All are correct. The wording correction matches REPORT_STAGE2D:173. Caveats: the label choice is debatable under the author's own MISSING-PREMISE definition (R1), and some language overstates rigour (R2)."
+      },
+      {
+        "statement": "W4: stage2c 12/12, stage2d 16/16 raw/LF; stage2b 2/9 raw, 7/9 LF→CRLF; B6D-26 CONFIRMED-WITH-CORRECTION (posthoc.txt written by posthoc.py:55)",
+        "disposition": "supported",
+        "notes": "Independently hashed. Provenance verified at posthoc.py:55 and run_stage2b.py:483."
+      },
+      {
+        "statement": "W5: 4/4 S125_H25 gate solves bit-identical on 44/44 fields, 32.11 s aggregate",
+        "disposition": "supported_with_caveats",
+        "notes": "The reviewer re-ran 1 of the 4 solves (two R=24 bc=origin) with an identical result. The other three were not re-run. The author's reexec.csv is consistent."
+      },
+      {
+        "statement": "W6: 15 CONFIRMED, 2 CONFIRMED-WITH-CORRECTION across B6D-21..37",
+        "disposition": "supported_with_caveats",
+        "notes": "The numerical entries are independently supported. B6D-36's historical process sub-claims are confirmed only by transcription (R3). The B6D-35 label is debatable (R1)."
+      },
+      {
+        "statement": "Draft mismatch: TECHNICAL_REPORT.md §7.3 L688 and rows U7-15 (L775), U7-38/U7-39 (L803-804) still say the B6c tests were not re-scored under two-centre, contradicting B6D-22..24",
+        "disposition": "supported",
+        "notes": "Verified the text at those lines against TR §4.5 L413/L417-419 and register rows 636-638."
+      },
+      {
+        "statement": "Minor scope slip in POPULAR_SCIENCE_ARTICLE.md §5 L65 (shrinking-gap evidence not restricted to X3 at R0=24)",
+        "disposition": "supported",
+        "notes": "Verified the sentence. Severity minor is appropriate."
+      },
+      {
+        "statement": "Post hoc margin and order analysis (non-binding): tc needs U shrunk by >36% to flip to FAIL, or by >75.4%; HOLD impossible via U alone; fixed-order diagnostics",
+        "disposition": "supported_with_caveats",
+        "notes": "The arithmetic is consistent with the reviewer's shift controls. One sentence overstates what the 'or' flip requires (R5). The analysis is correctly labelled non-binding and relabels nothing."
+      },
+      {
+        "statement": "Independence: neither run_stage2c.py nor run_stage2d.py imported, executed or copied",
+        "disposition": "supported_with_caveats",
+        "notes": "The author's scripts are structurally distinct from run_stage2c.py order_p/step/extrapolate/verdicts and from run_stage2.py tests() (different decomposition and names). 'Not read' cannot be verified."
+      },
+      {
+        "statement": "All durable writes within scope_paths; make verify passes (30 passed, 0 failed)",
+        "disposition": "supported",
+        "notes": "The patch touches only the 15 in-scope files. make verify reproduced in a scratch copy."
+      }
+    ],
+    "independence_note": "I wrote my own implementation of the PREREG_STAGE2C §7 extrapolation and verdict rules in data/lab/scratch/rev/rx*.py. I wrote it from the prereg text before reading the author's extrapolation code, and I never ran or imported run_stage2c.py or run_stage2d.py. I read run_stage2c.py and run_stage2.py tests() only afterwards, to check the author's code for copying. My implementation recomputes X1/X2/X3 from raw CK rows (stage2d ck_rows, stage2c ck_rows, stage2/stage2b ladders) and reproduces the committed stage-2d extrapolation and both verdicts. I also ran input-precision sensitivity checks and three shifted-empirical-ladder negative controls of my own. I independently wrote a B6c/F1 re-scoring script (rs.py) and reproduced every stage-2c re-scoring outcome. I hashed the stage-2b/2c/2d manifests myself, including the raw vs CRLF split. I rebuilt the unmodified solver in scratch and re-ran one gate solve (9.1 s, string-identical). I re-ran the author's four analysis scripts in a scratch copy of the repo and confirmed byte-identical outputs. I ran `make verify` in that scratch copy (30 passed, 0 failed). By hand I re-derived the key B6D-35 audit steps: the Robin sign convention, the weighted flux identity, the coercivity inequality, the Green's-function argument for E(0)=0 and the inner-stress integral. I checked the cited draft lines and register rows directly. I did not re-run the author's W5 wrapper or the other three gate solves, and I did not re-derive the full midplane-stress expansion beyond the inner-region integral. All my writes went to data/lab/scratch/rev/."
+  },
+  "note": "Recorded verbatim by the lab runner from its local invocation log, under owner decision OD-003 (option A). This record is provenance only. It does not change the status of any claim; claims-register updates require a reviewed lab PR."
+}

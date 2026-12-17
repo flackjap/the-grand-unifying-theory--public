@@ -1,0 +1,19 @@
+$ python3 -IB sim/lab/d1_register/check_register.py --brief '--r10-tr-replace' 'Conclusion (proved): the step-3b rule (a) FAIL at (0.90,0.1,60) reflects a positive-real count discrepancy, because the exact companion matrix of this exported pair has exactly one positive real eigenvalue and `dgeev` reports none.' 'Conclusion: the step-3b rule (a) FAIL at (0.90,0.1,60) is attributable to a `dgeev` split-type error on this exact exported matrix, because an exact positive real eigenvalue exists there and `dgeev` reports none.'
+NEGATIVE CONTROL: technical report text replaced in memory (R31 must catch it): 'Conclusion (proved): the step-3b rule (a) FAIL at (0.90,0.1,60) reflects a posit' -> 'Conclusion: the step-3b rule (a) FAIL at (0.90,0.1,60) is attributable to a `dge'
+R29: 297 of 297 statuses equal the r9 baseline; 297 register rows
+R29a (r2): claim table has 297 body lines, 297 distinct baseline IDs, 0 claim-like lines outside it
+R30: 13 r10 notes checked (exact set, verdict words against source lines, locators, citations, phrases)
+R30b (r2): r10 table has 13 body lines, exactly the 13 declared items
+R31: 2 problems
+R31a/R31b (r1): 9 attribution sentences affirmatively conditional and undenied; 2 presupposition sentences conditional on cluster correspondence; 3 r1 sections
+R31d: 2 problems
+R31e: 2 problems
+R29-R31: 6 problems
+FAIL: R31a: technical report line 253 attributes without an affirmative conditional on the cluster-correspondence premise: Conclusion: the step-3b rule (a) FAIL at (0.90,0.1,60) is attributable to a `dgeev` split-type error on this exact exported matrix, because 
+FAIL: R31: technical report line 253 attributes the FAIL without the cluster-correspondence premise: Conclusion: the step-3b rule (a) FAIL at (0.90,0.1,60) is attributable to a `dgeev` split-type error on this exact exported matrix, because 
+FAIL: R31d: block at line 253 attributes without an affirmative conditional on the cluster-correspondence premise: Conclusion: the step-3b rule (a) FAIL at (0.90,0.1,60) is attributable to a `dgeev` split-type error on this exact exported matrix, because 
+FAIL: R31d: block at line 253 attributes the FAIL without the cluster-correspondence premise: Conclusion: the step-3b rule (a) FAIL at (0.90,0.1,60) is attributable to a `dgeev` split-type error on this exact exported matrix, because 
+FAIL: R31e: TECHNICAL_REPORT.md block at lines 253-253 says 'attributable to a `dgeev` split-type error on this exact exported matrix'
+FAIL: R31e: TECHNICAL_REPORT.md line 253 says 'attributable to a `dgeev` split-type error on this exact exported matrix'
+RESULT: FAIL (6 problems)
+exit status: 1; expected failure text present: True

@@ -1,0 +1,27 @@
+$ python3 -IB sim/lab/d1_register/check_register.py --brief '--promote' 'B4K-32' 'REVIEWED-CROSS-PROVIDER'
+NEGATIVE CONTROL: B4K-32 status REVIEWED-SAME-PROVIDER -> REVIEWED-CROSS-PROVIDER (only R11 can catch it)
+R29: 296 of 297 statuses equal the r9 baseline; 297 register rows
+R29a: 1 problems
+R30: 13 r10 notes checked (exact set, verdict words against source lines, locators, citations, phrases)
+R30b (r2): r10 table has 13 body lines, exactly the 13 declared items
+R31: 5 problems
+R31a/R31b (r1): 8 attribution sentences affirmatively conditional and undenied; 2 presupposition sentences conditional on cluster correspondence; 3 r1 sections
+R31d (r3): 886 logical blocks (9 soft-wrapped over several lines); 8 attribution and 2 presupposition sentences, all conditional
+R31e (r4): 5 forbidden patterns, 0 hits in 2202 lines and logical blocks of the technical report and the article; 2 required article caveats present
+R29-R31: 7 problems
+FAIL: R20: B4K-32 status 'REVIEWED-CROSS-PROVIDER' differs from the r6 baseline 'REVIEWED-SAME-PROVIDER'
+FAIL: R24: B4K-32 status 'REVIEWED-CROSS-PROVIDER' differs from the r7 baseline 'REVIEWED-SAME-PROVIDER'
+FAIL: R27: B4K-32 status 'REVIEWED-CROSS-PROVIDER' differs from the r8 baseline 'REVIEWED-SAME-PROVIDER'
+FAIL: R29: B4K-32 status 'REVIEWED-CROSS-PROVIDER' differs from the r9 baseline 'REVIEWED-SAME-PROVIDER'
+FAIL: R29a: B4K-32 status 'REVIEWED-CROSS-PROVIDER' differs from the r9 baseline 'REVIEWED-SAME-PROVIDER'
+FAIL: R31: tag 'B4K-32; DERIVATION; REVIEWED-SAME-PROVIDER' in ### 3.16 does not quote the register (DERIVATION; REVIEWED-CROSS-PROVIDER)
+FAIL: R31: tag 'B4K-32; DERIVATION; REVIEWED-SAME-PROVIDER' in ### 3.23 does not quote the register (DERIVATION; REVIEWED-CROSS-PROVIDER)
+FAIL: R31: tag 'B4K-32; DERIVATION; REVIEWED-SAME-PROVIDER' in ### 7.4 does not quote the register (DERIVATION; REVIEWED-CROSS-PROVIDER)
+FAIL: R31: tag 'B4K-32; DERIVATION; REVIEWED-SAME-PROVIDER' in ### 7.12 does not quote the register (DERIVATION; REVIEWED-CROSS-PROVIDER)
+FAIL: R31: tag 'B4K-32; DERIVATION; REVIEWED-SAME-PROVIDER' in ### 11.4 does not quote the register (DERIVATION; REVIEWED-CROSS-PROVIDER)
+FAIL: B4K-32: status 'REVIEWED-CROSS-PROVIDER' EXCEEDS the rule outcome 'REVIEWED-SAME-PROVIDER' (rules (a)-(c))
+FAIL: B4K-32: mapping-table status cell '— → REVIEWED-SAME-PROVIDER', expected '— → REVIEWED-CROSS-PROVIDER'
+FAIL: register header does not quote the current counts line '| B4k-s3c | 0 → 2 | 0 → 0 | 0 → 4 | 0 → 0 | 0 → 1 | 0 → 0 | 0 → 0 | 0 → 7 |'
+FAIL: register header does not quote the current counts line '| ALL | 133 → 190 | 3 → 2 | 0 → 36 | 0 → 0 | 0 → 46 | 0 → 0 | 19 → 23 | 155 → 297 |'
+RESULT: FAIL (14 problems)
+exit status: 1; expected failure text present: True

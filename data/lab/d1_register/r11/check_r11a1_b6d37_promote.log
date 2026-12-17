@@ -1,0 +1,19 @@
+$ python3 -IB sim/lab/d1_register/check_register.py --brief --r11-promote B6D-37 REVIEWED-CROSS-PROVIDER
+NEGATIVE CONTROL: status of B6D-37 set to REVIEWED-CROSS-PROVIDER in memory (R32 must catch it)
+R32: 296 of 297 statuses and 297 of 297 Claim/Kind/Scope/Source cell hashes equal the r10 baseline; 297 register rows
+R33: 17 r11 notes checked (exact set, verdict words against verdicts.csv and VERIFICATION.md lines, locators, phrases, Reviews flags, values)
+R34: header, 6 forbidden patterns and the R_0=36 joint-limit rule over 2203 lines and blocks of the technical report and the article, 4 units, 15 register tags, 1 article phrases
+R32-R34: 1 problems
+FAIL: R20: B6D-37 status 'REVIEWED-CROSS-PROVIDER' differs from the r6 baseline 'UNREVIEWED'
+FAIL: R24: B6D-37 status 'REVIEWED-CROSS-PROVIDER' differs from the r7 baseline 'UNREVIEWED'
+FAIL: R27: B6D-37 status 'REVIEWED-CROSS-PROVIDER' differs from the r8 baseline 'UNREVIEWED'
+FAIL: R29: B6D-37 status 'REVIEWED-CROSS-PROVIDER' differs from the r9 baseline 'UNREVIEWED'
+FAIL: R29a: B6D-37 status 'REVIEWED-CROSS-PROVIDER' differs from the r9 baseline 'UNREVIEWED'
+FAIL: R31: tag 'B6D-37; OPEN_QUESTION; UNREVIEWED' in ### 7.12 does not quote the register (OPEN_QUESTION; REVIEWED-CROSS-PROVIDER)
+FAIL: R32: B6D-37 status 'REVIEWED-CROSS-PROVIDER' differs from the r10 baseline 'UNREVIEWED'
+FAIL: B6D-37: status 'REVIEWED-CROSS-PROVIDER' EXCEEDS the rule outcome 'UNREVIEWED' (no valid accepting record)
+FAIL: B6D-37: mapping-table status cell '— → UNREVIEWED', expected '— → REVIEWED-CROSS-PROVIDER'
+FAIL: register header does not quote the current counts line '| B6d-s2d | 0 → 8 | 0 → 0 | 0 → 0 | 0 → 0 | 0 → 1 | 0 → 0 | 0 → 0 | 0 → 9 |'
+FAIL: register header does not quote the current counts line '| ALL | 133 → 189 | 3 → 2 | 0 → 37 | 0 → 0 | 0 → 46 | 0 → 0 | 19 → 23 | 155 → 297 |'
+RESULT: FAIL (11 problems)
+CONTROL b6d37_promote: exit 1, expected texts 1/1 present -> REJECTED (as required)

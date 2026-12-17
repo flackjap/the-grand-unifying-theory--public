@@ -1,0 +1,9 @@
+$ python3 -IB sim/lab/d1_register/check_register.py --brief --r11-reg-replace ', and axisymmetry, which the verifier' ', which the verifier'
+NEGATIVE CONTROL: register text replaced in memory (R32/R33 must catch it): ', and axisymmetry, which the verifier' -> ', which the verifier'
+R32: 297 of 297 statuses and 297 of 297 Claim/Kind/Scope/Source cell hashes equal the r10 baseline; 297 register rows
+R33: 1 problems
+R34: header, 6 forbidden patterns and the R_0=36 joint-limit rule over 2203 lines and blocks of the technical report and the article, 4 units, 15 register tags, 1 article phrases
+R32-R34: 1 problems
+FAIL: R33: r11/B6D-35 note lacks 'and axisymmetry'
+RESULT: FAIL (1 problems)
+CONTROL b6d35_drop_axisymmetry: exit 1, expected texts 1/1 present -> REJECTED (as required)

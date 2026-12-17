@@ -1,0 +1,17 @@
+$ python3 -IB sim/lab/d1_register/check_register.py --brief '--r10-tr-replace' 'the split-type attribution is conditional on the cluster-correspondence premise (D1 r10' 'the split-type attribution holds without the cluster-correspondence premise (D1 r10'
+NEGATIVE CONTROL: technical report text replaced in memory (R31 must catch it): 'the split-type attribution is conditional on the cluster-correspondence premise ' -> 'the split-type attribution holds without the cluster-correspondence premise (D1 '
+R29: 297 of 297 statuses equal the r9 baseline; 297 register rows
+R29a (r2): claim table has 297 body lines, 297 distinct baseline IDs, 0 claim-like lines outside it
+R30: 13 r10 notes checked (exact set, verdict words against source lines, locators, citations, phrases)
+R30b (r2): r10 table has 13 body lines, exactly the 13 declared items
+R31: 2 problems
+R31a/R31b (r1): 8 attribution sentences affirmatively conditional and undenied; 2 presupposition sentences conditional on cluster correspondence; 3 r1 sections
+R31d: 2 problems
+R31e (r4): 5 forbidden patterns, 0 hits in 2202 lines and logical blocks of the technical report and the article; 2 required article caveats present
+R29-R31: 4 problems
+FAIL: R31a: technical report line 327 attributes without an affirmative conditional on the cluster-correspondence premise: the split-type attribution holds without the cluster-correspondence premise (D1 r10: step-3c verification MISSING-PREMISE, `data/lab/b4k/xp_
+FAIL: R31a: technical report line 327 denies the cluster-correspondence premise: the split-type attribution holds without the cluster-correspondence premise (D1 r10: step-3c verification MISSING-PREMISE, `data/lab/b4k/xp_
+FAIL: R31d: block at line 327 attributes without an affirmative conditional on the cluster-correspondence premise: the split-type attribution holds without the cluster-correspondence premise (D1 r10: step-3c verification MISSING-PREMISE, `data/lab/b4k/xp_
+FAIL: R31d: block at line 327 denies the cluster-correspondence premise: the split-type attribution holds without the cluster-correspondence premise (D1 r10: step-3c verification MISSING-PREMISE, `data/lab/b4k/xp_
+RESULT: FAIL (4 problems)
+exit status: 1; expected failure text present: True

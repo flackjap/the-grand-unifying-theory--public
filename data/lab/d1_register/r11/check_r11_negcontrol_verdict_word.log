@@ -1,0 +1,11 @@
+$ python3 -IB sim/lab/d1_register/check_register.py --brief --r11-reg-replace '| r11/B6D-26 | CONFIRMED-WITH-CORRECTION | `data/lab/b6d/xverify_stage2cd_t1217-ccc35d/verdicts.csv:7` · `VERIFICATION.md:181` | Core claim holds; correction applied. Confirmed: the stage-2b manifest mismatch is purely a line-ending effect (2 of 9 files match on the raw bytes, the 7 CSVs only after LF→CRLF; VER W4). Correction (VER:144, VER:181), superseding the claim-cell premise "the stage `2b` driver writes … its two text files with LF": `run_stage2b.py` writes the 7 CSVs with CRLF and `summary.txt` with LF, while 
+NEGATIVE CONTROL: register text replaced in memory (R32/R33 must catch it): '| r11/B6D-26 | CONFIRMED-WITH-CORRECTION | `data/lab/b6d/xve' -> '| r11/B6D-26 | CONFIRMED | `data/lab/b6d/xverify_stage2cd_t1'
+R32: 297 of 297 statuses and 297 of 297 Claim/Kind/Scope/Source cell hashes equal the r10 baseline; 297 register rows
+R33: 3 problems
+R34: header, 6 forbidden patterns and the R_0=36 joint-limit rule over 2203 lines and blocks of the technical report and the article, 4 units, 15 register tags, 1 article phrases
+R32-R34: 3 problems
+FAIL: R33: r11/B6D-26 verdict 'CONFIRMED' is not exactly 'CONFIRMED-WITH-CORRECTION'
+FAIL: R33: data/lab/b6d/xverify_stage2cd_t1217-ccc35d/verdicts.csv:7 gives 'CONFIRMED-WITH-CORRECTION' for B6D-26, not the note verdict 'CONFIRMED'
+FAIL: R33: VERIFICATION.md:181 does not give verdict 'CONFIRMED' for B6D-26
+RESULT: FAIL (3 problems)
+CONTROL verdict_word: exit 1, expected 'R33: r11/B6D-26 verdict' present -> REJECTED (as required)

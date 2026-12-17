@@ -1,0 +1,261 @@
+{
+ "_doc": "D1 r11 review mapping and verdict map (PREREG_R11.md sections 2 and 4). Loaded additively; adds no artifact, review record or entry mapping, so no status can change through it (the t1217-ccc35d verification is a verification report, not a review record; OD-010 open). rows: the 17 r11 notes, each with the verdict word copied from verdicts.csv field 3 and the VERIFICATION.md table line.",
+ "status_rule_sha256": "2bf92c72b003ecd1b28d80671c604f4d8fffbe9f0906779718da43cfbd1c2ab2",
+ "artifacts": {},
+ "other_records": {},
+ "entries": {},
+ "verdicts_csv": "data/lab/b6d/xverify_stage2cd_t1217-ccc35d/verdicts.csv",
+ "verification": "research/track-b/B6d-two-body-solver-control/xverify-stage2cd-t1217-ccc35d/VERIFICATION.md",
+ "revision_heading": "## D1 r11 revision note (task D1 r11 with D2 r17, 2026-12-17;",
+ "notes_heading": "### Per-entry notes, r11: B6d stage-2c/2d cross-provider verification verdicts (D1 r11, 2026-12-17)",
+ "forbidden_note_re": [
+  "refut",
+  "falsif",
+  "disprov",
+  "ERROR-FOUND",
+  "MISSING-PREMISE",
+  "status change:",
+  "cross-provider review(?:ed)? (?:of|for) (?:this|the) entry",
+  "promot"
+ ],
+ "rows": [
+  {
+   "item": "r11/B6D-21",
+   "entry": "B6D-21",
+   "word": "CONFIRMED",
+   "csv_line": 2,
+   "ver_line": 176,
+   "require": [
+    "Confirmed:",
+    "reproduces the registered six-grid outcomes",
+    "No correction."
+   ],
+   "reviews_flag": "r11 note: B6d stage-2c/2d xverify verification CONFIRMED (no status change)"
+  },
+  {
+   "item": "r11/B6D-22",
+   "entry": "B6D-22",
+   "word": "CONFIRMED",
+   "csv_line": 3,
+   "ver_line": 177,
+   "require": [
+    "Confirmed:",
+    "all PASS on the tested finite grids",
+    "neither condition is designated correct",
+    "is corrected in r11"
+   ],
+   "reviews_flag": "r11 note: B6d stage-2c/2d xverify verification CONFIRMED (no status change)"
+  },
+  {
+   "item": "r11/B6D-23",
+   "entry": "B6D-23",
+   "word": "CONFIRMED",
+   "csv_line": 4,
+   "ver_line": 178,
+   "require": [
+    "Confirmed:",
+    "no joint-limit result exists at $R_0=36$",
+    "Status cell unchanged."
+   ],
+   "reviews_flag": "r11 note: B6d stage-2c/2d xverify verification CONFIRMED (no status change)"
+  },
+  {
+   "item": "r11/B6D-24",
+   "entry": "B6D-24",
+   "word": "CONFIRMED",
+   "csv_line": 5,
+   "ver_line": 179,
+   "require": [
+    "Confirmed:",
+    "depend on the computational exterior condition",
+    "neither condition is selected",
+    "Status cell unchanged."
+   ],
+   "reviews_flag": "r11 note: B6d stage-2c/2d xverify verification CONFIRMED (no status change)"
+  },
+  {
+   "item": "r11/B6D-25",
+   "entry": "B6D-25",
+   "word": "CONFIRMED",
+   "csv_line": 6,
+   "ver_line": 180,
+   "require": [
+    "Confirmed:",
+    "operational (budget rule)"
+   ],
+   "reviews_flag": "r11 note: B6d stage-2c/2d xverify verification CONFIRMED (no status change)"
+  },
+  {
+   "item": "r11/B6D-26",
+   "entry": "B6D-26",
+   "word": "CONFIRMED-WITH-CORRECTION",
+   "csv_line": 7,
+   "ver_line": 181,
+   "require": [
+    "Core claim holds; correction applied.",
+    "purely a line-ending effect",
+    "written with LF by `sim/lab/b6d/stage2b/posthoc.py:55`, not by `run_stage2b.py`",
+    "(VER:144, VER:181)",
+    "this note supersedes its wording",
+    "`OD-006` open"
+   ],
+   "reviews_flag": "r11 note: B6d stage-2c/2d xverify verification CONFIRMED-WITH-CORRECTION; claim-cell wording superseded by the r11 note (no status change)"
+  },
+  {
+   "item": "r11/B6D-27",
+   "entry": "B6D-27",
+   "word": "CONFIRMED",
+   "csv_line": 8,
+   "ver_line": 182,
+   "require": [
+    "Confirmed:",
+    "Verifier note carried"
+   ],
+   "reviews_flag": "r11 note: B6d stage-2c/2d xverify verification CONFIRMED (no status change)"
+  },
+  {
+   "item": "r11/B6D-28",
+   "entry": "B6D-28",
+   "word": "CONFIRMED",
+   "csv_line": 9,
+   "ver_line": 183,
+   "require": [
+    "Confirmed:",
+    "remain open (VER:183)"
+   ],
+   "reviews_flag": "r11 note: B6d stage-2c/2d xverify verification CONFIRMED (no status change)"
+  },
+  {
+   "item": "r11/B6D-29",
+   "entry": "B6D-29",
+   "word": "CONFIRMED",
+   "csv_line": 10,
+   "ver_line": 184,
+   "require": [
+    "Confirmed:",
+    "(VER:184)"
+   ],
+   "reviews_flag": "r11 note: B6d stage-2c/2d xverify verification CONFIRMED (no status change)"
+  },
+  {
+   "item": "r11/B6D-30",
+   "entry": "B6D-30",
+   "word": "CONFIRMED",
+   "csv_line": 11,
+   "ver_line": 185,
+   "require": [
+    "Confirmed:",
+    "UNDECIDED",
+    "(VER:185)"
+   ],
+   "reviews_flag": "r11 note: B6d stage-2c/2d xverify verification CONFIRMED (no status change)"
+  },
+  {
+   "item": "r11/B6D-31",
+   "entry": "B6D-31",
+   "word": "CONFIRMED",
+   "csv_line": 12,
+   "ver_line": 186,
+   "require": [
+    "Confirmed:",
+    "UNDECIDED",
+    "nothing is stated for other $R_0$"
+   ],
+   "reviews_flag": "r11 note: B6d stage-2c/2d xverify verification CONFIRMED (no status change)"
+  },
+  {
+   "item": "r11/B6D-32",
+   "entry": "B6D-32",
+   "word": "CONFIRMED",
+   "csv_line": 13,
+   "ver_line": 187,
+   "require": [
+    "Confirmed:",
+    "BC-CONSISTENT-LIMIT",
+    "selects neither condition"
+   ],
+   "reviews_flag": "r11 note: B6d stage-2c/2d xverify verification CONFIRMED (no status change)"
+  },
+  {
+   "item": "r11/B6D-33",
+   "entry": "B6D-33",
+   "word": "CONFIRMED",
+   "csv_line": 14,
+   "ver_line": 188,
+   "require": [
+    "Confirmed:",
+    "They cover $X_3$ at $R_0=24$ only",
+    "(VER:202)"
+   ],
+   "reviews_flag": "r11 note: B6d stage-2c/2d xverify verification CONFIRMED (no status change)"
+  },
+  {
+   "item": "r11/B6D-34",
+   "entry": "B6D-34",
+   "word": "CONFIRMED",
+   "csv_line": 15,
+   "ver_line": 189,
+   "require": [
+    "Confirmed:",
+    "(VER:189)"
+   ],
+   "reviews_flag": "r11 note: B6d stage-2c/2d xverify verification CONFIRMED (no status change)"
+  },
+  {
+   "item": "r11/B6D-35",
+   "entry": "B6D-35",
+   "word": "CONFIRMED-WITH-CORRECTION",
+   "csv_line": 16,
+   "ver_line": 190,
+   "require": [
+    "Core claim holds; correction applied.",
+    "(VER:123, VER:190)",
+    "is defined only inside the box",
+    "the reference field $\\Phi$ and the infinite-domain exterior field $\\varphi=1-\\sigma_\\infty$",
+    "(VER:124–128)",
+    "D1 (solver energy functional",
+    "P5 ($h$-step taken first)",
+    "coercivity and the scattering bound $w=e-E=O(L^{-5})$",
+    "fixed aspect ratio and $L_z>R/2$",
+    "inner-region stress matching",
+    "conditional on N4",
+    "this note supersedes its wording",
+    "mixed $h^aL^{-b}$ terms",
+    "$L_r=L_\\rho-h$",
+    "(VER:126)",
+    "$V\\ge0$",
+    "$\\kappa\\ge c_{\\min}L^{-1}>0$",
+    "and axisymmetry",
+    "(VER:127)",
+    "$w=e-E=O(QR^2L^{-5})$",
+    "are consequences of these conditions, not separate premises",
+    "VER:128)"
+   ],
+   "reviews_flag": "r11 note: B6d stage-2c/2d xverify verification CONFIRMED-WITH-CORRECTION; claim-cell wording superseded by the r11 note (no status change)"
+  },
+  {
+   "item": "r11/B6D-36",
+   "entry": "B6D-36",
+   "word": "CONFIRMED",
+   "csv_line": 17,
+   "ver_line": 191,
+   "require": [
+    "Confirmed:",
+    "(VER:191)"
+   ],
+   "reviews_flag": "r11 note: B6d stage-2c/2d xverify verification CONFIRMED (no status change)"
+  },
+  {
+   "item": "r11/B6D-37",
+   "entry": "B6D-37",
+   "word": "CONFIRMED",
+   "csv_line": 18,
+   "ver_line": 192,
+   "require": [
+    "Confirmed:",
+    "remain open (VER:192)"
+   ],
+   "reviews_flag": "r11 note: B6d stage-2c/2d xverify verification CONFIRMED (no status change)"
+  }
+ ]
+}

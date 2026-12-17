@@ -614,6 +614,31 @@ def cmd_disclosure_selftest(a):
     return 0 if ok else 1
 
 
+def cmd_hold_task(a):
+    """Operator: park an unfinished task for an owner or operator decision. Its step, patch, review and
+    result are kept; the runner does not resume it, and it cannot be a continue_from source."""
+    st = State()
+    t = st.task(a.task_id)
+    if not t:
+        sys.exit(f"unknown task {a.task_id}")
+    if t["status"] not in ("OPEN", "IN_PROGRESS", "DEFERRED"):
+        sys.exit(f"refused: {a.task_id} is {t['status']}; only open, in-progress or deferred tasks can be held")
+    st.upsert_task(a.task_id, status="HELD", outcome=f"held by operator: {a.reason}"[:600])
+    st.event("task_held", None, a.task_id, reason=a.reason[:600], previous_status=t["status"], by="operator")
+    print(f"{a.task_id} HELD at {t['step']} (was {t['status']})")
+
+
+def cmd_release_task(a):
+    """Operator, on an owner decision: return a HELD task to the queue (DEFERRED, same step)."""
+    st = State()
+    t = st.task(a.task_id)
+    if not t or t["status"] != "HELD":
+        sys.exit(f"refused: {a.task_id} is not HELD")
+    st.upsert_task(a.task_id, status="DEFERRED", outcome=f"released by operator: {a.reason}"[:600])
+    st.event("task_released", None, a.task_id, reason=a.reason[:600], by="operator")
+    print(f"{a.task_id} released to DEFERRED at {t['step']}")
+
+
 def cmd_set_reviewer(a):
     """Operator (on owner instruction): choose which provider reviews a task next. Only tasks
     still awaiting review; a cross-provider requirement is never relaxed."""
@@ -728,6 +753,10 @@ def main(argv=None):
     p.set_defaults(f=cmd_publish_review_records)
     sub.add_parser("disclosure-selftest", help="check the advisor-handover disclosure filter").set_defaults(
         f=cmd_disclosure_selftest)
+    p = sub.add_parser("hold-task", help="operator: park an unfinished task for an owner decision (not resumed)")
+    p.add_argument("task_id"); p.add_argument("--reason", required=True); p.set_defaults(f=cmd_hold_task)
+    p = sub.add_parser("release-task", help="operator: return a HELD task to the queue (on an owner decision)")
+    p.add_argument("task_id"); p.add_argument("--reason", required=True); p.set_defaults(f=cmd_release_task)
     p = sub.add_parser("set-reviewer", help="operator: choose the provider for a task's next review")
     p.add_argument("task_id"); p.add_argument("provider", choices=["claude", "codex", "antigravity"])
     p.set_defaults(f=cmd_set_reviewer)

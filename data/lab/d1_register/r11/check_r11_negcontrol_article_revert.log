@@ -1,0 +1,11 @@
+$ python3 -IB sim/lab/d1_register/check_register.py --brief --r11-art-replace 'when the boundary condition is swapped; for the energy-slope quantity at separation 24 only, the gap shrinks from 0.3830 to 0.0773 percentage points as the box grows 1.5-fold: a finite-box result there [reg-unrev: B6D-17, B6D-33]' 'when the boundary condition is swapped; at separation 24 the energy-slope gap between the conditions shrinks from 0.3830 to 0.0773 percentage points as the box grows 1.5-fold, so this is a finite-box result [reg-unrev: B6D-17, B6D-33]'
+NEGATIVE CONTROL: POPULAR_SCIENCE_ARTICLE.md text replaced in memory (R34 must catch it): 'when the boundary condition is swapped; for the energy-slope quantity at separat' -> 'when the boundary condition is swapped; at separation 24 the energy-slope gap be'
+R32: 297 of 297 statuses and 297 of 297 Claim/Kind/Scope/Source cell hashes equal the r10 baseline; 297 register rows
+R33: 17 r11 notes checked (exact set, verdict words against verdicts.csv and VERIFICATION.md lines, locators, phrases, Reviews flags, values)
+R34: 3 problems
+R32-R34: 3 problems
+FAIL: R34: POPULAR_SCIENCE_ARTICLE.md line 65 says '1.5-fold, so this is a finite-box result'
+FAIL: R34: POPULAR_SCIENCE_ARTICLE.md block at lines 65-65 says '1.5-fold, so this is a finite-box result'
+FAIL: R34: article contains 'when the boundary condition is swapped; for the energy-slope quantity at separation 24 only, the gap shrinks from 0.3830 to 0.0773 percentage points as the box grows 1.5-fold: a finite-box result there [reg-unrev: B6D-17, B6D-33]' 0 times, not once
+RESULT: FAIL (3 problems)
+CONTROL article_revert: exit 1, expected 'R34: POPULAR_SCIENCE_ARTICLE.md' present -> REJECTED (as required)

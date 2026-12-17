@@ -1,0 +1,12 @@
+$ python3 -IB sim/lab/d1_register/check_register.py --brief --r11-tr-replace 'as rendered in the stage-2b report. That $X_3$ value is a double rounding: the stage-2b report rounds the underlying value first to the four decimals given in §4.5 and then rounds that rendering again, so it is not a direct three-decimal rounding of the underlying value (as noted by the cross-provider verification).' 'rounded to three decimals as in the stage-2b report (§4.5 gives four).'
+NEGATIVE CONTROL: TECHNICAL_REPORT.md text replaced in memory (R34 must catch it): 'as rendered in the stage-2b report. That $X_3$ value is a double rounding: the s' -> 'rounded to three decimals as in the stage-2b report (§4.5 gives four).'
+R32: 297 of 297 statuses and 297 of 297 Claim/Kind/Scope/Source cell hashes equal the r10 baseline; 297 register rows
+R33: 17 r11 notes checked (exact set, verdict words against verdicts.csv and VERIFICATION.md lines, locators, phrases, Reviews flags, values)
+R34: 4 problems
+R32-R34: 4 problems
+FAIL: R34: TECHNICAL_REPORT.md line 689 says 'rounded to three decimals as in the stage-2b report'
+FAIL: R34: TECHNICAL_REPORT.md block at lines 689-689 says 'rounded to three decimals as in the stage-2b report'
+FAIL: R34: technical report unit P1 (§7.3) lacks 'That $X_3$ value is a double rounding'
+FAIL: R34: technical report unit P1 (§7.3) lacks 'not a direct three-decimal rounding of the underlying value'
+RESULT: FAIL (4 problems)
+CONTROL tr73_rounding_revert: exit 1, expected texts 2/2 present -> REJECTED (as required)

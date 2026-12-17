@@ -1,0 +1,16 @@
+$ python3 -IB sim/lab/d1_register/check_register.py --brief '--r10-tr-replace' 'is the irreducible assumed content of the index half ($n^-=1$) of (A4)' 'is the irreducible assumed content of (A4)'
+NEGATIVE CONTROL: technical report text replaced in memory (R31 must catch it): 'is the irreducible assumed content of the index half ($n^-=1$) of (A4)' -> 'is the irreducible assumed content of (A4)'
+R29: 297 of 297 statuses equal the r9 baseline; 297 register rows
+R29a (r2): claim table has 297 body lines, 297 distinct baseline IDs, 0 claim-like lines outside it
+R30: 13 r10 notes checked (exact set, verdict words against source lines, locators, citations, phrases)
+R30b (r2): r10 table has 13 body lines, exactly the 13 declared items
+R31: 2 problems
+R31a/R31b (r1): 8 attribution sentences affirmatively conditional and undenied; 2 presupposition sentences conditional on cluster correspondence; 3 r1 sections
+R31d: 1 problems
+R31e (r4): 5 forbidden patterns, 0 hits in 2202 lines and logical blocks of the technical report and the article; 2 required article caveats present
+R29-R31: 3 problems
+FAIL: R31: technical report line 268 says 'irreducible assumed content of (A4)'
+FAIL: R31: technical report ### 3.17 lacks 'index half ($n^-=1$) of (A4)'
+FAIL: R31d: technical report block at line 268 says 'irreducible assumed content of (A4)'
+RESULT: FAIL (3 problems)
+exit status: 1; expected failure text present: True

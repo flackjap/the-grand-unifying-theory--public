@@ -1,0 +1,32 @@
+$ python3 -IB sim/lab/d1_register/check_register.py --brief '--r10-drop-row' 'B4K-35'
+NEGATIVE CONTROL: register row B4K-35 deleted in memory (R29 must catch it)
+R29: 296 of 297 statuses equal the r9 baseline; 296 register rows
+R29a: 1 problems
+R30: 1 problems
+R30b (r2): r10 table has 13 body lines, exactly the 13 declared items
+R31: 2 problems
+R31a/R31b (r1): 8 attribution sentences affirmatively conditional and undenied; 2 presupposition sentences conditional on cluster correspondence; 3 r1 sections
+R31d (r3): 886 logical blocks (9 soft-wrapped over several lines); 8 attribution and 2 presupposition sentences, all conditional
+R31e (r4): 5 forbidden patterns, 0 hits in 2202 lines and logical blocks of the technical report and the article; 2 required article caveats present
+R29-R31: 5 problems
+FAIL: value map names entries absent from register: ['B4K-35']
+FAIL: coverage table B4k col 3 names absent entry B4K-35
+FAIL: R15: REPORT_STEP3C.md:117 maps to absent entry B4K-35
+FAIL: R15: REPORT_STEP3C.md:118 maps to absent entry B4K-35
+FAIL: R18: entry B4K-35 not found
+FAIL: B4K-35: Claim/Kind/Scope/Source differ from the r6 snapshot (R19)
+FAIL: R20: B4K-35 status None differs from the r6 baseline 'UNREVIEWED'
+FAIL: B4K-35: Claim/Kind/Scope/Source differ from the r7 snapshot (R23)
+FAIL: R24: B4K-35 status None differs from the r7 baseline 'UNREVIEWED'
+FAIL: R27: B4K-35 status None differs from the r8 baseline 'UNREVIEWED'
+FAIL: R29: register row B4K-35 of the r9 baseline is missing
+FAIL: R29a: r9 baseline ID B4K-35 has no canonical claim-table row
+FAIL: R30: Reviews cell of B4K-35 does not name its r10 note (CONFIRMED-WITH-CORRECTION)
+FAIL: R31: tag in ### 3.19 names absent entry B4K-35
+FAIL: R31: tag in ### 11.4 names absent entry B4K-35
+FAIL: mapping names absent entry B4K-35
+FAIL: B4K-35: row in '### Per-entry notes, r2: artifacts without a revision label' names an absent entry
+FAIL: register header does not quote the current counts line '| B4k-s3c | 0 → 1 | 0 → 0 | 0 → 5 | 0 → 0 | 0 → 0 | 0 → 0 | 0 → 0 | 0 → 6 |'
+FAIL: register header does not quote the current counts line '| ALL | 133 → 189 | 3 → 2 | 0 → 37 | 0 → 0 | 0 → 45 | 0 → 0 | 19 → 23 | 155 → 296 |'
+RESULT: FAIL (19 problems)
+exit status: 1; expected failure text present: True

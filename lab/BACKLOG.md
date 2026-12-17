@@ -17,6 +17,10 @@ The owner approved this revised timeline on the scientific advisor's recommendat
 
 The extra time is for scientific quality, not for a wider scope. It authorizes no new direction. Track Q and Track L stay post-milestone.
 
+## Finishing focus, 2026-12-13 to 2026-12-21 (owner decision 2026-12-12)
+
+Until the evidence cutoff, plan finishing work only. In order, that is cross-provider review of what the drafts cite, technical report sections, the claims register and then the article. New computation is allowed only to resolve a review finding or a reproduction gap in a claim the drafts already make. The B4k continuum transfer, the B6d X3 limit, the B6b redo and the untested directions are parked until 12-22. `docs/lab/FOCUS_2026-12-13_TO_12-21.md` has the ordered list and the parking notes, with each thread's state and next step. This section takes precedence over the priorities below until 12-21.
+
 ## Current priorities (owner-approved advisor recommendations, 2026-12-06)
 
 1. **B4k.** Diagnose the operational failure and resume (see the B4k row below).

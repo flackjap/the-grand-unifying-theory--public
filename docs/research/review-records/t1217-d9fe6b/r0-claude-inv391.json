@@ -1,0 +1,165 @@
+{
+  "schema": "gutlab-review-record/1",
+  "task_id": "t1217-d9fe6b",
+  "task_title": "Independent cross-provider faithfulness audit of the popular-article draft against the claims register (read-only, pre-registered, size-bounded; no new physics, no edits to the drafts)",
+  "track": "D",
+  "task_author_provider": "antigravity",
+  "reviewer_provider": "claude",
+  "reviewer_model": "claude-opus-5-5",
+  "reviewer_session": "a02207a9-bc9c-4ada-984f-fbb2e0fecae3",
+  "invocation_id": 391,
+  "reviewed_at": "2026-12-17T12:26:43+01:00",
+  "independence": "cross-provider",
+  "revision": 0,
+  "reviewed_patch_sha256": "aa8cb8af78425d906451e0f87b5c406ff6a50aec5a49a82e39d7fbb60b4452a4",
+  "integrated_revision": true,
+  "commit_sha": "fca4b52bdca6b7d9b5af8aee4b83477d77ca178b",
+  "pr": "https://github.com/flackjap/the-grand-unifying-theory/pull/106",
+  "verdict": "accept",
+  "review": {
+    "verdict": "accept",
+    "summary": "The audit is reproducible, stays inside its scope, and holds up on substance. I re-ran the extractor and the coverage checker in the scratch area. sentences.csv reproduced byte for byte (SHA-256 f8944984…383). The coverage check passed with 133/133 verdicts, 52/52 primary traces and 14/14 controls. SHA256SUMS verifies for all 9 files. Both pinned input hashes match the task. A separate sentence splitter I wrote myself gives the same 227 sentences and 133 register-tagged sentences, line by line. The existing d3_article checker independently gives 39 untagged sentences. A script check found that all 122 primary-source quote fragments appear on the cited file lines, all 52 article quotes are verbatim, and all 408 note locators point to lines that carry the cited ID. I checked every non-FAITHFUL verdict against the register and the primary files. S096 is plainly right: L_z = 80 is the half-length, since configs.csv gives Nz = 641 and h = 0.25 (160 units in total) and PLAN.md:74 has the guard L_z − R_max/2 ≥ 30. S069 is confirmed: B2:239 has a lower sampled ω, 0.0025364, where the deviation is 2.46%. S139 is confirmed: REPORT_STEP3B.md:17 says '0 untested'. S112, S205, S206, S042 and S089 are confirmed as cited-entry or scope gaps. S098 is defensible. My spot checks of about 35 FAITHFUL verdicts, including all headline sentences, S081 against the r10 B4K-33 note and S090 against the B6-05 ERROR-FOUND note, found no missed overstatement. The 14 controls match the pre-registered mutation list exactly. No frozen file, threshold or publication file was touched. All 10 patched files are inside scope_paths. The remaining issues are minor. One rationale uses a misapplied piece of evidence (B6-23, from the massive-mediator variant) with a wrong line number. One headline verdict (S216) does not discuss a dated 'answered conditionally' note on its cited entry. Two category labels are a loose fit, and a few rationales are boilerplate. None of these changes the counts or the conclusion. H0 is refuted for 9 of 133 sentences.",
+    "findings": [
+      {
+        "id": "R1",
+        "severity": "minor",
+        "target": "data/lab/d3_article_xverify_t1217-d9fe6b/verdicts.csv row S089; research/track-d/D3-article-xverify-t1217-d9fe6b/VERIFICATION.md:135",
+        "finding": "The S089 rationale cites B6-23 ('a positive trial interaction-energy difference at short range (R=12, 16) in the two-body code') as support for the EXCEEDS-SCOPE verdict. B6-23 is the historical massive-mediator (Yukawa, m_σ = 0.15) control, which uses non-self-consistent ψ profiles. It is not evidence about attraction 'through the massless σ field'. Its own r8 MISSING-PREMISE note says the energy sign does not determine a force. The locator 'L1330' is also wrong: line 1330 is a section heading, and the B6-23 r8 note is at line 1328.",
+        "evidence": "CLAIMS_REGISTER.md:499 (B6-23: 'The historical Yukawa control (m_σ = 0.15) uses the massless model's ψ profiles … repulsive E_int>0 at R = 12 … R = 16'); CLAIMS_REGISTER.md:1328 ('\"Repulsive\" is replaced by positive trial energy difference … Energy sign alone does not determine −dE/dR'); sed -n 1330p shows '### Per-entry notes, r10: …'.",
+        "confidence": "high",
+        "requested_action": "Remove the B6-23 parenthetical from the S089 rationale and from VERIFICATION.md §4.2 item 3, or restate it correctly as a massive-σ variant that does not bear on this sentence. The EXCEEDS-SCOPE verdict stands on the B6C-02 Scope cell alone."
+      },
+      {
+        "id": "R2",
+        "severity": "minor",
+        "target": "verdicts.csv row S216 (Conclusions headline: 'Its continuum counterpart remains an open question [reg: B4K-17]')",
+        "finding": "The verdict lists the r4 dated note at CLAIMS_REGISTER.md:953 as a note locator, but the rationale does not engage with it. That note says B4K-17 was 'Answered conditionally: the continuum l=0 count holds in X under the assumed (A1)–(A3), and is zero under (A4)'. The task asks explicitly whether a sentence relies on a claim cell that a dated note supersedes. For a headline sentence the audit should say why this is not IGNORES-SUPERSEDING-NOTE. It is probably not: the unconditional question stays open per B4K-27, and the wording is conservative, so FAITHFUL or the informational UNDERSTATES are both arguable. The rationale only says 'faithfully preserves OPEN_QUESTION Kind'.",
+        "evidence": "CLAIMS_REGISTER.md:595 (B4K-17 status column: 'r4: answered conditionally (B4K-25, B4K-26)'); :953 (r4 note); article line 107 uses the more precise 'without extra assumptions' wording, but line 116 does not.",
+        "confidence": "medium",
+        "requested_action": "Add a sentence to the S216 rationale that addresses the r4 'answered conditionally' note and justifies FAITHFUL rather than UNDERSTATES or IGNORES-SUPERSEDING-NOTE. Optionally list the conservative-direction wording as an informational item."
+      },
+      {
+        "id": "R3",
+        "severity": "minor",
+        "target": "verdicts.csv / primary_trace.csv rows S139 and S098",
+        "finding": "Two labels fit loosely. (a) In S139, '15 of the 15 tested settings' misdescribes coverage. All 16 were tested, and the 16th is UNCERTIFIED, as S138 states one sentence earlier. Calling this OVERSTATES-CLAIM is allowed by the 'inaccurate quantitative value' clause, but it does not strengthen support. (b) The S098 defect is a missing solver qualifier, which is a scope issue, not a value or verdict mismatch. The S098 write-up also leaves out that uncited B6D-06 records the capped and converged origin-centred (c) failures 'at the same points as in B6c' (G_r52 and G_z60 at R0 = 36). That mitigates the splice and should inform the proposed correction.",
+        "evidence": "REPORT_STEP3B.md:17 ('15 INDEX-ZERO-PROVEN, 1 UNCERTIFIED … 0 untested'); CLAIMS_REGISTER.md:605 (B6D-06: 'tests (b) and (c) fail both capped and converged at the same points as in B6c'); CLAIMS_REGISTER.md:646 (B6D-24 scope: 'the stage 2b SOR solver').",
+        "confidence": "medium",
+        "requested_action": "In VERIFICATION.md §4.2 items 5 and 7, state that S139 is a coverage misdescription rather than a stronger claim, and that the S098 PRIMARY-MISMATCH concerns scope or solver. Mention B6D-06 in the S098 record. The verdict counts do not need to change."
+      },
+      {
+        "id": "R4",
+        "severity": "minor",
+        "target": "verdicts.csv (several FAITHFUL rationales); primary_trace.csv row S087",
+        "finding": "Some rationales are boilerplate or hedged, which weakens the record that the notes were actually checked. Example: S063 says 'Matches C1A-04 (and r3/r6/r9 notes if any)'. The S087 trace note paraphrases the endpoint drift as '~0.002% < 0.003%', but the primary line says 'Endpoint loss is 0.00273%'. The verdicts are unaffected.",
+        "evidence": "verdicts.csv S063 rationale; primary_trace.csv S087 notes; research/track-b/B1-e7-reproduction/REPORT.md:28.",
+        "confidence": "high",
+        "requested_action": "Replace 'if any' hedges with the specific notes checked, and correct the S087 note to 0.00273%."
+      },
+      {
+        "id": "R5",
+        "severity": "suggestion",
+        "target": "PREREG.md §4.2 tier definition; extract_sentences.py DIGIT_RE",
+        "finding": "The strongest-claims tier keys on ASCII digits, so quantitative sentences with spelled-out numbers fall outside it. Examples are S077 ('Four frequencies and three kinds of disturbance … twelve cells in all') and S145 ('nonzero count of two'). This follows the task wording, but it leaves gaps in the primary trace.",
+        "evidence": "sentences.csv S077 and S145 have strongest_tier=no.",
+        "confidence": "high",
+        "requested_action": "Note this limitation in VERIFICATION.md §6, or trace these sentences as optional extras. The pre-registration must not be changed."
+      },
+      {
+        "id": "R6",
+        "severity": "suggestion",
+        "target": "controls.csv / PREREG.md §5",
+        "finding": "All 14 controls are blatant single-edit mutations, such as negation removal, verdict reversal or a 0.1-point number change. Most would also be caught by the existing pattern checker. None tests a subtle paraphrase of the kind the audit actually found, such as the half-length/length slip in S096 or the solver splice in S098. Together with the disclosed non-blindness, this means the controls show that the rubric is sensitive to gross errors only.",
+        "evidence": "My diff of each mutated_text against its base sentence shows single-phrase deletions or replacements exactly as pre-registered.",
+        "confidence": "high",
+        "requested_action": "State this limitation in VERIFICATION.md §5. Future audits could add paraphrase-level controls."
+      }
+    ],
+    "reproduced": [
+      {
+        "cmd": "python3 -I sim/lab/d3_article_xverify_t1217-d9fe6b/extract_sentences.py --out $LAB_SCRATCH/rev/sentences.csv && cmp with committed sentences.csv",
+        "matched": true,
+        "notes": "EXTRACTED OK: total=227, register_tagged=133, strongest_tier=52, non_reg_tagged=55, untagged=39. The scratch output is byte-identical to the committed file."
+      },
+      {
+        "cmd": "python3 -I sim/lab/d3_article_xverify_t1217-d9fe6b/check_coverage.py",
+        "matched": true,
+        "notes": "COVERAGE CHECK PASSED. Hashes match. verdicts 133/133 (124 FAITHFUL, 4 UNSUPPORTED-BY-CITED-ENTRY, 3 EXCEEDS-SCOPE, 2 OVERSTATES-CLAIM); primary_trace 52/52 (47 MATCH, 5 MISMATCH); controls 14/14 PASS."
+      },
+      {
+        "cmd": "shasum -a 256 -c data/lab/d3_article_xverify_t1217-d9fe6b/SHA256SUMS.txt; shasum -a 256 on article, register and PREREG",
+        "matched": true,
+        "notes": "All 9 files OK. Article 48e50dfd…fd58, register 9a702dbf…8534 and PREREG f6189ea7…d7d6 match the pinned and recorded values."
+      },
+      {
+        "cmd": "python3 -I data/lab/scratch/rev/mysplit.py (independent splitter written by the reviewer)",
+        "matched": true,
+        "notes": "227 total and 133 register-tagged sentences, with identical per-line counts on every article line. 143 raw reg/reg-unrev tag spans; reg-only/unrev-only/both = 88/35/10, matching the author."
+      },
+      {
+        "cmd": "python3 -I sim/lab/d3_article/check_article.py --list-untagged (read-only, stderr to scratch)",
+        "matched": true,
+        "notes": "The existing checker reports 39 untagged body sentences and RESULT: PASS, which agrees with the author's untagged count."
+      },
+      {
+        "cmd": "python3 -I data/lab/scratch/rev/quotecheck.py; note-locator ID check",
+        "matched": true,
+        "notes": "All 122 'Lnn:' primary quote fragments are found on the cited lines of the cited files. All 52 article quotes are verbatim substrings. All 408 note_locators point to register lines containing the cited ID."
+      },
+      {
+        "cmd": "Control: extract_sentences.py on a scratch article copy with one [reg: B6C-02] tag removed (with and without --skip-hash-check)",
+        "matched": true,
+        "notes": "The hash pin rejects the copy (rc=1). With the pin skipped, register_tagged drops to 132 and untagged rises to 40, so the extractor discriminates."
+      },
+      {
+        "cmd": "Control: check_coverage.py on a scratch copy of the tree with verdicts.csv row S090 deleted",
+        "matched": true,
+        "notes": "COVERAGE CHECK FAILED with missing={'S090'}, so the coverage checker discriminates."
+      },
+      {
+        "cmd": "g++ -O3 -std=c++17 … sim/verify_regressions.cpp -o $LAB_SCRATCH/rev/verify_regressions && run (equivalent of make verify, binary kept in scratch)",
+        "matched": true,
+        "notes": "SUMMARY: 30 passed, 0 failed. This matches the author's reported make verify summary. xcrun cache warnings were harmless."
+      },
+      {
+        "cmd": "Manual checks: data/lab/b6c/configs.csv:2 (Nz=641, h=0.25), PLAN.md:74, B2_MFLS_BRANCH_CRITERIA.md:237–239, REPORT_STEP3B.md:17, REPORT_STAGE2C.md:72–76, CLAIMS_REGISTER.md rows for B1-13, B2-15, B6C-02, B6C-12, B6D-04/05/06/15/24/36, B4K-12/17/33, B6-01/03/05/13/23 and their notes",
+        "matched": true,
+        "notes": "All 9 non-FAITHFUL findings are confirmed or defensible. S096 is confirmed: (641−1)×0.25 = 160, so L_z is the half-length. S069 is confirmed: a lower ω (0.0025364) gives −0.02458. S139 is confirmed: '0 untested'."
+      }
+    ],
+    "claim_dispositions": [
+      {
+        "statement": "Deterministic stdlib-only extraction yields 227 body sentences: 133 register-tagged (88/35/10), 55 non-register-tagged, 39 untagged, 52 strongest-tier; 143 tag spans conserved.",
+        "disposition": "supported",
+        "notes": "Reproduced byte for byte. My own splitter and the existing checker's untagged count give the same numbers."
+      },
+      {
+        "statement": "H0 refuted: 124/133 FAITHFUL; 9 non-FAITHFUL (S098, S112, S205, S206 UNSUPPORTED; S042, S069, S089 EXCEEDS-SCOPE; S096, S139 OVERSTATES); all headline and 'does not yet support' sentences FAITHFUL.",
+        "disposition": "supported_with_caveats",
+        "notes": "I independently confirmed all 9 defects against the register and the primary files, and found no missed overstatement in about 35 spot-checked FAITHFUL rows. Caveats: the S089 rationale cites misapplied B6-23 evidence (R1). The S216 headline rationale does not address the r4 'answered conditionally' note (R2). The S139 and S098 labels fit loosely (R3)."
+      },
+      {
+        "statement": "Primary trace of 52 strongest-tier sentences: 47 PRIMARY-MATCH, 5 PRIMARY-MISMATCH (S069, S096, S098, S112, S139), 0 unresolved.",
+        "disposition": "supported_with_caveats",
+        "notes": "Every quote fragment is verified on its cited line. The S096, S069 and S139 mismatches are real numeric or verdict-word mismatches. S098 and S112 are better described as scope or cited-entry gaps than primary-value mismatches."
+      },
+      {
+        "statement": "All 14 pre-registered mutated controls judged non-FAITHFUL and matched expected categories (14/14 PASS).",
+        "disposition": "supported_with_caveats",
+        "notes": "The mutated texts match the PREREG §5 list exactly, and the 12 required mutation types are covered. The controls are gross single edits and non-blind (disclosed), so they show only coarse rubric sensitivity (R6)."
+      },
+      {
+        "statement": "Audit introduces no physical model or axiom; register (with dated notes) is the authoritative baseline; anaphora rule and non-blindness disclosed.",
+        "disposition": "supported",
+        "notes": "No physics is re-derived and no register status is changed. The N3 scope statements are present and correctly limited. No external reference is marked verified."
+      },
+      {
+        "statement": "Whether the 9 proposed corrections should be adopted, and external-literature accuracy of non-register sentences, remain open.",
+        "disposition": "supported",
+        "notes": "Correctly classified as OPEN_QUESTION and left to the owner. The corrections are proposals only, and no publication file was edited."
+      }
+    ],
+    "independence_note": "I worked in a fresh session without relying on the author's conclusions. I re-ran the extractor (output to scratch), the coverage checker, the SHA256SUMS verification and an equivalent of `make verify` (built in $LAB_SCRATCH; 30 passed, 0 failed). I wrote my own sentence splitter, which matched 227/133 line by line, and a quote and locator verifier (122/122 fragments, 408/408 note locators). I ran two discriminating controls: an article copy with one tag removed, which the hash pin rejected and whose counts changed, and a tree copy with one verdict row removed, which made the coverage check fail. I diffed all 14 controls against their base sentences and the PREREG list. I re-checked each of the 9 non-FAITHFUL verdicts and about 35 FAITHFUL verdicts, including all headline-zone sentences, directly against CLAIMS_REGISTER.md claim cells and dated notes and against the primary files: configs.csv, PLAN.md, B2_MFLS_BRANCH_CRITERIA.md, REPORT_STEP3B.md, REPORT_STAGE2C.md and the B6/B4k register notes. I accessed no external sources. The PREREG timing (written before the register was read) is self-attested and I cannot verify it. The patch adds only files inside scope_paths, and no frozen or publication file is modified."
+  },
+  "note": "Recorded verbatim by the lab runner from its local invocation log, under owner decision OD-003 (option A). This record is provenance only. It does not change the status of any claim; claims-register updates require a reviewed lab PR."
+}

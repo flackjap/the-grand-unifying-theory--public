@@ -1,0 +1,23 @@
+$ python3 -IB sim/lab/d1_register/check_register.py --brief '--r10-reg-replace' '| W5 | B4K-42 | CONFIRMED | `research/track-b/B4k-krein-index/xp-verify-step5/RE …[375 chars]… orrection; the scope stays the finite-difference matrices. |' '| W5 | B4K-42 | CONFIRMED | `research/track-b/B4k-krein-index/xp-verify-step5/RE …[495 chars]…  |\n|---|---|---|---|---|\n| W1 | B4K-39 | CONFIRMED | x | y |'
+NEGATIVE CONTROL: register text replaced in memory (R29a/R30b must catch it): '| W5 | B4K-42 | CONFIRMED | `research/track-b/B4k-krein-inde' -> '| W5 | B4K-42 | CONFIRMED | `research/track-b/B4k-krein-inde'
+R29: 297 of 297 statuses equal the r9 baseline; 297 register rows
+R29a (r2): claim table has 297 body lines, 297 distinct baseline IDs, 0 claim-like lines outside it
+R30: 9 problems
+R30b: 1 problems
+R31: header, 6 forbidden patterns, 4 attribution sentences (all conditional), 5 sections, 3 rows, 162 register tags checked
+R31a/R31b (r1): 8 attribution sentences affirmatively conditional and undenied; 2 presupposition sentences conditional on cluster correspondence; 3 r1 sections
+R31d (r3): 886 logical blocks (9 soft-wrapped over several lines); 8 attribution and 2 presupposition sentences, all conditional
+R31e (r4): 5 forbidden patterns, 0 hits in 2202 lines and logical blocks of the technical report and the article; 2 required article caveats present
+R29-R31: 10 problems
+FAIL: R30: r10 table has more than one row for W1
+FAIL: R30: W1 verdict 'CONFIRMED' is not exactly 'CONFIRMED-WITH-CORRECTION'
+FAIL: R30: W1 verdict cell 'CONFIRMED' differs from the source verdict 'CONFIRMED-WITH-CORRECTION'
+FAIL: R30: W1 locator 'x' is not `research/track-b/B4k-krein-index/xp-verify-step5/REPORT.md:19`
+FAIL: R30: W1 note does not cite XP5:19
+FAIL: R30: W1 note does not cite XP5:303–304
+FAIL: R30: W1 note lacks 'index half ($n^-=1$) of (A4)'
+FAIL: R30: W1 note lacks 'The slope half of (A4), $dQ/d\\omega|_{\\sigma(\\infty)=1}<0$, stays a separate assumption'
+FAIL: R30: W1 note lacks 'any finite set of finite-radius Dirichlet-ball counts'
+FAIL: R30b: r10 table header found 2 times
+RESULT: FAIL (10 problems)
+exit status: 1; expected failure text present: True

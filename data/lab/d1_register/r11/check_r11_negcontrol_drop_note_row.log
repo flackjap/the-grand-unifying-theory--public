@@ -1,0 +1,9 @@
+$ python3 -IB sim/lab/d1_register/check_register.py --brief --r11-reg-replace '| r11/B6D-21 | CONFIRMED | `data/lab/b6d/xverify_stage2cd_t1217-ccc35d/verdicts.csv:2` · `VERIFICATION.md:176` | Confirmed: run on the origin-centred stage-2a data, the stage-2c re-scoring control reproduces the registered six-grid outcomes, including the F1 value 2.0065% (FAIL against 2%) (VER W2, 99/99 origin rows). No correction. |\n' ''
+NEGATIVE CONTROL: register text replaced in memory (R32/R33 must catch it): '| r11/B6D-21 | CONFIRMED | `data/lab/b6d/xverify_stage2cd_t1' -> ''
+R32: 297 of 297 statuses and 297 of 297 Claim/Kind/Scope/Source cell hashes equal the r10 baseline; 297 register rows
+R33: 1 problems
+R34: header, 6 forbidden patterns and the R_0=36 joint-limit rule over 2203 lines and blocks of the technical report and the article, 4 units, 15 register tags, 1 article phrases
+R32-R34: 1 problems
+FAIL: R33: r11 note r11/B6D-21 missing
+RESULT: FAIL (1 problems)
+CONTROL drop_note_row: exit 1, expected 'R33: r11 note r11/B6D-21 missing' present -> REJECTED (as required)
