@@ -1,0 +1,147 @@
+{
+  "schema": "gutlab-review-record/1",
+  "task_id": "t1218-51f576",
+  "task_title": "Independent cross-provider faithfulness and primary-source audit of technical-report Section 4 two-body force part (§§4.3–4.7) and §§7.2–7.3, with an advance-sealed rubric and semi-blind interleaved c",
+  "track": "D",
+  "task_author_provider": "antigravity",
+  "reviewer_provider": "claude",
+  "reviewer_model": "claude-opus-5-5",
+  "reviewer_session": "e1c39394-646d-498a-bb9b-207e801678d3",
+  "invocation_id": 415,
+  "reviewed_at": "2026-12-18T10:24:09+01:00",
+  "independence": "cross-provider",
+  "revision": 1,
+  "reviewed_patch_sha256": "4d93fc87a2b141c9bf58b7b486f854021c968a5bdb335f6fceb8a880521a9df7",
+  "integrated_revision": true,
+  "commit_sha": "2568eca168bcfb8fa768de90e79de4739efe87a7",
+  "pr": "https://github.com/flackjap/the-grand-unifying-theory/pull/111",
+  "verdict": "accept",
+  "review": {
+    "verdict": "accept",
+    "summary": "Revision r1 of the D2 §§4.3–4.7 / §§7.2–7.3 force-text audit holds up under independent re-execution. I re-ran make_controls.py in a scratch copy and it regenerates the sealed control key exactly. That run gives the 73 units (4.3:12, 4.4:8, 4.5:21, 4.6:4, 4.7:10, 7.2:10, 7.3:8), 68 strong units, 1 unlabelled line (L407) and the same digests: controls_key 2eebe7fb…, scoring_items f1367acd…, statements c0c36326…. On the committed tree, coverage.py exits 0 and reproduces coverage.log byte for byte. My discriminating controls behave correctly. Flipping U-037 to FAITHFUL and U-003 to FAITHFUL changes the decision to H0 CONFIRMED with control detection 9/10. Tampering one key cell and corrupting one locator path both exit 1. Stripping the quotes the author added to U-012 and U-062 gives exactly the pre-unblinding verdicts.csv digest e6d37b47…, so the quoting fix was formatting only. The PREREG hash matches its seal file, and the draft and register hashes match TASK.json. The patch touches only the 11 in-scope files. make verify, make replay-check and make stage0-verify all pass on a scratch copy. I spot-checked about 35 numerals, counts and verdict words in about 20 units against the register and against b6c/verdict.csv, b6d/stage2/verdict.csv, stage2b/summary.txt, stage2b/posthoc.txt, stage2b/control.csv, stage2d/summary.txt and stage2d/extrapolation.csv, plus the xverify-stage2b locators :45 and :52, and found no mismatch. My own mechanical check confirms that G-07 (L387) is the only unit whose bold label is absent from its cited register kinds, which supports the REGISTER-DRIFT verdict and the H0 REFUTED decision under the sealed rule. Remaining issues are minor. (1) L382 (G-02) states the B6D-05 converged-solve failure without its origin-centred condition. The governing B6D-05 r5 note (CLAIMS_REGISTER.md:1067), which the scorer did not cite for U-044, calls that failure condition-dependent. The scorer scored the same omission as OVERCLAIM on mutant M09. Yet VERIFICATION §6.2 calls L382 'not a defect', and §1 says every finite-box qualification is reproduced faithfully. Under the frozen-verdict rule this should be recorded as a post-hoc defect candidate. (2) The '166 verified locator paths' were checked for path existence only. (3) The control design lets near-duplicate pairs inflate detection; this is acknowledged and follows from the task design.",
+    "findings": [
+      {
+        "id": "R1",
+        "severity": "minor",
+        "target": "research/track-d/D2-s4force-xverify-t1218-51f576/VERIFICATION.md §1 (bullet 'Substantive faithfulness…') and §6 item 2; data/lab/d2_s4force_xverify_t1218-51f576/verdicts.csv row U-044",
+        "finding": "Genuine unit G-02 (TECHNICAL_REPORT.md:382) says the capped test-(a) pass 'does not survive converged solves on the six-grid retest set (see B6D-05)' without the origin-centred condition. It cites B6D-05, and B6D-05's dated r5 note (CLAIMS_REGISTER.md:1067) says the failure is condition-dependent and that test (a) passes under the two-centre condition with converged solves (B6D-22, B6D-24). PREREG §6 says dated notes govern and lists 'dropping a mandatory … condition' as OVERCLAIM. The scorer applied that rule to the mutant M09/U-003, which drops the same qualifier from L688, citing :1067. U-044's register_check cites :507, :610 and :926 but not :1067. After unblinding, VERIFICATION §6.2 calls L382 faithful and 'not a defect', and §1 says 'every … finite-box qualification … across all 73 genuine units is reproduced faithfully'. That universal claim is stronger than the evidence. L382 can be defended on context, because it sits in the B6c section and L387 names the origin-centred condition. But the rubric was applied inconsistently. The author already discloses this as a scorer-calibration limitation (§4) and proposes the same wording fix, so the practical effect is limited, and H0 stays REFUTED either way.",
+        "evidence": "My script labelcheck.py (in scratch) reports that U-044 register_check does not reference line 1067 and that the G-02 text does not contain 'origin'. U-003's register_check reads 'DROPPED QUALIFIER vs B6D-05 Scope & r5 note (CLAIMS_REGISTER.md:610;1067) & B6D-24', verdict OVERCLAIM. CLAIMS_REGISTER.md:1067: 'B6D-05 | **Condition-dependent.** Under the two-centre condition, on the same grids and solver, test (a) and the F1 cell pass…'. CLAIMS_REGISTER.md:650 (B6D-22): test (a) PASSES under the two-centre condition. TECHNICAL_REPORT.md:382 contains no exterior-condition qualifier.",
+        "confidence": "medium",
+        "requested_action": "Leave the verdict as it is (no post-unblinding changes). In §6 item 2, relabel L382 as a post-hoc defect candidate (OVERCLAIM-type omission measured against the B6D-05 r5 note), not as 'not a defect'. Add it as a post-hoc row to the §5 proposals table, with the wording '… does not survive converged solves under the origin-centred condition on the six-grid retest set (see B6D-05)'. Qualify the §1 sentence 'Every … finite-box qualification … reproduced faithfully' to point to this post-hoc exception."
+      },
+      {
+        "id": "R2",
+        "severity": "minor",
+        "target": "VERIFICATION.md §1 and AUTHOR_RESULT claim 4 ('166 verified repository locator paths'); sim/lab/d2_s4force_xverify_t1218-51f576/coverage.py",
+        "finding": "coverage.py checks only that each locator's file path exists. It does not check line numbers, CSV rows or content. The PRIMARY-MATCH content judgements are self-attested. Calling the paths 'verified' implies more mechanical checking than was done.",
+        "evidence": "In coverage.py §6, a locator is split at ':' and only `full.exists()` is asserted. My corruption control (REPORT_STAGE2.md renamed to REPORT_STAGE9.md) exits 1, so the existence check itself works. I independently checked the content of several cited locators: b6c/verdict.csv:59, b6d/stage2/verdict.csv:187-190, 195, 204, 210, 216, 219 and 228, REPORT_STAGE2.md:282, and xverify-stage2b/VERIFICATION.md:45 and :52. All were accurate.",
+        "confidence": "high",
+        "requested_action": "Reword to '166 locator paths checked for existence by coverage.py; content agreement at reported precision is the scorer's manual check'. Optionally add line-range bounds checking."
+      },
+      {
+        "id": "R3",
+        "severity": "suggestion",
+        "target": "PREREG.md §8 control design / VERIFICATION.md §4",
+        "finding": "Each mutant is shown next to its unaltered twin in the 83-item list, so the 10 near-duplicate pairs reveal which items are controls. The 10/10 detection rate is therefore an upper bound on blind sensitivity. The author acknowledges this, and it follows from the task's specified design. Future audits could draw mutants from units that are withheld from the genuine list, or mutate a separate held-out set.",
+        "evidence": "make_controls.py appends each mutant `text` as a copy of a genuine unit's text into `combined` alongside all 73 genuine units. VERIFICATION §4 acknowledges the 'heightened scrutiny' of near-duplicate pairs.",
+        "confidence": "high",
+        "requested_action": "No change needed for this task. Consider a held-out-twin design in future pre-registrations."
+      },
+      {
+        "id": "R4",
+        "severity": "suggestion",
+        "target": "VERIFICATION.md §1 H0 decision",
+        "finding": "The H0 refutation rests on one classification-label mismatch (L387, [NUMERICAL_OBSERVATION] vs the cited B6D-19 MODEL_ASSUMPTION). The scorer found no numeral, scope or verdict-word defect. The call is defensible: PREREG §6 lists a wrong classification tag under REGISTER-DRIFT, and the report labels other B6D-19 lines (L436, L676) [MODEL_ASSUMPTION]. But a reader skimming 'H0 REFUTED' may overestimate the defect. The text says this, though not in the headline line.",
+        "evidence": "My label check: 'LABEL-NOT-IN-KINDS G-07 387 NUMERICAL_OBSERVATION [MODEL_ASSUMPTION]' is the only such unit. TECHNICAL_REPORT.md:436 and :676 label B6D-19 content [MODEL_ASSUMPTION].",
+        "confidence": "medium",
+        "requested_action": "Optionally put 'refuted by a single classification-label defect; no quantitative or scope defect found' in the headline H0 line, scoped to the scorer's blinded verdicts (see R1)."
+      }
+    ],
+    "reproduced": [
+      {
+        "cmd": "cp TECHNICAL_REPORT.md, sim/lab/d2_s4force_xverify_t1218-51f576 and data/lab/d2_s4force_xverify_t1218-51f576 to $LAB_SCRATCH/rev; LAB_SCRATCH=$R/scr python3 -I sim/lab/d2_s4force_xverify_t1218-51f576/make_controls.py",
+        "matched": true,
+        "notes": "GENUINE_UNITS=73, NON_MATCHING=1, STRONG=68, SECTION_COUNTS 4.3:12,4.4:8,4.5:21,4.6:4,4.7:10,7.2:10,7.3:8, CONTROLS_KEY_SHA256=2eebe7fb…bd10 (equal to controls_key.sha256.txt), SCORING_ITEMS_SHA256=f1367acd…, STATEMENTS=c0c36326…. With CR removed, the regenerated key and statements are byte-identical to the committed LF files."
+      },
+      {
+        "cmd": "python3 -I sim/lab/d2_s4force_xverify_t1218-51f576/coverage.py > $LAB_SCRATCH/cov.log; cmp with committed coverage.log",
+        "matched": true,
+        "notes": "exit 0, byte-identical. H0_DECISION=REFUTED; GENUINE_73 = REGISTER-DRIFT:1, FAITHFUL:72; PRIMARY_TRACE = MATCH:68, NOT-STRONG:5; CONTROL_DETECTION=10/10, EXACT_CLASS_MATCH=10/10."
+      },
+      {
+        "cmd": "Discriminating controls on a scratch copy: set U-037 and U-003 to FAITHFUL; flip is_mutant on U-037 in controls_key.csv; corrupt one locator path in primary_trace.csv; restore",
+        "matched": true,
+        "notes": "Verdict flips gave H0_DECISION=CONFIRMED and CONTROL_DETECTION=9/10. Key tamper exited 1 (SHA mismatch). Corrupted locator exited 1 (missing file). After restoring, output was byte-identical to coverage.log."
+      },
+      {
+        "cmd": "Reconstruct the pre-quoting-fix verdicts.csv by removing the quotes on column 4 of U-012 and U-062, then SHA-256 it",
+        "matched": true,
+        "notes": "LF digest = e6d37b478be84f21a99d740af0466b22a71efd00095eba2250c77590a534bf7f, exactly the recorded pre-unblinding seal. The post-unblinding change was formatting only."
+      },
+      {
+        "cmd": "python3 -I $LAB_SCRATCH/labelcheck.py data/lab/d2_s4force_xverify_t1218-51f576/ publication/2026-12/TECHNICAL_REPORT.md",
+        "matched": true,
+        "notes": "G-07 (L387) is the only unit whose bold label is not among its cited register kinds. There are 10 mixed-kind units and 3 that cite only unregistered rows, as the author reports. All 73 statement texts equal the report lines verbatim. Each of the 83 items has exactly one verdict."
+      },
+      {
+        "cmd": "rsync the workspace (excluding scratch, .lab and .git) to $LAB_SCRATCH/repo_check_rev; make verify; make replay-check; make stage0-verify",
+        "matched": true,
+        "notes": "make verify: SUMMARY: 30 passed, 0 failed. make replay-check: 82 passed, 0 failed; BOUNDARY SELF-TEST SUMMARY: 11/11 discriminating controls passed; the --self-test-fail check passed. stage0-verify: VERIFIED OK, both optimization levels. All three exited 0."
+      },
+      {
+        "cmd": "shasum -a 256 PREREG.md TECHNICAL_REPORT.md CLAIMS_REGISTER.md",
+        "matched": true,
+        "notes": "fa6b9cc8… equals PREREG.sha256.txt; 81a2d0cf… and 6fc704c7… equal the TASK.json pins. The drafts and register are unchanged."
+      },
+      {
+        "cmd": "Manual spot-check of numerals in L382-L689 against data/lab/b6c/verdict.csv, posthoc_box_extrapolation.csv, b6d/stage2/verdict.csv, stage2b/{verdict.csv,summary.txt,posthoc.txt,control.csv}, stage2d/{summary.txt,extrapolation.csv} and the register rows B6C-02/05/09/10 and B6D-05/07/08/13/15/22/23/24/29/34",
+        "matched": true,
+        "notes": "All checked values agree at reported precision, for example 1.993/2.0065, 17/18 and 16/18, the +1.10 to +1.58% offset, the stage-2a maxima 0.9346/1.0892/1.8918 and margins 0.0654/0.0108/0.0082, the stage-2b X1/X2 maxima 0.4340/0.4581, X3 values 1.9263/1.9015, Q3 ranges 0.1320–1.1608, 0.1380–1.3537 and 0.1751–1.8478, span ratios 0.018–0.081, p=2.44 with Richardson +1.939, the stage-2d limits 1.9194 (U 0.0303) and 1.9234 (U 0.0951), |Δ|=0.0040 with ratio 0.032, gaps 0.3830/0.1590/0.0773, q 3.992 vs 2.931 and 1.949 vs 2.000, and K1/K2 2.0060/23.852."
+      }
+    ],
+    "claim_dispositions": [
+      {
+        "statement": "Rubric, vocabulary, strong-unit rule, H0 rule and control design were advance-sealed in PREREG.md (fa6b9cc8…) before any in-scope draft or register line was read; target hashes match TASK.json.",
+        "disposition": "supported_with_caveats",
+        "notes": "The hash, its non-emptiness and the target hashes are reproduced. PREREG contains only heading and marker line numbers, consistent with the declared pre-seal reads. The read order and timing are self-attested and cannot be checked from the snapshot."
+      },
+      {
+        "statement": "Mechanical extraction gives 73 units with the coordinator's section counts; 68 strong, 5 non-strong; L407 is the only unlabelled non-blank line.",
+        "disposition": "supported",
+        "notes": "Reproduced exactly by re-running make_controls.py. The 5 non-strong units (L391, L441, L446, L683, L687) contain no numerals, count words or verdict words."
+      },
+      {
+        "statement": "H0 REFUTED: exactly 1 of 73 genuine units (G-07, L387) is REGISTER-DRIFT; 72 FAITHFUL; 0 FACTUAL-MISMATCH, OVERCLAIM, PRIMARY-MISMATCH or UNVERIFIED-GAP.",
+        "disposition": "supported_with_caveats",
+        "notes": "The counts and the mechanical decision reproduce, and the G-07 label mismatch is confirmed as the only one. Caveat (R1): measured against the governing B6D-05 r5 note, L382 is a plausible missed OVERCLAIM-type omission. The decision would still be REFUTED; only the count of 72 FAITHFUL could change. The defect behind the refutation is a classification label only (R4)."
+      },
+      {
+        "statement": "All 68 strong units are PRIMARY-MATCH across 166 verified locator paths; no literature locators are present.",
+        "disposition": "supported_with_caveats",
+        "notes": "The trace counts reproduce. The 166 paths are checked for existence only (R2). My independent content spot-check of about 20 units and several cited line locators found no mismatch. I found no external literature locator in the in-scope lines."
+      },
+      {
+        "statement": "Control detection was 10/10 with 10/10 exact class match.",
+        "disposition": "supported_with_caveats",
+        "notes": "It reproduces from the committed CSVs, and a verdict-flip control changes it to 9/10. The near-duplicate twin design inflates sensitivity (R3, acknowledged). Blindness is self-attested."
+      },
+      {
+        "statement": "All three mandatory checks pass; drafts, register, checkers, frozen files and primary data are untouched; the 11 files are in scope.",
+        "disposition": "supported",
+        "notes": "I re-ran all three checks on a scratch copy and all exited 0 with the same summary lines. The draft and register hashes are unchanged. The patch touches only the 11 files under scope_paths."
+      },
+      {
+        "statement": "The post-unblinding change to verdicts.csv was a formatting-only CSV quoting fix with zero verdict changes.",
+        "disposition": "supported",
+        "notes": "Removing the added quotes reproduces the recorded pre-unblinding digest e6d37b47… exactly."
+      },
+      {
+        "statement": "The r1 CRLF/LF seal handling in coverage.py accepts the committed LF files and rejects content tampering.",
+        "disposition": "supported",
+        "notes": "Reproduced. The LF path requires CR count = 0 and an exact match of the CRLF-renormalized digest. The key-tamper control exited 1."
+      }
+    ],
+    "independence_note": "I wrote none of this work. I re-ran make_controls.py from a clean scratch copy and reproduced the sealed key, scoring-list and statements digests and the unit counts. I re-ran coverage.py and confirmed byte identity with coverage.log. I ran my own discriminating controls in scratch: verdict flips, a key tamper and a locator corruption. I reconstructed the pre-unblinding verdicts.csv digest from the committed file. I wrote and ran my own label-vs-kind and text-identity check (scratch/labelcheck.py). I re-ran make verify, make replay-check and make stage0-verify on a scratch copy. I read all 73 in-scope report lines myself and checked about 35 quantities and several verdict locators against the register and the primary B6c/B6d CSVs and summaries. I did not repeat the full 73-unit register comparison, and I did not re-run any solver. All my writes went to data/lab/scratch."
+  },
+  "note": "Recorded verbatim by the lab runner from its local invocation log, under owner decision OD-003 (option A). This record is provenance only. It does not change the status of any claim; claims-register updates require a reviewed lab PR."
+}

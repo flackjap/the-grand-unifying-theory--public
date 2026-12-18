@@ -1,0 +1,80 @@
+id,verdict,register_lines,rationale
+L222,FAITHFUL,579,"Symmetry, simple kernel, nonzero S, sign subtraction and energy form retain all finite premises."
+L223,FAITHFUL,612 123 1289,P3(c) uses positive rescaling and same-provider attribution. Non-novelty is restricted to T. The presentation disclaimer claims no priority.
+L224,FAITHFUL,612 123 1289,V1 replaces factor one and separates the reduced count from the first-order form at Jordan chains. See literature discussion.
+L225,FAITHFUL,598 612 952 1288 1289 123,Keeps historical question open as a record and points to the mapped answer without promoting status.
+L226,FAITHFUL,593 579,T premises explicit. Length two allows drift without asserting universal growth.
+L227,FAITHFUL,594,Floating inertia 2 with nullity zero is distinguished from target counts at this export.
+L231,FAITHFUL,580,Batch A alone has 240 matches and no ambiguous cases. Wrong-sign rule discriminates.
+L235,FAITHFUL,590 593 260 1083,Gloss reproduces the target restriction and all three exclusions.
+L236,FAITHFUL,590 596 581 260 1083 954,15 plus one covers 16. The two readings give 4 and 15 with neither adopted.
+L237,FAITHFUL,581 260,Binding failure at 1.01e-8 versus 1e-8 preserved despite print-resolution alternative.
+L238,FAITHFUL,582 260,Seven prospective passes and five strict failures are both stated for step 2.
+L239,FAITHFUL,584 260,"Five target zeros, negative S and four tolerance-dependent cases stay distinct."
+L240,FAITHFUL,587 260,Three named targets and three rounded deltas preserve the one versus three split.
+L241,FAITHFUL,591 260,"Twelve-row comparison retains 3 both and 9 prospective only, with correct maximum and tolerance."
+L242,FAITHFUL,592 927 928 929 930,"Historical audit tallies 0, 6 and 4 retained without changing verdicts."
+L246,FAITHFUL,583,Rule (a) 3/0/4 is separated from the seven secondary checks.
+L247,FAITHFUL,585,Four named failures and sole pass agree with odd nonsingular floating matrices.
+L248,FAITHFUL,588,One further failure at 0.90 gives the stated combined five versus three.
+L249,FAITHFUL,586,All four displayed intervals match the report at displayed precision. Post hoc status retained.
+L250,FAITHFUL,589,"Same re-export, signs and endpoints. Factor 1.978 is the reported comparison to prediction, not a certified exact eigenvalue ratio."
+L251,FAITHFUL,619 1336,"A has the stated gate results, dyadic signs and rounded endpoints for one exported matrix."
+L252,FAITHFUL,620 1337,B retains A's gate conditions and its own sign-changing interval.
+L253,FAITHFUL,621 1338,Both frozen moduli and outward ratio intervals match. No new solver run claimed.
+L254,FAITHFUL,622 588 619 621 1339 48 50 1336 1338,Global reported count zero supplies the missing numerical premise. Specific cluster attribution remains conditional and FAIL survives.
+L255,FAITHFUL,597 619 621 622 588 48 50 956 1080 1343 1339 1336 1338,Uses the r10 partial answer instead of the obsolete no-bracket text and preserves the unresolved correspondence.
+L256,FAITHFUL,623 539 620 622 1340 1084 1337 1339 48 50,Compares the archived maximum to the positive real part at printed precision only. Archive identity and correspondence stay open.
+L257,FAITHFUL,624 1341,Both signed percentage ranges match. Accuracy limited to bracket width.
+L261,FAITHFUL,613 1290,Retains both local compactness failures with corrected weighted inverse and residual reasoning in radial L2.
+L262,FAITHFUL,614 1291,"Energy space, coercivity and sketch caveat match V3. No L2 gap inferred."
+L263,FAITHFUL,615 1292,"A1–A3 give the conditional formula, A4 only its zero corollary. V4 separates phase quotient and nonzero form index."
+L264,FAITHFUL,616 590 957 1081 1293 260 1083,All four premises remain assumptions despite partial reductions. The slope identity depends on A1.
+L265,FAITHFUL,626,Monotone lower bounds and eventual equality retain the unknown radius and cited density premises.
+L266,FAITHFUL,627,Test direction supplies lower side only. Robin condition unevaluated and slope separate.
+L267,FAITHFUL,628,V kernel reduction leaves UW condition unresolved and identifies the sketch.
+L268,FAITHFUL,631 1346,"W3 radial domain, theta range, trace and exterior correction preserved. No evaluation claimed."
+L269,FAITHFUL,629 1344,W1 limits irreducibility to finite sets of finite radii and the index half. G1–G3 block either transfer here.
+L270,FAITHFUL,630 1345,Zero versus one kernel dimensions concern continuum V forms only.
+L271,FAITHFUL,632 1348,"P1–P6, residual ceiling, ladder ratio and scattering lengths match for one case. Negative means resolved under P1 with floating phase classified separately."
+L272,FAITHFUL,633 1347,Loss by one remains heuristic.
+L276,FAITHFUL,593 615 579 1292,Under the local T context the chain allows growth. Neither the target result nor conditional spectral count supplies stability.
+L277,OVERSTATES-CLAIM,629 590 616 615 626 630 1344 260 1083 957 1081 1293 1292 1345,Denies all continuum proofs despite the derived continuum bounds. Also folds A4 into the general identity.
+L278,NOT-ASSESSABLE,590 615 260 1083 1292,U3K-3 is an editorial generalization. The abstract theorem and synthetic controls are not themselves sector-specific.
+L279,FAITHFUL,599 955 927 928 929 930,Archived output caveats match. U3K-4 change history is separate and unassessed.
+L283,FAITHFUL,595 615 616 953 1292 957 1081 1293,The finite results leave the unconditional question open and the conditional mapping is acknowledged.
+L284,FAITHFUL,596 954,Both readings remain an owner question.
+L285,FAITHFUL,617 626 627 628 629 630 1082 1344 1345,"OQ1–3 remain open after partial reductions. The references to 36–38 are examples, with the full r6 note cited."
+L286,FAITHFUL,618,OQ4–6 are questions about applicability only. No spectral-gap premise is attributed as fact.
+L287,FAITHFUL,625 621 1332 211 1342 1338,"R10 replaces presumed misplacement with a correspondence question, distinguishes bound from set and dates the records."
+L288,FAITHFUL,634 1347,"The five open items retain the unknown radii, outstanding condition and retrieval limitation."
+L296,NOT-ASSESSABLE,none (unregistered),"U3K-1 supplies interpretation only, without a register tag."
+L297,FAITHFUL,579 616 957 1081 1293,Model summary distinguishes imposed premises from derived counts. A1–A4 describe the combined construction.
+L298,FAITHFUL,629 590 1344 260 1083,G1–G3 and export scope match. Computational role is U3K-1 metadata.
+L299,FAITHFUL,626 630 1345,Dirichlet lower side and kernel blindness are correctly identified as properties of continuum forms in this layer summary.
+L300,FAITHFUL,631 1346,Robin use remains sufficient and unevaluated. Wall description belongs to U3K-1.
+L301,UNSUPPORTED-BY-CITED-ENTRY,590 619 621 260 1083 1336 1338,"The two entries support target accounting and a bracket, not exclusive use of dgeev for rule (a). B4K-31 also compares moduli."
+L302,FAITHFUL,615 1292,Conditional spectral scope preserved. Ladder assignments and finite context are editorial U3K-1.
+L303,NOT-ASSESSABLE,none (unregistered),U3K-1 points to another report section without a register comparison.
+L304,UNSUPPORTED-BY-CITED-ENTRY,590 612 615 619 620 260 1083 123 1289 1292 1336 1337,No cited cell supplies eigenvalue brackets. Exact locations risks implying point values.
+L305,NOT-ASSESSABLE,none (unregistered),U3K-2 is an internal pointer only.
+L309,NOT-ASSESSABLE,590 615 260 1083 1292,U3K-2 has no registered tag. Its broad continuum shorthand obscures different premise sets.
+L315,NOT-ASSESSABLE,none (unregistered),Eligibility inventory for U3K-1 has no registered claim.
+L316,NOT-ASSESSABLE,none (unregistered),Eligibility inventory for U3K-2 cites a methodological standard.
+L317,NOT-ASSESSABLE,590 615 260 1083 1292,U3K-3 inventory cites scope examples without a classified register tag for the blanket summary.
+L318,NOT-ASSESSABLE,none (unregistered),U3K-4 inventories drafting work only. No register source for that history.
+L326,FAITHFUL,579 612 123 1289,T premises and mapped literature answer agree. Editorial headline advice assessed separately from the derivation.
+L327,FAITHFUL,590 581 260 1083,Both dual CSVs account for 15 targets. The remaining setting is outside them and both readings retained.
+L328,FAITHFUL,622 619 588 621 1339 48 50 1336 1338,A endpoints and frozen modulus agree. The conditional attribution is distinct from the count.
+L329,FAITHFUL,623 620 621 622 1340 1337 1338 1339 48 50,B endpoints and modulus match. Both missing premises retained. Editorial edit history is outside the registered magnitude comparison.
+L330,FAITHFUL,615 616 627 628 629 631 1292 957 1081 1293 1344 1346,Conditional verdict and reductions track the cited entries and named supporting rows. No finite transfer claimed.
+L693,FAITHFUL,585,Four failures and five settings match. Extra sizes are U7-3 metadata checked against the summary.
+L694,UNSUPPORTED-BY-CITED-ENTRY,586,B4K-08 registers sign changes and retained failures only. It does not assign a cause to three failures.
+L695,UNSUPPORTED-BY-CITED-ENTRY,589,B4K-11 registers exclusion of the reported magnitude and retained failure but no attribution for this specific pair.
+L696,KIND-MISMATCH,588 619 622 597 621 1336 1339 48 50 956 1080 1343 1338,One numerical label covers the tally and the proved count discrepancy explicitly classified as a derivation in S3C-8. The correspondence qualification itself matches.
+L697,EXCEEDS-SCOPE,593 579,The single-block assertion omits T premises in a section also discussing nonsingular floating matrices.
+L698,FAITHFUL,581 596 260 954,"Binding failure, print precision and nonadoption reproduce the two readings at this setting."
+L699,EXCEEDS-SCOPE,590 260 1083,Both readings agree. Section 7.4 juxtaposes floating tests without locally restricting the tally to finite exact-kernel targets as required by 590. L235 is remote.
+L700,IGNORES-SUPERSEDING-NOTE,537 550 929,The r3 note distinguishes nonreproducible rounding inputs from hypothetical label changes. The sentence asserts verdict nonreproducibility.
+L701,EXCEEDS-SCOPE,545 590 260 1083,"D7c requires P1 as well as P2. Only P2 is stated here. U7-4 describes the B4k sector separately. Scope highlights unverified P2 as here, but the Claim expressly requires both premises for the implication."
+L702,FAITHFUL,595 953 1292,Open unconditional count is compatible with the conditional r4 answer.

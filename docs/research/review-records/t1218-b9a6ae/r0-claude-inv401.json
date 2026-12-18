@@ -1,0 +1,171 @@
+{
+  "schema": "gutlab-review-record/1",
+  "task_id": "t1218-b9a6ae",
+  "task_title": "Independent cross-provider faithfulness and primary-source audit of technical-report Section 3, B4k part (read-only, pre-registered, size-bounded; no new physics, no edits to the drafts)",
+  "track": "D",
+  "task_author_provider": "codex",
+  "reviewer_provider": "claude",
+  "reviewer_model": "claude-opus-5-5",
+  "reviewer_session": "8c02c7dd-7768-4b74-bd10-7a8fdd725a35",
+  "invocation_id": 401,
+  "reviewed_at": "2026-12-18T08:12:37+01:00",
+  "independence": "cross-provider",
+  "revision": 0,
+  "reviewed_patch_sha256": "8e002a51bcc8fbdbccb419238fa9ac25479d18bc3f4e8dc05842c4c75085ad4a",
+  "integrated_revision": false,
+  "commit_sha": null,
+  "pr": null,
+  "verdict": "revise",
+  "review": {
+    "verdict": "revise",
+    "summary": "The substance of the audit holds up. Extraction, tag accounting, coverage, the numerical primary traces and the literature locators all reproduce independently. The nine non-FAITHFUL verdicts I examined (L277, L301, L304, L694, L695, L696, L697, L700, L701) are each defensible against the register Claim cells, their dated notes and the primary sources. For L277, L697 and L701 I confirmed the defect directly: REPORT_STEP5 and B4K-36/37/40 do derive continuum facts; REPORT.md:23 gives a nonsingular floating pair, so B4K-15's Jordan-block statement needs the Theorem T premises; and B4s REPORT.md:229–230 and 532 require P1 as well as P2. Both arXiv sources exist. Their section, theorem and equation numbers match what the audit states. My retrieved PDFs have the same SHA-256 values the author recorded.\n\nOne success criterion is not met, and the author discloses this honestly. The PREREG seal was recorded after register excerpts had already been displayed, so the audit is not prospective. That cannot be repaired after the fact. It needs either a fresh invocation with a valid prospective seal or an explicit owner waiver of the deviation. I found no scope violations and no edits to frozen files, drafts or the register. No status promotion or N3 overreach is proposed. The remaining issues are minor: the controls were scored by their own author, which the author discloses; the BJK-versus-Theorem-T counting-convention mapping is not recorded; the Lin–Zeng locator in the draft has no version; and some primary-trace comparisons duplicate the verdict rationale.",
+    "findings": [
+      {
+        "id": "F1",
+        "severity": "major",
+        "target": "research/track-d/D2-s3b4k-xverify-t1218-b9a6ae/PREREG.md; success criterion 1",
+        "finding": "The preregistration was not sealed before the register was opened. The first seal hashed an empty file. Register grep output covering B4K-01 and part of B4K-22 was displayed before the replacement seal e98c27e1… was recorded. Success criterion 1 is therefore unmet. The timing is self-attested. The author discloses this candidly (status 'partial', blocker field). Failure criterion 2 (verdicts entered before the seal) is not shown to be triggered. The exposure was narrow, and the sealed rules (generic precedence order, tier rule, control classes) do not appear tailored to the exposed content. The practical effect on the verdicts is therefore probably small, but it cannot be excluded.",
+        "evidence": "PREREG.md line 2: 'The attempted seal hashed an empty file (e3b0c442…) … The same command displayed B4K-01 grep hits including part of B4K-22 … fails prospective timing.' VERIFICATION.md 'procedural failure' paragraph. `shasum -a 256 -c PREREG.sha256.txt` → OK, but this checks only the replacement digest.",
+        "confidence": "high",
+        "requested_action": "Owner decision. Either (a) run a fresh invocation that seals the existing PREREG rules before any register access and re-scores blind, or (b) record an explicit owner waiver that accepts this as a disclosed, non-prospective partial audit. Do not describe the outcome as a prospective preregistered audit in either case."
+      },
+      {
+        "id": "F2",
+        "severity": "minor",
+        "target": "data/lab/d2_s3b4k_xverify_t1218-b9a6ae/controls.csv; check_coverage.py",
+        "finding": "The 12 negative controls are trivially detectable substitutions (241/240, 'Theorem 999', 'APPROVED', [ESTABLISHED]). They were scored by the same agent who wrote them, knowing they were mutants. The instrument can only be tested this way if a blind scorer judges them. The checker verifies accounting only. The author discloses this.",
+        "evidence": "controls.csv rows. VERIFICATION.md: 'These are known, manually scored controls. The script checks accounting and tag equality, not semantic detection.'",
+        "confidence": "high",
+        "requested_action": "In any rerun, interleave the mutants with genuine statements and score them without knowing which is which, or have a separate party score them. Otherwise keep the disclosure."
+      },
+      {
+        "id": "F3",
+        "severity": "minor",
+        "target": "VERIFICATION.md, Literature verification (BJK row)",
+        "finding": "The literature comparison checks the hypotheses of BJK Theorem 3.1 and the normalisation of the constraint. It does not record the counting-convention mapping. BJK's index is k_r+k_c+k_i^-, where k_c counts every complex eigenvalue with Re>0 and k_i^- sums over all λ∈iR. Theorem T uses k_r+2k_c+2k_i^-, with k_c taken in the first quadrant and k_i^- summed over μ>0 (B4k REPORT.md:57–58). For real pencils the two agree through the conjugation symmetry, so this is not an error in L223. It is, however, a step the 'special case' identification relies on, and the audit does not show it.",
+        "evidence": "Retrieved BJK v1 text, §3: 'let k_c be the number of complex-valued eigenvalues (counting multiplicity) with positive real part … k_r + k_c + k_i^- = n(A)+n(C)−n((C−BA^{-1}B)|ker(A))'. research/track-b/B4k-krein-index/REPORT.md:57–58.",
+        "confidence": "high",
+        "requested_action": "Add one DERIVATION sentence to the literature row that states the factor-2 convention mapping for real pencils."
+      },
+      {
+        "id": "F4",
+        "severity": "minor",
+        "target": "Audit coverage of L223 literature locator",
+        "finding": "In the draft, BJK is cited with a version (arXiv:1207.3764v1), but Lin–Zeng is cited without one (arXiv:1703.04016). The audit verified the locators against v4 only. Equation and theorem numbering can change between arXiv versions. The audit marks the locator as matching without noting that the draft does not pin a version.",
+        "evidence": "TECHNICAL_REPORT.md:223 '(`arXiv:1703.04016`, `Theorem 2.3`, `eq. (2.13)`)'. VERIFICATION.md literature table cites arXiv:1703.04016v4.",
+        "confidence": "medium",
+        "requested_action": "Add an editorial proposal, proposal only, to pin the Lin–Zeng locator to v4, or record that only v4 was checked."
+      },
+      {
+        "id": "F5",
+        "severity": "suggestion",
+        "target": "data/lab/d2_s3b4k_xverify_t1218-b9a6ae/primary_trace.csv",
+        "finding": "Many primary-trace 'comparison' cells repeat the verdict rationale word for word (for example L237, L253, L256, L263, L269, L693). The trace and the register-faithfulness judgment are therefore not documented as separate checks. The numbers I spot-checked do match their primary sources.",
+        "evidence": "primary_trace.csv rows L237, L253, L256 match verdicts.csv rationales exactly.",
+        "confidence": "medium",
+        "requested_action": "For strongest-tier rows, state the primary-source line and the value or verdict word that was compared, separately from the register rationale."
+      },
+      {
+        "id": "F6",
+        "severity": "suggestion",
+        "target": "Command log (make verify)",
+        "finding": "`make verify` builds sim/verify_regressions inside the working tree, which is outside scope_paths. The author moved the binary to scratch afterwards, and it is not in the patch. This leaves no durable violation, but the transient write could be avoided.",
+        "evidence": "Makefile:57–58. VERIFICATION.md: 'The build produced sim/verify_regressions, moved to scratch after the run.'",
+        "confidence": "high",
+        "requested_action": "In future runs, build the regression binary straight into $LAB_SCRATCH with the identical recipe, as this review did, or note the transient artifact."
+      }
+    ],
+    "reproduced": [
+      {
+        "cmd": "shasum -a 256 publication/2026-12/TECHNICAL_REPORT.md publication/2026-12/CLAIMS_REGISTER.md research/track-d/D2-s3b4k-xverify-t1218-b9a6ae/PREREG.md",
+        "matched": true,
+        "notes": "f12637c1…, 9a702dbf… (planning hashes) and e98c27e1… (replacement seal), as reported."
+      },
+      {
+        "cmd": "python3 -I sim/lab/d2_s3b4k_xverify_t1218-b9a6ae/extract_statements.py && python3 -I sim/lab/d2_s3b4k_xverify_t1218-b9a6ae/check_coverage.py",
+        "matched": true,
+        "notes": "Exit 0. 79 verdicts (61 FAITHFUL, 9 NOT-ASSESSABLE, 4 UNSUPPORTED, 2 EXCEEDS-SCOPE, 1 each OVERSTATES, KIND-MISMATCH, IGNORES-SUPERSEDING-NOTE). Primary trace: 50/3/1. 90 tags, 0 mismatches. 12 controls. 'coverage OK'. statements.csv was regenerated byte-identically (SHA256SUMS still OK)."
+      },
+      {
+        "cmd": "shasum -a 256 -c data/lab/d2_s3b4k_xverify_t1218-b9a6ae/SHA256SUMS.txt",
+        "matched": true,
+        "notes": "All 11 entries OK."
+      },
+      {
+        "cmd": "python3 -I data/lab/scratch/rev_tools/indep.py .  (reviewer-written independent extractor and tag checker; imports no author code)",
+        "matched": true,
+        "notes": "80 candidate lines. The one extra is L217, an *Editorial:* line that mentions '[unreg: …]' in prose and is correctly excluded by the bullet/row rule, so the ID set is otherwise identical (79). 90 [reg:] tags, all equal to the unique 7-cell register row for their ID."
+      },
+      {
+        "cmd": "Discriminating controls on check_coverage.py in a scratch copy ($LAB_SCRATCH/rev_root): (1) change the B4K-02 tag status at L231 and re-extract; (2) delete the L697 verdict row; (3) set one control's verdict to FAITHFUL",
+        "matched": true,
+        "notes": "All three exit 1: (1) the TAG-MISMATCH consistency check fires on L231; (2) 'verdicts'; (3) the control row is rejected. Baseline in the copy: 'coverage OK'."
+      },
+      {
+        "cmd": "curl -fsSL https://arxiv.org/pdf/1207.3764v1 and https://arxiv.org/pdf/1703.04016v4 into $LAB_SCRATCH/rev_pdf; shasum -a 256; stdlib zlib text extraction",
+        "matched": true,
+        "notes": "SHA-256 values b3d3c521… and 33c7d4a5… are identical to the author's. BJK v1 §3: (3.7) is the reduced problem, (3.8) is the pencil Krein index n(−λP2'(λ)|E_λ), (3.9)–(3.11), and Theorem 3.1 has hypotheses (a) dense weighted domain, (b) S-compactness, C invertible, (i) B|ker A=0, (ii) constraint invertible. Lemma 2.1 is in §2. LZ v4 §2.1 lists H1–H3. §2.3 has Theorem 2.2 (trichotomy). §2.4 has (2.10)–(2.12), Theorem 2.3 with (2.13) k_r+2k_c+2k_i^{≤0}+k_0^{≤0}=n^-(L), Remark 2.10 (k^- valid only when the form is nondegenerate), and Proposition 2.1."
+      },
+      {
+        "cmd": "Arithmetic re-check from data/lab/b4k/step3c/bracket.csv (pred_mag, lam_lo, lam_hi, dgeev_mag)",
+        "matched": true,
+        "notes": "Bracket offsets −1.0296%/+1.0069% (A) and −1.0096%/+1.0200% (B) match L257. Ratio intervals [1.28754, 1.31403] and [2.43108, 2.48092] match L253 after outward rounding. The Q4 values from the coverage output (spread 5.6e-12, ratio 8.0144e-3/1.7548e-3 = 4.567, max residual 4.35e-13) match L271."
+      },
+      {
+        "cmd": "g++ -O3 -std=c++17 … sim/verify_regressions.cpp -o $LAB_SCRATCH/rev_build/verify_regressions && run from the repository root (the make verify recipe, with the binary placed in scratch)",
+        "matched": true,
+        "notes": "SUMMARY: 30 passed, 0 failed (exit 0)."
+      },
+      {
+        "cmd": "python3 -I sim/lab/d2_report/check_section3_b4k.py",
+        "matched": true,
+        "notes": "RESULT FAIL (17 failing checks; rules: N,S), exit 1, as reported. Five S failures (four historical edit lines not found, plus a reconstruction hash mismatch) and twelve N failures (untraced numerals in the literature and Robin bullets). The pinned report is unchanged, so the failure predates this patch. The checker was not modified."
+      }
+    ],
+    "claim_dispositions": [
+      {
+        "statement": "The audit found 61 FAITHFUL statements, 9 substantive discrepancies and 9 NOT-ASSESSABLE statements. All 90 quoted kind/status pairs matched.",
+        "disposition": "supported",
+        "notes": "Counts reproduced with the author's checker. The 90/0 tag result was reproduced independently with my own extractor and register parser. The verdicts themselves are manual judgments. For the substantive discrepancies I checked (L277, L694, L695, L697, L700, L701), the defect against the register text and primary sources is confirmed."
+      },
+      {
+        "statement": "The strongest tier contained 50 PRIMARY-MATCH, 3 PRIMARY-MISMATCH and 1 PRIMARY-UNRESOLVED verdicts.",
+        "disposition": "supported_with_caveats",
+        "notes": "The counts reproduce. The three mismatches (L277, L697, L701) are confirmed against REPORT_STEP5/B4K-36–40, B4k REPORT.md:23/81 and B4s REPORT.md:229–230/532. Caveat: many comparison cells repeat the verdict rationale (F5)."
+      },
+      {
+        "statement": "L277 overstates the absence of continuum results and conflates the premises of the conditional identity with those of its zero-count corollary.",
+        "disposition": "supported",
+        "notes": "B4K-36 (monotone Dirichlet-ball bounds), B4K-37 (n^-≥1 derived unconditionally) and B4K-40 (kernel-blindness) are derived continuum statements, so 'Nothing about the continuum is proven' is literally too strong. B4K-25 needs (A1)–(A3) for the identity and adds (A4) only for the corollary, while L277 says 'conditional on (A1)–(A4)'."
+      },
+      {
+        "statement": "The dual-tolerance tables reproduce 4 of 15 under the step-1 reading and 15 of 15 under the prospective reading.",
+        "disposition": "supported",
+        "notes": "Coverage output: 11 (no, yes) and 4 (yes, yes) across the two dual_tolerance.csv files. Neither reading is adopted in the audit, consistent with OD-005 remaining open."
+      },
+      {
+        "statement": "All 12 materialized negative controls received non-FAITHFUL manual verdicts.",
+        "disposition": "supported_with_caveats",
+        "notes": "Accounting and hashes verified. My mutation test shows the checker rejects a control relabelled FAITHFUL. The controls were scored by their own author and are trivially detectable, so the result says little about the instrument's discriminating power (F2). The author discloses this."
+      },
+      {
+        "statement": "BJK arXiv:1207.3764v1 and Lin–Zeng arXiv:1703.04016v4 were retrieved and their locators verified (verified: true).",
+        "disposition": "supported",
+        "notes": "I re-retrieved both in this session. The PDF hashes match the author's. Every cited section, theorem, equation, remark and proposition number was confirmed in the extracted text. The counting-convention mapping is not recorded (F3)."
+      },
+      {
+        "statement": "No draft, register status, owner decision or acceptance test was changed; artifacts are within scope.",
+        "disposition": "supported",
+        "notes": "PATCH.diff touches only 10 text files under the three scope_paths (about 102 KB). The report and register hashes are unchanged. The section checker is unmodified and still fails as before. No status promotion is proposed. The N3 scope sentence limits all conclusions to the two report blocks and the finite-matrix and conditional-continuum settings."
+      },
+      {
+        "statement": "The replacement preregistration seal preceded all verdicts.",
+        "disposition": "not_checked",
+        "notes": "Self-attested timing that the artifacts cannot verify. The author concedes the prospective condition (seal before the register is opened) failed (F1)."
+      }
+    ],
+    "independence_note": "I wrote my own stdlib extractor and tag checker without importing the author's code. It confirmed the same 79 audit units and that all 90 [reg:] tags agree with the register. I re-ran the author's extraction, coverage and SHA256SUMS commands; the outputs were identical. In a scratch copy I ran three discriminating mutation controls against check_coverage.py (wrong tag status, missing verdict row, control relabelled FAITHFUL), and all three were rejected. I re-retrieved both arXiv PDFs (same SHA-256 values) and checked every BJK and Lin–Zeng locator in text I extracted myself. From the text I re-derived the normalisation S/‖Φ‖² = ⟨e,(I−GK⁻¹G)e⟩ and the factor-2 counting-convention mapping. I recomputed the step-3c percentages, the ratio intervals and the Q4 figures from the CSVs. I read the register rows and primary-source lines behind L277, L694, L695, L697, L700 and L701 directly. I rebuilt and ran the make verify recipe with the binary in scratch (30 passed, 0 failed) and ran the section checker read-only (RESULT FAIL, 17 checks, rules N,S, as reported). I did not read the D2 r7, D1 r10 or D2 r16 review records. I did not independently re-score all 79 statements; I spot-checked about 20 of them, including every non-FAITHFUL verdict."
+  },
+  "note": "Recorded verbatim by the lab runner from its local invocation log, under owner decision OD-003 (option A). This record is provenance only. It does not change the status of any claim; claims-register updates require a reviewed lab PR.",
+  "revision_note": "This review is of an earlier revision whose patch is not the integrated one; the integrated revision has its own record."
+}

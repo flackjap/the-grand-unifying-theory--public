@@ -1,0 +1,139 @@
+{
+  "schema": "gutlab-review-record/1",
+  "task_id": "t1218-b8f3c4",
+  "task_title": "D2 r18 + D1 r12 (correction only, size-bounded, pre-registered; no new computation): independently check the findings of the cross-provider audit of technical-report §§3.13–3.23 and §7.4 (t1218-b9a6ae",
+  "track": "D",
+  "task_author_provider": "claude",
+  "reviewer_provider": "antigravity",
+  "reviewer_model": "gemini-4-neon-high",
+  "reviewer_session": "6d9c90c8-31f5-4e23-af62-381034d0a1db",
+  "invocation_id": 410,
+  "reviewed_at": "2026-12-18T09:29:16+01:00",
+  "independence": "cross-provider",
+  "revision": 1,
+  "reviewed_patch_sha256": "0c8430a48878bdda11e54c1a07680dcef698acef10ced4e7844e2627ec4e309a",
+  "integrated_revision": true,
+  "commit_sha": "7fe35f5026d54eb5b77ae1561e9208cf1a2905a0",
+  "pr": "https://github.com/flackjap/the-grand-unifying-theory/pull/110",
+  "verdict": "accept",
+  "review": {
+    "claim_dispositions": [
+      {
+        "disposition": "supported",
+        "notes": "Independently reproduced all four check_register.py --brief runs: unmodified edited register exits 1 with RESULT: FAIL (5 problems), R23 283/283, R32 297/297; B4K-08 Claim-cell in-memory replacement exits 1 with 14 problems (+9: 2 unmapped numeric tokens 5.631/3.739, 2 stale specs 5.630/3.738, R14, R17, R19, R23, R32); r7 B4K-22 note locator replacement exits 1 with 5 problems (+0); B4K-08 Reviews/PRs pointer replacement exits 1 with 5 problems (+0).",
+        "statement": "check_register.py binds the B4K-08 Claim cell but not the 3-column r7 note on B4K-22 or the Reviews / PRs cells. Replacing '[5.518,5.630], [3.664,3.738] and' with the outward values in memory raises the result from 5 to 14 problems (2 unmapped tokens, 2 stale specs, R14, R17, R19, R23, R32). Replacing 'Second V1 finding: BJK (3.8) counts' with '(3.9)' leaves it at 5, and so does appending an r12 pointer to the B4K-08 Reviews / PRs cell."
+      },
+      {
+        "disposition": "supported",
+        "notes": "Verified in CLAIMS_REGISTER.md (r12 revision note), docs/lab/D2_R18_REPORT.md:45,118, sim/lab/d2_report/r18_s3b4k/edits_r18.py, and control C20. The withdrawn R23/R32 binding claim for the r7 note is absent and replaced by the explicit archival convention plus Reviews/PRs pointers on B4K-08 and B4K-22.",
+        "statement": "The r0 statement that checks R23 and R32 bind the r7 B4K-22 note was false and is withdrawn. The r12 revision note and the report now say correctly that only the B4K-08 Claim cell is checker-bound and that the r7 note is left unedited by archival convention."
+      },
+      {
+        "disposition": "supported",
+        "notes": "Independently verified via check_r18.py (exact reconstruction: ok; 297 rows, 297 distinct IDs; 297 of 297 statuses equal to baseline; RESULT PASS) and direct Python reversal confirming full-file SHA-256 matches to pinned f12637c1... and 9a702dbf... and byte-exact deterministic re-application.",
+        "statement": "After the revision, the edited report and register equal exactly the pinned inputs plus the declared edits: 18 report fragment edits and 1 header line; the r12 revision note, the r12 per-entry section and 2 Reviews / PRs pointers in the register. All 297 claim rows appear exactly once with statuses equal to the r10 baseline."
+      },
+      {
+        "disposition": "supported",
+        "notes": "Independently reproduced run_r18_controls.py in $LAB_SCRATCH/rev1_ctl: BASE PASS (exit 0) and all 21 controls REJECTED (exit 1), with 16/21 rejected by --diagnostics-only alone (matching data/lab/d2_report/r18_s3b4k/controls.log byte-for-byte). Five additional reviewer adversarial controls (extra EOF newline in register, bogus-prefix/status claim row, single-word edit in r12/drafts, single-char edit in report Outline, and apply_r18.py on edited inputs) were also all rejected.",
+        "statement": "All 21 negative controls are rejected by check_r18.py and the unmutated copy passes. The controls include the reviewer's A1 (inward 5.627->5.628), A2 (duplicate promoted B4K-15 row) and A3 (r12/B4K-22 locator reverted to (3.8)). Without the exact reconstruction, the direct diagnostics alone reject 16 of 21, including A2 and A3."
+      },
+      {
+        "disposition": "supported_with_caveats",
+        "notes": "The substantive derivation and B4K-10 tag retention on the split §7.4 DERIVATION bullet are fully confirmed against TECHNICAL_REPORT.md §3.16, register B4K-10, S3C-4 (pinned CR L1339), and VERIFICATION.md:59. Caveat (finding R18-R1-01, minor): the evidence field cites 'pinned L255' (and D2_R18_REPORT.md:37,121 cite '§3.16 L255'), whereas in the pinned pre-edit report f12637c1... the §3.16 DERIVATION bullet is on L254 (L255 is the edited-report line after inserting the header line; pinned L255 is the B4K-19 OPEN_QUESTION bullet).",
+        "statement": "The §7.4 count-discrepancy DERIVATION bullet relies on B4K-10: its premise that dgeev reports no positive real eigenvalue, and the unchanged 5 FAIL / 3 PASS tally. So the B4K-10 tag belongs on it, as in §3.16."
+      },
+      {
+        "disposition": "supported",
+        "notes": "Directly verified in data/lab/b4k/step3b/bracket.csv row 1 (file line 2): pred_mag=6.187740e-08, dgeev_mag=1.223930e-07, ratio 1.97799... rounds to 1.978, and the statement column prints '(dgeev magnitude off by factor 1.978)'.",
+        "statement": "The factor 1.978 in the B4K-11 wording is dgeev_mag/pred_mag = 1.223930e-07/6.187740e-08 as printed in data/lab/b4k/step3b/bracket.csv row 1 'statement' column, not a ratio to the bracket end points."
+      },
+      {
+        "disposition": "supported",
+        "notes": "Independently verified that reversing the r1 edits yields the exact pinned SHA-256 digests (f12637c11240c4d6b22147a8369b76645d03b2b3e5683ebde352093fa19b5650 and 9a702dbf1986321d0a255ed844bd782eac65da94bf1ee74399df1eb65a898534) and re-applying apply_r18.py reproduces the workspace files byte-for-byte. The scratch recovery script itself is appropriately absent from the durable patch.",
+        "statement": "The pinned pre-edit report and register were recovered exactly from the r0-edited files by reversing the r0 edit table, and the revised edits were re-applied to them."
+      },
+      {
+        "disposition": "supported",
+        "notes": "Verified across all 18 report edits, the header line, the r12 revision note, the 3 r12 per-entry note rows, and the 2 Reviews/PRs pointers. N3 scope sentences are explicitly stated in docs/lab/D2_R18_REPORT.md:92 and CLAIMS_REGISTER.md (r12 per-entry notes header), with no overgeneralization to continuum stability, nonlinear stability, other model classes, or the foundational hypothesis.",
+        "statement": "None of these corrections bears on continuum stability, nonlinear stability, other model classes or the foundational Dynamic-Space Hypothesis. They correct the wording and locators of text about named finite B4s/B4k matrices, a cited literature locator, and conditional continuum statements."
+      },
+      {
+        "disposition": "supported",
+        "notes": "Properly classified as OPEN_QUESTION and grounded in the reproduced check_register.py failure count (+9 problems when editing the B4K-08 Claim cell).",
+        "statement": "Should the corrected B4K-08 Claim cell eventually replace the r12 superseding note? That would need an owner decision to update the bound baselines R14/R17/R19/R23/R32 and the value map."
+      }
+    ],
+    "findings": [
+      {
+        "confidence": "high",
+        "evidence": "In the recovered pinned pre-edit report (SHA-256 f12637c1...), L254 is '- **[DERIVATION]** Premises: B4K-29 ... B4K-10 ...' and L255 is '- **[OPEN_QUESTION]** The open question whether the (0.90,0.1,60) FAIL...'. Line 255 is the edited-report line number after inserting HEADER_LINE at line 15. Yet docs/lab/D2_R18_REPORT.md:17 states that bare 'L…' denotes lines of the pinned pre-edit report, and D2_R18_REPORT.md:37,121 and .lab/AUTHOR_RESULT.json:3,36 cite '§3.16 L255' / 'pinned L255'. All other 18 pinned register locators and all other report locators checked in D2_R18_REPORT.md are exact.",
+        "finding": "Off-by-1 line reference ('§3.16 L255' / 'pinned L255' instead of pinned L254) when citing the §3.16 count-discrepancy DERIVATION bullet in the task report and author result.",
+        "id": "R18-R1-01",
+        "requested_action": "Optional housekeeping in a future editorial pass (not blocking): change 'L255' to 'L254 (edited L255)' at docs/lab/D2_R18_REPORT.md:37 and :121 so all bare 'L…' locators conform strictly to the line-17 pinned-line convention.",
+        "severity": "minor",
+        "target": "docs/lab/D2_R18_REPORT.md:37,121; .lab/AUTHOR_RESULT.json:3,36"
+      },
+      {
+        "confidence": "high",
+        "evidence": "docs/lab/D2_R18_REPORT.md:100 reads '... and none was found. None of those strings was found.' Also docs/lab/D2_R18_REPORT.md:21 writes 'retrieved this session' for arXiv:1207.3764v1 (from r0 on 2026-12-18), whereas .lab/AUTHOR_RESULT.json:146-147 correctly records verified: false for the r1 invocation because r1 did not re-retrieve the TeX source.",
+        "finding": "Minor prose duplication in the Follow-ups section ('and none was found. None of those strings was found.') and r0-carried phrasing 'retrieved this session' in F01.",
+        "id": "R18-R1-02",
+        "requested_action": "Optional cosmetic cleanup if D2_R18_REPORT.md is touched again; no revision required.",
+        "severity": "suggestion",
+        "target": "docs/lab/D2_R18_REPORT.md:21,100"
+      }
+    ],
+    "independence_note": "Independently verified the entire r1 patch and underlying primary evidence without relying on the author's logs or prior review text: (1) audited .lab/PATCH.diff (14 files, 293,864 bytes, 0 binary files, all strictly inside scope_paths), verified SHA256SUMS.txt, PREREG_R18.sha256, and untouched audit artifact digests; (2) recomputed the 21-finding selection union directly from verdicts.csv, primary_trace.csv, and VERIFICATION.md; (3) independently retrieved arXiv:1207.3764v1 (QuadraticPencil13.tex) to $LAB_SCRATCH and verified all uncommented LaTeX environments in §3 (\\numberwithin{equation}{section}, commented-out e:h5, (3.7)=e:h6, (3.8)=e:kindex, (3.9)=e:h9, (3.10)=e:h7, (3.11)=e:h8); (4) checked all primary CSVs (step3/bracket.csv, step3b/bracket.csv), B4k/B4s reports, CLAIMS_REGISTER.md (all 18 pinned register locators), TECHNICAL_REPORT.md, check_register.py:1996, and POPULAR_SCIENCE_ARTICLE.md; (5) independently reversed the edited report and register to verify exact full-file SHA-256 matches to the pinned inputs and deterministic forward re-application; (6) independently re-ran check_r18.py, run_r18_controls.py (21 controls), 5 new adversarial controls (all rejected), check_register.py unmodified and with 3 --r11-reg-replace controls, check_section3_b4k.py on pinned vs edited copies, and all three mandatory repository checks (verify, replay-check, stage0-verify) using scratch build copies.",
+    "reproduced": [
+      {
+        "cmd": "shasum -a 256 -c data/lab/d2_report/r18_s3b4k/SHA256SUMS.txt && (cd data/lab/d2_report/r18_s3b4k && shasum -a 256 -c PREREG_R18.sha256)",
+        "matched": true,
+        "notes": "All 13 manifest entries and PREREG_R18.md (e8fff472...) verified OK; patch has 14 files (293,864 bytes, 0 binary), all within scope_paths; all 9 audit artifacts in data/lab/d2_s3b4k_xverify_t1218-b9a6ae/SHA256SUMS.txt verified untouched."
+      },
+      {
+        "cmd": "python3 -I sim/lab/d2_report/r18_s3b4k/check_r18.py",
+        "matched": true,
+        "notes": "Exit 0; exact reconstruction: ok; claim rows: 297 rows, 297 distinct IDs; statuses equal to baseline: 297 of 297; RESULT PASS. Independently confirmed reversed full-file SHA-256s equal pinned f12637c1... and 9a702dbf...."
+      },
+      {
+        "cmd": "python3 -I sim/lab/d2_report/r18_s3b4k/run_r18_controls.py \"$LAB_SCRATCH/rev1_ctl\"",
+        "matched": true,
+        "notes": "Exit 0; BASE unmutated copy PASS; CONTROLS ALL REJECTED (21 controls), 16/21 by diagnostics alone, matching controls.log. Also ran 5 independent reviewer adversarial controls (EOF newline, bogus-prefix/status row, r12/drafts tweak, report Outline tweak, apply_r18.py on edited inputs): 5/5 rejected."
+      },
+      {
+        "cmd": "python3 -I sim/lab/d1_register/check_register.py --brief [unmodified and 3 --r11-reg-replace controls]",
+        "matched": true,
+        "notes": "Exit 1 as reported: unmodified 5 problems (R23 283/283, R32 297/297); B4K-08 Claim-cell replace 14 problems (+9); r7 B4K-22 note replace 5 problems (+0); Reviews/PRs pointer replace 5 problems (+0)."
+      },
+      {
+        "cmd": "python3 -I sim/lab/d2_report/check_section3_b4k.py [pinned copies in $LAB_SCRATCH vs edited workspace]",
+        "matched": true,
+        "notes": "Exit 1 as reported: pinned RESULT FAIL (17 failing checks; rules: N,S); edited RESULT FAIL (19 failing checks; rules: N,S). Diff confirms 3.8->3.9 plus untraced 5.631 and 3.739 (net +2)."
+      },
+      {
+        "cmd": "curl -fsSL https://arxiv.org/e-print/1207.3764v1 -o \"$LAB_SCRATCH/rev1_bjk/bjk.tar.gz\" && inspect QuadraticPencil13.tex §3",
+        "matched": true,
+        "notes": "Independently confirmed \\numberwithin{equation}{section}, commented-out e:h5, and exact §3 numbering: (3.1)-(3.6) e:h1..e:h5a, (3.7)=e:h6, (3.8)=e:kindex, (3.9)=e:h9 (the count formula), (3.10)=e:h7, (3.11)=e:h8."
+      },
+      {
+        "cmd": "make -C \"$LAB_SCRATCH/rev1_mk\" verify",
+        "matched": true,
+        "notes": "Exit 0; SUMMARY: 30 passed, 0 failed."
+      },
+      {
+        "cmd": "make -C \"$LAB_SCRATCH/rev1_mk\" sim/replay_f1_h1_i1_fixed_tqli && run --check --no-write, --self-test-boundaries, --self-test-fail from snapshot root",
+        "matched": true,
+        "notes": "Exit 0 on --check --no-write (REPLAY REGRESSION CHECKS: 82 passed, 0 failed) and --self-test-boundaries (BOUNDARY SELF-TEST SUMMARY: 11/11 discriminating controls passed); --self-test-fail exited 1 as required."
+      },
+      {
+        "cmd": "PYTHONDONTWRITEBYTECODE=1 make stage0-verify",
+        "matched": true,
+        "notes": "Exit 0; stage0-verify: VERIFIED OK, both optimization levels."
+      }
+    ],
+    "summary": "Accept Revision 1 of D2 r18 + D1 r12 (t1218-b8f3c4). All five r0 review findings (R18-REV-01 through R18-REV-05) are resolved and independently verified: the false R23/R32 binding claim for the r7 B4K-22 note is withdrawn and replaced by an explicit archival convention with Reviews/PRs pointers on B4K-08 and B4K-22; check_r18.py now enforces cryptographically airtight reverse-and-reapply reconstruction against pinned per-line SHA-256s plus independent diagnostics and rejects all 21 author controls and 5 new reviewer adversarial controls; ALLOWED is tightened to (220, 331); the B4K-10 tag is properly retained on the split §7.4 DERIVATION bullet; and the report documents pre-edit line numbers, the F16 1.978 ratio, and the two POPULAR_SCIENCE_ARTICLE.md follow-ups. All 21 audit findings are faithfully disposed from primary sources (including independent re-retrieval of arXiv:1207.3764v1), all 297 register statuses are unchanged, all 14 patch files stay within scope_paths with no frozen files or checkers altered, and verify, replay-check, and stage0-verify all pass. Only one minor off-by-1 line reference (R18-R1-01: citing §3.16 L255 instead of pinned L254 in the report/author result) and one cosmetic suggestion (R18-R1-02) remain; neither affects the report draft, register, or any scientific/editorial conclusion.",
+    "verdict": "accept"
+  },
+  "note": "Recorded verbatim by the lab runner from its local invocation log, under owner decision OD-003 (option A). This record is provenance only. It does not change the status of any claim; claims-register updates require a reviewed lab PR."
+}

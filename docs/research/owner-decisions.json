@@ -295,5 +295,31 @@
     "needs_policy_change": false,
     "opened": "2026-12-15",
     "resolution": null
+  },
+  "OD-012": {
+    "question": "The merged cross-provider audit of technical-report §§3.13–3.23 and §7.4 (task t1218-b9a6ae) records that its scoring rules were sealed only after the auditor had seen some register text (its finding F1; timing self-attested). For the 12-28 review package, may that audit count as the cross-provider read of the B4k part of Section 3, labelled 'non-blind audit (F1)'? Or must a fresh, blind, cross-provider re-audit with a valid advance seal be commissioned?",
+    "significance": "It decides how the B4k part of a headline section (Section 3) is labelled in the review package, and whether scarce Codex or Antigravity quota must go to a second audit of the same text before or after the 12-21 cutoff. It does not change any register status or any scientific verdict.",
+    "options": [
+      "A: Accept the audit as the cross-provider read, labelled 'non-blind (F1, timing self-attested)', given that every applied correction is re-checked against primary sources by the D2 r18 task",
+      "B: Commission a fresh blind cross-provider re-audit of §§3.13–3.23 and §7.4, after D2 r18 merges",
+      "C: Accept it for the 12-28 package with the label of option A, and schedule a blind re-audit after 12-31"
+    ],
+    "recommended": "A",
+    "reasoning": "The audit's findings concern faithfulness to named primary sources, and each one can be checked independently of how blind the auditor was. D2 r18 re-judges every finding from the primary evidence before applying it. Blindness matters mainly for any claim about the audit's detection rate, and no such claim is made. Option B would spend cross-provider quota that is better used on the Sections 4 and 7 reads, which have no cross-provider audit yet. The non-blindness stays disclosed under option A.",
+    "blocks": [
+      "Review-status labelling of the B4k part of Section 3 in the 12-28 review package",
+      "Whether a second cross-provider audit of §§3.13–3.23 and §7.4 is planned"
+    ],
+    "continues": [
+      "D2 r18 / D1 r12 correction task (planned now)",
+      "Cross-provider reads of Sections 4 and 7",
+      "Technical-report sections 1, 2, 5 and 9",
+      "Literature-only closures"
+    ],
+    "id": "OD-012",
+    "status": "OPEN",
+    "needs_policy_change": false,
+    "opened": "2026-12-18",
+    "resolution": null
   }
 }

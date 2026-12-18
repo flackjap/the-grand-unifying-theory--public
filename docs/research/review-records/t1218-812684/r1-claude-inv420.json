@@ -1,0 +1,166 @@
+{
+  "schema": "gutlab-review-record/1",
+  "task_id": "t1218-812684",
+  "task_title": "Independent cross-provider faithfulness and primary-source audit of technical-report Section 3, B1/B2/B4s results part (§§3.4, 3.5, 3.6, 3.9, 3.12) and §7.8, with an advance-sealed rubric and semi-bli",
+  "track": "D",
+  "task_author_provider": "antigravity",
+  "reviewer_provider": "claude",
+  "reviewer_model": "claude-opus-5-5",
+  "reviewer_session": "0fb34e27-ea73-49eb-bbe6-31c94924034a",
+  "invocation_id": 420,
+  "reviewed_at": "2026-12-18T11:24:54+01:00",
+  "independence": "cross-provider",
+  "revision": 1,
+  "reviewed_patch_sha256": "5444f62a60619375bbf6ca205566dd6c17130d37bca60f741d7b01e1dbcc3c35",
+  "integrated_revision": true,
+  "commit_sha": "5749ac019b5996183824e29f8913128745d51c0a",
+  "pr": "https://github.com/flackjap/the-grand-unifying-theory/pull/112",
+  "verdict": "accept",
+  "review": {
+    "verdict": "accept",
+    "summary": "I found no critical or major problems. The audit holds up, so H0 = REFUTED on 5 B4s defects (G-35, G-36, G-38 OVERCLAIM; G-41, G-62 REGISTER-DRIFT) is supported. What reproduces:\n- **Seals:** the seals for PREREG, controls_key and verdicts match the files, and so do the pins for TECHNICAL_REPORT and CLAIMS_REGISTER.\n- **Extractor:** re-running make_controls.py in a scratch mirror gives statements.csv and controls_key.csv byte for byte (73 units, 3 non-matching structural lines, 10 mutants).\n- **Coverage:** coverage.py run with -I exits 0 and reproduces coverage.log byte for byte. SHA256SUMS verifies 12/12. Discriminating controls behave correctly: tampering without resealing fails; CRLF transport passes through the LF-normalised branch; resealed all-FAITHFUL verdicts give CONFIRMED; one strong PRIMARY-MISMATCH gives REFUTED.\n- **Defects:** all 5 are grounded in the register's dated r3 notes (CLAIMS_REGISTER.md:933–935) and r4 note (:964), and in B4S_CONSISTENCY_AUDIT.md. The audit catches all 4 of the consistency audit's in-scope NEEDS-QUALIFICATION locations, which map to report L123, L124, L126 and L208.\n- **Proposed corrections:** the factual content traces to source: −2.581e-13 in step3/results.csv; the bracket settings in step3/bracket.csv; 9/16 rows with n_neg_K=2.\n- **Primary numbers:** I recomputed every in-scope B1, B2 and B4s number from the committed CSV/TXT data and all match.\n- **Literature:** both arXiv papers exist as cited. Their TeX shows the stated formulas, and I re-derived the LPS-to-B2 normalisation myself.\n- **Inventory:** the retracted-entry list (G-73) is correct.\n- **Scope and checks:** all 13 patched files are inside scope_paths, and no frozen or sealed file was touched. make verify (30/0) and make replay-check (82/0, 11/11) pass.\n\nRemaining issues are minor. A few FAITHFUL verdicts look generous: the literal B1-05 wording, a dangling reference to K thresholds in G-30, and a dropped D5 premise in G-26. Two classification and wording points are also listed below. None of these changes the H0 decision. They should be carried into the later correction task through this review record, not by editing the sealed verdicts.",
+    "findings": [
+      {
+        "id": "R1",
+        "severity": "minor",
+        "target": "primary_trace.csv rows G-05/G-67; VERIFICATION.md §1, §6.4, §8 Result type; AUTHOR_RESULT claim 2",
+        "finding": "G-05 (L87) and G-67 (L738) say the 0.003% bound \"holds only at the endpoint\". The primary data contradict the literal reading, which the author admits in §6.4. \"holds\" is on the sealed verdict-word list, and PREREG §5.3 defines PRIMARY-MISMATCH as contradicting a \"verdict word, or stated condition\". Even so, primary_trace.csv still records PRIMARY-MATCH for both units. That file is unsealed and was already revised in r1. The headline \"46/46 non-B4s units FAITHFUL and PRIMARY-MATCH; all defects exclusively in B4s\" therefore depends on a charitable two-statistic reading. The independent xverify-ab rated the same entry CONFIRMED-WITH-CORRECTION (W).",
+        "evidence": "data/lab/b1/original.txt:35-36: Q(r<20)=69.5861 at t=0 and t=20, a 0% change. In-session recompute: deviation is below 0.003% at t=0, 20 and 160 and above it at t=40–140. research/errata-proposals/xverify-ab/VERIFICATION.md:51 rates B1-05 W and proposes 'for the endpoint statistic but not the maximum'. The primary_trace notes for G-05/G-67 say 'literal ... is contradicted' yet trace_status=PRIMARY-MATCH. H0 is unaffected because it is already REFUTED.",
+        "confidence": "medium",
+        "requested_action": "Keep verdicts.csv sealed. Either mark the G-05/G-67 trace as PRIMARY-MATCH only under the two-statistic reading in the headline counts, or qualify the '46/46 non-B4s' and 'exclusively in B4s' wording in §1, §8 and the claims. Pass the §6.4 candidate correction to the correction task with the same standing as the §5 proposals."
+      },
+      {
+        "id": "R2",
+        "severity": "minor",
+        "target": "verdicts.csv U-? for G-30 (TECHNICAL_REPORT.md:115, B2-19)",
+        "finding": "G-30 is a CONDITIONAL_CONSTRUCTION. It says the refined pool excludes a sign change, a turning point and an E/Q=1 crossing \"for the stated K thresholds\", but it states none of them. The register's claim cell gives the thresholds (K<1.727 global, K<183.8 local, K<67.80, K<34.36) and the P-err/P-pos parameter values. The mapping row (CLAIMS_REGISTER.md:832) notes that 1.727, 67.80 and 34.36 share the rounding issue the report mentions only for 183.8. The construction's conditions are thus missing from the report, which arguably fits the sealed REGISTER-DRIFT definition ('unfaithful paraphrase of register-mandated wording') or the OVERCLAIM one ('dropping a mandatory ... condition'). It was scored FAITHFUL.",
+        "evidence": "grep for '1.727|67.80|34.36|183.8' in TECHNICAL_REPORT.md matches only L115, which states 183.8 alone. Register row B2-19 is CLAIMS_REGISTER.md:424; the mapping finding is at :832.",
+        "confidence": "medium",
+        "requested_action": "Add a post-hoc observation in VERIFICATION §6 without changing the sealed verdicts. Offer a candidate correction that states the four K thresholds and notes that all of them are rounded table values (B2-R3-02)."
+      },
+      {
+        "id": "R3",
+        "severity": "minor",
+        "target": "verdicts.csv for G-26 (TECHNICAL_REPORT.md:111, B2-09); VERIFICATION §6.4",
+        "finding": "The rubric for dropped premises is not applied evenly. B4s units were rated OVERCLAIM for omitting register caveats. G-26 (B2-09, DERIVATION) lists only 'Schrödinger–Newton scaling and term-by-term differentiability'. It omits D5 premise 2 (an SN ground state exists with finite T, N, V), which is in the register claim cell. It was rated FAITHFUL. xverify-ab also rated B2-09 W (term-by-term differentiation belongs to the slope inference). §6.4 mentions xverify-ab's W on B1-05 and B2-17 but not B2-09.",
+        "evidence": "CLAIMS_REGISTER.md:414 lists the premises explicitly. research/track-b/B2_MFLS_BRANCH_CRITERIA.md:96-103 gives premises 1–3. xverify-ab/VERIFICATION.md 'Ancillary cross-references': 'B2-09 W (D, D5, B2:96–103), place termwise differentiation on the slope inference'.",
+        "confidence": "low",
+        "requested_action": "Record G-26 in the post-hoc section as a candidate premise-completion correction, proposal only. Also mention the B2-09 W from xverify-ab alongside B1-05 and B2-17, noting that the register does not cite xverify-ab."
+      },
+      {
+        "id": "R4",
+        "severity": "suggestion",
+        "target": "VERIFICATION.md §1 ('222 verified repository locator paths'); coverage.py lines 165-175",
+        "finding": "coverage.py checks only that each locator file exists. It does not check line ranges or CSV row and column content. Calling these 222 'verified' locator paths overstates the mechanical check.",
+        "evidence": "coverage.py:169-173 does rel_path = tok.split(':')[0]; assert full.exists().",
+        "confidence": "high",
+        "requested_action": "Reword this as '222 locator paths whose files exist'. Line-level agreement rests on the scorer's manual trace."
+      },
+      {
+        "id": "R5",
+        "severity": "suggestion",
+        "target": "AUTHOR_RESULT claims 3 and 4 (kind NUMERICAL_OBSERVATION)",
+        "finding": "Claims 3 and 4 are audit judgments: verdict assignments against register notes. They are not numerical outputs of a command. A DERIVATION label with the sealed rubric and register notes as premises would fit the classification standard better.",
+        "evidence": "Claim 3 asserts that 'Four in-scope B4s units omit the governing D1 r3 audit caveats', a textual comparison.",
+        "confidence": "medium",
+        "requested_action": "Reclassify these as DERIVATION, with the PREREG §6 rubric and CLAIMS_REGISTER.md:933-935 and :964 as premises."
+      }
+    ],
+    "reproduced": [
+      {
+        "cmd": "shasum -a 256 PREREG.md TECHNICAL_REPORT.md CLAIMS_REGISTER.md; cat *.sha256.txt",
+        "matched": true,
+        "notes": "PREREG b135334d…, report 81a2d0cf…, register 6fc704c7…, controls_key d9948099… and verdicts bb065133… all match their seals and pins."
+      },
+      {
+        "cmd": "python3 -I sim/lab/d2_s3b1b2b4s_xverify_t1218-812684/coverage.py > $LAB_SCRATCH/rev/cov.log; cmp with committed coverage.log",
+        "matched": true,
+        "notes": "Exit 0, byte-identical, COVERAGE_CHECK=PASS, H0_DECISION=REFUTED."
+      },
+      {
+        "cmd": "shasum -a 256 -c data/lab/d2_s3b1b2b4s_xverify_t1218-812684/SHA256SUMS.txt (from repo root)",
+        "matched": true,
+        "notes": "12/12 OK; CR count is 0 in all 13 deliverables. Running it from inside the data directory fails because the paths are root-relative; that is expected."
+      },
+      {
+        "cmd": "LAB_SCRATCH=<scratch mirror>/scr python3 -I <scratch mirror>/sim/lab/x/make_controls.py",
+        "matched": true,
+        "notes": "73 units (3.4:12, 3.5:19, 3.6:21, 3.9:5, 3.12:8, 7.8:8), 72 strong, 3 non-matching lines. statements.csv and controls_key.csv are byte-identical to the committed files (64feff5c…, d9948099…), and scoring_items has SHA 9215e125… as reported."
+      },
+      {
+        "cmd": "python3 -I $LAB_SCRATCH/rev/tamper.py (seal/H0 discriminating controls on a scratch repo copy)",
+        "matched": true,
+        "notes": "(a) Flipping U-012 without resealing gives an AssertionError and rc=1. (b) CRLF transport passes as an LF-normalised match. (c) All 5 defects set to FAITHFUL and resealed gives H0=CONFIRMED. (d) Adding a PRIMARY-MISMATCH on G-05 gives H0=REFUTED. Originals restored and verified."
+      },
+      {
+        "cmd": "python3 -I $LAB_SCRATCH/rev/b2check.py",
+        "matched": true,
+        "notes": "880 valid rows = 145+600+31+18+86. ω in [0.0025364, 0.99997]; max E/Q 0.9999891; E/Q<1 and E/Q>ω on all rows; all slopes negative. Smallest margin 0.017433 at 0.95; least negative slope −68.80 at 0.8705; end slopes −3076.95 and −82.58. C/√Q 0.689382, 2.51% below 1/√2 and 31.06% below 1, strictly monotone over 31 rows. c=1.822; 772 distinct ω; 4.005e-4 and K_max 0.210 in b2_summary.txt."
+      },
+      {
+        "cmd": "python3 -I $LAB_SCRATCH/rev/b4scheck.py plus verdicts.csv counters",
+        "matched": true,
+        "notes": "12 INCONCLUSIVE and 12 NO RESOLVED (tolerance reading). max Re λ 1.320615e-7 at (0.30, l=0, 0.1, 60), with supplementary max 3.621616e-7; margins 7572 and 2761. minK1 range [4.861231e-5, 3.411522e-4], minK2 range [9.202458e-3, 2.072520e-2], K0 below −1e-8 equals 1 at all 16 settings, range [−0.1749314, −0.0468632]. C1 1.834e-12, C3 6.330e-15, 2.343e-8, and the dQ/dω values −1170.19, −281.48, −95.350, −69.979 all confirmed."
+      },
+      {
+        "cmd": "Manual recompute from data/lab/b1/original.txt and summary.csv",
+        "matched": true,
+        "notes": "0.00273%, 0.00517%, 0.14190%, 2.1623%; box shifts 3.39e-3 and 1.87e-2; dt shift 1.06e-3; spacing shifts 1.29e-5 and 4.76e-6; zero control 1.84e-8; 62/62 TEST1 rows within tolerance; row 68 is the only out-of-tolerance row. Literal 'only at the endpoint' is contradicted at t=0 and t=20 (see R1)."
+      },
+      {
+        "cmd": "curl arXiv e-print 1010.0030 and 1805.11929 into $LAB_SCRATCH/rev/lit; WebFetch of both abs pages",
+        "matched": true,
+        "notes": "Titles, authors and journal references as cited. LR TeX: E(R)=πQ/R+2πφ1²R, R=√Q/(√2φ1), E=2√2πφ1√Q, C=√(Q/2), ω=π/R. LPS: L=(∂ξ)²+|∂φ|²−…, with the in-text 'C=√(Q/2)'. I re-derived Q_LPS=2Q_B2 under X=σ, Y=√2f."
+      },
+      {
+        "cmd": "make verify; make replay-check (in an rsync copy under $LAB_SCRATCH/rev/repo)",
+        "matched": true,
+        "notes": "SUMMARY: 30 passed, 0 failed. REPLAY REGRESSION CHECKS: 82 passed, 0 failed; BOUNDARY SELF-TEST SUMMARY: 11/11; the expected --self-test-fail PASS. stage0-verify was not run because it is not required by the task."
+      }
+    ],
+    "claim_dispositions": [
+      {
+        "statement": "Under the sealed PREREG §7 rule H0 is REFUTED on 5/73 genuine defects (3 OVERCLAIM, 2 REGISTER-DRIFT); 68/73 FAITHFUL; 72/72 strong units PRIMARY-MATCH; 10/10 controls detected.",
+        "disposition": "supported_with_caveats",
+        "notes": "The counts and the mechanical decision reproduce exactly, and the rule discriminates under my controls. The 72/72 PRIMARY-MATCH count depends on a charitable reading of G-05/G-67 (R1). Some FAITHFUL verdicts look generous (R2, R3). None of this changes the decision."
+      },
+      {
+        "statement": "All 46 non-B4s units scored FAITHFUL and PRIMARY-MATCH; all 5 genuine defects are exclusively in B4s units.",
+        "disposition": "supported_with_caveats",
+        "notes": "This is true as a statement about the sealed verdicts. On substance, G-05/G-67 (literal B1-05 wording), G-30 (missing K thresholds) and arguably G-26 (dropped D5 premise 2) are non-B4s units that warrant corrections. The claim discloses only the B1-05 caveat."
+      },
+      {
+        "statement": "G-35, G-36, G-38, G-62 omit governing r3 audit caveats (CLAIMS_REGISTER.md:933-935) while archived numerals/counts match primary data.",
+        "disposition": "supported",
+        "notes": "Checked against the register r3 notes, B4S_CONSISTENCY_AUDIT.md:141-143, 178, 192-193, 200 and 270-280, and against spectrum_summary.csv and spectrum_supplementary_h005.csv. The proposed corrections are accurate to their sources."
+      },
+      {
+        "statement": "G-41 (B4S-08) is REGISTER-DRIFT for not reflecting the r4 note that Step 4 replaces the formal projection by an exact form value in X under (A1)–(A3).",
+        "disposition": "supported",
+        "notes": "CLAIMS_REGISTER.md:964 and B4S-24 note at :948-ish; the unqualified 'only a formal projection ... no continuum Jordan-chain length ... follows' is superseded conditionally."
+      },
+      {
+        "statement": "Levin & Rubakov (arXiv:1010.0030, MPLA 26:409) and Loiko, Perapechka & Shnir (arXiv:1805.11929, PRD 98:045018) contain the cited formulas; LPS literal C=√(Q/2) implies C/√Q_B2→1 vs 1/√2 converted.",
+        "disposition": "supported",
+        "notes": "I retrieved both papers independently in this session (abs pages and TeX sources) and checked the formulas and the normalisation mapping."
+      },
+      {
+        "statement": "10/10 seeded control mutants detected with 10/10 exact class match; M09/M10 caveat on truncated [reg:] tags.",
+        "disposition": "supported_with_caveats",
+        "notes": "Reproduced from the key and verdicts. Blindness is self-attested, the mutants are near-duplicates of their originals, and two mutants are syntactically salient. All of this is disclosed."
+      },
+      {
+        "statement": "make verify and make replay-check pass; coverage replay byte-identical; SHA256SUMS 12/12 OK; no files outside scope_paths changed.",
+        "disposition": "supported",
+        "notes": "All reproduced in scratch. The patch touches only the 13 in-scope files."
+      },
+      {
+        "statement": "PREREG sealed before any in-scope report or register line was read (timestamps 09:40:48Z–09:42:04Z).",
+        "disposition": "not_checked",
+        "notes": "This is self-attested and cannot be verified from the workspace. The PREREG content uses only heading and marker information, the task text and the template, which is consistent with the claimed read order."
+      }
+    ],
+    "independence_note": "Everything listed here I ran myself in the review session, with all temporary files under $LAB_SCRATCH/rev. I checked all seals and pinned hashes. I re-ran the extractor in a scratch mirror and confirmed byte-identical statements.csv and controls_key.csv. I re-ran coverage.py with -I and checked SHA256SUMS. I ran four discriminating tamper controls on a scratch copy of the repo. I read every in-scope report line (§§3.4, 3.5, 3.6, 3.9, 3.12, 7.8) against its register row and its dated r2/r3/r4/r6/r12 notes. I independently recomputed every B1, B2 and B4s number from the committed data with my own scripts (b2check.py, b4scheck.py and manual B1 arithmetic). I checked the retracted-entry inventory and the consistency audit's flagged locations against the report. I retrieved both arXiv papers independently and re-derived the LPS-to-B2 normalisation. I ran make verify and make replay-check on a scratch copy. I did not re-score all 73 units blind, and I did not verify the self-attested pre-seal read order or the timestamps. I had no access to the r0 review (REVIEW.json) the author's r1 responds to. Its findings F1–F6 are known to me only through the author's description."
+  },
+  "note": "Recorded verbatim by the lab runner from its local invocation log, under owner decision OD-003 (option A). This record is provenance only. It does not change the status of any claim; claims-register updates require a reviewed lab PR."
+}

@@ -2,7 +2,7 @@
 
 Maintained by the research lab. Decisions are resolved only by the owner through the lab's authorization mechanism (`labctl decide`, or a policy change approved with `labctl approve-policy`). A pending decision blocks only the work listed under it.
 
-## Open (7)
+## Open (8)
 
 ### OD-005: For publication wording, may the B4k INDEX-ZERO-PROVEN verdicts that depend on the prospectively fixed minK tolerance (half a printed unit plus 1e-8) be reported as proven, provided the step-1 rule (1e-8) result is shown beside them?
 
@@ -73,6 +73,16 @@ Maintained by the research lab. Decisions are resolved only by the owner through
 - **Can continue meanwhile:** B4k step-3c cross-provider verification (planned now); Technical-report Sections 1, 2, 5 and 9; D1 register mapping; All Track B finishing verifications
 - **Needs a policy change:** no
 - Opened 2026-12-15
+
+### OD-012: The merged cross-provider audit of technical-report §§3.13–3.23 and §7.4 (task t1218-b9a6ae) records that its scoring rules were sealed only after the auditor had seen some register text (its finding F1; timing self-attested). For the 12-28 review package, may that audit count as the cross-provider read of the B4k part of Section 3, labelled 'non-blind audit (F1)'? Or must a fresh, blind, cross-provider re-audit with a valid advance seal be commissioned?
+
+- **Significance:** It decides how the B4k part of a headline section (Section 3) is labelled in the review package, and whether scarce Codex or Antigravity quota must go to a second audit of the same text before or after the 12-21 cutoff. It does not change any register status or any scientific verdict.
+- **Options:** A: Accept the audit as the cross-provider read, labelled 'non-blind (F1, timing self-attested)', given that every applied correction is re-checked against primary sources by the D2 r18 task; B: Commission a fresh blind cross-provider re-audit of §§3.13–3.23 and §7.4, after D2 r18 merges; C: Accept it for the 12-28 package with the label of option A, and schedule a blind re-audit after 12-31
+- **Recommended:** A (The audit's findings concern faithfulness to named primary sources, and each one can be checked independently of how blind the auditor was. D2 r18 re-judges every finding from the primary evidence before applying it. Blindness matters mainly for any claim about the audit's detection rate, and no such claim is made. Option B would spend cross-provider quota that is better used on the Sections 4 and 7 reads, which have no cross-provider audit yet. The non-blindness stays disclosed under option A.)
+- **Blocks:** Review-status labelling of the B4k part of Section 3 in the 12-28 review package; Whether a second cross-provider audit of §§3.13–3.23 and §7.4 is planned
+- **Can continue meanwhile:** D2 r18 / D1 r12 correction task (planned now); Cross-provider reads of Sections 4 and 7; Technical-report sections 1, 2, 5 and 9; Literature-only closures
+- **Needs a policy change:** no
+- Opened 2026-12-18
 
 ## Resolved (4)
 

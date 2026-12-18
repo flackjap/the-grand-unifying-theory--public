@@ -1,0 +1,155 @@
+{
+  "schema": "gutlab-review-record/1",
+  "task_id": "t1218-b9a6ae",
+  "task_title": "Independent cross-provider faithfulness and primary-source audit of technical-report Section 3, B4k part (read-only, pre-registered, size-bounded; no new physics, no edits to the drafts)",
+  "track": "D",
+  "task_author_provider": "codex",
+  "reviewer_provider": "claude",
+  "reviewer_model": "claude-opus-5-5",
+  "reviewer_session": "1767d21d-28b9-4c1c-8286-b9f9a1266d7d",
+  "invocation_id": 405,
+  "reviewed_at": "2026-12-18T08:32:32+01:00",
+  "independence": "cross-provider",
+  "revision": 2,
+  "reviewed_patch_sha256": "85b9efa8d4e47c17a60d7a7acdf34d5ef4fd16d0cc8829185537f5cfa7ef1f01",
+  "integrated_revision": true,
+  "commit_sha": "38a3daf145903d8dceb1635bd376f234dcab9e6f",
+  "pr": "https://github.com/flackjap/the-grand-unifying-theory/pull/109",
+  "verdict": "accept",
+  "review": {
+    "verdict": "accept",
+    "summary": "This is the revised partial audit of TECHNICAL_REPORT §§3.13–3.23 (B4k block) and §7.4. I re-ran every command and every figure reproduced. Both pinned input hashes match the planning values, and the PREREG seal checks out. Re-extraction gives a byte-identical statements.csv. Coverage exits 0 with the same tallies: 60 FAITHFUL / 9 NOT-ASSESSABLE / 4 UNSUPPORTED / 3 EXCEEDS-SCOPE / 1 OVERSTATES / 1 KIND-MISMATCH / 1 IGNORES-NOTE, then 48/5/1 primary traces, 90 tags with 0 mismatches, and 13 controls. The manifest verifies. The existing section checker gives RESULT FAIL (17 failing checks; rules: N,S), which predates this work because the report hash is unchanged. `make verify` gives SUMMARY: 30 passed, 0 failed. I retrieved BJK arXiv:1207.3764v1 and Lin–Zeng arXiv:1703.04016v4, both PDF and TeX, and the PDF digests match the author's. They confirm the author's main literature finding. With \\numberwithin{equation}{section}, BJK (3.7) is the reduced problem, (3.8) defines the pencil Krein index, (3.9) is the count and (3.10)–(3.11) rewrite it. So the report's phrase \"BJK (3.8) counts the reduced problem (3.7)\" at L224 points to the wrong equation. In Lin–Zeng v4, Theorem 2.3 is the §2.4 counting theorem, (2.10)–(2.12) define the indices, (2.13) is the counting formula, Theorem 2.2 is the trichotomy theorem, Remark 2.10 is the counting-subtlety remark and Proposition 2.1 is the finite-dimensional E_{iμ} proposition. I reconstructed the 12-bit dyadic bracket endpoints, and the step-3c ones match the stored hex values exactly. L249's printed upper endpoints 5.630 and 3.738 lie strictly inside the certified dyadic endpoints 5.630136… and 3.738387…, so the L249 PRIMARY-MISMATCH is real. L250 and L251 round outward. L252's inward lower bound is closed by the verifier's inner sign, so the stricter R3 rule was applied consistently. The register lines behind L277, L697, L700 and L701 (B4K-36/40 continuum derivations, the B4K-15 premise clause, B4S-14 r3 note 929, and B4S-09 'Under premises P1–P2') say what the author claims. H0 is therefore refuted on verifiable facts that do not depend on blind scoring. The prospective-timing success criterion was not met (register excerpts were seen before the seal). The author discloses this fully and the status is 'partial'. No dated-deviation rule was broken and nothing can repair it in a revision, so I record it as an owner-level limitation rather than a blocker. The patch touches only the three scope directories. It contains 10 text files, 109,399 bytes and no binaries. No frozen file, threshold, checker or draft was modified.",
+    "findings": [
+      {
+        "id": "F1",
+        "severity": "minor",
+        "target": "PREREG.md / VERIFICATION.md lines 5,9,19",
+        "finding": "The success criterion requiring the PREREG seal before the register is opened is not met. Register excerpts, including part of B4K-22, were displayed before the valid seal was written. The audit is therefore non-prospective. The 60-FAITHFUL tally is not a blind estimate of the defect rate and cannot show that the section has no other defects. The author discloses this explicitly with dates, marks the task 'partial', and leaves the disposition to the owner. The failure criterion 'verdict entered before the hash is recorded' is not triggered on the self-attested record. The H0 refutation rests on facts I verified independently, so it is unaffected.",
+        "evidence": "PREREG.md line 2 records the empty-file digest e3b0c442… and the B4K-01 grep exposure. AUTHOR_RESULT negative_results[0]. TASK success_criteria[0].",
+        "confidence": "high",
+        "requested_action": "Owner: either waive the timing requirement for this partial audit or commission a fresh blind session. Any downstream use must not cite the 60/79 FAITHFUL count as a prospective or blind defect-rate estimate."
+      },
+      {
+        "id": "F2",
+        "severity": "minor",
+        "target": "VERIFICATION.md 'Second revision' (R2–R4)",
+        "finding": "Three scoring rules were tightened after the review was read: the locality requirement at L699, containment of certified intervals at L249, and the 'equation cited as count must give the count' rule at L224. These rules changed verdicts. They are disclosed as dated post-review deviations, as the failure criteria allow, and I confirmed each changed verdict on the primary evidence. Still, these are reviewer-prompted reclassifications, not prospective rules.",
+        "evidence": "VERIFICATION.md lines 15–17. verdicts.csv L699 is now EXCEEDS-SCOPE. primary_trace L224 and L249 are now PRIMARY-MISMATCH.",
+        "confidence": "high",
+        "requested_action": "No change needed. Keep the deviation note attached to any citation of these verdicts."
+      },
+      {
+        "id": "F3",
+        "severity": "minor",
+        "target": "VERIFICATION.md counts table, lines 27–40",
+        "finding": "One table puts the register-faithfulness verdicts (sum 79) and the primary-trace verdicts (sum 54) in a single 'Verdict' column. Every row is labelled NUMERICAL_OBSERVATION. A reader could add the rows into a single total.",
+        "evidence": "The table rows run FAITHFUL…TAG-MISMATCH (sum 79) and then PRIMARY-MATCH/MISMATCH/UNRESOLVED (sum 54).",
+        "confidence": "high",
+        "requested_action": "Split it into two tables, or add a column naming the tally (verdicts.csv vs primary_trace.csv)."
+      },
+      {
+        "id": "F4",
+        "severity": "suggestion",
+        "target": "primary_trace.csv L223 (PRIMARY-MATCH)",
+        "finding": "L223 cites Lin–Zeng without a version (arXiv:1703.04016). Only v4 was checked. The trace is PRIMARY-MATCH while VERIFICATION F4 proposes pinning to v4 and says it assumes no cross-version equivalence. In TeX v4, Theorem 2.3 and (2.13) are the counting theorem and formula. Whether the numbering is the same in other versions was not checked by the author or by me.",
+        "evidence": "In the v4 TeX source, theorem-counting is the third theorem of §2 and counting-formula is the 13th numbered equation of §2. No other version was retrieved.",
+        "confidence": "medium",
+        "requested_action": "Add a 'v4 only' caveat to the L223 trace comparison cell, or mark the unversioned locator as matching v4 only."
+      },
+      {
+        "id": "F5",
+        "severity": "suggestion",
+        "target": "verdicts.csv L277 (OVERSTATES-CLAIM)",
+        "finding": "The defect at L277 is real: 'Nothing about the continuum is proven' is contradicted by B4K-23/24/36/40, and A4 is folded into the general identity. But the wording is a too-broad negative universal, so it could equally be classed as UNDERSTATES. The class label does not change the H0 outcome or the proposed correction.",
+        "evidence": "Register 626 (B4K-36) and 630 (B4K-40) are DERIVATIONs about continuum Dirichlet-ball forms. Register 615 has (A4) only for the zero-count corollary.",
+        "confidence": "medium",
+        "requested_action": "Optionally add a sentence to the rationale explaining why the precedence order selects OVERSTATES-CLAIM over UNDERSTATES."
+      },
+      {
+        "id": "F6",
+        "severity": "minor",
+        "target": "controls.csv",
+        "finding": "The 13 controls are trivially detectable (for example '241/240', 'Theorem 999', 'APPROVED') and were scored with the mutation key in view. They show the accounting instrument works, not semantic detection power. The author discloses this. I confirmed that coverage fails on a tag-status mutant (inconsistent TAG-MISMATCH), on stale extraction, on a quantity mutant, and on a dropped label. The quantity mutant fails only because the substitution text disappears, not because its meaning was judged.",
+        "evidence": "Scratch reproduction in data/lab/scratch/rv/ws: every mutant gave exit=1, and the restored copy gave exit=0.",
+        "confidence": "high",
+        "requested_action": "No change needed for this partial audit. A future blind audit should use subtle, key-withheld controls, as the author recommends (R5)."
+      }
+    ],
+    "reproduced": [
+      {
+        "cmd": "shasum -a 256 publication/2026-12/TECHNICAL_REPORT.md publication/2026-12/CLAIMS_REGISTER.md",
+        "matched": true,
+        "notes": "f12637c1… and 9a702dbf…, both equal to the planning hashes in TASK.json."
+      },
+      {
+        "cmd": "shasum -a 256 -c research/track-d/D2-s3b4k-xverify-t1218-b9a6ae/PREREG.sha256.txt",
+        "matched": true,
+        "notes": "OK. Timing remains self-attested."
+      },
+      {
+        "cmd": "python3 -I sim/lab/d2_s3b4k_xverify_t1218-b9a6ae/extract_statements.py",
+        "matched": true,
+        "notes": "Exit 0. statements.csv is byte-identical to the committed copy. 79 units: 69 in the B4K block and 10 in §7.4, matching my manual count of classified lines 222–330 and 693–702."
+      },
+      {
+        "cmd": "python3 -I sim/lab/d2_s3b4k_xverify_t1218-b9a6ae/check_coverage.py",
+        "matched": true,
+        "notes": "coverage OK. Verdict and trace counters, 90 tags, 0 mismatches and 13 controls all identical to the author's. The data cross-checks print 15 dual rows (4 yes/yes, 11 no/yes), audit max 4.27e-08, synthetic 240 MATCH, and Q4 residual max 4.353e-13."
+      },
+      {
+        "cmd": "shasum -a 256 -c data/lab/d2_s3b4k_xverify_t1218-b9a6ae/SHA256SUMS.txt",
+        "matched": true,
+        "notes": "All 11 entries OK."
+      },
+      {
+        "cmd": "python3 -I sim/lab/d2_report/check_section3_b4k.py",
+        "matched": true,
+        "notes": "Exit 1, RESULT FAIL (17 failing checks; rules: N,S). This is the same as the author's result and predates this work (report hash unchanged)."
+      },
+      {
+        "cmd": "v=$(mktemp -d $LAB_SCRATCH/rv/verify.XXXXXX); cp Makefile + sim/verify_regressions.cpp; make -C $v verify",
+        "matched": true,
+        "notes": "SUMMARY: 30 passed, 0 failed. No build product was left in the repo tree."
+      },
+      {
+        "cmd": "curl arxiv.org/pdf/1207.3764v1, /pdf/1703.04016v4, /e-print/1207.3764v1, /e-print/1703.04016v4 into $LAB_SCRATCH/rv; shasum",
+        "matched": true,
+        "notes": "The PDF digests b3d3c521… and 33c7d4a5… equal the author's. I read the TeX equation and theorem counters directly to confirm BJK (3.7)–(3.11) and Theorem 3.1, and LZ §2.1–2.4, Theorems 2.2/2.3, (2.10)–(2.13), Remark 2.10 and Proposition 2.1."
+      },
+      {
+        "cmd": "python3 -I -c '<reconstruct 12-bit dyadic endpoints from bracket.csv>'",
+        "matched": true,
+        "notes": "Discriminating control for R3. The method reproduces the step-3c hex exactly. Step-3 settings 2 and 3 round inward at the upper end at L249's 3-digit precision. Step 3b (L250) and 3c-A (L251) round outward. 3c-B (L252) is inward at the lower end, which xp-verify-step3c/REPORT.md:55 closes. This is consistent with the author."
+      },
+      {
+        "cmd": "mutation controls on a scratch copy (tag status, quantity, dropped label, stale extraction) then check_coverage.py",
+        "matched": true,
+        "notes": "All four mutants were rejected (exit 1) and the restored copy passed. The instrument checks accounting and tag consistency as claimed, not meaning."
+      }
+    ],
+    "claim_dispositions": [
+      {
+        "statement": "All 79 extracted statements have verdicts. The audit records 60 FAITHFUL, 10 substantive discrepancies and 9 NOT-ASSESSABLE judgments. All 90 quoted tags match.",
+        "disposition": "supported_with_caveats",
+        "notes": "I reproduced the accounting exactly, and the tag equality is checked by machine. The FAITHFUL judgments are manual, non-blind and non-prospective (F1), so they do not show that no other defects exist."
+      },
+      {
+        "statement": "The strongest tier contains 48 PRIMARY-MATCH, five PRIMARY-MISMATCH and one PRIMARY-UNRESOLVED judgments.",
+        "disposition": "supported_with_caveats",
+        "notes": "Counts reproduced. I checked the five mismatches (L224, L249, L277, L697, L701) on primary evidence and they hold. The L223 match relies on v4 only (F4)."
+      },
+      {
+        "statement": "L224 misidentifies the role of BJK equation (3.8), and L249 rounds two certified upper endpoints inward.",
+        "disposition": "supported",
+        "notes": "I verified both independently. BJK v1 TeX gives (3.8) as the Krein-index definition and (3.9) as the count. bracket.csv rows 2–3 give upper ends 5.630136e-8 and 3.738387e-8, both above the printed 5.630 and 3.738, and the reconstructed dyadics agree. The proposed corrections ([5.518,5.631], [3.664,3.739]; '(3.9) counts (3.7)') are correct."
+      },
+      {
+        "statement": "The identified discrepancies refute H0 for the inspected text.",
+        "disposition": "supported",
+        "notes": "Under the sealed rule, one concrete defect refutes H0. Several defects are verifiable facts independent of blind scoring. The scope is correctly limited to textual faithfulness, with no physics or foundational inference and no status-change proposal."
+      }
+    ],
+    "independence_note": "I wrote none of the work under review and did not read any prior review record. I re-ran the hash checks, extraction, coverage, the manifest, the read-only section checker and `make verify` (in a scratch copy) myself, all from the snapshot root, with outputs in data/lab/scratch/rv. I retrieved BJK arXiv:1207.3764v1 and Lin–Zeng arXiv:1703.04016v4 in this session (PDF and TeX source). I re-derived the equation and theorem numbering from the LaTeX counters (\\numberwithin, \\newtheorem). I reconstructed the 12-bit dyadic bracket endpoints to test the inward-rounding claim and whether it was applied consistently across L249–L252. I checked step-2/3/3b minK and rule-(a) tallies and the step-5 eigenvalue spread, ladder ratio and residuals against the CSVs. I read the register lines behind L277, L697, L700 and L701. I ran my own mutation controls against the coverage instrument on a scratch copy of the inputs. I did not re-adjudicate the minK tolerance wording. I did not independently score all 79 statements blind, so my review does not establish that the FAITHFUL verdicts are complete."
+  },
+  "note": "Recorded verbatim by the lab runner from its local invocation log, under owner decision OD-003 (option A). This record is provenance only. It does not change the status of any claim; claims-register updates require a reviewed lab PR."
+}

@@ -1,0 +1,23 @@
+BASE unmutated copy: exit 0 (PASS)
+C1 revert B4K-08 upper end 5.631->5.630 (report): exit 1 -> REJECTED [diagnostics alone: reject] FAIL report: declared edits cannot be reversed: F02: applied fragment not found once at pinned line 
+C2 inward 3.739->3.738 in the r12 register note: exit 1 -> REJECTED [diagnostics alone: reject] FAIL register: declared edits cannot be reversed: r12 per-entry section missing, altered or not at t
+C3 drop Theorem T premise prefix in 7.4: exit 1 -> REJECTED [diagnostics alone: reject] FAIL report: declared edits cannot be reversed: F18: applied fragment not found once at pinned line 
+C4 promote B4K-15 status UNREVIEWED->REVIEWED-SAME-PROVIDER: exit 1 -> REJECTED [diagnostics alone: reject] FAIL register: reversed text differs from the pinned lines (first differing pinned lines [593], 1373
+C5 delete r12/B4K-22 note row: exit 1 -> REJECTED [diagnostics alone: reject] FAIL register: declared edits cannot be reversed: r12 per-entry section missing, altered or not at t
+C6 revert BJK locator (3.9)->(3.8): exit 1 -> REJECTED [diagnostics alone: reject] FAIL report: declared edits cannot be reversed: F01: applied fragment not found once at pinned line 
+C7 reintroduce L694 attribution: exit 1 -> REJECTED [diagnostics alone: reject] FAIL report: declared edits cannot be reversed: F15: applied fragment not found once at pinned line 
+C8 drop P1 in 7.4: exit 1 -> REJECTED [diagnostics alone: reject] FAIL report: declared edits cannot be reversed: F21: applied fragment not found once at pinned line 
+C9 edit a line outside the allowed sections (section 7.5 heading): exit 1 -> REJECTED [diagnostics alone: accept] FAIL report: reversed text differs from the pinned lines (first differing pinned lines [704], 1123 v
+C10 remove the header record line: exit 1 -> REJECTED [diagnostics alone: reject] FAIL report: declared edits cannot be reversed: header record line missing or moved
+C11 edit a pinned register line (B4K-08 claim cell 5.630->5.631): exit 1 -> REJECTED [diagnostics alone: accept] FAIL register: reversed text differs from the pinned lines (first differing pinned lines [586], 1373
+C12 (review A2) duplicate promoted B4K-15 claim row inserted after the real row: exit 1 -> REJECTED [diagnostics alone: reject] FAIL register: reversed text differs from the pinned lines (first differing pinned lines [594, 595, 
+C13 (review A3) r12/B4K-22 replacement locator reverted (3.9)->(3.8): exit 1 -> REJECTED [diagnostics alone: reject] FAIL register: declared edits cannot be reversed: r12 per-entry section missing, altered or not at t
+C14 (review A1) inward lower end 5.627->5.628 in the report: exit 1 -> REJECTED [diagnostics alone: reject] FAIL report: reversed text differs from the pinned lines (first differing pinned lines [249], 1123 v
+C15 r12 pointer removed from the B4K-08 Reviews / PRs cell: exit 1 -> REJECTED [diagnostics alone: reject] FAIL register: declared edits cannot be reversed: B4K-08: row with tail 'nes, see r12/B4K-08 (no sta
+C16 r12 pointer altered in the B4K-22 Reviews / PRs cell: exit 1 -> REJECTED [diagnostics alone: reject] FAIL register: declared edits cannot be reversed: B4K-22: row with tail '.8), see r12/B4K-22 (no sta
+C17 unbound r7 B4K-22 note text edited (pinned line): exit 1 -> REJECTED [diagnostics alone: accept] FAIL register: reversed text differs from the pinned lines (first differing pinned lines [1289], 137
+C18 B4K-10 tag dropped from the 7.4 DERIVATION bullet: exit 1 -> REJECTED [diagnostics alone: reject] FAIL report: reversed text differs from the pinned lines (first differing pinned lines [696], 1123 v
+C19 Section 4 begin marker (pinned L333) edited: exit 1 -> REJECTED [diagnostics alone: accept] FAIL report: reversed text differs from the pinned lines (first differing pinned lines [333], 1123 v
+C20 withdrawn R23/R32 sentence reintroduced in the r12 note: exit 1 -> REJECTED [diagnostics alone: accept] FAIL register: declared edits cannot be reversed: r12 revision note missing, altered or moved
+C21 undeclared extra claim row B4K-99 inserted: exit 1 -> REJECTED [diagnostics alone: reject] FAIL register: reversed text differs from the pinned lines (first differing pinned lines [594, 595, 
+CONTROLS ALL REJECTED (21 controls)

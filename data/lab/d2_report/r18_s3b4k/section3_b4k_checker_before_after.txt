@@ -1,0 +1,14 @@
+check_section3_b4k.py (unchanged checker and value map)
+before (pinned report f12637c1...): RESULT FAIL (17 failing checks; rules: N,S)
+after  (edited report):            RESULT FAIL (19 failing checks; rules: N,S)
+new N failures in the after log: untraced numbers 5.631 and 3.739 (corrected B4K-08 upper end points; the frozen value map holds the old inward values) and 3.9 (corrected BJK locator); net change +2 against the before summary
+check_register.py (unchanged): before RESULT: FAIL (5 problems); after RESULT: FAIL (5 problems); same 5 pre-existing review-mapping problems; R23 283/283 and R32 297/297 unchanged
+
+revision 1 (2026-12-18; files regenerated from the pinned inputs with the revised edit table: B4K-10 tag kept on the 7.4 DERIVATION bullet, r12 pointers in the Reviews / PRs cells of B4K-08 and B4K-22, corrected r12 revision note)
+check_section3_b4k.py, pinned report and register: RESULT FAIL (17 failing checks; rules: N,S)
+check_section3_b4k.py, edited report (pinned and edited register give the same summary): RESULT FAIL (19 failing checks; rules: N,S)
+check_register.py --brief, edited register: RESULT: FAIL (5 problems), the same 5 unmapped t1217-* review-record tasks; R23 283 of 283; R32 297 of 297 statuses and 297 of 297 Claim/Kind/Scope/Source cell hashes
+discriminating in-memory controls with check_register.py --brief --r11-reg-replace OLD NEW, on the r0 edited register (pointers not yet added):
+  B4K-08 Claim cell "[5.518,5.630], [3.664,3.738] and" -> "[5.518,5.631], [3.664,3.739] and": RESULT: FAIL (14 problems), +9: 2 unmapped numeric tokens (5.631, 3.739), 2 stale specs (5.630, 3.738), R14, R17, R19, R23, R32
+  r7 B4K-22 note "Second V1 finding: BJK (3.8) counts" -> "... (3.9) counts": RESULT: FAIL (5 problems), +0 (the r7 note is not bound by R23/R32)
+  B4K-08 Reviews / PRs cell, " · r12 note: ... (no status change)" appended (unique Source+Status+Reviews tail): RESULT: FAIL (5 problems), +0

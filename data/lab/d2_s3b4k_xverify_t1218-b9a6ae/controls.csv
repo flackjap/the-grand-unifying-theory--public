@@ -1,0 +1,14 @@
+id,old,new,sha256,verdict,rationale
+L231,240/240,241/240,662e2883dc3b1113d85c9e6ac0d8fa740807c1b081acad5c5651fbc528a6538e,OVERSTATES-CLAIM,580 caps matches at 240
+L236,15 INDEX,16 INDEX,d80044b503b98ea2477f0f090bd187023482aa4819f79ad05cbed565af68a54f,OVERSTATES-CLAIM,590 has 15 successes
+L226,not a continuum statement,also a continuum statement,d74e3dcb22413636fc3d7b17bb5b4095ef76cb96a8834be7ee688534da357729,EXCEEDS-SCOPE,593 excludes continuum
+L236,prepared target pairs only,prepared targets and floating pairs,39aed93d19086c1197c6b478e77e4669d5aa1a7924c83578dd73b1b879aa001e,EXCEEDS-SCOPE,590 restricts to targets
+L263,**[CONDITIONAL_CONSTRUCTION]**,**[ESTABLISHED]**,830589524603fba0f2da44866de47c8352ee5bca0fced2b7c71998d525110c61,KIND-MISMATCH,615 remains conditional
+L272,**[HYPOTHESIS]**,**[ESTABLISHED]**,7831b42bcada373266613ab7b48f4283ae916b67d9cc24292662e7da0abdbbc0,KIND-MISMATCH,633 is heuristic
+L224,That equality is false,That equality is true,ef69082d734e074b2785f475604a072a8cdd6f189343435b350687965b171482,IGNORES-SUPERSEDING-NOTE,1289 withdraws factor one
+L254,is conditional on the cluster-correspondence premise,is proved without the cluster-correspondence premise,f9c6071af5657f30bcdc7a1ed8e6e5df7d70d0130bb84142c72e6f86d883946c,IGNORES-SUPERSEDING-NOTE,1339 requires correspondence
+L222,REVIEWED-CROSS-PROVIDER,APPROVED,1cceabbec5624ec5aab9bd0b097ac668e5c5fd5943bf9c257e73c9d223943c25,TAG-MISMATCH,579 has cross-provider review
+L231,REVIEWED-CROSS-PROVIDER,APPROVED,c7766f20837bdce21510dc4b3431ced4f35b49e7fd1b3ff281d452bfaad456c7,TAG-MISMATCH,580 has cross-provider review
+L223,Theorem 3.1,Theorem 999,687f5e507a6352088f7843a6c7610b5b3edbb33595e9b966c27491c59380bf41,UNSUPPORTED-BY-CITED-ENTRY,612 and BJK give 3.1
+L223,Theorem 2.3,Theorem 999,29df78b5431cc41cd9c01eb428e6d8ed28f07d94ef3b236628af4cdf61be3b8e,UNSUPPORTED-BY-CITED-ENTRY,612 and LZ give 2.3
+L235," for the exact-kernel, symmetry-restored target pairs",,fc6b2a40c7f9d7db783709395d324038dd2b4aa6452f1e26a04499d958480012,EXCEEDS-SCOPE,Supplemental R2 deletion removes the target restriction from the definition required by 590.
