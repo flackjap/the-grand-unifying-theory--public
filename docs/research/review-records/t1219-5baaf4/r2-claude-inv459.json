@@ -1,0 +1,160 @@
+{
+  "schema": "gutlab-review-record/1",
+  "task_id": "t1219-5baaf4",
+  "task_title": "Independent cross-provider audit of technical-report Section 8 (numerical methods, controls and the margin-versus-stated-budget table): advance-sealed rubric, independent recomputation of every margin",
+  "track": "D",
+  "task_author_provider": "antigravity",
+  "reviewer_provider": "claude",
+  "reviewer_model": "claude-opus-5-5",
+  "reviewer_session": "5db14f52-1f4a-405d-bef8-3b6d7a45e8fc",
+  "invocation_id": 459,
+  "reviewed_at": "2026-12-19T11:50:55+01:00",
+  "independence": "cross-provider",
+  "revision": 2,
+  "reviewed_patch_sha256": "7caae289b82833f3d90b8d70b3dac36836787e05859b9eb5a531c797ca4fad30",
+  "integrated_revision": true,
+  "commit_sha": "e201f45bc284ae06e8bad72a131fbb1ed11d5473",
+  "pr": "https://github.com/flackjap/the-grand-unifying-theory/pull/117",
+  "verdict": "accept",
+  "review": {
+    "verdict": "accept",
+    "summary": "Revision 2 of the Section 8 cross-provider audit holds up under independent replay. No critical or major findings remain. Everything the patch writes is inside scope_paths: 16 text files, about 233 KB of diff, no binaries. All 10 pinned targets (the report, the register, the section8 artifacts and section8_margins.py) match their sealed hashes, so nothing frozen or under audit was changed. I re-ran recompute.py in a scratch mirror and its output is bit-identical to the committed recompute.csv. I re-ran csv_crosscheck.py, all three shasum seal manifests and the three make checks, and all of them pass. Running section8_margins.py --check myself gives exit 1 with the same CLAIMS_REGISTER.md:292 failure, so the High finding H1 is real. My own script confirms that every CLAIMS_REGISTER.md locator in table.csv (29/29 rows) and in posthoc.csv (8/20 rows) is stale, and that each value locator resolves to the correct claim ID at line+110. My own enumeration of Section 8 finds the same 88 tagged units as the author, each graded exactly once, with no text mismatches. The 75 [reg:] tags match the register's kind and status cells. I recomputed by hand the primary figures behind M1, M2, L1 and the §8.4 subsection from the CSVs and all of them are correct: the 0.003992 pp gap between exterior conditions, the 0.024795, 0.029722, 0.030854, 0.020694 and 0.003453 pp rungs, the stage-2d rungs of 0.013244, 0.020092, 0.008877 and 0.015918 pp, the same-cell X values 0.1320 and 0.1380, the 1.0737 pp L_rho for I15 and the 0.5789 pp binding-set L_rho for I16. A discriminating control worked: when I changed the B6D-16 register value of G_h16 in a scratch copy, recompute.py flagged value, margin and budget mismatches for I23 and I24. The problems that remain are minor. (1) The 'same-quantity-ladder' criterion that adds I23 is described as permitted by frozen rule 2, but rule 2 defines L at the same h, and G_r52 is neither at I23's h nor in the B6D-16 binding set. (2) The severity grading of display rounding is inconsistent between I05 and I09/I10, and calling it 'truncation' is inaccurate. (3) The self-attested 8/8 control result is labelled MODEL_ASSUMPTION. (4) csv_crosscheck checks labels but not numeric agreement. None of these overturns a finding of the audit. All conclusions are properly scoped to Section 8 and the M-FLS implementations, with no generalisation to the foundational hypothesis.",
+    "findings": [
+      {
+        "id": "RV2-F1",
+        "severity": "minor",
+        "target": "research/track-d/D2-s8-xverify-t1219-5baaf4/VERIFICATION.md §5 criterion 2 (line 145), Table 5.1 row I23, and the proposed L921 replacement in M2 (line 95)",
+        "finding": "VERIFICATION.md says the 'same-quantity-ladder' criterion is 'permitted by frozen rule 2's \"on a set that contains it\"', and uses it to add I23 to the items whose margin is at most a committed figure, citing L_rho |G_r52 − G_ref| = 0.029722 pp. Frozen rule 2 defines L as the difference between 'adjacent box scales at the same h and exterior condition'. I23 is the G_h16 cell (h=0.16), while G_r52 and G_ref are at h=0.25. G_r52 is also not among the B6D-16 binding grids (G_ref, G_h32, G_h16, G_r80), so it does not lie 'on a set that contains' I23. The rule does not license the I23 inclusion. The proposed L921 replacement goes further: it says this rung 'exceeds both I23's h-rung and its 0.0263 pp margin', which a reader would take as an unassigned budget comparison for I23. The descriptive part of M2 is still valid: on the stage-2c ladder at G_ref, the box rung 0.0297 pp exceeds the G_h16 h-rung 0.0248 pp, so the unscoped sentence in L921 does need qualification. For I16 the inclusion is better founded, because I16 is a binding-set maximum and G_r80 lies in that set.",
+        "evidence": "data/lab/d2_report/section8/PREREG.md rule 2 (kind L: 'adjacent box scales at the same h and exterior condition'); CLAIMS_REGISTER.md:656 (B6D-16 binding grids G_ref, G_h32, G_h16, G_r80); data/lab/b6d/stage2c/rescore.csv:62,68,74 (two,c,R0=24: G_h16 1.926301e-02, G_r52 1.931228e-02, G_ref 1.901506e-02); VERIFICATION.md:145, :163, :95.",
+        "confidence": "medium",
+        "requested_action": "Remove the claim that rule 2 permits the I23 inclusion. Label the I23 comparison as a descriptive comparison outside the rule (different h, not in the binding set). In the proposed L921 replacement, either drop the comparison with I23's 0.0263 pp margin or state explicitly that the 0.0297 pp rung is not a rule-2 figure for I23."
+      },
+      {
+        "id": "RV2-F2",
+        "severity": "minor",
+        "target": "VERIFICATION.md M3 (S8-23, L855), L3/L4 (S8-27/S8-28) and recompute.py notes ('6sigfig_truncation')",
+        "finding": "The same defect class gets different grades. The six-significant-figure display of I05 is graded SOURCE-MISMATCH/Medium, while the identical display issue on I09 and I10 is graded NEEDS-QUALIFICATION/Lower. 0.999989 is the correct six-significant-figure rounding of 0.9999891, not a value that disagrees with the source. The only real defect is that the printed m (1.09e-05) is internally inconsistent with the printed v (1.1e-05). Also, '%.6g' rounds rather than truncates: 1.320615e-7 displays as 1.32061e-07 because its binary double is 1.32061499999…e-7.",
+        "evidence": "python3 -I -c \"print('%.6g'%1.320615e-7,'%.6g'%0.9999891)\" gives 1.32061e-07 and 0.999989; Decimal(1.320615e-7) = 1.32061499999999994…E-7; CLAIMS_REGISTER.md:419 (B2-02 0.9999891).",
+        "confidence": "high",
+        "requested_action": "Either regrade S8-23 to NEEDS-QUALIFICATION, or explain why it alone outranks I09/I10. Replace 'truncation' with 'rounding to 6 significant figures'."
+      },
+      {
+        "id": "RV2-F3",
+        "severity": "minor",
+        "target": "VERIFICATION.md §2 (line 32) and §3 (line 52): the semi-blind control summary",
+        "finding": "The self-attested r0 result that 8 of 8 controls were detected is labelled [MODEL_ASSUMPTION]. It is an observational claim that cannot be verified from committed files, not an assumption of the model. The label misuses the claim categories, even though the downgrade itself is disclosed honestly.",
+        "evidence": "VERIFICATION.md:32 and :52 read '[MODEL_ASSUMPTION] ... 8 / 8 coarse control variants were reported detected'. controls.log refers to $LAB_SCRATCH/grades.csv (b9d28ced...), which is not in the workspace.",
+        "confidence": "high",
+        "requested_action": "Relabel it as NUMERICAL_OBSERVATION (self-attested; not verifiable from committed files), or present it as an OPEN_QUESTION about whether the controls are auditable."
+      },
+      {
+        "id": "RV2-F4",
+        "severity": "suggestion",
+        "target": "sim/lab/d2_s8_xverify_t1219-5baaf4/csv_crosscheck.py",
+        "finding": "The full-precision cross-check compares only labels against the register-rounded tokens, not numeric values. When I shifted rescore.csv G_h16 at R0=24 by +0.01 pp, the I23 line still printed [OK]. The mutation was caught only by an incidental ladder assertion. So the claim of extraction-spec independence covers the labels but not the values.",
+        "evidence": "Scratch mirror run with rescore.csv:62 changed to 1.936301e-02: 'I23 | v=1.936301 ... MARGIN-EXCEEDS-STATED-BUDGET (expected=...) [OK]'. The run then failed with AssertionError 'Expected L_rho(G_r52) > m_I23 > G(G_h16)'.",
+        "confidence": "high",
+        "requested_action": "Add assertions that each full-precision CSV value agrees with its register token within the register's printed rounding."
+      },
+      {
+        "id": "RV2-F5",
+        "severity": "suggestion",
+        "target": "VERIFICATION.md M1 (S8-79, L924)",
+        "finding": "The SOURCE-MISMATCH grade depends on reading L924 literally, so that 'every B6d bound verdict audited' includes I27/I28, which carry no X figure. Read as 'every item that has an X figure in the supplementary column', L924 is numerically true. The interpretation-independent part of the finding is that L924 omits the finite-box qualification in the B6D-17 r5 note (CLAIMS_REGISTER.md:1081). The author states the reading, so this is a calibration note rather than an error.",
+        "evidence": "TECHNICAL_REPORT.md:924; table.csv I27/I28 have B' = F only; CLAIMS_REGISTER.md:1081 (B6D-17 r5 note: 'finite-box result at the tested grids').",
+        "confidence": "medium",
+        "requested_action": "Optional: state that the SOURCE-MISMATCH grade depends on the reading, and present the omission of the r5 finite-box note as the interpretation-independent core of M1."
+      },
+      {
+        "id": "RV2-F6",
+        "severity": "suggestion",
+        "target": "Seal timing disclosures (PREREG.sha256.txt, results.sha256.txt)",
+        "finding": "The self-attested timeline is very compressed: the PREREG seal at 09:49:26Z, the seal of a 26 KB recompute.py output at 09:54:54Z, the comparison run at 09:55:01Z and the controls-key seal at 09:56:14Z. None of it can be verified independently. It is already disclosed as self-attested.",
+        "evidence": "results.sha256.txt header lines; PREREG.sha256.txt.",
+        "confidence": "low",
+        "requested_action": "No change needed beyond the existing disclosure. The owner should treat the seal ordering as attested by the author, not as proven."
+      }
+    ],
+    "reproduced": [
+      {
+        "cmd": "python3 -I sim/lab/d2_s8_xverify_t1219-5baaf4/recompute.py (run in a $LAB_SCRATCH/rev mirror so it would not overwrite the deliverable)",
+        "matched": true,
+        "notes": "Exit 0. 'overall MATCH=12, MISMATCH=37', numeric_and_label 46/49. Output is bit-identical to the committed recompute.csv (sha256 d471592f...)."
+      },
+      {
+        "cmd": "python3 -I sim/lab/d2_s8_xverify_t1219-5baaf4/csv_crosscheck.py (scratch mirror)",
+        "matched": true,
+        "notes": "Exit 0. 0/8 label changes. All the auxiliary and ladder figures listed in VERIFICATION.md were reproduced."
+      },
+      {
+        "cmd": "shasum -a 256 -c PREREG.sha256.txt controls_key.sha256.txt results.sha256.txt, plus shasum -c of the 10 pinned target hashes in PREREG.md §2",
+        "matched": true,
+        "notes": "All OK. Pinned report, register, section8 files and section8_margins.py are unchanged."
+      },
+      {
+        "cmd": "python3 -I sim/lab/d2_report/section8_margins.py --check",
+        "matched": true,
+        "notes": "Exit 1: 'OPERATIONAL FAILURE: no match publication/2026-12/CLAIMS_REGISTER.md:292'. Line 292 is now a summary-table row and B1-04 is at line 402."
+      },
+      {
+        "cmd": "python3 -I data/lab/scratch/revscripts/shift.py (the reviewer's own script)",
+        "matched": true,
+        "notes": "table.csv: 29/29 rows use register locators. posthoc.csv: 8 rows (PH-A and PH-A+D for I16–I19). Each value locator +110 lines resolves to the expected claim ID, with 0 mismatches."
+      },
+      {
+        "cmd": "python3 -I data/lab/scratch/revscripts/cov.py (the reviewer's own enumeration)",
+        "matched": true,
+        "notes": "88 tagged unit lines in 819–943, identical to statements.csv. No duplicate or missing verdicts. Tally 77/8/3. Unit text matches the report. 75 [reg:] tags with 0 kind/status mismatches against the register row cells."
+      },
+      {
+        "cmd": "Discriminating control: in a scratch copy of CLAIMS_REGISTER.md, change B6D-16 'G_h16 1.9263%' to 1.9363%, then run recompute.py",
+        "matched": true,
+        "notes": "recompute.py flagged I23 (value, margin, budget figure) and I24 (budget figure). numeric_and_label fell to 44/49. The script detects real mutations."
+      },
+      {
+        "cmd": "Discriminating control: in a scratch copy, change rescore.csv:62 G_h16 R0=24 to 1.936301e-02, then run csv_crosscheck.py",
+        "matched": false,
+        "notes": "The I23 label line still printed [OK] because the label check does not compare values. The script then exited 1 only on the ladder assertion. This is recorded as finding RV2-F4."
+      },
+      {
+        "cmd": "Hand recomputation from primary CSVs: rescore.csv:62–77, stage2d/ladder.csv, stage2d/extrapolation.csv, stage2b/verdict.csv:50,63, b6c/verdict.csv:50,59, stage2/verdict.csv:12,42,57,72",
+        "matched": true,
+        "notes": "All match: 0.024795, 0.029722, 0.030854, 0.020694 and 0.003453 pp; 0.013244, 0.020092, 0.008877 and 0.015918 pp; B6D-32 gap 0.003992 pp; same-cell X 0.1320 and 0.1380; I15 L_rho 1.0737 pp; I16 L_rho(G_r80) 0.5789 pp."
+      },
+      {
+        "cmd": "make verify && make replay-check && make stage0-verify && make clean",
+        "matched": true,
+        "notes": "make verify: SUMMARY: 30 passed, 0 failed. make replay-check: 82 passed, 0 failed; BOUNDARY SELF-TEST SUMMARY: 11/11 discriminating controls passed. make stage0-verify: VERIFIED OK, both optimization levels. All exit 0."
+      }
+    ],
+    "claim_dispositions": [
+      {
+        "statement": "All 29 primary rows of table.csv and 8 of 20 rows of posthoc.csv carry D1 r6 CLAIMS_REGISTER.md locators that are stale by +110 lines, so section8_margins.py --check exits 1 and TECHNICAL_REPORT.md line 845 is false on the current snapshot (H1).",
+        "disposition": "supported",
+        "notes": "Reproduced: the script exits 1 at :292. My own script confirms the 29/29 and 8/20 counts and that the +110 shift resolves to the correct claim IDs."
+      },
+      {
+        "statement": "Resolved by claim ID, all 29 primary and 20 post-hoc rows reproduce their margins, budgets and labels, with 0 rule-application errors and 0 kind/status mismatches across 75 [reg:] tags. Six-significant-figure display affects I05, I09 and I10.",
+        "disposition": "supported_with_caveats",
+        "notes": "recompute.py replays bit-identically, the register-mutation control was detected, and the 75 tags were checked independently. Caveat (RV2-F2): the display effect is rounding, not truncation, and grading I05 as SOURCE-MISMATCH/Medium is inconsistent with the Lower grades for I09/I10."
+      },
+      {
+        "statement": "TECHNICAL_REPORT.md line 924 is false under its literal reading because I27/I28 have no X figure and the B6D-32 gap (0.003992 pp) is smaller than their margins. It also omits the B6D-17 r5 finite-box qualification (M1).",
+        "disposition": "supported_with_caveats",
+        "notes": "The figures are verified from extrapolation.csv and stage2b/verdict.csv. Whether L924 is 'false' depends on the reading, which the author states. The r5 omission holds under any reading (RV2-F5)."
+      },
+      {
+        "statement": "13 items meet the own-cell/assigned criterion and 15 meet the same-quantity-ladder criterion (adding I16 and I23). No §8.4 verdict is called robust against a smaller margin. L921's sentence that L is smaller than the h-rungs needs scoping (M2).",
+        "disposition": "supported_with_caveats",
+        "notes": "The rung values are verified. The 'no robust wording' conclusion is confirmed by reading §8.4. Caveat (RV2-F1): including I23 goes beyond frozen rule 2's L definition (different h, G_r52 outside the binding set), even though the author says the rule permits it. The descriptive part of M2 is valid."
+      },
+      {
+        "statement": "All 88 classified units graded exactly once (77/8/3), 15 hashed deliverables verify, and the r0 8/8 control detection is downgraded to self-attested.",
+        "disposition": "supported_with_caveats",
+        "notes": "Coverage, tallies and hashes were independently confirmed. The 8/8 result cannot be verified, as the author discloses, and it carries a MODEL_ASSUMPTION label that does not fit (RV2-F3)."
+      }
+    ],
+    "independence_note": "I re-ran recompute.py and csv_crosscheck.py in a scratch mirror ($LAB_SCRATCH/rev, since removed) so the committed deliverables were not overwritten. I also ran section8_margins.py --check, all seal manifests and the three make targets myself. My own scripts were in data/lab/scratch/revscripts. shift.py checked the +110 register shift for every locator in table.csv and posthoc.csv by claim ID. cov.py enumerated the tagged units in Section 8, checked once-only grading and verbatim text, and compared all 75 [reg:] tags with the register's kind and status cells. I recomputed by hand from the primary CSVs every rung and gap that M1, M2, L1 and §5 depend on. I ran two discriminating controls: a register-value mutation (caught by recompute.py) and a primary-CSV mutation (caught only by an assertion in csv_crosscheck.py, not by its label check). I read Section 8, the frozen section8 PREREG rule and the relevant register rows and notes (B6D-16/17/30/32/33 with their r5 notes, B4K-04/06/09/12, C1A-04/05) directly. I did not rely on the author's summaries. The author's PREREG.md and seal timing are self-attested and I could not verify them independently. I had no access to the first-round REVIEW.json, so I judged the r2 changes on their merits. The audit cites no external references, so there was nothing to check against the literature."
+  },
+  "note": "Recorded verbatim by the lab runner from its local invocation log, under owner decision OD-003 (option A). This record is provenance only. It does not change the status of any claim; claims-register updates require a reviewed lab PR."
+}

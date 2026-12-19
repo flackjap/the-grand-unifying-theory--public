@@ -1,0 +1,175 @@
+{
+  "schema": "gutlab-review-record/1",
+  "task_id": "t1219-df340f",
+  "task_title": "B6d stage 2d pre-registered re-execution (finishing; closes the stage-2d part of draft-listed reproduction gap G7 behind B6D-31; size-bounded; no new physics, no parameter change)",
+  "track": "B",
+  "task_author_provider": "claude",
+  "reviewer_provider": "claude",
+  "reviewer_model": "claude-opus-5-5",
+  "reviewer_session": "bb5786c4-77c9-41bd-9b50-abc138d10cf8",
+  "invocation_id": 470,
+  "reviewed_at": "2026-12-19T14:28:36+01:00",
+  "independence": "same-provider",
+  "revision": 0,
+  "reviewed_patch_sha256": "4714ea465a6a9187983b291971931082a74b60bcf9bb7b3542be4a49f2904026",
+  "integrated_revision": true,
+  "commit_sha": "ae8c47b424c57b5bafad9dafdc2e02a8f9982491",
+  "pr": "https://github.com/flackjap/the-grand-unifying-theory/pull/120",
+  "verdict": "accept",
+  "review": {
+    "verdict": "accept",
+    "summary": "The author's main result holds up. I ran the committed stage-2d driver again myself, all nine phases build→analyze in fresh-run mode, in my own scratch copy. I did not use the author's reexec.py wrapper. My run gives the same verdict, REPRODUCED-WITHIN-TOLERANCE, with zero binding differences. ladder.csv, extrapolation.csv, control.csv and derivation.csv are byte-identical to both the committed files and the author's regenerated files. All 32 ck_rows rows match exactly in every column except wall_s. The gate passes with 8/8 rows IDENTICAL. The summary lines 'VERDICT X3 limit: UNDECIDED' and 'VERDICT BC comparison: BC-CONSISTENT-LIMIT (... = 0.032)' match exactly, as do the tc/or limit lines (+1.9194 pp, U 0.0303 pp; +1.9234 pp, U 0.0951 pp). Re-running compare.py on the author's files gives the same verdicts.csv and the same comparison logs. The SHA256SUMS check passes. The 61-file manifest of the current tree equals manifest_before and manifest_after, before and after my run. The patch adds 34 text files, all inside scope_paths, and no frozen file, threshold or acceptance criterion is touched. The PREREG hash matches its seal file. I ran 14 extra mutation controls of my own and compare.py classifies all of them correctly. make verify, replay-check and stage0-verify all pass on this tree. The problems I found are all fixable and none changes the verdict. The worst is one DERIVATION in REPORT §6. It lists incomplete premises and says the X3-limit inputs were all 'regenerated from fresh solves'. In fact 5 of the 9 grids per exterior condition come straight from the committed stage-2c ladder.csv. I rate this minor rather than major because §1 and §6 of the same report already say the run used the committed stage-2c inputs and that the stage-2c part of G7 is still open. It should still be fixed before anyone cites this record for B6D-31. The other findings are small procedural deviations or limitations, and the author disclosed them.",
+    "findings": [
+      {
+        "id": "F1",
+        "severity": "minor",
+        "target": "research/track-b/B6d-two-body-solver-control/reexec-stage2d-t1219-df340f/REPORT.md §6, the DERIVATION bullet",
+        "finding": "The DERIVATION's premise list is incomplete and its conclusion goes beyond the evidence (N3). It says the stage-2d inputs to analyze are gate.csv, ck_rows.csv, timing.csv and derivation.csv, and that 'the binding inputs to the stage-2d X3 limits and verdicts were regenerated from fresh solves'. That is not so. analyze also reads committed data/lab/b6d/stage2c/ladder.csv for 6 of the 9 grids per BC. S125_H25 is one of those six, and the gate does re-confirm it, so 5 grids per BC (S100_H25, S100_H20, S100_H16, S125_H20, S150_H25) rest on archived values that were not re-solved here. analyze also reads stage2c/tolerance.csv (u_alg), stage2c/control.csv and stage2b/ladder.csv (REF_TC). So the B6D-31 verdict line depends on archived stage-2c intermediates that were not re-run. This is the stage-2c part of G7 that the report itself lists as open.",
+        "evidence": "sim/lab/b6d/stage2d/run_stage2d.py:386 (ANALYZE_INPUTS), :404 (S2C.REF_TC = data/lab/b6d/stage2b/ladder.csv, run_stage2c.py:29), :405 (stage2c tolerance.csv), :416 (stage2c ladder.csv rows used for grids not in NEW). In the committed ladder.csv, 12 of the 18 rows have source=stage2c.",
+        "confidence": "high",
+        "requested_action": "Rewrite the §6 DERIVATION. List all committed inputs: stage-2c ladder.csv for 6 grids per BC, stage-2c tolerance.csv and control.csv, and stage-2b ladder.csv. Say that only the 3 new stage-2d grids per BC, plus the S125_H25 gate cells, were regenerated from fresh solves. Say that B6D-31 therefore still rests partly on stage-2c cells that have not been re-executed. Keep the rest of the report unchanged."
+      },
+      {
+        "id": "F2",
+        "severity": "minor",
+        "target": "Execution mode (runs.json; REPORT §3)",
+        "finding": "Ladders S125_H16 and S150_H20 ran as one background tool call chained with &&. The author waited on it with a self-written kqueue NOTE_EXIT wait, not the harness completion notification. TASK.json says 'a phase may run as a single background command'. This deviates from the letter of that rule. It is not concurrency: runs.json shows S125_H16 ending at 13:05:08Z and S150_H20 starting at 13:05:08Z, and reexec.py enforces the order. A single blocking wait on one process is not a polling loop. The author disclosed this.",
+        "evidence": "runs.json start_utc/end_utc; AUTHOR_RESULT notes_for_reviewer item 1; REPORT §3 last bullet.",
+        "confidence": "medium",
+        "requested_action": "No re-run needed. In future re-executions, launch each solve phase as its own background call. Keep the disclosure."
+      },
+      {
+        "id": "F3",
+        "severity": "minor",
+        "target": "PREREG.md P5 / compare.py rule ordering",
+        "finding": "The verdict rule has two gaps that were preregistered and that the author disclosed. (a) A regenerated control FAIL makes analyze exit 1, which classes the result NOT-DETERMINED rather than NOT-REPRODUCED. (b) The pilot 'decision' column is excluded, so on its own a GO→NO-GO change is accepted as WITHIN-TOLERANCE. My control A12 confirms (b). In practice a real NO-GO would skip the ladders and leave a __skipped__ row in timing.csv, which the operational check catches (my control A10). Neither branch occurred in either run.",
+        "evidence": "Reviewer control A12_pilot_decision_NOGO → REPRODUCED-WITHIN-TOLERANCE; A10_timing_skipped → NOT-DETERMINED (operational).",
+        "confidence": "high",
+        "requested_action": "None for this record, since the rules must not change after the run. In future preregistrations, make the decision text and an analyze control FAIL binding."
+      },
+      {
+        "id": "F4",
+        "severity": "suggestion",
+        "target": "manifest.sh coverage",
+        "finding": "The integrity manifest covers stage2c, stage2d, sim/lab/b6d and the PREREG files, as the task specified. It does not cover data/lab/b6d/stage2b/ladder.csv, which analyze reads (REF_TC). The patch does not touch it, so nothing is affected here.",
+        "evidence": "run_stage2c.py:29; manifest.sh find paths.",
+        "confidence": "high",
+        "requested_action": "Optional: in future B6d re-executions, include all analyze inputs in the manifest."
+      },
+      {
+        "id": "F5",
+        "severity": "suggestion",
+        "target": "REPORT.md §1, second bullet",
+        "finding": "The report cites 'the driver README's statement' that all outputs except wall_s are deterministic. sim/lab/b6d/stage2d has no such statement. It appears in sim/lab/b6d/stage2b/README.md:30 and stage2c/README.md:47.",
+        "evidence": "grep for 'determinis' under sim/lab/b6d",
+        "confidence": "high",
+        "requested_action": "Cite stage2b/stage2c README instead."
+      },
+      {
+        "id": "F6",
+        "severity": "suggestion",
+        "target": "Seal evidence",
+        "finding": "The only evidence that the seal (13:00:52Z) precedes the build (13:00:53Z) is the author's own timestamps. The snapshot has no git metadata and every file mtime equals the time the patch was applied. The author discloses this limitation. The PREREG hash itself does match PREREG.sha256.txt.",
+        "evidence": "shasum -a 256 PREREG.md = 394a8bba…65e4 matches the seal file.",
+        "confidence": "medium",
+        "requested_action": "None; the limitation is already disclosed."
+      }
+    ],
+    "reproduced": [
+      {
+        "cmd": "Own scratch copy (data/lab/scratch/rev/wc: sim/ with the author's tool dir removed, data/lab/b6d/ with stage2d emptied and no reexec dir, research/track-b/B6d-two-body-solver-control). Ran sh data/lab/scratch/rev/run_all.sh, which calls python3 -I sim/lab/b6d/stage2d/run_stage2d.py for build, derive, gate(52), pilot(52), ladder S125_H16(51), ladder S150_H20(48), ladder S150_H16(44), ckrows, analyze in sequence, with LAB_SCRATCH/TMPDIR/B6D2D_OUT inside the copy",
+        "matched": true,
+        "notes": "All phases exit 0 (walls 1/0/23/77/153/260/493/0/0 s; driver solve wall 1004.6 s vs the author's 935.9 s and the original's 964.0 s). compare.py on my outputs: REPRODUCED-WITHIN-TOLERANCE, 0 binding diffs. ladder/extrapolation/control/derivation are byte-identical to the committed files and to the author's regenerated files. My own csv check: ck_rows differs only in the 32 wall_s cells, and the timing.csv (phase,job,exit,killed) multiset is equal. The summary X3 lines and both VERDICT lines are string-identical. Toolchain: Apple clang 21.0.0, Python 3.14.8, Darwin arm64, the same as the author's toolchain.txt. This is the same host class, not independent hardware."
+      },
+      {
+        "cmd": "python3 -I sim/lab/b6d/reexec_stage2d_t1219-df340f/compare.py data/lab/b6d/stage2d data/lab/b6d/reexec_stage2d-t1219-df340f data/lab/scratch/rev/cmp data/lab/b6d/reexec_stage2d-t1219-df340f/runs.json",
+        "matched": true,
+        "notes": "verdicts.csv is identical to the author's. All 9 cmp_*.txt logs are identical apart from the path header line."
+      },
+      {
+        "cmd": "python3 -I data/lab/scratch/rev/chk.py (my own stdlib cell comparison of the author's regenerated ck_rows/timing against the committed files)",
+        "matched": true,
+        "notes": "33 rows each, 49 columns. Only wall_s differs (32 cells). Same 38 timing records, no nonzero/killed/skipped rows, build-note hashes identical."
+      },
+      {
+        "cmd": "python3 -I sim/lab/b6d/reexec_stage2d_t1219-df340f/controls.py data/lab/scratch/rev/controls data/lab/scratch/rev/controls.log",
+        "matched": true,
+        "notes": "K0–K7 all as preregistered. Columns 1–4 of the log are identical to the author's controls.log."
+      },
+      {
+        "cmd": "python3 -I data/lab/scratch/rev/myctl.py (reviewer's extra mutations)",
+        "matched": true,
+        "notes": "Classified NOT-REPRODUCED: ladder X3 digit, control.csv cell, per-grid s=1.5 line, BC ratio 0.032→0.033, pilot iters, a deleted info line (line count), a gate row IDENTICAL→DIFF (P5 exception), ck_rows row swap, extrapolation note. Classified NOT-DETERMINED: a timing __skipped__ row. Classified WITHIN-TOLERANCE: derivation quad_check (info), a q-comparison info line, ck wall_s only. Pilot decision GO→NO-GO alone is accepted (preregistered exclusion; see F3)."
+      },
+      {
+        "cmd": "sh sim/lab/b6d/reexec_stage2d_t1219-df340f/manifest.sh data/lab/scratch/rev/manifest_now.txt (before and after my run and the make checks)",
+        "matched": true,
+        "notes": "61 files, identical to manifest_before.txt and manifest_after.txt every time."
+      },
+      {
+        "cmd": "cd data/lab/b6d/reexec_stage2d-t1219-df340f && shasum -a 256 -c SHA256SUMS.txt; shasum -a 256 PREREG.md",
+        "matched": true,
+        "notes": "All entries OK. PREREG hash 394a8bba…65e4 matches PREREG.sha256.txt."
+      },
+      {
+        "cmd": "make verify; make replay-check; make stage0-verify",
+        "matched": true,
+        "notes": "verify: SUMMARY: 30 passed, 0 failed. replay-check: 82 passed, 0 failed; BOUNDARY SELF-TEST 11/11; the corruption self-test failed as required (exit 0 overall). stage0-verify: VERIFIED OK, both optimization levels."
+      }
+    ],
+    "claim_dispositions": [
+      {
+        "statement": "Preregistered reproduction verdict for the committed stage-2d command on this host: REPRODUCED-WITHIN-TOLERANCE; zero binding/info differences; only preregistered timing exclusions differ.",
+        "disposition": "supported",
+        "notes": "Reproduced from the author's files and again from my own fresh run of all nine phases. Scope is this host class and toolchain."
+      },
+      {
+        "statement": "Regenerated summary.txt contains VERDICT X3 limit: UNDECIDED and BC-CONSISTENT-LIMIT (0.032); the tc/or X3 limit lines, gate PASS, control PASS and per-grid lines are string-identical.",
+        "disposition": "supported",
+        "notes": "Confirmed in both the author's and my regenerated summary.txt. Only the 'Solve wall time used' line differs."
+      },
+      {
+        "statement": "All 32 final-checkpoint rows string-identical except wall_s; gate 8/8 IDENTICAL (43 fields), SUMMARY PASS.",
+        "disposition": "supported",
+        "notes": "Checked with my own csv script for both runs."
+      },
+      {
+        "statement": "Discriminating controls K0–K7 behaved as preregistered.",
+        "disposition": "supported",
+        "notes": "Re-ran controls.py with identical results. My 14 extra mutations behave as expected apart from the preregistered pilot-decision exclusion (F3)."
+      },
+      {
+        "statement": "Integrity manifest (61 files) identical before and after.",
+        "disposition": "supported",
+        "notes": "Also identical to the current tree after my re-run and the make checks. Coverage omits stage2b/ladder.csv (F4)."
+      },
+      {
+        "statement": "PREREG sealed at 13:00:52Z, before the build at 13:00:53Z.",
+        "disposition": "supported_with_caveats",
+        "notes": "The hash matches. The ordering rests only on the author's own timestamps; no git metadata. The author discloses this."
+      },
+      {
+        "statement": "Stage-2c part of G7 (1366 s ladder) remains open.",
+        "disposition": "supported",
+        "notes": "TECHNICAL_REPORT.md:998 G7 row confirms 1366 s (2c) and 964 s (2d). The report's §6 DERIVATION should say plainly that B6D-31 depends on these unre-run stage-2c ladder cells (F1)."
+      },
+      {
+        "statement": "Whether host/compiler match the original run is unknown; this is regenerability, not independent-hardware replication.",
+        "disposition": "supported",
+        "notes": "The committed timing.csv records no compiler version. My run used the same toolchain as the author."
+      },
+      {
+        "statement": "Cross-host/cross-compiler byte agreement untested (HYPOTHESIS).",
+        "disposition": "supported",
+        "notes": "Correctly labelled and scoped."
+      },
+      {
+        "statement": "REPORT §6 DERIVATION: binding inputs to the stage-2d X3 limits and verdicts were regenerated from fresh solves.",
+        "disposition": "unsupported",
+        "notes": "5 of the 9 grids per BC come from committed stage-2c ladder.csv without re-solving, plus stage-2c tolerance/control and stage-2b ladder. See F1."
+      }
+    ],
+    "independence_note": "I did not write this work. I ran the committed driver sim/lab/b6d/stage2d/run_stage2d.py again myself, all nine phases, in my own scratch copy under data/lab/scratch/rev/. I used my own sequential shell runner, not the author's reexec.py, and that copy left out the author's tool directory and regenerated outputs. I compared my outputs with the committed files and with the author's regenerated files, both byte by byte and cell by cell with my own stdlib script. I re-ran compare.py, controls.py, manifest.sh and the SHA256SUMS check. I wrote and ran 14 extra mutation controls of my own. I read the analyze code to find every committed input, which led to F1. I re-ran make verify, make replay-check and make stage0-verify. I checked the two internal references (d2_repro PREREG P3 and TECHNICAL_REPORT.md:998) against their files. Limitation: my run used the same host class and toolchain (Apple clang 21.0.0, Python 3.14.8, Darwin arm64), so it confirms regenerability, not independent-hardware replication. All my files are in the scratch area."
+  },
+  "note": "Recorded verbatim by the lab runner from its local invocation log, under owner decision OD-003 (option A). This record is provenance only. It does not change the status of any claim; claims-register updates require a reviewed lab PR."
+}

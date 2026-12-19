@@ -1,0 +1,32 @@
+COMPARE step 3b: reference=data/lab/b4k/step3b rerun=data/lab/b4k/reexec_step3ab-t1219-d21a87/step3b (rules: PREREG.md E2-E4)
+run: start 2026-12-19T12:11:10Z end 2026-12-19T12:22:56Z wall 705.7 s exit 0 timed_out False missing []
+file results.csv: committed sha256 54716dd1d8f43d2c rerun sha256 5b0b54df28068f6f -> differs
+file checks.csv: committed sha256 daf4b06592075590 rerun sha256 bdf09dd03f490a4d -> differs
+file summary.txt: committed sha256 3294bb513a2e6b5f rerun sha256 a0eb5ffc4bd27f3d -> differs
+file bracket.csv: committed sha256 e4153ed90729ae82 rerun sha256 878f36a0c6896a7b -> differs
+file dual_tolerance.csv: committed sha256 1cca0f96401686d3 rerun sha256 1cca0f96401686d3 -> BYTE-IDENTICAL
+results.csv:
+  [excluded-timing] results.csv row 1 cert_seconds: committed='324.2' rerun='341.4'
+  [excluded-timing] results.csv row 2 cert_seconds: committed='322.8' rerun='340.3'
+  [excluded-timing] results.csv row 3 cert_seconds: committed='259.6' rerun='246.1'
+  results.csv: binding mismatches=0, information-only differing cells=0
+checks.csv:
+  [info] checks.csv row 109 value: committed='bd60f38df564a2b818a9003a9556d5600fa4f284d62f876f22f4cbfc3b21d5f8' rerun='d3d36610c9eaa6fdbc381c8340b94a731333e0b79a67efd68d1e606cfd3143be'
+  checks.csv: binding mismatches=0, information-only differing cells=1
+bracket.csv:
+  [excluded-timing] bracket.csv row 1 seconds_lo: committed='494.7' rerun='499.4'
+  [excluded-timing] bracket.csv row 1 seconds_hi: committed='487.8' rerun='493.1'
+  bracket.csv: binding mismatches=0, information-only differing cells=0
+dual_tolerance.csv:
+  dual_tolerance.csv: binding mismatches=0, information-only differing cells=0
+summary.txt:
+  [excluded-timing] summary.txt:
+      committed: CERTIFY phase elapsed (from run start) 701 s
+      rerun:     CERTIFY phase elapsed (from run start) 706 s
+  [excluded-timing] summary.txt:
+      committed: RUNTIME build=3s synthetic=1s gates+export+dgeev+certify+bracket=696s total=700s (cap 1200s)
+      rerun:     RUNTIME build=2s synthetic=1s gates+export+dgeev+certify+bracket=703s total=706s (cap 1200s)
+  summary.txt: binding lines=15, binding mismatches=0, information-only differing lines=0
+dgeev-derived results.csv cells that differ from the committed value: 0
+binding mismatches total: 0
+VERDICT 3b REPRODUCED-WITHIN-TOLERANCE

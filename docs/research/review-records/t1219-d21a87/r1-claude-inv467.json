@@ -1,0 +1,193 @@
+{
+  "schema": "gutlab-review-record/1",
+  "task_id": "t1219-d21a87",
+  "task_title": "B4k steps 3a and 3b pre-registered re-execution (finishing; closes the draft-listed reproduction gaps G1 and G2; size-bounded; no new physics, no parameter change)",
+  "track": "B",
+  "task_author_provider": "claude",
+  "reviewer_provider": "claude",
+  "reviewer_model": "claude-opus-5-5",
+  "reviewer_session": "0fb97c9f-64e7-49ad-98fc-caae0a8bdcd2",
+  "invocation_id": 467,
+  "reviewed_at": "2026-12-19T13:29:55+01:00",
+  "independence": "same-provider",
+  "revision": 1,
+  "reviewed_patch_sha256": "f1a80ee95cf922198e9851d1d58268df41dbe1c05f3261dc429a5e2ac44104dc",
+  "integrated_revision": true,
+  "commit_sha": "95aaa4b5a212592777ea17ac61f5729407bf2f8c",
+  "pr": "https://github.com/flackjap/the-grand-unifying-theory/pull/119",
+  "verdict": "accept",
+  "review": {
+    "verdict": "accept",
+    "summary": "The author's two REPRODUCED-WITHIN-TOLERANCE verdicts (step 3a, step 3b) are confirmed. My own step-3b re-execution independently gives the same 3b verdict.\n\n- **Seal:** the PREREG hash 02f5cc1d… recomputes and matches. The seal time is self-attested; this workspace is not a git checkout.\n- **compare.py:** re-run on both steps, it reproduces the committed cmp_3a.txt and cmp_3b.txt byte for byte. My own raw diffs agree.\n  - 3a: checks.csv is byte-identical. All other differences are in preregistered timing fields.\n  - 3b: dual_tolerance.csv is byte-identical. Apart from timing, the only difference is the information-only dgeev scratch-file hash.\n- **My 3b re-execution:** unchanged runner in a fresh scratch copy, 1200 s cap, 686.3 s, exit 0. Against the committed step3b it gives REPRODUCED-WITHIN-TOLERANCE: 0 binding mismatches over the 15 binding summary lines and all CSVs, and 0 dgeev-derived cell differences. The only non-timing difference is again the dgeev-file hash, now a third distinct value (659f7f75…).\n- **Controls:** the author's controls re-run 18/18 with a byte-identical log. My own 25 extra controls behaved as PREREG E2–E4 prescribe, apart from the disclosed silent mask of the dgeev-hash remainder.\n- **Integrity:** the 37-file manifest taken now equals manifest_before and manifest_after. The patch has 32 text files, all inside scope_paths, and touches no frozen, threshold or verification file.\n- **Repository checks:** make verify (30 passed, 0 failed), make replay-check (82 passed, 0 failed, corruption control rejected as required) and stage0-verify (VERIFIED OK, both optimization levels) all pass.\n\nThe remaining findings are minor:\n- a self-disclosed write to /tmp/x outside scope_paths, which needs owner adjudication;\n- the disclosed compare.py deviation from PREREG E3;\n- the report citing an uncommitted reviewer run;\n- some claim-label misuse;\n- runs.json being overwrite-per-step rather than append-only.",
+    "findings": [
+      {
+        "id": "R1-F1",
+        "severity": "minor",
+        "target": "Governance / write scope (REPORT.md §7, third bullet)",
+        "finding": "In the first invocation the author ran `sh manifest.sh /tmp/x`, which wrote a file outside scope_paths and outside $LAB_SCRATCH. That formally meets the task failure criterion 'Writes outside scope_paths'. The author self-disclosed it. The file holds only hashes of committed files, is outside the workspace and is not in the patch, so it has no effect on integration.",
+        "evidence": "REPORT.md line 110; AUTHOR_RESULT negative_results[2]. The patch file list contains only scope_paths files.",
+        "confidence": "high",
+        "requested_action": "Owner adjudication, recorded with the integration decision."
+      },
+      {
+        "id": "R1-F2",
+        "severity": "minor",
+        "target": "sim/lab/b4k/reexec_step3ab_t1219-d21a87/compare.py:75-76",
+        "finding": "PREREG E3 requires information-only fields to be compared and every difference listed. compare.py instead drops the dgeev-file-hash remainder of the 'GATE export reproduction' line without listing it. The author disclosed this and listed the values by hand; the field is not binding, so no verdict is affected.",
+        "evidence": "Reviewer control export_repro_dgeevhash -> WITHIN-TOLERANCE with no info line.",
+        "confidence": "high",
+        "requested_action": "In future tooling, list the masked remainder as an info difference."
+      },
+      {
+        "id": "R1-F3",
+        "severity": "minor",
+        "target": "REPORT.md line 50; open_questions",
+        "finding": "The report cites an independent 3a run from a previous reviewer (.lab/REVIEW.json) as a NUMERICAL_OBSERVATION. That file and the run's outputs are not in the workspace.",
+        "evidence": ".lab/ contains no REVIEW.json.",
+        "confidence": "high",
+        "requested_action": "Relabel it as a reported, uncommitted run, or drop it."
+      },
+      {
+        "id": "R1-F4",
+        "severity": "minor",
+        "target": "REPORT.md lines 24, 37, 109, 110",
+        "finding": "Some claim categories are misused. The success and failure conditions are labelled MODEL_ASSUMPTION. Self-attested history and tooling edits are labelled NUMERICAL_OBSERVATION, although no command produced them.",
+        "evidence": "REPORT.md labels at the lines cited.",
+        "confidence": "medium",
+        "requested_action": "Relabel these as procedural or self-attested statements."
+      },
+      {
+        "id": "R1-F5",
+        "severity": "minor",
+        "target": "run_step.py:83",
+        "finding": "runs.json replaces earlier records of the same step, so the artifacts cannot show that each step was executed only once.",
+        "evidence": "`runs = [r for r in runs if r['step'] != step] + [rec]`",
+        "confidence": "high",
+        "requested_action": "Use an append-only run log in future drivers. For this task, state that single execution per step is self-attested."
+      },
+      {
+        "id": "R1-F6",
+        "severity": "suggestion",
+        "target": "REPORT.md §4.3 HYPOTHESIS",
+        "finding": "floating_split.cpp:51 writes a wall-time `_dgeev_s` line into the dgeev file. Three runs gave three distinct hashes (bd60f38d, d3d36610, 659f7f75), which fits the hypothesis. Whether the non-timing lines of the file are identical is still unverified.",
+        "evidence": "floating_split.cpp:34,51; reviewer 3b re-run checks.csv row 109.",
+        "confidence": "high",
+        "requested_action": "Cite the source line. Optionally, diff the dgeev files with the timing lines removed."
+      },
+      {
+        "id": "R1-F7",
+        "severity": "suggestion",
+        "target": "PREREG E3 (PILOT GO/NO-GO, 3b bracket `decision`)",
+        "finding": "Whole-field exclusion means a GO/NO-GO flip is not itself a binding mismatch; a flip would only show up indirectly. This is disclosed, and it is a sealed rule, not a post-hoc change.",
+        "evidence": "Reviewer control bracket_decision -> WITHIN-TOLERANCE.",
+        "confidence": "high",
+        "requested_action": "In future preregistrations, mask only the numeric wall-time part and keep the decision word binding."
+      },
+      {
+        "id": "R1-F8",
+        "severity": "suggestion",
+        "target": "AUTHOR_RESULT files_changed",
+        "finding": "files_changed lists 16 files, but the patch contains 32.",
+        "evidence": "PATCH.diff file list.",
+        "confidence": "high",
+        "requested_action": "List the full file set in the integration PR."
+      }
+    ],
+    "reproduced": [
+      {
+        "cmd": "shasum -a 256 research/track-b/B4k-krein-index/reexec-step3ab-t1219-d21a87/PREREG.md",
+        "matched": true,
+        "notes": "Equal to PREREG.sha256.txt."
+      },
+      {
+        "cmd": "python3 -I sim/lab/b4k/reexec_step3ab_t1219-d21a87/compare.py {3a,3b} <committed> <rerun> runs.json",
+        "matched": true,
+        "notes": "Output byte-identical to the committed cmp_3a.txt and cmp_3b.txt; both verdicts REPRODUCED-WITHIN-TOLERANCE."
+      },
+      {
+        "cmd": "raw diff of committed vs re-run step3/step3b files",
+        "matched": true,
+        "notes": "Only timing fields differ, plus the information-only 3b dgeev-file hash."
+      },
+      {
+        "cmd": "controls.py (reviewer scratch)",
+        "matched": true,
+        "notes": "18/18 as expected; log byte-identical to the committed controls.log."
+      },
+      {
+        "cmd": "data/lab/scratch/rev/scripts/myctl.py (25 reviewer controls)",
+        "matched": true,
+        "notes": "All behaved per PREREG; the dgeev-hash remainder is masked silently (R1-F2)."
+      },
+      {
+        "cmd": "manifest.sh -> cmp with manifest_before/after",
+        "matched": true,
+        "notes": "37 files, identical."
+      },
+      {
+        "cmd": "make verify; make replay-check; make stage0-verify",
+        "matched": true,
+        "notes": "30 passed, 0 failed; 82 passed, 0 failed (corruption control rejected as required); VERIFIED OK, both optimization levels."
+      },
+      {
+        "cmd": "python3 -I -B data/lab/scratch/rev/scripts/cap.py data/lab/scratch/rev/wc_3b sim/lab/b4k/run_step3b.sh <log>; compare.py 3b data/lab/b4k/step3b <reviewer wc step3b>",
+        "matched": true,
+        "notes": "686.3 s, exit 0, not timed out. REPRODUCED-WITHIN-TOLERANCE: 0 binding mismatches, 0 dgeev-cell differences; only checks.csv row 109 dgeev-file hash differs (659f7f75…). A first launch using `timeout` failed with exit 127 (command not installed) and was relaunched."
+      }
+    ],
+    "claim_dispositions": [
+      {
+        "statement": "PREREG sealed before either run",
+        "disposition": "supported_with_caveats",
+        "notes": "The hash matches. The seal time and ordering are self-attested, with no git history to check them against."
+      },
+      {
+        "statement": "Step 3a REPRODUCED-WITHIN-TOLERANCE (FAIL=4/PASS=1, 5 INDEX-ZERO-PROVEN, gates and bracket identical)",
+        "disposition": "supported",
+        "notes": "Verified by compare.py and raw diff of the committed re-run outputs. I did not re-execute 3a myself."
+      },
+      {
+        "statement": "Step 3b REPRODUCED-WITHIN-TOLERANCE (FAIL=1/PASS=2, 3 INDEX-ZERO-PROVEN, 5 gates, bracket identical)",
+        "disposition": "supported",
+        "notes": "Verified on the author's outputs and independently reproduced by my own 3b re-execution."
+      },
+      {
+        "statement": "No dgeev-derived results.csv cell differs; no binding tally changed",
+        "disposition": "supported",
+        "notes": "Holds for the author's 3a and 3b runs and for my 3b run."
+      },
+      {
+        "statement": "dgeev file hash differs due to wall-time lines (HYPOTHESIS)",
+        "disposition": "supported_with_caveats",
+        "notes": "The source writes a timing line into the file. The other lines of the file were not diffed."
+      },
+      {
+        "statement": "Controls 18/18 as expected",
+        "disposition": "supported",
+        "notes": "Reproduced, with an identical log."
+      },
+      {
+        "statement": "Before/after manifest identical (37 files)",
+        "disposition": "supported",
+        "notes": "Recomputed."
+      },
+      {
+        "statement": "make verify / replay-check / stage0-verify pass",
+        "disposition": "supported",
+        "notes": "Reproduced."
+      },
+      {
+        "statement": "Prior reviewer's independent 3a run (REPORT line 50)",
+        "disposition": "unsupported",
+        "notes": "The cited source is absent from the workspace."
+      },
+      {
+        "statement": "All writes in scope or scratch except the disclosed /tmp/x",
+        "disposition": "not_checked",
+        "notes": "Cannot be verified from the workspace. The patch is in scope."
+      }
+    ],
+    "independence_note": "Same-provider (Claude), fresh-session review. Independently:\n- re-ran the unchanged step-3b runner in my own scratch working copy (686.3 s, exit 0) and compared it to the committed outputs: REPRODUCED-WITHIN-TOLERANCE;\n- recomputed the PREREG hash and the 37-file manifest;\n- re-ran compare.py for both steps and diffed all re-run files by hand;\n- re-ran controls.py and added 25 discriminating controls of my own;\n- read the drivers and the relevant runner and source code;\n- re-ran make verify, make replay-check and make stage0-verify.\n\nI did not re-execute step 3a. All reviewer writes went to data/lab/scratch/rev/ or $TMPDIR. The author cited no external references."
+  },
+  "note": "Recorded verbatim by the lab runner from its local invocation log, under owner decision OD-003 (option A). This record is provenance only. It does not change the status of any claim; claims-register updates require a reviewed lab PR."
+}

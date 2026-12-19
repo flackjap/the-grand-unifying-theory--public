@@ -1,0 +1,81 @@
+001 F A264-337 N377 L12 Canonical trace and Laue apply under preceding premises. No priority asserted.
+002 F A686-693 c2-36 Fixed-radius refinement ratios and undiagnosed final floor retained.
+003 F A686-693 c2-36 Explicit withdrawal of full-range convergence.
+004 Q A564-570 u2-31 Paired test works. V1 alone vanishes for some b1 and b3 trials.
+005 K A825 An open numerical test has no derivation.
+006 P A356-378 H55 Fixed Q and differentiable admissible family absent from derivative statement.
+007 F A789 N377 Correct pointer to limited scope.
+008 F V16 V44 G1329 Probe laws inherited. No reliance on the disputed numerical example.
+009 F A829 Sufficiency does not settle necessity.
+010 F A416-432 E455-464 H214 Denominator matches mapped branch under line 490 definition.
+011 F A830 J57-59 G478 G849 Retains only outstanding parts after amendment.
+012 Q V13-19 G1326-1332 T352-353 Needs positive scalar support B6-05/06 and restriction to examined observables.
+013 F A246-255 A786 f2-6 A825 Five spherical baseline points. No unrestricted test inferred.
+014 F N538-546 A827 Two-query matrix search distinguished from proof of absence.
+015 O A416 N377 G488 Identification cannot follow from the integrated relation.
+016 Q N377 N439 L13 D1 limitation accurate but C2 also checked equations.
+017 F V73 G1340 Sign gives no slope. This is the analytic reasoning in the note.
+018 F N377 N544-557 Priority unresolved even with reformulation classification.
+019 F A418-432 E455-464 H214 Both denominators correctly distinguished.
+020 F A246-262 Conditional transfer retains existence and decay provisos.
+021 F A644-649 f3-6 Relative differences reproduce at printed precision including exceptions.
+022 F A700-702 f2-6 Five maxima and scope match.
+023 Q A706-746 G460 Residual surface and discretization errors must be below rounding margin.
+024 F N538-546 Search limits preserved.
+025 F A354-355 A828 Local equivalence remains open.
+026 S N377 N439 N441 L13 Matrix line 441 is R3c. R1 positioning is at 439.
+027 F A700-702 f2-6 All three maxima reproduced.
+028 F A564-570 A870-894 u2-31 Withdrawal consistent with tuned false positives.
+029 Q u2-31 A740-746 Far from zero lacks comparator. Give range and solved scale.
+030 F B69 G406 Stationary radial background imposed throughout B1.
+031 F A644-649 f3-6 Rejected blanket bound kept separate from qualified result.
+032 S A416 N377 G488 G1083 Addition already made under C1A-34.
+033 Q A706-746 G460 Exact integral constraints do not bound finite-radius print error by themselves.
+034 F V14 V40 G1327 No equality of stiffnesses implied. Convention supplied.
+035 F u2-31 A564-570 Tuned subset matches displayed extrema and equation residuals.
+036 F A785 A686-693 Newton choice and unresolved floor correctly separated.
+037 P A96-112 A458-475 Missing P3 permits massive control.
+038 S f2-6 A700-702 Maximum is 4.937e-12.
+039 F A572-590 A826 Averaging and moving charge not settled.
+040 O m3-6 A488-492 Only omega 0.6 tested in this series.
+041 F V19 V77-82 G1332 Historical implementation alone used undeformed solutions.
+042 S u2-31 V1 minimum negative.
+043 S A787 N377 G488 G1083 Imposed reading accurate but U4C-1 already registered.
+044 F A825 Numerical spinning test remains open.
+045 F B69 D388 S290 Formation untested in these reports.
+046 F N377 N471 N538-546 N557 G973 Step 0 retained. Distinct trilinear charge comparison correctly scoped.
+047 F a2-16 A434-456 Mapped error and historical range agree to displayed precision.
+048 T V13 G489 G862 Confirmation is not a status promotion.
+049 F A291-310 G776 G852 Correct signs as transcribed. Contest retained.
+050 Q A92-114 G455 P5a omits gradient. State full sufficient bound and no scalar potential.
+051 F A783 A218-228 Finite radius only for computation.
+052 F a2-16 A434-456 H214 Values and eta match under imposed definition. First order follows from mapping.
+053 F A388-405 A466-480 J28-29 G845 Both signs match with phi equal to one minus sigma.
+054 F m3-6 A488-492 Endpoints and maximum match at tabulated precision.
+055 F A108-110 A662-667 p2 H139 Leading asymptotic power rounds to 5.8.
+056 F V27 V73 Y26-34 G1340 Positive short-range entries and unlike estimators retained.
+057 Q A218-228 A416 N377 G1097 Historical correction sound but register now states identification separately.
+058 S A780 A416 G488 G1083 Interpretation imposed but unregistered pointer superseded.
+059 F A458-475 Massive variant has vanishing asymptotic flux and integrated source correction.
+060 F B74 D452 S247 S290 S487 G557 Conditional spectral evidence distinguished from full dynamical stability.
+061 F A425 A446-454 a2-16 H214 Numerical audit checks formula against data. Underlying kinds separate.
+062 Q u2-31 A740-746 Both work on b5. General trial statement needs joint reading.
+063 F A782-785 c2-36 Listed baseline grids and precision match.
+064 F m3-6 A488-492 Single frequency and boundary qualification preserved.
+065 S A780-789 A806 u2-31 Cited lines omit solver detail and off-shell trials.
+066 F S290 S505 No unrestricted three-dimensional time-domain validation.
+067 F A92-114 A416 A458-475 Assumptions extracted from theorem without promoting their status.
+068 F A108-110 A662-667 Original sharp exponential bound withdrawn.
+069 Q A572-590 G470 Divergence invalidates moment argument alone. A separate initial-data test is needed.
+070 S A416 N377 G488 G1097 Literal range through 33 accurate but unregistered attribution obsolete.
+071 F A92-117 A230-245 G480-481 Both superseded statements explicitly disowned.
+072 F A398 A458-475 G466-467 Two separate deformations with massive source formula correctly assigned.
+073 F V77-82 G1332 T356-357 a2-16 Analytic order from r8 note. Single deformation value checks only magnitude.
+074 F V13 G1326 Added tensor dynamics correctly described.
+075 S N377 N439 L13 Energy and charge are equations 9 and 10.
+076 F A788-789 A702 Demonstration on constructed profiles gives no unrestricted existence or dynamics theorem.
+077 F N377 A702 N3 scope correctly linked.
+078 F A789 A416 A475 N377 Restricted identity with separate broken-premise controls.
+079 O A505-530 A785 u2-31 Trial non-solutions are spherical but off branch. Floor concerns baseline refinement.
+080 F A784 A488-492 Computational exterior conditions correctly identified.
+081 F V15 G1328 Optical numbers from prescribed backgrounds.

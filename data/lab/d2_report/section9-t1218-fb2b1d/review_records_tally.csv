@@ -1,0 +1,245 @@
+kind,key,value
+meta,records_dir,docs/research/review-records
+meta,files_total,103
+meta,records_parsed,103
+meta,records_unparseable,0
+meta,review_records_aggregate_sha256,73b445fa8fd0e7a46c86213ff069e5e35ebe56a0b3953740436fe3e78d38f0d2
+meta,task_ids,59
+pair_verdict,antigravity>claude|accept,6
+pair_verdict,antigravity>claude|revise,3
+pair_verdict,claude>antigravity|accept,26
+pair_verdict,claude>antigravity|revise,13
+pair_verdict,claude>claude|accept,18
+pair_verdict,claude>claude|revise,8
+pair_verdict,claude>codex|accept,1
+pair_verdict,claude>codex|revise,15
+pair_verdict,codex>antigravity|accept,2
+pair_verdict,codex>antigravity|revise,1
+pair_verdict,codex>claude|accept,6
+pair_verdict,codex>claude|revise,4
+independence_verdict,cross-provider|accept,41
+independence_verdict,cross-provider|revise,36
+independence_verdict,same-provider|accept,18
+independence_verdict,same-provider|revise,8
+verdict_total,accept,59
+verdict_total,revise,44
+derived,accept_integrated,59
+derived,withheld,36
+derived,with_claim_dispositions,67
+derived,empty_task_title,36
+derived,tasks_multi_reviewer_provider,6
+derived,tasks_multi_author_provider,0
+track,A,3
+track,B,42
+track,C,9
+track,D,44
+track,OPS,5
+check,independence_label_inconsistent,0
+check,pair_verdict_sum,103
+check,reconciled,yes
+record,docs/research/review-records/t1129-875b0f/r0-claude-inv32.json,t1129-875b0f|B|r0|codex|claude|cross-provider|accept|integrated|withheld|no-dispositions|
+record,docs/research/review-records/t1129-cd4330/r0-claude-inv26.json,t1129-cd4330|B|r0|claude|claude|same-provider|revise|not-integrated|text|dispositions|B6: Derived-vs-assumed interactions audit for the M-FLS soli
+record,docs/research/review-records/t1129-cd4330/r1-claude-inv28.json,t1129-cd4330|B|r1|claude|claude|same-provider|accept|integrated|text|dispositions|B6: Derived-vs-assumed interactions audit for the M-FLS soli
+record,docs/research/review-records/t1129-d71986/r0-codex-inv40.json,t1129-d71986|B|r0|claude|codex|cross-provider|revise|not-integrated|withheld|no-dispositions|
+record,docs/research/review-records/t1129-d71986/r1-codex-inv42.json,t1129-d71986|B|r1|claude|codex|cross-provider|revise|not-integrated|text|dispositions|B2: Independent dense-branch check of E/Q and dQ/dω criteria
+record,docs/research/review-records/t1129-d71986/r2-codex-inv50.json,t1129-d71986|B|r2|claude|codex|cross-provider|revise|not-integrated|text|dispositions|B2: Independent dense-branch check of E/Q and dQ/dω criteria
+record,docs/research/review-records/t1129-d71986/r3-codex-inv52.json,t1129-d71986|B|r3|claude|codex|cross-provider|accept|integrated|text|dispositions|B2: Independent dense-branch check of E/Q and dQ/dω criteria
+record,docs/research/review-records/t1129-e273f6/r0-claude-inv39.json,t1129-e273f6|A|r0|codex|claude|cross-provider|accept|integrated|text|dispositions|A2: Stage 3 adversarial review of the Antigravity J1.1 submi
+record,docs/research/review-records/t1129-f80d09/r0-codex-inv53.json,"t1129-f80d09|C|r0|claude|codex|cross-provider|revise|not-integrated|text|dispositions|C1a: Derivation audit, counterexample search and literature "
+record,docs/research/review-records/t1129-f80d09/r1-codex-inv55.json,"t1129-f80d09|C|r1|claude|codex|cross-provider|revise|not-integrated|text|dispositions|C1a: Derivation audit, counterexample search and literature "
+record,docs/research/review-records/t1129-f80d09/r2-antigravity-inv62.json,"t1129-f80d09|C|r2|claude|antigravity|cross-provider|accept|integrated|text|dispositions|C1a: Derivation audit, counterexample search and literature "
+record,docs/research/review-records/t1130-15b529/r0-claude-inv48.json,t1130-15b529|B|r0|claude|claude|same-provider|accept|integrated|text|dispositions|B6c: Two-body scalar force in the M-FLS model: independent g
+record,docs/research/review-records/t1203-57304c/r0-antigravity-inv87.json,t1203-57304c|B|r0|claude|antigravity|cross-provider|revise|not-integrated|text|dispositions|B4s: Linearized spectral stability of the M-FLS radial solit
+record,docs/research/review-records/t1203-57304c/r1-codex-inv90.json,t1203-57304c|B|r1|claude|codex|cross-provider|revise|not-integrated|text|dispositions|B4s: Linearized spectral stability of the M-FLS radial solit
+record,docs/research/review-records/t1203-57304c/r2-codex-inv93.json,t1203-57304c|B|r2|claude|codex|cross-provider|revise|not-integrated|text|dispositions|B4s: Linearized spectral stability of the M-FLS radial solit
+record,docs/research/review-records/t1203-57304c/r3-antigravity-inv95.json,t1203-57304c|B|r3|claude|antigravity|cross-provider|accept|integrated|text|dispositions|B4s: Linearized spectral stability of the M-FLS radial solit
+record,docs/research/review-records/t1203-e87cf1/r0-antigravity-inv70.json,t1203-e87cf1|D|r0|claude|antigravity|cross-provider|revise|not-integrated|withheld|no-dispositions|
+record,docs/research/review-records/t1203-e87cf1/r1-antigravity-inv72.json,t1203-e87cf1|D|r1|claude|antigravity|cross-provider|accept|integrated|withheld|no-dispositions|
+record,docs/research/review-records/t1204-53ede3/r0-claude-inv99.json,t1204-53ede3|A|r0|antigravity|claude|cross-provider|revise|not-integrated|withheld|no-dispositions|
+record,docs/research/review-records/t1204-53ede3/r1-claude-inv101.json,t1204-53ede3|A|r1|antigravity|claude|cross-provider|accept|integrated|withheld|no-dispositions|
+record,docs/research/review-records/t1207-824fa8/r0-antigravity-inv130.json,t1207-824fa8|D|r0|claude|antigravity|cross-provider|accept|integrated|withheld|no-dispositions|
+record,docs/research/review-records/t1207-a717e8/r0-antigravity-inv117.json,t1207-a717e8|D|r0|claude|antigravity|cross-provider|revise|not-integrated|withheld|no-dispositions|
+record,docs/research/review-records/t1207-a717e8/r1-antigravity-inv119.json,t1207-a717e8|D|r1|claude|antigravity|cross-provider|accept|integrated|withheld|no-dispositions|
+record,docs/research/review-records/t1208-147b11/r0-antigravity-inv151.json,t1208-147b11|B|r0|claude|antigravity|cross-provider|accept|integrated|text|dispositions|B4k step 3a (size-bounded): certified l=0 Hamiltonian–Krein 
+record,docs/research/review-records/t1208-2a9e35/r0-claude-inv156.json,t1208-2a9e35|B|r0|claude|claude|same-provider|accept|integrated|text|dispositions|B6d stage 1 (size-bounded): σ-SOR iteration-cap control for 
+record,docs/research/review-records/t1208-776601/r0-antigravity-inv143.json,"t1208-776601|B|r0|claude|antigravity|cross-provider|accept|integrated|text|dispositions|B4k step 1 of 3 (r2, size-bounded): preregistration, finite-"
+record,docs/research/review-records/t1208-9b10a8/r0-antigravity-inv146.json,t1208-9b10a8|B|r0|claude|antigravity|cross-provider|revise|not-integrated|text|dispositions|B4k step 2 of 3 (size-bounded): certified l=0 Hamiltonian–Kr
+record,docs/research/review-records/t1208-9b10a8/r1-antigravity-inv148.json,t1208-9b10a8|B|r1|claude|antigravity|cross-provider|accept|integrated|text|dispositions|B4k step 2 of 3 (size-bounded): certified l=0 Hamiltonian–Kr
+record,docs/research/review-records/t1210-6c36f2/r0-antigravity-inv184.json,t1210-6c36f2|OPS|r0|claude|antigravity|cross-provider|revise|not-integrated|withheld|no-dispositions|
+record,docs/research/review-records/t1210-6c36f2/r1-antigravity-inv186.json,t1210-6c36f2|OPS|r1|claude|antigravity|cross-provider|accept|integrated|withheld|no-dispositions|
+record,docs/research/review-records/t1210-829561/r0-claude-inv192.json,t1210-829561|B|r0|claude|claude|same-provider|accept|integrated|text|dispositions|B6d stage 2b (size-bounded): two-centre exterior boundary co
+record,docs/research/review-records/t1210-96c6cf/r0-claude-inv189.json,"t1210-96c6cf|B|r0|claude|claude|same-provider|accept|integrated|text|dispositions|B4k step 4 (derivation + literature, size-bounded): correspo"
+record,docs/research/review-records/t1210-a1312b/r0-antigravity-inv181.json,t1210-a1312b|B|r0|claude|antigravity|cross-provider|accept|integrated|text|dispositions|B4k step 3b (size-bounded): certified l=0 Hamiltonian–Krein 
+record,docs/research/review-records/t1210-cbd0bf/r0-antigravity-inv167.json,"t1210-cbd0bf|B|r0|claude|antigravity|cross-provider|revise|not-integrated|text|dispositions|B4k→B4s consistency audit, final revision (continue_from t12"
+record,docs/research/review-records/t1210-cbd0bf/r1-antigravity-inv169.json,"t1210-cbd0bf|B|r1|claude|antigravity|cross-provider|accept|integrated|text|dispositions|B4k→B4s consistency audit, final revision (continue_from t12"
+record,docs/research/review-records/t1210-ea4361/r0-claude-inv196.json,"t1210-ea4361|D|r0|claude|claude|same-provider|revise|not-integrated|text|dispositions|D2 r3 (file-capped): technical-report Section 4, two-body sc"
+record,docs/research/review-records/t1210-ea4361/r1-claude-inv198.json,"t1210-ea4361|D|r1|claude|claude|same-provider|accept|integrated|text|dispositions|D2 r3 (file-capped): technical-report Section 4, two-body sc"
+record,docs/research/review-records/t1210-ec4131/r0-codex-inv172.json,t1210-ec4131|B|r0|claude|codex|cross-provider|revise|not-integrated|text|dispositions|B6d stage 2a (size-bounded): converged σ-solves on the B6C-1
+record,docs/research/review-records/t1210-ec4131/r1-codex-inv174.json,t1210-ec4131|B|r1|claude|codex|cross-provider|revise|not-integrated|text|dispositions|B6d stage 2a (size-bounded): converged σ-solves on the B6C-1
+record,docs/research/review-records/t1210-ec4131/r2-codex-inv176.json,t1210-ec4131|B|r2|claude|codex|cross-provider|revise|not-integrated|text|dispositions|B6d stage 2a (size-bounded): converged σ-solves on the B6C-1
+record,docs/research/review-records/t1210-ec4131/r3-antigravity-inv178.json,t1210-ec4131|B|r3|claude|antigravity|cross-provider|accept|integrated|withheld|no-dispositions|
+record,docs/research/review-records/t1211-05364a/r0-claude-inv230.json,"t1211-05364a|D|r0|claude|claude|same-provider|revise|not-integrated|text|dispositions|D2 r5 (size-bounded, single section): technical-report Secti"
+record,docs/research/review-records/t1211-05364a/r1-claude-inv233.json,"t1211-05364a|D|r1|claude|claude|same-provider|accept|integrated|text|dispositions|D2 r5 (size-bounded, single section): technical-report Secti"
+record,docs/research/review-records/t1211-05f578/r0-codex-inv221.json,"t1211-05f578|D|r0|claude|codex|cross-provider|revise|not-integrated|text|dispositions|D3 r1 (single file, size-bounded): first full draft of the p"
+record,docs/research/review-records/t1211-05f578/r1-codex-inv223.json,"t1211-05f578|D|r1|claude|codex|cross-provider|revise|not-integrated|text|dispositions|D3 r1 (single file, size-bounded): first full draft of the p"
+record,docs/research/review-records/t1211-05f578/r2-codex-inv225.json,"t1211-05f578|D|r2|claude|codex|cross-provider|revise|not-integrated|text|dispositions|D3 r1 (single file, size-bounded): first full draft of the p"
+record,docs/research/review-records/t1211-05f578/r3-antigravity-inv227.json,"t1211-05f578|D|r3|claude|antigravity|cross-provider|accept|integrated|text|dispositions|D3 r1 (single file, size-bounded): first full draft of the p"
+record,docs/research/review-records/t1211-37357c/r0-antigravity-inv218.json,t1211-37357c|D|r0|claude|antigravity|cross-provider|accept|integrated|withheld|no-dispositions|
+record,docs/research/review-records/t1211-511490/r0-antigravity-inv213.json,t1211-511490|D|r0|claude|antigravity|cross-provider|revise|not-integrated|withheld|no-dispositions|
+record,docs/research/review-records/t1211-511490/r1-antigravity-inv215.json,t1211-511490|D|r1|claude|antigravity|cross-provider|accept|integrated|withheld|no-dispositions|
+record,docs/research/review-records/t1211-7405d0/r0-antigravity-inv208.json,t1211-7405d0|C|r0|claude|antigravity|cross-provider|revise|not-integrated|withheld|no-dispositions|
+record,docs/research/review-records/t1211-7405d0/r1-antigravity-inv210.json,t1211-7405d0|C|r1|claude|antigravity|cross-provider|accept|integrated|withheld|no-dispositions|
+record,docs/research/review-records/t1212-275287/r0-claude-inv257.json,"t1212-275287|C|r0|claude|claude|same-provider|accept|integrated|text|dispositions|C2 r1 (size-bounded, literature only): content-level verific"
+record,docs/research/review-records/t1212-7c23c7/r0-codex-inv249.json,t1212-7c23c7|D|r0|claude|codex|cross-provider|revise|not-integrated|withheld|no-dispositions|
+record,docs/research/review-records/t1212-7c23c7/r1-antigravity-inv251.json,t1212-7c23c7|D|r1|claude|antigravity|cross-provider|accept|integrated|withheld|no-dispositions|
+record,docs/research/review-records/t1212-999423/r0-antigravity-inv246.json,"t1212-999423|B|r0|claude|antigravity|cross-provider|accept|integrated|text|dispositions|B6d stage 2d r2 (continue_from t1212-65899e, size-bounded): "
+record,docs/research/review-records/t1212-b1a18a/r0-claude-inv260.json,"t1212-b1a18a|B|r0|claude|claude|same-provider|accept|integrated|text|dispositions|B4k step 3c (size-bounded, pre-registered): exact brackets o"
+record,docs/research/review-records/t1212-bb57b0/r0-claude-inv254.json,"t1212-bb57b0|B|r0|claude|claude|same-provider|accept|integrated|text|dispositions|B4k step 5 (derivation-first, size-bounded): Dirichlet-box t"
+record,docs/research/review-records/t1212-bd74a9/r0-antigravity-inv236.json,t1212-bd74a9|B|r0|claude|antigravity|cross-provider|revise|not-integrated|text|dispositions|B6d stage 2c (size-bounded): does the B6C-12 D1/F_corr bound
+record,docs/research/review-records/t1212-bd74a9/r1-antigravity-inv238.json,t1212-bd74a9|B|r1|claude|antigravity|cross-provider|accept|integrated|text|dispositions|B6d stage 2c (size-bounded): does the B6C-12 D1/F_corr bound
+record,docs/research/review-records/t1213-1d0a89/r0-claude-inv289.json,"t1213-1d0a89|D|r0|claude|claude|same-provider|accept|integrated|text|dispositions|D3 r2 (size-bounded, correction only): align the popular art"
+record,docs/research/review-records/t1213-a5a06d/r0-claude-inv276.json,t1213-a5a06d|D|r0|claude|claude|same-provider|revise|not-integrated|withheld|no-dispositions|
+record,docs/research/review-records/t1213-a5a06d/r1-claude-inv278.json,t1213-a5a06d|D|r1|claude|claude|same-provider|accept|integrated|withheld|no-dispositions|
+record,docs/research/review-records/t1213-ad4e72/r0-claude-inv273.json,"t1213-ad4e72|D|r0|claude|claude|same-provider|accept|integrated|text|dispositions|D2 r7 (size-bounded, single block): technical-report Section"
+record,docs/research/review-records/t1213-bb42eb/r0-claude-inv268.json,"t1213-bb42eb|OPS|r0|claude|claude|same-provider|revise|not-integrated|text|dispositions|D2 r6 (size-bounded, correction only): bring technical-repor"
+record,docs/research/review-records/t1213-bb42eb/r1-claude-inv270.json,"t1213-bb42eb|OPS|r1|claude|claude|same-provider|accept|integrated|text|dispositions|D2 r6 (size-bounded, correction only): bring technical-repor"
+record,docs/research/review-records/t1213-bd64a8/r0-claude-inv265.json,t1213-bd64a8|D|r0|claude|claude|same-provider|accept|integrated|withheld|no-dispositions|
+record,docs/research/review-records/t1213-fc9191/r0-claude-inv281.json,"t1213-fc9191|D|r0|claude|claude|same-provider|revise|not-integrated|text|dispositions|D2 r9 (size-bounded, single section): technical-report Secti"
+record,docs/research/review-records/t1213-fc9191/r1-claude-inv283.json,"t1213-fc9191|D|r1|claude|claude|same-provider|revise|not-integrated|text|dispositions|D2 r9 (size-bounded, single section): technical-report Secti"
+record,docs/research/review-records/t1213-fc9191/r2-claude-inv285.json,"t1213-fc9191|D|r2|claude|claude|same-provider|accept|integrated|text|dispositions|D2 r9 (size-bounded, single section): technical-report Secti"
+record,docs/research/review-records/t1214-3839e7/r0-claude-inv317.json,"t1214-3839e7|B|r0|claude|claude|same-provider|accept|integrated|text|dispositions|B6d stage 2b fresh re-execution audit (finishing, size-bound"
+record,docs/research/review-records/t1214-581e15/r0-antigravity-inv309.json,t1214-581e15|D|r0|claude|antigravity|cross-provider|revise|not-integrated|withheld|no-dispositions|
+record,docs/research/review-records/t1214-581e15/r1-antigravity-inv311.json,t1214-581e15|D|r1|claude|antigravity|cross-provider|accept|integrated|withheld|no-dispositions|
+record,docs/research/review-records/t1214-5a204a/r0-claude-inv320.json,"t1214-5a204a|D|r0|claude|claude|same-provider|revise|not-integrated|text|dispositions|D2 r12 (size-bounded, single section): technical-report Sect"
+record,docs/research/review-records/t1214-5a204a/r1-claude-inv322.json,"t1214-5a204a|D|r1|claude|claude|same-provider|accept|integrated|text|dispositions|D2 r12 (size-bounded, single section): technical-report Sect"
+record,docs/research/review-records/t1214-9a2297/r0-antigravity-inv292.json,t1214-9a2297|B|r0|codex|antigravity|cross-provider|revise|not-integrated|text|dispositions|B4k steps 4–5 independent cross-provider verification (size-
+record,docs/research/review-records/t1214-9a2297/r1-antigravity-inv294.json,t1214-9a2297|B|r1|codex|antigravity|cross-provider|accept|integrated|text|dispositions|B4k steps 4–5 independent cross-provider verification (size-
+record,docs/research/review-records/t1214-ae60a6/r0-claude-inv297.json,t1214-ae60a6|B|r0|codex|claude|cross-provider|accept|integrated|text|dispositions|B6d stage 2b independent cross-provider verification (size-b
+record,docs/research/review-records/t1214-db8edc/r0-claude-inv314.json,"t1214-db8edc|B|r0|antigravity|claude|cross-provider|accept|integrated|text|dispositions|B4k step 5 independent cross-provider verification, remainin"
+record,docs/research/review-records/t1215-092a33/r0-antigravity-inv327.json,t1215-092a33|B|r0|codex|antigravity|cross-provider|accept|integrated|withheld|no-dispositions|
+record,docs/research/review-records/t1215-19c1fb/r0-antigravity-inv335.json,t1215-19c1fb|D|r0|claude|antigravity|cross-provider|accept|integrated|withheld|no-dispositions|
+record,docs/research/review-records/t1215-1daa8e/r0-antigravity-inv343.json,t1215-1daa8e|C|r0|claude|antigravity|cross-provider|revise|not-integrated|withheld|no-dispositions|
+record,docs/research/review-records/t1215-1daa8e/r1-antigravity-inv345.json,t1215-1daa8e|C|r1|claude|antigravity|cross-provider|revise|not-integrated|withheld|no-dispositions|
+record,docs/research/review-records/t1215-1daa8e/r2-antigravity-inv347.json,t1215-1daa8e|C|r2|claude|antigravity|cross-provider|accept|integrated|withheld|no-dispositions|
+record,docs/research/review-records/t1215-769a7e/r0-claude-inv338.json,t1215-769a7e|B|r0|codex|claude|cross-provider|revise|not-integrated|withheld|no-dispositions|
+record,docs/research/review-records/t1215-769a7e/r1-claude-inv340.json,t1215-769a7e|B|r1|codex|claude|cross-provider|accept|integrated|withheld|no-dispositions|
+record,docs/research/review-records/t1215-a78a54/r0-claude-inv350.json,t1215-a78a54|B|r0|codex|claude|cross-provider|revise|not-integrated|text|dispositions|B4k step 3c independent cross-provider verification (finishi
+record,docs/research/review-records/t1215-a78a54/r1-claude-inv363.json,t1215-a78a54|B|r1|codex|claude|cross-provider|accept|integrated|text|dispositions|B4k step 3c independent cross-provider verification (finishi
+record,docs/research/review-records/t1217-68c357/r0-antigravity-inv378.json,t1217-68c357|D|r0|claude|antigravity|cross-provider|accept|integrated|withheld|no-dispositions|
+record,docs/research/review-records/t1217-9d71bd/r0-codex-inv394.json,t1217-9d71bd|D|r0|claude|codex|cross-provider|revise|not-integrated|withheld|no-dispositions|
+record,docs/research/review-records/t1217-9d71bd/r1-antigravity-inv396.json,t1217-9d71bd|D|r1|claude|antigravity|cross-provider|accept|integrated|withheld|no-dispositions|
+record,docs/research/review-records/t1217-a9bb50/r0-antigravity-inv388.json,t1217-a9bb50|OPS|r0|claude|antigravity|cross-provider|accept|integrated|text|dispositions|D1 r11 + D2 r17 finish (continue_from t1217-27cbc0; correcti
+record,docs/research/review-records/t1217-ccc35d/r0-claude-inv382.json,t1217-ccc35d|B|r0|antigravity|claude|cross-provider|accept|integrated|text|dispositions|B6d stages 2c and 2d independent cross-provider verification
+record,docs/research/review-records/t1217-d9fe6b/r0-claude-inv391.json,t1217-d9fe6b|D|r0|antigravity|claude|cross-provider|accept|integrated|text|dispositions|Independent cross-provider faithfulness audit of the popular
+record,docs/research/review-records/t1218-51f576/r0-claude-inv413.json,t1218-51f576|D|r0|antigravity|claude|cross-provider|revise|not-integrated|text|dispositions|Independent cross-provider faithfulness and primary-source a
+record,docs/research/review-records/t1218-51f576/r1-claude-inv415.json,t1218-51f576|D|r1|antigravity|claude|cross-provider|accept|integrated|text|dispositions|Independent cross-provider faithfulness and primary-source a
+record,docs/research/review-records/t1218-812684/r0-claude-inv418.json,t1218-812684|D|r0|antigravity|claude|cross-provider|revise|not-integrated|withheld|no-dispositions|
+record,docs/research/review-records/t1218-812684/r1-claude-inv420.json,t1218-812684|D|r1|antigravity|claude|cross-provider|accept|integrated|text|dispositions|Independent cross-provider faithfulness and primary-source a
+record,docs/research/review-records/t1218-b8f3c4/r0-antigravity-inv408.json,"t1218-b8f3c4|D|r0|claude|antigravity|cross-provider|revise|not-integrated|text|dispositions|D2 r18 + D1 r12 (correction only, size-bounded, pre-register"
+record,docs/research/review-records/t1218-b8f3c4/r1-antigravity-inv410.json,"t1218-b8f3c4|D|r1|claude|antigravity|cross-provider|accept|integrated|text|dispositions|D2 r18 + D1 r12 (correction only, size-bounded, pre-register"
+record,docs/research/review-records/t1218-b9a6ae/r0-claude-inv401.json,t1218-b9a6ae|D|r0|codex|claude|cross-provider|revise|not-integrated|text|dispositions|Independent cross-provider faithfulness and primary-source a
+record,docs/research/review-records/t1218-b9a6ae/r1-claude-inv403.json,t1218-b9a6ae|D|r1|codex|claude|cross-provider|revise|not-integrated|withheld|no-dispositions|
+record,docs/research/review-records/t1218-b9a6ae/r2-claude-inv405.json,t1218-b9a6ae|D|r2|codex|claude|cross-provider|accept|integrated|text|dispositions|Independent cross-provider faithfulness and primary-source a
+sha256,docs/research/review-records/t1129-875b0f/r0-claude-inv32.json,b32f7b5dbb2c74c890691847ea6828fd7ee47bf4a219757f00fb4b1b93195b31
+sha256,docs/research/review-records/t1129-cd4330/r0-claude-inv26.json,a025ad8306f32afea2da55d3f35adc3184b6053e2fec3fea40bf9148dad9460e
+sha256,docs/research/review-records/t1129-cd4330/r1-claude-inv28.json,0027e5ebd275369bb37af82c0a8e72d84c1a649b2907f6127ef5728477357d67
+sha256,docs/research/review-records/t1129-d71986/r0-codex-inv40.json,fadfc95c4e6c27adc2f5639c1b528a3715e3ad6d67ce6bd1d87983045b6077a7
+sha256,docs/research/review-records/t1129-d71986/r1-codex-inv42.json,631aa4676428641b53a51d95e92130ea2f0209dcace321ffa9d145148a9bd483
+sha256,docs/research/review-records/t1129-d71986/r2-codex-inv50.json,976872a127b91d935189224128fecf9007b00096b1708aa7c7e87d13cfa2c94b
+sha256,docs/research/review-records/t1129-d71986/r3-codex-inv52.json,3ccdb5529b2791f4441165620441fe1eccd6aedacff79460c4bb1f6b82d3f6ba
+sha256,docs/research/review-records/t1129-e273f6/r0-claude-inv39.json,82eeb706d53dedb8a195d53b2a001dc6844e0fe44e173b92a32f788071c1667c
+sha256,docs/research/review-records/t1129-f80d09/r0-codex-inv53.json,9b6917350d882723255f6ab6fb81f89e4fead4fa7e5cc6b926c7ca1f2b126fb1
+sha256,docs/research/review-records/t1129-f80d09/r1-codex-inv55.json,25d685caa109d97abf21e01b8560a20e3661e1d7daef4a1c57cf61d88384023a
+sha256,docs/research/review-records/t1129-f80d09/r2-antigravity-inv62.json,6cd2519558e55fbf92847a114089388ffc55ccae62de91e7f68cd9895c899096
+sha256,docs/research/review-records/t1130-15b529/r0-claude-inv48.json,1011e8d247e9eaa0c12d008efd48430c661c4be6bf8d4e06c4665aca9d036a03
+sha256,docs/research/review-records/t1203-57304c/r0-antigravity-inv87.json,84c3fbc99d6027ed558a34c129de7f11685058d2c38198d0235eef0b30381bb1
+sha256,docs/research/review-records/t1203-57304c/r1-codex-inv90.json,4502fba6edd4f04a11c182881e06c6c1de5fb7b237ee2f56de2edb81e63a289f
+sha256,docs/research/review-records/t1203-57304c/r2-codex-inv93.json,c40baa044ef01328732be0b233633f269983c0d53da6fcb4d20fefd25bc36ad9
+sha256,docs/research/review-records/t1203-57304c/r3-antigravity-inv95.json,17eee5eed4a016927d5a043d84e81551917190747139f47574b4317a4f0b1838
+sha256,docs/research/review-records/t1203-e87cf1/r0-antigravity-inv70.json,06880e38413b1bb98b42fa21992505740ca49b98213297f2a4e92b332aed6f40
+sha256,docs/research/review-records/t1203-e87cf1/r1-antigravity-inv72.json,94494f7b4dada1d50d80172fa8dcb9fb6fff2318460d7e0e1dbd62692b368d58
+sha256,docs/research/review-records/t1204-53ede3/r0-claude-inv99.json,570b1f2e0ce362006503fe1df414e6b4485e5393aabdc1d65f46824f30aa00c4
+sha256,docs/research/review-records/t1204-53ede3/r1-claude-inv101.json,d512f570fa9cf1258ed5238817391e6cf21f33a028b42c4865995f87f1a9c561
+sha256,docs/research/review-records/t1207-824fa8/r0-antigravity-inv130.json,6975b7c341086d69d742215d97fb0af8a65b1dccf45ff2a2993e7731bbaa838a
+sha256,docs/research/review-records/t1207-a717e8/r0-antigravity-inv117.json,c2ac6e6cc6e4126d5f48807197bcbf1de51858bc56d1e977e0f843aaeb216e0f
+sha256,docs/research/review-records/t1207-a717e8/r1-antigravity-inv119.json,d729b80d1ec28cac69cc719fedc49c5fe9a4147598c6ac66cd8a77c4377e5e9d
+sha256,docs/research/review-records/t1208-147b11/r0-antigravity-inv151.json,d2e051536f08d1064e330e8ef70a5051268381cc4c50935aae3cea7d3d4bbae3
+sha256,docs/research/review-records/t1208-2a9e35/r0-claude-inv156.json,4a1c3c7d1e80ae220d8f9f4b2ceffe55c8370c59001fec6aa582b7e411903046
+sha256,docs/research/review-records/t1208-776601/r0-antigravity-inv143.json,6a595b6e47ed59d858333027c2f014d671fe221cb3da2f4293949921e867696a
+sha256,docs/research/review-records/t1208-9b10a8/r0-antigravity-inv146.json,d5780fedf00b5216e70ac11b65a2443c0cff1ec2dc85c72302d238a2fb93aabe
+sha256,docs/research/review-records/t1208-9b10a8/r1-antigravity-inv148.json,707b158cd17711cbf8d4b41a6badc5bd983c75114329a7deacdbf7dd31f19011
+sha256,docs/research/review-records/t1210-6c36f2/r0-antigravity-inv184.json,c234fbf23d7c5bb54f1d8da5b8325a228d2d9471f3eb9424c258fbecbeecf0e9
+sha256,docs/research/review-records/t1210-6c36f2/r1-antigravity-inv186.json,1498d4363b36eeb0ae89023e7bf129476bc0bd3cb04828692900f36aac862d1e
+sha256,docs/research/review-records/t1210-829561/r0-claude-inv192.json,ce3084c6bdf0a0b334086af0e7e81ecdea048e1dc4c631c231fc475b9acc6049
+sha256,docs/research/review-records/t1210-96c6cf/r0-claude-inv189.json,b98e35e981964233a388ba9bc40fd5a5b94d6a534bd3e4d1b02a5126c7e61f86
+sha256,docs/research/review-records/t1210-a1312b/r0-antigravity-inv181.json,6be0b98ee36b0f7227f97085a4c2753762a7bca94286c02cfdc3d47c7836eae5
+sha256,docs/research/review-records/t1210-cbd0bf/r0-antigravity-inv167.json,af9ebb907d80cce24e80ac3e4da8316a2abd189a0c2b692fa37eecabfc966ebb
+sha256,docs/research/review-records/t1210-cbd0bf/r1-antigravity-inv169.json,c720feb35d889c8b345be9449f3f7dd220cdb8f5ea70d29139427ce7516d9843
+sha256,docs/research/review-records/t1210-ea4361/r0-claude-inv196.json,96cc7744d43faecd50a141071792b0cbf619e0b68456533efe218608a552fbd3
+sha256,docs/research/review-records/t1210-ea4361/r1-claude-inv198.json,d953a81a8fc14822f7cb3a08fe6450d84e95b9142e45da773defcfade56e1680
+sha256,docs/research/review-records/t1210-ec4131/r0-codex-inv172.json,4bce34fa631d13c056de8eee9f02bf66b35dc6d1d38889e6faa0326fbbcef1f3
+sha256,docs/research/review-records/t1210-ec4131/r1-codex-inv174.json,bf9d18656ac4dc72591ec4797a5a6cfa5251c6eda68345269db6aaa94407f524
+sha256,docs/research/review-records/t1210-ec4131/r2-codex-inv176.json,cd2c6f50fe01cd0366b5c9ce1a2a4a3db58e4beb62ba30680c598374cc67f7ff
+sha256,docs/research/review-records/t1210-ec4131/r3-antigravity-inv178.json,957dbf8c917fb63219a4343dbd25773d523936c26cbe25ca7ceb04278c0f0428
+sha256,docs/research/review-records/t1211-05364a/r0-claude-inv230.json,33d60aab7ce894fe0c9542120ef75801737b131b073dcc3bf65e4f74cd55075d
+sha256,docs/research/review-records/t1211-05364a/r1-claude-inv233.json,c6ef38de6d05d846ef36c23ecf515930d57567f0597c1b716e9acd01a41c1ea1
+sha256,docs/research/review-records/t1211-05f578/r0-codex-inv221.json,3519edf1305212c0689997c7b984bbc83bcd824ddb3458647c1177a33282e580
+sha256,docs/research/review-records/t1211-05f578/r1-codex-inv223.json,d11640e3b686bc2b04c10dc84c2952a54cfc55fedd71534b08ebbbf8f62b5258
+sha256,docs/research/review-records/t1211-05f578/r2-codex-inv225.json,fd326eb4bf575869f4fc9bf66b85a0425ee7ee5513ab4d5b482cc411dc4a0dc5
+sha256,docs/research/review-records/t1211-05f578/r3-antigravity-inv227.json,8ae5147e116a1e6b5f81780830279855bfca008a4626471c4db63dd514404fd8
+sha256,docs/research/review-records/t1211-37357c/r0-antigravity-inv218.json,55140e8b5daee135b94ed097ff0422fe2215756c3227219f9c2bc34e5957b790
+sha256,docs/research/review-records/t1211-511490/r0-antigravity-inv213.json,068a4621b7d0b2bab92b0e81dd1f8c150d4351c01c4bfc0e92efb0064cbd92cb
+sha256,docs/research/review-records/t1211-511490/r1-antigravity-inv215.json,ffdc706a6d016e6ccb72edcc26f6791344a912ea12b26598360a17e20c797e64
+sha256,docs/research/review-records/t1211-7405d0/r0-antigravity-inv208.json,b8154e98b0b2c5af5ad56648077b7eef5686e1b435c13469865805e091539285
+sha256,docs/research/review-records/t1211-7405d0/r1-antigravity-inv210.json,491c4d76e5b89b9b8a1e7e5cac91e9f69a86b03150c4cb6a2bf045359e03e47e
+sha256,docs/research/review-records/t1212-275287/r0-claude-inv257.json,8b9b7c6b4139f8b1299150f527c9072fc69c156c704023ce262e15fdae5f4686
+sha256,docs/research/review-records/t1212-7c23c7/r0-codex-inv249.json,d2b49529ec87f3270cd0a64cf0e0095c37a464811b7108601b059983708a8398
+sha256,docs/research/review-records/t1212-7c23c7/r1-antigravity-inv251.json,2c9a3be5fac24e8c63efa34f0471abec8ab2a52bca657b6d5fed4be6bf87be95
+sha256,docs/research/review-records/t1212-999423/r0-antigravity-inv246.json,d490fc3d363eee9bb9f5b1d3475debe2466decd15edca23c0a79d9716fa4dfd1
+sha256,docs/research/review-records/t1212-b1a18a/r0-claude-inv260.json,22803a7ecbc8886a10a099ff28e7f5d6276d167fe9b0a2a73bf6ef847c480212
+sha256,docs/research/review-records/t1212-bb57b0/r0-claude-inv254.json,b2810fee65556be4fae17406f6c9496e873dbcdb0ddb7583691c14821ed52bab
+sha256,docs/research/review-records/t1212-bd74a9/r0-antigravity-inv236.json,708ccca2e749ebf8165e68cd854aafbc27b0554ccab7a0dc5d80ae2220fa84c8
+sha256,docs/research/review-records/t1212-bd74a9/r1-antigravity-inv238.json,0484f01280a6dbdc332936c588cb2dc1a205ed3975d8d2a044f43ab6b90de3a6
+sha256,docs/research/review-records/t1213-1d0a89/r0-claude-inv289.json,e7540206db7f81c3037445ef25c365e00fb49e244bc2796c80bcef252cb33056
+sha256,docs/research/review-records/t1213-a5a06d/r0-claude-inv276.json,269179b6707cc877697816505dbd320037fbb8a8567661d48e3de7456f16d595
+sha256,docs/research/review-records/t1213-a5a06d/r1-claude-inv278.json,30b5a3f0c7f3063a7fc858a09c2e1f74c897b9371e63a7cf34aee16b2cad20e7
+sha256,docs/research/review-records/t1213-ad4e72/r0-claude-inv273.json,af22a7180852fe926cf14088412daa1fe9140f777745ff385c93daace9e0e4bf
+sha256,docs/research/review-records/t1213-bb42eb/r0-claude-inv268.json,aec7603f201da050c57f5085403c8623a96006283e85447b3deeabdf5c8020b1
+sha256,docs/research/review-records/t1213-bb42eb/r1-claude-inv270.json,b95ba5ef1214bed391138e9d6c77b230ea787b4f328437c462182ebbe62bcafd
+sha256,docs/research/review-records/t1213-bd64a8/r0-claude-inv265.json,2bff9ca0ab399cb07cff6b7dd664c8482823da44184f0c12881870b047a775c9
+sha256,docs/research/review-records/t1213-fc9191/r0-claude-inv281.json,bf1395d2fe241cf9a5233fe03c6ce77f0a24cb4729dc47dd0085297d6fcced29
+sha256,docs/research/review-records/t1213-fc9191/r1-claude-inv283.json,31bda5d077f0315230e6c5ff4b49099aec55f3a694fd79167a73a09dc8a7147b
+sha256,docs/research/review-records/t1213-fc9191/r2-claude-inv285.json,54ef4125218b8f1b6b66af8d5f179829a8da6127353569147727d7c086bc2c52
+sha256,docs/research/review-records/t1214-3839e7/r0-claude-inv317.json,3ec2efebba5e459fc468a6e0eaa8479e6800e3afc395b84d75fe7ccee0018e4d
+sha256,docs/research/review-records/t1214-581e15/r0-antigravity-inv309.json,3b5726508867a7eb33a190ca04d168916e67ed6c00b9ee650f17dc7388f8c711
+sha256,docs/research/review-records/t1214-581e15/r1-antigravity-inv311.json,93b0ad60aa55b9157b1d2a1ef6e41d10c537f962db93b53594e05331ea61ba3e
+sha256,docs/research/review-records/t1214-5a204a/r0-claude-inv320.json,7019f815b324192f5eef34a50b4e57c6b61b5b7ebc619bca32dcec5800beb2d7
+sha256,docs/research/review-records/t1214-5a204a/r1-claude-inv322.json,7a1ef25e026824d61d191834eb0835f95053771a76f35746eca2474da7402ad2
+sha256,docs/research/review-records/t1214-9a2297/r0-antigravity-inv292.json,848be17909bd6c70a22c8f0d82b057d5fb76b1841c995f696c06a0e5097ba15d
+sha256,docs/research/review-records/t1214-9a2297/r1-antigravity-inv294.json,8597584eb86e873da2de76be8dbfe3fd9b3033776fe48aa8946eebdde8156ef3
+sha256,docs/research/review-records/t1214-ae60a6/r0-claude-inv297.json,6798686372008fbff15adae938589bd8fc1210c501dfb4b7efc5f8f156bf0948
+sha256,docs/research/review-records/t1214-db8edc/r0-claude-inv314.json,7b6fad7ba088960c534fb9b28481585d196925b0a5bd2a898c6fef950625d462
+sha256,docs/research/review-records/t1215-092a33/r0-antigravity-inv327.json,ab553c6c05c90aa42c74f5221dd0edc1981b73f33cde9ed1f386dd6df4b33bb7
+sha256,docs/research/review-records/t1215-19c1fb/r0-antigravity-inv335.json,295f0a56bd2aed41b73bfb0d56631e5feef5c3d3ebeccef9936d7590ec57a6c4
+sha256,docs/research/review-records/t1215-1daa8e/r0-antigravity-inv343.json,ea7c6a9838e72dd106d9771d5341b9bb2857740ace30dbe5cb90e778ae83c78a
+sha256,docs/research/review-records/t1215-1daa8e/r1-antigravity-inv345.json,2cafe659b9320621717883d54d8261e921adefcef420a6e3d9eb525a10ca28f3
+sha256,docs/research/review-records/t1215-1daa8e/r2-antigravity-inv347.json,a6cca132942003739b8e8d1b2e23af5d2b78ec6eb6c9298c645b8fd4d6c8251c
+sha256,docs/research/review-records/t1215-769a7e/r0-claude-inv338.json,e06b0c44195b6a3ed6a679f81b273faa454f341eed673bf92caa08efa32b193f
+sha256,docs/research/review-records/t1215-769a7e/r1-claude-inv340.json,9ff576dcff47b3e74ebe2e6d13393b5499bf7af078c90048d4107974d08ad37d
+sha256,docs/research/review-records/t1215-a78a54/r0-claude-inv350.json,cd9f570acaadf1c2aec6e966a2c195891027a4c0c2c637fb29878070028371a6
+sha256,docs/research/review-records/t1215-a78a54/r1-claude-inv363.json,8a6bde2a4b97fe0c5ba3c081374336a0009d828c42e124600cff0a501880e904
+sha256,docs/research/review-records/t1217-68c357/r0-antigravity-inv378.json,96d9ee28895e3090fd6a25145f0725e6e18ea9973f572ce0a9942cc57359a563
+sha256,docs/research/review-records/t1217-9d71bd/r0-codex-inv394.json,fd3b1ea8f0029df57d62fbeba0c2a6a956ca2a850f480f6724cdedc3fe8e0611
+sha256,docs/research/review-records/t1217-9d71bd/r1-antigravity-inv396.json,63dc19e07090d6cc5fa125de947a1d188cfa1b62f9648868dc30f5d270544400
+sha256,docs/research/review-records/t1217-a9bb50/r0-antigravity-inv388.json,60e2b3c9a6ccfd7c6c81ff96e3103c883755fc0ed407f49effef40ebbecc9c99
+sha256,docs/research/review-records/t1217-ccc35d/r0-claude-inv382.json,e8efcacbb14aa547656228480ae0c821b28cc0dbd450c1c53f8cc4d45481019d
+sha256,docs/research/review-records/t1217-d9fe6b/r0-claude-inv391.json,99fd9118e85b0859ee5b82c36edc78c3985b266ff85d6e99873aed3a9272743f
+sha256,docs/research/review-records/t1218-51f576/r0-claude-inv413.json,a050ddd218985d6827414add680e92b73dbe302c4663f2c7db89ad59e2907a63
+sha256,docs/research/review-records/t1218-51f576/r1-claude-inv415.json,80c63cbfaea856fa7f8296aab01e1f508a8b381f9f9b6e1a9ac9782233f17ead
+sha256,docs/research/review-records/t1218-812684/r0-claude-inv418.json,f2ef6d2412352a002d320d6371207f66921f6215c61dfc38706cc5550e029358
+sha256,docs/research/review-records/t1218-812684/r1-claude-inv420.json,e66ce02b351a106fc49187b338e61e40a49ac8a538ac036afa86cc3d426e0083
+sha256,docs/research/review-records/t1218-b8f3c4/r0-antigravity-inv408.json,c3b65e2f56dd691de2d33916382bbfbadcd05a99e7943c62615aa349a03ec9e3
+sha256,docs/research/review-records/t1218-b8f3c4/r1-antigravity-inv410.json,4826d855df09ca4170120aa81a45e15912632ff63e0781bfc47afa54616b16db
+sha256,docs/research/review-records/t1218-b9a6ae/r0-claude-inv401.json,7e0087e3117ec9e136d43ff4bb3e1ec3339483f6fbd95e602e19dc23dfcf7bfe
+sha256,docs/research/review-records/t1218-b9a6ae/r1-claude-inv403.json,c6c09b53370e9ade67c9a25fde67dce1acf233b19f26832fcd100545781fa37b
+sha256,docs/research/review-records/t1218-b9a6ae/r2-claude-inv405.json,89919dbf0a0280c08582c337fd59688ef8556ebdb1a3b4fb237ff6c5df98edb6

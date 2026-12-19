@@ -1,0 +1,29 @@
+quantity,bc,step,admissible,x_inf,u,order,note
+X3,two,h@s=1,1,1.0193749328,1.119e-04,2.6171,power-law
+X3,two,h@s=1.25,1,1.0193110068,1.804e-04,2.2697,power-law
+X3,two,h@s=1.5,1,1.0192759171,2.203e-04,2.1424,power-law
+X3,two,L,1,1.0191936851,8.223e-05,1.9492,power-law
+X3,two,RESULT,1,1.0191936851,3.025e-04,,
+X3,origin,h@s=1,1,1.0155554223,1.223e-04,2.5448,power-law
+X3,origin,h@s=1.25,1,1.0177244599,1.840e-04,2.2558,power-law
+X3,origin,h@s=1.5,1,1.0185048030,2.217e-04,2.1377,power-law
+X3,origin,L,1,1.0192336007,7.288e-04,3.9924,power-law
+X3,origin,RESULT,1,1.0192336007,9.505e-04,,
+X1(descriptive),two,h@s=1,1,1.0045123420,2.314e-04,0.7150,power-law
+X1(descriptive),two,h@s=1.25,0,,,0.2960,"order outside (0.5, 4.0)"
+X1(descriptive),two,h@s=1.5,1,1.0044307043,8.090e-06,,flat
+X1(descriptive),two,RESULT,0,,,,fallback S150_H16=1.0044307043 span=2.368e-04
+X1(descriptive),origin,h@s=1,1,1.0073219691,2.207e-04,0.6794,power-law
+X1(descriptive),origin,h@s=1.25,0,,,0.2302,"order outside (0.5, 4.0)"
+X1(descriptive),origin,h@s=1.5,1,1.0050625840,7.447e-06,,flat
+X1(descriptive),origin,RESULT,0,,,,fallback S150_H16=1.0050625840 span=2.052e-03
+X2(descriptive),two,h@s=1,0,,,,"order outside (0.5, 4.0)"
+X2(descriptive),two,h@s=1.25,1,1.0045836511,6.563e-06,,flat
+X2(descriptive),two,h@s=1.5,0,,,4.6359,"order outside (0.5, 4.0)"
+X2(descriptive),two,RESULT,0,,,,fallback S150_H16=1.0045891621 span=1.013e-04
+X2(descriptive),origin,h@s=1,0,,,,"order outside (0.5, 4.0)"
+X2(descriptive),origin,h@s=1.25,1,1.0058886700,5.472e-06,,flat
+X2(descriptive),origin,h@s=1.5,0,,,4.4237,"order outside (0.5, 4.0)"
+X2(descriptive),origin,RESULT,0,,,,fallback S150_H16=1.0052410209 span=2.362e-03
+VERDICT,limit,UNDECIDED,,,,,tc:UNDECIDED or:UNDECIDED
+VERDICT,bc,BC-CONSISTENT-LIMIT,,,,,|d|/(U_tc+U_or)=0.032

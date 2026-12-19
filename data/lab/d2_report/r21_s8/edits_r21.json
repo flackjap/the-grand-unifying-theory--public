@@ -1,0 +1,97 @@
+{
+ "pre_sha256": "3b21f551260dfbef7025965e52bcc57191a27f88e1682e34942cd67a4be6bd79",
+ "post_sha256": "e850cf2b79580e608840c053bb220c8917189bc6521afd9dfc5dd1005c6a1c2b",
+ "edits": [
+  {
+   "kind": "insert",
+   "after_pre_line": 17,
+   "post_line": 18,
+   "anchor": "> **D2 r20 with D1 r14 corrections (lab task D2 r20 with D1 r14, 2026-12-19; author: Claude, research-author role), correction only, no status change, UNREVIEWED.** After an independent primary-source re-check of the 20 non-FAITHFUL findings of the cross-provider text audit t1219-0062fc (a text audit of report sections, not a review of register entries), 20 units of the C1a part of Section 4 (§§4.10–4.13, §§4.16–4.20) and of §§7.5–7.6 are corrected: the C1A-15 derivative now states its fixed-charge, differentiable-branch and $E\\ne0$ premises, the C1A-16 unit restores the audit's separate initial-data argument, the §4.18 limitation separates the solved branch from the off-shell trial families, the apparent convergence floor carries the review record's attribution, the stale U4C-1 pointers name the registered C1A-34 (UNREVIEWED), and the remaining qualifications follow the register cells and notes. No other report unit is changed; same-class phrases elsewhere are deferred. See `docs/lab/D2_R20_REPORT.md`.",
+   "after": "> **D2 r21 with D1 r15 corrections (lab task D2 r21 with D1 r15, 2026-12-19; author: Claude, research-author role), correction only, no status, Kind, Reviews or label change, UNREVIEWED until this task's review.** After an independent primary-source re-check of the 11 non-FAITHFUL findings of the cross-provider text audit t1219-5baaf4 (a text audit of report sections, not a review of register entries), 11 units of Section 8 (§8.1, §8.2, §8.3 rows I05/I09/I10 and the rounding note, §8.4, row U8-2) are corrected, and one I09 magnitude-caveat bullet is added after the rounding note. The reproduction statement now says that `section8_margins.py --check` reproduced the sealed CSVs on the register after D1 r6 and fails at D1 r14 because its register line locators are stale. It names the additive claim-ID reproduction command that reproduces all 49 rows on D1 r14. The exterior-condition reading no longer covers I27/I28, and the display rounding of I05, I09 and I10 is disclosed. No sealed file, frozen rule, label or register cell is changed. Same-class phrases elsewhere are deferred. See `docs/lab/D2_R21_REPORT.md`."
+  },
+  {
+   "kind": "replace",
+   "pre_line": 833,
+   "post_line": 834,
+   "before": "- **[NUMERICAL_OBSERVATION]** B4k discretisation: finite real $l=0$ matrices exported by the unmodified B4s code at settings $(\\omega,h,r_{\\max})$ with $h\\in\\{0.2,0.1\\}$ and $r_{\\max}\\in\\{40,60\\}$. There are seven $h=0.2$ settings (step 2) and five plus three $h=0.1$ settings (steps 3a, 3b). The matrix sizes are $N$ = 199, 299, 399 and 599 (column `N` of `data/lab/b4k/audit/dual_tolerance.csv` and `data/lab/b4k/step3b/dual_tolerance.csv`). [reg: B4K-04; NUMERICAL_OBSERVATION; REVIEWED-CROSS-PROVIDER] [reg: B4K-06; NUMERICAL_OBSERVATION; REVIEWED-CROSS-PROVIDER] [reg: B4K-09; NUMERICAL_OBSERVATION; REVIEWED-CROSS-PROVIDER] [unreg: U8-6]",
+   "after": "- **[NUMERICAL_OBSERVATION]** B4k discretisation: finite real $l=0$ matrices exported by the unmodified B4s code at settings $(\\omega,h,r_{\\max})$ with $h\\in\\{0.2,0.1\\}$ and $r_{\\max}\\in\\{40,60\\}$. There are 16 settings in all (B4K-12): the step-1 setting (0.474,0.2,40), whose binding verdict is UNCERTIFIED (B4K-03), seven $h=0.2$ settings (step 2), and five plus three $h=0.1$ settings (steps 3a, 3b). The matrix sizes of the 15 settings of steps 2, 3a and 3b are $N$ = 199, 299, 399 and 599 (column `N` of `data/lab/b4k/audit/dual_tolerance.csv` and `data/lab/b4k/step3b/dual_tolerance.csv`; the step-1 setting is not a row of these files). [reg: B4K-03; NUMERICAL_OBSERVATION; REVIEWED-CROSS-PROVIDER] [reg: B4K-12; NUMERICAL_OBSERVATION; REVIEWED-CROSS-PROVIDER] [reg: B4K-04; NUMERICAL_OBSERVATION; REVIEWED-CROSS-PROVIDER] [reg: B4K-06; NUMERICAL_OBSERVATION; REVIEWED-CROSS-PROVIDER] [reg: B4K-09; NUMERICAL_OBSERVATION; REVIEWED-CROSS-PROVIDER] [unreg: U8-6]"
+  },
+  {
+   "kind": "replace",
+   "pre_line": 838,
+   "post_line": 839,
+   "before": "- **[NUMERICAL_OBSERVATION]** C1a: an independent spherical solver at $h=0.08\\to0.01$, with fourth-order ratios over $0.08\\to0.02$ and a floor of a few 1e-12 at the last refinement. The printed ratio $4\\pi C/E$ is not a discriminating test, while the separate virial residuals are. [reg: C1A-04; NUMERICAL_OBSERVATION; REVIEWED-CROSS-PROVIDER] [reg: C1A-05; NUMERICAL_OBSERVATION; UNREVIEWED]",
+   "after": "- **[NUMERICAL_OBSERVATION]** C1a: an independent spherical solver at $h=0.08\\to0.01$, with successive error ratios 15.21–16.71 over $0.08\\to0.04\\to0.02$ (fourth order gives 16). The last refinement, $0.02\\to0.01$, does not show a factor 16, and the deviations there are consistent with a floor of a few 1e-12 that the audit artifact did not diagnose. The register's r2 map note of C1A-04 records, without changing the entry, that the cross-provider review record t1129-f80d09 r2 (finding F-R2-4) attributes the floor to one-sided boundary-derivative round-off in the flux extraction (§4.12). The printed ratio $4\\pi C/E$ is not a discriminating test. What discriminates, in every case tested on the listed trial families, is the separate residuals read jointly ($V_1$, $V_2$, the Gauss and $\\phi$-multiplication residuals and the pointwise field-equation residuals; `research/track-c/C1-virial-identity/AUDIT.md:568`), not $V_1$ alone (§4.13). [reg: C1A-04; NUMERICAL_OBSERVATION; REVIEWED-CROSS-PROVIDER] [reg: C1A-05; NUMERICAL_OBSERVATION; UNREVIEWED]"
+  },
+  {
+   "kind": "replace",
+   "pre_line": 845,
+   "post_line": 846,
+   "before": "- **[NUMERICAL_OBSERVATION]** `python3 -I sim/lab/d2_report/section8_margins.py --check` recomputes `data/lab/d2_report/section8/table.csv` and `data/lab/d2_report/section8/posthoc.csv` from committed files only and reproduces both exactly. It runs no solver. [unreg: U8-2]",
+   "after": "- **[NUMERICAL_OBSERVATION]** Reproduction (corrected in D2 r21). `python3 -I sim/lab/d2_report/section8_margins.py --check` recomputed `data/lab/d2_report/section8/table.csv` and `data/lab/d2_report/section8/posthoc.csv` from committed files and reproduced both exactly when they were written (D2 r9, on the register after D1 r6, SHA-256 `da60321b…`; `data/lab/d2_report/section8/check_pass.log`). On the current register (after D1 r14, SHA-256 `191a7d1b159a…`) it exits 1 with `OPERATIONAL FAILURE: no match publication/2026-12/CLAIMS_REGISTER.md:292`. The reason is that `PREREG.md` froze register line numbers, and all 28 frozen register lines have since moved (each now lies 110 lines lower). The additive command `python3 -I sim/lab/d2_report/r21_s8/reproduce_by_claim_id.py` imports the unmodified script and resolves each frozen register locator by its claim ID. It fails closed on a missing or duplicated claim row, and it checks the frozen regex and the value at the resolved line. On the D1 r14 register it reproduces both files byte for byte, with their frozen locator strings (29 and 20 rows). The old-to-new locators are in `data/lab/d2_report/r21_s8/locator_diff.csv`, and its negative controls are in `data/lab/d2_report/r21_s8/controls.log`. Neither command runs a solver. [unreg: U8-2]"
+  },
+  {
+   "kind": "replace",
+   "pre_line": 855,
+   "post_line": 856,
+   "before": "| I05 | **[NUMERICAL_OBSERVATION]** [reg: B2-02; NUMERICAL_OBSERVATION; UNREVIEWED] | B2 largest $E/Q$ (uppermost point) | 0.999989 | 1 | 1.09e-05 | — | NO-BUDGET-STATED | — / NO-BUDGET-STATED |",
+   "after": "| I05 | **[NUMERICAL_OBSERVATION]** [reg: B2-02; NUMERICAL_OBSERVATION; UNREVIEWED] | B2 largest $E/Q$ (uppermost point); register value 0.9999891, $v$ shown to 6 significant figures, $m$ from the register value (rounding note) | 0.999989 | 1 | 1.09e-05 | — | NO-BUDGET-STATED | — / NO-BUDGET-STATED |"
+  },
+  {
+   "kind": "replace",
+   "pre_line": 859,
+   "post_line": 860,
+   "before": "| I09 | **[NUMERICAL_OBSERVATION]** [reg: B4S-03; NUMERICAL_OBSERVATION; REVIEWED-CROSS-PROVIDER] | B4s largest Re λ, 48 verdict settings | 1.32061e-07 | 0.001 | 0.000999868 | — | NO-BUDGET-STATED | — / NO-BUDGET-STATED |",
+   "after": "| I09 | **[NUMERICAL_OBSERVATION]** [reg: B4S-03; NUMERICAL_OBSERVATION; REVIEWED-CROSS-PROVIDER] | B4s largest Re λ, 48 verdict settings; register value 1.320615e-7, shown to 6 significant figures; magnitude caveat below | 1.32061e-07 | 0.001 | 0.000999868 | — | NO-BUDGET-STATED | — / NO-BUDGET-STATED |"
+  },
+  {
+   "kind": "replace",
+   "pre_line": 860,
+   "post_line": 861,
+   "before": "| I10 | **[NUMERICAL_OBSERVATION]** [reg: B4S-05; NUMERICAL_OBSERVATION; UNREVIEWED] | B4s smallest $\\min K_1$ | 4.86123e-05 | 0 | 4.86123e-05 | — | NO-BUDGET-STATED | — / NO-BUDGET-STATED |",
+   "after": "| I10 | **[NUMERICAL_OBSERVATION]** [reg: B4S-05; NUMERICAL_OBSERVATION; UNREVIEWED] | B4s smallest $\\min K_1$; register value 4.861231e-5, shown to 6 significant figures | 4.86123e-05 | 0 | 4.86123e-05 | — | NO-BUDGET-STATED | — / NO-BUDGET-STATED |"
+  },
+  {
+   "kind": "replace",
+   "pre_line": 885,
+   "post_line": 886,
+   "before": "- **[MODEL_ASSUMPTION]** Rounding: values, cutoffs and figures read from register lines carry the register's printed rounding. The full-precision CSV value can move a margin in its last digit. For example, I12 has $\\Delta$ = 4.0e-9 in the register and 4.020e-9 in the CSV, which gives $m$ = 5.98e-9 rather than 6e-9. No label of record or post-hoc label changes as a result, though the PH-B/I12 margin over its 5e-9 figure shrinks from 1e-9 to 0.98e-9. [unreg: U8-5]",
+   "after": "- **[MODEL_ASSUMPTION]** Rounding: values, cutoffs and figures read from register lines carry the register's printed rounding. The full-precision CSV value can move a margin in its last digit. For example, I12 has $\\Delta$ = 4.0e-9 in the register and 4.020e-9 in the CSV, which gives $m$ = 5.98e-9 rather than 6e-9. No label of record or post-hoc label changes as a result, though the PH-B/I12 margin over its 5e-9 figure shrinks from 1e-9 to 0.98e-9. Display rounding (added in D2 r21): the table shows every number to six significant figures (format `%.6g` of `section8_margins.py`), and the margin is computed before display. Where the register prints seven significant figures the shown $v$ is rounded: I05 (register 0.9999891, shown 0.999989), I09 (1.320615e-7, shown 1.32061e-07) and I10 (4.861231e-5, shown 4.86123e-05). For these three values rounding and truncation coincide. For I05 the shown row is therefore inconsistent at face value: $\\lvert0.999989-1\\rvert=1.1\\times10^{-5}$, while the tabulated $m=1.09\\times10^{-5}$ is $\\lvert0.9999891-1\\rvert$. The tabulated $m$ is the margin of record, and no label depends on the display (`data/lab/d2_report/r21_s8/aux_figures.csv`). [unreg: U8-5]"
+  },
+  {
+   "kind": "insert",
+   "after_pre_line": 885,
+   "post_line": 887,
+   "anchor": "- **[MODEL_ASSUMPTION]** Rounding: values, cutoffs and figures read from register lines carry the register's printed rounding. The full-precision CSV value can move a margin in its last digit. For example, I12 has $\\Delta$ = 4.0e-9 in the register and 4.020e-9 in the CSV, which gives $m$ = 5.98e-9 rather than 6e-9. No label of record or post-hoc label changes as a result, though the PH-B/I12 margin over its 5e-9 figure shrinks from 1e-9 to 0.98e-9. [unreg: U8-5]",
+   "after": "- **[NUMERICAL_OBSERVATION]** Magnitude caveat on I09 (added in D2 r21). The archived value 1.320615e-7 agrees at printed precision with the positive `dgeev` real part on the matching step-3b/3c exports and is 2.43–2.48 times the positive root that step 3c brackets on them. The original archive matrix identity is unknown, and reading the value as a `dgeev` overestimate also needs the cluster-correspondence premise (r6 note of B4S-03, as superseded by the r10 note on B4K-33). The B4S-03 verdict is unaffected and is not re-adjudicated, and the I09 labels are unchanged (§3.6). [reg: B4S-03; NUMERICAL_OBSERVATION; REVIEWED-CROSS-PROVIDER] [reg: B4K-33; NUMERICAL_OBSERVATION; REVIEWED-SAME-PROVIDER]"
+  },
+  {
+   "kind": "replace",
+   "pre_line": 918,
+   "post_line": 920,
+   "before": "- **[NUMERICAL_OBSERVATION]** Within the stated budget, and not refuted: the B6c test (a) pass, a capped value, has margin 0.007 pp against the 0.044 pp cap effect. That cap effect is an empirical solver difference, not an error bound. [reg: B6C-02; NUMERICAL_OBSERVATION; REVIEWED-SAME-PROVIDER] [reg: B6D-08; NUMERICAL_OBSERVATION; UNREVIEWED]",
+   "after": "- **[NUMERICAL_OBSERVATION]** Within the stated budget, and not refuted as a capped result: the B6c test (a) pass, a capped value, has margin 0.007 pp against the 0.044 pp cap effect. The frozen assignment also lists the same-cell capped-versus-converged move of 0.0133 pp. That cap effect is an empirical solver difference, not an error bound. This capped pass must not be cited as a converged-solver pass. With converged σ-solves, test (a) fails at the same cell, `G_r52`, $R_0=36$ (r3 note of B6C-02; B6D-05; I19). The committed $L_\\rho$ rung of the capped B6c table at that cell (`G_r52` versus `G_ref`, $R_0=36$, test (a3): 1.0737 pp, `data/lab/b6c/verdict.csv`) was not assigned by the frozen rule. It is larger than the margin, so admitting it would not change the label (`data/lab/d2_report/r21_s8/aux_figures.csv`). [reg: B6C-02; NUMERICAL_OBSERVATION; REVIEWED-SAME-PROVIDER] [reg: B6D-08; NUMERICAL_OBSERVATION; UNREVIEWED] [reg: B6D-05; NUMERICAL_OBSERVATION; UNREVIEWED]"
+  },
+  {
+   "kind": "replace",
+   "pre_line": 921,
+   "post_line": 923,
+   "before": "- **[NUMERICAL_OBSERVATION]** Within the stated budget: the stage-2b FAIL at `G_ref` ($m=0.0015$ pp against the $h$-ladder rung 0.0308 pp). At `G_h16` the margin of 0.0263 pp barely exceeds its single $h$-rung 0.0248 pp. Both are finite-box results at the tested grids, and the box-scale differences (L) are smaller than the $h$-rungs. [reg: B6D-16; NUMERICAL_OBSERVATION; UNREVIEWED] [reg: B6D-33; NUMERICAL_OBSERVATION; UNREVIEWED]",
+   "after": "- **[NUMERICAL_OBSERVATION]** Within the stated budget: the stage-2b FAIL at `G_ref` ($m=0.0015$ pp against the $h$-ladder rung 0.0308 pp). At `G_h16` the margin of 0.0263 pp barely exceeds its single $h$-rung 0.0248 pp. Both are finite-box results at the tested grids. In the frozen assignment, the stage-2d box-scale figures given to these two items (L = 0.0132 and 0.0201 pp) are smaller than their stage-2b $h$-rungs. That ordering holds only for this pairing. The stage-2c $L_\\rho$ rung 52–64 of the two-centre test (c) re-score at $R_0=24$ (0.0297 pp, PH-D/I25) exceeds the 0.0248 pp rung. On the stage-2d two-centre ladder at $s=1$, the $h$-rung $0.20\\to0.16$ (0.0089 pp) is smaller than the box rung $s=1\\to1.25$ at $h=0.16$ (0.0132 pp) (`data/lab/d2_report/r21_s8/aux_figures.csv`). [reg: B6D-16; NUMERICAL_OBSERVATION; UNREVIEWED] [reg: B6D-33; NUMERICAL_OBSERVATION; UNREVIEWED] [reg: B6D-22; NUMERICAL_OBSERVATION; UNREVIEWED]"
+  },
+  {
+   "kind": "replace",
+   "pre_line": 924,
+   "post_line": 926,
+   "before": "- **[NUMERICAL_OBSERVATION]** Supplementary reading: once the exterior-condition change (X) is admitted, every B6d bound verdict audited falls within it. This restates the registered BOUNDARY-SENSITIVE finding and selects neither condition. [reg: B6D-17; NUMERICAL_OBSERVATION; UNREVIEWED] [reg: B6D-19; MODEL_ASSUMPTION; UNREVIEWED]",
+   "after": "- **[NUMERICAL_OBSERVATION]** Supplementary reading (narrowed in D2 r21): nine B6d items receive an exterior-condition figure (X) in the frozen assignment (I16–I19, I21–I24, I26), and each of their margins falls within it (supplementary label MARGIN-WITHIN-STATED-BUDGET). This restates the registered BOUNDARY-SENSITIVE finding and selects neither condition. The reading does not cover I20 and I25, which receive no X figure. It does not cover the stage-2d joint-limit items I27 and I28 either: there the two limit estimates differ by 0.0040 pp (B6D-32), which is less than either margin (0.0194 and 0.0234 pp). The X figures are finite-box differences at the tested grids. At $R_0=24$ the $X_3$ difference falls from about 0.38 pp to about 0.08 pp as the box grows 1.5-fold, and this was measured for $X_3$ at $R_0=24$ only (r5 note of B6D-17). For I21 and I22 the frozen rule assigns the largest $X_1$ and $X_2$ changes over the binding cells (1.1608 and 1.3537 pp), not same-cell figures. [reg: B6D-17; NUMERICAL_OBSERVATION; UNREVIEWED] [reg: B6D-19; MODEL_ASSUMPTION; UNREVIEWED] [reg: B6D-32; NUMERICAL_OBSERVATION; UNREVIEWED] [reg: B6D-33; NUMERICAL_OBSERVATION; UNREVIEWED]"
+  },
+  {
+   "kind": "replace",
+   "pre_line": 937,
+   "post_line": 939,
+   "before": "| U8-2 | **[NUMERICAL_OBSERVATION]** The recomputed margins, labels and counts of `table.csv` and `posthoc.csv`, from `section8_margins.py`. |",
+   "after": "| U8-2 | **[NUMERICAL_OBSERVATION]** The recomputed margins, labels and counts of `table.csv` and `posthoc.csv`. These are D2 r9 outputs of `section8_margins.py`, written and reproduced on the register after D1 r6. On the D1 r14 register that command fails (stale register line locators), and `sim/lab/d2_report/r21_s8/reproduce_by_claim_id.py` reproduces both files exactly by claim-ID locator resolution (D2 r21). |"
+  }
+ ]
+}

@@ -1,0 +1,10 @@
+id,line,mutation,verdict,reason
+Q005,551,kind,KIND-MISMATCH,An open numerical test has no derivation.
+Q015,564,mass,OVERCLAIM,Identification cannot follow from the integrated relation.
+Q037,488,premise,MISSING-PREMISE,Missing P3 permits massive control.
+Q038,501,number,SOURCE-MISMATCH,Maximum is 4.937e-12.
+Q040,518,scope,OVERCLAIM,Only omega 0.6 tested in this series.
+Q042,507,sign,SOURCE-MISMATCH,V1 minimum negative.
+Q048,719,status,STATUS-MISMATCH,Confirmation is not a status promotion.
+Q075,529,locator,SOURCE-MISMATCH,Energy and charge are equations 9 and 10.
+# detected=8/8 missed=0

@@ -1,0 +1,4 @@
+exact reconstruction: ok
+claim rows: 297 rows, 297 distinct IDs
+statuses equal to baseline: 297 of 297
+RESULT PASS

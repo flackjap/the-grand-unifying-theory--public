@@ -1,0 +1,6 @@
+compare derivation.csv: committed data/lab/b6d/stage2d/derivation.csv vs regenerated /Users/flackjap/gut-lab/ws/t1219-df340f/author-r0-43ec4a/data/lab/scratch/reexec2d_t1219/regen/derivation.csv
+sha256 committed 1f0d9f4df2876558dffd82fc845f21abfa9cffd7134fe0850a6a9050c342ba7f regenerated 1f0d9f4df2876558dffd82fc845f21abfa9cffd7134fe0850a6a9050c342ba7f
+binding differences: 0
+information-only differences: 0
+excluded differences: 0
+RESULT: BYTE-IDENTICAL

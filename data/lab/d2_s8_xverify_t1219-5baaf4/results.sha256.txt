@@ -1,0 +1,23 @@
+# Revision 2 LF seal manifest (task t1219-5baaf4; answers review findings R1-F1..R1-F6).
+# Preserved r0 original CRLF digests & self-attested seal times (before patch LF normalization):
+#   r0_crlf recompute.csv     : 8d210a1918cfc5342ed23624d723443b7adc9f752f315bede7b2666ae7f62f38  (sealed_utc: 2026-12-19T09:54:54Z, prior to section8_margins.py)
+#   r0_crlf statements.csv    : 4d32a042dd3f8574e854c300b2c295d7af4717c8dfc8f26401224fd73777a6d1
+#   r0_crlf verdicts.csv      : 12ef45cbfc08eb21fc3bff20b023695562a8111746f24f04e0d876af9cf5bfd8
+#   r0_crlf primary_trace.csv : 8debc2cec0105861533e5aaad96378a4ee1c7d76cba487c1499772494e72295f
+#   r0_crlf controls_key.csv  : 7b7d3b52ec010bea9915581a869589bccb85fac983edff8c5ce14db07ba7919b  (sealed_utc: 2026-12-19T09:56:14Z, pre-grading)
+# Active revision-2 LF SHA-256 digests (0 CR bytes across all 15 hashed files):
+2dea17b79b5a432eb4110f6e9c5a4888eaa3d7c1eb8ca9f3e109f2fd06736690  research/track-d/D2-s8-xverify-t1219-5baaf4/PREREG.md
+1f55a6ffa40f108f5972d3ac0dcffa67e03c11bc13d9982863c33e26ea78c113  research/track-d/D2-s8-xverify-t1219-5baaf4/PREREG.sha256.txt
+50074945d41a8dd231095196dfe766b64f42e40f3857bc9650d3f2b292b150ea  research/track-d/D2-s8-xverify-t1219-5baaf4/VERIFICATION.md
+d471592ff6d89440bc655877af4dfd1fa655ac25f309a9046d4db30b10800b7a  data/lab/d2_s8_xverify_t1219-5baaf4/recompute.csv
+09bd71f81fc8e25cf1601cbb75ac8e8428c4f13c5ab57dbe425d6e6233272d81  data/lab/d2_s8_xverify_t1219-5baaf4/statements.csv
+1b840ccbd881d55d719fb70ae691371d5a124824dc9117639d2cc81539f68a4b  data/lab/d2_s8_xverify_t1219-5baaf4/verdicts.csv
+b8ea7a4734d3fa6dfd46a605be0d60d19fc9aac0798e543fc394afa8be0d767e  data/lab/d2_s8_xverify_t1219-5baaf4/primary_trace.csv
+e910a489d174130f5172387e2c2d67a8097d9e4e7422e804faa86b631a6f4f86  data/lab/d2_s8_xverify_t1219-5baaf4/coverage.log
+8422e60172b056f09881cfcd1b6e644c54da6ce5a9b322b911083570df4051a6  data/lab/d2_s8_xverify_t1219-5baaf4/controls.log
+e45d6db1550f393a4eb84938a58a095dbf7ff0a5c336ff0e91dde46e2f302925  data/lab/d2_s8_xverify_t1219-5baaf4/controls_key.csv
+8e70f6a0b7da1b273737222ca6fcd6082618a50406c7b83cb47c9ed70e61ef7e  data/lab/d2_s8_xverify_t1219-5baaf4/controls_key.sha256.txt
+225ccbbe670d6737932f0f3f48ceff1020de7580b4146cf703ce7d8602450885  data/lab/d2_s8_xverify_t1219-5baaf4/controls_variants.csv
+f03f21c1473362e80613cb445738a69cab92c239e46da2ab231ae1fc3f122eeb  sim/lab/d2_s8_xverify_t1219-5baaf4/recompute.py
+7b29df0214018f13f62f12167cfd276ddda0ba6e1e278588605adcadefe309e7  sim/lab/d2_s8_xverify_t1219-5baaf4/csv_crosscheck.py
+66c93fdb5e54d4746a17c4456b2e1c3407cedd932b768251854c4132454b2fb5  sim/lab/d2_s8_xverify_t1219-5baaf4/README.md

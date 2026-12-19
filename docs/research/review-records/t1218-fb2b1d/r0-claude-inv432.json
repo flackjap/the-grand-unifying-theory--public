@@ -1,0 +1,195 @@
+{
+  "schema": "gutlab-review-record/1",
+  "task_id": "t1218-fb2b1d",
+  "task_title": "D2 Section 9 standalone draft (size-bounded, pre-registered, no new physics): contribution provenance and review methodology, backed by a mechanical tally of register statuses and committed review-rec",
+  "track": "D",
+  "task_author_provider": "claude",
+  "reviewer_provider": "claude",
+  "reviewer_model": "claude-opus-5-5",
+  "reviewer_session": "6d3c2143-a40a-459a-86ec-72c610e2277a",
+  "invocation_id": 432,
+  "reviewed_at": "2026-12-18T13:11:18+01:00",
+  "independence": "same-provider",
+  "revision": 0,
+  "reviewed_patch_sha256": "7cbadec6b64cd015e45c51c50deac28f76bd4c9ca5b3ce33abf790e2b80a3fa4",
+  "integrated_revision": false,
+  "commit_sha": null,
+  "pr": null,
+  "verdict": "revise",
+  "review": {
+    "verdict": "revise",
+    "summary": "The mechanical work reproduces exactly. I re-ran the tally twice in scratch, and all four outputs were byte-identical to the committed files. SHA256SUMS verifies, and PREREG.md verifies against PREREG.sha256.txt. A parser I wrote myself gives the same register counts: 297 rows, 11 families, and the same per-family and per-status cells. It also gives the same review-record figures: 94 records, 55 task ids, the same pair × verdict table, 34 withheld records that are exactly the 34 with an empty title, and 0 independence inconsistencies. The input hashes, the status-rule hash and the owner-decision readings all match. The OD-012 heading is indeed absent. The checker passes, all 16/16 controls are rejected, and the logs are byte-identical. A build of verify_regressions in scratch reports 30 passed, 0 failed. The patch adds 15 new files, all inside scope_paths. It has no binaries and edits no frozen, register, report or article file.\n\nOne major problem remains, and it concerns how the header-consistency findings are interpreted. The draft and the author result present the six K1 MISMATCH units as understating review \"relative to the drafts' own rule\". That premise is the §3 editorial sentence (TR:33, \"This section is UNREVIEWED as a whole until a review record of task D2 accepts it\"), and §9.7 generalises it to every section. For D2 r3 and D2 r6, the section's own editorial (TR:337) says the opposite: \"a fresh-session same-provider read does not change that, and a cross-provider read is still required\". For D2 r5, r7 and r9, the editorials or headers use UNREVIEWED in a way consistent with 'no cross-provider read'. Only D2 r12 (TR:1020) carries the same rule wording as §3.\n\nSo the MISMATCH verdicts are correct under the pre-registered K1 premise. But calling them findings that the headers understate review against their own rule overreaches, and it could mislead the later correction task. The fix is to scope this text. No PREREG or verdict change is needed.\n\nThere are also minor problems:\n- §9.1 says each task has one reviewer provider, which the tally contradicts.\n- The checker's binding is narrower than the report claims: 8 of my 9 extra mutations were accepted, including a prose family promotion.\n- The aggregate-hash formula is described inconsistently.\n- The daily-report scan was not done. This is disclosed.",
+    "findings": [
+      {
+        "id": "F1",
+        "severity": "major",
+        "target": "SECTION9_DRAFT.md §9.7 (premise bullet and 'Every MISMATCH has the same direction…understate review…' bullet); REPORT.md §5; AUTHOR_RESULT claim 5 and negative_results[0]",
+        "finding": "The K1 premise is stated as 'the drafts' own rule that a section is UNREVIEWED as a whole until a review record of its task accepts it (technical report §3 editorial)'. The actual sentence at TR:33 is scoped to 'This section' (Section 3, D2 r2). Applied to other sections, it conflicts with their own editorial conventions. For D2 r3 and D2 r6 (header units TR:5:u1 and TR:5:u2), the section editorial at TR:337 states that 'a fresh-session same-provider read does not change that, and a cross-provider read is still required before publication use'. Under the section's own rule, then, UNREVIEWED is correct despite the accepting same-provider records. The D2 r9 header itself says 'UNREVIEWED; revised twice … after same-provider reviews; at most a same-provider review', which uses UNREVIEWED to mean no cross-provider read. The D2 r7 (TR:217) and D2 r5 (TR:659) editorials contain no record-acceptance rule. Only D2 r12 (TR:1020) repeats the §3 wording. The conclusion that the headers 'understate review relative to the drafts' own rule' is therefore not supported for at least two of the six units, and it is unclear for three more. The OPEN_QUESTION bullet treats the intended sense as unknown, although TR:337 answers it for D2 r3 and D2 r6.",
+        "evidence": "TECHNICAL_REPORT.md lines 33, 217, 337, 659, 946 and 1020 (grep 'UNREVIEWED as a whole'), and header line 8. header_consistency.csv rows TR:5:u1 and TR:5:u2 K1 MISMATCH. Related records t1210-ea4361/r1-claude-inv198.json and t1213-bb42eb/r1-claude-inv270.json (claude>claude, accept, integrated), confirmed by my own title match.",
+        "confidence": "high",
+        "requested_action": "Keep the pre-registered K1 verdicts, but quote the TR:33 premise accurately as 'This section …' and say that K1 extends it to every section. For each MISMATCH unit, add the section's own editorial convention with its line locator. State that TR:5:u1 and TR:5:u2 are consistent with the TR:337 section-local rule, and that D2 r12 is the only unit whose own editorial carries the §3 wording. Replace 'understate review relative to the drafts' own rule' with 'differ from the §3 rule as extended by K1'. Narrow AUTHOR_RESULT claim 5, the negative_results entry and REPORT §5 the same way, and record the change as a dated interpretation note, not as a PREREG change."
+      },
+      {
+        "id": "F2",
+        "severity": "minor",
+        "target": "SECTION9_DRAFT.md §9.1 bullet 3",
+        "finding": "'Each lab task has one AI provider as task author and one AI provider as reviewer' is contradicted by the committed records. Six task ids have records from two different reviewer providers (antigravity and codex): t1217-9d71bd, t1129-f80d09, t1212-7c23c7, t1210-ec4131, t1211-05f578 and t1203-57304c. The bullet cites the tally, which does not support it.",
+        "evidence": "Reviewer script grouping reviewer_provider by task_id over docs/research/review-records/*/*.json. No task has more than one author provider.",
+        "confidence": "high",
+        "requested_action": "Reword along these lines: each task has one author provider, each review record names one reviewer provider, and a task may have records from more than one reviewer provider. Bind the count of such tasks to a new tally row if a number is given."
+      },
+      {
+        "id": "F3",
+        "severity": "minor",
+        "target": "check_section9.py coverage; REPORT.md §2 ('binds every table cell and every bound number'); draft editorial ('The checker binds every number to the tally'); AUTHOR_RESULT notes",
+        "finding": "The checker enforces S1–S12 as pre-registered, but its guarantees are narrower than the report states. Numbers inside backticks and inside [src: …] are not bound. Status claims in prose are checked only through [fam:] tags. Record descriptions in prose are not checked against rec tags. The §9.7 'Task label' column is not compared. The current draft content is correct, which I verified by hand against my own recount, so this concerns the splice-time protection the section claims, not present correctness.",
+        "evidence": "Reviewer mutations (data/lab/scratch/rev/code/mut.py), all ACCEPTED (exit 0): rule lines `12-32`→`12-99`; entry-table lines changed; a prose sentence promoting B6 and B6C to 'REVIEWED-CROSS-PROVIDER as a whole' with no tag; §9.7 task label D2 r7→D2 r3; the B1 example record's providers flipped in prose; 'They do not inflate it'→'They inflate it'; 'open in name only; the owner settled it' added to an OD line; '99 accepted' inside a src tag. Only the 'peer reviewed' variant was rejected (S7).",
+        "confidence": "high",
+        "requested_action": "Narrow the binding claims in REPORT and the draft editorial to what S1–S12 actually check. Optionally, as a disclosed post-PREREG addition, add these checks: backticked line ranges against entry_table_lines and status_rule_lines, the §9.7 task_label column, and a prose scan for REVIEWED-* tokens next to family names that carry no fam tag."
+      },
+      {
+        "id": "F4",
+        "severity": "minor",
+        "target": "PREREG.md §2 and REPORT.md §3 (aggregate hash definition)",
+        "finding": "The two documents describe the review-record aggregate hash differently: PREREG says 'sorted `path  sha256` lines' and REPORT says 'sorted `sha256  path` lines'. The code hashes 'sha256  path' lines ordered by path, over all files under the directory. Neither description lets a reader reproduce the value without the code.",
+        "evidence": "tally_provenance.py:101,131. Path-ordered 'sha  path' lines reproduce 75160af2…ebcc. Lines sorted by their full text in either field order give different hashes (db2eb292…, 0393f26e…).",
+        "confidence": "high",
+        "requested_action": "Add a REPORT deviation note giving the exact formula: 'sha256  path' lines, ordered by relative path, newline-terminated."
+      },
+      {
+        "id": "F5",
+        "severity": "minor",
+        "target": "SECTION9_DRAFT.md §9.6 / task assumption 5",
+        "finding": "Daily reports were not scanned for reviews that have no committed record, so §9.6 gives no 'recorded in a daily report, no committed record' list. The gap is disclosed in the draft (§9.3) and in REPORT §8.",
+        "evidence": "REPORT.md §8; AUTHOR_RESULT negative_results[3].",
+        "confidence": "high",
+        "requested_action": "Either do the scan (pointers only, counting toward no status) or keep the disclosure and list it in §9.6 as a known provenance gap."
+      },
+      {
+        "id": "F6",
+        "severity": "suggestion",
+        "target": "SECTION9_DRAFT.md §9.1 bullet 5",
+        "finding": "The claim that advisor reviews under docs/research/steering/ are not review records is cited to the D1 r2 Terms, which mention 'advisor notes' but not docs/research/steering/. The claim follows from the Terms' definition of a review record (a JSON file under review-records/), but the cited text does not name the path.",
+        "evidence": "grep 'steering' in CLAIMS_REGISTER.md finds nothing. ADVISOR_CONTRACT.md §2a describes the PR reviews as advisory.",
+        "confidence": "medium",
+        "requested_action": "Add ADVISOR_CONTRACT.md §2a to the citation, or phrase the claim as following from the Terms' definition."
+      },
+      {
+        "id": "F7",
+        "severity": "suggestion",
+        "target": "SECTION9_DRAFT.md §9.3 bullet 3",
+        "finding": "§9.3 says the rule is 'not restated or reinterpreted', yet the next bullet paraphrases rules (a)–(c), (e) and (h). I found the paraphrase accurate, but it is a restatement.",
+        "evidence": "CLAIMS_REGISTER.md lines 12–32 compared with the §9.3 bullet.",
+        "confidence": "medium",
+        "requested_action": "Label the bullet as a summary that defers to the quoted block, or quote the rule clauses verbatim."
+      }
+    ],
+    "reproduced": [
+      {
+        "cmd": "python3 -I sim/lab/d2_report/section9-t1218-fb2b1d/tally_provenance.py --out data/lab/scratch/rev/r1 (and r2); cmp against committed outputs",
+        "matched": true,
+        "notes": "T1 297 rows/11 families reconciled; T2 94/94 parsed; T3 match; T5 24 rows, 6 MISMATCH. All four files byte-identical across both runs and to the committed outputs."
+      },
+      {
+        "cmd": "shasum -a 256 -c data/lab/d2_report/section9-t1218-fb2b1d/SHA256SUMS.txt (from repo root); cd research/track-d/D2-section9-t1218-fb2b1d && shasum -a 256 -c PREREG.sha256.txt",
+        "matched": true,
+        "notes": "All 13 files OK. PREREG.md OK (0d4e529d…5c57). The PREREG-before-tally ordering is self-attested and cannot be verified."
+      },
+      {
+        "cmd": "python3 -I sim/lab/d2_report/section9-t1218-fb2b1d/check_section9.py --log data/lab/scratch/rev/check.log",
+        "matched": true,
+        "notes": "RESULT: PASS (0 failures), 87 units. The log is byte-identical to the committed check_pass.log."
+      },
+      {
+        "cmd": "python3 -I sim/lab/d2_report/section9-t1218-fb2b1d/run_negative_controls_section9.py --log data/lab/scratch/rev/nc.log",
+        "matched": true,
+        "notes": "16/16 controls rejected, baseline PASS. The log is byte-identical to the committed negative_controls.log."
+      },
+      {
+        "cmd": "python3 -I data/lab/scratch/rev/code/indep.py (my own parser: rsplit status cell, JSON field counts)",
+        "matched": true,
+        "notes": "Matches every §9.4 cell, the §9.5 pair×verdict table, task_ids 55, withheld 34 = empty-title 34 (same records), and 0 independence inconsistencies. My script also found 6 tasks with two reviewer providers (finding F2)."
+      },
+      {
+        "cmd": "find docs/research/review-records -type f | LC_ALL=C sort | (sha  path lines) | shasum -a 256",
+        "matched": true,
+        "notes": "75160af2…ebcc reproduced, but only with path ordering. The documented formulas are inconsistent (F4)."
+      },
+      {
+        "cmd": "shasum -a 256 on the register, TR, article, OWNER_DECISIONS and r10 baseline; RULE_RE hash compared with review_mapping_r2.json",
+        "matched": true,
+        "notes": "All equal to the PREREG §2 values. Rule hash 2bf92c72…2ab2 equals the recorded value."
+      },
+      {
+        "cmd": "Independent K5 check: [reg:] IDs in HEADLINE zones + Conclusions of POPULAR_SCIENCE_ARTICLE.md vs register status",
+        "matched": true,
+        "notes": "All are REVIEWED-CROSS-PROVIDER, so the verdict is CONSISTENT. My looser zone regex found 6 IDs where the author found 5. The verdict is unaffected, and the draft states no count."
+      },
+      {
+        "cmd": "Title-match of D2 labels to records (regex \\bD2 rN(?!\\d))",
+        "matched": true,
+        "notes": "The same related records and the same six accept+integrated same-provider records as header_consistency.csv. D2 r2, r4, r8, r14 and r18 have no titled record."
+      },
+      {
+        "cmd": "g++ (make verify flags) sim/verify_regressions.cpp -o data/lab/scratch/rev/verify_regressions && run",
+        "matched": true,
+        "notes": "SUMMARY: 30 passed, 0 failed. I built in scratch rather than with `make verify` so as not to write sim/verify_regressions."
+      },
+      {
+        "cmd": "python3 -I data/lab/scratch/rev/code/mut.py data/lab/scratch/rev (9 extra discriminating mutations)",
+        "matched": false,
+        "notes": "8 of 9 were accepted by the checker: backticked line numbers, a prose family promotion without a tag, the §9.7 task-label column, provider direction in prose, the direction of the MISMATCH sentence, an OD 'settled' wording, and a number inside a src tag. Only 'peer reviewed' was rejected. The checker works as pre-registered but is narrower than claimed (F3)."
+      }
+    ],
+    "claim_dispositions": [
+      {
+        "statement": "Register: 297 rows; UNREVIEWED 190, UNREVIEWED · CONTESTED 2, REVIEWED-SAME-PROVIDER 37, REVIEWED-CROSS-PROVIDER 45, RETRACTED 23; totals reconcile.",
+        "disposition": "supported",
+        "notes": "Reproduced exactly with an independent parser over lines 387–683. No duplicate IDs."
+      },
+      {
+        "statement": "Per-family counts (B1, C1N and E2S all UNREVIEWED; B6 and B6C at most same-provider; six families mixed with cross-provider entries).",
+        "disposition": "supported",
+        "notes": "All per-family cells match my own recount."
+      },
+      {
+        "statement": "94 records, 0 unparseable, 55 task ids; 55 accept (all integrated), 39 revise; pair×verdict sums to 94; independence labels consistent.",
+        "disposition": "supported",
+        "notes": "Reproduced independently. No accept record lacks integrated_revision."
+      },
+      {
+        "statement": "34 withheld records are exactly the 34 with an empty task_title; D2 r2, r4, r8, r14 and r18 cannot be tied to records.",
+        "disposition": "supported",
+        "notes": "Reproduced: the intersection is 34. The title regex finds no records for those labels."
+      },
+      {
+        "statement": "Six TR header units state UNREVIEWED although a committed accepting same-provider record of the same D2 task exists; MISMATCH findings for a later correction task.",
+        "disposition": "supported_with_caveats",
+        "notes": "The factual part, that the records exist and the headers say UNREVIEWED, is correct, and the K1 verdicts follow from the pre-registered premise. The interpretation that the headers understate review relative to the drafts' own rule is not supported for D2 r3 and D2 r6. Their section editorial (TR:337) says a same-provider read does not change UNREVIEWED. For D2 r5, r7 and r9 the reading is unclear. See F1."
+      },
+      {
+        "statement": "Among CONSISTENT/MISMATCH header units none claims a review level above the committed records; K0, K4 and K5 CONSISTENT.",
+        "disposition": "supported",
+        "notes": "Checked K5 independently. The K4 baseline logic was read in code and its rows inspected. K0 is a weak check (schema field only) but is scoped as such."
+      },
+      {
+        "statement": "Status-rule block hash equals status_rule_sha256 in review_mapping_r2.json.",
+        "disposition": "supported",
+        "notes": "Recomputed with check_register.py's RULE_RE: 2bf92c72…2ab2 on both sides."
+      },
+      {
+        "statement": "OD-005 to OD-011 open, OD-001 to OD-004 resolved; OD-012 absent.",
+        "disposition": "supported",
+        "notes": "Confirmed from the headings and '- Opened' lines of OWNER_DECISIONS.md."
+      },
+      {
+        "statement": "Checker passes (87 units); 16/16 negative controls rejected, each by its intended rule.",
+        "disposition": "supported_with_caveats",
+        "notes": "Reproduced exactly. My own extra mutations show that the binding guarantees are narrower than the report's wording ('binds every table cell and every bound number'). See F3."
+      }
+    ],
+    "independence_note": "I am a fresh Claude session reviewing Claude-authored work, so this is a same-provider review, not a cross-provider one.\n\nWhat I re-ran or re-derived independently:\n- Re-ran tally_provenance.py twice in scratch, plus check_section9.py and run_negative_controls_section9.py. All outputs were byte-identical to the committed files.\n- Wrote my own parser for register statuses and review-record fields, and recomputed every §9.4 and §9.5 cell, the withheld/empty-title intersection and the independence consistency.\n- Recomputed the input hashes, the status-rule hash (with the register checker's regex) and the aggregate record hash, and re-read the OD headings.\n- Matched D2 labels to records with my own regex, and checked K5 independently against the article's headline zones.\n- Built and ran the verify_regressions binary in scratch: 30 passed, 0 failed.\n- Ran 9 extra discriminating checker mutations of my own design.\n- Read the TR section editorials (lines 33, 217, 337, 659, 946, 1020) to test the K1 premise.\n- Confirmed by reading the files that the cited repository sources exist and say what they are cited for: AGENTS.md, ADVISOR_CONTRACT.md §2, OWNER_DECISIONS, the record note and review_withheld fields, and PN-B1-R2.\n\nI did not run make replay-check or make stage0-verify; the patch touches nothing they cover. All my writes went to data/lab/scratch/rev/."
+  },
+  "note": "Recorded verbatim by the lab runner from its local invocation log, under owner decision OD-003 (option A). This record is provenance only. It does not change the status of any claim; claims-register updates require a reviewed lab PR.",
+  "revision_note": "This review is of an earlier revision whose patch is not the integrated one; the integrated revision has its own record."
+}

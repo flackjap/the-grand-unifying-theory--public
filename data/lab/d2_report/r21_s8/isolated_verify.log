@@ -1,0 +1,27 @@
+python3: 3.14.8
+c++: Apple clang version 21.0.0 (clang-2100.3.34.2)
+edits_r21 reverse: OK, pinned pre-task SHA-256 reconstructed
+pinned copy reconstructed: report 3b21f551260d...
+reproduce_by_claim_id (edited): exit 0; reproduce_by_claim_id: REPRODUCED table.csv (29 rows) and posthoc.csv (20 rows) byte for byte with frozen locator strings; 83 register locators resolved by claim ID (28 distinct lines, shifts [110]); current-locator outputs differ only in register line numbers (29 of 30 table lines, 8 of 21 posthoc lines changed)
+check_r21 (edited): exit 0; check_r21: 13 edits, 22 register citations checked, 0 failures -> PASS
+run_controls (edited): exit 0; r21 controls: ALL REJECTED, POSITIVE PASS (8 negative controls, positive control pass)
+-- wrapper control (the next line is an EXPECTED failure of a required step on the mutated copy):
+FAIL: wrapper control: check_r21 (mutated copy, MUST fail): exit 1; check_r21: 13 edits, 22 register citations checked, 3 failures -> FAIL
+wrapper fail-closed control: mutated copy rejected (exit 1) -> OK
+== existing Section 8 checker and controls, pinned
+check_section8.py: exit 1; check_section8: 88 units, 4 failures -> FAIL
+run_negative_controls_section8.py: exit 1; negative controls section8: FAIL
+== existing Section 8 checker and controls, edited
+check_section8.py: exit 1; check_section8: 89 units, 4 failures -> FAIL
+run_negative_controls_section8.py: exit 1; negative controls section8: FAIL
+== check_section8.py full-output diff (pinned vs edited)
+5c5
+< check_section8: 88 units, 4 failures -> FAIL
+---
+> check_section8: 89 units, 4 failures -> FAIL
+== run_negative_controls_section8.py full-output diff (pinned vs edited)
+(none)
+make verify: exit 0; SUMMARY: 30 passed, 0 failed
+make replay-check: exit 0; [PASS] --self-test-fail exited with status 1 on single-field boundary corruption (1/82 failed) as required.
+make stage0-verify: exit 0; VERIFIED OK, both optimization levels
+FAILS=0

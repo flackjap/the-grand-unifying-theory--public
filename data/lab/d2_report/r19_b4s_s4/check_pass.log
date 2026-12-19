@@ -1,0 +1,5 @@
+exact reconstruction: ok
+lines citing only B6D-19: 2
+claim rows: 297 rows, 297 distinct IDs
+statuses equal to baseline: 297 of 297
+RESULT PASS

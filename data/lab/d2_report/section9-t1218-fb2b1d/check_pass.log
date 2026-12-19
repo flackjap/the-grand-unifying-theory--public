@@ -1,0 +1,3 @@
+check_section9: draft=research/track-d/D2-section9-t1218-fb2b1d/SECTION9_DRAFT.md
+statement units checked: 103
+RESULT: PASS (0 failures)

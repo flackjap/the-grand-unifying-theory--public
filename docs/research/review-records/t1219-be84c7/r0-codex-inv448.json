@@ -1,0 +1,205 @@
+{
+  "schema": "gutlab-review-record/1",
+  "task_id": "t1219-be84c7",
+  "task_title": "D2 r20 + D1 r14 (correction only, size-bounded, pre-registered; no new computation): independently re-check and apply the 20 non-FAITHFUL findings of the merged cross-provider audit t1219-0062fc to te",
+  "track": "D",
+  "task_author_provider": "claude",
+  "reviewer_provider": "codex",
+  "reviewer_model": "default",
+  "reviewer_session": "01a28d80-426d-73c1-87f3-a7acbf396932",
+  "invocation_id": 448,
+  "reviewed_at": "2026-12-19T09:52:02+01:00",
+  "independence": "cross-provider",
+  "revision": 0,
+  "reviewed_patch_sha256": "25e049bf1b819c0aedd10d862ba94983a775c676988541cfc3344bef7eaf4821",
+  "integrated_revision": false,
+  "commit_sha": null,
+  "pr": null,
+  "verdict": "revise",
+  "review": {
+    "verdict": "revise",
+    "summary": "The normalization correction, gravitational attribution and distinction between solved and trial profiles are substantially supported. The patch preserves the pinned register cells and stays within the declared file scope. Revision is required because the report contradicts an explicit initial-data counterexample, the verification wrapper masks checker failures, and preregistered evidence is incomplete. All three repository targets passed independently after selecting Python 3.14 for fixture verification.",
+    "findings": [
+      {
+        "id": "R1",
+        "severity": "major",
+        "target": "docs/lab/D2_R20_REPORT.md:35,97–98; publication/2026-12/TECHNICAL_REPORT.md:498; publication/2026-12/CLAIMS_REGISTER.md:36",
+        "finding": "DERIVATION — The report incorrectly states that no non-stationary counterexample exists. The earlier audit explicitly constructs one at the level of admissible initial data. The register follow-up also omits this distinction.",
+        "evidence": "research/track-d/D2-s4c1a-xverify-t1219-0062fc/VERIFICATION.md:19,55,67. Starting with stationary data, add a smooth compactly supported nonzero scalar velocity v while keeping the instantaneous fields unchanged. The canonical kinetic energy increases by ∫v²/2, whereas the asymptotic coefficient C and boundary value remain unchanged. Thus the instantaneous equality cannot hold for both data sets. AUDIT.md:580–587 separately establishes the divergence of the unregularised moment and leaves the time-averaged question open.",
+        "confidence": "high",
+        "requested_action": "Restore the audit's separate initial-data argument in the authorized 497 unit and disposition. Distinguish the original memo's incomplete argument from the later audit's sufficient argument. Correct the r14 explanatory note without changing any register cell or status."
+      },
+      {
+        "id": "R2",
+        "severity": "major",
+        "target": "sim/lab/d2_report/r20_c1a_s4/isolated_verify.sh:35–45",
+        "finding": "NUMERICAL_OBSERVATION — The wrapper is not fail-closed. Its pipelines discard failing Python exit statuses, allowing the verification summary to report success despite a failed task checker or controls.",
+        "evidence": "In an isolated copy I introduced a report mutation and executed the wrapper's checker pipeline using sh. The output was RESULT FAIL (3) followed by pipeline_exit=0. The wrapper uses the same pipeline structure for the controls. Existing checker invocations also discard their exit statuses.",
+        "confidence": "high",
+        "requested_action": "Capture each command's exit status before extracting its summary. Require successful task-checker and control exits, distinguish expected existing-checker findings from execution errors, and add a wrapper-level failure control."
+      },
+      {
+        "id": "R3",
+        "severity": "major",
+        "target": "sim/lab/d2_report/r20_c1a_s4/run_r20_controls.py:82; data/lab/d2_report/r20_c1a_s4/controls.log:11",
+        "finding": "NUMERICAL_OBSERVATION — Preregistered N10 does not exercise the numeral rule. The reported 13 rejections do not establish all 13 intended controls.",
+        "evidence": "The stored log identifies pinned line 507 as the undeclared change. The control replaces the first matching range globally. Independently, I introduced 999.998 into both the authorized 709 replacement and its scratch draft. Exact reconstruction passed and the numeral rule alone rejected Q029.",
+        "confidence": "high",
+        "requested_action": "Target pinned line 709 explicitly, mutate the corresponding replacement in the scratch edit table so reconstruction succeeds, and assert that the expected numeral diagnostic causes rejection. Regenerate the evidence."
+      },
+      {
+        "id": "R4",
+        "severity": "major",
+        "target": "docs/lab/D2_R20_REPORT.md:53–61,75–81; data/lab/d2_report/r20_c1a_s4/PREREG_R20.md §§5–6",
+        "finding": "NUMERICAL_OBSERVATION — The required same-class sweep was not completed. The report supplies speculative locations and only two headline before/after descriptions instead of the requested complete before/after presentation.",
+        "evidence": "The author explicitly reports the omission. My literal sweep over the edited report outside the declared units and the article found 'undiagnosed' at article line 41. The other eleven preregistered phrases had zero literal matches in the searched text. The report refers readers to edits_r20.py for the remaining before/after fragments.",
+        "confidence": "high",
+        "requested_action": "Record all preregistered per-file counts and actual deferred locations, including zero counts. Include the twenty verbatim before/after pairs in the report or a clearly linked generated evidence table. Leave the article unchanged."
+      },
+      {
+        "id": "R5",
+        "severity": "major",
+        "target": "publication/2026-12/TECHNICAL_REPORT.md:558,711",
+        "finding": "DERIVATION — Two qualifications remain stronger or less precise than their premises. The limitation says convergence reaches a floor, and the print guarantee does not expressly bound the combined error against the half-unit rounding margin.",
+        "evidence": "AUDIT.md:686–693 describes deviations consistent with a plausible floor. F-R2-4 is an attributed reviewer diagnosis. AUDIT.md:722–735 gives the six-decimal condition |dev|<5×10⁻⁷. Two same-sign contributions of 3×10⁻⁷ each individually satisfy that bound but sum to 6×10⁻⁷, which fails it.",
+        "confidence": "high",
+        "requested_action": "Use 'consistent with a floor' at pinned 557 while retaining the review attribution. At pinned 710 require the absolute combined deviation to lie strictly inside the six-decimal rounding margin. Align the related 509 wording."
+      },
+      {
+        "id": "R6",
+        "severity": "minor",
+        "target": "publication/2026-12/TECHNICAL_REPORT.md:503,565,710; data/lab/d2_report/r20_c1a_s4/existing_checkers_before_after.txt",
+        "finding": "NUMERICAL_OBSERVATION — The authorized edits introduce eight additional existing-checker findings. Their provenance is explained, as permitted by the task, but avoidable numerical duplication remains.",
+        "evidence": "Independent comparison reproduced check_section4_c1a.py 2→6, check_section7.py 14→17 and check_section4_force_r6.py 25→26. The new findings concern unmapped numerals and the historical U4C-1 row.",
+        "confidence": "high",
+        "requested_action": "Where feasible, use supported qualitative comparisons and existing authorized locators instead of duplicating unmapped values. Document any unavoidable historical-row finding. Do not modify existing checkers or value maps."
+      },
+      {
+        "id": "R7",
+        "severity": "minor",
+        "target": "docs/lab/D2_R20_REPORT.md:93; .lab/AUTHOR_RESULT.json commands_run",
+        "finding": "OPEN_QUESTION — The historical workspace-manifest comparison and preregistration chronology cannot be independently established from the supplied evidence.",
+        "evidence": "The patch contains only authorized paths and all supplied SHA-256 entries validate. No before/after workspace manifest or reproducible comparison procedure is included. The digest verifies preregistration content but does not independently establish when it was sealed.",
+        "confidence": "medium",
+        "requested_action": "Provide a reproducible filtered manifest comparison and preserve its scoped summary or digests. Distinguish observed content integrity from author-attested chronology."
+      }
+    ],
+    "reproduced": [
+      {
+        "cmd": "shasum -a 256 -c data/lab/d2_report/r20_c1a_s4/SHA256SUMS.txt",
+        "matched": true,
+        "notes": "All 14 listed artifacts validated. The separate preregistration checksum also passed."
+      },
+      {
+        "cmd": "shasum -a 256 publication/2026-12/TECHNICAL_REPORT.md publication/2026-12/CLAIMS_REGISTER.md",
+        "matched": true,
+        "notes": "Reconstructed pinned copies matched both complete task hashes."
+      },
+      {
+        "cmd": "python3 -I -B sim/lab/d2_report/r20_c1a_s4/apply_r20.py .",
+        "matched": true,
+        "notes": "Scratch application produced 20 fragment edits, one header and one revision note. Both resulting drafts matched the submitted bytes."
+      },
+      {
+        "cmd": "python3 -I -B sim/lab/d2_report/r20_c1a_s4/check_r20.py .",
+        "matched": true,
+        "notes": "Exact reconstruction passed. All 297 statuses matched."
+      },
+      {
+        "cmd": "python3 -I -B sim/lab/d2_report/r20_c1a_s4/run_r20_controls.py .",
+        "matched": true,
+        "notes": "13 of 13 rejected. N10 rejected for the wrong reason."
+      },
+      {
+        "cmd": "sh sim/lab/d2_report/r20_c1a_s4/isolated_verify.sh",
+        "matched": false,
+        "notes": "Default Python 3.9.6 failed fixture verification on Path | None. Wrapper reported FAILS=1. Existing-checker differences matched. The environment also emitted denied compiler-cache creation warnings."
+      },
+      {
+        "cmd": "make verify",
+        "matched": true,
+        "notes": "Isolated copy, 30 passed and 0 failed."
+      },
+      {
+        "cmd": "make replay-check",
+        "matched": true,
+        "notes": "Isolated copy, 81 passed with required corruption-control failure and successful target exit."
+      },
+      {
+        "cmd": "PATH=/opt/homebrew/bin:$PATH PYTHONDONTWRITEBYTECODE=1 make stage0-verify",
+        "matched": true,
+        "notes": "Isolated copy under Python 3.14.8. VERIFIED OK and corruption controls passed at both optimization levels."
+      },
+      {
+        "cmd": "Scratch Q029 edit-table and draft mutation followed by check_r20.main('.')",
+        "matched": true,
+        "notes": "Exact reconstruction succeeded and the unsourced numeral 999.998 caused the sole rejection."
+      },
+      {
+        "cmd": "sh -c 'python3 -I -B \"$1/check_r20.py\" . | tail -1; echo pipeline_exit=$?' sh sim/lab/d2_report/r20_c1a_s4",
+        "matched": false,
+        "notes": "On a deliberately invalid scratch draft the checker reported FAIL while the pipeline returned 0, disproving fail-closed behavior."
+      },
+      {
+        "cmd": "Python literal sweep of PREREG_R20.md §6 phrases outside the edited report units and across POPULAR_SCIENCE_ARTICLE.md",
+        "matched": false,
+        "notes": "The submitted sweep is incomplete. Independent sweep located 'undiagnosed' at article line 41."
+      }
+    ],
+    "claim_dispositions": [
+      {
+        "statement": "The pinned drafts match the audit's sealed hashes.",
+        "disposition": "supported_with_caveats",
+        "notes": "NUMERICAL_OBSERVATION — Exact reconstruction and reapplication verified both hashes. Historical pre-edit timing remains author-attested."
+      },
+      {
+        "statement": "C1A-15 requires an admissible differentiable fixed-charge family and nonzero energy for the normalization exclusivity statement.",
+        "disposition": "supported",
+        "notes": "DERIVATION — The boundary variation gives dE=ωdQ+4πKσCσdσ₀. At fixed Q, combining this with E=4πKσCσσ₀ gives the claimed normalization restriction for E≠0. AUDIT.md:356–375 and audit VERIFICATION.md:53 support the premises."
+      },
+      {
+        "statement": "The solved branch and off-shell trials require separate scope, and the review attributes the convergence floor to boundary-derivative round-off.",
+        "disposition": "supported_with_caveats",
+        "notes": "NUMERICAL_OBSERVATION — AUDIT.md:505–570,686–693 and review F-R2-4 support the distinction and attribution. The revised limitation still presents the floor too definitively."
+      },
+      {
+        "statement": "C1A-34 is an imposed MODEL_ASSUMPTION with status UNREVIEWED.",
+        "disposition": "supported",
+        "notes": "MODEL_ASSUMPTION — Confirmed against pinned register line 488 and its r6 notes. The gravitational interpretation is separate from the scalar identity."
+      },
+      {
+        "statement": "V1 alone is at rounding level for b1 and b3.",
+        "disposition": "supported",
+        "notes": "NUMERICAL_OBSERVATION — An independent awk scan of nonsolution_controls.csv found maximum absolute V1 of 1.132e-16 across those rows, below the stated 1.2e-16 bound."
+      },
+      {
+        "statement": "The task checker passes and all thirteen intended controls are discriminating.",
+        "disposition": "supported_with_caveats",
+        "notes": "NUMERICAL_OBSERVATION — Reconstruction and status checks pass and thirteen mutations are rejected. N10 misses its intended target and wrapper exit propagation fails."
+      },
+      {
+        "statement": "All three repository checks pass in isolation.",
+        "disposition": "supported_with_caveats",
+        "notes": "NUMERICAL_OBSERVATION — All targets passed individually. The submitted wrapper failed with the default Python interpreter. The fixture target passed after selecting Python 3.14.8."
+      },
+      {
+        "statement": "The C1A-16 register wording is stronger than the original memo's divergence argument.",
+        "disposition": "supported_with_caveats",
+        "notes": "DERIVATION — The divergence argument alone is insufficient. The later audit supplies a valid independent initial-data counterexample. The report's assertion that no counterexample exists is unsupported."
+      },
+      {
+        "statement": "The Levin–Rubakov positioning and B6 source attributions are supported.",
+        "disposition": "supported_with_caveats",
+        "notes": "DERIVATION — Retrieved the supplied NOVELTY_MATRIX.md:377,439, REFERENCES.md:13 and B6 VERIFICATION.md:13–19. They support the scoped comparison and scalar-sector attribution. The external paper itself was not independently retrieved in this workspace-only review."
+      },
+      {
+        "statement": "No frozen file, existing acceptance criterion or register claim cell was changed.",
+        "disposition": "supported",
+        "notes": "NUMERICAL_OBSERVATION — Patch-path inspection and byte-exact draft reconstruction support this statement. The author's historical transient writes cannot be independently reconstructed."
+      }
+    ],
+    "independence_note": "I independently checked the twenty audit verdicts against the submitted changes and local primary records, rederived the fixed-charge normalization and the non-stationary initial-data counterexample, checked the rounding-margin implication, inspected the trial CSV, reconstructed both pinned drafts, reapplied the edits and compared bytes, reran the checker and controls, performed additional targeted mutations, reproduced the existing-checker differences, and ran all three repository targets in sanctioned scratch copies. I made no durable workspace edits. The original sealing chronology, historical workspace manifest and external paper retrieval remain unverified. All scientific conclusions here concern the specified classical M-FLS model and the submitted evidence."
+  },
+  "note": "Recorded verbatim by the lab runner from its local invocation log, under owner decision OD-003 (option A). This record is provenance only. It does not change the status of any claim; claims-register updates require a reviewed lab PR.",
+  "revision_note": "This review is of an earlier revision whose patch is not the integrated one; the integrated revision has its own record."
+}

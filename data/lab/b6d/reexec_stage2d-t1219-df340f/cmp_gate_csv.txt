@@ -1,0 +1,7 @@
+compare gate.csv: committed data/lab/b6d/stage2d/gate.csv vs regenerated /Users/flackjap/gut-lab/ws/t1219-df340f/author-r0-43ec4a/data/lab/scratch/reexec2d_t1219/regen/gate.csv
+sha256 committed bc2dce2ae157bac49c6e769439399e00c23b4267c197a913a1e6685689537109 regenerated 916ef9dc2061183b23b223d08c269591e4c6561549fca66e4e97ba253e54aeee
+binding differences: 0
+information-only differences: 0
+excluded differences: 1
+  E row 9 (SUMMARY) col differing_fields: committed 'wall 21.6s' regenerated 'wall 22.2s' [non-numeric]
+RESULT: BINDING-IDENTICAL

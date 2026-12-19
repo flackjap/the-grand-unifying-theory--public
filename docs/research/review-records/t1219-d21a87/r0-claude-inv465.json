@@ -1,0 +1,166 @@
+{
+  "schema": "gutlab-review-record/1",
+  "task_id": "t1219-d21a87",
+  "task_title": "B4k steps 3a and 3b pre-registered re-execution (finishing; closes the draft-listed reproduction gaps G1 and G2; size-bounded; no new physics, no parameter change)",
+  "track": "B",
+  "task_author_provider": "claude",
+  "reviewer_provider": "claude",
+  "reviewer_model": "claude-opus-5-5",
+  "reviewer_session": "d0eb7841-dd27-4c96-bb6d-74bd38aacb75",
+  "invocation_id": 465,
+  "reviewed_at": "2026-12-19T12:59:32+01:00",
+  "independence": "same-provider",
+  "revision": 0,
+  "reviewed_patch_sha256": "d91f3db9d1591a765ea60ef466b38548a6014868f8dc30395ae8bfdb9906ebe3",
+  "integrated_revision": false,
+  "commit_sha": null,
+  "pr": null,
+  "verdict": "revise",
+  "review": {
+    "verdict": "revise",
+    "summary": "What was delivered is sound but partial. The preregistration hash matches (02f5cc1d…). The comparison and control tooling implements PREREG E2–E4 correctly: all 18 author controls and 4 reviewer controls behave as preregistered. Two independent step-3a executions now give REPRODUCED-WITHIN-TOLERANCE: the author's run (574.4 s) and the reviewer's own scratch re-run (605.5 s, exit 0). In both, all binding cells, gate lines, tallies (INDEX-ZERO-PROVEN=5; RULE (a) FAIL=4, PASS=1) and bracket end points are string-identical to the committed files, and no dgeev-derived cell differs. checks.csv is byte-identical in both. The task is incomplete, however:\n- Step 3b (G2) was not run.\n- finalize.sh was not run, so verdicts.csv, controls.log, the final after-manifest and SHA256SUMS.txt are missing.\n- The three make checks were not run.\n\nREPORT.md also contains false or stale past-tense statements: §2 says 3b and the make checks ran, and §3 contradicts §4. It has a factual error: \"4 of them at h=0.1\", when all 5 are at h=0.1. The author self-disclosed one write outside scope_paths and outside scratch (/tmp). All patch files are within scope_paths, there are no binaries, and no frozen file was touched.",
+    "findings": [
+      {
+        "id": "F1",
+        "severity": "major",
+        "target": "Task success criteria (step 3b, finalize, make checks)",
+        "finding": "Several required deliverables are missing. Step 3b was never executed, so G2 is NOT-DETERMINED (operational). finalize.sh was not run, so verdicts.csv, controls.log, manifest_after.txt and SHA256SUMS.txt are absent. make verify, make replay-check and make stage0-verify were not run.",
+        "evidence": "AUTHOR_RESULT status 'partial' and negative_results. The patch lacks cmp_3b.txt, step3b/, verdicts.csv, controls.log and SHA256SUMS.txt. compare.py 3b gives 'OPERATIONAL: no run record'.",
+        "confidence": "high",
+        "requested_action": "Continue: run run_step.py 3b (one background command, 1200 s cap), then finalize.sh, then the three make checks (summary lines only). Then complete REPORT §4–§6."
+      },
+      {
+        "id": "F2",
+        "severity": "major",
+        "target": "REPORT.md §2 and §3",
+        "finding": "§2 states as fact that step 3a and then step 3b each ran as one background command and that 'The `make` checks ran only after both runners had finished'. Neither step 3b nor the make checks ran. §3 ('neither step has a verdict yet', outputs 'not inspected') is contradicted by §4. This is a faithful-reporting defect.",
+        "evidence": "REPORT.md §2 'Order:' bullet; §3 header; §4 'Step 3b: not run … Also not done: … the three make checks'.",
+        "confidence": "high",
+        "requested_action": "Rewrite §2 to describe only what was executed, or to state it as the plan. Mark §3 as a superseded interim status, or merge it into one current status section."
+      },
+      {
+        "id": "F3",
+        "severity": "minor",
+        "target": "REPORT.md §4",
+        "finding": "'all 5 verdicts are INDEX-ZERO-PROVEN, 4 of them at h=0.1' is wrong. All 5 step-3a rows are at h=0.1. Four are at r_max=40 and one is at r_max=60.",
+        "evidence": "The re-run and committed results.csv rows all have h=0.1: (0.474,40), (0.3,40), (0.9,40), (0.7,40), (0.474,60).",
+        "confidence": "high",
+        "requested_action": "Correct the sentence."
+      },
+      {
+        "id": "F4",
+        "severity": "major",
+        "target": "Write scope (governance)",
+        "finding": "The author self-reports a stray `manifest.sh /tmp/x` invocation that wrote a file outside the workspace, outside scope_paths and outside the sanctioned scratch area. Formally this matches the failure criterion 'Writes outside scope_paths'. The content is harmless (hashes only), it is not in the patch, and it does not affect the evidence.",
+        "evidence": "AUTHOR_RESULT notes_for_reviewer item 2.",
+        "confidence": "high",
+        "requested_action": "Record the incident in the REPORT's operational notes for owner adjudication. Use only $LAB_SCRATCH in the continuation."
+      },
+      {
+        "id": "F5",
+        "severity": "minor",
+        "target": "REPORT.md labelling",
+        "finding": "Several statements lack a classification label or N3 scope: the §2 method bullets, the first bullet of §3 'What is done', and the xcrun operational note.",
+        "evidence": "REPORT.md §2 and §3.",
+        "confidence": "medium",
+        "requested_action": "Label every statement."
+      },
+      {
+        "id": "F6",
+        "severity": "suggestion",
+        "target": "PREREG E3 / compare.py PILOT handling",
+        "finding": "The whole PILOT line, including its GO/NO-GO decision, is excluded as timing. A summary-only flip from GO to NO-GO gives WITHIN-TOLERANCE. This is consistent with the preregistration, and a real NO-GO would surface through the binding results.csv cells.",
+        "evidence": "Reviewer control 'd': VERDICT 3a REPRODUCED-WITHIN-TOLERANCE.",
+        "confidence": "high",
+        "requested_action": "Optionally note in the report that GO/NO-GO is covered indirectly."
+      }
+    ],
+    "reproduced": [
+      {
+        "cmd": "shasum -a 256 research/track-b/B4k-krein-index/reexec-step3ab-t1219-d21a87/PREREG.md",
+        "matched": true,
+        "notes": "02f5cc1d…9ffe, equal to PREREG.sha256.txt. The seal time is self-attested."
+      },
+      {
+        "cmd": "python3 -I sim/lab/b4k/reexec_step3ab_t1219-d21a87/compare.py 3a data/lab/b4k/step3 data/lab/b4k/reexec_step3ab-t1219-d21a87/step3a data/lab/b4k/reexec_step3ab-t1219-d21a87/runs.json",
+        "matched": true,
+        "notes": "Output byte-identical to the committed cmp_3a.txt: VERDICT 3a REPRODUCED-WITHIN-TOLERANCE."
+      },
+      {
+        "cmd": "diff data/lab/b4k/step3/<f> data/lab/b4k/reexec_step3ab-t1219-d21a87/step3a/<f>",
+        "matched": true,
+        "notes": "An independent raw diff: only timing fields and the derived file hashes differ. The export hashes are identical."
+      },
+      {
+        "cmd": "python3 -I sim/lab/b4k/reexec_step3ab_t1219-d21a87/controls.py $LAB_SCRATCH/rev/controls_rev.log",
+        "matched": true,
+        "notes": "18/18 as expected, exit 0."
+      },
+      {
+        "cmd": "python3 -I $LAB_SCRATCH/rev/mkctl.py + compare.py on 4 reviewer-altered scratch copies",
+        "matched": true,
+        "notes": "The dgeev-only flip gives WITHIN with both DGEEV-DIFF cells listed. A checks value change gives WITHIN (info). A CHANGED PREREG line gives NOT-REPRODUCED plus a FINDING. PILOT NO-GO gives WITHIN, as per E3."
+      },
+      {
+        "cmd": "python3 -I $LAB_SCRATCH/rev/run_step_rev.py 3a (the author's driver with the output and work copy redirected to $LAB_SCRATCH/rev), then compare.py 3a data/lab/b4k/step3 $LAB_SCRATCH/rev/out/step3a $LAB_SCRATCH/rev/out/runs.json",
+        "matched": true,
+        "notes": "Independent re-execution: 605.5 s, exit 0, not killed, no missing outputs. VERDICT 3a REPRODUCED-WITHIN-TOLERANCE: 0 binding mismatches, 0 info differences, 0 dgeev differences. checks.csv byte-identical. Other files differ from both the committed files and the author's re-run only in timing. Cosmetic: the run record's cwd label still names reexec_t1219/wc_3a; the actual work copy was $LAB_SCRATCH/rev/wc_3a."
+      },
+      {
+        "cmd": "sh sim/lab/b4k/reexec_step3ab_t1219-d21a87/manifest.sh (before and after the reviewer re-run); cmp with author manifests",
+        "matched": true,
+        "notes": "37 files, identical before and after, and identical to the author's manifest_before and manifest_after_3a."
+      },
+      {
+        "cmd": "compare.py 3b … runs.json",
+        "matched": true,
+        "notes": "NOT-DETERMINED (operational), no run record. Consistent with the author."
+      }
+    ],
+    "claim_dispositions": [
+      {
+        "statement": "Preregistration sealed (SHA-256 02f5cc1d…) before either runner started; step-3a runner started 11:49:01Z.",
+        "disposition": "supported_with_caveats",
+        "notes": "The hash matches. The ordering is self-attested only."
+      },
+      {
+        "statement": "Step 3a REPRODUCED-WITHIN-TOLERANCE; 0 binding mismatches; checks.csv byte-identical; other differences only in excluded timing fields.",
+        "disposition": "supported",
+        "notes": "Confirmed on the author's outputs and by the reviewer's independent re-execution on the same host and toolchain."
+      },
+      {
+        "statement": "No dgeev-derived cell differs; rule (a) FAIL=4/PASS=1 and INDEX-ZERO-PROVEN=5 unchanged.",
+        "disposition": "supported",
+        "notes": "This holds in two independent runs. It is a same-host statement only and not evidence about other hosts."
+      },
+      {
+        "statement": "Comparison tooling accepts self-comparison and rejects all preregistered negative controls (18/18).",
+        "disposition": "supported",
+        "notes": "Re-run by the reviewer; the extra reviewer controls also behave correctly."
+      },
+      {
+        "statement": "No committed file in the E5 manifest changed during the step-3a run.",
+        "disposition": "supported",
+        "notes": "The manifests are identical."
+      },
+      {
+        "statement": "Step 3b (G2) not determined; operational, not evidence against B4K-10/B4K-11.",
+        "disposition": "supported",
+        "notes": "Correctly scoped."
+      },
+      {
+        "statement": "REPORT §4: '4 of them at h=0.1'",
+        "disposition": "unsupported",
+        "notes": "All 5 are at h=0.1."
+      },
+      {
+        "statement": "REPORT §2: 3b ran after 3a; make checks ran after both runners.",
+        "disposition": "unsupported",
+        "notes": "Neither happened."
+      }
+    ],
+    "independence_note": "This review was done in a fresh session; I did not write the work. Steps I took independently:\n- Recomputed the PREREG SHA-256.\n- Re-ran compare.py for 3a (output byte-identical to the committed cmp_3a.txt) and for 3b (NOT-DETERMINED).\n- Raw-diffed the author's step-3a outputs against the committed files without using compare.py.\n- Re-ran controls.py (18/18) and added 4 discriminating controls of my own.\n- Re-executed step 3a myself, unchanged, in a scratch working copy: 605.5 s, exit 0, REPRODUCED-WITHIN-TOLERANCE, 0 binding/info/dgeev differences.\n- Regenerated the integrity manifests before and after my run (identical).\n- Checked the scope of the patch files, the P3 categories against d2_repro, and that no frozen files were touched.\n\nI did not run step 3b or the make checks. The task cites no references. All my writes are under $LAB_SCRATCH/rev."
+  },
+  "note": "Recorded verbatim by the lab runner from its local invocation log, under owner decision OD-003 (option A). This record is provenance only. It does not change the status of any claim; claims-register updates require a reviewed lab PR.",
+  "revision_note": "This review is of an earlier revision whose patch is not the integrated one; the integrated revision has its own record."
+}

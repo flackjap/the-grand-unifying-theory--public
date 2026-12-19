@@ -1,0 +1,161 @@
+{
+  "schema": "gutlab-review-record/1",
+  "task_id": "t1219-5baaf4",
+  "task_title": "Independent cross-provider audit of technical-report Section 8 (numerical methods, controls and the margin-versus-stated-budget table): advance-sealed rubric, independent recomputation of every margin",
+  "track": "D",
+  "task_author_provider": "antigravity",
+  "reviewer_provider": "claude",
+  "reviewer_model": "claude-opus-5-5",
+  "reviewer_session": "ade34a59-0c32-4319-986f-749e253aab2d",
+  "invocation_id": 455,
+  "reviewed_at": "2026-12-19T11:05:18+01:00",
+  "independence": "cross-provider",
+  "revision": 0,
+  "reviewed_patch_sha256": "0a269f15c01e50286923efc22b533ff2129b3a01bf7d633b840a7cda4619786a",
+  "integrated_revision": false,
+  "commit_sha": null,
+  "pr": null,
+  "verdict": "revise",
+  "review": {
+    "verdict": "revise",
+    "summary": "The audit holds up in substance, and its headline findings reproduce.\n- H1 reproduced: `section8_margins.py --check` exits 1 on `CLAIMS_REGISTER.md:292`. B1-04 has moved 292→402, and the S-figure locators in posthoc.csv have moved 512→622 and 515→625, so line 845 of the report is false on the current snapshot.\n- The recomputation reproduced bit-for-bit (same SHA-256), and it catches injected errors in scratch-mirror tests.\n- I checked all 75 `[reg:]` tags independently against the register; kind and status match in every case.\n- Coverage: 88 units, each graded once, no duplicate lines.\n- All three repository checks pass.\n- The patch touches only the 14 in-scope files. No frozen file, threshold or draft was changed, and the pinned target hashes are unchanged.\n\nTwo fixable problems keep this from accept:\n1. On the applied patch, 5 of the 13 hashes in `results.sha256.txt` fail, including the sealed `controls_key.csv`. Those CSVs were sealed with CRLF line endings and arrive as LF. The author's statements that every hash verifies and that the replay reproduces the file bit-for-bit are therefore false for the content that would be merged, and this is not disclosed.\n2. Several primary-trace citations to governing register notes and CSV rows are off by 2–6 lines. That matters in an audit whose top finding is stale locators.\n\nLesser points:\n- The independence of the recomputation is limited: it re-executes the frozen PREREG/POSTHOC regex spec.\n- Two parts of the script are heuristics: the post-hoc stale-locator check, and a hard-coded +110-line tie-break.\n- 32 FAITHFUL grades share one boilerplate rationale.\n- H2's severity rests on one reading of 'bound verdict'.\n\nAll of these are fixable without new physics. No finding is generalized beyond Section 8 and the M-FLS implementations, so there is no N3 overreach.",
+    "findings": [
+      {
+        "id": "R1",
+        "severity": "major",
+        "target": "data/lab/d2_s8_xverify_t1219-5baaf4/results.sha256.txt, controls_key.sha256.txt, recompute.csv, statements.csv, verdicts.csv, primary_trace.csv, controls_key.csv; AUTHOR_RESULT commands_run (make clean && shasum -c) and VERIFICATION.md §7 'reproduces ... recompute.csv (8d210a19...)'",
+        "finding": "The committed seals do not verify against the patched content. On the applied patch, `shasum -a 256 -c results.sha256.txt` reports 5 FAILED (recompute.csv, statements.csv, verdicts.csv, primary_trace.csv, controls_key.csv). The seal in `controls_key.sha256.txt` also fails. The hashes match only after the files are converted back to CRLF: Python's csv writer emits CRLF, and the diff carries LF (it contains 0 CR bytes). Re-running recompute.py writes CRLF output, so the replay does not reproduce the committed LF file bit-for-bit. The author reports '13 hashed deliverables ... OK' without noting this. The register already records a CRLF→LF incident (B6D-28, OD-006).",
+        "evidence": "`shasum -a 256 -c data/lab/d2_s8_xverify_t1219-5baaf4/results.sha256.txt` → 5 FAILED. `sed 's/$/\\r/' <f> | shasum -a 256` reproduces every sealed digest (e.g. recompute.csv → 8d210a19…, controls_key.csv → 7b7d3b52…). `grep -c $'\\r' .lab/PATCH.diff` → 0. Re-running recompute.py in the workspace gives 8d210a19… (CRLF), which differs from the committed LF file.",
+        "confidence": "high",
+        "requested_action": "Make the seals verifiable on the content that will be integrated without rewriting sealed history. Either write the CSVs with lineterminator='\\n' and add a disclosed addendum giving the LF digests next to the original CRLF digests (seal times unchanged), or add a .gitattributes rule that preserves CRLF for these files. Disclose the issue in VERIFICATION.md and correct the 'all OK' claim."
+      },
+      {
+        "id": "R2",
+        "severity": "minor",
+        "target": "VERIFICATION.md H2, M3, M4, L2 primary traces; primary_trace.csv rows S8-14, S8-73, S8-79",
+        "finding": "Several primary traces cite the wrong register or CSV lines. The substance of each finding is still correct, but this audit faults the draft for stale locators, so its own traces need to be exact.",
+        "evidence": "The B6D-17 r5 note is at CLAIMS_REGISTER.md:1081; the author cites :1079, which is the B6D-05 note. The B6C-02 r3 note is at :938; :936 is a table header. The C1A-04 r2 F-R2-4 note is at :850; :844 is B2-19. The S3C-5 note on B4S-03 is at :1358; :1354 is S3C-1/B4K-29. For I21/I22, `data/lab/b6d/stage2b/verdict.csv:49,62` are the G_h16/R0=36 rows (1.1552, 1.3461); the G_r80/R0=24 same-cell X rows (0.1320, 0.1380) are lines 50 and 63.",
+        "confidence": "high",
+        "requested_action": "Correct the line numbers in VERIFICATION.md and primary_trace.csv, then re-seal under a disclosed addendum. Ideally, resolve note citations by claim ID and note type rather than raw line number."
+      },
+      {
+        "id": "R3",
+        "severity": "minor",
+        "target": "sim/lab/d2_s8_xverify_t1219-5baaf4/recompute.py; VERIFICATION.md §2 ('wrote ... from scratch')",
+        "finding": "The recomputation is independent of section8_margins.py, but not of the frozen extraction spec. It parses the JSON item blocks of PREREG.md and POSTHOC.md and re-executes their locators, regexes, scale factors, budget ops, anchors and literal cutoffs. If a frozen regex captured the wrong token, both scripts would agree and the error would go undetected. The 'full-precision primary CSV cross-check' in VERIFICATION §3 is labelled NUMERICAL_OBSERVATION but gives no reproducing command or script. I spot-checked it independently (b2_summary.txt:317 E/Q=0.999989123004; stage2/verdict.csv:72 1.9932041/2.00649; stage2c/rescore.csv:62 1.926301e-02; stage2d/extrapolation.csv:6 1.0191936851, u=3.025e-04) and it holds.",
+        "evidence": "recompute.py:345-347 calls `extract_json_blocks(PREREG_PATH…)[0]` and `ph_blocks[0]+ph_blocks[1]`. At lines 141-143, `if \"literal\" in spec: val = float(spec[\"literal\"])` takes the cutoffs for I06, I07 and I10 directly from the spec.",
+        "confidence": "high",
+        "requested_action": "In VERIFICATION.md, disclose that independence is at the executor level, not the extraction-spec level. Commit the CSV cross-check as a reproducible command or script, or relabel it with its actual evidential basis."
+      },
+      {
+        "id": "R4",
+        "severity": "minor",
+        "target": "recompute.py:97-110 and 497-502",
+        "finding": "Two parts of the script are heuristics, not checks. (a) The post-hoc 'locator' mismatch is raised whenever the string 'CLAIMS_REGISTER.md:' appears in posthoc.csv dropped_figures; the cited line is never checked. (b) When a pattern matches several register rows, the tie-break chooses the row at exactly +110 lines, a constant fitted to the observed shift. On this snapshot the conclusion is correct: I checked by hand that posthoc.csv's :512 and :515 now point to B6-18 and B6-21, and that the S figures sit at :622 (B6D-05) and :625 (B6D-08). But the check does not discriminate.",
+        "evidence": "In a scratch mirror with 110 lines deleted above the claim table (restoring the D1 r6 layout), recompute.py reports 38 MATCH and 11 MISMATCH. All 29 primary rows match exactly, yet the 8 PH-A and PH-A+D rows are still flagged 'locator', although their locators are then correct.",
+        "confidence": "high",
+        "requested_action": "Check each post-hoc register locator against its pattern, as is done for the primary items. Replace the +110 tie-break with resolution by claim ID, or fail loudly when the match is ambiguous."
+      },
+      {
+        "id": "R5",
+        "severity": "suggestion",
+        "target": "VERIFICATION.md H2 (TECHNICAL_REPORT.md:924)",
+        "finding": "H2 is supported: I27/I28 (B6D-30) carry no X figure, and the joint-limit gap (B6D-32, 0.0040 pp) is smaller than their margins (0.0194 and 0.0234 pp). The cell-versus-set point for I21/I22 is also correct (same-cell X 0.1320/0.1380 pp against m 0.566/0.6419 pp). However, 'High' rests on reading 'every B6d bound verdict audited' as including the stage-2d UNDECIDED limit sub-verdicts. Line 924 is explicitly a 'supplementary reading', and I27/I28 already lie within their F figures, so they are not presented as more robust than supported. The set-maximum X used for I21/I22 is allowed by frozen rule 2 ('a set that contains it').",
+        "evidence": "TECHNICAL_REPORT.md:922 and :924; table.csv rows I27 and I28 (B' = F only); CLAIMS_REGISTER.md:670, :672 and :1081; data/lab/d2_report/section8/PREREG.md rule 2.",
+        "confidence": "medium",
+        "requested_action": "State the reading of 'bound verdict' that H2 relies on and acknowledge the alternative reading. Consider grading it Medium, or justify High explicitly."
+      },
+      {
+        "id": "R6",
+        "severity": "suggestion",
+        "target": "verdicts.csv; controls.log; coverage.log",
+        "finding": "32 of the 78 FAITHFUL units share one boilerplate rationale ('Supported by cited primary sources, independent recomputation, and governing register notes'), so there is little per-unit grading evidence. The interleaved batch and grades.csv exist only in scratch, so the opaque-ID grading cannot be replayed from committed evidence, although its hash is recorded. Lines 881 and 912 are excluded as non-units, yet they make factual locator claims that H1 falsifies. This is noted under H1 but they are not graded.",
+        "evidence": "Counter over verdicts.csv rationale where verdict == FAITHFUL: 32 identical rationales. My own enumeration of Section 8 found 91 non-structural lines: the 88 units plus 821, 881 and 912.",
+        "confidence": "high",
+        "requested_action": "Give a one-line source-specific rationale for each FAITHFUL prose unit. Optionally commit the interleaved batch text (no secrets), and consider grading 881 and 912 or explaining why they are excluded."
+      }
+    ],
+    "reproduced": [
+      {
+        "cmd": "python3 -I sim/lab/d2_s8_xverify_t1219-5baaf4/recompute.py (author file backed up to scratch and restored afterwards)",
+        "matched": true,
+        "notes": "Matches the author's summary: 49 rows, 12 MATCH / 37 MISMATCH, 46/49 numeric_and_label MATCH, non-locator differences only on I05/I09/I10 (rounding). Output SHA-256 8d210a19… equals the sealed digest, but only in the CRLF form the script writes; the committed LF file differs (R1)."
+      },
+      {
+        "cmd": "python3 -I sim/lab/d2_report/section8_margins.py --check (run only after the above)",
+        "matched": true,
+        "notes": "Exit 1: 'OPERATIONAL FAILURE: no match publication/2026-12/CLAIMS_REGISTER.md:292'. Line 292 is now a table row and B1-04 is at :402 (+110)."
+      },
+      {
+        "cmd": "shasum -a 256 -c data/lab/d2_s8_xverify_t1219-5baaf4/results.sha256.txt",
+        "matched": false,
+        "notes": "8 OK, 5 FAILED on the applied patch. All 5 match after LF→CRLF conversion (R1). The PREREG.md seal (2dea17b7…) and all 10 pinned target hashes match."
+      },
+      {
+        "cmd": "Discriminating controls: author recompute.py run in scratch mirror trees with (a) printed I23 v 1.9263→1.9363, (b) register B6D-16 value mutated, (c) printed I24 label flipped, (d) register shifted back by 110 lines",
+        "matched": true,
+        "notes": "(a) I23 'value' flagged; (b) I23 value/margin/budget and I24 budget flagged; (c) I24 'rule_application' flagged; (d) all primary locators resolve EXACT, but the 8 post-hoc rows are still flagged 'locator', showing the string heuristic (R4)."
+      },
+      {
+        "cmd": "python3 -I data/lab/scratch/rv/cov.py (my own unit enumeration and [reg:] tag check)",
+        "matched": true,
+        "notes": "88 units, 88 verdicts, no duplicate lines. 91 non-structural lines (the 3 extra are 821/881/912). All 75 [reg:] tags match the register's kind and status. Verdict tally 78/7/2/1 confirmed."
+      },
+      {
+        "cmd": "make verify",
+        "matched": true,
+        "notes": "SUMMARY: 30 passed, 0 failed (exit 0)."
+      },
+      {
+        "cmd": "make replay-check",
+        "matched": true,
+        "notes": "REPLAY REGRESSION CHECKS: 82 passed, 0 failed; BOUNDARY SELF-TEST SUMMARY: 11/11 discriminating controls passed; --self-test-fail exited 1 as required (exit 0)."
+      },
+      {
+        "cmd": "make stage0-verify",
+        "matched": true,
+        "notes": "VERIFIED OK, both optimization levels (exit 0). make clean was run afterwards; build products only."
+      }
+    ],
+    "claim_dispositions": [
+      {
+        "statement": "All 29 primary rows (and 8/20 post-hoc rows) carry CLAIMS_REGISTER.md locators shifted by +110 lines; section8_margins.py --check exits 1 on I01, falsifying TECHNICAL_REPORT.md line 845 on the current snapshot (H1).",
+        "disposition": "supported",
+        "notes": "Reproduced the exit 1. Checked B1-04 292→402, B6D-16 546→656, and the posthoc.csv S locators 512→622 and 515→625 by hand. The post-hoc detection in the script is a heuristic (R4), but the conclusion holds."
+      },
+      {
+        "statement": "Resolved by claim ID, all 49 rows reproduce their margins, budgets and frozen or post-hoc labels, with 0 rule-application errors and 0 kind/status mismatches across 75 tags. 6-significant-figure truncation affects I05 (printed |v−c| ≠ m), I09 and I10.",
+        "disposition": "supported_with_caveats",
+        "notes": "Reproduced the CSV hash and the counts, and independently confirmed the 75 tags and the 7-digit register tokens 0.9999891, 1.320615e-7 and 4.861231e-5. Caveat: the recomputation re-executes the frozen extraction spec, so it cannot catch spec-level regex errors (R3)."
+      },
+      {
+        "statement": "TECHNICAL_REPORT.md line 924 overclaims that every audited B6d bound verdict falls within X; counterexamples are I27 and I28, and same-cell X for I21/I22 is below m (H2).",
+        "disposition": "supported_with_caveats",
+        "notes": "The numbers check out against CLAIMS_REGISTER.md:657/670/672/1081 and verdict.csv:50/63. The cited trace lines :1079 and verdict.csv:49,62 are wrong (R2). The High severity depends on reading 'bound verdict' to include the UNDECIDED limit sub-verdicts (R5)."
+      },
+      {
+        "statement": "Exactly 13 items have m ≤ some committed primary-kind figure. Apart from H2 and M4, §8.4 does not present any verdict as more robust than supported.",
+        "disposition": "supported_with_caveats",
+        "notes": "Consistent with the §8.3 and §8.3a printed figures and the frozen/post-hoc assignments, which I checked. I did not exhaustively search every committed artifact for further unassigned figures, so 'exactly 13' holds only for the figures the author surveyed."
+      },
+      {
+        "statement": "All 88 classified units were graded exactly once, and 8/8 semi-blind controls were detected with change-specific reasons.",
+        "disposition": "supported_with_caveats",
+        "notes": "Once-only coverage confirmed by my own enumeration, and the controls log and key are consistent. The batch and grades are not committed (scratch only), the design is semi-blind (disclosed), and the controls_key seal fails on LF content (R1)."
+      },
+      {
+        "statement": "make verify, make replay-check and make stage0-verify pass.",
+        "disposition": "supported",
+        "notes": "Re-run independently; all exit 0 with matching summary lines."
+      },
+      {
+        "statement": "No out-of-scope writes, frozen-file edits, or threshold or criterion changes.",
+        "disposition": "supported",
+        "notes": "The patch contains only the 14 files inside the scope_paths. The SHA-256 hashes of the draft, register and section8 artifacts are unchanged. No binary files."
+      }
+    ],
+    "independence_note": "I re-ran everything myself in a fresh session and did not rely on the author's outputs. I re-executed recompute.py and compared its hash, then ran section8_margins.py --check (after recompute.py, for comparison only). I re-ran make verify, make replay-check and make stage0-verify, and checked the PREREG, results and target hashes with shasum. In the process I found the CRLF/LF seal failure and confirmed its cause. I wrote my own enumeration script for the Section 8 units and the [reg:] kind/status tags (data/lab/scratch/rv/cov.py). I built scratch mirror trees and injected four discriminating mutations to test whether recompute.py detects errors. I checked by hand the register lines behind H1 (B1-04 :402; posthoc.csv :512/:515 → B6D-05 :622 and B6D-08 :625), H2 (B6D-17 :657 and r5 note :1081, B6D-30 :670, B6D-32 :672, verdict.csv Q3 rows), M3/M4/L2 (:850, :938, :1358), and the full-precision CSV values cited for I05, I15, I23 and I27. I wrote nothing outside data/lab/scratch/rv; the author's recompute.csv was restored byte-for-byte after the re-run. No references were cited by the author, and none were needed."
+  },
+  "note": "Recorded verbatim by the lab runner from its local invocation log, under owner decision OD-003 (option A). This record is provenance only. It does not change the status of any claim; claims-register updates require a reviewed lab PR.",
+  "revision_note": "This review is of an earlier revision whose patch is not the integrated one; the integrated revision has its own record."
+}

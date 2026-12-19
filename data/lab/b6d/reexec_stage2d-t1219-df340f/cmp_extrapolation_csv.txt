@@ -1,0 +1,6 @@
+compare extrapolation.csv: committed data/lab/b6d/stage2d/extrapolation.csv vs regenerated /Users/flackjap/gut-lab/ws/t1219-df340f/author-r0-43ec4a/data/lab/scratch/reexec2d_t1219/regen/extrapolation.csv
+sha256 committed 6305939b48cae3c5b02c5b4fc53e4b3b3ef46748143629e246782c61c34ee499 regenerated 6305939b48cae3c5b02c5b4fc53e4b3b3ef46748143629e246782c61c34ee499
+binding differences: 0
+information-only differences: 0
+excluded differences: 0
+RESULT: BYTE-IDENTICAL

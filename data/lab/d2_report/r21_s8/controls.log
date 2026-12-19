@@ -1,0 +1,19 @@
+PC   unmodified scratch copy                                                          PASS (exit 0)
+       reproduce_by_claim_id: REPRODUCED table.csv (29 rows) and posthoc.csv (20 rows) byte for byte with frozen locator strings; 83 register locators resolved by claim ID (28 distinct lines, shifts [110]); current-locator outputs differ only in r
+NC1  register value mutated (B1-04 0.00273% -> 0.00274%)                              REJECTED exit 3 [VALUE-MISMATCH]
+       FAIL VALUE-MISMATCH: table.csv row I01/ col value: sealed '0.00273', regenerated '0.00274'
+NC2  claim ID duplicated (second B6D-16 claim row)                                    REJECTED exit 2 [AMBIGUOUS-CLAIM-ID]
+       FAIL AMBIGUOUS-CLAIM-ID: B6D-16 has 2 claim rows at lines [656, 657] (frozen publication/2026-12/CLAIMS_REGISTER.md:546)
+NC3  claim row deleted (B4S-03)                                                       REJECTED exit 2 [MISSING-CLAIM-ID]
+       FAIL MISSING-CLAIM-ID: no claim row for B4S-03 (frozen publication/2026-12/CLAIMS_REGISTER.md:447)
+NC4  register threshold changed (B4K-03 pre-registered 1e-8 -> 2e-8, I11 cutoff)      REJECTED exit 3 [VALUE-MISMATCH]
+       FAIL VALUE-MISMATCH: table.csv row I11/ col cutoff: sealed '1e-08', regenerated '2e-08'
+NC5  frozen rule changed (PREREG.md I01 cutoff regex)                                 REJECTED exit 1 [PREREG-HASH]
+       FAIL PREREG-HASH: PREREG.md SHA-256 differs from PREREG.sha256.txt
+NC6  regex target reworded (B2-01 'maximum relative deviation of')                    REJECTED exit 2 [REGEX-NO-MATCH]
+       FAIL REGEX-NO-MATCH: PREREG I04 v: frozen regex 'maximum relative deviation of ([0-9.e-]+)' not at publication/2026-12/CLAIMS_REGISTER.md:418 (B2-01)
+NC7  sealed table.csv corrupted (I23 label flipped)                                   REJECTED exit 3 [REPRODUCTION-MISMATCH]
+       FAIL VALUE-MISMATCH: table.csv row I23/ col label: sealed 'MARGIN-WITHIN-STATED-BUDGET', regenerated 'MARGIN-EXCEEDS-STATED-BUDGET'
+NC8  claim rows reordered (B1-04 and B1-05 swapped)                                   REJECTED exit 2 [ORDER-INCONSISTENT]
+       FAIL ORDER-INCONSISTENT: resolved lines not in frozen order: [(291, 401), (292, 403), (293, 402), (297, 407), (308, 418), (309, 419), (310, 420), (311, 421), (327, 437), (353, 463), (409, 519), (447, 557), (449, 559), (489, 599), (490, 600)
+r21 controls: ALL REJECTED, POSITIVE PASS (8 negative controls, positive control pass)

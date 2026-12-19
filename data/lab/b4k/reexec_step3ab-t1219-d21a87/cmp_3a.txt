@@ -1,0 +1,39 @@
+COMPARE step 3a: reference=data/lab/b4k/step3 rerun=data/lab/b4k/reexec_step3ab-t1219-d21a87/step3a (rules: PREREG.md E2-E4)
+run: start 2026-12-19T11:49:01Z end 2026-12-19T11:58:36Z wall 574.4 s exit 0 timed_out False missing []
+file results.csv: committed sha256 6517c9d65e9444e5 rerun sha256 e8ba6b5f53827f63 -> differs
+file checks.csv: committed sha256 3210c53b99ca806c rerun sha256 3210c53b99ca806c -> BYTE-IDENTICAL
+file summary.txt: committed sha256 b691eaba9bbbf959 rerun sha256 d1766b79259ac6bc -> differs
+file bracket.csv: committed sha256 8af0bb156331d04c rerun sha256 2c48e08f26208ed6 -> differs
+results.csv:
+  [excluded-timing] results.csv row 1 cert_seconds: committed='78.7' rerun='77.4'
+  [excluded-timing] results.csv row 2 cert_seconds: committed='85.6' rerun='77.0'
+  [excluded-timing] results.csv row 3 cert_seconds: committed='80.4' rerun='72.4'
+  [excluded-timing] results.csv row 4 cert_seconds: committed='87.6' rerun='78.7'
+  [excluded-timing] results.csv row 5 cert_seconds: committed='340.3' rerun='286.6'
+  results.csv: binding mismatches=0, information-only differing cells=0
+checks.csv:
+  checks.csv: binding mismatches=0, information-only differing cells=0
+bracket.csv:
+  [excluded-timing] bracket.csv row 1 seconds_lo: committed='154.2' rerun='127.2'
+  [excluded-timing] bracket.csv row 1 seconds_hi: committed='154.8' rerun='127.4'
+  [excluded-timing] bracket.csv row 2 seconds_lo: committed='141.0' rerun='116.0'
+  [excluded-timing] bracket.csv row 2 seconds_hi: committed='164.6' rerun='138.0'
+  [excluded-timing] bracket.csv row 3 seconds_lo: committed='158.6' rerun='133.0'
+  [excluded-timing] bracket.csv row 3 seconds_hi: committed='161.2' rerun='136.0'
+  [excluded-timing] bracket.csv row 4 seconds_lo: committed='134.3' rerun='121.2'
+  [excluded-timing] bracket.csv row 4 seconds_hi: committed='118.6' rerun='112.3'
+  bracket.csv: binding mismatches=0, information-only differing cells=0
+summary.txt:
+  [excluded-timing] summary.txt:
+      committed: PILOT #1 (0.474,0.1,40) certification wall time t_p=79.0 s ; decision at elapsed t_dec=129 s ; projected N=599 time T599 = 1.25 * t_p * (599/399)^3.5 = 409 s ; t_dec + T599 = 538 s vs bound 1080 s -> GO
+      rerun:     PILOT #1 (0.474,0.1,40) certification wall time t_p=77.6 s ; decision at elapsed t_dec=128 s ; projected N=599 time T599 = 1.25 * t_p * (599/399)^3.5 = 402 s ; t_dec + T599 = 530 s vs bound 1080 s -> GO
+  [excluded-timing] summary.txt:
+      committed: CERTIFY phase elapsed (from run start) 643 s
+      rerun:     CERTIFY phase elapsed (from run start) 575 s
+  [excluded-timing] summary.txt:
+      committed: RUNTIME build=2s synthetic=1s gates+export+dgeev+certify(+bracket)=640s total=643s (cap 1200s)
+      rerun:     RUNTIME build=3s synthetic=0s gates+export+dgeev+certify(+bracket)=571s total=574s (cap 1200s)
+  summary.txt: binding lines=14, binding mismatches=0, information-only differing lines=0
+dgeev-derived results.csv cells that differ from the committed value: 0
+binding mismatches total: 0
+VERDICT 3a REPRODUCED-WITHIN-TOLERANCE

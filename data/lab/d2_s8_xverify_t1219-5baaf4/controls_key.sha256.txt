@@ -1,0 +1,4 @@
+# r0_original_crlf_sha256: 7b7d3b52ec010bea9915581a869589bccb85fac983edff8c5ce14db07ba7919b  data/lab/d2_s8_xverify_t1219-5baaf4/controls_key.csv
+# r0_sealed_utc: 2026-12-19T09:56:14Z
+# r1_addendum (R1 CRLF->LF normalization; file content identical, line endings normalized to LF for patch integration):
+e45d6db1550f393a4eb84938a58a095dbf7ff0a5c336ff0e91dde46e2f302925  data/lab/d2_s8_xverify_t1219-5baaf4/controls_key.csv

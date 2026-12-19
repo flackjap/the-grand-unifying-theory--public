@@ -1,0 +1,74 @@
+line,id,verdict,rationale
+488,Q050,NEEDS-QUALIFICATION,P5a omits gradient. State full sufficient bound and no scalar potential.
+489,Q006,MISSING-PREMISE,Fixed Q and differentiable admissible family absent from derivative statement.
+490,Q070,SOURCE-MISMATCH,Literal range through 33 accurate but unregistered attribution obsolete.
+491,Q071,FAITHFUL,Both superseded statements explicitly disowned.
+495,Q001,FAITHFUL,Canonical trace and Laue apply under preceding premises. No priority asserted.
+496,Q049,FAITHFUL,Correct signs as transcribed. Contest retained.
+497,Q069,NEEDS-QUALIFICATION,Divergence invalidates moment argument alone. A separate initial-data test is needed.
+501,Q022,FAITHFUL,Five maxima and scope match.
+502,Q002,NEEDS-QUALIFICATION,"Last refinement lacks consistent fourth-order scaling, though 15.31 fits the earlier band. Review attributes the flux floor to boundary round-off."
+503,Q003,FAITHFUL,Explicit withdrawal of full-range convergence.
+507,Q035,FAITHFUL,Tuned subset matches displayed extrema and equation residuals.
+508,Q004,NEEDS-QUALIFICATION,Paired test works. V1 alone vanishes for some b1 and b3 trials.
+509,Q033,NEEDS-QUALIFICATION,Exact integral constraints do not bound finite-radius print error by themselves.
+510,Q028,FAITHFUL,Withdrawal consistent with tuned false positives.
+514,Q010,FAITHFUL,Denominator matches mapped branch under line 490 definition.
+515,Q052,FAITHFUL,Values and eta match under imposed definition. First order follows from mapping.
+516,Q059,FAITHFUL,Massive variant has vanishing asymptotic flux and integrated source correction.
+517,Q053,FAITHFUL,Both signs match with phi equal to one minus sigma.
+518,Q054,FAITHFUL,Endpoints and maximum match at tabulated precision.
+522,Q055,FAITHFUL,Leading asymptotic power rounds to 5.8.
+523,Q068,FAITHFUL,Original sharp exponential bound withdrawn.
+524,Q021,FAITHFUL,Relative differences reproduce at printed precision including exceptions.
+528,Q046,FAITHFUL,Step 0 retained. Distinct trilinear charge comparison correctly scoped.
+529,Q016,NEEDS-QUALIFICATION,D1 limitation accurate but C2 also checked equations.
+530,Q014,FAITHFUL,Two-query matrix search distinguished from proof of absence.
+538,Q058,SOURCE-MISMATCH,Interpretation imposed but unregistered pointer superseded.
+539,Q067,FAITHFUL,Assumptions extracted from theorem without promoting their status.
+540,Q063,FAITHFUL,Listed baseline grids and precision match.
+541,Q051,FAITHFUL,Finite radius only for computation.
+542,Q080,FAITHFUL,Computational exterior conditions correctly identified.
+543,Q036,NEEDS-QUALIFICATION,Newton iteration is supported. Undiagnosed describes the original artifact only. Review attributes the flux floor to boundary round-off.
+544,Q013,FAITHFUL,Five spherical baseline points. No unrestricted test inferred.
+545,Q043,SOURCE-MISMATCH,Imposed reading accurate but U4C-1 already registered.
+546,Q076,FAITHFUL,Demonstration on constructed profiles gives no unrestricted existence or dynamics theorem.
+547,Q007,FAITHFUL,Correct pointer to limited scope.
+551,Q044,FAITHFUL,Numerical spinning test remains open.
+552,Q039,FAITHFUL,Averaging and moving charge not settled.
+553,Q025,FAITHFUL,Local equivalence remains open.
+554,Q009,FAITHFUL,Sufficiency does not settle necessity.
+555,Q011,FAITHFUL,Retains only outstanding parts after amendment.
+556,Q020,FAITHFUL,Conditional transfer retains existence and decay provisos.
+557,Q079,OVERCLAIM,Spherical off-shell trials fall outside the solution branch. Review attributes the baseline flux floor to boundary round-off.
+558,Q078,FAITHFUL,Restricted identity with separate broken-premise controls.
+564,Q032,SOURCE-MISMATCH,Addition already made under C1A-34.
+565,Q065,SOURCE-MISMATCH,Cited lines omit solver detail and off-shell trials.
+566,Q077,FAITHFUL,N3 scope correctly linked.
+567,Q026,SOURCE-MISMATCH,Matrix line 441 is R3c. R1 positioning is at 439.
+568,Q024,FAITHFUL,Search limits preserved.
+576,Q057,NEEDS-QUALIFICATION,Historical correction sound but register now states identification separately.
+577,Q027,FAITHFUL,All three maxima reproduced.
+578,Q062,NEEDS-QUALIFICATION,Both work on b5. General trial statement needs joint reading.
+579,Q061,FAITHFUL,Numerical audit checks formula against data. Underlying kinds separate.
+580,Q031,FAITHFUL,Rejected blanket bound kept separate from qualified result.
+709,Q029,NEEDS-QUALIFICATION,Far from zero lacks comparator. Give range and solved scale.
+710,Q023,NEEDS-QUALIFICATION,Residual surface and discretization errors must be below rounding margin.
+711,Q019,FAITHFUL,Both denominators correctly distinguished.
+712,Q047,FAITHFUL,Mapped error and historical range agree to displayed precision.
+713,Q072,FAITHFUL,Two separate deformations with massive source formula correctly assigned.
+714,Q064,FAITHFUL,Single frequency and boundary qualification preserved.
+715,Q018,FAITHFUL,Priority unresolved even with reformulation classification.
+719,Q074,FAITHFUL,Added tensor dynamics correctly described.
+720,Q034,FAITHFUL,No equality of stiffnesses implied. Convention supplied.
+721,Q081,FAITHFUL,Optical numbers from prescribed backgrounds.
+722,Q008,FAITHFUL,Probe laws inherited. No reliance on the disputed numerical example.
+723,Q041,FAITHFUL,Historical implementation alone used undeformed solutions.
+724,Q073,FAITHFUL,Analytic order from r8 note. Single deformation value checks only magnitude.
+725,Q056,FAITHFUL,Positive short-range entries and unlike estimators retained.
+726,Q017,FAITHFUL,Sign gives no slope. This is the analytic reasoning in the note.
+727,Q012,NEEDS-QUALIFICATION,Needs positive scalar support B6-05/06 and restriction to examined observables.
+731,Q066,FAITHFUL,No unrestricted three-dimensional time-domain validation.
+732,Q060,FAITHFUL,Conditional spectral evidence distinguished from full dynamical stability.
+733,Q030,FAITHFUL,Stationary radial background imposed throughout B1.
+734,Q045,FAITHFUL,Formation untested in these reports.

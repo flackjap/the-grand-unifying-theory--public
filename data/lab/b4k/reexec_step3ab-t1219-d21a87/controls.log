@@ -1,0 +1,19 @@
+CONTROL 3a positive_self                      expect BYTE   got REPRODUCED-BYTE-IDENTICAL     -> OK | none (committed vs itself)
+CONTROL 3a neg_i_verdict                      expect REJECT got NOT-REPRODUCED                -> OK | results.csv row 1 verdict: 'INDEX-ZERO-PROVEN' -> 'INDEX-MISMATCH'
+CONTROL 3a neg_ii_rule_a                      expect REJECT got NOT-REPRODUCED                -> OK | results.csv row 1 rule_a: 'FAIL' -> 'PASS'
+CONTROL 3a neg_iii_bracket_lam_hi_last_digit  expect REJECT got NOT-REPRODUCED                -> OK | bracket.csv row 1 lam_hi: '5.740731e-08' -> '5.740732e-08'
+CONTROL 3a neg_iv_gate_G1                     expect REJECT got NOT-REPRODUCED                -> OK | summary.txt 'GATE G1 (Bareiss vs step-1 ldl_band/ldl_solve, seed 20261209, 240 rand' -> 'GATE G1 (Bareiss vs step-1 ldl_band/ldl_solve, seed 20261209, 240 rand'
+CONTROL 3a neg_v_rule_a_tally                 expect REJECT got NOT-REPRODUCED                -> OK | summary.txt 'RULE (a) binding: FAIL=4, PASS=1' -> 'RULE (a) binding: FAIL=5, PASS=1'
+CONTROL 3a neg_vi_missing_bracket             expect ND     got NOT-DETERMINED (operational)  -> OK | bracket.csv removed
+CONTROL 3a neg_vii_timing_only                expect WITHIN got REPRODUCED-WITHIN-TOLERANCE   -> OK | results.csv row 1 cert_seconds: '78.7' -> '999.9' ; summary.txt 'RUNTIME build=2s synthetic=1s gates+export+dgeev+certify(+bracket)=640' -> 'RUNTIME build=2s synthetic=1s gates+export+dgeev+certify(+bracket)=640'
+CONTROL 3a neg_viii_rule_a_checks_result      expect REJECT got NOT-REPRODUCED                -> OK | checks.csv row 21 result: 'FAIL' -> 'PASS'
+CONTROL 3b positive_self                      expect BYTE   got REPRODUCED-BYTE-IDENTICAL     -> OK | none (committed vs itself)
+CONTROL 3b neg_i_verdict                      expect REJECT got NOT-REPRODUCED                -> OK | results.csv row 1 verdict: 'INDEX-ZERO-PROVEN' -> 'INDEX-MISMATCH'
+CONTROL 3b neg_ii_rule_a                      expect REJECT got NOT-REPRODUCED                -> OK | results.csv row 1 rule_a: 'PASS' -> 'FAIL'
+CONTROL 3b neg_iii_bracket_lam_hi_last_digit  expect REJECT got NOT-REPRODUCED                -> OK | bracket.csv row 1 lam_hi: '6.251503e-08' -> '6.251501e-08'
+CONTROL 3b neg_iv_gate_G1                     expect REJECT got NOT-REPRODUCED                -> OK | summary.txt 'GATE G1 (Bareiss vs step-1 ldl_band/ldl_solve, seed 20261209, 240 rand' -> 'GATE G1 (Bareiss vs step-1 ldl_band/ldl_solve, seed 20261209, 240 rand'
+CONTROL 3b neg_v_rule_a_tally                 expect REJECT got NOT-REPRODUCED                -> OK | summary.txt 'RULE (a) binding: FAIL=1, PASS=2' -> 'RULE (a) binding: FAIL=2, PASS=2'
+CONTROL 3b neg_vi_missing_bracket             expect ND     got NOT-DETERMINED (operational)  -> OK | bracket.csv removed
+CONTROL 3b neg_vii_timing_only                expect WITHIN got REPRODUCED-WITHIN-TOLERANCE   -> OK | results.csv row 1 cert_seconds: '324.2' -> '999.9' ; summary.txt 'RUNTIME build=3s synthetic=1s gates+export+dgeev+certify+bracket=696s ' -> 'RUNTIME build=3s synthetic=1s gates+export+dgeev+certify+bracket=696s '
+CONTROL 3b neg_viii_rule_a_checks_result      expect REJECT got NOT-REPRODUCED                -> OK | checks.csv row 21 result: 'PASS' -> 'FAIL'
+CONTROLS: ALL AS EXPECTED

@@ -1,0 +1,6 @@
+compare ladder.csv: committed data/lab/b6d/stage2d/ladder.csv vs regenerated /Users/flackjap/gut-lab/ws/t1219-df340f/author-r0-43ec4a/data/lab/scratch/reexec2d_t1219/regen/ladder.csv
+sha256 committed e439891b06899bbfab7af27ba5f68a6cc83eed3d213b2837be14a526ec0ddd76 regenerated e439891b06899bbfab7af27ba5f68a6cc83eed3d213b2837be14a526ec0ddd76
+binding differences: 0
+information-only differences: 0
+excluded differences: 0
+RESULT: BYTE-IDENTICAL

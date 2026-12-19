@@ -1,0 +1,34 @@
+Existing-checker baseline for the workspace snapshot of D2 r19 revision 4 (2026-12-19). Written by the author from a scratch copy
+holding the reconstructed pinned drafts (report 81a2d0cf..., register 6fc704c7...). The historical baseline
+existing_checkers_before_after.txt (5 check_register problems) is kept unchanged. This snapshot reports 9; the four extra
+problems name the review-record directories listed under '== absent'. isolated_verify.sh compares against each block byte for byte.
+Commands: python3 -I -B sim/lab/d2_report/check_section*.py; python3 -I -B sim/lab/d1_register/check_register.py --brief
+== summary
+check_section10.py: check_section10: 45 units, 3 failures -> FAIL
+check_section11.py: check_section11: 70 units, 61 in-scope open entries, 61 audit rows (CONSISTENT 52, NOT-CITED 6, STALE-OPEN 3), 4 failures -> FAIL
+check_section3.py: RESULT: FAIL (4 failures; rules R2,S0)
+check_section3_b4k.py: RESULT FAIL (19 failing checks; rules: N,S)
+check_section4_c1a.py: RESULT: FAIL (2 failures; rules S0)
+check_section4_force.py: RESULT: FAIL (63 failures; rules N1,N2,S0,U2,V1)
+check_section4_force_r6.py: RESULT: FAIL (25 failures; rules INNER-A1,INNER-N1,INNER-V1,NT6,S0R6)
+check_section7.py: RESULT: FAIL (14 failures; rules A1,N1,S0)
+check_section8.py: check_section8: 88 units, 4 failures -> FAIL
+check_register.py --brief: R23: 283 of 283 r7 rows unchanged in Claim, Kind, Scope and Source R32: 297 of 297 statuses and 297 of 297 Claim/Kind/Scope/Source cell hashes equal the r10 baseline; 297 register rows R32-R34: 0 problems RESULT: FAIL (9 problems) 
+== end
+== register-fail
+FAIL: review records of task t1217-68c357 are not accounted for in the mapping file
+FAIL: review records of task t1217-9d71bd are not accounted for in the mapping file
+FAIL: review records of task t1217-a9bb50 are not accounted for in the mapping file
+FAIL: review records of task t1217-ccc35d are not accounted for in the mapping file
+FAIL: review records of task t1217-d9fe6b are not accounted for in the mapping file
+FAIL: review records of task t1218-51f576 are not accounted for in the mapping file
+FAIL: review records of task t1218-812684 are not accounted for in the mapping file
+FAIL: review records of task t1218-b8f3c4 are not accounted for in the mapping file
+FAIL: review records of task t1218-b9a6ae are not accounted for in the mapping file
+== end
+== absent
+t1218-51f576
+t1218-812684
+t1218-b8f3c4
+t1218-b9a6ae
+== end

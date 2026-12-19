@@ -1,0 +1,140 @@
+[
+ {
+  "phase": "build",
+  "cmd": "python3 -I sim/lab/b6d/stage2d/run_stage2d.py build",
+  "left_min": "",
+  "start_utc": "2026-12-19T13:00:53Z",
+  "end_utc": "2026-12-19T13:00:54Z",
+  "wall_s": 1.4,
+  "exit": 0,
+  "killed_at_cap": false,
+  "cap_s": 900,
+  "stdout_tail": [
+   "xcrun: error: couldn't create cache file '/var/folders/5m/_50245r93m9g0ws02tslzxdr0000gn/T/xcrun_db-73qKP19c' (errno=Operation not permitted)",
+   "xcrun: error: couldn't create cache file '/var/folders/5m/_50245r93m9g0ws02tslzxdr0000gn/T/xcrun_db-dLoiqhOm' (errno=Operation not permitted)",
+   "build exit 0 prereg sha ok, solver sha ok"
+  ]
+ },
+ {
+  "phase": "derive",
+  "cmd": "python3 -I sim/lab/b6d/stage2d/run_stage2d.py derive",
+  "left_min": "",
+  "start_utc": "2026-12-19T13:00:55Z",
+  "end_utc": "2026-12-19T13:00:55Z",
+  "wall_s": 0.6,
+  "exit": 0,
+  "killed_at_cap": false,
+  "cap_s": 900,
+  "stdout_tail": [
+   "origin,2,0.002802,-0.042930,-0.040128,C=2.018029229 dC=1.617210e-03 |F|=8.934722e-02",
+   "origin,4,0.000700,-0.005407,-0.004706,C=2.018029229 dC=1.617210e-03 |F|=8.934722e-02",
+   "origin,q_eff,,,2.9314,three-point order of total_pp",
+   "origin,quad_check,,3.886e-15,,|B(n=4000)-B(n=8000)| at s=1, pp",
+   "two: predicted effective three-point q on s=(1,1.25,1.5): 2.0000",
+   "origin: predicted effective three-point q on s=(1,1.25,1.5): 2.9314"
+  ]
+ },
+ {
+  "phase": "gate",
+  "cmd": "python3 -I sim/lab/b6d/stage2d/run_stage2d.py gate",
+  "left_min": "52",
+  "start_utc": "2026-12-19T13:01:02Z",
+  "end_utc": "2026-12-19T13:01:24Z",
+  "wall_s": 22.3,
+  "exit": 0,
+  "killed_at_cap": false,
+  "cap_s": 900,
+  "stdout_tail": [
+   "GATE PASS (wall 22.2s)"
+  ]
+ },
+ {
+  "phase": "pilot",
+  "cmd": "python3 -I sim/lab/b6d/stage2d/run_stage2d.py pilot",
+  "left_min": "52",
+  "start_utc": "2026-12-19T13:01:24Z",
+  "end_utc": "2026-12-19T13:02:41Z",
+  "wall_s": 77.2,
+  "exit": 0,
+  "killed_at_cap": false,
+  "cap_s": 900,
+  "stdout_tail": [
+   "PILOT t_p=76.70s ok=True T_proj=481.1s used=99.0s -> GO"
+  ]
+ },
+ {
+  "phase": "ladder S125_H16",
+  "cmd": "python3 -I sim/lab/b6d/stage2d/run_stage2d.py ladder S125_H16",
+  "left_min": "51",
+  "start_utc": "2026-12-19T13:02:44Z",
+  "end_utc": "2026-12-19T13:05:08Z",
+  "wall_s": 143.6,
+  "exit": 0,
+  "killed_at_cap": false,
+  "cap_s": 900,
+  "stdout_tail": [
+   "LADDER S125_H16 143.3s failed/killed: [] used 242.4s"
+  ]
+ },
+ {
+  "phase": "ladder S150_H20",
+  "cmd": "python3 -I sim/lab/b6d/stage2d/run_stage2d.py ladder S150_H20",
+  "left_min": "48",
+  "start_utc": "2026-12-19T13:05:08Z",
+  "end_utc": "2026-12-19T13:08:41Z",
+  "wall_s": 213.6,
+  "exit": 0,
+  "killed_at_cap": false,
+  "cap_s": 900,
+  "stdout_tail": [
+   "LADDER S150_H20 213.4s failed/killed: [] used 455.7s"
+  ]
+ },
+ {
+  "phase": "ladder S150_H16",
+  "cmd": "python3 -I sim/lab/b6d/stage2d/run_stage2d.py ladder S150_H16",
+  "left_min": "44",
+  "start_utc": "2026-12-19T13:08:45Z",
+  "end_utc": "2026-12-19T13:16:45Z",
+  "wall_s": 480.4,
+  "exit": 0,
+  "killed_at_cap": false,
+  "cap_s": 900,
+  "stdout_tail": [
+   "LADDER S150_H16 480.1s failed/killed: [] used 935.9s"
+  ]
+ },
+ {
+  "phase": "ckrows",
+  "cmd": "python3 -I sim/lab/b6d/stage2d/run_stage2d.py ckrows",
+  "left_min": "",
+  "start_utc": "2026-12-19T13:16:48Z",
+  "end_utc": "2026-12-19T13:16:48Z",
+  "wall_s": 0.1,
+  "exit": 0,
+  "killed_at_cap": false,
+  "cap_s": 900,
+  "stdout_tail": [
+   "ck_rows.csv: 32 rows"
+  ]
+ },
+ {
+  "phase": "analyze",
+  "cmd": "python3 -I sim/lab/b6d/stage2d/run_stage2d.py analyze",
+  "left_min": "",
+  "start_utc": "2026-12-19T13:16:48Z",
+  "end_utc": "2026-12-19T13:16:48Z",
+  "wall_s": 0.1,
+  "exit": 0,
+  "killed_at_cap": false,
+  "cap_s": 900,
+  "stdout_tail": [
+   "  s=1.25: h=0.25: +1.8814 | +1.7221  h=0.20: +1.9012 | +1.7420  h=0.16: +1.9131 | +1.7540",
+   "  s=1.5: h=0.25: +1.8703 | +1.7929  h=0.20: +1.8921 | +1.8148  h=0.16: +1.9056 | +1.8283",
+   "q comparison (descriptive, non-binding) two: fitted q = 1.9492; historical pre-registered prediction (PREREG_STAGE2D sec. 8, superseded in part by REPORT_STAGE2D sec. 6.3): effective q = 2.0000, leading order 2 only if the limiting charge mismatch C'_inf - C_1d is nonzero (premise N2, open), BC-specific order >=3, amplitude not fixed (induced moments) -> within 0.5",
+   "q comparison (descriptive, non-binding) origin: fitted q = 3.9924; historical pre-registered prediction (PREREG_STAGE2D sec. 8, superseded in part by REPORT_STAGE2D sec. 6.3): effective q = 2.9314, leading order 2 only if the limiting charge mismatch C'_inf - C_1d is nonzero (premise N2, open), BC-specific order 3 (superseded; r2: O(L^-4) under premise N4) -> not within 0.5",
+   "h-extrapolated 100(X3^or - X3^tc) pp vs pre-registered origin-BC term B_or (diagnostic of the superseded uniform-mode approximation, descriptive): s=1: observed -0.3820, predicted -0.3331; s=1.25: observed -0.1587, predicted -0.1731; s=1.5: observed -0.0771, predicted -0.1010",
+   "Solve wall time used (gate + pilot + ladder commands): 935.9 s of 1800 s"
+  ]
+ }
+]

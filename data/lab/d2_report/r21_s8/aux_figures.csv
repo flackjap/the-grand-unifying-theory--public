@@ -1,0 +1,27 @@
+id,finding,quantity,value,source
+A-I05-token,M2/M3/L2/L3,I05 register token,0.9999891,publication/2026-12/CLAIMS_REGISTER.md:419 (B2-02)
+A-I05-display,M2/M3/L2/L3,I05 table.csv value (%.6g of the token),0.999989,data/lab/d2_report/section8/table.csv row I05
+A-I05-same,M2/M3/L2/L3,I05 display equals %.6g(token),True,arithmetic
+A-I09-token,M2/M3/L2/L3,I09 register token,1.320615e-7,publication/2026-12/CLAIMS_REGISTER.md:557 (B4S-03)
+A-I09-display,M2/M3/L2/L3,I09 table.csv value (%.6g of the token),1.32061e-07,data/lab/d2_report/section8/table.csv row I09
+A-I09-same,M2/M3/L2/L3,I09 display equals %.6g(token),True,arithmetic
+A-I10-token,M2/M3/L2/L3,I10 register token,4.861231e-5,publication/2026-12/CLAIMS_REGISTER.md:559 (B4S-05)
+A-I10-display,M2/M3/L2/L3,I10 table.csv value (%.6g of the token),4.86123e-05,data/lab/d2_report/section8/table.csv row I10
+A-I10-same,M2/M3/L2/L3,I10 display equals %.6g(token),True,arithmetic
+A-I05-m-display,M2,|display v - c| for I05 (%.6g),1.1e-05,arithmetic
+A-I05-m-token,M2,|token v - c| for I05 (%.6g) = table.csv margin,1.09e-05,arithmetic
+A-M4-Lrho,M4,"stage 2c two-centre test (c) R0=24: |G_r52 - G_ref| (L_rho rung 52-64, pp)",0.029722,"data/lab/b6d/stage2c/rescore.csv rows two,c,G_r52,24 / two,c,G_ref,24"
+A-M4-G_s=1_h_0.25->0.20,M4,stage 2d two-centre X3 rung G s=1 h 0.25->0.20 (pp),0.015918,data/lab/b6d/stage2d/ladder.csv rows S100_H25/S100_H20 two col X3
+A-M4-G_s=1_h_0.20->0.16,M4,stage 2d two-centre X3 rung G s=1 h 0.20->0.16 (pp),0.00887701,data/lab/b6d/stage2d/ladder.csv rows S100_H20/S100_H16 two col X3
+A-M4-L_h=0.16_s_1->1.25,M4,stage 2d two-centre X3 rung L h=0.16 s 1->1.25 (pp),0.0132441,data/lab/b6d/stage2d/ladder.csv rows S100_H16/S125_H16 two col X3
+A-M4-L_h=0.25_s_1->1.25,M4,stage 2d two-centre X3 rung L h=0.25 s 1->1.25 (pp),0.0200919,data/lab/b6d/stage2d/ladder.csv rows S100_H25/S125_H25 two col X3
+A-M5-gap,M5,"|x_inf(two) - x_inf(origin)|, X3, R0=24 (pp)",0.00399156,"data/lab/b6d/stage2d/extrapolation.csv rows X3,two,RESULT / X3,origin,RESULT"
+A-M5-m,M5,I27 / I28 margins (pp),0.0194 / 0.0234,data/lab/d2_report/section8/table.csv
+A-M5-withX,M5,B6d items (I16-I28) with an X figure,I16 I17 I18 I19 I21 I22 I23 I24 I26,data/lab/d2_report/section8/table.csv col budget_figures
+A-M5-withX-labels,M5,their supplementary labels,MARGIN-WITHIN-STATED-BUDGET,table.csv
+A-M5-noX,M5,B6d items (I16-I28) without an X figure,I20 I25 I27 I28,table.csv
+A-L4-Lrho,L4,B6c capped test (a3) R0=36: |G_r52 - G_ref| (pp),1.07372,"data/lab/b6c/verdict.csv rows a3,G_r52,36 / a3,G_ref,36"
+A-L1-steps,L1,settings per step in the two dual_tolerance.csv files,2:7 3a:5 3b:3,data/lab/b4k/audit/dual_tolerance.csv; data/lab/b4k/step3b/dual_tolerance.csv
+A-L1-step1,L1,step-1 setting in those files,False,same
+A-L1-N,L1,N == r_max/h - 1 on every row,True,same
+A-L1-B4K12,L1,B4K-12 coverage phrase,"15 INDEX-ZERO-PROVEN, 1 UNCERTIFIED (0.474,0.2,40)",publication/2026-12/CLAIMS_REGISTER.md:608 (B4K-12)

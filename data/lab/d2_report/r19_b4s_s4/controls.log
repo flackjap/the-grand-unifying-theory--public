@@ -1,0 +1,28 @@
+BASE (unmutated): RESULT PASS
+C01 revert G-35: REJECTED [RESULT FAIL (4)] [diagnostics-only: rejected] FAIL report: declared edits cannot be reversed: G-35: applied fragment not found once on pinned line 123: 'bot
+C02 revert G-36: REJECTED [RESULT FAIL (4)] [diagnostics-only: rejected] FAIL report: declared edits cannot be reversed: G-36: applied fragment not found once on pinned line 124: 'The
+C03 revert G-38: REJECTED [RESULT FAIL (4)] [diagnostics-only: rejected] FAIL report: declared edits cannot be reversed: G-38: applied fragment not found once on pinned line 126: 'In 
+C04 revert G-41: REJECTED [RESULT FAIL (4)] [diagnostics-only: rejected] FAIL report: declared edits cannot be reversed: G-41: applied fragment not found once on pinned line 129: "In 
+C05 revert G-62: REJECTED [RESULT FAIL (7)] [diagnostics-only: rejected] FAIL report: declared edits cannot be reversed: G-62: applied fragment not found once on pinned line 208: '| c
+C06 revert G-07: REJECTED [RESULT FAIL (5)] [diagnostics-only: rejected] FAIL report: declared edits cannot be reversed: G-07: applied fragment not found once on pinned line 387: '- *
+C07 apply the deferred X3 text to §3.3 line 74 (unauthorized seventh unit; rev. 3, R19-R2-02): REJECTED [RESULT FAIL (2)] [diagnostics-only: rejected] FAIL report: reversed text differs from the pinned lines (first differing pinned lines [74], 1125 vs 1125 line
+C08 delete qualifier 'uncertified ' (G-35): REJECTED [RESULT FAIL (3)] [diagnostics-only: rejected] FAIL report: declared edits cannot be reversed: G-35: applied fragment not found once on pinned line 123: 'bot
+C09 delete 'is a hypothesis, not an observation, and ' (G-36): REJECTED [RESULT FAIL (3)] [diagnostics-only: rejected] FAIL report: declared edits cannot be reversed: G-36: applied fragment not found once on pinned line 124: 'The
+C10 status change B4S-05: REJECTED [RESULT FAIL (2)] [diagnostics-only: rejected] FAIL register: reversed text differs from the pinned lines (first differing pinned lines [547], 1389 vs 1389 l
+C11 numeral 7.57e3 -> 7.58e3 (G-35 line): REJECTED [RESULT FAIL (2)] [diagnostics-only: rejected] FAIL report: reversed text differs from the pinned lines (first differing pinned lines [123], 1125 vs 1125 lin
+C12 edit unlisted line 125: REJECTED [RESULT FAIL (1)] [diagnostics-only: accepted] FAIL report: reversed text differs from the pinned lines (first differing pinned lines [125], 1125 vs 1125 lin
+C13 wrong bold label on G-07 line: REJECTED [RESULT FAIL (4)] [diagnostics-only: rejected] FAIL report: declared edits cannot be reversed: G-07: applied fragment not found once on pinned line 387: '- *
+C14 delete report header line: REJECTED [RESULT FAIL (3)] [diagnostics-only: rejected] FAIL report: declared edits cannot be reversed: header record line missing or moved
+C15 alter r13 note: REJECTED [RESULT FAIL (6)] [diagnostics-only: rejected] FAIL register: declared edits cannot be reversed: r13 revision note missing, altered or moved
+C16 edit B4S-05 claim cell: REJECTED [RESULT FAIL (3)] [diagnostics-only: rejected] FAIL register: reversed text differs from the pinned lines (first differing pinned lines [547], 1389 vs 1389 l
+C17 unsourced numeral in G-38 line: REJECTED [RESULT FAIL (3)] [diagnostics-only: rejected] FAIL report: declared edits cannot be reversed: G-38: applied fragment not found once on pinned line 126: 'In 
+C18 one-character edit on §3.3 line 74 (rev. 3, R19-R2-02): REJECTED [RESULT FAIL (2)] [diagnostics-only: rejected] FAIL report: reversed text differs from the pinned lines (first differing pinned lines [74], 1125 vs 1125 line
+C19 CRLF terminator on unlisted report line 5 (R19-02): REJECTED [RESULT FAIL (2)] [diagnostics-only: rejected] FAIL report: contains 1 CR byte(s); the pinned draft has none
+C20 CRLF terminator on unlisted register line 5 (R19-02): REJECTED [RESULT FAIL (2)] [diagnostics-only: rejected] FAIL register: contains 1 CR byte(s); the pinned draft has none
+C21 reinstate the revision-0 G-35 parenthetical (R19-01): REJECTED [RESULT FAIL (4)] [diagnostics-only: rejected] FAIL report: declared edits cannot be reversed: G-35: applied fragment not found once on pinned line 123: 'bot
+C22 edit table re-declares X3-74 + X3 text in draft (rev. 3, R19-R2-02): REJECTED [exact reconstruction: ok; 2 FAIL lines]
+    FAIL X3-74: declared edit on pinned line 74 is outside the task's six audited units [123, 124, 126, 129, 208, 387]
+    FAIL §3.3 X3 row (pinned line 74) differs from its pinned bytes: unauthorized seventh unit
+BASE (restored): RESULT PASS
+controls rejected: 22 of 22; diagnostics alone reject 20: C01 C02 C03 C04 C05 C06 C07 C08 C09 C10 C11 C13 C14 C15 C16 C17 C18 C19 C20 C21
+CONTROLS PASS

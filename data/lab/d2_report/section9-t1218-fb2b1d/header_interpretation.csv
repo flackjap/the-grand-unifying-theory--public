@@ -1,0 +1,56 @@
+kind,key,value
+conv,publication/2026-12/TECHNICAL_REPORT.md:4:u1,D2 r2|TR:34|record-accept-rule|none-stated|UNCHECKABLE|RULE-AS-K1
+conv,publication/2026-12/TECHNICAL_REPORT.md:4:u2,D2 r7|TR:218|cross-provider-read-pending|none-stated|MISMATCH|XP-READ-PENDING
+conv,publication/2026-12/TECHNICAL_REPORT.md:5:u1,D2 r3|TR:338|cross-provider-read-pending;same-provider-read-no-change;same-provider-review-mentioned|none-stated|MISMATCH|SP-READ-NO-CHANGE
+conv,publication/2026-12/TECHNICAL_REPORT.md:5:u2,D2 r6|TR:338|cross-provider-read-pending;same-provider-read-no-change;same-provider-review-mentioned|same-provider-review-mentioned|MISMATCH|SP-READ-NO-CHANGE
+conv,publication/2026-12/TECHNICAL_REPORT.md:6:u1,D2 r4|TR:482|cross-provider-read-pending|none-stated|UNCHECKABLE|XP-READ-PENDING
+conv,publication/2026-12/TECHNICAL_REPORT.md:7:u1,D2 r5|TR:660|none-stated|none-stated|MISMATCH|NOT-STATED
+conv,publication/2026-12/TECHNICAL_REPORT.md:8:u1,D2 r9|TR:820|cross-provider-read-pending;same-provider-review-mentioned|cross-provider-read-pending;same-provider-review-mentioned|MISMATCH|XP-READ-PENDING
+conv,publication/2026-12/TECHNICAL_REPORT.md:9:u1,D2 r8|TR:947|cross-provider-read-pending|cross-provider-read-pending;same-provider-review-mentioned|UNCHECKABLE|XP-READ-PENDING
+conv,publication/2026-12/TECHNICAL_REPORT.md:10:u1,D2 r12|TR:1021|record-accept-rule|cross-provider-read-pending;same-provider-review-mentioned|MISMATCH|RULE-AS-K1
+conv,publication/2026-12/TECHNICAL_REPORT.md:12:u1,D2 r14|-|no-editorial|none-stated|UNCHECKABLE|NOT-STATED
+conv,publication/2026-12/TECHNICAL_REPORT.md:15:u1,D2 r18|-|no-editorial|none-stated|MISMATCH|NOT-STATED
+conv,publication/2026-12/TECHNICAL_REPORT.md:16:u1,D2 r19|-|no-editorial|none-stated|UNCHECKABLE|NOT-STATED
+conv,publication/2026-12/TECHNICAL_REPORT.md:16:u2,D2 r19|-|no-editorial|none-stated|UNCHECKABLE|NOT-STATED
+k1_mismatch_reading,RULE-AS-K1,1
+k1_mismatch_reading,SP-READ-NO-CHANGE,2
+k1_mismatch_reading,XP-READ-PENDING,2
+k1_mismatch_reading,NOT-STATED,2
+direction,overstating_mismatch,0
+direction,understating_mismatch,7
+direction,mismatch_total,7
+post_review,publication/2026-12/TECHNICAL_REPORT.md:4:u2,"D2 r7|sections=3,7|accepting=t1213-ad4e72/r0-claude-inv273.json@r0@2026-12-13|later=5:u2(D2 r6;2026-12-13;SAME-DAY;sections=7);11:u2(D1 r8;2026-12-15;AFTER;sections=7);13:u2(D1 r10;2026-12-17;AFTER;sections=3,7);14:u2(D1 r11;2026-12-17;AFTER;sections=7);15:u2(D2 r18;2026-12-18;AFTER;sections=3,7);16:u2(D2 r19;2026-12-18;AFTER;sections=3)"
+post_review_n,publication/2026-12/TECHNICAL_REPORT.md:4:u2,6
+post_review,publication/2026-12/TECHNICAL_REPORT.md:5:u1,D2 r3|sections=4|accepting=t1210-ea4361/r1-claude-inv198.json@r1@2026-12-11|later=5:u2(D2 r6;2026-12-13;AFTER;sections=4);11:u2(D1 r8;2026-12-15;AFTER;sections=4);14:u2(D1 r11;2026-12-17;AFTER;sections=4);16:u2(D2 r19;2026-12-18;AFTER;sections=4)
+post_review_n,publication/2026-12/TECHNICAL_REPORT.md:5:u1,4
+post_review,publication/2026-12/TECHNICAL_REPORT.md:5:u2,"D2 r6|sections=4,7|accepting=t1213-bb42eb/r1-claude-inv270.json@r1@2026-12-13|later=4:u3(D2 r7;2026-12-13;SAME-DAY;sections=7);11:u2(D1 r8;2026-12-15;AFTER;sections=4,7);13:u2(D1 r10;2026-12-17;AFTER;sections=7);14:u2(D1 r11;2026-12-17;AFTER;sections=4,7);15:u2(D2 r18;2026-12-18;AFTER;sections=7);16:u2(D2 r19;2026-12-18;AFTER;sections=4)"
+post_review_n,publication/2026-12/TECHNICAL_REPORT.md:5:u2,6
+post_review,publication/2026-12/TECHNICAL_REPORT.md:7:u1,D2 r5|sections=7|accepting=t1211-05364a/r1-claude-inv233.json@r1@2026-12-12|later=4:u3(D2 r7;2026-12-13;AFTER;sections=7);5:u2(D2 r6;2026-12-13;AFTER;sections=7);11:u2(D1 r8;2026-12-15;AFTER;sections=7);13:u2(D1 r10;2026-12-17;AFTER;sections=7);14:u2(D1 r11;2026-12-17;AFTER;sections=7);15:u2(D2 r18;2026-12-18;AFTER;sections=7)
+post_review_n,publication/2026-12/TECHNICAL_REPORT.md:7:u1,6
+post_review,publication/2026-12/TECHNICAL_REPORT.md:8:u1,D2 r9|sections=8|accepting=t1213-fc9191/r2-claude-inv285.json@r2@2026-12-13|later=-
+post_review_n,publication/2026-12/TECHNICAL_REPORT.md:8:u1,0
+post_review,publication/2026-12/TECHNICAL_REPORT.md:10:u1,D2 r12|sections=11|accepting=t1214-5a204a/r1-claude-inv322.json@r1@2026-12-14|later=13:u2(D1 r10;2026-12-17;AFTER;sections=11)
+post_review_n,publication/2026-12/TECHNICAL_REPORT.md:10:u1,1
+post_review,publication/2026-12/TECHNICAL_REPORT.md:15:u1,"D2 r18|sections=3,7|accepting=t1218-b8f3c4/r1-antigravity-inv410.json@r1@2026-12-18|later=16:u2(D2 r19;2026-12-18;SAME-DAY;sections=3)"
+post_review_n,publication/2026-12/TECHNICAL_REPORT.md:15:u1,1
+post_review_count,k1_mismatch_with_later_edit_units,6
+post_review_count,k1_mismatch_without_later_edit_units,1
+input_sha256,publication/2026-12/CLAIMS_REGISTER.md,4ffb4b113e814215dc0c94251d7fe696863a30d13f68d1af7ad81109a68ef376
+input_sha256,publication/2026-12/TECHNICAL_REPORT.md,f04f799c49173c546cf177fb5514ee08262f5985616b4e444fc9c5b4d98ffea3
+input_sha256,publication/2026-12/POPULAR_SCIENCE_ARTICLE.md,e16d654b87a6990fbffe4775be5929512b41422ca10a8d928074afaa886a5172
+input_sha256,docs/research/OWNER_DECISIONS.md,f0b9cec239ae07c26cef879596e747d93e9c4bbf43c49d01e76aebc6ecd1bca8
+input_sha256,sim/lab/d1_register/review_mapping_r2.json,c2447d9338fdc0fe5d80f3240c1614205f15f5e0f50a544e018b084c63af3177
+input_sha256,sim/lab/d1_register/r10_status_baseline.json,29ba254f86516a1c15963ee65aa1c3fbd7590be8857c4357f7d6bbd6401ba239
+input_sha256,sim/lab/d1_register/r1_status_baseline.json,0581db4d26624caeb26c106724f4efa3d73db46dfee30e40f66c64e279ea7e10
+input_sha256,sim/lab/d1_register/r6_status_baseline.json,07302a727749a9135fab76ef86c4cfb5308d48d0c8092fbb13def799b2350edd
+input_sha256,sim/lab/d1_register/r7_status_baseline.json,9ec729a8222414565afcf457e10748f4ffbaaef0da06668313edbea2dfc0c888
+input_sha256,sim/lab/d1_register/r8_status_baseline.json,5c29cc4b51c5608f7548c9f1b350b46ebc2bd085d1ee0876580129a60fa6034b
+input_sha256,sim/lab/d1_register/r9_status_baseline.json,96e85f1c5654cf0e271238eb40cb9e70ba0f7c79a155c80755cd0d9516c84ff5
+input_sha256,docs/research/review-records/** (aggregate),73b445fa8fd0e7a46c86213ff069e5e35ebe56a0b3953740436fe3e78d38f0d2
+input_drift,publication/2026-12/CLAIMS_REGISTER.md,prereg=6fc704c79cd4b6de85b94e80841e40461bad432ccb04592bfa1e1a489c69df7f|current=4ffb4b113e814215dc0c94251d7fe696863a30d13f68d1af7ad81109a68ef376|CHANGED
+input_drift,publication/2026-12/TECHNICAL_REPORT.md,prereg=81a2d0cf3c8747f4eb0abd231871c17c667718b834b2f20809d1204ce55da61e|current=f04f799c49173c546cf177fb5514ee08262f5985616b4e444fc9c5b4d98ffea3|CHANGED
+input_drift,publication/2026-12/POPULAR_SCIENCE_ARTICLE.md,prereg=e16d654b87a6990fbffe4775be5929512b41422ca10a8d928074afaa886a5172|current=e16d654b87a6990fbffe4775be5929512b41422ca10a8d928074afaa886a5172|SAME
+input_drift,docs/research/OWNER_DECISIONS.md,prereg=dfe23e56cada45e26e8e1b563d932be95dec384a23613b6d9776e0753b242fde|current=f0b9cec239ae07c26cef879596e747d93e9c4bbf43c49d01e76aebc6ecd1bca8|CHANGED
+input_drift,sim/lab/d1_register/r10_status_baseline.json,prereg=29ba254f86516a1c15963ee65aa1c3fbd7590be8857c4357f7d6bbd6401ba239|current=29ba254f86516a1c15963ee65aa1c3fbd7590be8857c4357f7d6bbd6401ba239|SAME
+input_drift,docs/research/review-records/** (aggregate),r0r1=75160af269a5db027669d5ba8bef2796e41bfa0e8225a918da3e853cb9a2ebcc|current=73b445fa8fd0e7a46c86213ff069e5e35ebe56a0b3953740436fe3e78d38f0d2|CHANGED
+input_drift_count,changed,4

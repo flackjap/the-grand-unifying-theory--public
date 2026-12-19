@@ -1,0 +1,26 @@
+[
+ {
+  "step": "3a",
+  "command": "sh sim/lab/b4k/run_step3.sh",
+  "cwd": "scratch working copy $LAB_SCRATCH/reexec_t1219/wc_3a",
+  "cap_seconds": 1200.0,
+  "start_utc": "2026-12-19T11:49:01Z",
+  "end_utc": "2026-12-19T11:58:36Z",
+  "wall_seconds": 574.4,
+  "exit_code": 0,
+  "timed_out": false,
+  "missing_outputs": []
+ },
+ {
+  "step": "3b",
+  "command": "sh sim/lab/b4k/run_step3b.sh",
+  "cwd": "scratch working copy $LAB_SCRATCH/reexec_t1219/wc_3b",
+  "cap_seconds": 1200.0,
+  "start_utc": "2026-12-19T12:11:10Z",
+  "end_utc": "2026-12-19T12:22:56Z",
+  "wall_seconds": 705.7,
+  "exit_code": 0,
+  "timed_out": false,
+  "missing_outputs": []
+ }
+]

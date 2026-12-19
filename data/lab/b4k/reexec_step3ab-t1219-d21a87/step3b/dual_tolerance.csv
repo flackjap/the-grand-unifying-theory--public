@@ -1,0 +1,4 @@
+step,omega,h,r_max,N,verdict,minK_delta,minK_tol_prosp,holds_step1_rule,holds_prospective_rule,reading,minK3_step1_rule,n_K0fl,rule_a,obs_type_A,stored_type,stored_n_neg_K,minK2_run,minK2_stored
+3b,0.3,0.1,60.0,599,INDEX-ZERO-PROVEN,4.020e-09,1.500e-08,yes,yes,both,OK,1,PASS,REAL,REAL,1,1.375984150e-13,1.375984e-13
+3b,0.7,0.1,60.0,599,INDEX-ZERO-PROVEN,2.600e-08,6.000e-08,no,yes,prospective only,OK,1,PASS,REAL,REAL,2,-6.773709743e-14,-6.773710e-14
+3b,0.9,0.1,60.0,599,INDEX-ZERO-PROVEN,3.720e-08,6.000e-08,no,yes,prospective only,OK,1,FAIL,IMAG,IMAG,1,1.360314845e-13,1.360315e-13

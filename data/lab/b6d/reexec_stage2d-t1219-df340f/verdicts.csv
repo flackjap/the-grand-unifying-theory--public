@@ -1,0 +1,12 @@
+file,present,byte_identical,n_binding_diff,n_info_diff,n_excluded_diff,file_result
+ck_rows.csv,1,0,0,0,32,BINDING-IDENTICAL
+gate.csv,1,0,0,0,1,BINDING-IDENTICAL
+ladder.csv,1,1,0,0,0,BYTE-IDENTICAL
+extrapolation.csv,1,1,0,0,0,BYTE-IDENTICAL
+control.csv,1,1,0,0,0,BYTE-IDENTICAL
+derivation.csv,1,1,0,0,0,BYTE-IDENTICAL
+pilot.csv,1,0,0,0,4,BINDING-IDENTICAL
+summary.txt,1,0,0,0,1,BINDING-IDENTICAL
+timing.csv,1,0,0,0,81,BINDING-IDENTICAL
+VERDICT,,,,,,REPRODUCED-WITHIN-TOLERANCE
+REASON,,,,,,all binding fields string-identical; only excluded/info differ

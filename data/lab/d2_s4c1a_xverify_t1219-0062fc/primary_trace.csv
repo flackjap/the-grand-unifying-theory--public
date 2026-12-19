@@ -1,0 +1,74 @@
+line,id,register_lines,primary_and_notes
+488,Q050,C1A-01@455,research/track-c/C1-virial-identity/AUDIT.md:92-114 | publication/2026-12/CLAIMS_REGISTER.md:455
+489,Q006,C1A-15@469,research/track-c/C1-virial-identity/AUDIT.md:356-378 | docs/Faza_A_B_Mikrodinamicki_Model_MFLS_E7.md:55
+490,Q070,,research/track-c/C1-virial-identity/AUDIT.md:416 | research/track-c/C1-novelty-matrix/NOVELTY_MATRIX.md:377 | publication/2026-12/CLAIMS_REGISTER.md:488 | publication/2026-12/CLAIMS_REGISTER.md:1097
+491,Q071,"C1A-27@481,C1A-26@480",research/track-c/C1-virial-identity/AUDIT.md:92-117 | research/track-c/C1-virial-identity/AUDIT.md:230-245 | publication/2026-12/CLAIMS_REGISTER.md:480-481
+495,Q001,C1A-02@456,research/track-c/C1-virial-identity/AUDIT.md:264-337 | research/track-c/C1-novelty-matrix/NOVELTY_MATRIX.md:377 | publication/2026-12/REFERENCES.md:12
+496,Q049,C1A-14@468,research/track-c/C1-virial-identity/AUDIT.md:291-310 | publication/2026-12/CLAIMS_REGISTER.md:776 | publication/2026-12/CLAIMS_REGISTER.md:852
+497,Q069,C1A-16@470,research/track-c/C1-virial-identity/AUDIT.md:572-590 | publication/2026-12/CLAIMS_REGISTER.md:470
+501,Q022,C1A-03@457,research/track-c/C1-virial-identity/AUDIT.md:700-702 | data/lab/c1_virial/family.csv:2-6
+502,Q002,C1A-04@458,research/track-c/C1-virial-identity/AUDIT.md:686-693 | data/lab/c1_virial/convergence.csv:2-36 | publication/2026-12/CLAIMS_REGISTER.md:844 | docs/research/review-records/t1129-f80d09/r2-antigravity-inv62.json:94-99
+503,Q003,C1A-30@484,research/track-c/C1-virial-identity/AUDIT.md:686-693 | data/lab/c1_virial/convergence.csv:2-36
+507,Q035,C1A-05@459,data/lab/c1_virial/nonsolution_controls.csv:2-31 | research/track-c/C1-virial-identity/AUDIT.md:564-570
+508,Q004,"C1A-05@459,C1A-07@461",research/track-c/C1-virial-identity/AUDIT.md:564-570 | data/lab/c1_virial/nonsolution_controls.csv:2-31
+509,Q033,C1A-06@460,research/track-c/C1-virial-identity/AUDIT.md:706-746 | publication/2026-12/CLAIMS_REGISTER.md:460
+510,Q028,C1A-28@482,research/track-c/C1-virial-identity/AUDIT.md:564-570 | research/track-c/C1-virial-identity/AUDIT.md:870-894 | data/lab/c1_virial/nonsolution_controls.csv:2-31
+514,Q010,C1A-08@462,research/track-c/C1-virial-identity/AUDIT.md:416-432 | sim/e7_radial.cpp:455-464 | docs/Faza_A_B_Mikrodinamicki_Model_MFLS_E7.md:214
+515,Q052,C1A-09@463,data/lab/c1_virial/alpha_b_control.csv:2-16 | research/track-c/C1-virial-identity/AUDIT.md:434-456 | docs/Faza_A_B_Mikrodinamicki_Model_MFLS_E7.md:214
+516,Q059,C1A-12@466,research/track-c/C1-virial-identity/AUDIT.md:458-475
+517,Q053,C1A-13@467,research/track-c/C1-virial-identity/AUDIT.md:388-405 | research/track-c/C1-virial-identity/AUDIT.md:466-480 | docs/research/review-records/t1129-f80d09/r2-antigravity-inv62.json:28-29 | publication/2026-12/CLAIMS_REGISTER.md:845
+518,Q054,C1A-33@487,data/lab/c1_virial/msigma_control.csv:3-6 | research/track-c/C1-virial-identity/AUDIT.md:488-492
+522,Q055,C1A-11@465,research/track-c/C1-virial-identity/AUDIT.md:108-110 | research/track-c/C1-virial-identity/AUDIT.md:662-667 | data/lab/c1_virial/psi_tail.csv:2 | docs/Faza_A_B_Mikrodinamicki_Model_MFLS_E7.md:139
+523,Q068,C1A-25@479,research/track-c/C1-virial-identity/AUDIT.md:108-110 | research/track-c/C1-virial-identity/AUDIT.md:662-667
+524,Q021,C1A-10@464,research/track-c/C1-virial-identity/AUDIT.md:644-649 | data/lab/c1_virial/family.csv:3-6
+528,Q046,"C1N-01@672,C1A-02@456",research/track-c/C1-novelty-matrix/NOVELTY_MATRIX.md:377 | research/track-c/C1-novelty-matrix/NOVELTY_MATRIX.md:471 | research/track-c/C1-novelty-matrix/NOVELTY_MATRIX.md:538-546 | research/track-c/C1-novelty-matrix/NOVELTY_MATRIX.md:557 | publication/2026-12/CLAIMS_REGISTER.md:973
+529,Q016,,research/track-c/C1-novelty-matrix/NOVELTY_MATRIX.md:377 | research/track-c/C1-novelty-matrix/NOVELTY_MATRIX.md:439 | publication/2026-12/REFERENCES.md:13
+530,Q014,C1A-21@475,research/track-c/C1-novelty-matrix/NOVELTY_MATRIX.md:538-546 | research/track-c/C1-virial-identity/AUDIT.md:827
+538,Q058,,research/track-c/C1-virial-identity/AUDIT.md:780 | research/track-c/C1-virial-identity/AUDIT.md:416 | publication/2026-12/CLAIMS_REGISTER.md:488 | publication/2026-12/CLAIMS_REGISTER.md:1083
+539,Q067,C1A-01@455,research/track-c/C1-virial-identity/AUDIT.md:92-114 | research/track-c/C1-virial-identity/AUDIT.md:416 | research/track-c/C1-virial-identity/AUDIT.md:458-475
+540,Q063,,research/track-c/C1-virial-identity/AUDIT.md:782-785 | data/lab/c1_virial/convergence.csv:2-36
+541,Q051,,research/track-c/C1-virial-identity/AUDIT.md:783 | research/track-c/C1-virial-identity/AUDIT.md:218-228
+542,Q080,,research/track-c/C1-virial-identity/AUDIT.md:784 | research/track-c/C1-virial-identity/AUDIT.md:488-492
+543,Q036,,research/track-c/C1-virial-identity/AUDIT.md:785 | research/track-c/C1-virial-identity/AUDIT.md:686-693 | publication/2026-12/CLAIMS_REGISTER.md:844 | docs/research/review-records/t1129-f80d09/r2-antigravity-inv62.json:94-99 | data/lab/c1_virial/convergence.csv:2-36
+544,Q013,,research/track-c/C1-virial-identity/AUDIT.md:246-255 | research/track-c/C1-virial-identity/AUDIT.md:786 | data/lab/c1_virial/family.csv:2-6 | research/track-c/C1-virial-identity/AUDIT.md:825
+545,Q043,,research/track-c/C1-virial-identity/AUDIT.md:787 | research/track-c/C1-novelty-matrix/NOVELTY_MATRIX.md:377 | publication/2026-12/CLAIMS_REGISTER.md:488 | publication/2026-12/CLAIMS_REGISTER.md:1083
+546,Q076,,research/track-c/C1-virial-identity/AUDIT.md:788-789 | research/track-c/C1-virial-identity/AUDIT.md:702
+547,Q007,,research/track-c/C1-virial-identity/AUDIT.md:789 | research/track-c/C1-novelty-matrix/NOVELTY_MATRIX.md:377
+551,Q044,C1A-19@473,research/track-c/C1-virial-identity/AUDIT.md:825
+552,Q039,C1A-20@474,research/track-c/C1-virial-identity/AUDIT.md:572-590 | research/track-c/C1-virial-identity/AUDIT.md:826
+553,Q025,C1A-22@476,research/track-c/C1-virial-identity/AUDIT.md:354-355 | research/track-c/C1-virial-identity/AUDIT.md:828
+554,Q009,C1A-23@477,research/track-c/C1-virial-identity/AUDIT.md:829
+555,Q011,C1A-24@478,research/track-c/C1-virial-identity/AUDIT.md:830 | docs/research/review-records/t1129-f80d09/r2-antigravity-inv62.json:57-59 | publication/2026-12/CLAIMS_REGISTER.md:478 | publication/2026-12/CLAIMS_REGISTER.md:849
+556,Q020,C1A-18@472,research/track-c/C1-virial-identity/AUDIT.md:246-262
+557,Q079,,research/track-c/C1-virial-identity/AUDIT.md:505-530 | research/track-c/C1-virial-identity/AUDIT.md:785 | data/lab/c1_virial/nonsolution_controls.csv:2-31 | research/track-c/C1-virial-identity/AUDIT.md:686-693 | publication/2026-12/CLAIMS_REGISTER.md:844 | docs/research/review-records/t1129-f80d09/r2-antigravity-inv62.json:94-99 | data/lab/c1_virial/convergence.csv:2-36
+558,Q078,,research/track-c/C1-virial-identity/AUDIT.md:789 | research/track-c/C1-virial-identity/AUDIT.md:416 | research/track-c/C1-virial-identity/AUDIT.md:475 | research/track-c/C1-novelty-matrix/NOVELTY_MATRIX.md:377
+564,Q032,,research/track-c/C1-virial-identity/AUDIT.md:416 | research/track-c/C1-novelty-matrix/NOVELTY_MATRIX.md:377 | publication/2026-12/CLAIMS_REGISTER.md:488 | publication/2026-12/CLAIMS_REGISTER.md:1083
+565,Q065,,research/track-c/C1-virial-identity/AUDIT.md:780-789 | research/track-c/C1-virial-identity/AUDIT.md:806 | data/lab/c1_virial/nonsolution_controls.csv:2-31
+566,Q077,,research/track-c/C1-novelty-matrix/NOVELTY_MATRIX.md:377 | research/track-c/C1-virial-identity/AUDIT.md:702
+567,Q026,,research/track-c/C1-novelty-matrix/NOVELTY_MATRIX.md:377 | research/track-c/C1-novelty-matrix/NOVELTY_MATRIX.md:439 | research/track-c/C1-novelty-matrix/NOVELTY_MATRIX.md:441 | publication/2026-12/REFERENCES.md:13
+568,Q024,,research/track-c/C1-novelty-matrix/NOVELTY_MATRIX.md:538-546
+576,Q057,C1A-01@455,research/track-c/C1-virial-identity/AUDIT.md:218-228 | research/track-c/C1-virial-identity/AUDIT.md:416 | research/track-c/C1-novelty-matrix/NOVELTY_MATRIX.md:377 | publication/2026-12/CLAIMS_REGISTER.md:1097
+577,Q027,C1A-03@457,research/track-c/C1-virial-identity/AUDIT.md:700-702 | data/lab/c1_virial/family.csv:2-6
+578,Q062,C1A-05@459,data/lab/c1_virial/nonsolution_controls.csv:2-31 | research/track-c/C1-virial-identity/AUDIT.md:740-746
+579,Q061,"C1A-08@462,C1A-09@463",research/track-c/C1-virial-identity/AUDIT.md:425 | research/track-c/C1-virial-identity/AUDIT.md:446-454 | data/lab/c1_virial/alpha_b_control.csv:2-16 | docs/Faza_A_B_Mikrodinamicki_Model_MFLS_E7.md:214
+580,Q031,C1A-10@464,research/track-c/C1-virial-identity/AUDIT.md:644-649 | data/lab/c1_virial/family.csv:3-6
+709,Q029,C1A-05@459,data/lab/c1_virial/nonsolution_controls.csv:2-31 | research/track-c/C1-virial-identity/AUDIT.md:740-746
+710,Q023,C1A-06@460,research/track-c/C1-virial-identity/AUDIT.md:706-746 | publication/2026-12/CLAIMS_REGISTER.md:460
+711,Q019,C1A-08@462,research/track-c/C1-virial-identity/AUDIT.md:418-432 | sim/e7_radial.cpp:455-464 | docs/Faza_A_B_Mikrodinamicki_Model_MFLS_E7.md:214
+712,Q047,C1A-09@463,data/lab/c1_virial/alpha_b_control.csv:2-16 | research/track-c/C1-virial-identity/AUDIT.md:434-456
+713,Q072,"C1A-12@466,C1A-13@467",research/track-c/C1-virial-identity/AUDIT.md:398 | research/track-c/C1-virial-identity/AUDIT.md:458-475 | publication/2026-12/CLAIMS_REGISTER.md:466-467
+714,Q064,C1A-33@487,data/lab/c1_virial/msigma_control.csv:3-6 | research/track-c/C1-virial-identity/AUDIT.md:488-492
+715,Q018,C1N-01@672,research/track-c/C1-novelty-matrix/NOVELTY_MATRIX.md:377 | research/track-c/C1-novelty-matrix/NOVELTY_MATRIX.md:544-557
+719,Q074,B6-01@489,research/track-b/B6-derived-vs-assumed/xverify/VERIFICATION.md:13 | publication/2026-12/CLAIMS_REGISTER.md:1326
+720,Q034,B6-02@490,research/track-b/B6-derived-vs-assumed/xverify/VERIFICATION.md:14 | research/track-b/B6-derived-vs-assumed/xverify/VERIFICATION.md:40 | publication/2026-12/CLAIMS_REGISTER.md:1327
+721,Q081,B6-03@491,research/track-b/B6-derived-vs-assumed/xverify/VERIFICATION.md:15 | publication/2026-12/CLAIMS_REGISTER.md:1328
+722,Q008,B6-04@492,research/track-b/B6-derived-vs-assumed/xverify/VERIFICATION.md:16 | research/track-b/B6-derived-vs-assumed/xverify/VERIFICATION.md:44 | publication/2026-12/CLAIMS_REGISTER.md:1329
+723,Q041,B6-07@495,research/track-b/B6-derived-vs-assumed/xverify/VERIFICATION.md:19 | research/track-b/B6-derived-vs-assumed/xverify/VERIFICATION.md:77-82 | publication/2026-12/CLAIMS_REGISTER.md:1332
+724,Q073,B6-07@495,research/track-b/B6-derived-vs-assumed/xverify/VERIFICATION.md:77-82 | publication/2026-12/CLAIMS_REGISTER.md:1332 | publication/2026-12/TECHNICAL_REPORT.md:356-357 | data/lab/c1_virial/alpha_b_control.csv:2-16
+725,Q056,B6-23@511,research/track-b/B6-derived-vs-assumed/xverify/VERIFICATION.md:27 | research/track-b/B6-derived-vs-assumed/xverify/VERIFICATION.md:73 | research/track-b/B6-derived-vs-assumed/raw_outputs/e7_two_body.out.txt:26-34 | publication/2026-12/CLAIMS_REGISTER.md:1340
+726,Q017,B6-23@511,research/track-b/B6-derived-vs-assumed/xverify/VERIFICATION.md:73 | publication/2026-12/CLAIMS_REGISTER.md:1340
+727,Q012,,research/track-b/B6-derived-vs-assumed/xverify/VERIFICATION.md:13-19 | publication/2026-12/CLAIMS_REGISTER.md:1326-1332 | publication/2026-12/TECHNICAL_REPORT.md:352-353
+731,Q066,B4S-27@575,research/track-b/B4s-linear-spectral/REPORT.md:290 | research/track-b/B4s-linear-spectral/REPORT.md:505
+732,Q060,"B1-17@409,B2-26@437",research/track-b/B1-e7-reproduction/REPORT.md:74 | research/track-b/B2_MFLS_BRANCH_CRITERIA.md:452 | research/track-b/B4s-linear-spectral/REPORT.md:247 | research/track-b/B4s-linear-spectral/REPORT.md:290 | research/track-b/B4s-linear-spectral/REPORT.md:487 | publication/2026-12/CLAIMS_REGISTER.md:557
+733,Q030,B1-14@406,research/track-b/B1-e7-reproduction/REPORT.md:69 | publication/2026-12/CLAIMS_REGISTER.md:406
+734,Q045,,research/track-b/B1-e7-reproduction/REPORT.md:69 | research/track-b/B2_MFLS_BRANCH_CRITERIA.md:388 | research/track-b/B4s-linear-spectral/REPORT.md:290

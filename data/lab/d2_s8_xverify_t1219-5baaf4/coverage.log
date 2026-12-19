@@ -1,0 +1,68 @@
+Mechanical coverage log — TECHNICAL_REPORT.md Section 8 (lines 819-945)
+Total lines in Section 8 span (819-945): 127
+Classified statement units enumerated in statements.csv: 88
+Genuine units graded in verdicts.csv: 88 (unique=88, duplicates=0, missing=0)
+Genuine units traced in primary_trace.csv: 88 (unique=88)
+Structural/non-unit lines excluded and accounted for: 39
+Check: 88 + 39 = 127 == 127 -> ONCE-ONLY COVERAGE PASS
+
+Excluded structural / non-unit lines (lines 819-945):
+  L819 [heading]: ## 8. Numerical methods, controls and error budgets (B1, B2, B4s, B4k, B6c, B6d, C1a), with a pre-re
+  L820 [blank]: 
+  L821 [editorial_or_pointer]: *Editorial:* Drafted by lab task D2 r9 (author: Claude, research-author role) on 2026-12-13. The sec
+  L822 [blank]: 
+  L823 [heading]: ### 8.1 Methods, discretisations, stopping rules and controls (as the register states them)
+  L824 [blank]: 
+  L840 [blank]: 
+  L841 [heading]: ### 8.2 Audit method (pre-registered)
+  L842 [blank]: 
+  L846 [blank]: 
+  L847 [heading]: ### 8.3 Error-budget table
+  L848 [blank]: 
+  L849 [table_header]: | Item | Register | Quantity | $v$ | $c$ | $m$ | $B$ (primary) | Label | $B'$ / supplementary |
+  L850 [table_separator]: | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+  L880 [blank]: 
+  L881 [editorial_or_pointer]: The locator of every value, cutoff and budget figure is in the `value_locator`, `cutoff_locator` and
+  L882 [blank]: 
+  L886 [blank]: 
+  L887 [heading]: ### 8.3a Post-hoc side readings (disclosed, not pre-registered; labels of record unchanged)
+  L888 [blank]: 
+  L889 [table_header]: | Item | Label of record | $m$ | Post-hoc primary $B$ | Post-hoc label | Note |
+  L890 [table_separator]: | --- | --- | --- | --- | --- | --- |
+  L911 [blank]: 
+  L912 [editorial_or_pointer]: Locators for the post-hoc figures are in the `dropped_figures` and `added_figures` columns of `data/
+  L913 [blank]: 
+  L914 [heading]: ### 8.4 Reading of the table
+  L915 [blank]: 
+  L927 [blank]: 
+  L928 [heading]: ### 8.5 N3 scope
+  L929 [blank]: 
+  L931 [blank]: 
+  L932 [heading]: ### 8.6 Unregistered statements of this section
+  L933 [blank]: 
+  L934 [table_header]: | Row | Statement |
+  L935 [table_separator]: | --- | --- |
+  L942 [blank]: 
+  L943 [html_comment]: <!-- D2-SECTION-8-END -->
+  L944 [blank]: 
+  L945 [html_comment]: <!-- D2-SECTION-10-BEGIN -->
+
+Note on non-unit prose lines L821, L881, and L912 (r1 clarification per review finding R6):
+  Under sealed PREREG.md §4, only classified bullets, classified prose statements, and data table
+  rows (all carrying an explicit epistemic tag or table-row status) are enumerated as graded units.
+  Lines L821 (editorial header), L881 (table.csv locator pointer), and L912 (posthoc.csv locator
+  pointer) carry no epistemic classification tag or [reg:]/[unreg:] tag and were therefore excluded
+  by the pre-registered mechanical rule (which is not altered post hoc). However, L881 and L912
+  make factual pointer statements to CSV columns whose CLAIMS_REGISTER.md line numbers are shifted
+  by +110 lines on D1 r14, and L821 gives only the 2026-12-13 initial date despite rev-2 text
+  citing a 2026-12-14 r7 note. All three are explicitly flagged with proposed replacement wording
+  under finding H1 in VERIFICATION.md §4.
+
+Note on outer boundary lines L944-945 (r2 clarification per review finding R1-F5):
+  Section 8 formally ends at L943 (`<!-- D2-SECTION-8-END -->`), so Section 8 itself spans
+  lines 819-943 (125 lines = 88 classified statement units + 37 Section-8 structural/non-unit
+  lines; 88 + 37 = 125). Because the pre-seal heading grep identified `## 10.` at L946, sealed
+  PREREG.md §§1,4 (left unchanged) listed the mechanical span 819-945 (127 lines), which
+  includes two non-Section-8 lines after the closing marker: L944 (blank separator) and L945
+  (`<!-- D2-SECTION-10-BEGIN -->`, opening marker of Section 10). Both are excluded as structural
+  lines and 0 statement units are affected.

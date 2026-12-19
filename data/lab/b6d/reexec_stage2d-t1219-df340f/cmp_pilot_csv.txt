@@ -1,0 +1,10 @@
+compare pilot.csv: committed data/lab/b6d/stage2d/pilot.csv vs regenerated /Users/flackjap/gut-lab/ws/t1219-df340f/author-r0-43ec4a/data/lab/scratch/reexec2d_t1219/regen/pilot.csv
+sha256 committed 7ebb128cab32ab14094542130fa38d4710bd9cec1a2111a57d6a9a3125574799 regenerated 20a6d240ab031ee02428fc2f0ba58b915f9e0024da394ebca2832ec037ff86c1
+binding differences: 0
+information-only differences: 0
+excluded differences: 4
+  E row 1 (2026-12-12T08:50:16Z) col utc: committed '2026-12-12T08:50:16Z' regenerated '2026-12-19T13:02:41Z' [non-numeric]
+  E row 1 (2026-12-12T08:50:16Z) col t_p_s: committed '76.384' regenerated '76.703' [HPU-fail]
+  E row 1 (2026-12-12T08:50:16Z) col T_proj_s: committed '479.1' regenerated '481.1' [HPU-fail]
+  E row 1 (2026-12-12T08:50:16Z) col used_s: committed '98.2' regenerated '99.0' [HPU-fail]
+RESULT: BINDING-IDENTICAL

@@ -1,0 +1,17 @@
+F0 positive control (make stub exit 0): exit 0; make calls 3, in R's scratch copy 3; FAIL lines 0; last line: WRAPPER RESULT: PASS
+F0 PASS
+F1 failed copy (rsync stub exit 1): exit 3; make calls 0; last line: ABORT: copy of the source tree failed
+F1 PASS
+F2 make stub exit 2 on the real root: exit 1; make calls 3, in the scratch copy 3, in the source root 0; FAIL lines 3 (make 3); last line: WRAPPER RESULT: FAIL (3)
+F2 PASS
+F4 diff stub exit 2: exit 3; FAIL lines 0; last line: ABORT: manifest comparison failed (diff exit 2, cmp exit 0)
+F4 PASS
+F5a shasum stub omits ./Makefile, exit 1: exit 3; make calls 0; last line: ABORT: manifest (before) failed or is incomplete
+F5a PASS
+F5b shasum stub omits ./Makefile, exit 0: exit 3; make calls 0; last line: ABORT: manifest (before) failed or is incomplete
+F5b PASS
+F6 stray file written into the root under test: exit 1; net workspace file differences between the two snapshots (restricted traversal; 1185 files hashed): 1; last line: WRAPPER RESULT: FAIL (1)
+F6 PASS
+F3 revision-3 fixture under the F4 stubs (copy H): exit 0; net workspace file differences between the two snapshots (restricted traversal): 0; last line: WRAPPER RESULT: PASS
+F3 PASS
+FAULTCONTROL RESULT: PASS

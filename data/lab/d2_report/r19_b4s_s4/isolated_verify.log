@@ -1,0 +1,33 @@
+== isolated copies: $LAB_SCRATCH/r19_iso/cur (current drafts), $LAB_SCRATCH/r19_iso/pinned (reconstructed pinned drafts), $LAB_SCRATCH/r19_iso/hist (pinned drafts without the declared record directories)
+reconstructed publication/2026-12/TECHNICAL_REPORT.md sha256 equals pin: True
+reconstructed publication/2026-12/CLAIMS_REGISTER.md sha256 equals pin: True
+hist copy: removed t1218-51f576 t1218-812684 t1218-b8f3c4 t1218-b9a6ae 
+== SHA256SUMS (excluding run outputs and the report): 24 OK, 0 not OK
+== check_r19 (current drafts)
+exit 0
+identical to check_pass.log
+statuses equal to baseline: 297 of 297
+RESULT PASS
+== controls
+exit 0
+identical to controls.log
+controls rejected: 22 of 22; diagnostics alone reject 20: C01 C02 C03 C04 C05 C06 C07 C08 C09 C10 C11 C13 C14 C15 C16 C17 C18 C19 C20 C21
+CONTROLS PASS
+== existing checkers (python3 -I -B; summary lines; snapshot-dependent, see existing_checkers_snapshot_r4.txt)
+(a) current drafts: summaries identical to the pinned drafts in this snapshot
+(b) check_register FAIL lines, pinned and current: identical to the recorded 9 lines
+(c) pinned drafts: identical to the recorded snapshot block
+(d) pinned drafts without the declared records: identical to the historical 'before' block
+(e) hist copy FAIL lines: the recorded lines minus the declared records (5 lines)
+R32: 297 of 297 statuses and 297 of 297 Claim/Kind/Scope/Source cell hashes equal the r10 baseline
+== mandatory checks (in $LAB_SCRATCH/r19_iso/cur)
+make verify exit 0: SUMMARY: 30 passed, 0 failed
+make replay-check exit 0: REPLAY REGRESSION CHECKS: 82 passed, 0 failed; BOUNDARY SELF-TEST SUMMARY: 11/11 discriminating controls passed
+[PASS] --self-test-fail exited with status 1 on single-field
+make stage0-verify exit 0: VERIFIED OK lines 2, negative-control PASS lines 2
+== write-scope census (restricted traversal; net changes between two snapshots only)
+bytecode files in isolated copies: 0
+bytecode files in workspace outside scratch: 0
+build products in workspace sim/: 0
+net workspace file differences between the two snapshots (restricted traversal; 1185 files hashed): 0
+WRAPPER RESULT: PASS

@@ -1,0 +1,31 @@
+D2 r21 workspace manifest (manifest_r21.py; excludes .git/, .lab/, data/lab/scratch/ = sanctioned scratch area, OD-002)
+== around the final isolated verification run (snap before/after, diff)
+manifest diff: 1271 -> 1271 files, 0 differences, 0 out of scope
+== files with mtime newer than .lab/TASK.json (mtime observation, not proof of chronology)
+newer: data/lab/d2_report/r21_s8/PREREG_R21.md [IN-SCOPE]
+newer: data/lab/d2_report/r21_s8/PREREG_R21.sha256 [IN-SCOPE]
+newer: data/lab/d2_report/r21_s8/aux_figures.csv [IN-SCOPE]
+newer: data/lab/d2_report/r21_s8/check_pass.log [IN-SCOPE]
+newer: data/lab/d2_report/r21_s8/controls.log [IN-SCOPE]
+newer: data/lab/d2_report/r21_s8/edits_r21.json [IN-SCOPE]
+newer: data/lab/d2_report/r21_s8/existing_checkers_before_after.txt [IN-SCOPE]
+newer: data/lab/d2_report/r21_s8/isolated_verify.log [IN-SCOPE]
+newer: data/lab/d2_report/r21_s8/locator_diff.csv [IN-SCOPE]
+newer: data/lab/d2_report/r21_s8/manifest_summary.txt [IN-SCOPE]
+newer: data/lab/d2_report/r21_s8/pinned_line_sha256.json [IN-SCOPE]
+newer: data/lab/d2_report/r21_s8/posthoc_r14.csv [IN-SCOPE]
+newer: data/lab/d2_report/r21_s8/table_r14.csv [IN-SCOPE]
+newer: docs/lab/D2_R21_REPORT.md [IN-SCOPE]
+newer: publication/2026-12/TECHNICAL_REPORT.md [IN-SCOPE]
+newer: sim/lab/d2_report/r21_s8/aux_figures.py [IN-SCOPE]
+newer: sim/lab/d2_report/r21_s8/check_r21.py [IN-SCOPE]
+newer: sim/lab/d2_report/r21_s8/edits_r21.py [IN-SCOPE]
+newer: sim/lab/d2_report/r21_s8/isolated_verify.sh [IN-SCOPE]
+newer: sim/lab/d2_report/r21_s8/manifest_r21.py [IN-SCOPE]
+newer: sim/lab/d2_report/r21_s8/reproduce_by_claim_id.py [IN-SCOPE]
+newer: sim/lab/d2_report/r21_s8/run_controls.py [IN-SCOPE]
+files newer than TASK.json: 22, out of scope: 0
+== pinned files
+CLAIMS_REGISTER.md sha256 191a7d1b159aabc0177d6530430ed392378a62942c0d76e830c900707432a59f (pinned 191a7d1b159a..., unchanged)
+sealed section8 files: PREREG.md=108fb1763352 table.csv=267a972e7ab7 posthoc.csv=ad82f61c57e2 POSTHOC.md=5721c22e5ae4 
+PREREG.md matches PREREG.sha256.txt: yes

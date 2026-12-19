@@ -1,0 +1,44 @@
+== existing checkers, pinned
+check_section10.py: exit 1; check_section10: 45 units, 3 failures -> FAIL
+check_section11.py: exit 1; check_section11: 70 units, 61 in-scope open entries, 61 audit rows (CONSISTENT 52, NOT-CITED 6, STALE-OPEN 3), 4 failures -> FAIL
+check_section3.py: exit 1; RESULT: FAIL (4 failures; rules R2,S0)
+check_section3_b4k.py: exit 1; RESULT FAIL (19 failing checks; rules: N,S)
+check_section4_c1a.py: exit 1; RESULT: FAIL (2 failures; rules S0)
+check_section4_force.py: exit 1; RESULT: FAIL (63 failures; rules N1,N2,S0,U2,V1)
+check_section4_force_r6.py: exit 1; RESULT: FAIL (25 failures; rules INNER-A1,INNER-N1,INNER-V1,NT6,S0R6)
+check_section7.py: exit 1; RESULT: FAIL (14 failures; rules A1,N1,S0)
+check_section8.py: exit 1; check_section8: 88 units, 4 failures -> FAIL
+audit_strongest_section4_c1a.py: exit 0; AUDIT: ALL CONSISTENT
+check_register.py --brief: exit 1; 424 lines; RESULT: FAIL (9 problems)
+== existing checkers, edited
+check_section10.py: exit 1; check_section10: 45 units, 3 failures -> FAIL
+check_section11.py: exit 1; check_section11: 70 units, 61 in-scope open entries, 61 audit rows (CONSISTENT 52, NOT-CITED 6, STALE-OPEN 3), 4 failures -> FAIL
+check_section3.py: exit 1; RESULT: FAIL (4 failures; rules R2,S0)
+check_section3_b4k.py: exit 1; RESULT FAIL (19 failing checks; rules: N,S)
+check_section4_c1a.py: exit 1; RESULT: FAIL (3 failures; rules S0,U1)
+check_section4_force.py: exit 1; RESULT: FAIL (63 failures; rules N1,N2,S0,U2,V1)
+check_section4_force_r6.py: exit 1; RESULT: FAIL (25 failures; rules INNER-A1,INNER-N1,INNER-V1,NT6,S0R6)
+check_section7.py: exit 1; RESULT: FAIL (14 failures; rules A1,N1,S0)
+check_section8.py: exit 1; check_section8: 88 units, 4 failures -> FAIL
+audit_strongest_section4_c1a.py: exit 0; AUDIT: ALL CONSISTENT
+check_register.py --brief: exit 1; 424 lines; RESULT: FAIL (9 problems)
+== diff (to be explained):
+5c5
+< check_section4_c1a.py: exit 1; RESULT: FAIL (2 failures; rules S0)
+---
+> check_section4_c1a.py: exit 1; RESULT: FAIL (3 failures; rules S0,U1)
+== check_register.py --brief full-output diff (pinned vs edited), changed lines only, truncated
+< R31e (r4): 5 forbidden patterns, 0 hits in 2207 lines and logical blocks of the technical report and the article; 2 required article cavea
+> R31e (r4): 5 forbidden patterns, 0 hits in 2208 lines and logical blocks of the technical report and the article; 2 required article cavea
+< R34: header, 6 forbidden patterns and the R_0=36 joint-limit rule over 2207 lines and blocks of the technical report and the article, 4 un
+> R34: header, 6 forbidden patterns and the R_0=36 joint-limit rule over 2208 lines and blocks of the technical report and the article, 4 un
+<   4ffb4b113e814215dc0c94251d7fe696863a30d13f68d1af7ad81109a68ef376  publication/2026-12/CLAIMS_REGISTER.md
+>   191a7d1b159aabc0177d6530430ed392378a62942c0d76e830c900707432a59f  publication/2026-12/CLAIMS_REGISTER.md
+<   f04f799c49173c546cf177fb5514ee08262f5985616b4e444fc9c5b4d98ffea3  publication/2026-12/TECHNICAL_REPORT.md
+>   3b21f551260dfbef7025965e52bcc57191a27f88e1682e34942cd67a4be6bd79  publication/2026-12/TECHNICAL_REPORT.md
+== new FAIL lines (edited minus pinned)
+-- check_section4_c1a.py
+FAIL U1: U4C-1: U4C row not cited by any statement unit
+RESULT: FAIL (3 failures; rules S0,U1)
+-- check_section7.py
+-- check_section4_force_r6.py

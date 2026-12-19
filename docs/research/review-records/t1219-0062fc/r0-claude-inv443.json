@@ -1,0 +1,185 @@
+{
+  "schema": "gutlab-review-record/1",
+  "task_id": "t1219-0062fc",
+  "task_title": "Independent cross-provider faithfulness and primary-source audit of technical-report Section 4, C1a virial-identity part (§§4.10–4.20), and §§7.5–7.7, with an advance-sealed rubric and semi-blind inte",
+  "track": "D",
+  "task_author_provider": "codex",
+  "reviewer_provider": "claude",
+  "reviewer_model": "claude-opus-5-5",
+  "reviewer_session": "dea50a37-43be-4f5c-a50a-bdc2d8698d8d",
+  "invocation_id": 443,
+  "reviewed_at": "2026-12-19T09:09:46+01:00",
+  "independence": "cross-provider",
+  "revision": 0,
+  "reviewed_patch_sha256": "f1ad6d3fdeee48847f980163c644f048ead611837fb2e277acd56843ef27abea",
+  "integrated_revision": false,
+  "commit_sha": null,
+  "pr": null,
+  "verdict": "revise",
+  "review": {
+    "verdict": "revise",
+    "summary": "Most of the audit holds up. All seals verify: the PREREG self-hash, the three pinned target hashes, the control key, the grades and the 15-file results manifest. `audit.py replay` reproduces exactly: 73 units, zero missing or duplicate, 8/8 planted mutations detected, verdict counts 55/10/6/1/1. My own awk extraction gives the same 73 line numbers. `numbers.py` and the existing strongest-claims checker also reproduce. I re-derived the scaling route to 4πCσ∞=E (W=A_f+U, B=2A_f, boundary flux 4πsC=2U+2B=E), the canonical trace identity, the C1A-14 local-form algebra, the C1A-15 boundary variation dE=ωdQ+4πCdσ0, the B6-07 second-order algebra and the massive-trace term. All of them are correct. The author's main findings are supported by the primary sources: the C1A-15 fixed-Q / differentiable-branch premise is present at AUDIT.md:356–378 but missing from the draft; C1A-34 makes the \"still needs registration\" lines obsolete; NOVELTY_MATRIX:441 is R3c, not R1; and V1 alone is at roundoff on b1/b3. However, the audit grades line 502 (C1A-04) and the related floor statements FAITHFUL. It also states in its own voice that the h=0.01 floor is undiagnosed. Both of these miss the governing register note at CLAIMS_REGISTER.md:844 and review finding F-R2-4: dev_Csrc keeps h^4 convergence to h=0.01, with ratios 16.09–16.71, which I recomputed. The audit also misses that the draft drops \"consistently\" from AUDIT.md:689: at ω=0.30 the last ratio is 15.31, inside the 15.21–16.71 band that the draft calls fourth order. These problems can be fixed. The three mandatory repository checks were not run by the author; I ran them in a scratch copy and all pass. Governance and scope are clean.",
+    "findings": [
+      {
+        "id": "R1",
+        "severity": "major",
+        "target": "data/lab/d2_s4c1a_xverify_t1219-0062fc/verdicts.csv lines 502, 543 (also 557 rationale); VERIFICATION.md 'Evidence checks' ('The cause of the floor remains unresolved'); AUTHOR_RESULT open_questions[1]",
+        "finding": "The audit ignores a governing per-entry register note. It labels as FAITHFUL the draft units that call the h=0.01 floor 'undiagnosed', and it repeats 'undiagnosed' as its own open question. The register's r2 review-mapping note for C1A-04 records that cross-provider review r2 (finding F-R2-4) attributes the floor to one-sided boundary-derivative round-off in C_flux_R, with dev_Csrc keeping h^4 to h=0.01. The note says the entry's 'undiagnosed' describes the r2 artifact. The task states that dated per-entry notes govern.",
+        "evidence": "CLAIMS_REGISTER.md:844 (C1A-04 row under '### Per-entry notes, r2: review mapping', line 825). docs/research/review-records/t1129-f80d09/r2-antigravity-inv62.json:94–99 (F-R2-4). My recomputation from data/lab/c1_virial/convergence.csv gives dev_Csrc ratios for h=0.02→0.01 of 16.15, 16.24, 16.38, 16.71 and 16.09 at ω=0.30, 0.45, 0.60, 0.75 and 0.90; dev_ratio ratios are 15.31, 13.82, 10.90, 5.72 and 5.23. Report lines 502, 543 and 557 call the floor undiagnosed or not diagnosed. The audit grades 502 and 543 FAITHFUL.",
+        "confidence": "high",
+        "requested_action": "Regrade lines 502 and 543 (and adjust 557) to NEEDS-QUALIFICATION, with proposed text such as: 'the deviations there are consistent with a floor of a few 1e-12, which review r2 (F-R2-4; register note C1A-04 r2 mapping) attributes to round-off in the one-sided boundary derivative of C_flux_R (dev_Csrc stays fourth order to h=0.01)'. Remove or qualify the audit's own 'floor remains unresolved / undiagnosed' statements."
+      },
+      {
+        "id": "R2",
+        "severity": "minor",
+        "target": "verdicts.csv line 502 (Q002, FAITHFUL); report line 502 / register C1A-04",
+        "finding": "The audit misses a precision mismatch with the primary source. The draft (and the register Claim cell) says the last refinement 'does not show a factor 16'. The primary source says it 'does not consistently show' a factor of 16 and lists 15.3, 13.8, 10.9, 5.7 and 5.2. At ω=0.30 the last ratio (15.31) lies inside the 15.21–16.71 band that the same unit calls fourth order. The audit's own VERIFICATION.md computes 'final ratios 5.23–15.31' and still grades the unit FAITHFUL.",
+        "evidence": "research/track-c/C1-virial-identity/AUDIT.md:689. numbers.py output: '0.300000 48.00 last ratio 15.313496280552606', 'early range (15.213246362267936, 16.71061762664816)'.",
+        "confidence": "high",
+        "requested_action": "Regrade to NEEDS-QUALIFICATION and propose: 'the last refinement, 0.02 → 0.01, does not consistently show a factor 16 (ratios 15.3, 13.8, 10.9, 5.7, 5.2)'."
+      },
+      {
+        "id": "R3",
+        "severity": "minor",
+        "target": "AUTHOR_RESULT status 'partial'; VERIFICATION.md 'Operational record'",
+        "finding": "The mandatory success criterion (make verify, make replay-check, make stage0-verify) was not run by the author, and VERIFICATION.md records them as 'pending integration'. As a reviewer I ran them in a scratch copy of the snapshot. That copy is not an exact git head, because the snapshot has no git metadata.",
+        "evidence": "In data/lab/scratch/rev_repo: make verify gave 'SUMMARY: 30 passed, 0 failed'. make replay-check gave 'REPLAY REGRESSION CHECKS: 82 passed, 0 failed', boundary self-tests PASS, and the --self-test-fail control exited 1 as required. make stage0-verify gave VERIFIED OK at both optimization levels. All exit codes were 0.",
+        "confidence": "high",
+        "requested_action": "Record these summary lines (or the integration runner's exact-head results) in VERIFICATION.md before integration."
+      },
+      {
+        "id": "R4",
+        "severity": "minor",
+        "target": "sim/lab/d2_s4c1a_xverify_t1219-0062fc/audit.py reference parser (len(words[0]) >= 3); grades.txt line 055; verdicts.csv / primary_trace.csv line 522",
+        "finding": "A parser defect corrupts one exported row. The rule that a reference token must be at least 3 characters drops 'p2' (psi_tail.csv row 2), so 'p2 H139' leaks into the rationale text. The trace for line 522 therefore omits data/lab/c1_virial/psi_tail.csv:2 and docs/Faza_A_B_Mikrodinamicki_Model_MFLS_E7.md:139.",
+        "evidence": "verdicts.csv line 522 rationale reads 'p2 H139 Leading asymptotic power rounds to 5.8.'; its primary_trace row lists only AUDIT.md:108-110 and :662-667.",
+        "confidence": "high",
+        "requested_action": "Fix the export (for example, accept single-letter-plus-digit codes for known source letters) without changing the sealed grade, then regenerate the trace row."
+      },
+      {
+        "id": "R5",
+        "severity": "suggestion",
+        "target": "PREREG.md / controls design / VERIFICATION.md 'Method record'",
+        "finding": "Blindness and seal ordering are self-attested; hashes cannot prove timing. The control batch also contains each mutated line next to its genuine twin, so a pairwise diff detects the mutations trivially. The author discloses both points and correctly calls the audit semi-blind. The 8/8 detection is therefore weak evidence of sensitivity.",
+        "evidence": "audit.py builds the batch as originals plus mutated copies of the same lines; VERIFICATION.md: 'The same author knew the changes and could recognize duplicates.'",
+        "confidence": "high",
+        "requested_action": "No change is required. In future audits, consider withholding the genuine twin of mutated lines from the graded batch."
+      },
+      {
+        "id": "R6",
+        "severity": "suggestion",
+        "target": "AUTHOR_RESULT references[1]; VERIFICATION.md Levin–Rubakov bullet",
+        "finding": "The title discrepancy is real but should be stated more precisely. The TeX title block reads 'Q-balls with scalar charge.' (singular), which confirms the author's statement. The arXiv abstract page and INSPIRE metadata give 'Q-balls with scalar charges' (plural), matching REFERENCES.md:13. The audit's citation uses only the singular form.",
+        "evidence": "arXiv e-print 1010.0030v1 text-aug19final.tex:53; arxiv.org/abs/1010.0030 and the INSPIRE record both show the plural title. Eqs. (8)–(10) in the TeX are R, E=2√2πφ1√Q and C=√(Q/2), so the locator Eqs. (9)–(10) is correct.",
+        "confidence": "high",
+        "requested_action": "Note that the journal and arXiv metadata title is plural and the printed title is singular, so REFERENCES.md is not wrong."
+      },
+      {
+        "id": "R7",
+        "severity": "suggestion",
+        "target": "AUTHOR_RESULT claims[2]",
+        "finding": "A documentary comparison (C1A-34 already registers the identification) is classified as DERIVATION. It is a provenance observation from cited register lines rather than a derivation from premises.",
+        "evidence": "claims[2] evidence cites only CLAIMS_REGISTER.md and report lines.",
+        "confidence": "medium",
+        "requested_action": "State the premises explicitly (the cited register lines), or reclassify it as an editorial provenance finding."
+      }
+    ],
+    "reproduced": [
+      {
+        "cmd": "python3 -I sim/lab/d2_s4c1a_xverify_t1219-0062fc/audit.py replay (LAB_SCRATCH=data/lab/scratch)",
+        "matched": true,
+        "notes": "73 81 fee2b4e4…; coverage 73 with missing=0, extra=0, duplicates=0 in all three tables; verdict counts 55 FAITHFUL / 10 NQ / 6 SM / 1 MP / 1 OC; detected=8/8. Byte-identical to the committed outputs."
+      },
+      {
+        "cmd": "python3 -I sim/lab/d2_s4c1a_xverify_t1219-0062fc/numbers.py",
+        "matched": true,
+        "notes": "Early ratios 15.213–16.711; last ratios 15.31/13.82/10.90/5.72/5.23; ω=0.9 R-sweep 2.967e-12–7.205e-12; b1/b3 V1 at roundoff; b5 V1 from −0.2231 to 0.008851; direct_minus_corrected max 3.27e-12; massive max diff 1.17e-11; tail power 5.781898."
+      },
+      {
+        "cmd": "python3 -I sim/lab/d2_report/audit_strongest_section4_c1a.py",
+        "matched": true,
+        "notes": "AUDIT: ALL CONSISTENT; ω=0.45 R/2 flux 2.508e-10."
+      },
+      {
+        "cmd": "shasum -a 256 -c on PREREG.sha256.txt (in its dir), the PREREG-embedded target hashes, controls_key.sha256.txt, grades.sha256.txt and results.sha256.txt",
+        "matched": true,
+        "notes": "All OK. Note that the target hashes live inside PREREG.md, not in PREREG.sha256.txt."
+      },
+      {
+        "cmd": "awk extraction of lines 486–581 and 707–735 containing **[LABEL]**, compared with verdicts.csv line column",
+        "matched": true,
+        "notes": "An independent extraction gives an identical list of 73 lines, with one label per line."
+      },
+      {
+        "cmd": "Tamper controls in scratch copy: flip grade 001 F→Q; alter report line 502; then restore",
+        "matched": true,
+        "notes": "Replay fails (AssertionError) for grade tamper alone and for report tamper alone, and passes again after restoration. The seals are discriminating."
+      },
+      {
+        "cmd": "make verify; make replay-check; make stage0-verify (in data/lab/scratch/rev_repo copy)",
+        "matched": true,
+        "notes": "verify: 30 passed, 0 failed. replay-check: 82 passed, 0 failed, plus boundary self-tests PASS and the self-test-fail control exited 1 as required. stage0-verify: VERIFIED OK at both optimization levels. The author had not run these."
+      },
+      {
+        "cmd": "Recompute dev_Csrc refinement ratios from data/lab/c1_virial/convergence.csv",
+        "matched": false,
+        "notes": "Discriminating check of the 'undiagnosed floor' claim. dev_Csrc keeps ratios of 16.09–16.71 at h=0.02→0.01, which matches F-R2-4 and the register note at line 844. This contradicts the audit's FAITHFUL grade on line 502 and its own 'unresolved' statement."
+      }
+    ],
+    "claim_dispositions": [
+      {
+        "statement": "The identity 4πCσ∞ = E follows by spatial scaling under the stated stationary M-FLS assumptions. Spherical symmetry is unnecessary.",
+        "disposition": "supported",
+        "notes": "I re-derived it: step 1 gives W=A_f+U; dilation gives A_f+B=3(W−U), so B=2A_f and E=2U+2B; the boundary term ∮σ∂nσ→4πsC. P7 is unused and P6 is a normalization only. The cutoff argument for dropping surface terms is sketched, not written out rigorously, but it is standard."
+      },
+      {
+        "statement": "The historical normalization comparison requires a fixed-charge derivative along an admissible differentiable family. The integrated product identity does not require that derivative.",
+        "disposition": "supported",
+        "notes": "Confirmed by my own variation dE=ωdQ+4πKCdσ0 and by AUDIT.md:356–378, which states 'differentiable in (ω,s)' and '∂E/∂s|_Q'. Both qualifiers are absent from report line 489 and register C1A-15."
+      },
+      {
+        "statement": "The gravitational-mass interpretation is imposed. The draft's assertion that it still needs registration is obsolete because C1A-34 already records it as an unreviewed model assumption.",
+        "disposition": "supported_with_caveats",
+        "notes": "C1A-34 exists at CLAIMS_REGISTER.md:488 (MODEL_ASSUMPTION; r6 notes at lines 139, 1083 and 1097). The DERIVATION kind label is loose (R7)."
+      },
+      {
+        "statement": "The two virial residuals jointly distinguish the archived trials from solved controls. The first residual alone can vanish on b1 and b3 trials.",
+        "disposition": "supported",
+        "notes": "numbers.py gives b1 V1 from −1.1e-16 to 9.6e-17 and b3 V1 from −7.5e-17 to 4.5e-17. The minimum trial max(|V1|,|V2|) is 1.001e-4, against 3.43e-12 on b0."
+      },
+      {
+        "statement": "The audit reconciled all 73 genuine units exactly once and rejected all eight planted mutations for their specific defects.",
+        "disposition": "supported_with_caveats",
+        "notes": "Reproduced, and confirmed by my own extraction. The controls are semi-blind and paired with their genuine twins (R5). Separately, at least one genuine unit (line 502) is graded FAITHFUL despite mismatches with the primary source and a governing note (R1, R2)."
+      },
+      {
+        "statement": "Report line 502 / C1A-04 and the floor statements at 543 and 557 are FAITHFUL; the floor origin remains undiagnosed.",
+        "disposition": "unsupported",
+        "notes": "This contradicts CLAIMS_REGISTER.md:844 and F-R2-4, and it drops 'consistently' from AUDIT.md:689."
+      },
+      {
+        "statement": "Levin & Rubakov Eqs. (9)–(10) give E=2√2πφ1√Q and C=√(Q/2); the printed title is singular.",
+        "disposition": "supported",
+        "notes": "Checked against the arXiv TeX source retrieved in this session (eqnarray numbers 8–10; title 'Q-balls with scalar charge.'). The metadata title is plural (R6)."
+      },
+      {
+        "statement": "Giulini 2018, Theorem 1, Eqs. (17)–(22), and Nugaev–Smolyakov EPJC 77, 118 (2017), Eqs. (1), (31)–(33).",
+        "disposition": "supported_with_caveats",
+        "notes": "I confirmed bibliographic existence, title, authors and journal for both on the arXiv abstract pages. I did not re-check the equation numbers or theorem content myself; REFERENCES.md:12 independently records Giulini Theorem 1 and Eqs. (17)–(22)."
+      },
+      {
+        "statement": "No drafts, frozen sources, checkers or acceptance criteria were modified; all writes are inside scope_paths.",
+        "disposition": "supported",
+        "notes": "The patch adds 16 text files (about 82 KB), all under the three scope paths. The pinned target hashes for the report, register and references still match."
+      },
+      {
+        "statement": "Mandatory checks pending integration.",
+        "disposition": "supported_with_caveats",
+        "notes": "This is accurately reported by the author. My scratch-copy runs pass (R3), but they were not on an exact git head."
+      }
+    ],
+    "independence_note": "I am a different provider from the Codex author. What I independently re-derived on paper:\n- the scaling (Derrick/Pohozaev) route to 4πCσ∞=E, with per-premise use;\n- the on-shell canonical trace T=−½□σ²−□|ψ|²;\n- the C1A-14 local σ-source algebra (signs consistent);\n- the C1A-15 boundary variation dE=ωdQ+4πCdσ0 and the dilation fixed-Q path;\n- the B6-07 difference ka²/[(1+ka)(1−a+ka)] and relative error a/(1−a+ka);\n- the massive trace term −m²φ(1+φ);\n- the ψ-tail exponent p=C/κ.\n\nWhat I re-ran (all in the scratch area):\n- audit.py replay, numbers.py, the existing strongest-claims checker, and every hash seal;\n- an independent awk coverage extraction;\n- tamper controls on grades and on the report in a scratch copy;\n- make verify, make replay-check and make stage0-verify in a scratch copy;\n- a recomputation of the dev_Csrc refinement ratios, which exposed R1.\n\nLiterature: I retrieved the arXiv abstract pages for 1010.0030, 1605.02056 and 1808.09320, the INSPIRE metadata for 1010.0030, and the 1010.0030 TeX source, in which I checked the title and Eqs. (8)–(10).\n\nWhat I did not do: I did not re-verify the Giulini and Nugaev–Smolyakov equation contents, and I did not grade all 73 units from scratch. I spot-checked the high-impact units (488–497, 502, 508–509, 514–518, 522–529, 557, 564–567, 576, 709–727).\n\nWrite scope: I wrote nothing outside data/lab/scratch."
+  },
+  "note": "Recorded verbatim by the lab runner from its local invocation log, under owner decision OD-003 (option A). This record is provenance only. It does not change the status of any claim; claims-register updates require a reviewed lab PR.",
+  "revision_note": "This review is of an earlier revision whose patch is not the integrated one; the integrated revision has its own record."
+}

@@ -1,0 +1,37 @@
+Existing section checkers and check_register.py (all unmodified). Summary lines, before = pinned report 81a2d0cf... / register 6fc704c7..., after = edited files.
+Command per checker: python3 -I sim/lab/d2_report/check_section*.py (no arguments); python3 -I sim/lab/d1_register/check_register.py --brief
+== before
+check_section10.py: check_section10: 45 units, 3 failures -> FAIL
+check_section11.py: check_section11: 70 units, 61 in-scope open entries, 61 audit rows (CONSISTENT 52, NOT-CITED 6, STALE-OPEN 3), 4 failures -> FAIL
+check_section3.py: RESULT: FAIL (4 failures; rules R2,S0)
+check_section3_b4k.py: RESULT FAIL (19 failing checks; rules: N,S)
+check_section4_c1a.py: RESULT: FAIL (2 failures; rules S0)
+check_section4_force.py: RESULT: FAIL (63 failures; rules N1,N2,S0,U2,V1)
+check_section4_force_r6.py: RESULT: FAIL (25 failures; rules INNER-A1,INNER-N1,INNER-V1,NT6,S0R6)
+check_section7.py: RESULT: FAIL (14 failures; rules A1,N1,S0)
+check_section8.py: check_section8: 88 units, 4 failures -> FAIL
+check_register.py --brief: R23: 283 of 283 r7 rows unchanged in Claim, Kind, Scope and Source R32: 297 of 297 statuses and 297 of 297 Claim/Kind/Scope/Source cell hashes equal the r10 baseline; 297 register rows R32-R34: 0 problems RESULT: FAIL (5 problems) 
+== after
+check_section10.py: check_section10: 45 units, 3 failures -> FAIL
+check_section11.py: check_section11: 70 units, 61 in-scope open entries, 61 audit rows (CONSISTENT 52, NOT-CITED 6, STALE-OPEN 3), 4 failures -> FAIL
+check_section3.py: RESULT: FAIL (4 failures; rules R2,S0)
+check_section3_b4k.py: RESULT FAIL (19 failing checks; rules: N,S)
+check_section4_c1a.py: RESULT: FAIL (2 failures; rules S0)
+check_section4_force.py: RESULT: FAIL (63 failures; rules N1,N2,S0,U2,V1)
+check_section4_force_r6.py: RESULT: FAIL (25 failures; rules INNER-A1,INNER-N1,INNER-V1,NT6,S0R6)
+check_section7.py: RESULT: FAIL (14 failures; rules A1,N1,S0)
+check_section8.py: check_section8: 88 units, 4 failures -> FAIL
+check_register.py --brief: R23: 283 of 283 r7 rows unchanged in Claim, Kind, Scope and Source R32: 297 of 297 statuses and 297 of 297 Claim/Kind/Scope/Source cell hashes equal the r10 baseline; 297 register rows R32-R34: 0 problems RESULT: FAIL (5 problems) 
+== diff of summary lines: none (identical; all FAIL summaries are pre-existing and unchanged)
+== after revision 1 (review R19-01 G-35 rewording; report e3c23961..., register unchanged 26a09400...)
+check_section10.py: check_section10: 45 units, 3 failures -> FAIL
+check_section11.py: check_section11: 70 units, 61 in-scope open entries, 61 audit rows (CONSISTENT 52, NOT-CITED 6, STALE-OPEN 3), 4 failures -> FAIL
+check_section3.py: RESULT: FAIL (4 failures; rules R2,S0)
+check_section3_b4k.py: RESULT FAIL (19 failing checks; rules: N,S)
+check_section4_c1a.py: RESULT: FAIL (2 failures; rules S0)
+check_section4_force.py: RESULT: FAIL (63 failures; rules N1,N2,S0,U2,V1)
+check_section4_force_r6.py: RESULT: FAIL (25 failures; rules INNER-A1,INNER-N1,INNER-V1,NT6,S0R6)
+check_section7.py: RESULT: FAIL (14 failures; rules A1,N1,S0)
+check_section8.py: check_section8: 88 units, 4 failures -> FAIL
+check_register.py --brief: R23: 283 of 283 r7 rows unchanged in Claim, Kind, Scope and Source R32: 297 of 297 statuses and 297 of 297 Claim/Kind/Scope/Source cell hashes equal the r10 baseline; 297 register rows R32-R34: 0 problems RESULT: FAIL (5 problems) 
+== diff of revision-1 summary lines against 'before' and 'after': none (identical)

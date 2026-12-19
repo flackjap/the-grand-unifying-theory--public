@@ -1,0 +1,18 @@
+K0 | committed references vs unmodified copies | expected REPRODUCED-BYTE-IDENTICAL | got REPRODUCED-BYTE-IDENTICAL | OK | all compared files byte-identical
+K0.ck_rows.csv | self-compare sha256 | BYTE-IDENTICAL
+K0.gate.csv | self-compare sha256 | BYTE-IDENTICAL
+K0.ladder.csv | self-compare sha256 | BYTE-IDENTICAL
+K0.extrapolation.csv | self-compare sha256 | BYTE-IDENTICAL
+K0.control.csv | self-compare sha256 | BYTE-IDENTICAL
+K0.derivation.csv | self-compare sha256 | BYTE-IDENTICAL
+K0.pilot.csv | self-compare sha256 | BYTE-IDENTICAL
+K0.summary.txt | self-compare sha256 | BYTE-IDENTICAL
+K0.timing.csv | self-compare sha256 | BYTE-IDENTICAL
+K1 | ck_rows.csv E_tot row 1 one mantissa digit altered | expected NOT-REPRODUCED | got NOT-REPRODUCED | OK | binding field difference(s)
+K2 | extrapolation.csv x_inf row 1 last digit altered | expected NOT-REPRODUCED | got NOT-REPRODUCED | OK | binding field difference(s)
+K3 | summary.txt 'VERDICT X3 limit: UNDECIDED' changed | expected NOT-REPRODUCED | got NOT-REPRODUCED | OK | binding field difference(s)
+K4 | gate.csv SUMMARY PASS changed to FAIL | expected NOT-REPRODUCED | got NOT-REPRODUCED | OK | binding field difference(s)
+K5 | extrapolation.csv removed | expected NOT-DETERMINED (operational) | got NOT-DETERMINED (operational) | OK | missing extrapolation.csv
+K6 | timing-only change (timing.csv, ck_rows wall_s, gate wall text, pilot timing columns, summary wall line) | expected REPRODUCED-WITHIN-TOLERANCE | got REPRODUCED-WITHIN-TOLERANCE | OK | all binding fields string-identical; only excluded/info differ
+K7 | ladder S150_H16 recorded as killed at cap | expected NOT-DETERMINED (operational) | got NOT-DETERMINED (operational) | OK | phase ladder S150_H16 exit killed-at-cap killed_at_cap True
+ALL CONTROLS AS PRE-REGISTERED: YES

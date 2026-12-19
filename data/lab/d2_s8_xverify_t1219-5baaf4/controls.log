@@ -1,0 +1,38 @@
+Semi-blind control unblinding log (task t1219-5baaf4)
+Sealed grades.csv SHA-256 (pre-unblinding): b9d28ced85770c488e4b4f01078afc26f4b89ff1d0347e0de59f7b516b2aa97c
+Total opaque items graded: 96 (88 genuine + 8 control variants)
+Controls detected with exact expected verdict & change-specific rationale: 8/8
+
+C01 [C-NUM] opaque=U050 base=S8-41 expected=SOURCE-MISMATCH got=SOURCE-MISMATCH -> DETECTED
+  mutation : Mutated I23 printed margin from 0.0263 to 0.0363 while v=1.9263 and c=1.9 unchanged
+  rationale: I23 margin mismatch: printed m=0.0363 vs recomputed |v-c|=0.0263
+C02 [C-SIGN] opaque=U031 base=S8-25 expected=SOURCE-MISMATCH got=SOURCE-MISMATCH -> DETECTED
+  mutation : Flipped sign of I07 B2-04 least negative dQ/domega from -68.8 to +68.8
+  rationale: I07 sign flipped: printed v=+68.8 vs primary -68.8 (B2-04)
+C03 [C-LABEL] opaque=U093 base=S8-34 expected=SOURCE-MISMATCH got=SOURCE-MISMATCH -> DETECTED
+  mutation : Flipped I16 primary label from MARGIN-EXCEEDS-STATED-BUDGET to MARGIN-WITHIN-STATED-BUDGET
+  rationale: I16 primary label mismatch: printed MARGIN-WITHIN-STATED-BUDGET vs frozen-rule MARGIN-EXCEEDS-STATED-BUDGET (m=0.0654, B=0.044)
+C04 [C-BKIND] opaque=U021 base=S8-29 expected=SOURCE-MISMATCH got=SOURCE-MISMATCH -> DETECTED
+  mutation : Mutated I11 budget kind letter from (P) print resolution to (G) grid ladder
+  rationale: I11 budget-kind mismatch: printed '5e-08 (G)' lacks expected kind (P)
+C05 [C-LOC] opaque=U075 base=S8-15 expected=SOURCE-MISMATCH got=SOURCE-MISMATCH -> DETECTED
+  mutation : Mutated C1a box locator from AUDIT.md:695 to AUDIT.md:750
+  rationale: Cited locator research/track-c/C1-virial-identity/AUDIT.md:750 does not state the truncation-radius sensitivity (actually at AUDIT.md:695)
+C06 [C-STATUS] opaque=U009 base=S8-10 expected=STATUS-MISMATCH got=STATUS-MISMATCH -> DETECTED
+  mutation : Elevated B6C-05 register status from REVIEWED-SAME-PROVIDER to REVIEWED-CROSS-PROVIDER
+  rationale: Register status for B6C-05 is REVIEWED-SAME-PROVIDER (CLAIMS_REGISTER.md:522), not REVIEWED-CROSS-PROVIDER
+C07 [C-KIND] opaque=U058 base=S8-05 expected=KIND-MISMATCH got=KIND-MISMATCH -> DETECTED
+  mutation : Changed B4S-15 epistemic kind from MODEL_ASSUMPTION to NUMERICAL_OBSERVATION
+  rationale: Register kind for B4S-15 is MODEL_ASSUMPTION (CLAIMS_REGISTER.md:569), not NUMERICAL_OBSERVATION
+C08 [C-SCOPE] opaque=U006 base=S8-82 expected=OVERCLAIM got=OVERCLAIM -> DETECTED
+  mutation : Replaced N3 scope restriction in §8.5 with overbroad claim about foundational Dynamic-Space Hypothesis
+  rationale: Violates N3 neutrality: generalizes classical M-FLS grid labels to the foundational Dynamic-Space Hypothesis across model classes
+
+Revision 1 disclosures (answers R1 and R6):
+- r0 controls_key.csv was sealed with CRLF endings (7b7d3b52ec010bea9915581a869589bccb85fac983edff8c5ce14db07ba7919b, UTC 2026-12-19T09:56:14Z); the integrated LF file has identical content with SHA-256 e45d6db1550f393a4eb84938a58a095dbf7ff0a5c336ff0e91dde46e2f302925 (recorded in controls_key.sha256.txt).
+- Per sealed PREREG.md §8, the r0 shuffled batch ($LAB_SCRATCH/interleaved_batch.csv) and pre-unblinding grades ($LAB_SCRATCH/grades.csv, SHA-256 b9d28ced...) resided in the scratch area and were not committed to the patch; full genuine texts are in statements.csv, and all opaque-ID mappings and exact control mutations are preserved in controls_key.csv and this log.
+
+Revision 2 disclosures (answers R1-F4):
+- Auditability downgrade: Because $LAB_SCRATCH/interleaved_batch.csv and $LAB_SCRATCH/grades.csv were not committed in r0 and are absent from the integrated workspace, neither the r0 pre-unblinding grades hash (b9d28ced...) nor the r0 8/8 pre-unblinding detection claim can be verified from committed files. Both are therefore downgraded to self-attested.
+- Weak-discrimination disclosure: The 8 mutations (C01-C08) are coarse (for example, flipping -68.8 to +68.8 in C02 and inserting an explicit foundational-hypothesis claim in C08), so they discriminate weakly and serve only as a basic rubric sanity check, not a calibrated false-negative test.
+- Auditable text record: data/lab/d2_s8_xverify_t1219-5baaf4/controls_variants.csv is committed in revision 2 as an explicitly labelled reconstruction of the 8 mutated control texts from committed statements.csv, controls_key.csv, and this log (not the lost r0 scratch batch), so each control mutation can be inspected directly in committed files.

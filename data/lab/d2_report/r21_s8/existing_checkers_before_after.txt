@@ -1,0 +1,33 @@
+D2 r21 — existing Section 8 checker and its negative controls (not edited), before and after the r21 edits.
+Commands (from the repository root; also run on reconstructed-pinned vs edited copies by isolated_verify.sh):
+  python3 -I sim/lab/d2_report/check_section8.py
+  python3 -I sim/lab/d2_report/run_negative_controls_section8.py
+  python3 -I sim/lab/d2_report/section8_margins.py --check
+
+BEFORE (pinned report 3b21f551260d..., register 191a7d1b159a...):
+  check_section8.py: exit 1
+    FAIL S0 report outside Section 8 and its note differs from the pre-task text
+    FAIL S0 publication/2026-12/CLAIMS_REGISTER.md changed
+    FAIL S0 publication/2026-12/POPULAR_SCIENCE_ARTICLE.md changed
+    FAIL T1 section8_margins.py does not reproduce table.csv
+    check_section8: 88 units, 4 failures -> FAIL
+  run_negative_controls_section8.py: exit 1; positive control (unmodified) exit 1 (want 0) UNEXPECTED; NC1-NC29 exit 1;
+    "negative controls section8: FAIL" (the controls are not discriminating while the positive control fails)
+  section8_margins.py --check: exit 1; OPERATIONAL FAILURE: no match publication/2026-12/CLAIMS_REGISTER.md:292 ': ([0-9.]+)% from the archived'
+
+AFTER (edited report; register unchanged):
+  check_section8.py: exit 1
+    the same four FAIL lines (S0 x3, T1)
+    check_section8: 89 units, 4 failures -> FAIL
+  run_negative_controls_section8.py: exit 1; output byte-identical to BEFORE
+  section8_margins.py --check: exit 1; same OPERATIONAL FAILURE (sealed script and PREREG.md not edited)
+
+CHANGES AND THEIR EXPLANATION
+  1. Unit count 88 -> 89: the inserted §8.3 bullet "Magnitude caveat on I09 (added in D2 r21)" (edits_r21.json, insert,
+     post line 887; pinned_line_sha256.json). No other output line changes.
+  2. No new FAIL code: the edited and inserted lines pass L1 (one label each), R1 (all [reg: ...] citations equal the
+     register), R3, N1, N2, E1, E2, V1, K1, T2, T2k, T3 and T4.
+  3. Pre-existing failures, not caused by r21 and not fixable without editing the checker or its value map (forbidden):
+     S0 compares against the D2 r9 pinned SHA-256s of the report (outside Section 8), register and article, which later
+     D1/D2 tasks changed; T1 is the stale-locator failure of section8_margins.py --check that D2 r21 documents in §8.2 and
+     U8-2 and works around additively with sim/lab/d2_report/r21_s8/reproduce_by_claim_id.py.

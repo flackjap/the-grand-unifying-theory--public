@@ -1,0 +1,23 @@
+D2 r20 rev2 isolated verification (sh sim/lab/d2_report/r20_c1a_s4/isolated_verify.sh), 2026-12-19, summary lines
+python3: 3.14.8
+pinned copy reconstructed: report f04f799c..., register 4ffb4b11...
+check_r20 (edited): exit 0; RESULT PASS
+run_r20_controls (edited): exit 0; CONTROLS PASS
+-- wrapper control (the next line is an EXPECTED failure of a required step on the mutated copy):
+FAIL: wrapper control: check_r20 (mutated copy, MUST fail): exit 1; RESULT FAIL (1)
+wrapper fail-closed control: mutated copy rejected (exit 1) and counted by the runner -> OK
+-- wrapper control (the next line is an EXPECTED failure: register checker absent):
+FAIL: mutated_absent check_register: script missing
+wrapper fail-closed control (register checker absent): counted as a failure -> OK
+-- wrapper control (the next line is an EXPECTED failure: register checker silent):
+FAIL: mutated_silent check_register: no completed summary line (exit 0)
+wrapper fail-closed control (register checker silent): counted as a failure -> OK
+-- wrapper control (the next line is an EXPECTED failure: register checker exit2):
+FAIL: mutated_exit2 check_register: execution error (exit 2)
+wrapper fail-closed control (register checker exit2): counted as a failure -> OK
+make verify: exit 0; SUMMARY: 30 passed, 0 failed
+make replay-check: exit 0; [PASS] --self-test-fail exited with status 1 on single-field boundary corruption (1/82 failed) as required.
+make stage0-verify: exit 0; VERIFIED OK, both optimization levels
+FAILS=0
+wrapper exit=0
+(existing-checker summaries and diff: existing_checkers_before_after.txt)

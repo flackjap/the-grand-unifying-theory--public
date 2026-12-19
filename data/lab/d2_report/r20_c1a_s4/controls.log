@@ -1,0 +1,19 @@
+BASE (unmutated): RESULT PASS
+N01 edit undeclared report line (pinned 491): REJECTED [RESULT FAIL (1)] FAIL report: reversed text differs from the pinned lines [491]: an undeclared change
+N02 status change C1A-15: REJECTED [RESULT FAIL (4)] FAIL register: reversed text differs from the pinned lines [469]: an undeclared change
+N03 claim-cell change C1A-15: REJECTED [RESULT FAIL (3)] FAIL register: reversed text differs from the pinned lines [469]: an undeclared change
+N04 CRLF on unlisted report line 5: REJECTED [RESULT FAIL (2)] FAIL report: contains 1 CR byte(s); the pinned draft has none
+N05 CRLF on unlisted register line 5: REJECTED [RESULT FAIL (4)] FAIL register: contains 1 CR byte(s); the pinned draft has none
+N06 revert fix at pinned 489 (C1A-15): REJECTED [RESULT FAIL (6)] FAIL report: declared edits cannot be reversed: Q006: applied fragment not found once on pinned line 489
+N07 revert fix at pinned 557 (overclaim): REJECTED [RESULT FAIL (6)] FAIL report: declared edits cannot be reversed: Q079: applied fragment not found once on pinned line 557
+N08 revert fix at pinned 490 (stale U4C-1): REJECTED [RESULT FAIL (5)] FAIL report: declared edits cannot be reversed: Q070: applied fragment not found once on pinned line 490
+N09 delete qualifier 'at fixed charge $Q$' (489): REJECTED [RESULT FAIL (3)] FAIL report: declared edits cannot be reversed: Q006: applied fragment not found once on pinned line 489
+N12 delete header line: REJECTED [RESULT FAIL (77)] FAIL report: declared edits cannot be reversed: header record line missing or moved
+N13 alter r14 note: REJECTED [RESULT FAIL (4)] FAIL register: declared edits cannot be reversed: r14 revision note missing, altered or moved
+N10 unsourced numeral on pinned 709 (edit table and draft both mutated): REJECTED by the numeral rule [exact reconstruction: ok; RESULT FAIL (1)] FAIL Q029: numerals not in the pinned line or declared primary sources: [999.998]
+N11 edit-table widening to pinned 491: REJECTED [exact reconstruction: ok; RESULT FAIL (2)] FAIL X491: declared edit on pinned line 491 is outside the 20 task units
+N14 unsourced numeral as inline code on pinned 709 (edit table and draft both mutated): REJECTED by the numeral rule [exact reconstruction: ok; RESULT FAIL (1)] FAIL Q029: numerals not in the pinned line or declared primary sources: [999.998]
+N15 out-of-range locator on pinned 565 (edit table and draft both mutated): REJECTED by the locator rule [exact reconstruction: ok; RESULT FAIL (2)] FAIL Q065: locator `:999806` outside research/track-c/C1-virial-identity/AUDIT.md (lines 1..917)
+BASE (restored): RESULT PASS
+controls rejected: 15 of 15
+CONTROLS PASS

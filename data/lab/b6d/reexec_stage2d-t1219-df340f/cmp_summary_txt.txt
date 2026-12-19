@@ -1,0 +1,7 @@
+compare summary.txt: committed data/lab/b6d/stage2d/summary.txt vs regenerated /Users/flackjap/gut-lab/ws/t1219-df340f/author-r0-43ec4a/data/lab/scratch/reexec2d_t1219/regen/summary.txt
+sha256 committed 91a3dad918ed45a7928ba9fa012eebd3c369b2156a8235ad59394bbd40cafdee regenerated ace5c1b54deea84f4b52a892192a66ea4624e02fb556961f795e90cfe18a1dd4
+binding differences: 0
+information-only differences: 0
+excluded differences: 1
+  E line 24: committed 'Solve wall time used (gate + pilot + ladder commands): 964.0 s of 1800 s' | regenerated 'Solve wall time used (gate + pilot + ladder commands): 935.9 s of 1800 s'
+RESULT: BINDING-IDENTICAL

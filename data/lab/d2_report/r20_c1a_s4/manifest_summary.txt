@@ -1,0 +1,12 @@
+D2 r20 rev2 workspace manifest comparison around the final isolated verification run (manifest_r20.py snap/diff; excludes .git/, .lab/, data/lab/scratch/)
+manifest diff: 1235 -> 1235 files, 0 differences, 0 out of scope
+mdiff_exit=0
+before-manifest sha256: 360592e3a8abbda7de6036c57a7781b7471a60d01dee779ada6056b03dc4a9b2
+after-manifest sha256:  360592e3a8abbda7de6036c57a7781b7471a60d01dee779ada6056b03dc4a9b2
+== files with mtime newer than .lab/TASK.json (mtime observation, not proof of chronology)
+newer: data/lab/d2_report/r20_c1a_s4/controls.log [IN-SCOPE]
+newer: data/lab/d2_report/r20_c1a_s4/isolated_verify.log [IN-SCOPE]
+newer: sim/lab/d2_report/r20_c1a_s4/check_r20.py [IN-SCOPE]
+newer: sim/lab/d2_report/r20_c1a_s4/isolated_verify.sh [IN-SCOPE]
+newer: sim/lab/d2_report/r20_c1a_s4/run_r20_controls.py [IN-SCOPE]
+files newer than TASK.json: 5, out of scope: 0

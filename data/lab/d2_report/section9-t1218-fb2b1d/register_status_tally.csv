@@ -1,0 +1,124 @@
+kind,key,value
+meta,register_path,publication/2026-12/CLAIMS_REGISTER.md
+meta,register_sha256,4ffb4b113e814215dc0c94251d7fe696863a30d13f68d1af7ad81109a68ef376
+meta,entry_table_lines,393-689
+meta,rows_parsed,297
+meta,rows_cellcount_not_7,0
+meta,rows_unknown_status,0
+family_status,B1|UNREVIEWED · CONTESTED,0
+family_status,B1|UNREVIEWED,19
+family_status,B1|REVIEWED-SAME-PROVIDER · CONTESTED,0
+family_status,B1|REVIEWED-SAME-PROVIDER,0
+family_status,B1|REVIEWED-CROSS-PROVIDER · CONTESTED,0
+family_status,B1|REVIEWED-CROSS-PROVIDER,0
+family_status,B1|RETRACTED,0
+family_total,B1,19
+family_status,B2|UNREVIEWED · CONTESTED,0
+family_status,B2|UNREVIEWED,29
+family_status,B2|REVIEWED-SAME-PROVIDER · CONTESTED,0
+family_status,B2|REVIEWED-SAME-PROVIDER,0
+family_status,B2|REVIEWED-CROSS-PROVIDER · CONTESTED,0
+family_status,B2|REVIEWED-CROSS-PROVIDER,4
+family_status,B2|RETRACTED,10
+family_total,B2,43
+family_status,B4K|UNREVIEWED · CONTESTED,0
+family_status,B4K|UNREVIEWED,10
+family_status,B4K|REVIEWED-SAME-PROVIDER · CONTESTED,0
+family_status,B4K|REVIEWED-SAME-PROVIDER,18
+family_status,B4K|REVIEWED-CROSS-PROVIDER · CONTESTED,0
+family_status,B4K|REVIEWED-CROSS-PROVIDER,16
+family_status,B4K|RETRACTED,0
+family_total,B4K,44
+family_status,B4S|UNREVIEWED · CONTESTED,0
+family_status,B4S|UNREVIEWED,26
+family_status,B4S|REVIEWED-SAME-PROVIDER · CONTESTED,0
+family_status,B4S|REVIEWED-SAME-PROVIDER,0
+family_status,B4S|REVIEWED-CROSS-PROVIDER · CONTESTED,0
+family_status,B4S|REVIEWED-CROSS-PROVIDER,12
+family_status,B4S|RETRACTED,4
+family_total,B4S,42
+family_status,B6|UNREVIEWED · CONTESTED,0
+family_status,B6|UNREVIEWED,15
+family_status,B6|REVIEWED-SAME-PROVIDER · CONTESTED,0
+family_status,B6|REVIEWED-SAME-PROVIDER,6
+family_status,B6|REVIEWED-CROSS-PROVIDER · CONTESTED,0
+family_status,B6|REVIEWED-CROSS-PROVIDER,0
+family_status,B6|RETRACTED,2
+family_total,B6,23
+family_status,B6C|UNREVIEWED · CONTESTED,0
+family_status,B6C|UNREVIEWED,9
+family_status,B6C|REVIEWED-SAME-PROVIDER · CONTESTED,0
+family_status,B6C|REVIEWED-SAME-PROVIDER,10
+family_status,B6C|REVIEWED-CROSS-PROVIDER · CONTESTED,0
+family_status,B6C|REVIEWED-CROSS-PROVIDER,0
+family_status,B6C|RETRACTED,0
+family_total,B6C,19
+family_status,B6D|UNREVIEWED · CONTESTED,0
+family_status,B6D|UNREVIEWED,32
+family_status,B6D|REVIEWED-SAME-PROVIDER · CONTESTED,0
+family_status,B6D|REVIEWED-SAME-PROVIDER,3
+family_status,B6D|REVIEWED-CROSS-PROVIDER · CONTESTED,0
+family_status,B6D|REVIEWED-CROSS-PROVIDER,2
+family_status,B6D|RETRACTED,0
+family_total,B6D,37
+family_status,C1A|UNREVIEWED · CONTESTED,1
+family_status,C1A|UNREVIEWED,18
+family_status,C1A|REVIEWED-SAME-PROVIDER · CONTESTED,0
+family_status,C1A|REVIEWED-SAME-PROVIDER,0
+family_status,C1A|REVIEWED-CROSS-PROVIDER · CONTESTED,0
+family_status,C1A|REVIEWED-CROSS-PROVIDER,8
+family_status,C1A|RETRACTED,7
+family_total,C1A,34
+family_status,C1N|UNREVIEWED · CONTESTED,0
+family_status,C1N|UNREVIEWED,8
+family_status,C1N|REVIEWED-SAME-PROVIDER · CONTESTED,0
+family_status,C1N|REVIEWED-SAME-PROVIDER,0
+family_status,C1N|REVIEWED-CROSS-PROVIDER · CONTESTED,0
+family_status,C1N|REVIEWED-CROSS-PROVIDER,0
+family_status,C1N|RETRACTED,0
+family_total,C1N,8
+family_status,E2S|UNREVIEWED · CONTESTED,0
+family_status,E2S|UNREVIEWED,10
+family_status,E2S|REVIEWED-SAME-PROVIDER · CONTESTED,0
+family_status,E2S|REVIEWED-SAME-PROVIDER,0
+family_status,E2S|REVIEWED-CROSS-PROVIDER · CONTESTED,0
+family_status,E2S|REVIEWED-CROSS-PROVIDER,0
+family_status,E2S|RETRACTED,0
+family_total,E2S,10
+family_status,J1R|UNREVIEWED · CONTESTED,1
+family_status,J1R|UNREVIEWED,14
+family_status,J1R|REVIEWED-SAME-PROVIDER · CONTESTED,0
+family_status,J1R|REVIEWED-SAME-PROVIDER,0
+family_status,J1R|REVIEWED-CROSS-PROVIDER · CONTESTED,0
+family_status,J1R|REVIEWED-CROSS-PROVIDER,3
+family_status,J1R|RETRACTED,0
+family_total,J1R,18
+status_total,UNREVIEWED · CONTESTED,2
+status_total,UNREVIEWED,190
+status_total,REVIEWED-SAME-PROVIDER · CONTESTED,0
+status_total,REVIEWED-SAME-PROVIDER,37
+status_total,REVIEWED-CROSS-PROVIDER · CONTESTED,0
+status_total,REVIEWED-CROSS-PROVIDER,45
+status_total,RETRACTED,23
+check,status_totals_sum,297
+check,family_totals_sum,297
+check,reconciled,yes
+rule,status_rule_sha256,2bf92c72b003ecd1b28d80671c604f4d8fffbe9f0906779718da43cfbd1c2ab2
+rule,status_rule_sha256_recorded_review_mapping_r2,2bf92c72b003ecd1b28d80671c604f4d8fffbe9f0906779718da43cfbd1c2ab2
+rule,status_rule_match,yes
+rule,status_rule_lines,12-32
+meta,owner_decisions_sha256,f0b9cec239ae07c26cef879596e747d93e9c4bbf43c49d01e76aebc6ecd1bca8
+owner_decision,OD-001,resolved
+owner_decision,OD-002,resolved
+owner_decision,OD-003,resolved
+owner_decision,OD-004,resolved
+owner_decision,OD-005,open
+owner_decision,OD-006,open
+owner_decision,OD-007,open
+owner_decision,OD-008,open
+owner_decision,OD-009,open
+owner_decision,OD-010,open
+owner_decision,OD-011,open
+owner_decision,OD-012,open
+owner_decision_count,open,8
+owner_decision_count,resolved,4

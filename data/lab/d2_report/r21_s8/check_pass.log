@@ -1,0 +1,2 @@
+reproduce_by_claim_id: REPRODUCED table.csv (29 rows) and posthoc.csv (20 rows) byte for byte with frozen locator strings; 83 register locators resolved by claim ID (28 distinct lines, shifts [110]); current-locator outputs differ only in register line numbers (29 of 30 table lines, 8 of 21 posthoc lines changed)
+check_r21: 13 edits, 22 register citations checked, 0 failures -> PASS

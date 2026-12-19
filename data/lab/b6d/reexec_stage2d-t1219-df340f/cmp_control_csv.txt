@@ -1,0 +1,6 @@
+compare control.csv: committed data/lab/b6d/stage2d/control.csv vs regenerated /Users/flackjap/gut-lab/ws/t1219-df340f/author-r0-43ec4a/data/lab/scratch/reexec2d_t1219/regen/control.csv
+sha256 committed 4a8fe893ce443c3f276165c974cb9facc05245ba864ca75eb295fdb97cd6292c regenerated 4a8fe893ce443c3f276165c974cb9facc05245ba864ca75eb295fdb97cd6292c
+binding differences: 0
+information-only differences: 0
+excluded differences: 0
+RESULT: BYTE-IDENTICAL

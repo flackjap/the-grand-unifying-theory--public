@@ -1,0 +1,38 @@
+compare ck_rows.csv: committed data/lab/b6d/stage2d/ck_rows.csv vs regenerated /Users/flackjap/gut-lab/ws/t1219-df340f/author-r0-43ec4a/data/lab/scratch/reexec2d_t1219/regen/ck_rows.csv
+sha256 committed 09715fea10efadf8dce0fd73ab16b6862d74346ad74fa7e56e24141b894fdb7f regenerated 2fced087a37d3ab655fd23f8c1d67fa7c99761e629df5d9babc2d1b772a09431
+binding differences: 0
+information-only differences: 0
+excluded differences: 32
+  E row 1 (S125_H16__single0_0__origin__tol1e-11) col wall_s: committed '63.1438' regenerated '59.9301' [HPU-fail]
+  E row 2 (S125_H16__single0_0__two__tol1e-11) col wall_s: committed '54.8302' regenerated '54.5741' [HPU-fail]
+  E row 3 (S125_H16__two_23__origin__tol1e-11) col wall_s: committed '88.3704' regenerated '77.8915' [HPU-fail]
+  E row 4 (S125_H16__two_23__two__tol1e-11) col wall_s: committed '67.9635' regenerated '67.0160' [HPU-fail]
+  E row 5 (S125_H16__two_24__origin__tol1e-11) col wall_s: committed '87.9059' regenerated '76.9512' [HPU-fail]
+  E row 6 (S125_H16__two_24__two__tol1e-11) col wall_s: committed '64.5399' regenerated '64.5271' [HPU-fail]
+  E row 7 (S125_H16__two_25__origin__tol1e-11) col wall_s: committed '87.4850' regenerated '75.9914' [HPU-fail]
+  E row 8 (S125_H16__two_25__two__tol1e-11) col wall_s: committed '62.7383' regenerated '63.0030' [HPU-fail]
+  E row 9 (S125_H25__single0_0__origin__tol1e-11) col wall_s: committed '8.5965' regenerated '8.7559' [HPU-fail]
+  E row 10 (S125_H25__single0_0__two__tol1e-11) col wall_s: committed '9.6001' regenerated '9.6484' [HPU-fail]
+  E row 11 (S125_H25__two_23__origin__tol1e-11) col wall_s: committed '10.1851' regenerated '10.3837' [HPU-fail]
+  E row 12 (S125_H25__two_23__two__tol1e-11) col wall_s: committed '10.8074' regenerated '10.8399' [HPU-fail]
+  E row 13 (S125_H25__two_24__origin__tol1e-11) col wall_s: committed '10.0656' regenerated '10.2838' [HPU-fail]
+  E row 14 (S125_H25__two_24__two__tol1e-11) col wall_s: committed '10.5855' regenerated '10.6064' [HPU-fail]
+  E row 15 (S125_H25__two_25__origin__tol1e-11) col wall_s: committed '10.0069' regenerated '10.2147' [HPU-fail]
+  E row 16 (S125_H25__two_25__two__tol1e-11) col wall_s: committed '10.4564' regenerated '10.4670' [HPU-fail]
+  E row 17 (S150_H16__single0_0__origin__tol1e-11) col wall_s: committed '202.9584' regenerated '207.6051' [HPU-fail]
+  E row 18 (S150_H16__single0_0__two__tol1e-11) col wall_s: committed '204.1964' regenerated '209.0816' [HPU-fail]
+  E row 19 (S150_H16__two_23__origin__tol1e-11) col wall_s: committed '251.0095' regenerated '251.7929' [HPU-fail]
+  E row 20 (S150_H16__two_23__two__tol1e-11) col wall_s: committed '265.7846' regenerated '271.6714' [HPU-fail]
+  E row 21 (S150_H16__two_24__origin__tol1e-11) col wall_s: committed '246.5640' regenerated '247.3903' [HPU-fail]
+  E row 22 (S150_H16__two_24__two__tol1e-11) col wall_s: committed '255.5012' regenerated '261.3837' [HPU-fail]
+  E row 23 (S150_H16__two_25__origin__tol1e-11) col wall_s: committed '219.8002' regenerated '218.2395' [HPU-fail]
+  E row 24 (S150_H16__two_25__two__tol1e-11) col wall_s: committed '76.2534' regenerated '76.6510' [HPU-fail]
+  E row 25 (S150_H20__single0_0__origin__tol1e-11) col wall_s: committed '97.2726' regenerated '98.7534' [HPU-fail]
+  E row 26 (S150_H20__single0_0__two__tol1e-11) col wall_s: committed '95.8472' regenerated '73.3444' [HPU-fail]
+  E row 27 (S150_H20__two_23__origin__tol1e-11) col wall_s: committed '119.3232' regenerated '121.2620' [HPU-fail]
+  E row 28 (S150_H20__two_23__two__tol1e-11) col wall_s: committed '118.2480' regenerated '95.6404' [HPU-fail]
+  E row 29 (S150_H20__two_24__origin__tol1e-11) col wall_s: committed '117.1204' regenerated '118.9416' [HPU-fail]
+  E row 30 (S150_H20__two_24__two__tol1e-11) col wall_s: committed '114.3976' regenerated '91.8299' [HPU-fail]
+  E row 31 (S150_H20__two_25__origin__tol1e-11) col wall_s: committed '115.0260' regenerated '116.9083' [HPU-fail]
+  E row 32 (S150_H20__two_25__two__tol1e-11) col wall_s: committed '111.3543' regenerated '88.7948' [HPU-fail]
+RESULT: BINDING-IDENTICAL
