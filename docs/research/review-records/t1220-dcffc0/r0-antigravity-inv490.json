@@ -1,0 +1,134 @@
+{
+  "schema": "gutlab-review-record/1",
+  "task_id": "t1220-dcffc0",
+  "task_title": "B6d stage 2c pre-registered re-execution, finish (continue_from t1220-a8a32f; correction only, size-bounded; closes or precisely scopes the stage-2c part of the draft-listed reproduction gap G7 behind",
+  "track": "B",
+  "task_author_provider": "claude",
+  "reviewer_provider": "antigravity",
+  "reviewer_model": "gemini-4-neon-high",
+  "reviewer_session": "1295f6ed-5eba-4b13-811f-43a7c54689b0",
+  "invocation_id": 490,
+  "reviewed_at": "2026-12-20T11:14:38+01:00",
+  "independence": "cross-provider",
+  "revision": 0,
+  "reviewed_patch_sha256": "439e587b4e885162a5e080f2d609fee9c25987a6c7660280ce33b7c042e45164",
+  "integrated_revision": false,
+  "commit_sha": null,
+  "pr": null,
+  "verdict": "revise",
+  "review": {
+    "claim_dispositions": [
+      {
+        "disposition": "supported",
+        "notes": "Independently verified by re-running compare.py and recompare_a2.sh in scratch and inspecting all 12 stage-2c files plus chain_stage2d_summary.txt cell-by-cell. All seals (PREREG, A1, A2) and candidate hash pins match; verdicts.csv row OVERALL column verdict is NOT-REPRODUCED solely due to pilot.csv decision PARTIAL-GO -> GO.",
+        "statement": "Governing overall verdict of the stage-2c re-execution under the unchanged pre-registered rules (PREREG P4-P5 + A1.1) is NOT-REPRODUCED, decided by verdicts.csv row OVERALL column verdict; the single binding difference is pilot.csv decision PARTIAL-GO -> GO."
+      },
+      {
+        "disposition": "supported_with_caveats",
+        "notes": "Counts 73/0/23 and zero disagreements across all committed binding output fields are independently confirmed. Caveat (F1): audit_r2.py, pilot_gate.txt, REPORT.md sec. 2, and AUTHOR_RESULT.json summary falsely state that 0 class-(a) jobs lack a per-job output row, whereas 16 of the 73 jobs (S125_H20 x 8 at tol 1e-11 and G_h16 x 8 at tol 1e-13) have no per-job row in any committed file and are verified only through 4-solve grid-level aggregates in ladder.csv and tolerance.csv (and 1 pilot job is verified only via pilot_ok/iters in pilot.csv).",
+        "statement": "All 73 jobs completed in both runs agree in every binding output field (ladder/tolerance/repro/ck_rows rows, pilot pilot/pilot_ok/iters); 0 jobs completed in only one run; 23 cells were run in neither (three budget-skipped grids minus the pilot cell)."
+      },
+      {
+        "disposition": "supported",
+        "notes": "Independently re-derived from PREREG_STAGE2C.md sec. 4, run_stage2c.py, and raw pilot.csv/timing.csv without importing audit_r2.py: N_p = 600*1501 = 900600, c_tol = 1.778666, c = 10.638733; archived c*t_p = 2529.6993 (recorded 2529.7), used = 512.076 (recorded 512.1), sum 3041.8 > 1500 (PARTIAL-GO); regenerated c*t_p = 814.6717 (recorded 814.7), used = 149.480 (recorded 149.5), sum 964.2 <= 1500 (GO); flip factor 1500/3041.8 = 0.4931, observed 964.2/3041.8 = 0.3170.",
+        "statement": "The pilot decision flip follows from wall-clock timing alone: T_proj = c*t_p with c=10.638733 from frozen grid sizes and kappa; solver inputs pilot_ok=1, iters=64074 identical; archived 3041.8>1500 (PARTIAL-GO), regenerated 964.2<=1500 (GO); flip threshold for a uniform speed-up factor is 0.4931, observed 0.3170."
+      },
+      {
+        "disposition": "supported",
+        "notes": "Independently verified from run_stage2c.py (pilot_tp reads only pilot_ok and t_p_s, never decision; gate skips when used+proj > 1500; extrapolate returns ok=False on any missing cell; verdicts maps ok=False to NOT-EXTRAPOLABLE / BC-NOT-DETERMINED) and from archived timing.csv and ladder.csv (used=1256.802 + proj 412.898/365.324/713.346 = 1669.700/1622.126/1970.148 > 1500; empty-X3 grids are exactly S125_H16, S150_H20, S150_H16).",
+        "statement": "The archived stage-2c summary verdicts 'X3 limit: NOT-EXTRAPOLABLE' and 'BC comparison: BC-NOT-DETERMINED' follow from the wall-clock budget gate (three grids S125_H16, S150_H20, S150_H16 skipped, used+projection = 1669.7/1622.1/1970.1 s > 1500), not from solver output; the decision label itself is read by no code."
+      },
+      {
+        "disposition": "supported_with_caveats",
+        "notes": "Caveat (F2): 745.3, 730.0, and 842.1 s are exact evaluations of used+projection conditioned on used = 612.4 s (i.e., with earlier D0-skipped grids adding 0 s). Without D0, S125_H16 (745.3 <= 1500) and S150_H20 (<= 730.0 + 540 = 1270.0 <= 1500 even at HARD_CAP_S = 540 s) are guaranteed to pass the budget branch, whereas S150_H16 requires w(S125_H16) + w(S150_H20) <= 657.9 s (plausible given the observed 1.75-1.83x actual/projected wall-time ratio on S150_H25/S125_H20, which projects ~459 s, but not proven by 842.1 <= 1500 alone).",
+        "statement": "On this host the budget branch would not have skipped the three grids (745.3, 730.0, 842.1 s <= 1500); the archived skip pattern was reproduced only via the left-time branch (deviation D0)."
+      },
+      {
+        "disposition": "supported",
+        "notes": "Independently re-ran controls.py in scratch: all 21 controls K0-K20 plus K17-listing and K20-listing pass as pre-registered. Confirmed that the D3-shaped baseline in tedit() makes K7, K17, and K18 genuinely discriminating (K17 and K18 each produce strictly 1 binding diff; K7 produces strictly the single exit-code diff) without weakening any control, and confirmed extra counterexamples (rerun_fake killed=True -> NOT-REPRODUCED; real job killed=True -> INCOMPLETE; cross-phase swap -> NOT-REPRODUCED).",
+        "statement": "Under A2.1 regenerated rerun_* timing rows are binding; controls K17/K18 (fake rerun row) give NOT-REPRODUCED under both rules with the fake row as the single binding entry, K19 gives REPRODUCED-WITHIN-TOLERANCE; all controls K0-K20 plus K17/K20 listing checks give their registered result after the disclosed harness-baseline correction."
+      },
+      {
+        "disposition": "supported",
+        "notes": "Independently verified by diffing verdicts.csv against pinned verdicts_a1.csv (SHA-256 5c8b5bc6...b138): only timing.csv n_info_diff changed (39 -> 44, replacing 1 aggregate line with 6 individually listed 1-based positions matching our independent scan of timing.csv).",
+        "statement": "The r2 tool changes alter no real verdict: verdicts.csv equals the pinned r1 table except timing.csv n_info_diff 39->44 (6 individually listed within-phase positions)."
+      },
+      {
+        "disposition": "supported_with_caveats",
+        "notes": "The G7 scoping, governing verdict, byte-identical stage-2d archive summary (verified run_stage2d.py:405,416,448 reads stage-2c tolerance.csv, ladder.csv, control.csv), and N3 neutrality are sound, subject to correcting the two overstatements in F1 (aggregate-only verification of 16/73 jobs) and F2 (conditional counterfactual for S150_H16 without D0).",
+        "statement": "The stage-2c part of G7: solver-derived stage-2c content and the B6D-30/B6D-31 stage-2d lines reproduce on this host; the stage-2c re-execution is NOT-REPRODUCED solely due to the timing-derived pilot label; no physics conclusion follows from the label flip."
+      }
+    ],
+    "findings": [
+      {
+        "confidence": "high",
+        "evidence": "audit_r2.py:70-86 includes aggregate rows ladder.csv[grid,bc] and tolerance.csv[grid,bc] in fed(job), so audit_r2.py:98-105 (`\"NO-PER-JOB-ROW\" if not f`) sets noagg=[] for every class-(a) job. Independent check of data/lab/b6d/stage2c/{ck_rows,repro,pilot}.csv and data/lab/b6d/reexec_stage2c-t1220-a8a32f/cells.csv confirms 56 jobs have full-CK per-job rows (24 repro.csv + 32 ck_rows.csv), 1 pilot job has a partial per-job row in pilot.csv (pilot, pilot_ok, iters only), and 16 jobs (8 S125_H20 tol1e-11 + 8 G_h16 tol1e-13, whose r1 reruns were skipped as shown in rerun_check.csv) have NO per-job output row and feed only 4-solve grid-level aggregates in ladder.csv and tolerance.csv.",
+        "finding": "Factually incorrect count of class-(a) jobs lacking a per-job output row ('0 lack a per-job output row' / 'feed only aggregates: 0 []') caused by a logic bug in audit_r2.py. Sixteen of the 73 class-(a) jobs (S125_H20 x 8 and G_h16 tol1e-13 x 8) have no per-job output row in either archived or regenerated committed outputs and are verified only through 4-solve grid-level aggregates.",
+        "id": "F1",
+        "requested_action": "Fix audit_r2.py to distinguish per-job rows (repro.csv, ck_rows.csv, pilot.csv) from aggregate-only rows (ladder.csv, tolerance.csv), report the true breakdown (56 full-CK per-job, 1 pilot per-job [pilot_ok/iters], 16 aggregate-only), regenerate cells.csv/pilot_gate.txt/SHA256SUMS.txt via recompare_a2.sh, and update REPORT.md sec. 2, sec. 5, and AUTHOR_RESULT.json accordingly.",
+        "severity": "major",
+        "target": "sim/lab/b6d/reexec_stage2c_t1220-a8a32f/audit_r2.py:97-113; data/lab/b6d/reexec_stage2c-t1220-a8a32f/pilot_gate.txt:36-37; research/track-b/B6d-two-body-solver-control/reexec-stage2c-t1220-a8a32f/REPORT.md:32; .lab/AUTHOR_RESULT.json"
+      },
+      {
+        "confidence": "high",
+        "evidence": "pilot_gate.txt:25-27 computes 612.4 + 133.0 = 745.3 (S125_H16), 612.4 + 117.7 = 730.0 (S150_H20), and 612.4 + 229.7 = 842.1 (S150_H16), holding used=612.4 s fixed because D0 skipped the preceding command(s). Without D0, S125_H16 passes (745.3 <= 1500) and S150_H20 passes even at HARD_CAP_S=540 s (730.0 + 540 = 1270.0 <= 1500), but S150_H16 requires w(S125_H16) + w(S150_H20) <= 1500 - 842.1 = 657.9 s. On this host actual wall time exceeded projection by up to 1.83x on earlier ladder grids (S125_H20: 124.8 vs 68.1 s; S150_H25: 105.8 vs 60.3 s); at 1.83x, w(S125_H16)+w(S150_H20) ~ 459 s <= 657.9 s (likely to pass, not proven by 842.1 <= 1500).",
+        "finding": "Counterfactual overstatement for the regenerated budget gate: REPORT.md and AUTHOR_RESULT.json cite (745.3, 730.0, 842.1 s <= 1500) as showing the budget branch would have run all three skipped grids on this host, but 730.0 and 842.1 are conditioned on D0 having skipped the preceding grid(s) (used fixed at 612.4 s) and omit the cumulative wall time w(S125_H16) and w(S150_H20) that would accrue without D0.",
+        "id": "F2",
+        "requested_action": "Qualify the regenerated counterfactual in pilot_gate.txt, REPORT.md (sec. 2(b), 3, 5), and AUTHOR_RESULT.json: state that 745.3/730.0/842.1 s are evaluated at the D0-conditioned used=612.4 s; that S125_H16 and S150_H20 are guaranteed to pass the budget branch without D0 (using HARD_CAP_S=540 s for S125_H16); and that S150_H16 passes iff w(S125_H16)+w(S150_H20) <= 657.9 s (expected ~251-459 s from projections and observed 1.75-1.83x ratios, but unmeasured because no solves were run without D0).",
+        "severity": "major",
+        "target": "research/track-b/B6d-two-body-solver-control/reexec-stage2c-t1220-a8a32f/REPORT.md:38-39,71-73,88; data/lab/b6d/reexec_stage2c-t1220-a8a32f/pilot_gate.txt:25-27; .lab/AUTHOR_RESULT.json"
+      },
+      {
+        "confidence": "high",
+        "evidence": "REPORT.md:37,39 write 'through its budget branch (§4)' and 'would not have skipped them (§4)', while the derivation is in '## 3. Derivation' and '## 4' is 'Diagnosis beside the verdict'. In finalize.sh:17 and recompare_a1.sh:30, `set -eu` is active and `diff` returns 1 on mismatch before `RC=1`, `cat $D/manifest_check.txt`, or `SHA256SUMS.txt` execute (though both scripts still exit 1). In cells.csv:26, `S150_H16__two_25__two__tol1e-11` lists `ladder.csv[S150_H16,two]` even though that row in ladder.csv is blank (`S150_H16,1.5,0.16,two,S150_H16,,,,,,,,`), and G_ref/G_h16 tol1e-11 jobs omit their ALIAS links to ladder.csv[S100_H25/S100_H16] and tolerance.csv.",
+        "finding": "Minor reporting and script-hygiene issues: (a) REPORT.md sec. 2(b) cites '(§4)' instead of '(§3)' twice for the budget-branch derivation; (b) finalize.sh:17 and recompare_a1.sh:30 run unguarded `diff` under `set -eu`, causing early abort before `cat`/trailing output on manifest mismatch (unlike recompare_a2.sh which uses `set -u` and completes cleanly); (c) audit_r2.py lists blank ladder.csv[S150_H16,two] as a binding output fed by the pilot job and omits ALIAS aggregate mappings for G_ref/G_h16 repro jobs.",
+        "id": "F3",
+        "requested_action": "Fix the two section references in REPORT.md sec. 2(b) to '(§3)', guard `diff ... || true` before `RC=1` in finalize.sh and recompare_a1.sh (matching their comments), and in audit_r2.py exclude empty ladder.csv rows from binding_outputs_fed (and optionally include ALIAS mappings for S100_H25/S100_H16).",
+        "severity": "minor",
+        "target": "research/track-b/B6d-two-body-solver-control/reexec-stage2c-t1220-a8a32f/REPORT.md:37-39; sim/lab/b6d/reexec_stage2c_t1220-a8a32f/finalize.sh:17; sim/lab/b6d/reexec_stage2c_t1220-a8a32f/recompare_a1.sh:30; sim/lab/b6d/reexec_stage2c_t1220-a8a32f/audit_r2.py:74-76"
+      }
+    ],
+    "independence_note": "Independently verified without mutating tracked files: (1) inspected .lab/PATCH.diff (59 in-scope text files, 267,816 bytes, 0 binaries, 0 frozen/out-of-scope writes) and verified absence of root build binaries from r1 F1; (2) verified all three SHA-256 seals, r0_regenerated_sha256.txt, verdicts_a1.csv pin, 43-entry SHA256SUMS.txt, and 66-file integrity manifest; (3) re-ran compare.py, controls.py, audit_r2.py, and end-to-end recompare_a2.sh in scratch copies, confirming byte-identical outputs; (4) independently re-derived from PREREG_STAGE2C.md sec. 4 and raw CSVs (without importing audit_r2.py or compare.py) the pilot constant c=10.638733, both pilot GO checks, all 16 per-command budget-gate sums, cell-by-cell diffs across all 12 files + chain summary, the 6 timing order-swap positions, and the per-job vs aggregate-only breakdown of all 73 class-(a) jobs (uncovering F1 and F2); (5) ran discriminating counterexamples against compare.py and recompare_a2.sh (K7/K17/K18 single-diff checks, tampered-seal exit-1 test, rerun_fake killed=True, real job killed=True, cross-phase timing swap); (6) ran make verify, make replay-check, and make stage0-verify in a clean scratch copy of the repository.",
+    "reproduced": [
+      {
+        "cmd": "seals + r0_regenerated_sha256.txt + verdicts_a1.csv pin + SHA256SUMS.txt (43 entries) + manifest.sh (66 files)",
+        "matched": true,
+        "notes": "All seals (PREREG.md, AMENDMENT-A1.md, AMENDMENT-A2.md), 13 candidate pins, verdicts_a1.csv pin, 43 SHA256SUMS entries, and 66-file manifest matched identically."
+      },
+      {
+        "cmd": "python3 -I sim/lab/b6d/reexec_stage2c_t1220-a8a32f/compare.py, controls.py, audit_r2.py (into $LAB_SCRATCH) and sh recompare_a2.sh (in scratch repo copy)",
+        "matched": true,
+        "notes": "Exit 0; verdicts.csv, controls.log, cells.csv, pilot_gate.txt, and manifest_after_r2.txt matched committed files identically. No __pycache__ created under sim/lab/b6d/stage2c."
+      },
+      {
+        "cmd": "Independent discriminating controls: K7/K17/K18 binding-entry inspection; tampered-seal recompare_a2.sh; extra compare.py counterexamples (rerun_fake killed=True, real job killed=True, cross-phase swap)",
+        "matched": true,
+        "notes": "K17 and K18 each produced strictly 1 binding diff; K7 strictly 1 exit-code flip; tampered-seal recompare_a2.sh exited 1 with FAILED: seals; rerun_fake killed=True -> NOT-REPRODUCED (both rules); real job killed=True -> INCOMPLETE; cross-phase swap -> NOT-REPRODUCED."
+      },
+      {
+        "cmd": "Independent re-derivation of PREREG_STAGE2C sec. 4 pilot/budget gate, cell-by-cell diffs across 12 files + chain, and per-job vs aggregate-only breakdown of cells.csv",
+        "matched": false,
+        "notes": "Pilot constant c=10.638733, both pilot GO checks, archived budget-gate skips, 6 order-swap positions, and 0 binding disagreements in all committed fields matched exactly; however, independent check disproved '0 lack a per-job output row' (16 of 73 class-(a) jobs feed only grid aggregates: F1) and showed 730.0/842.1 s are D0-conditioned rather than unconditional counterfactual sums (F2)."
+      },
+      {
+        "cmd": "(in scratch repo copy) make verify",
+        "matched": true,
+        "notes": "Exit 0; SUMMARY: 30 passed, 0 failed. Toolchain: Apple clang 21.0.0 (arm64-apple-darwin25.6.0), Python 3.14.8."
+      },
+      {
+        "cmd": "(in scratch repo copy) make replay-check",
+        "matched": true,
+        "notes": "Exit 0; 82 passed, 0 failed; BOUNDARY SELF-TEST SUMMARY: 11/11 discriminating controls passed; --self-test-fail exited with status 1 as required."
+      },
+      {
+        "cmd": "(in scratch repo copy) PATH=/opt/homebrew/bin:$PATH make stage0-verify",
+        "matched": true,
+        "notes": "Exit 0; VERIFIED OK at optimize=0 and optimize=1; both negative controls passed."
+      }
+    ],
+    "summary": "Verdict: revise. The core scientific and governance work of revision r2 is solid: the governing verdict NOT-REPRODUCED (from pilot.csv decision PARTIAL-GO -> GO) is preserved without relabelling; the r1 findings F1-F4 are properly disclosed or fixed (all 59 patch files are in-scope text files totaling ~268 KB with no new out-of-scope writes, A2.1/A2.2/A2.3 work as specified, the disclosed D3-shaped control-harness correction makes K7/K17/K18 genuinely discriminating, and all three repository make checks pass in a scratch copy); and the archived pilot GO and budget-gate derivations reproduce independently. However, independent verification found two fixable major errors in audit_r2.py and the report/result text that must be corrected before integration into publication drafts: (F1) a bug in audit_r2.py causes pilot_gate.txt, REPORT.md, and AUTHOR_RESULT.json to falsely claim '0 lack a per-job output row', when in fact 16 of the 73 class-(a) jobs (S125_H20 x 8 and G_h16 tol1e-13 x 8) have no per-job row in any committed file and are verified only through 4-solve grid-level aggregates (plus 1 pilot job verified only via pilot_ok/iters); and (F2) claiming that (745.3, 730.0, 842.1 s <= 1500) proves the budget branch would have run all three skipped grids omits the cumulative wall time of S125_H16 and S150_H20 (those sums hold used=612.4 s fixed under D0; while S125_H16 and S150_H20 are guaranteed to run under HARD_CAP_S=540 s, S150_H16 is conditional on w(S125_H16)+w(S150_H20) <= 657.9 s). One minor finding (F3) covers two wrong section cross-references in REPORT.md, unguarded `diff` under `set -eu` in finalize.sh/recompare_a1.sh, and empty-row/ALIAS attribution details in audit_r2.py. No new solves or rule changes are needed to resolve F1-F3.",
+    "verdict": "revise"
+  },
+  "note": "Recorded verbatim by the lab runner from its local invocation log, under owner decision OD-003 (option A). This record is provenance only. It does not change the status of any claim; claims-register updates require a reviewed lab PR.",
+  "revision_note": "This review is of an earlier revision whose patch is not the integrated one; the integrated revision has its own record."
+}

@@ -1,0 +1,216 @@
+compare timing.csv: committed data/lab/b6d/stage2c/timing.csv vs regenerated /Users/flackjap/gut-lab/ws/t1220-dcffc0/author-r1-7e2e90/data/lab/scratch/reexec2c_t1220_r2/cand/timing.csv
+sha256 committed 8cba423f12e5dc47e34774a981c228995b003f1f258c70be5d7882fdacc6f7a8 regenerated bccf1a25700e4d8e959ed2c93d90906c348c5499931a6d546c90cdef3522bf05
+classification rule: task-file exclusion list (governing, Amendment A1); sealed PREREG.md P4 result reported at the end
+binding differences: 0
+information-only differences: 44
+  I committed r1 row (D3, not re-executed): rerun_tol_G_ref,G_ref__single0_0__two__tol1e-13,2026-12-12T08:12:13Z,7.732,0,False
+  I committed r1 row (D3, not re-executed): rerun_tol_G_ref,G_ref__two_24__two__tol1e-13,2026-12-12T08:12:13Z,7.729,0,False
+  I committed r1 row (D3, not re-executed): rerun_tol_G_ref,G_ref__two_25__two__tol1e-13,2026-12-12T08:12:13Z,7.728,0,False
+  I committed r1 row (D3, not re-executed): rerun_tol_G_ref,G_ref__two_23__two__tol1e-13,2026-12-12T08:12:13Z,7.802,0,False
+  I committed r1 row (D3, not re-executed): rerun_tol_G_ref,G_ref__single0_0__origin__tol1e-13,2026-12-12T08:12:21Z,6.677,0,False
+  I committed r1 row (D3, not re-executed): rerun_tol_G_ref,G_ref__two_23__origin__tol1e-13,2026-12-12T08:12:21Z,7.123,0,False
+  I committed r1 row (D3, not re-executed): rerun_tol_G_ref,G_ref__two_24__origin__tol1e-13,2026-12-12T08:12:21Z,7.122,0,False
+  I committed r1 row (D3, not re-executed): rerun_tol_G_ref,G_ref__two_25__origin__tol1e-13,2026-12-12T08:12:21Z,7.029,0,False
+  I committed r1 row (D3, not re-executed): rerun_tol_G_ref,__command__,2026-12-12T08:12:13Z,15.044,0,False
+  I committed r1 row (D3, not re-executed): rerun_S150_H25,S150_H25__single0_0__two__tol1e-11,2026-12-12T08:12:39Z,17.653,0,False
+  I committed r1 row (D3, not re-executed): rerun_S150_H25,S150_H25__two_25__two__tol1e-11,2026-12-12T08:12:39Z,19.970,0,False
+  I committed r1 row (D3, not re-executed): rerun_S150_H25,S150_H25__two_24__two__tol1e-11,2026-12-12T08:12:39Z,20.494,0,False
+  I committed r1 row (D3, not re-executed): rerun_S150_H25,S150_H25__two_23__two__tol1e-11,2026-12-12T08:12:39Z,20.992,0,False
+  I committed r1 row (D3, not re-executed): rerun_S150_H25,S150_H25__single0_0__origin__tol1e-11,2026-12-12T08:12:57Z,18.978,0,False
+  I committed r1 row (D3, not re-executed): rerun_S150_H25,S150_H25__two_23__origin__tol1e-11,2026-12-12T08:12:59Z,22.775,0,False
+  I committed r1 row (D3, not re-executed): rerun_S150_H25,S150_H25__two_24__origin__tol1e-11,2026-12-12T08:13:00Z,22.477,0,False
+  I committed r1 row (D3, not re-executed): rerun_S150_H25,S150_H25__two_25__origin__tol1e-11,2026-12-12T08:13:00Z,22.186,0,False
+  I committed r1 row (D3, not re-executed): rerun_S150_H25,__command__,2026-12-12T08:12:39Z,43.534,0,False
+  I committed r1 row (D3, not re-executed): rerun_S100_H20,S100_H20__single0_0__two__tol1e-11,2026-12-12T08:13:25Z,10.600,0,False
+  I committed r1 row (D3, not re-executed): rerun_S100_H20,S100_H20__two_25__two__tol1e-11,2026-12-12T08:13:25Z,11.470,0,False
+  I committed r1 row (D3, not re-executed): rerun_S100_H20,S100_H20__two_24__two__tol1e-11,2026-12-12T08:13:25Z,11.782,0,False
+  I committed r1 row (D3, not re-executed): rerun_S100_H20,S100_H20__two_23__two__tol1e-11,2026-12-12T08:13:25Z,11.887,0,False
+  I committed r1 row (D3, not re-executed): rerun_S100_H20,S100_H20__single0_0__origin__tol1e-11,2026-12-12T08:13:36Z,10.859,0,False
+  I committed r1 row (D3, not re-executed): rerun_S100_H20,S100_H20__two_23__origin__tol1e-11,2026-12-12T08:13:37Z,12.943,0,False
+  I committed r1 row (D3, not re-executed): rerun_S100_H20,S100_H20__two_24__origin__tol1e-11,2026-12-12T08:13:37Z,12.910,0,False
+  I committed r1 row (D3, not re-executed): rerun_S100_H20,S100_H20__two_25__origin__tol1e-11,2026-12-12T08:13:37Z,12.837,0,False
+  I committed r1 row (D3, not re-executed): rerun_S100_H20,__command__,2026-12-12T08:13:25Z,25.079,0,False
+  I committed r1 row (D3, not re-executed): rerun_S125_H25,S125_H25__single0_0__two__tol1e-11,2026-12-12T08:13:50Z,10.955,0,False
+  I committed r1 row (D3, not re-executed): rerun_S125_H25,S125_H25__two_25__two__tol1e-11,2026-12-12T08:13:50Z,12.285,0,False
+  I committed r1 row (D3, not re-executed): rerun_S125_H25,S125_H25__two_24__two__tol1e-11,2026-12-12T08:13:50Z,12.421,0,False
+  I committed r1 row (D3, not re-executed): rerun_S125_H25,S125_H25__two_23__two__tol1e-11,2026-12-12T08:13:50Z,12.623,0,False
+  I committed r1 row (D3, not re-executed): rerun_S125_H25,S125_H25__single0_0__origin__tol1e-11,2026-12-12T08:14:01Z,11.229,0,False
+  I committed r1 row (D3, not re-executed): rerun_S125_H25,S125_H25__two_23__origin__tol1e-11,2026-12-12T08:14:03Z,13.324,0,False
+  I committed r1 row (D3, not re-executed): rerun_S125_H25,S125_H25__two_24__origin__tol1e-11,2026-12-12T08:14:03Z,13.124,0,False
+  I committed r1 row (D3, not re-executed): rerun_S125_H25,S125_H25__two_25__origin__tol1e-11,2026-12-12T08:14:03Z,13.138,0,False
+  I committed r1 row (D3, not re-executed): rerun_S125_H25,__command__,2026-12-12T08:13:50Z,25.963,0,False
+  I committed r1 row (D3, not re-executed): rerun_S125_H20,__skipped__,2026-12-12T08:14:16Z,0.000,skipped,False
+  I committed r1 row (D3, not re-executed): rerun_tol_G_h16,__skipped__,2026-12-12T08:14:16Z,0.000,skipped,False
+  I within-phase order (completion order; information only): position 2 (1-based, non-rerun rows) committed (repro, G_ref__two_25__two__tol1e-11) regenerated (repro, G_ref__two_24__two__tol1e-11)
+  I within-phase order (completion order; information only): position 3 (1-based, non-rerun rows) committed (repro, G_ref__two_24__two__tol1e-11) regenerated (repro, G_ref__two_25__two__tol1e-11)
+  I within-phase order (completion order; information only): position 23 (1-based, non-rerun rows) committed (repro, G_h16__two_25__origin__tol1e-11) regenerated (repro, G_h16__two_24__origin__tol1e-11)
+  I within-phase order (completion order; information only): position 24 (1-based, non-rerun rows) committed (repro, G_h16__two_24__origin__tol1e-11) regenerated (repro, G_h16__two_25__origin__tol1e-11)
+  I within-phase order (completion order; information only): position 29 (1-based, non-rerun rows) committed (tol, G_ref__two_25__two__tol1e-13) regenerated (tol, G_ref__two_24__two__tol1e-13)
+  I within-phase order (completion order; information only): position 30 (1-based, non-rerun rows) committed (tol, G_ref__two_24__two__tol1e-13) regenerated (tol, G_ref__two_25__two__tol1e-13)
+excluded differences: 163
+  E repro/G_ref__single0_0__two__tol1e-11 start_utc: committed '2026-12-12T07:31:21Z' regenerated '2026-12-20T09:06:13Z'
+  E repro/G_ref__single0_0__two__tol1e-11 wall_s: committed '13.989' regenerated '4.870'
+  E repro/G_ref__two_25__two__tol1e-11 start_utc: committed '2026-12-12T07:31:21Z' regenerated '2026-12-20T09:06:13Z'
+  E repro/G_ref__two_25__two__tol1e-11 wall_s: committed '14.947' regenerated '5.072'
+  E repro/G_ref__two_24__two__tol1e-11 start_utc: committed '2026-12-12T07:31:21Z' regenerated '2026-12-20T09:06:13Z'
+  E repro/G_ref__two_24__two__tol1e-11 wall_s: committed '15.154' regenerated '5.073'
+  E repro/G_ref__two_23__two__tol1e-11 start_utc: committed '2026-12-12T07:31:21Z' regenerated '2026-12-20T09:06:13Z'
+  E repro/G_ref__two_23__two__tol1e-11 wall_s: committed '15.485' regenerated '5.277'
+  E repro/G_h16__single0_0__two__tol1e-11 start_utc: committed '2026-12-12T07:31:35Z' regenerated '2026-12-20T09:06:18Z'
+  E repro/G_h16__single0_0__two__tol1e-11 wall_s: committed '84.450' regenerated '21.276'
+  E repro/G_h16__two_25__two__tol1e-11 start_utc: committed '2026-12-12T07:31:36Z' regenerated '2026-12-20T09:06:19Z'
+  E repro/G_h16__two_25__two__tol1e-11 wall_s: committed '92.645' regenerated '23.397'
+  E repro/G_h16__two_24__two__tol1e-11 start_utc: committed '2026-12-12T07:31:36Z' regenerated '2026-12-20T09:06:18Z'
+  E repro/G_h16__two_24__two__tol1e-11 wall_s: committed '94.276' regenerated '23.975'
+  E repro/G_h16__two_23__two__tol1e-11 start_utc: committed '2026-12-12T07:31:36Z' regenerated '2026-12-20T09:06:18Z'
+  E repro/G_h16__two_23__two__tol1e-11 wall_s: committed '96.485' regenerated '24.737'
+  E repro/G_r80__single0_0__two__tol1e-11 start_utc: committed '2026-12-12T07:32:59Z' regenerated '2026-12-20T09:06:40Z'
+  E repro/G_r80__single0_0__two__tol1e-11 wall_s: committed '25.598' regenerated '6.852'
+  E repro/G_r52__single0_0__two__tol1e-11 start_utc: committed '2026-12-12T07:33:25Z' regenerated '2026-12-20T09:06:47Z'
+  E repro/G_r52__single0_0__two__tol1e-11 wall_s: committed '12.773' regenerated '2.958'
+  E repro/G_r80__two_23__two__tol1e-11 start_utc: committed '2026-12-12T07:33:09Z' regenerated '2026-12-20T09:06:42Z'
+  E repro/G_r80__two_23__two__tol1e-11 wall_s: committed '30.600' regenerated '7.555'
+  E repro/G_r80__two_24__two__tol1e-11 start_utc: committed '2026-12-12T07:33:10Z' regenerated '2026-12-20T09:06:43Z'
+  E repro/G_r80__two_24__two__tol1e-11 wall_s: committed '30.160' regenerated '7.441'
+  E repro/G_r80__two_25__two__tol1e-11 start_utc: committed '2026-12-12T07:33:12Z' regenerated '2026-12-20T09:06:43Z'
+  E repro/G_r80__two_25__two__tol1e-11 wall_s: committed '30.365' regenerated '7.197'
+  E repro/G_r52__two_35__two__tol1e-11 start_utc: committed '2026-12-12T07:33:38Z' regenerated '2026-12-20T09:06:50Z'
+  E repro/G_r52__two_35__two__tol1e-11 wall_s: committed '13.091' regenerated '2.991'
+  E repro/G_r52__two_36__two__tol1e-11 start_utc: committed '2026-12-12T07:33:40Z' regenerated '2026-12-20T09:06:50Z'
+  E repro/G_r52__two_36__two__tol1e-11 wall_s: committed '13.394' regenerated '2.960'
+  E repro/G_r52__two_37__two__tol1e-11 start_utc: committed '2026-12-12T07:33:41Z' regenerated '2026-12-20T09:06:50Z'
+  E repro/G_r52__two_37__two__tol1e-11 wall_s: committed '13.191' regenerated '2.916'
+  E repro/G_ref__single0_0__origin__tol1e-11 start_utc: committed '2026-12-12T07:33:43Z' regenerated '2026-12-20T09:06:51Z'
+  E repro/G_ref__single0_0__origin__tol1e-11 wall_s: committed '18.574' regenerated '4.380'
+  E repro/G_ref__two_23__origin__tol1e-11 start_utc: committed '2026-12-12T07:33:51Z' regenerated '2026-12-20T09:06:53Z'
+  E repro/G_ref__two_23__origin__tol1e-11 wall_s: committed '19.440' regenerated '5.070'
+  E repro/G_ref__two_24__origin__tol1e-11 start_utc: committed '2026-12-12T07:33:54Z' regenerated '2026-12-20T09:06:53Z'
+  E repro/G_ref__two_24__origin__tol1e-11 wall_s: committed '18.885' regenerated '5.111'
+  E repro/G_ref__two_25__origin__tol1e-11 start_utc: committed '2026-12-12T07:33:54Z' regenerated '2026-12-20T09:06:53Z'
+  E repro/G_ref__two_25__origin__tol1e-11 wall_s: committed '18.672' regenerated '5.118'
+  E repro/G_h16__single0_0__origin__tol1e-11 start_utc: committed '2026-12-12T07:34:02Z' regenerated '2026-12-20T09:06:55Z'
+  E repro/G_h16__single0_0__origin__tol1e-11 wall_s: committed '84.016' regenerated '22.550'
+  E repro/G_h16__two_23__origin__tol1e-11 start_utc: committed '2026-12-12T07:34:11Z' regenerated '2026-12-20T09:06:58Z'
+  E repro/G_h16__two_23__origin__tol1e-11 wall_s: committed '102.605' regenerated '27.646'
+  E repro/G_h16__two_25__origin__tol1e-11 start_utc: committed '2026-12-12T07:34:13Z' regenerated '2026-12-20T09:06:59Z'
+  E repro/G_h16__two_25__origin__tol1e-11 wall_s: committed '101.436' regenerated '27.297'
+  E repro/G_h16__two_24__origin__tol1e-11 start_utc: committed '2026-12-12T07:34:13Z' regenerated '2026-12-20T09:06:58Z'
+  E repro/G_h16__two_24__origin__tol1e-11 wall_s: committed '101.995' regenerated '27.449'
+  E repro/__command__ start_utc: committed '2026-12-12T07:31:21Z' regenerated '2026-12-20T09:06:13Z'
+  E repro/__command__ wall_s: committed '274.093' regenerated '72.816'
+  E pilot/S150_H16__two_25__two__tol1e-11 start_utc: committed '2026-12-12T07:36:05Z' regenerated '2026-12-20T09:07:29Z'
+  E pilot/S150_H16__two_25__two__tol1e-11 wall_s: committed '237.782' regenerated '76.576'
+  E pilot/__command__ start_utc: committed '2026-12-12T07:36:05Z' regenerated '2026-12-20T09:07:29Z'
+  E pilot/__command__ wall_s: committed '237.983' regenerated '76.664'
+  E tol/G_ref__single0_0__two__tol1e-13 start_utc: committed '2026-12-12T07:40:15Z' regenerated '2026-12-20T09:08:46Z'
+  E tol/G_ref__single0_0__two__tol1e-13 wall_s: committed '24.427' regenerated '7.599'
+  E tol/G_ref__two_25__two__tol1e-13 start_utc: committed '2026-12-12T07:40:15Z' regenerated '2026-12-20T09:08:46Z'
+  E tol/G_ref__two_25__two__tol1e-13 wall_s: committed '24.414' regenerated '7.798'
+  E tol/G_ref__two_24__two__tol1e-13 start_utc: committed '2026-12-12T07:40:15Z' regenerated '2026-12-20T09:08:46Z'
+  E tol/G_ref__two_24__two__tol1e-13 wall_s: committed '24.619' regenerated '7.799'
+  E tol/G_ref__two_23__two__tol1e-13 start_utc: committed '2026-12-12T07:40:15Z' regenerated '2026-12-20T09:08:46Z'
+  E tol/G_ref__two_23__two__tol1e-13 wall_s: committed '24.732' regenerated '7.965'
+  E tol/G_ref__single0_0__origin__tol1e-13 start_utc: committed '2026-12-12T07:40:40Z' regenerated '2026-12-20T09:08:54Z'
+  E tol/G_ref__single0_0__origin__tol1e-13 wall_s: committed '24.997' regenerated '7.980'
+  E tol/G_ref__two_23__origin__tol1e-13 start_utc: committed '2026-12-12T07:40:40Z' regenerated '2026-12-20T09:08:54Z'
+  E tol/G_ref__two_23__origin__tol1e-13 wall_s: committed '27.352' regenerated '8.531'
+  E tol/G_ref__two_24__origin__tol1e-13 start_utc: committed '2026-12-12T07:40:40Z' regenerated '2026-12-20T09:08:54Z'
+  E tol/G_ref__two_24__origin__tol1e-13 wall_s: committed '27.297' regenerated '8.530'
+  E tol/G_ref__two_25__origin__tol1e-13 start_utc: committed '2026-12-12T07:40:40Z' regenerated '2026-12-20T09:08:54Z'
+  E tol/G_ref__two_25__origin__tol1e-13 wall_s: committed '27.443' regenerated '8.503'
+  E tol/G_h16__single0_0__two__tol1e-13 start_utc: committed '2026-12-12T07:41:05Z' regenerated '2026-12-20T09:09:02Z'
+  E tol/G_h16__single0_0__two__tol1e-13 wall_s: committed '132.657' regenerated '45.284'
+  E tol/G_h16__two_25__two__tol1e-13 start_utc: committed '2026-12-12T07:41:08Z' regenerated '2026-12-20T09:09:03Z'
+  E tol/G_h16__two_25__two__tol1e-13 wall_s: committed '138.153' regenerated '47.160'
+  E tol/G_h16__two_24__two__tol1e-13 start_utc: committed '2026-12-12T07:41:07Z' regenerated '2026-12-20T09:09:02Z'
+  E tol/G_h16__two_24__two__tol1e-13 wall_s: committed '139.943' regenerated '47.755'
+  E tol/G_h16__two_23__two__tol1e-13 start_utc: committed '2026-12-12T07:41:07Z' regenerated '2026-12-20T09:09:02Z'
+  E tol/G_h16__two_23__two__tol1e-13 wall_s: committed '142.028' regenerated '48.582'
+  E tol/G_h16__single0_0__origin__tol1e-13 start_utc: committed '2026-12-12T07:43:18Z' regenerated '2026-12-20T09:09:47Z'
+  E tol/G_h16__single0_0__origin__tol1e-13 wall_s: committed '144.951' regenerated '57.324'
+  E tol/G_h16__two_23__origin__tol1e-13 start_utc: committed '2026-12-12T07:43:26Z' regenerated '2026-12-20T09:09:50Z'
+  E tol/G_h16__two_23__origin__tol1e-13 wall_s: committed '152.065' regenerated '65.823'
+  E tol/G_h16__two_24__origin__tol1e-13 start_utc: committed '2026-12-12T07:43:28Z' regenerated '2026-12-20T09:09:50Z'
+  E tol/G_h16__two_24__origin__tol1e-13 wall_s: committed '151.278' regenerated '65.581'
+  E tol/G_h16__two_25__origin__tol1e-13 start_utc: committed '2026-12-12T07:43:30Z' regenerated '2026-12-20T09:09:51Z'
+  E tol/G_h16__two_25__origin__tol1e-13 wall_s: committed '149.922' regenerated '65.630'
+  E tol/__command__ start_utc: committed '2026-12-12T07:40:15Z' regenerated '2026-12-20T09:08:46Z'
+  E tol/__command__ wall_s: committed '344.421' regenerated '131.067'
+  E ladder_S100_H20/S100_H20__single0_0__two__tol1e-11 start_utc: committed '2026-12-12T07:46:04Z' regenerated '2026-12-20T09:11:00Z'
+  E ladder_S100_H20/S100_H20__single0_0__two__tol1e-11 wall_s: committed '25.884' regenerated '18.894'
+  E ladder_S100_H20/S100_H20__two_25__two__tol1e-11 start_utc: committed '2026-12-12T07:46:04Z' regenerated '2026-12-20T09:11:00Z'
+  E ladder_S100_H20/S100_H20__two_25__two__tol1e-11 wall_s: committed '28.581' regenerated '20.601'
+  E ladder_S100_H20/S100_H20__two_24__two__tol1e-11 start_utc: committed '2026-12-12T07:46:04Z' regenerated '2026-12-20T09:11:00Z'
+  E ladder_S100_H20/S100_H20__two_24__two__tol1e-11 wall_s: committed '28.985' regenerated '20.896'
+  E ladder_S100_H20/S100_H20__two_23__two__tol1e-11 start_utc: committed '2026-12-12T07:46:04Z' regenerated '2026-12-20T09:11:00Z'
+  E ladder_S100_H20/S100_H20__two_23__two__tol1e-11 wall_s: committed '29.650' regenerated '21.448'
+  E ladder_S100_H20/S100_H20__single0_0__origin__tol1e-11 start_utc: committed '2026-12-12T07:46:30Z' regenerated '2026-12-20T09:11:20Z'
+  E ladder_S100_H20/S100_H20__single0_0__origin__tol1e-11 wall_s: committed '27.102' regenerated '21.697'
+  E ladder_S100_H20/S100_H20__two_23__origin__tol1e-11 start_utc: committed '2026-12-12T07:46:33Z' regenerated '2026-12-20T09:11:21Z'
+  E ladder_S100_H20/S100_H20__two_23__origin__tol1e-11 wall_s: committed '32.733' regenerated '25.937'
+  E ladder_S100_H20/S100_H20__two_24__origin__tol1e-11 start_utc: committed '2026-12-12T07:46:33Z' regenerated '2026-12-20T09:11:22Z'
+  E ladder_S100_H20/S100_H20__two_24__origin__tol1e-11 wall_s: committed '32.533' regenerated '25.707'
+  E ladder_S100_H20/S100_H20__two_25__origin__tol1e-11 start_utc: committed '2026-12-12T07:46:34Z' regenerated '2026-12-20T09:11:22Z'
+  E ladder_S100_H20/S100_H20__two_25__origin__tol1e-11 wall_s: committed '32.303' regenerated '25.683'
+  E ladder_S100_H20/__command__ start_utc: committed '2026-12-12T07:46:04Z' regenerated '2026-12-20T09:11:00Z'
+  E ladder_S100_H20/__command__ wall_s: committed '62.207' regenerated '47.350'
+  E ladder_S125_H25/S125_H25__single0_0__two__tol1e-11 start_utc: committed '2026-12-12T07:47:06Z' regenerated '2026-12-20T09:11:48Z'
+  E ladder_S125_H25/S125_H25__single0_0__two__tol1e-11 wall_s: committed '30.956' regenerated '22.582'
+  E ladder_S125_H25/S125_H25__two_25__two__tol1e-11 start_utc: committed '2026-12-12T07:47:06Z' regenerated '2026-12-20T09:11:48Z'
+  E ladder_S125_H25/S125_H25__two_25__two__tol1e-11 wall_s: committed '33.790' regenerated '24.921'
+  E ladder_S125_H25/S125_H25__two_24__two__tol1e-11 start_utc: committed '2026-12-12T07:47:06Z' regenerated '2026-12-20T09:11:48Z'
+  E ladder_S125_H25/S125_H25__two_24__two__tol1e-11 wall_s: committed '34.377' regenerated '25.313'
+  E ladder_S125_H25/S125_H25__two_23__two__tol1e-11 start_utc: committed '2026-12-12T07:47:06Z' regenerated '2026-12-20T09:11:48Z'
+  E ladder_S125_H25/S125_H25__two_23__two__tol1e-11 wall_s: committed '34.990' regenerated '26.004'
+  E ladder_S125_H25/S125_H25__single0_0__origin__tol1e-11 start_utc: committed '2026-12-12T07:47:38Z' regenerated '2026-12-20T09:12:11Z'
+  E ladder_S125_H25/S125_H25__single0_0__origin__tol1e-11 wall_s: committed '29.803' regenerated '24.029'
+  E ladder_S125_H25/S125_H25__two_23__origin__tol1e-11 start_utc: committed '2026-12-12T07:47:40Z' regenerated '2026-12-20T09:12:13Z'
+  E ladder_S125_H25/S125_H25__two_23__origin__tol1e-11 wall_s: committed '35.383' regenerated '28.034'
+  E ladder_S125_H25/S125_H25__two_24__origin__tol1e-11 start_utc: committed '2026-12-12T07:47:41Z' regenerated '2026-12-20T09:12:14Z'
+  E ladder_S125_H25/S125_H25__two_24__origin__tol1e-11 wall_s: committed '35.196' regenerated '27.853'
+  E ladder_S125_H25/S125_H25__two_25__origin__tol1e-11 start_utc: committed '2026-12-12T07:47:42Z' regenerated '2026-12-20T09:12:14Z'
+  E ladder_S125_H25/S125_H25__two_25__origin__tol1e-11 wall_s: committed '35.149' regenerated '27.687'
+  E ladder_S125_H25/__command__ start_utc: committed '2026-12-12T07:47:06Z' regenerated '2026-12-20T09:11:48Z'
+  E ladder_S125_H25/__command__ wall_s: committed '70.518' regenerated '53.941'
+  E ladder_S125_H20/S125_H20__single0_0__two__tol1e-11 start_utc: committed '2026-12-12T07:48:21Z' regenerated '2026-12-20T09:12:42Z'
+  E ladder_S125_H20/S125_H20__single0_0__two__tol1e-11 wall_s: committed '74.884' regenerated '53.310'
+  E ladder_S125_H20/S125_H20__two_25__two__tol1e-11 start_utc: committed '2026-12-12T07:48:21Z' regenerated '2026-12-20T09:12:42Z'
+  E ladder_S125_H20/S125_H20__two_25__two__tol1e-11 wall_s: committed '82.851' regenerated '59.693'
+  E ladder_S125_H20/S125_H20__two_24__two__tol1e-11 start_utc: committed '2026-12-12T07:48:21Z' regenerated '2026-12-20T09:12:42Z'
+  E ladder_S125_H20/S125_H20__two_24__two__tol1e-11 wall_s: committed '84.585' regenerated '60.785'
+  E ladder_S125_H20/S125_H20__two_23__two__tol1e-11 start_utc: committed '2026-12-12T07:48:21Z' regenerated '2026-12-20T09:12:42Z'
+  E ladder_S125_H20/S125_H20__two_23__two__tol1e-11 wall_s: committed '85.984' regenerated '62.597'
+  E ladder_S125_H20/S125_H20__single0_0__origin__tol1e-11 start_utc: committed '2026-12-12T07:49:36Z' regenerated '2026-12-20T09:13:36Z'
+  E ladder_S125_H20/S125_H20__single0_0__origin__tol1e-11 wall_s: committed '65.202' regenerated '53.138'
+  E ladder_S125_H20/S125_H20__two_23__origin__tol1e-11 start_utc: committed '2026-12-12T07:49:44Z' regenerated '2026-12-20T09:13:42Z'
+  E ladder_S125_H20/S125_H20__two_23__origin__tol1e-11 wall_s: committed '75.449' regenerated '63.428'
+  E ladder_S125_H20/S125_H20__two_24__origin__tol1e-11 start_utc: committed '2026-12-12T07:49:46Z' regenerated '2026-12-20T09:13:43Z'
+  E ladder_S125_H20/S125_H20__two_24__origin__tol1e-11 wall_s: committed '74.363' regenerated '62.757'
+  E ladder_S125_H20/S125_H20__two_25__origin__tol1e-11 start_utc: committed '2026-12-12T07:49:47Z' regenerated '2026-12-20T09:13:45Z'
+  E ladder_S125_H20/S125_H20__two_25__origin__tol1e-11 wall_s: committed '73.911' regenerated '61.914'
+  E ladder_S125_H20/__command__ start_utc: committed '2026-12-12T07:48:21Z' regenerated '2026-12-20T09:12:42Z'
+  E ladder_S125_H20/__command__ wall_s: committed '160.311' regenerated '124.764'
+  E ladder_S150_H25/S150_H25__single0_0__two__tol1e-11 start_utc: committed '2026-12-12T07:51:02Z' regenerated '2026-12-20T09:14:48Z'
+  E ladder_S150_H25/S150_H25__single0_0__two__tol1e-11 wall_s: committed '47.272' regenerated '45.111'
+  E ladder_S150_H25/S150_H25__two_25__two__tol1e-11 start_utc: committed '2026-12-12T07:51:02Z' regenerated '2026-12-20T09:14:48Z'
+  E ladder_S150_H25/S150_H25__two_25__two__tol1e-11 wall_s: committed '52.934' regenerated '50.837'
+  E ladder_S150_H25/S150_H25__two_24__two__tol1e-11 start_utc: committed '2026-12-12T07:51:02Z' regenerated '2026-12-20T09:14:48Z'
+  E ladder_S150_H25/S150_H25__two_24__two__tol1e-11 wall_s: committed '53.987' regenerated '51.931'
+  E ladder_S150_H25/S150_H25__two_23__two__tol1e-11 start_utc: committed '2026-12-12T07:51:02Z' regenerated '2026-12-20T09:14:48Z'
+  E ladder_S150_H25/S150_H25__two_23__two__tol1e-11 wall_s: committed '55.212' regenerated '53.264'
+  E ladder_S150_H25/S150_H25__single0_0__origin__tol1e-11 start_utc: committed '2026-12-12T07:51:49Z' regenerated '2026-12-20T09:15:33Z'
+  E ladder_S150_H25/S150_H25__single0_0__origin__tol1e-11 wall_s: committed '44.884' regenerated '45.635'
+  E ladder_S150_H25/S150_H25__two_23__origin__tol1e-11 start_utc: committed '2026-12-12T07:51:55Z' regenerated '2026-12-20T09:15:39Z'
+  E ladder_S150_H25/S150_H25__two_23__origin__tol1e-11 wall_s: committed '53.091' regenerated '53.594'
+  E ladder_S150_H25/S150_H25__two_24__origin__tol1e-11 start_utc: committed '2026-12-12T07:51:56Z' regenerated '2026-12-20T09:15:40Z'
+  E ladder_S150_H25/S150_H25__two_24__origin__tol1e-11 wall_s: committed '52.261' regenerated '52.836'
+  E ladder_S150_H25/S150_H25__two_25__origin__tol1e-11 start_utc: committed '2026-12-12T07:51:57Z' regenerated '2026-12-20T09:15:41Z'
+  E ladder_S150_H25/S150_H25__two_25__origin__tol1e-11 wall_s: committed '51.757' regenerated '52.235'
+  E ladder_S150_H25/__command__ start_utc: committed '2026-12-12T07:51:02Z' regenerated '2026-12-20T09:14:48Z'
+  E ladder_S150_H25/__command__ wall_s: committed '107.269' regenerated '105.772'
+  E ladder_S125_H16/__skipped__ start_utc: committed '2026-12-12T07:52:54Z' regenerated '2026-12-20T09:16:34Z'
+  E ladder_S150_H20/__skipped__ start_utc: committed '2026-12-12T07:52:55Z' regenerated '2026-12-20T09:16:34Z'
+  E ladder_S150_H16/__skipped__ start_utc: committed '2026-12-12T07:52:55Z' regenerated '2026-12-20T09:16:34Z'
+operational: none
+RESULT: REPRODUCED-WITHIN-TOLERANCE
+RESULT under sealed PREREG.md P4: REPRODUCED-WITHIN-TOLERANCE

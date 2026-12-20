@@ -1,0 +1,16 @@
+compare pilot.csv: committed data/lab/b6d/stage2c/pilot.csv vs regenerated /Users/flackjap/gut-lab/ws/t1220-dcffc0/author-r1-7e2e90/data/lab/scratch/reexec2c_t1220_r2/cand/pilot.csv
+sha256 committed 8e6340bd215aa2e9ba1f602dc99adcbd39ad125ccdc51a66ba970efe01116c35 regenerated 3ee9aadc994ace16800cfea68afe28e3e65dcd063fdeaa9dd98437f6785154de
+classification rule: task-file exclusion list (governing, Amendment A1); sealed PREREG.md P4 result reported at the end
+binding differences: 1
+  B row 1 (2026-12-12T07:40:03Z) col decision: committed 'PARTIAL-GO' regenerated 'GO'
+information-only differences: 0
+excluded differences: 4
+  E row 1 (2026-12-12T07:40:03Z) col utc: committed '2026-12-12T07:40:03Z' regenerated '2026-12-20T09:08:46Z'
+  E row 1 (2026-12-12T07:40:03Z) col t_p_s: committed '237.782' regenerated '76.576'
+  E row 1 (2026-12-12T07:40:03Z) col T_proj_s: committed '2529.7' regenerated '814.7'
+  E row 1 (2026-12-12T07:40:03Z) col used_s: committed '512.1' regenerated '149.5'
+operational: none
+RESULT: NOT-REPRODUCED
+sealed PREREG.md P4 rule (superseded for the verdict by A1): binding 0, excluded 5; cells classified differently:
+  P4-E (task rule B) row 1 (2026-12-12T07:40:03Z) col decision: committed 'PARTIAL-GO' regenerated 'GO'
+RESULT under sealed PREREG.md P4: REPRODUCED-WITHIN-TOLERANCE

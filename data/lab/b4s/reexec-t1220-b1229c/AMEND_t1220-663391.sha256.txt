@@ -1,0 +1,2 @@
+d03feeaeaecec72277ba15e47ddb26cb7a0bd91b4c2bbc2d671470e135f3b909  research/track-b/B4s-linear-spectral/reexec-t1220-b1229c/AMEND_t1220-663391.md
+sealed 2026-12-20 11:53:34 CET before any run C/D spectrum (author-recorded)

@@ -1,0 +1,8 @@
+C1 B1 unaltered copy: verdict REPRODUCED-WITHIN-TOLERANCE; expected REPRODUCED-BYTE-IDENTICAL or REPRODUCED-WITHIN-TOLERANCE; PASS 
+C2 B1 summary.csv q160 last digit altered: verdict NOT-REPRODUCED; expected NOT-REPRODUCED; PASS line 2 field 7: '69.5842213194' -> '69.5842213195' | summary.csv: line 2: field 7: reference '69.5842213194' observed '69.5842213195'
+C3 G_ref raw unaltered copy: verdict REPRODUCED-WITHIN-TOLERANCE; expected REPRODUCED-BYTE-IDENTICAL or REPRODUCED-WITHIN-TOLERANCE; PASS 
+C4 G_ref raw F_raw(R=24) last digit altered: verdict NOT-REPRODUCED; expected NOT-REPRODUCED; PASS line 17 field 19: '-8.349605357746169e-02' -> '-8.349605357746169e-03' | G_ref.txt: line 17: field 19: reference '-8.349605357746169e-02' observed '-8.349605357746169e-03'
+C4b G_ref raw F_raw(R=24) last mantissa digit altered: verdict NOT-REPRODUCED; expected NOT-REPRODUCED; PASS line 17 field 19: '-8.349605357746169e-02' -> '-8.349605357746160e-02'
+C5 G_ref raw wall_s(R=24) altered (timing only): verdict REPRODUCED-WITHIN-TOLERANCE; expected REPRODUCED-WITHIN-TOLERANCE; PASS line 17 field 31: '1.0798' -> '1.0799'
+C6 committed G_ref raw vs itself: verdict REPRODUCED-BYTE-IDENTICAL; expected REPRODUCED-BYTE-IDENTICAL; PASS 
+ALL CONTROLS PASS

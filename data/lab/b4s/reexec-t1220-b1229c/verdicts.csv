@@ -1,0 +1,3 @@
+run,context,status,binding_category,physics_category,growing_threshold,b4s14_movement,H12_confirmed,H0a_confirmed,H0b_pattern_changed
+run_A,"unpinned, 4 omega concurrent",COMPLETE,BINDING-VERDICTS-REPRODUCED,PHYSICS-REPRODUCED,NOT CROSSED,NOT OBSERVED,7/8,4/4,0/4
+run_B,"pinned VECLIB_MAXIMUM_THREADS=1, 4 omega concurrent",COMPLETE,BINDING-VERDICTS-REPRODUCED,PHYSICS-REPRODUCED,NOT CROSSED,NOT OBSERVED,7/8,4/4,0/4

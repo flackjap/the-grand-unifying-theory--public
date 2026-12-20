@@ -1,0 +1,5 @@
+item B1 verdict REPRODUCED-WITHIN-TOLERANCE
+summary.csv: byte_identical=False lines_ref=10 binding_mismatches=0
+timeseries.csv: byte_identical=False lines_ref=5130 binding_mismatches=0
+comparison.csv: byte_identical=False lines_ref=70 binding_mismatches=0
+info: regenerated sim/lab/b1/e7_control.cpp byte-identical to committed: True

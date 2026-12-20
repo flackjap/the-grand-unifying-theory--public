@@ -1,0 +1,68 @@
+Pilot GO rule (PREREG_STAGE2C.md sec. 4; run_stage2c.py cmd_pilot): GO iff pilot_ok and T_proj + used <= BUDGET_S, T_proj = c * t_p with c from the frozen grid sizes and KAPPA only
+frozen constants: BUDGET_S = 1500.0 s, KAPPA = 1.50, pilot grid S150_H16, NN(pilot) = 900600
+c = 4*KAPPA*(NN(G_h16)/NN(P))^1.5 + sum_g KAPPA*ceil(n_g/4)*(NN(g)/NN(P))^1.5 = 10.638733
+archived: pilot_ok=1 iters=64074 t_p=237.782 s -> c*t_p=2529.70 (recorded T_proj 2529.7); used=512.1 (repro 274.093 + pilot 237.983); T_proj+used=3041.8 > 1500 -> rule gives PARTIAL-GO, recorded PARTIAL-GO
+regenerated: pilot_ok=1 iters=64074 t_p=76.576 s -> c*t_p=814.67 (recorded T_proj 814.7); used=149.5 (repro 72.816 + pilot 76.664); T_proj+used=964.2 <= 1500 -> rule gives GO, recorded GO
+solver-derived inputs of the rule identical in both runs: True (pilot_ok=1, iters=64074)
+the only remaining inputs are t_p and used (wall-clock); ratios regenerated/archived: t_p 0.3220, used 0.2919, T_proj+used 0.3170
+archived decision flips to GO iff T_proj+used <= 1500, i.e. under a uniform speed-up factor <= 0.4931 (1500/3041.8); observed factor 0.3170
+t_p threshold at the archived used_s: GO iff t_p <= (1500-512.1)/c = 92.859 s (archived t_p 237.782)
+t_p threshold at the regenerated used_s: GO iff t_p <= (1500-149.5)/c = 126.942 s (regenerated t_p 76.576)
+
+Per-command gate (run_stage2c.py gate): skip iff LEFT_MIN < 12 or used + projection > 1500; projection_g = c_g * t_p (tol: c_tol * t_p); used = sum of __command__ walls before the command
+  archived tol              used   512.1 + projection  422.9 =   935.0 -> budget branch run; recorded run
+  archived ladder_S100_H20  used   856.5 + projection  108.3 =   964.8 -> budget branch run; recorded run
+  archived ladder_S125_H25  used   918.7 + projection  108.3 =  1027.0 -> budget branch run; recorded run
+  archived ladder_S125_H20  used   989.2 + projection  211.5 =  1200.7 -> budget branch run; recorded run
+  archived ladder_S150_H25  used  1149.5 + projection  187.1 =  1336.6 -> budget branch run; recorded run
+  archived ladder_S125_H16  used  1256.8 + projection  412.9 =  1669.7 -> budget branch SKIP; recorded SKIPPED
+  archived ladder_S150_H20  used  1256.8 + projection  365.3 =  1622.1 -> budget branch SKIP; recorded SKIPPED
+  archived ladder_S150_H16  used  1256.8 + projection  713.3 =  1970.1 -> budget branch SKIP; recorded SKIPPED
+  regenerated tol              used   149.5 + projection  136.2 =   285.7 -> budget branch run; recorded run
+  regenerated ladder_S100_H20  used   280.5 + projection   34.9 =   315.4 -> budget branch run; recorded run
+  regenerated ladder_S125_H25  used   327.9 + projection   34.9 =   362.8 -> budget branch run; recorded run
+  regenerated ladder_S125_H20  used   381.8 + projection   68.1 =   449.9 -> budget branch run; recorded run
+  regenerated ladder_S150_H25  used   506.6 + projection   60.3 =   566.9 -> budget branch run; recorded run
+  regenerated ladder_S125_H16  used   612.4 + projection  133.0 =   745.3 -> budget branch run; recorded SKIPPED
+  regenerated ladder_S150_H20  used   612.4 + projection  117.7 =   730.0 -> budget branch run; recorded SKIPPED
+  regenerated ladder_S150_H16  used   612.4 + projection  229.7 =   842.1 -> budget branch run; recorded SKIPPED
+
+Counterfactual budget gate on this host WITHOUT D0 (AMENDMENT-A3 A3.3; review F2). Premise: B6D2C_LEFT_MIN >= 12 at every command (an invocation property, not solver output). The three sums above for the skipped regenerated commands hold used = 612.4 s fixed, which is true only because D0 skipped the preceding command(s); they are not the sequential counterfactual.
+  S125_H16: used 612.4 + projection 133.0 = 745.3 <= 1500 -> passes (start guaranteed); its cap = min(HARD_CAP_S 540, 1500 - used) = 540.0 s
+  S150_H20: worst case used <= 612.4 + w(S125_H16) <= 612.4 + 540.0 (+ poll/kill slack); + projection 117.7 = 1270.0 <= 1500 -> passes (start guaranteed provided the slack is < 230.0 s)
+  S150_H16: passes iff w(S125_H16) + w(S150_H20) <= 1500 - 612.4 - 229.7 = 657.9 s -> NOT DETERMINED (those command walls were never measured; no solve was re-run)
+  observed actual/projection ratios of the regenerated gated commands: tol 0.962, ladder_S100_H20 1.357, ladder_S125_H25 1.546, ladder_S125_H20 1.832, ladder_S150_H25 1.755; max 1.832
+  ESTIMATE at ratio 1 (projection): w(S125_H16)=133.0 (cap 540.0, within), w(S150_H20)=117.7 (cap 540.0, within), sum 250.6 <= 657.9 -> S150_H16 gate passes; if started, w(S150_H16)=229.7 vs cap 540.0 (within)
+  ESTIMATE at ratio 1.832 (max observed): w(S125_H16)=243.6 (cap 540.0, within), w(S150_H20)=215.5 (cap 540.0, within), sum 459.1 <= 657.9 -> S150_H16 gate passes; if started, w(S150_H16)=420.9 vs cap 428.5 (within)
+  passing the gate means the command is started; completion of its jobs within the cap is not guaranteed and was not observed. These estimates are not results.
+
+Archived stage-2c summary verdicts: 'VERDICT X3 limit: NOT-EXTRAPOLABLE'; 'VERDICT BC comparison: BC-NOT-DETERMINED'
+ladder grids with empty X3 in the committed ladder.csv: ['S125_H16', 'S150_H16', 'S150_H20'] (= the three commands skipped by the budget branch, plus none other)
+run_stage2c.py extrapolate(): any missing (s,h) cell -> ok=False ('missing/unconverged cell'); verdicts() with ok=False -> (NOT-EXTRAPOLABLE, BC-NOT-DETERMINED)
+
+Per-cell classes (cells.csv): (a) completed in both: 73; (b) completed in only one run: 0; (n) run in neither: 23
+class (a) per-job output coverage (AMENDMENT-A3 A3.1): PER-JOB-FULL 56 (with a repro.csv row 24, with a ck_rows.csv row 32); PER-JOB-PILOT 1 ['S150_H16__two_25__two__tol1e-11']; AGGREGATE-ONLY 16; NONE 0
+AGGREGATE-ONLY jobs (no own row in any committed output; verified only through the 4-solve grid aggregates they feed): ['G_h16__single0_0__two__tol1e-13', 'G_h16__two_25__two__tol1e-13', 'G_h16__two_24__two__tol1e-13', 'G_h16__two_23__two__tol1e-13', 'G_h16__single0_0__origin__tol1e-13', 'G_h16__two_23__origin__tol1e-13', 'G_h16__two_24__origin__tol1e-13', 'G_h16__two_25__origin__tol1e-13', 'S125_H20__single0_0__two__tol1e-11', 'S125_H20__two_25__two__tol1e-11', 'S125_H20__two_24__two__tol1e-11', 'S125_H20__two_23__two__tol1e-11', 'S125_H20__single0_0__origin__tol1e-11', 'S125_H20__two_23__origin__tol1e-11', 'S125_H20__two_24__origin__tol1e-11', 'S125_H20__two_25__origin__tol1e-11']
+class (a) jobs with a binding-field disagreement in a per-job output row: 0 []
+class (a) jobs feeding a binding aggregate row that disagrees: 0 []
+
+CHECK OK: archived T_proj recomputed = c*t_p within print rounding
+CHECK OK: archived used_s = repro + pilot __command__ walls within rounding
+CHECK OK: archived recorded decision equals the rule
+CHECK OK: regenerated T_proj recomputed = c*t_p within print rounding
+CHECK OK: regenerated used_s = repro + pilot __command__ walls within rounding
+CHECK OK: regenerated recorded decision equals the rule
+CHECK OK: solver-derived pilot inputs (pilot, pilot_ok, iters) identical
+CHECK OK: archived tol: recorded outcome equals budget branch
+CHECK OK: archived ladder_S100_H20: recorded outcome equals budget branch
+CHECK OK: archived ladder_S125_H25: recorded outcome equals budget branch
+CHECK OK: archived ladder_S125_H20: recorded outcome equals budget branch
+CHECK OK: archived ladder_S150_H25: recorded outcome equals budget branch
+CHECK OK: archived ladder_S125_H16: recorded outcome equals budget branch
+CHECK OK: archived ladder_S150_H20: recorded outcome equals budget branch
+CHECK OK: archived ladder_S150_H16: recorded outcome equals budget branch
+CHECK OK: regenerated: S125_H16 passes the budget branch at the recorded used
+CHECK OK: regenerated: S150_H20 passes the budget branch even if S125_H16 runs to its cap
+CHECK OK: empty-X3 grids are exactly the budget-skipped grids
+CHECK OK: frozen verdicts() on a missing-cell table reproduces the archived lines
+AUDIT CHECKS: ALL OK

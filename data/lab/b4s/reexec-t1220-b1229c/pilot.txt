@@ -1,0 +1,6 @@
+pilot (context: unpinned, serial, 2026-12-20 08:08-08:10 CET)
+BIN=$LAB_SCRATCH/b4s_build/b4s_spectral
+$BIN spec 0.30 0 0.1 60 0          exit=0  real=16.31s
+$BIN spec 0.30 0 0.05 40 0         exit=0  real=33.80s (largest supplementary setting)
+$BIN c4 mfls 0.474 0 0.2 40 2000 0.01 1  exit=0  real=1.52s
+projection: per omega serial ~ 3 l x (0.6+4.7+2.0+16.3) s + 3 x 33.8 s ~ 170 s (+bg); 4 omegas concurrent on 8 cores -> ~4-7 min per run, each chunk < 2 min; both runs fit the time rule.

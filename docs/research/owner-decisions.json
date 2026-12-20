@@ -321,5 +321,29 @@
     "needs_policy_change": false,
     "opened": "2026-12-18",
     "resolution": null
+  },
+  "OD-013": {
+    "question": "The pre-registered B6d stage-2c re-execution (task t1220-dcffc0, merged) has the governing verdict NOT-REPRODUCED. The only cause is the pilot planning label `decision` (PARTIAL-GO in the archive, GO on re-run). That label is a function of wall-clock time alone. Every committed solver-output field of the completed cells reproduces. The record states that reclassifying `decision` as a timing field is an owner matter. Should the reproduction-gap row G7 (stage-2c part) in the 12-28 review package report the governing NOT-REPRODUCED verdict as preregistered, with the timing diagnosis beside it? Or does the owner authorize a dated, hashed amendment that reclassifies `decision` as an excluded timing field for future re-executions only?",
+    "significance": "This sets how the one NOT-REPRODUCED reproduction outcome is worded in technical-report §10 and in the review package. The physics entries are unaffected: B6D-25 is already registered as operational and superseded by stage 2d, which reproduced.",
+    "options": [
+      "A: keep the preregistered governing verdict NOT-REPRODUCED in §10, with the scoped diagnosis ('solver outputs reproduce; the wall-clock planning label differs') shown beside it; no reclassification.",
+      "B: a dated, hashed amendment that treats `decision` as a timing field for future re-executions only, keeping the stage-2c verdict as recorded.",
+      "C: commission a fresh stage-2c re-execution under a new preregistration that excludes `decision` in advance."
+    ],
+    "recommended": "A",
+    "reasoning": "Under the preregistered rule the verdict is NOT-REPRODUCED. Relabelling it afterwards would be retroactive. Option A keeps the record honest and still gives readers the diagnosis. Option B can be added later without touching this verdict. Option C spends compute on a question that is already answered at the level of solver outputs.",
+    "blocks": [
+      "Final wording of the G7 stage-2c row in technical-report §10 and in the 12-28 review package"
+    ],
+    "continues": [
+      "G6 re-execution planned today",
+      "D2/D1 editorial mapping of the G1, G2, G5 and G7 stage-2d outcomes",
+      "All other finishing work"
+    ],
+    "id": "OD-013",
+    "status": "OPEN",
+    "needs_policy_change": false,
+    "opened": "2026-12-20",
+    "resolution": null
   }
 }

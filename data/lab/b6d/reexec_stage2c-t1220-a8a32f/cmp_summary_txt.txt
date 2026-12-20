@@ -1,0 +1,12 @@
+compare summary.txt: committed data/lab/b6d/stage2c/summary.txt vs regenerated /Users/flackjap/gut-lab/ws/t1220-dcffc0/author-r1-7e2e90/data/lab/scratch/reexec2c_t1220_r2/cand/summary.txt
+sha256 committed 67682778b9252af45f03a5dbdcdb15180a077c4dbb1291633a1e245665e5172a regenerated a52747177d298f2669dfa07db7219be0c4025c1a7c6c9459342007a672d3cc2a
+classification rule: task-file exclusion list (governing, Amendment A1); sealed PREREG.md P4 result reported at the end
+binding differences: 0
+information-only differences: 0
+excluded differences: 3
+  E committed only: 'Mode: clean tree (no raw logs in $LAB_SCRATCH/b6d2c/raw): tolerance.csv and ladder.csv taken from data/lab/b6d/stage2c; extrapolation, control, rescore and this summary recomputed'
+  E committed only: 'Compute used (solver command wall time): 1366.4 s of 1500 s (r0 1256.8 s, r1 re-execution 109.6 s)'
+  E regenerated only: 'Compute used (solver command wall time): 612.4 s of 1500 s (r0 612.4 s, r1 re-execution 0.0 s)'
+operational: none
+RESULT: REPRODUCED-WITHIN-TOLERANCE
+RESULT under sealed PREREG.md P4: REPRODUCED-WITHIN-TOLERANCE

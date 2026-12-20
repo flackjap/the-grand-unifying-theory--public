@@ -2,7 +2,7 @@
 
 Maintained by the research lab. Decisions are resolved only by the owner through the lab's authorization mechanism (`labctl decide`, or a policy change approved with `labctl approve-policy`). A pending decision blocks only the work listed under it.
 
-## Open (8)
+## Open (9)
 
 ### OD-005: For publication wording, may the B4k INDEX-ZERO-PROVEN verdicts that depend on the prospectively fixed minK tolerance (half a printed unit plus 1e-8) be reported as proven, provided the step-1 rule (1e-8) result is shown beside them?
 
@@ -83,6 +83,16 @@ Maintained by the research lab. Decisions are resolved only by the owner through
 - **Can continue meanwhile:** D2 r18 / D1 r12 correction task (planned now); Cross-provider reads of Sections 4 and 7; Technical-report sections 1, 2, 5 and 9; Literature-only closures
 - **Needs a policy change:** no
 - Opened 2026-12-18
+
+### OD-013: The pre-registered B6d stage-2c re-execution (task t1220-dcffc0, merged) has the governing verdict NOT-REPRODUCED. The only cause is the pilot planning label `decision` (PARTIAL-GO in the archive, GO on re-run). That label is a function of wall-clock time alone. Every committed solver-output field of the completed cells reproduces. The record states that reclassifying `decision` as a timing field is an owner matter. Should the reproduction-gap row G7 (stage-2c part) in the 12-28 review package report the governing NOT-REPRODUCED verdict as preregistered, with the timing diagnosis beside it? Or does the owner authorize a dated, hashed amendment that reclassifies `decision` as an excluded timing field for future re-executions only?
+
+- **Significance:** This sets how the one NOT-REPRODUCED reproduction outcome is worded in technical-report §10 and in the review package. The physics entries are unaffected: B6D-25 is already registered as operational and superseded by stage 2d, which reproduced.
+- **Options:** A: keep the preregistered governing verdict NOT-REPRODUCED in §10, with the scoped diagnosis ('solver outputs reproduce; the wall-clock planning label differs') shown beside it; no reclassification.; B: a dated, hashed amendment that treats `decision` as a timing field for future re-executions only, keeping the stage-2c verdict as recorded.; C: commission a fresh stage-2c re-execution under a new preregistration that excludes `decision` in advance.
+- **Recommended:** A (Under the preregistered rule the verdict is NOT-REPRODUCED. Relabelling it afterwards would be retroactive. Option A keeps the record honest and still gives readers the diagnosis. Option B can be added later without touching this verdict. Option C spends compute on a question that is already answered at the level of solver outputs.)
+- **Blocks:** Final wording of the G7 stage-2c row in technical-report §10 and in the 12-28 review package
+- **Can continue meanwhile:** G6 re-execution planned today; D2/D1 editorial mapping of the G1, G2, G5 and G7 stage-2d outcomes; All other finishing work
+- **Needs a policy change:** no
+- Opened 2026-12-20
 
 ## Resolved (4)
 

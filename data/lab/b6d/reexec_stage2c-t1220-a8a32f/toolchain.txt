@@ -1,0 +1,12 @@
+recorded_utc: 2026-12-20T09:06:07Z
+os: macOS-26.6.2-arm64-arm-64bit-Mach-O
+machine: arm64
+logical cpus: 8
+python3 (driver interpreter): 3.14.8 (main, Sep 30 2026, 17:55:09) [Clang 21.0.0 (clang-2100.3.34.2)]
+python3 path: /opt/homebrew/opt/python@3.14/bin/python3.14
+g++ --version: Apple clang version 21.0.0 (clang-2100.3.34.2)
+g++ --version: Target: arm64-apple-darwin25.6.0
+g++ --version: Thread model: posix
+g++ --version: InstalledDir: /Library/Developer/CommandLineTools/usr/bin
+build flags (driver): g++ -O3 -std=c++17 -Wall
+committed outputs produced: 2026-12-12 (r0 07:26:50Z start; r1 later that day); compiler version of the original run not recorded in the committed outputs

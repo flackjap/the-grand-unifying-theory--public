@@ -1,0 +1,2 @@
+item G_r80 verdict REPRODUCED-WITHIN-TOLERANCE
+byte_identical=False lines_ref=25 lines_obs=25 differing_lines=20 binding_mismatches=0

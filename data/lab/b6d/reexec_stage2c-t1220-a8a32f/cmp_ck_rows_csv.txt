@@ -1,0 +1,41 @@
+compare ck_rows.csv: committed data/lab/b6d/stage2c/ck_rows.csv vs regenerated /Users/flackjap/gut-lab/ws/t1220-dcffc0/author-r1-7e2e90/data/lab/scratch/reexec2c_t1220_r2/cand/ck_rows.csv
+sha256 committed e197fcc216daf3b08d6426d82e9f58398b42e5d07ade2f90c208319726b6374e regenerated ca7cb5c3905bd6868e38490eead2036264a9c27499dde21495ed77582b86c40b
+classification rule: task-file exclusion list (governing, Amendment A1); sealed PREREG.md P4 result reported at the end
+binding differences: 0
+information-only differences: 0
+excluded differences: 32
+  E row 1 (G_ref__single0_0__origin__tol1e-13) col wall_s: committed '6.5117' regenerated '7.8084'
+  E row 2 (G_ref__single0_0__two__tol1e-13) col wall_s: committed '7.1112' regenerated '7.5776'
+  E row 3 (G_ref__two_23__origin__tol1e-13) col wall_s: committed '7.0506' regenerated '8.4887'
+  E row 4 (G_ref__two_23__two__tol1e-13) col wall_s: committed '7.3469' regenerated '7.8461'
+  E row 5 (G_ref__two_24__origin__tol1e-13) col wall_s: committed '7.0364' regenerated '8.4448'
+  E row 6 (G_ref__two_24__two__tol1e-13) col wall_s: committed '7.2645' regenerated '7.7526'
+  E row 7 (G_ref__two_25__origin__tol1e-13) col wall_s: committed '7.0158' regenerated '8.4543'
+  E row 8 (G_ref__two_25__two__tol1e-13) col wall_s: committed '7.2124' regenerated '7.6912'
+  E row 9 (S100_H20__single0_0__origin__tol1e-11) col wall_s: committed '10.7708' regenerated '21.6418'
+  E row 10 (S100_H20__single0_0__two__tol1e-11) col wall_s: committed '10.5347' regenerated '18.7590'
+  E row 11 (S100_H20__two_23__origin__tol1e-11) col wall_s: committed '12.8607' regenerated '25.8326'
+  E row 12 (S100_H20__two_23__two__tol1e-11) col wall_s: committed '11.8295' regenerated '21.2959'
+  E row 13 (S100_H20__two_24__origin__tol1e-11) col wall_s: committed '12.7827' regenerated '25.6875'
+  E row 14 (S100_H20__two_24__two__tol1e-11) col wall_s: committed '11.5961' regenerated '20.8233'
+  E row 15 (S100_H20__two_25__origin__tol1e-11) col wall_s: committed '12.7508' regenerated '25.5967'
+  E row 16 (S100_H20__two_25__two__tol1e-11) col wall_s: committed '11.3770' regenerated '20.4574'
+  E row 17 (S125_H25__single0_0__origin__tol1e-11) col wall_s: committed '11.1609' regenerated '24.0015'
+  E row 18 (S125_H25__single0_0__two__tol1e-11) col wall_s: committed '10.9089' regenerated '22.5557'
+  E row 19 (S125_H25__two_23__origin__tol1e-11) col wall_s: committed '13.2242' regenerated '28.0022'
+  E row 20 (S125_H25__two_23__two__tol1e-11) col wall_s: committed '12.5527' regenerated '25.8165'
+  E row 21 (S125_H25__two_24__origin__tol1e-11) col wall_s: committed '13.1029' regenerated '27.7765'
+  E row 22 (S125_H25__two_24__two__tol1e-11) col wall_s: committed '12.2768' regenerated '25.2340'
+  E row 23 (S125_H25__two_25__origin__tol1e-11) col wall_s: committed '13.0407' regenerated '27.6279'
+  E row 24 (S125_H25__two_25__two__tol1e-11) col wall_s: committed '12.0846' regenerated '24.8733'
+  E row 25 (S150_H25__single0_0__origin__tol1e-11) col wall_s: committed '18.8196' regenerated '45.4891'
+  E row 26 (S150_H25__single0_0__two__tol1e-11) col wall_s: committed '17.5361' regenerated '44.9000'
+  E row 27 (S150_H25__two_23__origin__tol1e-11) col wall_s: committed '22.7010' regenerated '53.4755'
+  E row 28 (S150_H25__two_23__two__tol1e-11) col wall_s: committed '20.8723' regenerated '53.0989'
+  E row 29 (S150_H25__two_24__origin__tol1e-11) col wall_s: committed '22.3555' regenerated '52.6857'
+  E row 30 (S150_H25__two_24__two__tol1e-11) col wall_s: committed '20.3648' regenerated '51.8388'
+  E row 31 (S150_H25__two_25__origin__tol1e-11) col wall_s: committed '22.1617' regenerated '52.1445'
+  E row 32 (S150_H25__two_25__two__tol1e-11) col wall_s: committed '19.9259' regenerated '50.7275'
+operational: none
+RESULT: REPRODUCED-WITHIN-TOLERANCE
+RESULT under sealed PREREG.md P4: REPRODUCED-WITHIN-TOLERANCE

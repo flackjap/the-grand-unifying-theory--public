@@ -1,0 +1,9 @@
+compare tolerance.csv: committed data/lab/b6d/stage2c/tolerance.csv vs regenerated /Users/flackjap/gut-lab/ws/t1220-dcffc0/author-r1-7e2e90/data/lab/scratch/reexec2c_t1220_r2/cand/tolerance.csv
+sha256 committed ea56b7c6c223ce44598e36a3a0b2b1024a2338940fbc5330be04e6375f3b03db regenerated ea56b7c6c223ce44598e36a3a0b2b1024a2338940fbc5330be04e6375f3b03db
+classification rule: task-file exclusion list (governing, Amendment A1); sealed PREREG.md P4 result reported at the end
+binding differences: 0
+information-only differences: 0
+excluded differences: 0
+operational: none
+RESULT: REPRODUCED-BYTE-IDENTICAL
+RESULT under sealed PREREG.md P4: REPRODUCED-BYTE-IDENTICAL

@@ -1,0 +1,9 @@
+quantity,bc,step,admissible,x_inf,u,order,note
+X3,two,RESULT,0,,,,missing/unconverged cell
+X3,origin,RESULT,0,,,,missing/unconverged cell
+X1(descriptive),two,RESULT,0,,,,missing/unconverged cell
+X1(descriptive),origin,RESULT,0,,,,missing/unconverged cell
+X2(descriptive),two,RESULT,0,,,,missing/unconverged cell
+X2(descriptive),origin,RESULT,0,,,,missing/unconverged cell
+VERDICT,limit,NOT-EXTRAPOLABLE,,,,,tc:NOT-EXTRAPOLABLE or:NOT-EXTRAPOLABLE
+VERDICT,bc,BC-NOT-DETERMINED,,,,,

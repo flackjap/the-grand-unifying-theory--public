@@ -1,0 +1,7 @@
+item FT verdict REPRODUCED-BYTE-IDENTICAL
+force_table.csv: selected rows ref=16 obs=16 identical=True binding_mismatches=0
+verdict.csv: selected rows ref=36 obs=36 identical=True binding_mismatches=0
+info: whole force_table.csv byte-identical to committed: True
+info: whole verdict.csv byte-identical to committed: True
+info: whole configs.csv byte-identical to committed: False
+info: whole convergence_h.csv byte-identical to committed: True

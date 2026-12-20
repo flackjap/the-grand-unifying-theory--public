@@ -1,0 +1,15 @@
+item,present,byte_identical,n_binding_diff,n_info_diff,n_excluded_diff,verdict,operational_note
+tolerance.csv,1,1,0,0,0,REPRODUCED-BYTE-IDENTICAL,
+ladder.csv,1,1,0,0,0,REPRODUCED-BYTE-IDENTICAL,
+extrapolation.csv,1,1,0,0,0,REPRODUCED-BYTE-IDENTICAL,
+control.csv,1,1,0,0,0,REPRODUCED-BYTE-IDENTICAL,
+rescore.csv,1,1,0,0,0,REPRODUCED-BYTE-IDENTICAL,
+repro.csv,1,0,0,0,1,REPRODUCED-WITHIN-TOLERANCE,
+pilot.csv,1,0,0,0,5,REPRODUCED-WITHIN-TOLERANCE,
+ck_rows.csv,1,0,0,0,32,REPRODUCED-WITHIN-TOLERANCE,
+summary.txt,1,0,0,0,3,REPRODUCED-WITHIN-TOLERANCE,
+timing.csv,1,0,0,39,163,REPRODUCED-WITHIN-TOLERANCE,
+rerun_check.csv,1,1,0,0,0,REPRODUCED-BYTE-IDENTICAL,
+manifest_check.csv,1,1,0,0,0,REPRODUCED-BYTE-IDENTICAL,
+C,1,1,0,0,0,REPRODUCED-BYTE-IDENTICAL,
+OVERALL,,,,,,REPRODUCED-WITHIN-TOLERANCE,deviations D0-D3 disclosed in PREREG.md P3

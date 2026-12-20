@@ -1,0 +1,2 @@
+item G_h16 verdict REPRODUCED-WITHIN-TOLERANCE
+byte_identical=False lines_ref=44 lines_obs=44 differing_lines=39 binding_mismatches=0

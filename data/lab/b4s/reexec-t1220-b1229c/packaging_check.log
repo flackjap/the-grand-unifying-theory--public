@@ -1,0 +1,41 @@
+# Packaging check log, task t1220-ecdb9d (packaging only; no solver run). Host: Darwin 25.6.0 arm64; Python 3.14.8
+# Command (from the repository root):
+$ sh sim/lab/b4s/reexec_t1220-b1229c/packaging_check.sh data/lab/b4s/reexec-t1220-b1229c/verdict_table_before_after.csv
+== 1. reconstruction from the consolidated tables
+RECONSTRUCT: 42/42 byte-identical
+earlier SHA256SUMS.txt (byte-unchanged, written by t1220-663391): 50/50 OK
+== 2. unchanged comparison scripts re-run on the reconstructed inputs (cwd = scratch tree)
+byte-identical: compare.py run_A -> cmp_A.txt
+byte-identical: compare.py run_B -> cmp_B.txt
+byte-identical: compare.py run_C -> cmp_C.txt
+byte-identical: compare.py run_D -> cmp_D.txt
+byte-identical: g5_outcome.py (runs A, B) -> g5_outcome.txt
+byte-identical: g5_final.sh (runs C, D) -> cmp_C.txt
+byte-identical: g5_final.sh (runs C, D) -> cmp_D.txt
+byte-identical: g5_final.sh (runs C, D) -> g5_final.txt
+byte-identical: prefactor_ratios.py -> prefactor_ratios.txt
+== 3. per-item and overall verdicts
+run_A: 12/12 R1 IDENTICAL; CATEGORY_BINDING=BINDING-VERDICTS-REPRODUCED CATEGORY_PHYSICS=PHYSICS-REPRODUCED GROWING_THRESHOLD=NOT CROSSED B4S14_MOVEMENT=NOT OBSERVED 
+run_B: 12/12 R1 IDENTICAL; CATEGORY_BINDING=BINDING-VERDICTS-REPRODUCED CATEGORY_PHYSICS=PHYSICS-REPRODUCED GROWING_THRESHOLD=NOT CROSSED B4S14_MOVEMENT=NOT OBSERVED 
+run_C: 12/12 R1 IDENTICAL; CATEGORY_BINDING=BINDING-VERDICTS-REPRODUCED CATEGORY_PHYSICS=PHYSICS-REPRODUCED GROWING_THRESHOLD=NOT CROSSED B4S14_MOVEMENT=NOT OBSERVED 
+run_D: 12/12 R1 IDENTICAL; CATEGORY_BINDING=BINDING-VERDICTS-REPRODUCED CATEGORY_PHYSICS=PHYSICS-REPRODUCED GROWING_THRESHOLD=NOT CROSSED B4S14_MOVEMENT=NOT OBSERVED 
+g5_outcome.txt (A/B): G5_OUTCOME=G5-CLOSED-VERDICT-FIELDS
+g5_final.txt (C/D, governing): G5_OUTCOME=G5-CLOSED-VERDICT-FIELDS
+== 4. before/after verdict table
+VERDICT-TABLE: rows=197 differing=0
+PACKAGING-CHECK: PASS
+exit=0
+
+# Discriminating control:
+$ sh sim/lab/b4s/reexec_t1220-b1229c/packaging_control.sh
+control: flipped run C (0.7, 1) verdict_preregistered; changed lines: 1
+RECONSTRUCT: 41/42 byte-identical
+earlier SHA256SUMS.txt (byte-unchanged, written by t1220-663391): 49/50 OK
+DIFFERS: compare.py run_C -> cmp_C.txt
+DIFFERS: g5_final.sh (runs C, D) -> cmp_C.txt
+DIFFERS: g5_final.sh (runs C, D) -> g5_final.txt
+g5_final.txt (C/D, governing): G5_OUTCOME=G5-PARTIAL
+VERDICT-TABLE: rows=197 differing=6
+PACKAGING-CHECK: FAIL
+CONTROL: caught (check failed as required)
+exit=0

@@ -1,0 +1,7 @@
+item,reference,verdict,comparison_log,wall_s
+B1,"data/lab/b1/{summary,timeseries,comparison}.csv",REPRODUCED-WITHIN-TOLERANCE,cmp_B1.txt,2.36
+G_h32,data/lab/b6c/raw/G_h32.txt,REPRODUCED-WITHIN-TOLERANCE,cmp_G_h32.txt,25.86
+G_r80,data/lab/b6c/raw/G_r80.txt,REPRODUCED-WITHIN-TOLERANCE,cmp_G_r80.txt,26.75
+G_ref,data/lab/b6c/raw/G_ref.txt,REPRODUCED-WITHIN-TOLERANCE,cmp_G_ref.txt,41.8
+G_h16,data/lab/b6c/raw/G_h16.txt,REPRODUCED-WITHIN-TOLERANCE,cmp_G_h16.txt,101.26
+FT,"data/lab/b6c/force_table.csv + verdict.csv rows of G_ref,G_h32,G_h16,G_r80",REPRODUCED-BYTE-IDENTICAL,cmp_FT.txt,0.05

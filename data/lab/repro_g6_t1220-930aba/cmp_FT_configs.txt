@@ -1,0 +1,7 @@
+info-only (no verdict): committed data/lab/b6c/configs.csv vs regenerated configs.csv
+regenerated sha256 04f135e8b6a5527bd124e2a626d255173eb0468492882a5bdbdf2a624261f37e
+header identical: True
+line count committed 134 regenerated 134
+columns with differing rows: {'wall_s': 76}
+cited columns (B6C-12 Source) grid: 0 differing rows, Lrho: 0 differing rows, Lz: 0 differing rows
+only wall_s differs: True

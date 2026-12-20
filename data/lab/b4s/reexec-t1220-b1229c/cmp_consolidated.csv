@@ -1,0 +1,189 @@
+run,line_no,section,item,result,text
+A,1,"R1 binding-verdict reproduction (6 fields per cell, string equality)",,,"== R1 binding-verdict reproduction (6 fields per cell, string equality) =="
+A,2,"R1 binding-verdict reproduction (6 fields per cell, string equality)",omega=0.300 l=0,IDENTICAL,"omega=0.300 l=0  IDENTICAL  (verdict INCONCLUSIVE / tol-only NO RESOLVED GROWING MODE; inc_strict 1, inc_tol 0)"
+A,3,"R1 binding-verdict reproduction (6 fields per cell, string equality)",omega=0.300 l=1,IDENTICAL,"omega=0.300 l=1  IDENTICAL  (verdict INCONCLUSIVE / tol-only NO RESOLVED GROWING MODE; inc_strict 1, inc_tol 0)"
+A,4,"R1 binding-verdict reproduction (6 fields per cell, string equality)",omega=0.300 l=2,IDENTICAL,"omega=0.300 l=2  IDENTICAL  (verdict INCONCLUSIVE / tol-only NO RESOLVED GROWING MODE; inc_strict 1, inc_tol 0)"
+A,5,"R1 binding-verdict reproduction (6 fields per cell, string equality)",omega=0.474 l=0,IDENTICAL,"omega=0.474 l=0  IDENTICAL  (verdict INCONCLUSIVE / tol-only NO RESOLVED GROWING MODE; inc_strict 1, inc_tol 0)"
+A,6,"R1 binding-verdict reproduction (6 fields per cell, string equality)",omega=0.474 l=1,IDENTICAL,"omega=0.474 l=1  IDENTICAL  (verdict INCONCLUSIVE / tol-only NO RESOLVED GROWING MODE; inc_strict 1, inc_tol 0)"
+A,7,"R1 binding-verdict reproduction (6 fields per cell, string equality)",omega=0.474 l=2,IDENTICAL,"omega=0.474 l=2  IDENTICAL  (verdict INCONCLUSIVE / tol-only NO RESOLVED GROWING MODE; inc_strict 1, inc_tol 0)"
+A,8,"R1 binding-verdict reproduction (6 fields per cell, string equality)",omega=0.700 l=0,IDENTICAL,"omega=0.700 l=0  IDENTICAL  (verdict INCONCLUSIVE / tol-only NO RESOLVED GROWING MODE; inc_strict 1, inc_tol 0)"
+A,9,"R1 binding-verdict reproduction (6 fields per cell, string equality)",omega=0.700 l=1,IDENTICAL,"omega=0.700 l=1  IDENTICAL  (verdict INCONCLUSIVE / tol-only NO RESOLVED GROWING MODE; inc_strict 1, inc_tol 0)"
+A,10,"R1 binding-verdict reproduction (6 fields per cell, string equality)",omega=0.700 l=2,IDENTICAL,"omega=0.700 l=2  IDENTICAL  (verdict INCONCLUSIVE / tol-only NO RESOLVED GROWING MODE; inc_strict 1, inc_tol 0)"
+A,11,"R1 binding-verdict reproduction (6 fields per cell, string equality)",omega=0.900 l=0,IDENTICAL,"omega=0.900 l=0  IDENTICAL  (verdict INCONCLUSIVE / tol-only NO RESOLVED GROWING MODE; inc_strict 1, inc_tol 0)"
+A,12,"R1 binding-verdict reproduction (6 fields per cell, string equality)",omega=0.900 l=1,IDENTICAL,"omega=0.900 l=1  IDENTICAL  (verdict INCONCLUSIVE / tol-only NO RESOLVED GROWING MODE; inc_strict 1, inc_tol 0)"
+A,13,"R1 binding-verdict reproduction (6 fields per cell, string equality)",omega=0.900 l=2,IDENTICAL,"omega=0.900 l=2  IDENTICAL  (verdict INCONCLUSIVE / tol-only NO RESOLVED GROWING MODE; inc_strict 1, inc_tol 0)"
+A,14,"R1 binding-verdict reproduction (6 fields per cell, string equality)",,,
+A,15,R2 physics-level reproduction,,,== R2 physics-level reproduction ==
+A,16,R2 physics-level reproduction,R2 result,PHYSICS-REPRODUCED,R2 result: PHYSICS-REPRODUCED
+A,17,R2 physics-level reproduction,,,
+A,18,R3 descriptive (no pass/fail),,,== R3 descriptive (no pass/fail) ==
+A,19,R3 descriptive (no pass/fail),max_re string-identical,"summary 41/48, supplementary 12/12","max_re string-identical: summary 41/48, supplementary 12/12"
+A,20,R3 descriptive (no pass/fail),spurious_floor string-identical,"summary 41/48, supplementary 12/12","spurious_floor string-identical: summary 41/48, supplementary 12/12"
+A,21,R3 descriptive (no pass/fail),l,0 zero1_abs string-identical: 12/16,l=0 zero1_abs string-identical: 12/16
+A,22,R3 descriptive (no pass/fail),top_eigenvalues rows identical,410/480,top_eigenvalues rows identical: 410/480
+A,23,R3 descriptive (no pass/fail),background.csv rows identical,21/22,background.csv rows identical: 21/22
+A,24,R3 descriptive (no pass/fail),file background.csv byte-identical,False,file background.csv byte-identical: False
+A,25,R3 descriptive (no pass/fail),file spectrum_summary.csv byte-identical,False,file spectrum_summary.csv byte-identical: False
+A,26,R3 descriptive (no pass/fail),file spectrum_supplementary_h005.csv byte-identical,False,file spectrum_supplementary_h005.csv byte-identical: False
+A,27,R3 descriptive (no pass/fail),file top_eigenvalues.csv byte-identical,False,file top_eigenvalues.csv byte-identical: False
+A,28,R3 descriptive (no pass/fail),file verdicts.csv byte-identical,False,file verdicts.csv byte-identical: False
+A,29,R3 descriptive (no pass/fail),,,
+A,30,Structural prediction scoring (PREREG.md section 4),,,== Structural prediction scoring (PREREG.md section 4) ==
+A,31,Structural prediction scoring (PREREG.md section 4),omega=0.300 l=0,H0a CONFIRMED,"omega=0.300 l=0 H0a CONFIRMED  class pattern (F=floor,S=split; settings (0.2,40)(0.1,40)(0.2,60)(0.1,60)) run=FFFS archive=FFFS ; H0b: class pattern identical (fragility not observed in this rerun) ; inc_strict run=1 archive=1"
+A,32,Structural prediction scoring (PREREG.md section 4),omega=0.300 l=1,H12 CONFIRMED,omega=0.300 l=1 H12 CONFIRMED  max_re=[1.083e-14 1.283e-13 1.189e-14 4.353e-14] ratios h0.1/h0.2: R40 11.84 R60 3.66
+A,33,Structural prediction scoring (PREREG.md section 4),omega=0.300 l=2,H12 CONFIRMED,omega=0.300 l=2 H12 CONFIRMED  max_re=[7.372e-15 3.653e-14 9.272e-15 9.099e-14] ratios h0.1/h0.2: R40 4.96 R60 9.81
+A,34,Structural prediction scoring (PREREG.md section 4),omega=0.474 l=0,H0a CONFIRMED,"omega=0.474 l=0 H0a CONFIRMED  class pattern (F=floor,S=split; settings (0.2,40)(0.1,40)(0.2,60)(0.1,60)) run=FFFF archive=FFFF ; H0b: class pattern identical (fragility not observed in this rerun) ; inc_strict run=1 archive=1"
+A,35,Structural prediction scoring (PREREG.md section 4),omega=0.474 l=1,H12 CONFIRMED,omega=0.474 l=1 H12 CONFIRMED  max_re=[9.862e-15 4.367e-14 1.377e-14 4.910e-14] ratios h0.1/h0.2: R40 4.43 R60 3.57
+A,36,Structural prediction scoring (PREREG.md section 4),omega=0.474 l=2,H12 CONFIRMED,omega=0.474 l=2 H12 CONFIRMED  max_re=[1.199e-14 5.742e-14 1.194e-14 1.014e-13] ratios h0.1/h0.2: R40 4.79 R60 8.49
+A,37,Structural prediction scoring (PREREG.md section 4),omega=0.700 l=0,H0a CONFIRMED,"omega=0.700 l=0 H0a CONFIRMED  class pattern (F=floor,S=split; settings (0.2,40)(0.1,40)(0.2,60)(0.1,60)) run=SSSS archive=SSSS ; H0b: class pattern identical (fragility not observed in this rerun) ; inc_strict run=1 archive=1"
+A,38,Structural prediction scoring (PREREG.md section 4),omega=0.700 l=1,H12 CONTRADICTED,omega=0.700 l=1 H12 CONTRADICTED  max_re=[4.322e-14 3.789e-14 1.248e-14 5.106e-14] ratios h0.1/h0.2: R40 0.88 R60 4.09
+A,39,Structural prediction scoring (PREREG.md section 4),omega=0.700 l=2,H12 CONFIRMED,omega=0.700 l=2 H12 CONFIRMED  max_re=[1.393e-14 3.415e-14 1.068e-14 6.205e-14] ratios h0.1/h0.2: R40 2.45 R60 5.81
+A,40,Structural prediction scoring (PREREG.md section 4),omega=0.900 l=0,H0a CONFIRMED,"omega=0.900 l=0 H0a CONFIRMED  class pattern (F=floor,S=split; settings (0.2,40)(0.1,40)(0.2,60)(0.1,60)) run=SFFF archive=SFFF ; H0b: class pattern identical (fragility not observed in this rerun) ; inc_strict run=1 archive=1"
+A,41,Structural prediction scoring (PREREG.md section 4),omega=0.900 l=1,H12 CONFIRMED,omega=0.900 l=1 H12 CONFIRMED  max_re=[1.337e-14 3.721e-14 2.453e-14 1.221e-13] ratios h0.1/h0.2: R40 2.78 R60 4.98
+A,42,Structural prediction scoring (PREREG.md section 4),omega=0.900 l=2,H12 CONFIRMED,omega=0.900 l=2 H12 CONFIRMED  max_re=[1.442e-14 6.909e-14 1.407e-14 4.053e-14] ratios h0.1/h0.2: R40 4.79 R60 2.88
+A,43,Structural prediction scoring (PREREG.md section 4),,,
+A,44,Structural prediction scoring (PREREG.md section 4),CATEGORY_BINDING,BINDING-VERDICTS-REPRODUCED,CATEGORY_BINDING=BINDING-VERDICTS-REPRODUCED
+A,45,Structural prediction scoring (PREREG.md section 4),CATEGORY_PHYSICS,PHYSICS-REPRODUCED,CATEGORY_PHYSICS=PHYSICS-REPRODUCED
+A,46,Structural prediction scoring (PREREG.md section 4),GROWING_THRESHOLD,NOT CROSSED,GROWING_THRESHOLD=NOT CROSSED
+A,47,Structural prediction scoring (PREREG.md section 4),B4S14_MOVEMENT,NOT OBSERVED,B4S14_MOVEMENT=NOT OBSERVED
+B,1,"R1 binding-verdict reproduction (6 fields per cell, string equality)",,,"== R1 binding-verdict reproduction (6 fields per cell, string equality) =="
+B,2,"R1 binding-verdict reproduction (6 fields per cell, string equality)",omega=0.300 l=0,IDENTICAL,"omega=0.300 l=0  IDENTICAL  (verdict INCONCLUSIVE / tol-only NO RESOLVED GROWING MODE; inc_strict 1, inc_tol 0)"
+B,3,"R1 binding-verdict reproduction (6 fields per cell, string equality)",omega=0.300 l=1,IDENTICAL,"omega=0.300 l=1  IDENTICAL  (verdict INCONCLUSIVE / tol-only NO RESOLVED GROWING MODE; inc_strict 1, inc_tol 0)"
+B,4,"R1 binding-verdict reproduction (6 fields per cell, string equality)",omega=0.300 l=2,IDENTICAL,"omega=0.300 l=2  IDENTICAL  (verdict INCONCLUSIVE / tol-only NO RESOLVED GROWING MODE; inc_strict 1, inc_tol 0)"
+B,5,"R1 binding-verdict reproduction (6 fields per cell, string equality)",omega=0.474 l=0,IDENTICAL,"omega=0.474 l=0  IDENTICAL  (verdict INCONCLUSIVE / tol-only NO RESOLVED GROWING MODE; inc_strict 1, inc_tol 0)"
+B,6,"R1 binding-verdict reproduction (6 fields per cell, string equality)",omega=0.474 l=1,IDENTICAL,"omega=0.474 l=1  IDENTICAL  (verdict INCONCLUSIVE / tol-only NO RESOLVED GROWING MODE; inc_strict 1, inc_tol 0)"
+B,7,"R1 binding-verdict reproduction (6 fields per cell, string equality)",omega=0.474 l=2,IDENTICAL,"omega=0.474 l=2  IDENTICAL  (verdict INCONCLUSIVE / tol-only NO RESOLVED GROWING MODE; inc_strict 1, inc_tol 0)"
+B,8,"R1 binding-verdict reproduction (6 fields per cell, string equality)",omega=0.700 l=0,IDENTICAL,"omega=0.700 l=0  IDENTICAL  (verdict INCONCLUSIVE / tol-only NO RESOLVED GROWING MODE; inc_strict 1, inc_tol 0)"
+B,9,"R1 binding-verdict reproduction (6 fields per cell, string equality)",omega=0.700 l=1,IDENTICAL,"omega=0.700 l=1  IDENTICAL  (verdict INCONCLUSIVE / tol-only NO RESOLVED GROWING MODE; inc_strict 1, inc_tol 0)"
+B,10,"R1 binding-verdict reproduction (6 fields per cell, string equality)",omega=0.700 l=2,IDENTICAL,"omega=0.700 l=2  IDENTICAL  (verdict INCONCLUSIVE / tol-only NO RESOLVED GROWING MODE; inc_strict 1, inc_tol 0)"
+B,11,"R1 binding-verdict reproduction (6 fields per cell, string equality)",omega=0.900 l=0,IDENTICAL,"omega=0.900 l=0  IDENTICAL  (verdict INCONCLUSIVE / tol-only NO RESOLVED GROWING MODE; inc_strict 1, inc_tol 0)"
+B,12,"R1 binding-verdict reproduction (6 fields per cell, string equality)",omega=0.900 l=1,IDENTICAL,"omega=0.900 l=1  IDENTICAL  (verdict INCONCLUSIVE / tol-only NO RESOLVED GROWING MODE; inc_strict 1, inc_tol 0)"
+B,13,"R1 binding-verdict reproduction (6 fields per cell, string equality)",omega=0.900 l=2,IDENTICAL,"omega=0.900 l=2  IDENTICAL  (verdict INCONCLUSIVE / tol-only NO RESOLVED GROWING MODE; inc_strict 1, inc_tol 0)"
+B,14,"R1 binding-verdict reproduction (6 fields per cell, string equality)",,,
+B,15,R2 physics-level reproduction,,,== R2 physics-level reproduction ==
+B,16,R2 physics-level reproduction,R2 result,PHYSICS-REPRODUCED,R2 result: PHYSICS-REPRODUCED
+B,17,R2 physics-level reproduction,,,
+B,18,R3 descriptive (no pass/fail),,,== R3 descriptive (no pass/fail) ==
+B,19,R3 descriptive (no pass/fail),max_re string-identical,"summary 36/48, supplementary 11/12","max_re string-identical: summary 36/48, supplementary 11/12"
+B,20,R3 descriptive (no pass/fail),spurious_floor string-identical,"summary 36/48, supplementary 11/12","spurious_floor string-identical: summary 36/48, supplementary 11/12"
+B,21,R3 descriptive (no pass/fail),l,0 zero1_abs string-identical: 12/16,l=0 zero1_abs string-identical: 12/16
+B,22,R3 descriptive (no pass/fail),top_eigenvalues rows identical,360/480,top_eigenvalues rows identical: 360/480
+B,23,R3 descriptive (no pass/fail),background.csv rows identical,21/22,background.csv rows identical: 21/22
+B,24,R3 descriptive (no pass/fail),file background.csv byte-identical,False,file background.csv byte-identical: False
+B,25,R3 descriptive (no pass/fail),file spectrum_summary.csv byte-identical,False,file spectrum_summary.csv byte-identical: False
+B,26,R3 descriptive (no pass/fail),file spectrum_supplementary_h005.csv byte-identical,False,file spectrum_supplementary_h005.csv byte-identical: False
+B,27,R3 descriptive (no pass/fail),file top_eigenvalues.csv byte-identical,False,file top_eigenvalues.csv byte-identical: False
+B,28,R3 descriptive (no pass/fail),file verdicts.csv byte-identical,False,file verdicts.csv byte-identical: False
+B,29,R3 descriptive (no pass/fail),,,
+B,30,Structural prediction scoring (PREREG.md section 4),,,== Structural prediction scoring (PREREG.md section 4) ==
+B,31,Structural prediction scoring (PREREG.md section 4),omega=0.300 l=0,H0a CONFIRMED,"omega=0.300 l=0 H0a CONFIRMED  class pattern (F=floor,S=split; settings (0.2,40)(0.1,40)(0.2,60)(0.1,60)) run=FFFS archive=FFFS ; H0b: class pattern identical (fragility not observed in this rerun) ; inc_strict run=1 archive=1"
+B,32,Structural prediction scoring (PREREG.md section 4),omega=0.300 l=1,H12 CONFIRMED,omega=0.300 l=1 H12 CONFIRMED  max_re=[1.282e-14 1.283e-13 1.189e-14 4.353e-14] ratios h0.1/h0.2: R40 10.01 R60 3.66
+B,33,Structural prediction scoring (PREREG.md section 4),omega=0.300 l=2,H12 CONFIRMED,omega=0.300 l=2 H12 CONFIRMED  max_re=[9.390e-15 3.653e-14 9.272e-15 9.099e-14] ratios h0.1/h0.2: R40 3.89 R60 9.81
+B,34,Structural prediction scoring (PREREG.md section 4),omega=0.474 l=0,H0a CONFIRMED,"omega=0.474 l=0 H0a CONFIRMED  class pattern (F=floor,S=split; settings (0.2,40)(0.1,40)(0.2,60)(0.1,60)) run=FFFF archive=FFFF ; H0b: class pattern identical (fragility not observed in this rerun) ; inc_strict run=1 archive=1"
+B,35,Structural prediction scoring (PREREG.md section 4),omega=0.474 l=1,H12 CONFIRMED,omega=0.474 l=1 H12 CONFIRMED  max_re=[1.013e-14 4.367e-14 1.377e-14 4.910e-14] ratios h0.1/h0.2: R40 4.31 R60 3.57
+B,36,Structural prediction scoring (PREREG.md section 4),omega=0.474 l=2,H12 CONFIRMED,omega=0.474 l=2 H12 CONFIRMED  max_re=[1.199e-14 5.742e-14 1.194e-14 1.014e-13] ratios h0.1/h0.2: R40 4.79 R60 8.49
+B,37,Structural prediction scoring (PREREG.md section 4),omega=0.700 l=0,H0a CONFIRMED,"omega=0.700 l=0 H0a CONFIRMED  class pattern (F=floor,S=split; settings (0.2,40)(0.1,40)(0.2,60)(0.1,60)) run=SSSS archive=SSSS ; H0b: class pattern identical (fragility not observed in this rerun) ; inc_strict run=1 archive=1"
+B,38,Structural prediction scoring (PREREG.md section 4),omega=0.700 l=1,H12 CONTRADICTED,omega=0.700 l=1 H12 CONTRADICTED  max_re=[4.322e-14 3.382e-14 1.248e-14 5.106e-14] ratios h0.1/h0.2: R40 0.78 R60 4.09
+B,39,Structural prediction scoring (PREREG.md section 4),omega=0.700 l=2,H12 CONFIRMED,omega=0.700 l=2 H12 CONFIRMED  max_re=[1.393e-14 4.074e-14 1.068e-14 6.205e-14] ratios h0.1/h0.2: R40 2.92 R60 5.81
+B,40,Structural prediction scoring (PREREG.md section 4),omega=0.900 l=0,H0a CONFIRMED,"omega=0.900 l=0 H0a CONFIRMED  class pattern (F=floor,S=split; settings (0.2,40)(0.1,40)(0.2,60)(0.1,60)) run=SFFF archive=SFFF ; H0b: class pattern identical (fragility not observed in this rerun) ; inc_strict run=1 archive=1"
+B,41,Structural prediction scoring (PREREG.md section 4),omega=0.900 l=1,H12 CONFIRMED,omega=0.900 l=1 H12 CONFIRMED  max_re=[1.337e-14 3.721e-14 2.453e-14 1.221e-13] ratios h0.1/h0.2: R40 2.78 R60 4.98
+B,42,Structural prediction scoring (PREREG.md section 4),omega=0.900 l=2,H12 CONFIRMED,omega=0.900 l=2 H12 CONFIRMED  max_re=[1.442e-14 6.909e-14 1.407e-14 4.053e-14] ratios h0.1/h0.2: R40 4.79 R60 2.88
+B,43,Structural prediction scoring (PREREG.md section 4),,,
+B,44,Structural prediction scoring (PREREG.md section 4),CATEGORY_BINDING,BINDING-VERDICTS-REPRODUCED,CATEGORY_BINDING=BINDING-VERDICTS-REPRODUCED
+B,45,Structural prediction scoring (PREREG.md section 4),CATEGORY_PHYSICS,PHYSICS-REPRODUCED,CATEGORY_PHYSICS=PHYSICS-REPRODUCED
+B,46,Structural prediction scoring (PREREG.md section 4),GROWING_THRESHOLD,NOT CROSSED,GROWING_THRESHOLD=NOT CROSSED
+B,47,Structural prediction scoring (PREREG.md section 4),B4S14_MOVEMENT,NOT OBSERVED,B4S14_MOVEMENT=NOT OBSERVED
+C,1,"R1 binding-verdict reproduction (6 fields per cell, string equality)",,,"== R1 binding-verdict reproduction (6 fields per cell, string equality) =="
+C,2,"R1 binding-verdict reproduction (6 fields per cell, string equality)",omega=0.300 l=0,IDENTICAL,"omega=0.300 l=0  IDENTICAL  (verdict INCONCLUSIVE / tol-only NO RESOLVED GROWING MODE; inc_strict 1, inc_tol 0)"
+C,3,"R1 binding-verdict reproduction (6 fields per cell, string equality)",omega=0.300 l=1,IDENTICAL,"omega=0.300 l=1  IDENTICAL  (verdict INCONCLUSIVE / tol-only NO RESOLVED GROWING MODE; inc_strict 1, inc_tol 0)"
+C,4,"R1 binding-verdict reproduction (6 fields per cell, string equality)",omega=0.300 l=2,IDENTICAL,"omega=0.300 l=2  IDENTICAL  (verdict INCONCLUSIVE / tol-only NO RESOLVED GROWING MODE; inc_strict 1, inc_tol 0)"
+C,5,"R1 binding-verdict reproduction (6 fields per cell, string equality)",omega=0.474 l=0,IDENTICAL,"omega=0.474 l=0  IDENTICAL  (verdict INCONCLUSIVE / tol-only NO RESOLVED GROWING MODE; inc_strict 1, inc_tol 0)"
+C,6,"R1 binding-verdict reproduction (6 fields per cell, string equality)",omega=0.474 l=1,IDENTICAL,"omega=0.474 l=1  IDENTICAL  (verdict INCONCLUSIVE / tol-only NO RESOLVED GROWING MODE; inc_strict 1, inc_tol 0)"
+C,7,"R1 binding-verdict reproduction (6 fields per cell, string equality)",omega=0.474 l=2,IDENTICAL,"omega=0.474 l=2  IDENTICAL  (verdict INCONCLUSIVE / tol-only NO RESOLVED GROWING MODE; inc_strict 1, inc_tol 0)"
+C,8,"R1 binding-verdict reproduction (6 fields per cell, string equality)",omega=0.700 l=0,IDENTICAL,"omega=0.700 l=0  IDENTICAL  (verdict INCONCLUSIVE / tol-only NO RESOLVED GROWING MODE; inc_strict 1, inc_tol 0)"
+C,9,"R1 binding-verdict reproduction (6 fields per cell, string equality)",omega=0.700 l=1,IDENTICAL,"omega=0.700 l=1  IDENTICAL  (verdict INCONCLUSIVE / tol-only NO RESOLVED GROWING MODE; inc_strict 1, inc_tol 0)"
+C,10,"R1 binding-verdict reproduction (6 fields per cell, string equality)",omega=0.700 l=2,IDENTICAL,"omega=0.700 l=2  IDENTICAL  (verdict INCONCLUSIVE / tol-only NO RESOLVED GROWING MODE; inc_strict 1, inc_tol 0)"
+C,11,"R1 binding-verdict reproduction (6 fields per cell, string equality)",omega=0.900 l=0,IDENTICAL,"omega=0.900 l=0  IDENTICAL  (verdict INCONCLUSIVE / tol-only NO RESOLVED GROWING MODE; inc_strict 1, inc_tol 0)"
+C,12,"R1 binding-verdict reproduction (6 fields per cell, string equality)",omega=0.900 l=1,IDENTICAL,"omega=0.900 l=1  IDENTICAL  (verdict INCONCLUSIVE / tol-only NO RESOLVED GROWING MODE; inc_strict 1, inc_tol 0)"
+C,13,"R1 binding-verdict reproduction (6 fields per cell, string equality)",omega=0.900 l=2,IDENTICAL,"omega=0.900 l=2  IDENTICAL  (verdict INCONCLUSIVE / tol-only NO RESOLVED GROWING MODE; inc_strict 1, inc_tol 0)"
+C,14,"R1 binding-verdict reproduction (6 fields per cell, string equality)",,,
+C,15,R2 physics-level reproduction,,,== R2 physics-level reproduction ==
+C,16,R2 physics-level reproduction,R2 result,PHYSICS-REPRODUCED,R2 result: PHYSICS-REPRODUCED
+C,17,R2 physics-level reproduction,,,
+C,18,R3 descriptive (no pass/fail),,,== R3 descriptive (no pass/fail) ==
+C,19,R3 descriptive (no pass/fail),max_re string-identical,"summary 46/48, supplementary 12/12","max_re string-identical: summary 46/48, supplementary 12/12"
+C,20,R3 descriptive (no pass/fail),spurious_floor string-identical,"summary 46/48, supplementary 12/12","spurious_floor string-identical: summary 46/48, supplementary 12/12"
+C,21,R3 descriptive (no pass/fail),l,0 zero1_abs string-identical: 15/16,l=0 zero1_abs string-identical: 15/16
+C,22,R3 descriptive (no pass/fail),top_eigenvalues rows identical,460/480,top_eigenvalues rows identical: 460/480
+C,23,R3 descriptive (no pass/fail),background.csv rows identical,22/22,background.csv rows identical: 22/22
+C,24,R3 descriptive (no pass/fail),file background.csv byte-identical,True,file background.csv byte-identical: True
+C,25,R3 descriptive (no pass/fail),file spectrum_summary.csv byte-identical,False,file spectrum_summary.csv byte-identical: False
+C,26,R3 descriptive (no pass/fail),file spectrum_supplementary_h005.csv byte-identical,False,file spectrum_supplementary_h005.csv byte-identical: False
+C,27,R3 descriptive (no pass/fail),file top_eigenvalues.csv byte-identical,False,file top_eigenvalues.csv byte-identical: False
+C,28,R3 descriptive (no pass/fail),file verdicts.csv byte-identical,False,file verdicts.csv byte-identical: False
+C,29,R3 descriptive (no pass/fail),,,
+C,30,Structural prediction scoring (PREREG.md section 4),,,== Structural prediction scoring (PREREG.md section 4) ==
+C,31,Structural prediction scoring (PREREG.md section 4),omega=0.300 l=0,H0a CONFIRMED,"omega=0.300 l=0 H0a CONFIRMED  class pattern (F=floor,S=split; settings (0.2,40)(0.1,40)(0.2,60)(0.1,60)) run=FFFS archive=FFFS ; H0b: class pattern identical (fragility not observed in this rerun) ; inc_strict run=1 archive=1"
+C,32,Structural prediction scoring (PREREG.md section 4),omega=0.300 l=1,H12 CONFIRMED,omega=0.300 l=1 H12 CONFIRMED  max_re=[1.083e-14 1.283e-13 1.189e-14 4.353e-14] ratios h0.1/h0.2: R40 11.84 R60 3.66
+C,33,Structural prediction scoring (PREREG.md section 4),omega=0.300 l=2,H12 CONFIRMED,omega=0.300 l=2 H12 CONFIRMED  max_re=[7.372e-15 3.653e-14 9.272e-15 9.099e-14] ratios h0.1/h0.2: R40 4.96 R60 9.81
+C,34,Structural prediction scoring (PREREG.md section 4),omega=0.474 l=0,H0a CONFIRMED,"omega=0.474 l=0 H0a CONFIRMED  class pattern (F=floor,S=split; settings (0.2,40)(0.1,40)(0.2,60)(0.1,60)) run=FFFF archive=FFFF ; H0b: class pattern identical (fragility not observed in this rerun) ; inc_strict run=1 archive=1"
+C,35,Structural prediction scoring (PREREG.md section 4),omega=0.474 l=1,H12 CONFIRMED,omega=0.474 l=1 H12 CONFIRMED  max_re=[9.862e-15 4.367e-14 1.377e-14 4.910e-14] ratios h0.1/h0.2: R40 4.43 R60 3.57
+C,36,Structural prediction scoring (PREREG.md section 4),omega=0.474 l=2,H12 CONFIRMED,omega=0.474 l=2 H12 CONFIRMED  max_re=[2.160e-14 5.742e-14 1.194e-14 1.014e-13] ratios h0.1/h0.2: R40 2.66 R60 8.49
+C,37,Structural prediction scoring (PREREG.md section 4),omega=0.700 l=0,H0a CONFIRMED,"omega=0.700 l=0 H0a CONFIRMED  class pattern (F=floor,S=split; settings (0.2,40)(0.1,40)(0.2,60)(0.1,60)) run=SSSS archive=SSSS ; H0b: class pattern identical (fragility not observed in this rerun) ; inc_strict run=1 archive=1"
+C,38,Structural prediction scoring (PREREG.md section 4),omega=0.700 l=1,H12 CONFIRMED,omega=0.700 l=1 H12 CONFIRMED  max_re=[2.497e-14 3.382e-14 1.248e-14 5.106e-14] ratios h0.1/h0.2: R40 1.35 R60 4.09
+C,39,Structural prediction scoring (PREREG.md section 4),omega=0.700 l=2,H12 CONFIRMED,omega=0.700 l=2 H12 CONFIRMED  max_re=[9.526e-15 3.415e-14 1.068e-14 6.205e-14] ratios h0.1/h0.2: R40 3.59 R60 5.81
+C,40,Structural prediction scoring (PREREG.md section 4),omega=0.900 l=0,H0a CONFIRMED,"omega=0.900 l=0 H0a CONFIRMED  class pattern (F=floor,S=split; settings (0.2,40)(0.1,40)(0.2,60)(0.1,60)) run=SFFF archive=SFFF ; H0b: class pattern identical (fragility not observed in this rerun) ; inc_strict run=1 archive=1"
+C,41,Structural prediction scoring (PREREG.md section 4),omega=0.900 l=1,H12 CONFIRMED,omega=0.900 l=1 H12 CONFIRMED  max_re=[1.337e-14 3.721e-14 2.453e-14 1.221e-13] ratios h0.1/h0.2: R40 2.78 R60 4.98
+C,42,Structural prediction scoring (PREREG.md section 4),omega=0.900 l=2,H12 CONFIRMED,omega=0.900 l=2 H12 CONFIRMED  max_re=[1.442e-14 6.909e-14 1.407e-14 4.053e-14] ratios h0.1/h0.2: R40 4.79 R60 2.88
+C,43,Structural prediction scoring (PREREG.md section 4),,,
+C,44,Structural prediction scoring (PREREG.md section 4),CATEGORY_BINDING,BINDING-VERDICTS-REPRODUCED,CATEGORY_BINDING=BINDING-VERDICTS-REPRODUCED
+C,45,Structural prediction scoring (PREREG.md section 4),CATEGORY_PHYSICS,PHYSICS-REPRODUCED,CATEGORY_PHYSICS=PHYSICS-REPRODUCED
+C,46,Structural prediction scoring (PREREG.md section 4),GROWING_THRESHOLD,NOT CROSSED,GROWING_THRESHOLD=NOT CROSSED
+C,47,Structural prediction scoring (PREREG.md section 4),B4S14_MOVEMENT,NOT OBSERVED,B4S14_MOVEMENT=NOT OBSERVED
+D,1,"R1 binding-verdict reproduction (6 fields per cell, string equality)",,,"== R1 binding-verdict reproduction (6 fields per cell, string equality) =="
+D,2,"R1 binding-verdict reproduction (6 fields per cell, string equality)",omega=0.300 l=0,IDENTICAL,"omega=0.300 l=0  IDENTICAL  (verdict INCONCLUSIVE / tol-only NO RESOLVED GROWING MODE; inc_strict 1, inc_tol 0)"
+D,3,"R1 binding-verdict reproduction (6 fields per cell, string equality)",omega=0.300 l=1,IDENTICAL,"omega=0.300 l=1  IDENTICAL  (verdict INCONCLUSIVE / tol-only NO RESOLVED GROWING MODE; inc_strict 1, inc_tol 0)"
+D,4,"R1 binding-verdict reproduction (6 fields per cell, string equality)",omega=0.300 l=2,IDENTICAL,"omega=0.300 l=2  IDENTICAL  (verdict INCONCLUSIVE / tol-only NO RESOLVED GROWING MODE; inc_strict 1, inc_tol 0)"
+D,5,"R1 binding-verdict reproduction (6 fields per cell, string equality)",omega=0.474 l=0,IDENTICAL,"omega=0.474 l=0  IDENTICAL  (verdict INCONCLUSIVE / tol-only NO RESOLVED GROWING MODE; inc_strict 1, inc_tol 0)"
+D,6,"R1 binding-verdict reproduction (6 fields per cell, string equality)",omega=0.474 l=1,IDENTICAL,"omega=0.474 l=1  IDENTICAL  (verdict INCONCLUSIVE / tol-only NO RESOLVED GROWING MODE; inc_strict 1, inc_tol 0)"
+D,7,"R1 binding-verdict reproduction (6 fields per cell, string equality)",omega=0.474 l=2,IDENTICAL,"omega=0.474 l=2  IDENTICAL  (verdict INCONCLUSIVE / tol-only NO RESOLVED GROWING MODE; inc_strict 1, inc_tol 0)"
+D,8,"R1 binding-verdict reproduction (6 fields per cell, string equality)",omega=0.700 l=0,IDENTICAL,"omega=0.700 l=0  IDENTICAL  (verdict INCONCLUSIVE / tol-only NO RESOLVED GROWING MODE; inc_strict 1, inc_tol 0)"
+D,9,"R1 binding-verdict reproduction (6 fields per cell, string equality)",omega=0.700 l=1,IDENTICAL,"omega=0.700 l=1  IDENTICAL  (verdict INCONCLUSIVE / tol-only NO RESOLVED GROWING MODE; inc_strict 1, inc_tol 0)"
+D,10,"R1 binding-verdict reproduction (6 fields per cell, string equality)",omega=0.700 l=2,IDENTICAL,"omega=0.700 l=2  IDENTICAL  (verdict INCONCLUSIVE / tol-only NO RESOLVED GROWING MODE; inc_strict 1, inc_tol 0)"
+D,11,"R1 binding-verdict reproduction (6 fields per cell, string equality)",omega=0.900 l=0,IDENTICAL,"omega=0.900 l=0  IDENTICAL  (verdict INCONCLUSIVE / tol-only NO RESOLVED GROWING MODE; inc_strict 1, inc_tol 0)"
+D,12,"R1 binding-verdict reproduction (6 fields per cell, string equality)",omega=0.900 l=1,IDENTICAL,"omega=0.900 l=1  IDENTICAL  (verdict INCONCLUSIVE / tol-only NO RESOLVED GROWING MODE; inc_strict 1, inc_tol 0)"
+D,13,"R1 binding-verdict reproduction (6 fields per cell, string equality)",omega=0.900 l=2,IDENTICAL,"omega=0.900 l=2  IDENTICAL  (verdict INCONCLUSIVE / tol-only NO RESOLVED GROWING MODE; inc_strict 1, inc_tol 0)"
+D,14,"R1 binding-verdict reproduction (6 fields per cell, string equality)",,,
+D,15,R2 physics-level reproduction,,,== R2 physics-level reproduction ==
+D,16,R2 physics-level reproduction,R2 result,PHYSICS-REPRODUCED,R2 result: PHYSICS-REPRODUCED
+D,17,R2 physics-level reproduction,,,
+D,18,R3 descriptive (no pass/fail),,,== R3 descriptive (no pass/fail) ==
+D,19,R3 descriptive (no pass/fail),max_re string-identical,"summary 38/48, supplementary 11/12","max_re string-identical: summary 38/48, supplementary 11/12"
+D,20,R3 descriptive (no pass/fail),spurious_floor string-identical,"summary 38/48, supplementary 11/12","spurious_floor string-identical: summary 38/48, supplementary 11/12"
+D,21,R3 descriptive (no pass/fail),l,0 zero1_abs string-identical: 12/16,l=0 zero1_abs string-identical: 12/16
+D,22,R3 descriptive (no pass/fail),top_eigenvalues rows identical,380/480,top_eigenvalues rows identical: 380/480
+D,23,R3 descriptive (no pass/fail),background.csv rows identical,21/22,background.csv rows identical: 21/22
+D,24,R3 descriptive (no pass/fail),file background.csv byte-identical,False,file background.csv byte-identical: False
+D,25,R3 descriptive (no pass/fail),file spectrum_summary.csv byte-identical,False,file spectrum_summary.csv byte-identical: False
+D,26,R3 descriptive (no pass/fail),file spectrum_supplementary_h005.csv byte-identical,False,file spectrum_supplementary_h005.csv byte-identical: False
+D,27,R3 descriptive (no pass/fail),file top_eigenvalues.csv byte-identical,False,file top_eigenvalues.csv byte-identical: False
+D,28,R3 descriptive (no pass/fail),file verdicts.csv byte-identical,False,file verdicts.csv byte-identical: False
+D,29,R3 descriptive (no pass/fail),,,
+D,30,Structural prediction scoring (PREREG.md section 4),,,== Structural prediction scoring (PREREG.md section 4) ==
+D,31,Structural prediction scoring (PREREG.md section 4),omega=0.300 l=0,H0a CONFIRMED,"omega=0.300 l=0 H0a CONFIRMED  class pattern (F=floor,S=split; settings (0.2,40)(0.1,40)(0.2,60)(0.1,60)) run=FFFS archive=FFFS ; H0b: class pattern identical (fragility not observed in this rerun) ; inc_strict run=1 archive=1"
+D,32,Structural prediction scoring (PREREG.md section 4),omega=0.300 l=1,H12 CONFIRMED,omega=0.300 l=1 H12 CONFIRMED  max_re=[1.282e-14 1.283e-13 1.189e-14 4.353e-14] ratios h0.1/h0.2: R40 10.01 R60 3.66
+D,33,Structural prediction scoring (PREREG.md section 4),omega=0.300 l=2,H12 CONFIRMED,omega=0.300 l=2 H12 CONFIRMED  max_re=[9.390e-15 3.653e-14 9.272e-15 9.099e-14] ratios h0.1/h0.2: R40 3.89 R60 9.81
+D,34,Structural prediction scoring (PREREG.md section 4),omega=0.474 l=0,H0a CONFIRMED,"omega=0.474 l=0 H0a CONFIRMED  class pattern (F=floor,S=split; settings (0.2,40)(0.1,40)(0.2,60)(0.1,60)) run=FFFF archive=FFFF ; H0b: class pattern identical (fragility not observed in this rerun) ; inc_strict run=1 archive=1"
+D,35,Structural prediction scoring (PREREG.md section 4),omega=0.474 l=1,H12 CONFIRMED,omega=0.474 l=1 H12 CONFIRMED  max_re=[1.013e-14 4.367e-14 1.377e-14 4.910e-14] ratios h0.1/h0.2: R40 4.31 R60 3.57
+D,36,Structural prediction scoring (PREREG.md section 4),omega=0.474 l=2,H12 CONFIRMED,omega=0.474 l=2 H12 CONFIRMED  max_re=[1.199e-14 5.742e-14 1.194e-14 1.014e-13] ratios h0.1/h0.2: R40 4.79 R60 8.49
+D,37,Structural prediction scoring (PREREG.md section 4),omega=0.700 l=0,H0a CONFIRMED,"omega=0.700 l=0 H0a CONFIRMED  class pattern (F=floor,S=split; settings (0.2,40)(0.1,40)(0.2,60)(0.1,60)) run=SSSS archive=SSSS ; H0b: class pattern identical (fragility not observed in this rerun) ; inc_strict run=1 archive=1"
+D,38,Structural prediction scoring (PREREG.md section 4),omega=0.700 l=1,H12 CONTRADICTED,omega=0.700 l=1 H12 CONTRADICTED  max_re=[4.322e-14 3.789e-14 1.248e-14 5.106e-14] ratios h0.1/h0.2: R40 0.88 R60 4.09
+D,39,Structural prediction scoring (PREREG.md section 4),omega=0.700 l=2,H12 CONFIRMED,omega=0.700 l=2 H12 CONFIRMED  max_re=[1.393e-14 3.415e-14 1.068e-14 6.205e-14] ratios h0.1/h0.2: R40 2.45 R60 5.81
+D,40,Structural prediction scoring (PREREG.md section 4),omega=0.900 l=0,H0a CONFIRMED,"omega=0.900 l=0 H0a CONFIRMED  class pattern (F=floor,S=split; settings (0.2,40)(0.1,40)(0.2,60)(0.1,60)) run=SFFF archive=SFFF ; H0b: class pattern identical (fragility not observed in this rerun) ; inc_strict run=1 archive=1"
+D,41,Structural prediction scoring (PREREG.md section 4),omega=0.900 l=1,H12 CONFIRMED,omega=0.900 l=1 H12 CONFIRMED  max_re=[1.337e-14 3.721e-14 2.453e-14 1.221e-13] ratios h0.1/h0.2: R40 2.78 R60 4.98
+D,42,Structural prediction scoring (PREREG.md section 4),omega=0.900 l=2,H12 CONFIRMED,omega=0.900 l=2 H12 CONFIRMED  max_re=[1.442e-14 6.909e-14 1.407e-14 4.053e-14] ratios h0.1/h0.2: R40 4.79 R60 2.88
+D,43,Structural prediction scoring (PREREG.md section 4),,,
+D,44,Structural prediction scoring (PREREG.md section 4),CATEGORY_BINDING,BINDING-VERDICTS-REPRODUCED,CATEGORY_BINDING=BINDING-VERDICTS-REPRODUCED
+D,45,Structural prediction scoring (PREREG.md section 4),CATEGORY_PHYSICS,PHYSICS-REPRODUCED,CATEGORY_PHYSICS=PHYSICS-REPRODUCED
+D,46,Structural prediction scoring (PREREG.md section 4),GROWING_THRESHOLD,NOT CROSSED,GROWING_THRESHOLD=NOT CROSSED
+D,47,Structural prediction scoring (PREREG.md section 4),B4S14_MOVEMENT,NOT OBSERVED,B4S14_MOVEMENT=NOT OBSERVED

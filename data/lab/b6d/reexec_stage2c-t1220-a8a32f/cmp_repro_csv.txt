@@ -1,0 +1,10 @@
+compare repro.csv: committed data/lab/b6d/stage2c/repro.csv vs regenerated /Users/flackjap/gut-lab/ws/t1220-dcffc0/author-r1-7e2e90/data/lab/scratch/reexec2c_t1220_r2/cand/repro.csv
+sha256 committed 295f6f00df598248720ceb6e6e204ddfbf3c235cd9db4d8ca7119970e3b7c096 regenerated 1c040b92aabecf4194f909f4343dffcd83e1618f623818606c8917c2fbfc2cd8
+classification rule: task-file exclusion list (governing, Amendment A1); sealed PREREG.md P4 result reported at the end
+binding differences: 0
+information-only differences: 0
+excluded differences: 1
+  E row 49 (SUMMARY) col differing_fields: committed 'wall 274.1s' regenerated 'wall 72.8s'
+operational: none
+RESULT: REPRODUCED-WITHIN-TOLERANCE
+RESULT under sealed PREREG.md P4: REPRODUCED-WITHIN-TOLERANCE

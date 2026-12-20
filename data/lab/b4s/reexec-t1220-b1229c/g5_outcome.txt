@@ -1,0 +1,13 @@
+# G5 outcome, read from the committed comparison files only (post hoc label mapping; PREREG.md section 3 unchanged)
+run_B (pinned VECLIB_MAXIMUM_THREADS=1 OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1, 4 omega jobs concurrent): R1 IDENTICAL 12/12; BINDING-VERDICTS-REPRODUCED; PHYSICS-REPRODUCED; GROWING_THRESHOLD=NOT CROSSED; B4S14_MOVEMENT=NOT OBSERVED
+run_B items: (a) binding six fields x 12 cells REPRODUCED; (b) physics R2a-R2d REPRODUCED; (c) threshold REPRODUCED
+run_B R3 descriptive (outside the label): max_re string-identical: summary 36/48, supplementary 11/12
+run_B R3 descriptive (outside the label): l=0 zero1_abs string-identical: 12/16
+run_B R3 descriptive (outside the label): top_eigenvalues rows identical: 360/480
+run_A (LAPACK threads unpinned, 4 omega jobs concurrent): R1 IDENTICAL 12/12; BINDING-VERDICTS-REPRODUCED; PHYSICS-REPRODUCED; GROWING_THRESHOLD=NOT CROSSED; B4S14_MOVEMENT=NOT OBSERVED
+run_A items: (a) binding six fields x 12 cells REPRODUCED; (b) physics R2a-R2d REPRODUCED; (c) threshold REPRODUCED
+run_A R3 descriptive (outside the label): max_re string-identical: summary 41/48, supplementary 12/12
+run_A R3 descriptive (outside the label): l=0 zero1_abs string-identical: 12/16
+run_A R3 descriptive (outside the label): top_eigenvalues rows identical: 410/480
+SCOPE=archived r0 (data/lab/b4s/) vs run_B (pinned) and run_A (unpinned); one rerun per context; this host and toolchain (toolchain.txt); omega in {0.30, 0.474, 0.70, 0.90}; rules PREREG.md section 3 R1, R2; no bit-reproducibility claimed
+G5_OUTCOME=G5-CLOSED-VERDICT-FIELDS

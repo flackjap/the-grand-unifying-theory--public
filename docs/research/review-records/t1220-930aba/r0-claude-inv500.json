@@ -1,0 +1,167 @@
+{
+  "schema": "gutlab-review-record/1",
+  "task_id": "t1220-930aba",
+  "task_title": "G6 reproduction gap: pre-registered re-execution of the B1 TEST 2 controls and of the B6c ladders behind B6C-12, plus an inventory of draft-cited families never re-run (finishing; size-bounded; no new",
+  "track": "B",
+  "task_author_provider": "claude",
+  "reviewer_provider": "claude",
+  "reviewer_model": "claude-opus-5-5",
+  "reviewer_session": "38d1b725-2761-4488-b54f-ab33896991cf",
+  "invocation_id": 500,
+  "reviewed_at": "2026-12-20T13:07:07+01:00",
+  "independence": "same-provider",
+  "revision": 0,
+  "reviewed_patch_sha256": "4d3cf2a9b29a2522685cbe30ed56d82e1d8902486557ce205b0108bf7cb31d8c",
+  "integrated_revision": false,
+  "commit_sha": null,
+  "pr": null,
+  "verdict": "revise",
+  "review": {
+    "verdict": "revise",
+    "summary": "The re-execution core holds up. I re-ran every item in my own scratch copy and got the same verdicts. B1 is REPRODUCED-WITHIN-TOLERANCE: all three CSVs are byte-identical to the committed files once CRLF is converted to LF. G_h32, G_r80, G_ref and G_h16 are each REPRODUCED-WITHIN-TOLERANCE, and my own field-level diff shows only the wall_s column differs. FT is REPRODUCED-BYTE-IDENTICAL. The PREREG hash, the SHA256SUMS, the 54-file manifest, the inventory outputs, and the `make verify` and `make replay-check` summary lines all matched. The PREREG hash was taken 28 s before the first run, and its verdict rules are sound. compare.py passed 9 extra controls I designed (one of the original runs was a no-op on my side and was redone). The patch stays inside scope_paths, has 23 files and about 108 KB, and contains no binaries or frozen files. I found one major problem, in the inventory deliverable. P7 limits record sources to §10.2 plus this task. As a result, families that already have committed re-execution records in this workspace are labelled NOT-RE-RUN, and one of those records has a governing NOT-REPRODUCED verdict. That record is the B6d stage-2c re-execution, t1220-a8a32f. The headline '0 NOT-REPRODUCED families' and the scoped G6 statement, which is meant to be ready for later mapping, would therefore carry a false 'no re-execution' claim, including a hidden NOT-REPRODUCED, into the technical report. This can be fixed without touching any item verdict.",
+    "findings": [
+      {
+        "id": "F1",
+        "severity": "major",
+        "target": "sim/lab/repro_g6_t1220-930aba/inventory.py; data/lab/repro_g6_t1220-930aba/inventory.csv; REPORT.md §5 and §7 (scoped G6 statement); AUTHOR_RESULT summary",
+        "finding": "The inventory labels families NOT-RE-RUN even though committed re-execution records for them exist in the workspace. One of those records is a governing NOT-REPRODUCED. P7 counts only §10.2 and this task as record sources. The author's open question names only data/lab/d2_s*_xverify_* as uninspected. The re-execution directories that sit next to the family source reports were missed. So '0 NOT-REPRODUCED families' and '18 NOT-RE-RUN ... stay reproduction gaps' are wrong as statements about the repository. Read literally, the task asks for each family's 're-execution record (task id and verdict file) or none'. The task rationale itself refers to 'the G1/G2 and stage-2d re-execution tasks'.",
+        "evidence": "research/track-b/B6d-two-body-solver-control/reexec-stage2c-t1220-a8a32f/REPORT.md §1 reads 'Governing verdict: NOT-REPRODUCED'. The binding field is pilot.csv decision, committed PARTIAL-GO versus regenerated GO. The inventory labels the REPORT_STAGE2C family (B6D-21…28) NOT-RE-RUN. reexec-step3ab-t1219-d21a87/REPORT.md gives step 3a and step 3b REPRODUCED-WITHIN-TOLERANCE, closing the execution part of G1/G2. The inventory labels REPORT_STEP3 and REPORT_STEP3B NOT-RE-RUN. reexec-stage2d-t1219-df340f/REPORT.md gives REPRODUCED-WITHIN-TOLERANCE and names B6D-30 and B6D-31. The inventory labels REPORT_STAGE2D NOT-RE-RUN. xp-verify-step3c (B4K-30) and xp-verify-step5 (B4K-39…44) also exist. Matching receipts are under data/lab/b4k/reexec_step3ab-t1219-d21a87, data/lab/b6d/reexec_stage2c-t1220-a8a32f and data/lab/b6d/reexec_stage2d-t1219-df340f. My re-run of inventory.py reproduced inventory.csv byte-for-byte, so this is a scope error in the rule, not a coding error.",
+        "confidence": "high",
+        "requested_action": "Keep the P7 output as pre-registered. Add an information-only listing, or a dated amendment, of every in-repo re-execution or cross-verification record found under research/track-*/**/reexec*, xp-verify* and xverify*, and data/lab/*xverify*. Give each its task id, verdict file, governing verdict and the register IDs or families it bears on. In REPORT §5 and §7 and in the summary, define NOT-RE-RUN as 'no record in §10.2 or this task' everywhere it appears. State explicitly that a prior NOT-REPRODUCED record (t1220-a8a32f, stage 2c) exists for a draft-cited family. Do not present '0 NOT-REPRODUCED' as a repository-wide fact."
+      },
+      {
+        "id": "F2",
+        "severity": "minor",
+        "target": "inventory.csv columns generating_command and records",
+        "finding": "The success criterion asks for each family's generating command and the task id plus verdict file of each record. The inventory gives 'as named in <report>' as the command and 'data/lab/d2_repro/ or row-cited verdicts' as the verdict file. Yet each §10.2 row already names its exact cmp_R*.txt file and command. The author discloses this as an open question.",
+        "evidence": "inventory.py section_102_records() hard-codes the record path string. The §10.2 rows contain `data/lab/d2_repro/cmp_R1.txt` … `cmp_R6.txt` and the commands.",
+        "confidence": "high",
+        "requested_action": "Extract the exact verdict file and command from the §10.2 row cells, or else state in the report that this success criterion is only partly met."
+      },
+      {
+        "id": "F3",
+        "severity": "minor",
+        "target": "REPORT.md §2 ('No amendment was made') versus §4 and notes_for_reviewer",
+        "finding": "Two additions were made after the freeze: control C4b, and inventory_entries.csv with the n_numerical column. Neither changes a verdict rule, and both are disclosed elsewhere. However, PREREG says post-freeze changes go in a dated, separately hashed amendment section, and REPORT §2 says flatly that no amendment was made.",
+        "evidence": "PREREG.md preamble requires amendments in a dated, separately hashed section. REPORT §4 says 'C4b was added after C4 was found to have altered an exponent digit'.",
+        "confidence": "high",
+        "requested_action": "Reword §2, for example: 'no rule amendment; two post-freeze additions (C4b, information-only inventory columns), neither able to move a verdict towards reproduced'."
+      },
+      {
+        "id": "F4",
+        "severity": "suggestion",
+        "target": "REPORT.md §1 (B1 CRLF explanation)",
+        "finding": "Python's csv module writes CRLF under both Python 3.9.6 (the original run) and 3.14.8, yet the committed files are LF. So the committed B1 CSVs were line-ending normalized after they were generated, by git or by the snapshot process. The report explains why the regenerated files are CRLF but not why the committed ones are LF.",
+        "evidence": "sim/lab/b1/run.py:55-57 uses csv.writer with the default lineterminator. The committed files contain 0 CR. The B1 report gives Python 3.9.6.",
+        "confidence": "medium",
+        "requested_action": "Add one sentence saying the committed LF endings most likely come from post-generation normalization, and that the cause is not established."
+      },
+      {
+        "id": "F5",
+        "severity": "suggestion",
+        "target": "compare.py FT item",
+        "finding": "The B6C-12 register Source cites configs.csv columns grid, Lrho and Lz. Those columns are not in the binding set. They were checked only by an uncommitted one-off command. I confirmed independently that only wall_s differs: 76 rows, 134 lines each.",
+        "evidence": "My column diff of the regenerated configs.csv against data/lab/b6c/configs.csv found {'wall_s': 76} only.",
+        "confidence": "high",
+        "requested_action": "Optionally commit the configs.csv column check as an information-only line in cmp_FT.txt."
+      }
+    ],
+    "reproduced": [
+      {
+        "cmd": "shasum -a 256 research/track-b/repro-g6-t1220-930aba/PREREG.md; (cd data/lab/repro_g6_t1220-930aba && shasum -a 256 -c SHA256SUMS.txt)",
+        "matched": true,
+        "notes": "PREREG hash 456ce765…371b matches. All 21 SHA256SUMS entries report OK."
+      },
+      {
+        "cmd": "sh sim/lab/repro_g6_t1220-930aba/manifest.sh > $LAB_SCRATCH/rev_manifest.txt; cmp against manifest_before.txt",
+        "matched": true,
+        "notes": "54 files. Identical in the reviewer workspace too."
+      },
+      {
+        "cmd": "In a scratch copy ($LAB_SCRATCH/rev/root, LAB_SCRATCH=$LAB_SCRATCH/rev/scr, runs.json removed): run.py b1; run.py build; run.py grid G_h32|G_r80|G_ref|G_h16; run.py ft; compare.py",
+        "matched": true,
+        "notes": "All exits were 0. Walls: B1 2.30 s, G_h32 25.77 s, G_r80 26.68 s, G_ref 41.76 s, G_h16 101.33 s. These are close to the author's times. The verdicts are the same as the author's: B1 and the four grids WITHIN-TOLERANCE, FT BYTE-IDENTICAL."
+      },
+      {
+        "cmd": "python3 -I $LAB_SCRATCH/rev/mycmp.py <committed raw> <regenerated raw> (reviewer-written, independent of compare.py)",
+        "matched": true,
+        "notes": "Each grid has the same line count (44/44/44/25), the same line types (S1, GRID, HEADER, ROW, DONE), and differences only in the wall_s column (39/39/39/20 rows)."
+      },
+      {
+        "cmd": "tr -d '\\r' < regenerated B1 csv | cmp - committed; cmp regenerated force_table/verdict/convergence_h.csv committed",
+        "matched": true,
+        "notes": "The three B1 CSVs are identical after LF normalization. force_table, verdict and convergence_h are byte-identical."
+      },
+      {
+        "cmd": "python3 -I $LAB_SCRATCH/rev/myctl.py (reviewer discriminating controls on compare.py)",
+        "matched": true,
+        "notes": "Unaltered → WITHIN-TOLERANCE. Dropped ROW, swapped ROWs, S1 digit, renamed HEADER, solver_conv 0→1, B1 timeseries digit and B6C-12 force_table digit → NOT-REPRODUCED. CRLF-only → WITHIN-TOLERANCE. The first solver_conv attempt reported FAIL, but my edit was a no-op because the value was already 0. Redone with a real change, it passed."
+      },
+      {
+        "cmd": "python3 -I $LAB_SCRATCH/rev/cfgcmp.py data/lab/b6c/configs.csv <regenerated configs.csv>",
+        "matched": true,
+        "notes": "134 rows. Only wall_s differs."
+      },
+      {
+        "cmd": "python3 -I sim/lab/repro_g6_t1220-930aba/inventory.py (in scratch copy); python3 -I citecheck.py",
+        "matched": true,
+        "notes": "297 entries, 269 draft-cited, 25 families (7/0/18), 32 with records. Both inventory CSVs are byte-identical. The full bracket parse finds no ID that the simple reg: regex misses (327 IDs both ways)."
+      },
+      {
+        "cmd": "make verify; make replay-check (rsync copy in $LAB_SCRATCH/rev/checks)",
+        "matched": true,
+        "notes": "verify: SUMMARY: 30 passed, 0 failed. replay-check: REPLAY REGRESSION CHECKS: 82 passed, 0 failed; BOUNDARY SELF-TEST SUMMARY: 11/11 discriminating controls passed; --self-test-fail exited with status 1 as required. Both exited 0."
+      }
+    ],
+    "claim_dispositions": [
+      {
+        "statement": "B1 TEST 2 controls regenerate summary/timeseries/comparison.csv with every field string-identical (CRLF vs LF only): REPRODUCED-WITHIN-TOLERANCE for B1-02…B1-10, B1-19.",
+        "disposition": "supported",
+        "notes": "Reproduced independently. B1-02 and B1-03 also depend on the archived original.txt, which §10.2 R3 already covers."
+      },
+      {
+        "statement": "C2b regenerates raw/<ID>.txt for G_h32, G_r80, G_ref, G_h16 with all non-wall_s fields identical: REPRODUCED-WITHIN-TOLERANCE.",
+        "disposition": "supported",
+        "notes": "Reproduced with compare.py and checked again with my own differ. The commands match B6c REPORT C2b and amendment A3."
+      },
+      {
+        "statement": "analyze.py on the regenerated raw files reproduces the B6C-12 rows of force_table.csv (16) and verdict.csv (36) byte-identically; configs.csv differs only in wall_s.",
+        "disposition": "supported",
+        "notes": "Reproduced. I confirmed the configs.csv claim independently."
+      },
+      {
+        "statement": "Comparison script discriminates (7 controls pass).",
+        "disposition": "supported",
+        "notes": "controls.log reproduced in substance. My 9 additional controls also behave correctly."
+      },
+      {
+        "statement": "Before/after manifests of the 54 B1/B6c files are identical; no committed file modified.",
+        "disposition": "supported",
+        "notes": "I re-hashed the reviewer workspace and it matches manifest_before.txt."
+      },
+      {
+        "statement": "Inventory: 269 draft-cited entries, 25 families, 7 REPRODUCED / 0 NOT-REPRODUCED / 18 NOT-RE-RUN; 94 numerical/CC entries without a record.",
+        "disposition": "supported_with_caveats",
+        "notes": "The script output is mechanically correct under P7, and I reproduced it byte-for-byte. But labelling families NOT-RE-RUN and reporting '0 NOT-REPRODUCED' is misleading: committed re-execution records exist for the B4K step 3a/3b, B6D stage-2c and stage-2d families, and the stage-2c record is a governing NOT-REPRODUCED (F1)."
+      },
+      {
+        "statement": "B6c sweeps ran 8.1–8.9× faster than archived wall times; cause not established.",
+        "disposition": "supported",
+        "notes": "My walls match the author's to within 1%. The B6c report confirms the archived runs were under a load average of about 6.7–7.8."
+      },
+      {
+        "statement": "Verdicts are reproducibility-only and say nothing about solver accuracy, limits, the B6c construction or the foundational hypothesis (N3).",
+        "disposition": "supported",
+        "notes": "The scope sentence is adequate and does not overreach."
+      },
+      {
+        "statement": "make verify and make replay-check pass.",
+        "disposition": "supported",
+        "notes": "I re-ran both in a scratch copy and got identical summary lines."
+      }
+    ],
+    "independence_note": "I wrote none of the work under review. In my own scratch copy ($LAB_SCRATCH/rev) I independently re-ran: the full pipeline (B1 run.py + compare.py, the B6c build, all four C2b sweeps, analyze.py, compare.py); a comparison script of my own that does not use compare.py (field-level diff of the raw files, LF-normalized cmp for B1, cmp for the FT outputs, a column diff of configs.csv); 9 discriminating controls of my own on compare.py; inventory.py, plus a check of my own that its cite regex misses no IDs; the manifest and SHA256SUMS checks; and make verify and make replay-check. I checked the commands against B6c REPORT C2b, PLAN A3 and the B1 REPORT, and the toolchain claims against both reports. Finding F1 came from my own inspection of the re-execution directories already in the snapshot. No references were cited, so none needed checking. All my writes stayed in data/lab/scratch."
+  },
+  "note": "Recorded verbatim by the lab runner from its local invocation log, under owner decision OD-003 (option A). This record is provenance only. It does not change the status of any claim; claims-register updates require a reviewed lab PR.",
+  "revision_note": "This review is of an earlier revision whose patch is not the integrated one; the integrated revision has its own record."
+}

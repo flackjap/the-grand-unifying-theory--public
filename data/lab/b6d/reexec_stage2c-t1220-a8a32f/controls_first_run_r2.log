@@ -1,0 +1,25 @@
+K0 | no manipulation | all expected REPRODUCED-BYTE-IDENTICAL | got all items ['REPRODUCED-BYTE-IDENTICAL'] | overall REPRODUCED-BYTE-IDENTICAL | OK
+K1 | one X3 digit in ladder.csv | ladder.csv expected NOT-REPRODUCED | got NOT-REPRODUCED | overall NOT-REPRODUCED | OK
+K2 | one tolerance.csv row dropped | tolerance.csv expected NOT-REPRODUCED | got NOT-REPRODUCED | overall NOT-REPRODUCED | OK
+K3 | VERDICT X3 limit line altered | summary.txt expected NOT-REPRODUCED | got NOT-REPRODUCED | overall NOT-REPRODUCED | OK
+K4 | wall_s and start_utc of one timing row (must not flag) | timing.csv expected REPRODUCED-WITHIN-TOLERANCE | got NOT-REPRODUCED | overall NOT-REPRODUCED | WRONG
+K5 | pilot t_p_s altered (must not flag) | pilot.csv expected REPRODUCED-WITHIN-TOLERANCE | got REPRODUCED-WITHIN-TOLERANCE | overall REPRODUCED-WITHIN-TOLERANCE | OK
+K6 | two job rows of one phase swapped | timing.csv expected REPRODUCED-WITHIN-TOLERANCE | got NOT-REPRODUCED | overall NOT-REPRODUCED | WRONG
+K7 | exit of one non-rerun job row altered | timing.csv expected NOT-REPRODUCED | got NOT-REPRODUCED | overall NOT-REPRODUCED | OK
+K8 | one E_tot digit in ck_rows.csv | ck_rows.csv expected NOT-REPRODUCED | got NOT-REPRODUCED | overall NOT-REPRODUCED | OK
+K9 | ck_rows wall_s altered | ck_rows.csv expected REPRODUCED-WITHIN-TOLERANCE | got REPRODUCED-WITHIN-TOLERANCE | overall REPRODUCED-WITHIN-TOLERANCE | OK
+K10 | chain VERDICT BC comparison line altered | C expected NOT-REPRODUCED | got NOT-REPRODUCED | overall NOT-REPRODUCED | OK
+K11 | Mode line removed, Compute used altered | summary.txt expected REPRODUCED-WITHIN-TOLERANCE | got REPRODUCED-WITHIN-TOLERANCE | overall REPRODUCED-WITHIN-TOLERANCE | OK
+K12 | runs.json: ladder S125_H20 exit 1, files unmodified | ladder.csv expected INCOMPLETE | got INCOMPLETE | overall INCOMPLETE | OK
+-- Amendment A1 controls (K13-K16) --
+K13 | pilot.csv decision header renamed | pilot.csv expected governing NOT-REPRODUCED / sealed-P4 NOT-REPRODUCED | got NOT-REPRODUCED / NOT-REPRODUCED | overall NOT-REPRODUCED | OK
+K14 | ck_rows.csv wall_s header renamed | ck_rows.csv expected governing NOT-REPRODUCED / sealed-P4 NOT-REPRODUCED | got NOT-REPRODUCED / NOT-REPRODUCED | overall NOT-REPRODUCED | OK
+K15 | pilot.csv decision cell altered | pilot.csv expected governing NOT-REPRODUCED / sealed-P4 REPRODUCED-WITHIN-TOLERANCE | got NOT-REPRODUCED / REPRODUCED-WITHIN-TOLERANCE | overall NOT-REPRODUCED | OK
+K16 | pilot.csv used_s altered (must not flag under either rule) | pilot.csv expected governing REPRODUCED-WITHIN-TOLERANCE / sealed-P4 REPRODUCED-WITHIN-TOLERANCE | got REPRODUCED-WITHIN-TOLERANCE / REPRODUCED-WITHIN-TOLERANCE | overall REPRODUCED-WITHIN-TOLERANCE | OK
+-- Amendment A2 controls (K17-K20) --
+K17 | regenerated rerun_fake row, exit 1 (F2) | timing.csv expected governing NOT-REPRODUCED / sealed-P4 NOT-REPRODUCED | got NOT-REPRODUCED / NOT-REPRODUCED | overall NOT-REPRODUCED | OK
+K18 | regenerated rerun_fake row, exit 0 (F2) | timing.csv expected governing NOT-REPRODUCED / sealed-P4 NOT-REPRODUCED | got NOT-REPRODUCED / NOT-REPRODUCED | overall NOT-REPRODUCED | OK
+K19 | committed rerun_* rows absent from candidate (reference-side exemption kept) | timing.csv expected governing REPRODUCED-WITHIN-TOLERANCE / sealed-P4 REPRODUCED-WITHIN-TOLERANCE | got REPRODUCED-WITHIN-TOLERANCE / REPRODUCED-WITHIN-TOLERANCE | overall REPRODUCED-WITHIN-TOLERANCE | OK
+K20 | K6 swap; verdict part (F3) | timing.csv expected governing REPRODUCED-WITHIN-TOLERANCE / sealed-P4 REPRODUCED-WITHIN-TOLERANCE | got NOT-REPRODUCED / NOT-REPRODUCED | overall NOT-REPRODUCED | WRONG
+K20-listing | swapped positions 1,2 listed with both job ids (F3) | expected 2 entries naming G_ref__single0_0__two__tol1e-11, G_ref__two_25__two__tol1e-11 | got 2 entries | OK
+CONTROLS: NOT AS PRE-REGISTERED

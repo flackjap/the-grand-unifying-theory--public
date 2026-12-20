@@ -1,0 +1,2 @@
+269fbee11dbc2a8c6c990a25d0f2f19749981a7384907e7ff1b4791f9a751e7b  PREREG.md
+sealed_at: 2026-12-20T08:08:18+0100 (before any spectrum computation of this re-execution)

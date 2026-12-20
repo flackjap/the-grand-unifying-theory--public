@@ -1,0 +1,13 @@
+compare C: committed data/lab/b6d/stage2d/summary.txt vs regenerated /Users/flackjap/gut-lab/ws/t1220-dcffc0/author-r1-7e2e90/data/lab/scratch/reexec2c_t1220_r2/cand/chain_stage2d_summary.txt
+sha256 committed 91a3dad918ed45a7928ba9fa012eebd3c369b2156a8235ad59394bbd40cafdee regenerated 91a3dad918ed45a7928ba9fa012eebd3c369b2156a8235ad59394bbd40cafdee
+binding line 'X3 limit tc:': committed ['X3 limit tc: x_inf = 1.0191936851, x_inf-1 = +1.9194 pp, U = 0.0303 pp (max u_h 0.0220, u_L 0.0082, u_alg 1.70e-06) p: s=1:2.6171 s=1.25:2.2697 s=1.5:2.1424 q: 1.9492 -> UNDECIDED'] regenerated ['X3 limit tc: x_inf = 1.0191936851, x_inf-1 = +1.9194 pp, U = 0.0303 pp (max u_h 0.0220, u_L 0.0082, u_alg 1.70e-06) p: s=1:2.6171 s=1.25:2.2697 s=1.5:2.1424 q: 1.9492 -> UNDECIDED'] -> IDENTICAL
+binding line 'X3 limit or:': committed ['X3 limit or: x_inf = 1.0192336007, x_inf-1 = +1.9234 pp, U = 0.0951 pp (max u_h 0.0222, u_L 0.0729, u_alg 1.70e-06) p: s=1:2.5448 s=1.25:2.2558 s=1.5:2.1377 q: 3.9924 -> UNDECIDED'] regenerated ['X3 limit or: x_inf = 1.0192336007, x_inf-1 = +1.9234 pp, U = 0.0951 pp (max u_h 0.0222, u_L 0.0729, u_alg 1.70e-06) p: s=1:2.5448 s=1.25:2.2558 s=1.5:2.1377 q: 3.9924 -> UNDECIDED'] -> IDENTICAL
+binding line 'VERDICT X3 limit:': committed ['VERDICT X3 limit: UNDECIDED'] regenerated ['VERDICT X3 limit: UNDECIDED'] -> IDENTICAL
+binding line 'VERDICT BC comparison:': committed ['VERDICT BC comparison: BC-CONSISTENT-LIMIT (|d|/(U_tc+U_or) = 0.032)'] regenerated ['VERDICT BC comparison: BC-CONSISTENT-LIMIT (|d|/(U_tc+U_or) = 0.032)'] -> IDENTICAL
+classification rule: task-file exclusion list (governing, Amendment A1); sealed PREREG.md P4 result reported at the end
+binding differences: 0
+information-only differences: 0
+excluded differences: 0
+operational: none
+RESULT: REPRODUCED-BYTE-IDENTICAL
+RESULT under sealed PREREG.md P4: REPRODUCED-BYTE-IDENTICAL

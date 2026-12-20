@@ -1,0 +1,225 @@
+{
+ "task": "t1220-b1229c",
+ "date": "2026-12-20",
+ "host": "Darwin 25.6.0 arm64, Apple M2, 8 logical CPUs (see toolchain.txt)",
+ "prereg_sha256": "269fbee11dbc2a8c6c990a25d0f2f19749981a7384907e7ff1b4791f9a751e7b",
+ "prereg_sealed": "2026-12-20T08:08:18+0100",
+ "build": "g++ -O2 -std=c++17 sim/lab/b4s/b4s_spectral.cpp -o $LAB_SCRATCH/b4s_build/b4s_spectral -framework Accelerate (exit 0)",
+ "pilot": [
+  {
+   "command": "$BIN spec 0.30 0 0.1 60 0",
+   "exit_code": 0,
+   "real_s": 16.31
+  },
+  {
+   "command": "$BIN spec 0.30 0 0.05 40 0",
+   "exit_code": 0,
+   "real_s": 33.8
+  },
+  {
+   "command": "$BIN c4 mfls 0.474 0 0.2 40 2000 0.01 1",
+   "exit_code": 0,
+   "real_s": 1.52
+  }
+ ],
+ "contexts": {
+  "A": "VECLIB_MAXIMUM_THREADS, OMP_NUM_THREADS, OPENBLAS_NUM_THREADS unset; 4 omega jobs concurrent per chunk (5 jobs in chunk bg)",
+  "B": "VECLIB_MAXIMUM_THREADS=1 OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1; 4 omega jobs concurrent per chunk (5 in bg)"
+ },
+ "chunks": [
+  {
+   "context": "A",
+   "chunk": "bg",
+   "start": "08:09:51",
+   "wall_s": 15,
+   "failed_jobs": 0,
+   "env": "VECLIB_MAXIMUM_THREADS=unset",
+   "exit_code": 0,
+   "command": "sh sim/lab/b4s/reexec_t1220-b1229c/run_chunk.sh A bg"
+  },
+  {
+   "context": "A",
+   "chunk": "l0",
+   "start": "08:10:06",
+   "wall_s": 70,
+   "failed_jobs": 0,
+   "env": "VECLIB_MAXIMUM_THREADS=unset",
+   "exit_code": 0,
+   "command": "sh sim/lab/b4s/reexec_t1220-b1229c/run_chunk.sh A l0"
+  },
+  {
+   "context": "A",
+   "chunk": "l1",
+   "start": "08:11:16",
+   "wall_s": 74,
+   "failed_jobs": 0,
+   "env": "VECLIB_MAXIMUM_THREADS=unset",
+   "exit_code": 0,
+   "command": "sh sim/lab/b4s/reexec_t1220-b1229c/run_chunk.sh A l1"
+  },
+  {
+   "context": "A",
+   "chunk": "l2",
+   "start": "08:12:30",
+   "wall_s": 80,
+   "failed_jobs": 0,
+   "env": "VECLIB_MAXIMUM_THREADS=unset",
+   "exit_code": 0,
+   "command": "sh sim/lab/b4s/reexec_t1220-b1229c/run_chunk.sh A l2"
+  },
+  {
+   "context": "A",
+   "chunk": "s0",
+   "start": "08:13:53",
+   "wall_s": 136,
+   "failed_jobs": 0,
+   "env": "VECLIB_MAXIMUM_THREADS=unset",
+   "exit_code": 0,
+   "command": "sh sim/lab/b4s/reexec_t1220-b1229c/run_chunk.sh A s0"
+  },
+  {
+   "context": "A",
+   "chunk": "s1",
+   "start": "08:16:09",
+   "wall_s": 138,
+   "failed_jobs": 0,
+   "env": "VECLIB_MAXIMUM_THREADS=unset",
+   "exit_code": 0,
+   "command": "sh sim/lab/b4s/reexec_t1220-b1229c/run_chunk.sh A s1"
+  },
+  {
+   "context": "A",
+   "chunk": "s2",
+   "start": "08:18:27",
+   "wall_s": 139,
+   "failed_jobs": 0,
+   "env": "VECLIB_MAXIMUM_THREADS=unset",
+   "exit_code": 0,
+   "command": "sh sim/lab/b4s/reexec_t1220-b1229c/run_chunk.sh A s2"
+  },
+  {
+   "context": "B",
+   "chunk": "bg",
+   "start": "08:20:56",
+   "wall_s": 19,
+   "failed_jobs": 0,
+   "env": "VECLIB_MAXIMUM_THREADS=1",
+   "exit_code": 0,
+   "command": "sh sim/lab/b4s/reexec_t1220-b1229c/run_chunk.sh B bg"
+  },
+  {
+   "context": "B",
+   "chunk": "l0",
+   "start": "08:21:15",
+   "wall_s": 84,
+   "failed_jobs": 0,
+   "env": "VECLIB_MAXIMUM_THREADS=1",
+   "exit_code": 0,
+   "command": "sh sim/lab/b4s/reexec_t1220-b1229c/run_chunk.sh B l0"
+  },
+  {
+   "context": "B",
+   "chunk": "l1",
+   "start": "08:22:39",
+   "wall_s": 83,
+   "failed_jobs": 0,
+   "env": "VECLIB_MAXIMUM_THREADS=1",
+   "exit_code": 0,
+   "command": "sh sim/lab/b4s/reexec_t1220-b1229c/run_chunk.sh B l1"
+  },
+  {
+   "context": "B",
+   "chunk": "l2",
+   "start": "08:24:02",
+   "wall_s": 84,
+   "failed_jobs": 0,
+   "env": "VECLIB_MAXIMUM_THREADS=1",
+   "exit_code": 0,
+   "command": "sh sim/lab/b4s/reexec_t1220-b1229c/run_chunk.sh B l2"
+  },
+  {
+   "context": "B",
+   "chunk": "s0",
+   "start": "08:25:31",
+   "wall_s": 135,
+   "failed_jobs": 0,
+   "env": "VECLIB_MAXIMUM_THREADS=1",
+   "exit_code": 0,
+   "command": "sh sim/lab/b4s/reexec_t1220-b1229c/run_chunk.sh B s0"
+  },
+  {
+   "context": "B",
+   "chunk": "s1",
+   "start": "08:27:46",
+   "wall_s": 138,
+   "failed_jobs": 0,
+   "env": "VECLIB_MAXIMUM_THREADS=1",
+   "exit_code": 0,
+   "command": "sh sim/lab/b4s/reexec_t1220-b1229c/run_chunk.sh B s1"
+  },
+  {
+   "context": "B",
+   "chunk": "s2",
+   "start": "08:30:04",
+   "wall_s": 138,
+   "failed_jobs": 0,
+   "env": "VECLIB_MAXIMUM_THREADS=1",
+   "exit_code": 0,
+   "command": "sh sim/lab/b4s/reexec_t1220-b1229c/run_chunk.sh B s2"
+  }
+ ],
+ "run_wall_s": {
+  "A": 652,
+  "B": 681
+ },
+ "time_rule": "at end of A (08:20:52, elapsed ~15.4 min) 15.4+1.2*10.9=28.5 min <= 40 -> B run",
+ "assembly": [
+  {
+   "command": "sh sim/lab/b4s/reexec_t1220-b1229c/assemble.sh A",
+   "validate_exit": 0,
+   "analyzer_exit": 0,
+   "exit_code": 0
+  },
+  {
+   "command": "sh sim/lab/b4s/reexec_t1220-b1229c/assemble.sh B",
+   "validate_exit": 0,
+   "analyzer_exit": 0,
+   "exit_code": 0
+  }
+ ],
+ "comparison": [
+  {
+   "command": "python3 -I sim/lab/b4s/reexec_t1220-b1229c/compare.py data/lab/b4s/reexec-t1220-b1229c/run_A > cmp_A.txt",
+   "exit_code": 0
+  },
+  {
+   "command": "python3 -I sim/lab/b4s/reexec_t1220-b1229c/compare.py data/lab/b4s/reexec-t1220-b1229c/run_B > cmp_B.txt",
+   "exit_code": 0
+  },
+  {
+   "command": "sh sim/lab/b4s/reexec_t1220-b1229c/neg_controls.sh > controls.log",
+   "exit_code": 0
+  }
+ ],
+ "repository_checks": {
+  "make_verify": "exit 0; SUMMARY: 30 passed, 0 failed",
+  "make_replay_check": "exit 0; REPLAY REGRESSION CHECKS: 82 passed, 0 failed; BOUNDARY SELF-TEST SUMMARY: 11/11 discriminating controls passed; --self-test-fail exited 1 as required",
+  "make_stage0_verify": "exit 0; VERIFIED OK, both optimization levels"
+ },
+ "revision_1": {
+  "reason": "cross-provider review findings R1-R4 (codex); no spectrum recomputed, no rule or threshold changed, PREREG.md unchanged",
+  "prefactor_table": {
+   "command": "python3 -I sim/lab/b4s/reexec_t1220-b1229c/prefactor_ratios.py > data/lab/b4s/reexec-t1220-b1229c/prefactor_ratios.txt",
+   "exit_code": 0,
+   "status": "POST HOC, descriptive, not pre-registered"
+  },
+  "repository_checks_scratch_mirror": {
+   "mirror": "rsync -a --exclude data/lab/scratch --exclude .lab ./ $LAB_SCRATCH/mirror/ ; make run inside the mirror (build products stay in scratch)",
+   "make_verify": "exit 0; SUMMARY: 30 passed, 0 failed",
+   "make_stage0_verify": "exit 0; VERIFIED OK, both optimization levels (system python3 3.14.8)",
+   "make_replay_check": "exit 0; REPLAY REGRESSION CHECKS: 82 passed, 0 failed; BOUNDARY SELF-TEST SUMMARY: 11/11 discriminating controls passed; --self-test-fail exited 1 as required; 5:32 wall"
+  },
+  "scope_deviation_initial_attempt": "In the initial attempt the three make checks ran in the working tree and wrote two gitignored build products outside scope_paths (sim/verify_regressions, sim/replay_f1_h1_i1_fixed_tqli), which were then deleted. This was a write-scope deviation outside the OD-002 scratch exception; recorded for owner disposition. Revision 1 ran the checks only in a scratch mirror.",
+  "prereg_chronology": "The seal time 08:08:18 and pilot start 08:08:44 are author-recorded. The workspace has no git and no independently timestamped receipt, so the 'sealed before the first spectrum' criterion is author-attested, not independently verified."
+ }
+}

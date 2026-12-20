@@ -1,0 +1,316 @@
+[
+ {
+  "phase": "seal",
+  "prereg_sha256": "1a4a875e1f8e31390f6b0d77d626ddd03b1d961ee2a7b4d68993b8bfe6e0a727",
+  "hash_recorded_utc": "2026-12-20T09:06:07Z"
+ },
+ {
+  "phase": "build",
+  "cmd": "python3 -I sim/lab/b6d/stage2c/run_stage2c.py build",
+  "left_min": "",
+  "start_utc": "2026-12-20T09:06:07Z",
+  "end_utc": "2026-12-20T09:06:08Z",
+  "wall_s": 1.2,
+  "exit": 0,
+  "killed_at_cap": false,
+  "cap_s": 900,
+  "stdout_tail": [
+   "build exit 0 src sha ok"
+  ]
+ },
+ {
+  "phase": "manifest",
+  "cmd": "python3 -I sim/lab/b6d/stage2c/run_stage2c.py manifest",
+  "left_min": "",
+  "start_utc": "2026-12-20T09:06:09Z",
+  "end_utc": "2026-12-20T09:06:09Z",
+  "wall_s": 0.1,
+  "exit": 0,
+  "killed_at_cap": false,
+  "cap_s": 900,
+  "stdout_tail": [
+   "ladder.csv,fdb15a1f07abedb0d17c877f35ac8100f24a675deb7a85efb1bcd74503392f1b,4a60e06472ffe27519a5b7a8defd32f12333933b17c9ad51f0a95f92011d1fa2,4a60e06472ffe27519a5b7a8defd32f12333933b17c9ad51f0a95f92011d1fa2,fdb15a1f07abedb0d17c877f35ac8100f24a675deb7a85efb1bcd74503392f1b,0,0,0,1",
+   "verdict.csv,87664d302d0d26eff792b9efcc7d1967d6aa0a07829fc0dfa394451805db6cfc,006cb2a35074f73445493339b9ee6f90e626ad06053239d4d611fd65c0b51a1a,006cb2a35074f73445493339b9ee6f90e626ad06053239d4d611fd65c0b51a1a,87664d302d0d26eff792b9efcc7d1967d6aa0a07829fc0dfa394451805db6cfc,0,0,0,1",
+   "drift.csv,d021b9a0249dcbc83ad039f49ce6042ba7fe4d60fd80e3933ddcbd5e6f448a80,ee7ef9f8500debde1969b5bc1d292ebc622a0b89d5598ec5145e34290549f49e,ee7ef9f8500debde1969b5bc1d292ebc622a0b89d5598ec5145e34290549f49e,d021b9a0249dcbc83ad039f49ce6042ba7fe4d60fd80e3933ddcbd5e6f448a80,0,0,0,1",
+   "timing.csv,483c1c76d1abaa19512c4481a7c340bf633eb3721672a4c4b3d9e9a1916e9893,407ebb1ac9dd92db143a1b518c24da64c0bdc84368067b3116a76dfc6b706a00,407ebb1ac9dd92db143a1b518c24da64c0bdc84368067b3116a76dfc6b706a00,483c1c76d1abaa19512c4481a7c340bf633eb3721672a4c4b3d9e9a1916e9893,0,0,0,1",
+   "summary.txt,1aa0ad289211804722630a5015390069b0f0230c9f05fbace4161254e5023dc4,1aa0ad289211804722630a5015390069b0f0230c9f05fbace4161254e5023dc4,1aa0ad289211804722630a5015390069b0f0230c9f05fbace4161254e5023dc4,7720ec187b4fccb731aded47ebc019a0aef56bac1b630e3f5e1277942683968e,0,1,1,0",
+   "posthoc.txt,9550fd874133d0f024d5c1eb1a83720f35466b19fe0d21ab661d7a6e301ae128,9550fd874133d0f024d5c1eb1a83720f35466b19fe0d21ab661d7a6e301ae128,9550fd874133d0f024d5c1eb1a83720f35466b19fe0d21ab661d7a6e301ae128,6bc3a96e799421e671565bdb9177b63e03dc657d93792ad9a8350a0ba510edc7,0,1,1,0"
+  ]
+ },
+ {
+  "phase": "repro",
+  "cmd": "python3 -I sim/lab/b6d/stage2c/run_stage2c.py repro",
+  "left_min": "",
+  "start_utc": "2026-12-20T09:06:13Z",
+  "end_utc": "2026-12-20T09:07:26Z",
+  "wall_s": 73.1,
+  "exit": 0,
+  "killed_at_cap": false,
+  "cap_s": 900,
+  "stdout_tail": [
+   "REPRO tc=True or=True (48 comparison rows, wall 72.8s)"
+  ]
+ },
+ {
+  "phase": "pilot",
+  "cmd": "python3 -I sim/lab/b6d/stage2c/run_stage2c.py pilot",
+  "left_min": "",
+  "start_utc": "2026-12-20T09:07:29Z",
+  "end_utc": "2026-12-20T09:08:46Z",
+  "wall_s": 76.9,
+  "exit": 0,
+  "killed_at_cap": false,
+  "cap_s": 900,
+  "stdout_tail": [
+   "PILOT t_p=76.58s ok=True T_proj=814.7s used=149.5s -> GO"
+  ]
+ },
+ {
+  "phase": "tol",
+  "cmd": "python3 -I sim/lab/b6d/stage2c/run_stage2c.py tol",
+  "left_min": "46",
+  "start_utc": "2026-12-20T09:08:46Z",
+  "end_utc": "2026-12-20T09:10:57Z",
+  "wall_s": 131.2,
+  "exit": 0,
+  "killed_at_cap": false,
+  "cap_s": 900,
+  "stdout_tail": [
+   "TOL 131.1s failed/killed: []"
+  ]
+ },
+ {
+  "phase": "ladder S100_H20",
+  "cmd": "python3 -I sim/lab/b6d/stage2c/run_stage2c.py ladder S100_H20",
+  "left_min": "40",
+  "start_utc": "2026-12-20T09:11:00Z",
+  "end_utc": "2026-12-20T09:11:48Z",
+  "wall_s": 47.6,
+  "exit": 0,
+  "killed_at_cap": false,
+  "cap_s": 900,
+  "stdout_tail": [
+   "LADDER S100_H20 47.3s failed/killed: [] used 327.9s"
+  ],
+  "info_used_s": 280.5,
+  "info_projection_s": 34.9,
+  "info_budget_branch_would_skip": false
+ },
+ {
+  "phase": "ladder S125_H25",
+  "cmd": "python3 -I sim/lab/b6d/stage2c/run_stage2c.py ladder S125_H25",
+  "left_min": "39",
+  "start_utc": "2026-12-20T09:11:48Z",
+  "end_utc": "2026-12-20T09:12:42Z",
+  "wall_s": 54.2,
+  "exit": 0,
+  "killed_at_cap": false,
+  "cap_s": 900,
+  "stdout_tail": [
+   "LADDER S125_H25 53.9s failed/killed: [] used 381.8s"
+  ],
+  "info_used_s": 327.9,
+  "info_projection_s": 34.9,
+  "info_budget_branch_would_skip": false
+ },
+ {
+  "phase": "ladder S125_H20",
+  "cmd": "python3 -I sim/lab/b6d/stage2c/run_stage2c.py ladder S125_H20",
+  "left_min": "38",
+  "start_utc": "2026-12-20T09:12:42Z",
+  "end_utc": "2026-12-20T09:14:47Z",
+  "wall_s": 125.0,
+  "exit": 0,
+  "killed_at_cap": false,
+  "cap_s": 900,
+  "stdout_tail": [
+   "LADDER S125_H20 124.8s failed/killed: [] used 506.6s"
+  ],
+  "info_used_s": 381.8,
+  "info_projection_s": 68.1,
+  "info_budget_branch_would_skip": false
+ },
+ {
+  "phase": "ladder S150_H25",
+  "cmd": "python3 -I sim/lab/b6d/stage2c/run_stage2c.py ladder S150_H25",
+  "left_min": "35",
+  "start_utc": "2026-12-20T09:14:47Z",
+  "end_utc": "2026-12-20T09:16:34Z",
+  "wall_s": 106.1,
+  "exit": 0,
+  "killed_at_cap": false,
+  "cap_s": 900,
+  "stdout_tail": [
+   "LADDER S150_H25 105.8s failed/killed: [] used 612.4s"
+  ],
+  "info_used_s": 506.6,
+  "info_projection_s": 60.3,
+  "info_budget_branch_would_skip": false
+ },
+ {
+  "phase": "ladder S125_H16",
+  "cmd": "python3 -I sim/lab/b6d/stage2c/run_stage2c.py ladder S125_H16",
+  "left_min": "11",
+  "start_utc": "2026-12-20T09:16:34Z",
+  "end_utc": "2026-12-20T09:16:34Z",
+  "wall_s": 0.1,
+  "exit": 0,
+  "killed_at_cap": false,
+  "cap_s": 900,
+  "stdout_tail": [
+   "SKIP ladder_S125_H16: left 11.0 min, used 612.4 s, projection 133.0 s"
+  ],
+  "info_used_s": 612.4,
+  "info_projection_s": 133.0,
+  "info_budget_branch_would_skip": false
+ },
+ {
+  "phase": "ladder S150_H20",
+  "cmd": "python3 -I sim/lab/b6d/stage2c/run_stage2c.py ladder S150_H20",
+  "left_min": "11",
+  "start_utc": "2026-12-20T09:16:34Z",
+  "end_utc": "2026-12-20T09:16:34Z",
+  "wall_s": 0.1,
+  "exit": 0,
+  "killed_at_cap": false,
+  "cap_s": 900,
+  "stdout_tail": [
+   "SKIP ladder_S150_H20: left 11.0 min, used 612.4 s, projection 117.7 s"
+  ],
+  "info_used_s": 612.4,
+  "info_projection_s": 117.7,
+  "info_budget_branch_would_skip": false
+ },
+ {
+  "phase": "ladder S150_H16",
+  "cmd": "python3 -I sim/lab/b6d/stage2c/run_stage2c.py ladder S150_H16",
+  "left_min": "11",
+  "start_utc": "2026-12-20T09:16:34Z",
+  "end_utc": "2026-12-20T09:16:34Z",
+  "wall_s": 0.1,
+  "exit": 0,
+  "killed_at_cap": false,
+  "cap_s": 900,
+  "stdout_tail": [
+   "SKIP ladder_S150_H16: left 11.0 min, used 612.4 s, projection 229.7 s"
+  ],
+  "info_used_s": 612.4,
+  "info_projection_s": 229.7,
+  "info_budget_branch_would_skip": false
+ },
+ {
+  "phase": "repro-summary",
+  "cmd": "python3 -I sim/lab/b6d/stage2c/run_stage2c.py repro-summary",
+  "left_min": "",
+  "start_utc": "2026-12-20T09:16:39Z",
+  "end_utc": "2026-12-20T09:16:39Z",
+  "wall_s": 0.1,
+  "exit": 0,
+  "killed_at_cap": false,
+  "cap_s": 900,
+  "stdout_tail": [
+   "REPRO tc=True or=True (48 comparison rows, wall 72.8s)"
+  ]
+ },
+ {
+  "phase": "stage-r1",
+  "cmd": "reexec.py stage-r1",
+  "left_min": "",
+  "start_utc": "2026-12-20T09:16:39Z",
+  "end_utc": "2026-12-20T09:16:39Z",
+  "wall_s": 0.0,
+  "exit": 0,
+  "killed_at_cap": false,
+  "cap_s": 900,
+  "stdout_tail": [
+   "copied 32 raw logs into raw_r1 (expected 32)"
+  ]
+ },
+ {
+  "phase": "ckrows",
+  "cmd": "python3 -I sim/lab/b6d/stage2c/run_stage2c.py ckrows",
+  "left_min": "",
+  "start_utc": "2026-12-20T09:16:39Z",
+  "end_utc": "2026-12-20T09:16:40Z",
+  "wall_s": 0.1,
+  "exit": 0,
+  "killed_at_cap": false,
+  "cap_s": 900,
+  "stdout_tail": [
+   "ck_rows.csv: 32 rows"
+  ]
+ },
+ {
+  "phase": "analyze",
+  "cmd": "python3 -I sim/lab/b6d/stage2c/run_stage2c.py analyze",
+  "left_min": "",
+  "start_utc": "2026-12-20T09:16:40Z",
+  "end_utc": "2026-12-20T09:16:40Z",
+  "wall_s": 0.1,
+  "exit": 0,
+  "killed_at_cap": false,
+  "cap_s": 900,
+  "stdout_tail": [
+   "  a2 spread (tc) R0=30: 0.0314%",
+   "  a2 spread (tc) R0=36: 0.0298%",
+   "  a3 h-Richardson (tc) R0=24: +0.4508% (p=0.727)",
+   "  a3 h-Richardson (tc) R0=30: -0.2725% (p=0.372)",
+   "  a3 h-Richardson (tc) R0=36: -0.1710% (p=0.319)",
+   "Compute used (solver command wall time): 612.4 s of 1500 s (r0 612.4 s, r1 re-execution 0.0 s)"
+  ]
+ },
+ {
+  "phase": "rerun-check",
+  "cmd": "python3 -I sim/lab/b6d/stage2c/run_stage2c.py rerun-check",
+  "left_min": "",
+  "start_utc": "2026-12-20T09:16:40Z",
+  "end_utc": "2026-12-20T09:16:40Z",
+  "wall_s": 0.1,
+  "exit": 0,
+  "killed_at_cap": false,
+  "cap_s": 900,
+  "stdout_tail": [
+   "RERUN-CHECK PASS (64 fields)"
+  ]
+ },
+ {
+  "phase": "analyze#2",
+  "cmd": "python3 -I sim/lab/b6d/stage2c/run_stage2c.py analyze",
+  "left_min": "",
+  "start_utc": "2026-12-20T09:16:40Z",
+  "end_utc": "2026-12-20T09:16:40Z",
+  "wall_s": 0.1,
+  "exit": 0,
+  "killed_at_cap": false,
+  "cap_s": 900,
+  "stdout_tail": [
+   "  a2 spread (tc) R0=36: 0.0298%",
+   "  a3 h-Richardson (tc) R0=24: +0.4508% (p=0.727)",
+   "  a3 h-Richardson (tc) R0=30: -0.2725% (p=0.372)",
+   "  a3 h-Richardson (tc) R0=36: -0.1710% (p=0.319)",
+   "Compute used (solver command wall time): 612.4 s of 1500 s (r0 612.4 s, r1 re-execution 0.0 s)",
+   "r1 re-execution vs committed r0 strings (ck_rows.csv -> rerun_check.csv): PASS, 64 fields compared, 4 grid/condition groups NOT-RUN (operational: r1 budget gate)"
+  ]
+ },
+ {
+  "phase": "chain",
+  "cmd": "reexec.py chain",
+  "left_min": "",
+  "start_utc": "2026-12-20T09:16:40Z",
+  "end_utc": "2026-12-20T09:16:40Z",
+  "wall_s": 0.1,
+  "exit": 0,
+  "killed_at_cap": false,
+  "cap_s": 900,
+  "stdout_tail": [
+   "Per-grid 100(X3-1) pp:  tc | or",
+   "  s=1: h=0.25: +1.9015 | +1.5175  h=0.20: +1.9174 | +1.5340  h=0.16: +1.9263 | +1.5433",
+   "  s=1.25: h=0.25: +1.8814 | +1.7221  h=0.20: +1.9012 | +1.7420  h=0.16: +1.9131 | +1.7540",
+   "  s=1.5: h=0.25: +1.8703 | +1.7929  h=0.20: +1.8921 | +1.8148  h=0.16: +1.9056 | +1.8283",
+   "q comparison (descriptive, non-binding) two: fitted q = 1.9492; historical pre-registered prediction (PREREG_STAGE2D sec. 8, superseded in part by REPORT_STAGE2D sec. 6.3): effective q = 2.0000, leading order 2 only if the limiting charge mismatch C'_inf - C_1d is nonzero (premise N2, open), BC-specific order >=3, amplitude not fixed (induced moments) -> within 0.5",
+   "q comparison (descriptive, non-binding) origin: fitted q = 3.9924; historical pre-registered prediction (PREREG_STAGE2D sec. 8, superseded in part by REPORT_STAGE2D sec. 6.3): effective q = 2.9314, leading order 2 only if the limiting charge mismatch C'_inf - C_1d is nonzero (premise N2, open), BC-specific order 3 (superseded; r2: O(L^-4) under premise N4) -> not within 0.5",
+   "h-extrapolated 100(X3^or - X3^tc) pp vs pre-registered origin-BC term B_or (diagnostic of the superseded uniform-mode approximation, descriptive): s=1: observed -0.3820, predicted -0.3331; s=1.25: observed -0.1587, predicted -0.1731; s=1.5: observed -0.0771, predicted -0.1010",
+   "Solve wall time used (gate + pilot + ladder commands): 964.0 s of 1800 s"
+  ]
+ }
+]

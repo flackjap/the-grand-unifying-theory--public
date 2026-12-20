@@ -1,0 +1,138 @@
+{
+  "schema": "gutlab-review-record/1",
+  "task_id": "t1220-dcffc0",
+  "task_title": "B6d stage 2c pre-registered re-execution, finish (continue_from t1220-a8a32f; correction only, size-bounded; closes or precisely scopes the stage-2c part of the draft-listed reproduction gap G7 behind",
+  "track": "B",
+  "task_author_provider": "claude",
+  "reviewer_provider": "antigravity",
+  "reviewer_model": "gemini-4-neon-high",
+  "reviewer_session": "793ba647-6905-4068-a065-35c8dc5a36f0",
+  "invocation_id": 492,
+  "reviewed_at": "2026-12-20T11:37:05+01:00",
+  "independence": "cross-provider",
+  "revision": 1,
+  "reviewed_patch_sha256": "4fe577414301859cc14c63b83292cff3aa20efbf62c27ca023b2f7e11e5448b2",
+  "integrated_revision": true,
+  "commit_sha": "1f9f763ab5478bd75146cbaf201f499f9e4d0939",
+  "pr": "https://github.com/flackjap/the-grand-unifying-theory/pull/121",
+  "verdict": "accept",
+  "review": {
+    "claim_dispositions": [
+      {
+        "disposition": "supported",
+        "notes": "Independently verified by re-running recompare_a2.sh in a scratch copy of the workspace: verdicts.csv is byte-identical (SHA-256 9371c53055283af1cd11cf45c4b9df4de797322bd7d11ba21d5a857615b9ae25), OVERALL/verdict is NOT-REPRODUCED, OVERALL/verdict_sealed_P4 is REPRODUCED-WITHIN-TOLERANCE, and pilot.csv col decision (PARTIAL-GO -> GO) is the sole binding difference across all 13 items.",
+        "statement": "Governing overall verdict of the stage-2c re-execution under the unchanged pre-registered rules (PREREG P4-P5 + A1.1, with A2.1) is NOT-REPRODUCED, decided by verdicts.csv row OVERALL column verdict; the single binding difference is pilot.csv field decision PARTIAL-GO -> GO. Sealed-P4 column (reported alongside only) is REPRODUCED-WITHIN-TOLERANCE."
+      },
+      {
+        "disposition": "supported",
+        "notes": "Independently recomputed directly from archived and regenerated timing.csv, repro.csv, ck_rows.csv, pilot.csv, ladder.csv, and tolerance.csv without calling audit_r2.py: 73 completed in both, 0 in one only, 23 in neither; coverage splits cleanly into 24 repro + 32 ck_rows = 56 PER-JOB-FULL, 1 PER-JOB-PILOT, and 16 AGGREGATE-ONLY (exact set match with cells.csv). Zero binding disagreements across all 73 jobs. Discriminating counterexamples (CE-A, CE-B) confirmed audit_r2.py separates per-job and aggregate disagreements cleanly.",
+        "statement": "Per-cell classes: (a) 73 jobs completed in both runs, (b) 0 completed in only one run (partly by construction via deviation D0), (n) 23 run in neither. Per-job coverage of class (a): 56 PER-JOB-FULL (24 repro.csv, 32 ck_rows.csv), 1 PER-JOB-PILOT (pilot_ok/iters only), 16 AGGREGATE-ONLY (S125_H20 x8 tol1e-11, G_h16 x8 tol1e-13). 0 per-job-row disagreements and 0 jobs feeding a disagreeing aggregate row."
+      },
+      {
+        "disposition": "supported",
+        "notes": "Confirmed by reading audit_r2.py and verifying the independent count of 16 AGGREGATE-ONLY jobs and 1 PER-JOB-PILOT job against the r3 output and AMENDMENT-A3 A3.1.",
+        "statement": "The r2 statement '0 class-(a) jobs lack a per-job output row' was false (logic error in audit_r2.py counting aggregate rows as per-job rows); corrected in r3."
+      },
+      {
+        "disposition": "supported",
+        "notes": "Independently re-derived from PREREG_STAGE2C.md §3-§4 formulas and recorded CSVs: Np=900600, Nh16=400400, c_tol=1.778666, cT=10.638733; archived cT*tp=2529.70 (recorded 2529.7), repro+pilot=512.076 (recorded 512.1), sum=3041.8 > 1500 (PARTIAL-GO); regenerated cT*tp=814.67 (recorded 814.7), repro+pilot=149.480 (recorded 149.5), sum=964.2 <= 1500 (GO); solver inputs pilot_ok=1 and iters=64074 identical; uniform speedup threshold 0.4931 vs observed 0.3170.",
+        "statement": "The pilot GO/PARTIAL-GO flip follows from the wall-clock inputs alone: T_proj = c*t_p with c = 10.638733 fixed by frozen grid sizes and KAPPA; solver-derived inputs pilot_ok=1, iters=64074 identical; archived 3041.8 > 1500 (PARTIAL-GO), regenerated 964.2 <= 1500 (GO); uniform speed-up threshold 0.4931, observed 0.3170."
+      },
+      {
+        "disposition": "supported",
+        "notes": "Independently verified from run_stage2c.py (gate, extrapolate, verdicts) and archived timing.csv/ladder.csv/summary.txt: the budget gate reproduces every archived run/skip (S125_H16 1669.7, S150_H20 1622.1, S150_H16 1970.1 > 1500), those three grids are the exact empty-X3 rows in ladder.csv, and extrapolate()/verdicts() return NOT-EXTRAPOLABLE and BC-NOT-DETERMINED whenever any cell is missing.",
+        "statement": "The archived stage-2c summary lines 'VERDICT X3 limit: NOT-EXTRAPOLABLE' and 'VERDICT BC comparison: BC-NOT-DETERMINED' follow from the wall-clock per-command budget gate skipping S125_H16, S150_H20, S150_H16 (missing cells -> extrapolate ok=False), not from solver output."
+      },
+      {
+        "disposition": "supported",
+        "notes": "Independently verified from run_stage2c.py gate() and run_jobs() and regenerated timing.csv (U=612.374 s): p1=132.9710 -> U+p1=745.345 <= 1500, cap1=540.0; p2=117.6501 -> U+540+p2=1270.024 <= 1500 (slack margin 229.976 s); p3=229.7280 -> wstar=657.898 s, undetermined without running those grids. Premise B6D2C_LEFT_MIN >= 12 and started != completed are explicitly stated.",
+        "statement": "Without D0 on this host (premise: B6D2C_LEFT_MIN >= 12 at each command), the budget branch would start S125_H16 (612.4+133.0=745.3 <= 1500) and S150_H20 (worst case 612.4+540+117.7=1270.0 <= 1500, using the 540 s HARD_CAP_S kill bound plus a polling/kill slack < 230 s); S150_H16 starts iff w(S125_H16)+w(S150_H20) <= 657.9 s, which is not determined. Passing the gate means started, not completed."
+      },
+      {
+        "disposition": "supported",
+        "notes": "Arithmetic independently verified (ratios 0.9623 to 1.832028; at ratio 1.0: w1+w2=250.621 s; at ratio 1.832028: w1=243.607, w2=215.538, w1+w2=459.145 <= 657.898, w3=420.868 vs cap 428.481, margin 7.613 s). Properly classified as HYPOTHESIS with low confidence and labelled as an estimate rather than a measurement.",
+        "statement": "Estimate only: scaling projections by the observed actual/projection ratios (0.962-1.832) gives w(S125_H16)+w(S150_H20) ~ 251-459 s, so the S150_H16 gate would likely pass, but at ratio 1.832 its estimated command wall (420.9 s) is only 7.6 s below its cap (428.5 s), so completion is not assured."
+      },
+      {
+        "disposition": "supported_with_caveats",
+        "notes": "Substantively supported and properly N3-scoped in REPORT.md §5 (including byte-for-byte identity of stage-2d B6D-30/B6D-31 lines and run_stage2d.py lines 405/416/448). Two minor editorial caveats: (1) in REPORT.md §9 line 185, '- §5: the G7 scoping.' is indented under HYPOTHESIS instead of DERIVATION (F1); (2) REPORT.md §2(a) describes repro.csv as against the stage-2b reference when 8 of 24 jobs (bc=origin) compare against stage-2a data/lab/b6d/stage2/ladder.csv (F2).",
+        "statement": "Scoped G7 (stage-2c part): Closed — every committed binding solver-output field of the 73 cells both runs completed regenerates string-identically (56 via own per-job rows, pilot via pilot_ok/iters, 16 only via grid aggregates ladder.csv S125_H20 / tolerance.csv G_h16), and the stage-2d B6D-30/B6D-31 lines reproduce byte for byte. NOT-REPRODUCED — governing verdict, caused solely by the wall-clock pilot label; the archived X3/BC stage-2c verdicts were set by the same wall-clock gate; the skip pattern reproduced only through D0. No physics conclusion is drawn from the timing-gate flip."
+      },
+      {
+        "disposition": "supported",
+        "notes": "Independently executed all three make targets in a fresh scratch copy ($LAB_SCRATCH/rev_wc): make verify -> SUMMARY: 30 passed, 0 failed; make replay-check -> REPLAY REGRESSION CHECKS: 82 passed, 0 failed, BOUNDARY SELF-TEST SUMMARY: 11/11 discriminating controls passed, --self-test-fail exited 1; stage0-verify: VERIFIED OK, both optimization levels, both negative controls pass.",
+        "statement": "Repository checks pass on the r3 workspace (scratch copy): make verify 'SUMMARY: 30 passed, 0 failed'; make replay-check 'REPLAY REGRESSION CHECKS: 82 passed, 0 failed' and 'BOUNDARY SELF-TEST SUMMARY: 11/11 discriminating controls passed'; stage0-verify: VERIFIED OK, both optimization levels, both negative controls pass."
+      }
+    ],
+    "findings": [
+      {
+        "confidence": "high",
+        "evidence": "REPORT.md lines 180-185 place '- §5: the G7 scoping.' indented directly under '- **HYPOTHESIS (estimate, not a result):** ...', whereas REPORT.md §5 line 115 tags the G7 scoping as '[DERIVATION; premises: §2–§3, verdicts.csv, cells.csv, pilot_gate.txt; scope: this host and toolchain]' and AUTHOR_RESULT.json claim 8 classifies it as 'DERIVATION'.",
+        "finding": "In REPORT.md §9 ('Classified statements'), the sub-bullet '- §5: the G7 scoping.' is mis-indented under HYPOTHESIS rather than DERIVATION, contradicting §5 and AUTHOR_RESULT.json.",
+        "id": "F1",
+        "requested_action": "Non-blocking editorial cleanup if the report is edited again: move '- §5: the G7 scoping.' back under the DERIVATION bullet in REPORT.md §9.",
+        "severity": "minor",
+        "target": "research/track-b/B6d-two-body-solver-control/reexec-stage2c-t1220-a8a32f/REPORT.md#L180-L186"
+      },
+      {
+        "confidence": "high",
+        "evidence": "REPORT.md line 32 ('a 42-field comparison result against the stage-2b reference') and sealed AMENDMENT-A3.md line 16 omit stage 2a. Direct inspection of data/lab/b6d/reexec_stage2c-t1220-a8a32f/repro.csv shows 32 rows (16 bc=two jobs) referencing data/lab/b6d/stage2b/ladder.csv and 16 rows (8 bc=origin jobs) referencing data/lab/b6d/stage2/ladder.csv (stage 2a), matching PREREG_STAGE2C.md §5.",
+        "finding": "REPORT.md §2(a) and AMENDMENT-A3.md A3.1 describe repro.csv job rows as a 42-field comparison against the stage-2b reference, omitting that the 8 bc=origin jobs compare against the stage-2a reference (data/lab/b6d/stage2/ladder.csv).",
+        "id": "F2",
+        "requested_action": "Non-blocking editorial clarification if REPORT.md is ever updated: write 'stage-2a/2b reference' (do not edit sealed AMENDMENT-A3.md).",
+        "severity": "minor",
+        "target": "research/track-b/B6d-two-body-solver-control/reexec-stage2c-t1220-a8a32f/REPORT.md#L32"
+      },
+      {
+        "confidence": "high",
+        "evidence": "In discriminating counterexamples CE-A (perturbed ladder.csv[S125_H20,two] X3) and CE-B (perturbed ck_rows.csv E_tot), audit_r2.py correctly flagged aggregate_agreement=DIFFERENT / per_job_agreement=DIFFERENT in cells.csv and listed the disagreeing jobs in pilot_gate.txt, while returning exit code 0 ('AUDIT CHECKS: ALL OK') because checks only test the pilot/gate arithmetic and verdict consistency, not zero cell disagreements. This is consistent with A2.6 ('information only; enters no verdict'; compare.py governs verdicts), so it is not a defect.",
+        "finding": "audit_r2.py exits 0 ('AUDIT CHECKS: ALL OK') even if binding disagreements appear in cells.csv; callers should rely on compare.py/verdicts.csv rather than audit_r2.py's exit status for binding-agreement gating.",
+        "id": "F3",
+        "requested_action": "No change required for acceptance; keep documented that compare.py governs verdicts while audit_r2.py is informational.",
+        "severity": "suggestion",
+        "target": "sim/lab/b6d/reexec_stage2c_t1220-a8a32f/audit_r2.py#L283-L289"
+      }
+    ],
+    "independence_note": "Independently audited all 60 files in .lab/PATCH.diff for write scope, file count, total size (288.7 KB), binary absence, and frozen-manifest integrity (66 files identical to manifest_before.txt); verified all 43 SHA256SUMS.txt entries and all 4 preregistration/amendment seals (including the inline AMENDMENT-A3.md hash); re-ran recompare_a2.sh and all three repository make targets (make verify, make replay-check, make stage0-verify) in a fresh scratch copy ($LAB_SCRATCH/rev_wc) and verified byte-for-byte identity of verdicts.csv, controls.log, cells.csv, pilot_gate.txt, manifest_after_r2.txt, and the bodies of all 13 cmp_*.txt files; wrote an independent Python verification script (data/lab/scratch/rev_audit.py) that re-derived from scratch every PREREG_STAGE2C §4 pilot/gate/counterfactual formula, independently classified all 73 completed / 23 unrun jobs and per-job vs aggregate coverage directly from archived and regenerated CSVs, verified SHA-256 identity of all 7 byte-identical CSVs and the stage-2d chain summary plus field-by-field binding identity of repro.csv, ck_rows.csv, and pilot.csv, and ran four discriminating counterexamples (CE-A perturbed S125_H20 aggregate, CE-B perturbed ck_rows E_tot, CE-C /bin/sh -eu guarded-diff behavior, CE-D tampered AMENDMENT-A3.md seal in recompare_a2.sh).",
+    "reproduced": [
+      {
+        "cmd": "python3 -I scope/size/SHA256SUMS/seals verification + sh manifest.sh $LAB_SCRATCH/rev_manifest.txt",
+        "matched": true,
+        "notes": "60/60 files in scope_paths, 295,614 bytes (288.7 KB), 0 binaries, 43/43 SHA256SUMS.txt OK, all 4 seals OK (including inline A3), manifest identical to manifest_before.txt (66 files), r1 make binaries absent from sim/."
+      },
+      {
+        "cmd": "(in $LAB_SCRATCH/rev_wc) LAB_SCRATCH=$PWD/data/lab/scratch sh sim/lab/b6d/reexec_stage2c_t1220-a8a32f/recompare_a2.sh",
+        "matched": true,
+        "notes": "Exit 0. All seals, candidate pins, A2.5 (YES), A3.5 (verdicts.csv OK), K0-K20 controls (ALL AS PRE-REGISTERED), audit_r2.py (19/19 CHECK OK), and manifest (66 files IDENTICAL) passed. Regenerated verdicts.csv, controls.log, cells.csv, pilot_gate.txt, manifest_after_r2.txt byte-identical to committed files; all 13 cmp_*.txt bodies identical (differing only in line-1 scratch path)."
+      },
+      {
+        "cmd": "python3 -I data/lab/scratch/rev_audit.py (independent derivation, per-cell audit, CE-A/B/C, /bin/sh -n)",
+        "matched": true,
+        "notes": "Every PREREG_STAGE2C §4 and sequential counterfactual number matched exactly (cT=10.638733, U=612.374, p1=132.971, p2=117.650, p3=229.728, worst2=1270.024, wstar=657.898, ratios 0.9623-1.8320, margin 7.613 s). Per-cell split (73/0/23) and coverage (56/1/16) matched exactly. CE-A, CE-B, CE-C and /bin/sh -n on all 4 shell scripts passed."
+      },
+      {
+        "cmd": "python3 -I CE-D (tampered AMENDMENT-A3.md seal in scratch copy of recompare_a2.sh)",
+        "matched": true,
+        "notes": "recompare_a2.sh exited 1 with 'AMENDMENT-A3.md: FAILED' and 'RECOMPARE A2: FAILED: seal-A3'."
+      },
+      {
+        "cmd": "(in $LAB_SCRATCH/rev_wc) make verify",
+        "matched": true,
+        "notes": "Exit 0. SUMMARY: 30 passed, 0 failed."
+      },
+      {
+        "cmd": "(in $LAB_SCRATCH/rev_wc) make replay-check",
+        "matched": true,
+        "notes": "Exit 0. REPLAY REGRESSION CHECKS: 82 passed, 0 failed; BOUNDARY SELF-TEST SUMMARY: 11/11 discriminating controls passed; --self-test-fail exited with status 1 as required."
+      },
+      {
+        "cmd": "(in $LAB_SCRATCH/rev_wc) PATH=/opt/homebrew/bin:$PATH make stage0-verify",
+        "matched": true,
+        "notes": "Exit 0. stage0-verify: VERIFIED OK, both optimization levels, both negative controls pass."
+      }
+    ],
+    "summary": "Accepted. Revision r3 cleanly resolves all three findings (F1-F3) of the r2 cross-provider review without weakening any comparison rule, tolerance, exclusion class, or control expectation, and without editing any frozen file. The governing verdict remains NOT-REPRODUCED (verdicts.csv row OVERALL column verdict, byte-identical to r2), driven solely by the wall-clock-derived pilot.csv decision label (PARTIAL-GO -> GO). Independent re-derivation from PREREG_STAGE2C.md §3-§4 and the archived/regenerated CSVs reproduces every pilot, per-command gate, sequential counterfactual, and per-cell coverage figure (73 completed in both: 56 PER-JOB-FULL, 1 PER-JOB-PILOT, 16 AGGREGATE-ONLY; 0 in one only via D0; 23 in neither; 0 binding disagreements). Re-running recompare_a2.sh, discriminating counterexamples (CE-A through CE-D), and all three repository make checks in a fresh scratch copy passed with zero discrepancies. Two non-blocking minor editorial issues (F1: misplaced G7 bullet under HYPOTHESIS in REPORT.md §9; F2: repro.csv reference described as stage-2b instead of stage-2a/2b) and one suggestion (F3) are recorded.",
+    "verdict": "accept"
+  },
+  "note": "Recorded verbatim by the lab runner from its local invocation log, under owner decision OD-003 (option A). This record is provenance only. It does not change the status of any claim; claims-register updates require a reviewed lab PR."
+}

@@ -1,0 +1,14 @@
+K0 | no manipulation | all expected REPRODUCED-BYTE-IDENTICAL | got all items ['REPRODUCED-BYTE-IDENTICAL'] | overall REPRODUCED-BYTE-IDENTICAL | OK
+K1 | one X3 digit in ladder.csv | ladder.csv expected NOT-REPRODUCED | got NOT-REPRODUCED | overall NOT-REPRODUCED | OK
+K2 | one tolerance.csv row dropped | tolerance.csv expected NOT-REPRODUCED | got NOT-REPRODUCED | overall NOT-REPRODUCED | OK
+K3 | VERDICT X3 limit line altered | summary.txt expected NOT-REPRODUCED | got NOT-REPRODUCED | overall NOT-REPRODUCED | OK
+K4 | wall_s and start_utc of one timing row (must not flag) | timing.csv expected REPRODUCED-WITHIN-TOLERANCE | got REPRODUCED-WITHIN-TOLERANCE | overall REPRODUCED-WITHIN-TOLERANCE | OK
+K5 | pilot t_p_s altered (must not flag) | pilot.csv expected REPRODUCED-WITHIN-TOLERANCE | got REPRODUCED-WITHIN-TOLERANCE | overall REPRODUCED-WITHIN-TOLERANCE | OK
+K6 | two job rows of one phase swapped | timing.csv expected REPRODUCED-WITHIN-TOLERANCE | got REPRODUCED-WITHIN-TOLERANCE | overall REPRODUCED-WITHIN-TOLERANCE | OK
+K7 | exit of one non-rerun job row altered | timing.csv expected NOT-REPRODUCED | got INCOMPLETE | overall INCOMPLETE | WRONG
+K8 | one E_tot digit in ck_rows.csv | ck_rows.csv expected NOT-REPRODUCED | got NOT-REPRODUCED | overall NOT-REPRODUCED | OK
+K9 | ck_rows wall_s altered | ck_rows.csv expected REPRODUCED-WITHIN-TOLERANCE | got REPRODUCED-WITHIN-TOLERANCE | overall REPRODUCED-WITHIN-TOLERANCE | OK
+K10 | chain VERDICT BC comparison line altered | C expected NOT-REPRODUCED | got NOT-REPRODUCED | overall NOT-REPRODUCED | OK
+K11 | Mode line removed, Compute used altered | summary.txt expected REPRODUCED-WITHIN-TOLERANCE | got REPRODUCED-WITHIN-TOLERANCE | overall REPRODUCED-WITHIN-TOLERANCE | OK
+K12 | runs.json: ladder S125_H20 exit 1, files unmodified | ladder.csv expected INCOMPLETE | got REPRODUCED-BYTE-IDENTICAL | overall REPRODUCED-BYTE-IDENTICAL | WRONG
+CONTROLS: NOT AS PRE-REGISTERED
