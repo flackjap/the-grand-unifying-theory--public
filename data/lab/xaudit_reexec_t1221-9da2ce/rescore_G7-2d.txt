@@ -1,0 +1,21 @@
+seal research/track-b/B6d-two-body-solver-control/reexec-stage2d-t1219-df340f/PREREG.md 394a8bbafa85325803aec43cbf45f9db8b686ed8c6e12e491dff6f07f62e65e4
+manifest archive entries rehashed 13
+manifest equal 61 b2351a3687fca4efceb28160bb05cc340a593927df2727e013d9ee81da28dcca
+data/lab/b6d/reexec_stage2d-t1219-df340f checksums verified 25 unavailable scratch
+data/lab/b6d/stage2d checksums verified 16 unavailable scratch
+seal research/track-b/B6d-two-body-solver-control/PREREG_STAGE2D.md 436de593e0f3e2b9d902c3147ea43d5158a3688508c754c702e34a0e979a0643
+2d ck_rows.csv bytes_equal False binding/info/excluded differences 0 0 32
+2d gate.csv bytes_equal False binding/info/excluded differences 0 0 1
+2d ladder.csv bytes_equal True binding/info/excluded differences 0 0 0
+2d extrapolation.csv bytes_equal True binding/info/excluded differences 0 0 0
+2d control.csv bytes_equal True binding/info/excluded differences 0 0 0
+2d derivation.csv bytes_equal True binding/info/excluded differences 0 0 0
+2d pilot.csv bytes_equal False binding/info/excluded differences 0 0 4
+2d summary.txt bytes_equal False binding/info/excluded differences 0 0 1
+2d timing.csv bytes_equal False binding/info/excluded differences 0 0 80
+timing job multiset equal, recorded total includes one whole-file marker
+REPRODUCED-WITHIN-TOLERANCE agrees
+X3 limit tc: x_inf = 1.0191936851, x_inf-1 = +1.9194 pp, U = 0.0303 pp (max u_h 0.0220, u_L 0.0082, u_alg 1.70e-06) p: s=1:2.6171 s=1.25:2.2697 s=1.5:2.1424 q: 1.9492 -> UNDECIDED
+X3 limit or: x_inf = 1.0192336007, x_inf-1 = +1.9234 pp, U = 0.0951 pp (max u_h 0.0222, u_L 0.0729, u_alg 1.70e-06) p: s=1:2.5448 s=1.25:2.2558 s=1.5:2.1377 q: 3.9924 -> UNDECIDED
+VERDICT X3 limit: UNDECIDED
+VERDICT BC comparison: BC-CONSISTENT-LIMIT (|d|/(U_tc+U_or) = 0.032)

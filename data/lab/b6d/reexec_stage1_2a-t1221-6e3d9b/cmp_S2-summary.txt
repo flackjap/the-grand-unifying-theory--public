@@ -1,0 +1,3 @@
+S2-summary (stage2a, binding): REPRODUCED-BYTE-IDENTICAL
+coverage complete: 14 producing phases clean (build, gate, collect, pilot, ladder h32, ladder h16_24, ladder h16_30, ladder h16_36, ladder r80, ladder ref_24, ladder r52, ladder z60, collect#2, analyze)
+summary.txt byte-identical (14677 bytes)

@@ -1,0 +1,94 @@
+# One-to-One Coverage Verification Log (D2-s7rest-xverify-t1221-0513dd)
+target_report: publication/2026-12/TECHNICAL_REPORT.md (sha256=652d2ec43d44e126090d3d8127a1f4341f7df90f4c43afb93676e6e4f68d2ef3)
+in_scope_ranges: [('7.1', 667, 671), ('7.9', 750, 758), ('7.10', 759, 763), ('7.11', 764, 785), ('7.12', 786, 820)]
+total_lines_scanned: 76
+mechanically_extracted_units: 53
+statements_csv_rows: 53
+verdicts_csv_rows: 53
+missing_units: []
+extra_units: []
+duplicate_lines: 0
+coverage_status: PASS (exact 1-to-1)
+
+## Line-by-line mechanical classification:
+L 667 [§7.1 ] HEADING          -     ### 7.1 What counts as a negative result here
+L 668 [§7.1 ] BLANK            -     
+L 669 [§7.1 ] UNIT:BULLET      U058  
+L 670 [§7.1 ] UNIT:BULLET      U049  
+L 671 [§7.1 ] BLANK            -     
+L 750 [§7.9 ] HEADING          -     ### 7.9 Operational failures (not evidence for or against any claim)
+L 751 [§7.9 ] BLANK            -     
+L 752 [§7.9 ] UNIT:BULLET      U028  
+L 753 [§7.9 ] UNIT:BULLET      U043  
+L 754 [§7.9 ] UNIT:BULLET      U009  
+L 755 [§7.9 ] UNIT:BULLET      U061  
+L 756 [§7.9 ] UNIT:BULLET      U003  
+L 757 [§7.9 ] UNIT:BULLET      U007  
+L 758 [§7.9 ] BLANK            -     
+L 759 [§7.10] HEADING          -     ### 7.10 N3 scope sentence and model-assumptions register
+L 760 [§7.10] BLANK            -     
+L 761 [§7.10] UNIT:BULLET      U008  
+L 762 [§7.10] UNIT:BULLET      U037  
+L 763 [§7.10] BLANK            -     
+L 764 [§7.11] HEADING          -     ### 7.11 Unregistered statements (not yet eligible for the article)
+L 765 [§7.11] BLANK            -     
+L 766 [§7.11] TABLE_HEADER     -     | U-ID | Statement | Source | Eligibility |
+L 767 [§7.11] TABLE_SEP        -     |---|---|---|---|
+L 768 [§7.11] UNIT:TABLE_ROW   U057  
+L 769 [§7.11] UNIT:TABLE_ROW   U056  
+L 770 [§7.11] UNIT:TABLE_ROW   U032  
+L 771 [§7.11] UNIT:TABLE_ROW   U030  
+L 772 [§7.11] UNIT:TABLE_ROW   U006  
+L 773 [§7.11] UNIT:TABLE_ROW   U016  
+L 774 [§7.11] UNIT:TABLE_ROW   U010  
+L 775 [§7.11] UNIT:TABLE_ROW   U065  
+L 776 [§7.11] UNIT:TABLE_ROW   U050  
+L 777 [§7.11] UNIT:TABLE_ROW   U019  
+L 778 [§7.11] UNIT:TABLE_ROW   U011  
+L 779 [§7.11] UNIT:TABLE_ROW   U047  
+L 780 [§7.11] UNIT:TABLE_ROW   U029  
+L 781 [§7.11] UNIT:TABLE_ROW   U025  
+L 782 [§7.11] UNIT:TABLE_ROW   U026  
+L 783 [§7.11] UNIT:TABLE_ROW   U023  
+L 784 [§7.11] UNIT:TABLE_ROW   U045  
+L 785 [§7.11] BLANK            -     
+L 786 [§7.12] HEADING          -     ### 7.12 Strongest-claims audit (task D2 r5)
+L 787 [§7.12] BLANK            -     
+L 788 [§7.12] UNIT:PROSE       U040  
+L 789 [§7.12] BLANK            -     
+L 790 [§7.12] TABLE_HEADER     -     | U-ID | Negative result audited | Source | Verdict | Eligibility |
+L 791 [§7.12] TABLE_SEP        -     |---|---|---|---|---|
+L 792 [§7.12] UNIT:TABLE_ROW   U017  
+L 793 [§7.12] UNIT:TABLE_ROW   U036  
+L 794 [§7.12] UNIT:TABLE_ROW   U038  
+L 795 [§7.12] UNIT:TABLE_ROW   U064  
+L 796 [§7.12] UNIT:TABLE_ROW   U022  
+L 797 [§7.12] UNIT:TABLE_ROW   U060  
+L 798 [§7.12] UNIT:TABLE_ROW   U042  
+L 799 [§7.12] UNIT:TABLE_ROW   U020  
+L 800 [§7.12] UNIT:TABLE_ROW   U041  
+L 801 [§7.12] UNIT:TABLE_ROW   U031  
+L 802 [§7.12] UNIT:TABLE_ROW   U052  
+L 803 [§7.12] UNIT:TABLE_ROW   U054  
+L 804 [§7.12] UNIT:TABLE_ROW   U005  
+L 805 [§7.12] UNIT:TABLE_ROW   U015  
+L 806 [§7.12] UNIT:TABLE_ROW   U033  
+L 807 [§7.12] UNIT:TABLE_ROW   U046  
+L 808 [§7.12] UNIT:TABLE_ROW   U021  
+L 809 [§7.12] UNIT:TABLE_ROW   U063  
+L 810 [§7.12] UNIT:TABLE_ROW   U059  
+L 811 [§7.12] UNIT:TABLE_ROW   U053  
+L 812 [§7.12] UNIT:TABLE_ROW   U062  
+L 813 [§7.12] UNIT:TABLE_ROW   U018  
+L 814 [§7.12] UNIT:TABLE_ROW   U024  
+L 815 [§7.12] UNIT:TABLE_ROW   U039  
+L 816 [§7.12] UNIT:TABLE_ROW   U044  
+L 817 [§7.12] BLANK            -     
+L 818 [§7.12] HTML_COMMENT     -     <!-- D2-SECTION-7-END -->
+L 819 [§7.12] BLANK            -     
+L 820 [§7.12] HTML_COMMENT     -     <!-- D2-SECTION-8-BEGIN -->
+
+## Primary-trace 1-to-1 check:
+primary_trace_csv_rows: 53
+primary_trace_path_refs_checked: 126 (unique_files=30, missing_on_disk=0)
+primary_trace_status: PASS (exact 1-to-1 with statements.csv and verdicts.csv; 0 empty register_lines; 0 empty primary_sources; 0 missing paths on disk)

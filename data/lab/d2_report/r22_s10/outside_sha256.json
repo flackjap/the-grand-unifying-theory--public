@@ -1,0 +1,6 @@
+{
+ "report_outside": "1aca7e0ff33b1d36f9bf57560fcd129b3816460e425f50709787c82f8923272d",
+ "register_outside": "191a7d1b159aabc0177d6530430ed392378a62942c0d76e830c900707432a59f",
+ "report_minus_r22_lines_pin": "280fe1cb455b72feb5289ff9792a476cb75b995c3a988419a3a4b6e7cab32967",
+ "pin_note": "SHA-256 of the revision-0 report with every revision-0 r22 line removed; edits_r22.py touches only those lines (plus one inserted blank line), so this pins G3, G4, U10-1..U10-13 and every other unchanged line"
+}

@@ -1,0 +1,20 @@
+OK   K00 positive control (unmutated files): rc=0
+OK   K01 register status cell of B4K-11 changed: rc=1, expected C1-REGISTER-HASH, named diagnostic: FAIL C1-REGISTER-HASH: register differs from the pre-edit SHA-256
+OK   K02 article: one byte appended: rc=1, expected C1-ARTICLE-HASH, named diagnostic: FAIL C1-ARTICLE-HASH: article differs from the pre-edit SHA-256
+OK   K03 report: §7.4 line edited (outside §§7.9-7.12): rc=1, expected C2-PREFIX, named diagnostic: FAIL C2-PREFIX: report lines 1-749 differ from the pre-edit file
+OK   K04 report: §8 line edited (after the Section-7 end marker): rc=1, expected C2-SUFFIX, named diagnostic: FAIL C2-SUFFIX: report text from the Section-7 end marker to EOF differs from the pre-edit file
+OK   K05 report: header line inserted at the top: rc=1, expected C2-PREFIX, named diagnostic: FAIL C2-PREFIX: report lines 1-749 differ from the pre-edit file
+OK   K06 report: second bold label in the §7.9 B6b bullet: rc=1, expected C3-LABEL, named diagnostic: FAIL C3-LABEL: line 754: 2 bold labels (2 valid), expected exactly one
+OK   K07 report: §7.9 bullet without an opening label: rc=1, expected C3-LABEL, named diagnostic: FAIL C3-LABEL: line 753: 0 bold labels (0 valid), expected exactly one
+OK   K08 report: B4K-08 tag status in U7-36 changed: rc=1, expected C4-TAG, named diagnostic: FAIL C4-TAG: line 810: [reg: B4K-08; NUMERICAL_OBSERVATION; REVIEWED-SAME-PROVIDER] but register has NUMERICAL_OBSERVATION; REVIEWED-CROSS-PROVIDER
+OK   K09 report: B4K-32 tag Kind in U7-47 changed: rc=1, expected C4-TAG, named diagnostic: FAIL C4-TAG: line 812: [reg: B4K-32; NUMERICAL_OBSERVATION; REVIEWED-SAME-PROVIDER] but register has DERIVATION; REVIEWED-SAME-PROVIDER
+OK   K10 report: U7-23 relabelled DERIVATION (tags stay NUMERICAL_OBSERVATION): rc=1, expected C5-KIND-MIX, named diagnostic: FAIL C5-KIND-MIX: line 795 (U7-23): statement-column tag B4K-07 has Kind NUMERICAL_OBSERVATION under label DERIVATION
+OK   K11 report: B6-03 tag moved back into the U7-30 statement column: rc=1, expected C5-KIND-MIX, named diagnostic: FAIL C5-KIND-MIX: line 803 (U7-30): statement-column tag B6-03 has Kind NUMERICAL_OBSERVATION under label MODEL_ASSUMPTION
+OK   K12 report: overclaim reinserted in U7-23: rc=1, expected C6-OVERCLAIM, named diagnostic: FAIL C6-OVERCLAIM: line 795: overclaim phrase 'certified, not open'
+OK   K13 report: removed §7.4 attribution quoted again in U7-36: rc=1, expected C6-OVERCLAIM, named diagnostic: FAIL C6-OVERCLAIM: line 810: overclaim phrase 'attributed to the `dgeev` split type'
+OK   K14 report: cluster-correspondence premise removed from U7-47: rc=1, expected C7-PREMISE, named diagnostic: FAIL C7-PREMISE: line 812: split-type wording without the cluster-correspondence premise
+OK   K15 report: split-off row U7-46 deleted: rc=1, expected C8-UNITS, named diagnostic: FAIL C8-UNITS: §7.12 rows ['U7-20', 'U7-21', 'U7-22', 'U7-23', 'U7-24', 'U7-25', 'U7-26', 'U7-27', 'U7-28', 'U7-29', 'U7-45', 'U7-30', 'U7-31', 'U7-32', 'U7-33'
+OK   K16 report: U7-6 locator reverted to the stale :69: rc=1, expected C9-LOCATOR, named diagnostic: FAIL C9-LOCATOR: line 773: TECHNICAL_REPORT.md:69 is blank or missing
+OK   K17 register: r12/drafts note text altered: rc=1, expected C9-LOCATOR, named diagnostic: FAIL C9-LOCATOR: register note r12/drafts lacks 'drop `dgeev` split-type attributions not in the Claim cells of B4K-08 and B4K-11'
+CONTROLS: 17 negative controls, 17 rejected with the named diagnostic; positive control PASS
+RESULT: PASS

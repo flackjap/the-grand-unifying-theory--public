@@ -1,0 +1,31 @@
+# python3 -I sim/lab/d2_report/r23_s7/check_r23.py  (edited report)
+RESULT: PASS (rules C1-C9; §§7.9-7.12 of the technical report)
+exit=0
+
+# pre-edit report (scratch copy, SHA-256 652d2ec4...2ef3), expected to FAIL on the audit defects:
+# python3 -I sim/lab/d2_report/r23_s7/check_r23.py --report $LAB_SCRATCH/r23/TR_pre.md
+FAIL C9-LOCATOR: line 773: TECHNICAL_REPORT.md:69 is blank or missing
+FAIL C9-LOCATOR: line 774: TECHNICAL_REPORT.md:226 is blank or missing
+FAIL C9-LOCATOR: line 774: TECHNICAL_REPORT.md:384 is blank or missing
+FAIL C9-LOCATOR: line 780: TECHNICAL_REPORT.md:41 is blank or missing
+FAIL C6-OVERCLAIM: line 795: overclaim phrase 'attributed to the `dgeev` split type'
+FAIL C6-OVERCLAIM: line 795: overclaim phrase 'certified, not open'
+FAIL C5-KIND-MIX: line 801 (U7-29): statement-column tag C1A-12 has Kind DERIVATION under label NUMERICAL_OBSERVATION
+FAIL C5-KIND-MIX: line 801 (U7-29): statement-column tag C1A-13 has Kind DERIVATION under label NUMERICAL_OBSERVATION
+FAIL C5-KIND-MIX: line 802 (U7-30): statement-column tag B6-03 has Kind NUMERICAL_OBSERVATION under label MODEL_ASSUMPTION
+FAIL C6-OVERCLAIM: line 808: overclaim phrase 'attributed to the `dgeev` split type'
+FAIL C6-OVERCLAIM: line 808: overclaim phrase 'certify the dependence on `dgeev`'
+FAIL C6-OVERCLAIM: line 808: overclaim phrase 'so it is not open'
+FAIL C5-KIND-MIX: line 809 (U7-37): statement-column tag B4K-32 has Kind DERIVATION under label NUMERICAL_OBSERVATION
+FAIL C8-UNITS: §7.12 rows [list elided: U7-45, U7-46, U7-47 absent]
+RESULT: FAIL (14 failures; rules C5-KIND-MIX,C6-OVERCLAIM,C8-UNITS,C9-LOCATOR)
+
+# apply_r23.py reproduces the edited report from the pre-edit file:
+apply_r23: 17 edits applied
+cmp: identical
+
+# file SHA-256 after edit
+a2fb8c294bfe155396f300a988b34d9bbd36ea7284098f807d52279f0201124a  publication/2026-12/TECHNICAL_REPORT.md
+c2b537924155aa61b3b669550b33a057d4096be4f8d568befe16f8ae0d88c1ab  publication/2026-12/CLAIMS_REGISTER.md
+e16d654b87a6990fbffe4775be5929512b41422ca10a8d928074afaa886a5172  publication/2026-12/POPULAR_SCIENCE_ARTICLE.md
+    1143 publication/2026-12/TECHNICAL_REPORT.md

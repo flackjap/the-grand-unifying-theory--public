@@ -1,0 +1,203 @@
+seal research/track-b/B4s-linear-spectral/reexec-t1220-b1229c/PREREG.md 269fbee11dbc2a8c6c990a25d0f2f19749981a7384907e7ff1b4791f9a751e7b
+seal research/track-b/B4s-linear-spectral/reexec-t1220-b1229c/AMEND_t1220-663391.md d03feeaeaecec72277ba15e47ddb26cb7a0bd91b4c2bbc2d671470e135f3b909
+historical digest only, amended research/track-b/B4s-linear-spectral/reexec-t1220-b1229c/REPORT.md
+disposition hashes and lengths verified 71
+whole revision manifest unequal, disclosed changes data/lab/b4s/reexec-t1220-b1229c/SHA256SUMS.txt data/lab/b4s/reexec-t1220-b1229c/g5_controls.log data/lab/b4s/reexec-t1220-b1229c/manifest_r3_check.txt research/track-b/B4s-linear-spectral/reexec-t1220-b1229c/REPORT.md sim/lab/b4s/reexec_t1220-b1229c/g5_controls.sh sim/lab/b4s/reexec_t1220-b1229c/g5_outcome.py sim/lab/b4s/reexec_t1220-b1229c/manifest_scope.sh
+frozen_manifest equal 58 06d5fe546f0d46525b4436424fc44f31e972089e4119e8cb7f617d7b8e8cc17f
+manifest archive entries rehashed 9
+manifest equal 15 29c49bbd0edb048aa04ec0b6d297f2269663586006feffb3d146e7028b35fd3d
+data/lab/b4s/reexec-t1220-b1229c checksums verified 50 unavailable scratch
+A file spectrum_summary.csv byte-identical: False
+A file spectrum_supplementary_h005.csv byte-identical: False
+A file top_eigenvalues.csv byte-identical: False
+A file background.csv byte-identical: False
+A file verdicts.csv byte-identical: False
+A top_eigenvalues rows identical: 410/480
+A background.csv rows identical: 21/22
+A max_re string-identical: summary 41/48, supplementary 12/12
+A spurious_floor string-identical: summary 41/48, supplementary 12/12
+A supplementary l=0 zero1_abs matches 4 of 4
+A l=0 zero1_abs string-identical: 12/16
+A omega=0.300 l=0  IDENTICAL
+A run=FFFS archive=FFFS
+A omega=0.300 l=0 H0a CONFIRMED
+A omega=0.300 l=1  IDENTICAL
+A omega=0.300 l=1 H12 CONFIRMED
+A omega=0.300 l=2  IDENTICAL
+A omega=0.300 l=2 H12 CONFIRMED
+A omega=0.474 l=0  IDENTICAL
+A run=FFFF archive=FFFF
+A omega=0.474 l=0 H0a CONFIRMED
+A omega=0.474 l=1  IDENTICAL
+A omega=0.474 l=1 H12 CONFIRMED
+A omega=0.474 l=2  IDENTICAL
+A omega=0.474 l=2 H12 CONFIRMED
+A omega=0.700 l=0  IDENTICAL
+A run=SSSS archive=SSSS
+A omega=0.700 l=0 H0a CONFIRMED
+A omega=0.700 l=1  IDENTICAL
+A omega=0.700 l=1 H12 CONTRADICTED
+A omega=0.700 l=2  IDENTICAL
+A omega=0.700 l=2 H12 CONFIRMED
+A omega=0.900 l=0  IDENTICAL
+A run=SFFF archive=SFFF
+A omega=0.900 l=0 H0a CONFIRMED
+A omega=0.900 l=1  IDENTICAL
+A omega=0.900 l=1 H12 CONFIRMED
+A omega=0.900 l=2  IDENTICAL
+A omega=0.900 l=2 H12 CONFIRMED
+A post hoc verdict-table peak 1.320615E-7
+A post hoc archive peak omega l h R 1.320615E-7 0.300 0 0.100 60.0
+A post hoc verdict-table peak 1.320615E-7
+A post hoc run peak omega l h R 1.320615E-7 0.300 0 0.100 60.0
+A CATEGORY_BINDING=BINDING-VERDICTS-REPRODUCED
+A CATEGORY_PHYSICS=PHYSICS-REPRODUCED
+A GROWING_THRESHOLD=NOT CROSSED
+A B4S14_MOVEMENT=NOT OBSERVED
+A H12 H0a H0b_changed 7 4 0 R2 failures []
+B file spectrum_summary.csv byte-identical: False
+B file spectrum_supplementary_h005.csv byte-identical: False
+B file top_eigenvalues.csv byte-identical: False
+B file background.csv byte-identical: False
+B file verdicts.csv byte-identical: False
+B top_eigenvalues rows identical: 360/480
+B background.csv rows identical: 21/22
+B max_re string-identical: summary 36/48, supplementary 11/12
+B spurious_floor string-identical: summary 36/48, supplementary 11/12
+B supplementary l=0 zero1_abs matches 3 of 4
+B l=0 zero1_abs string-identical: 12/16
+B omega=0.300 l=0  IDENTICAL
+B run=FFFS archive=FFFS
+B omega=0.300 l=0 H0a CONFIRMED
+B omega=0.300 l=1  IDENTICAL
+B omega=0.300 l=1 H12 CONFIRMED
+B omega=0.300 l=2  IDENTICAL
+B omega=0.300 l=2 H12 CONFIRMED
+B omega=0.474 l=0  IDENTICAL
+B run=FFFF archive=FFFF
+B omega=0.474 l=0 H0a CONFIRMED
+B omega=0.474 l=1  IDENTICAL
+B omega=0.474 l=1 H12 CONFIRMED
+B omega=0.474 l=2  IDENTICAL
+B omega=0.474 l=2 H12 CONFIRMED
+B omega=0.700 l=0  IDENTICAL
+B run=SSSS archive=SSSS
+B omega=0.700 l=0 H0a CONFIRMED
+B omega=0.700 l=1  IDENTICAL
+B omega=0.700 l=1 H12 CONTRADICTED
+B omega=0.700 l=2  IDENTICAL
+B omega=0.700 l=2 H12 CONFIRMED
+B omega=0.900 l=0  IDENTICAL
+B run=SFFF archive=SFFF
+B omega=0.900 l=0 H0a CONFIRMED
+B omega=0.900 l=1  IDENTICAL
+B omega=0.900 l=1 H12 CONFIRMED
+B omega=0.900 l=2  IDENTICAL
+B omega=0.900 l=2 H12 CONFIRMED
+B post hoc verdict-table peak 1.320615E-7
+B post hoc archive peak omega l h R 1.320615E-7 0.300 0 0.100 60.0
+B post hoc verdict-table peak 1.320615E-7
+B post hoc run peak omega l h R 1.320615E-7 0.300 0 0.100 60.0
+B CATEGORY_BINDING=BINDING-VERDICTS-REPRODUCED
+B CATEGORY_PHYSICS=PHYSICS-REPRODUCED
+B GROWING_THRESHOLD=NOT CROSSED
+B B4S14_MOVEMENT=NOT OBSERVED
+B H12 H0a H0b_changed 7 4 0 R2 failures []
+C file spectrum_summary.csv byte-identical: False
+C file spectrum_supplementary_h005.csv byte-identical: False
+C file top_eigenvalues.csv byte-identical: False
+C file background.csv byte-identical: True
+C file verdicts.csv byte-identical: False
+C top_eigenvalues rows identical: 460/480
+C background.csv rows identical: 22/22
+C max_re string-identical: summary 46/48, supplementary 12/12
+C spurious_floor string-identical: summary 46/48, supplementary 12/12
+C supplementary l=0 zero1_abs matches 4 of 4
+C l=0 zero1_abs string-identical: 15/16
+C omega=0.300 l=0  IDENTICAL
+C run=FFFS archive=FFFS
+C omega=0.300 l=0 H0a CONFIRMED
+C omega=0.300 l=1  IDENTICAL
+C omega=0.300 l=1 H12 CONFIRMED
+C omega=0.300 l=2  IDENTICAL
+C omega=0.300 l=2 H12 CONFIRMED
+C omega=0.474 l=0  IDENTICAL
+C run=FFFF archive=FFFF
+C omega=0.474 l=0 H0a CONFIRMED
+C omega=0.474 l=1  IDENTICAL
+C omega=0.474 l=1 H12 CONFIRMED
+C omega=0.474 l=2  IDENTICAL
+C omega=0.474 l=2 H12 CONFIRMED
+C omega=0.700 l=0  IDENTICAL
+C run=SSSS archive=SSSS
+C omega=0.700 l=0 H0a CONFIRMED
+C omega=0.700 l=1  IDENTICAL
+C omega=0.700 l=1 H12 CONFIRMED
+C omega=0.700 l=2  IDENTICAL
+C omega=0.700 l=2 H12 CONFIRMED
+C omega=0.900 l=0  IDENTICAL
+C run=SFFF archive=SFFF
+C omega=0.900 l=0 H0a CONFIRMED
+C omega=0.900 l=1  IDENTICAL
+C omega=0.900 l=1 H12 CONFIRMED
+C omega=0.900 l=2  IDENTICAL
+C omega=0.900 l=2 H12 CONFIRMED
+C post hoc verdict-table peak 1.320615E-7
+C post hoc archive peak omega l h R 1.320615E-7 0.300 0 0.100 60.0
+C post hoc verdict-table peak 1.320615E-7
+C post hoc run peak omega l h R 1.320615E-7 0.300 0 0.100 60.0
+C CATEGORY_BINDING=BINDING-VERDICTS-REPRODUCED
+C CATEGORY_PHYSICS=PHYSICS-REPRODUCED
+C GROWING_THRESHOLD=NOT CROSSED
+C B4S14_MOVEMENT=NOT OBSERVED
+C H12 H0a H0b_changed 8 4 0 R2 failures []
+D file spectrum_summary.csv byte-identical: False
+D file spectrum_supplementary_h005.csv byte-identical: False
+D file top_eigenvalues.csv byte-identical: False
+D file background.csv byte-identical: False
+D file verdicts.csv byte-identical: False
+D top_eigenvalues rows identical: 380/480
+D background.csv rows identical: 21/22
+D max_re string-identical: summary 38/48, supplementary 11/12
+D spurious_floor string-identical: summary 38/48, supplementary 11/12
+D supplementary l=0 zero1_abs matches 3 of 4
+D l=0 zero1_abs string-identical: 12/16
+D omega=0.300 l=0  IDENTICAL
+D run=FFFS archive=FFFS
+D omega=0.300 l=0 H0a CONFIRMED
+D omega=0.300 l=1  IDENTICAL
+D omega=0.300 l=1 H12 CONFIRMED
+D omega=0.300 l=2  IDENTICAL
+D omega=0.300 l=2 H12 CONFIRMED
+D omega=0.474 l=0  IDENTICAL
+D run=FFFF archive=FFFF
+D omega=0.474 l=0 H0a CONFIRMED
+D omega=0.474 l=1  IDENTICAL
+D omega=0.474 l=1 H12 CONFIRMED
+D omega=0.474 l=2  IDENTICAL
+D omega=0.474 l=2 H12 CONFIRMED
+D omega=0.700 l=0  IDENTICAL
+D run=SSSS archive=SSSS
+D omega=0.700 l=0 H0a CONFIRMED
+D omega=0.700 l=1  IDENTICAL
+D omega=0.700 l=1 H12 CONTRADICTED
+D omega=0.700 l=2  IDENTICAL
+D omega=0.700 l=2 H12 CONFIRMED
+D omega=0.900 l=0  IDENTICAL
+D run=SFFF archive=SFFF
+D omega=0.900 l=0 H0a CONFIRMED
+D omega=0.900 l=1  IDENTICAL
+D omega=0.900 l=1 H12 CONFIRMED
+D omega=0.900 l=2  IDENTICAL
+D omega=0.900 l=2 H12 CONFIRMED
+D post hoc verdict-table peak 1.320615E-7
+D post hoc archive peak omega l h R 1.320615E-7 0.300 0 0.100 60.0
+D post hoc verdict-table peak 1.320615E-7
+D post hoc run peak omega l h R 1.320615E-7 0.300 0 0.100 60.0
+D CATEGORY_BINDING=BINDING-VERDICTS-REPRODUCED
+D CATEGORY_PHYSICS=PHYSICS-REPRODUCED
+D GROWING_THRESHOLD=NOT CROSSED
+D B4S14_MOVEMENT=NOT OBSERVED
+D H12 H0a H0b_changed 7 4 0 R2 failures []
+AB G5-CLOSED-VERDICT-FIELDS agrees
+CD G5-CLOSED-VERDICT-FIELDS agrees

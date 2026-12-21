@@ -1,0 +1,24 @@
+seal research/track-b/repro-g6-t1220-930aba/PREREG.md 456ce765a59d1f2e0c33534a266285f6d7d8eca6b18442187179dc0dd0b6371b
+seal research/track-b/repro-g6-t1220-930aba/AMENDMENT-A1.md 3f229c76e47512b40dec908a05652a225698c8c5e693c78b18a9337454b3e129
+manifest archive entries rehashed 46
+manifest equal 54 25b5cf2c49e683f4e8ea97e669a158e9ebf8780229d0cf7c96b40bec93aa0308
+data/lab/repro_g6_t1220-930aba checksums verified 26 unavailable scratch
+projection checks passed, simulation seconds 198.03
+summary.csv LF split incl. terminal empty 10 bytes equal False binding misses 0
+timeseries.csv LF split incl. terminal empty 5130 bytes equal False binding misses 0
+comparison.csv LF split incl. terminal empty 70 bytes equal False binding misses 0
+B1 REPRODUCED-WITHIN-TOLERANCE log agrees only
+G_h32 LF split 44 reported differing lines 39 eligible ROWs 39 binding misses 0
+G_h32 REPRODUCED-WITHIN-TOLERANCE log agrees only
+G_r80 LF split 25 reported differing lines 20 eligible ROWs 20 binding misses 0
+G_r80 REPRODUCED-WITHIN-TOLERANCE log agrees only
+G_ref LF split 44 reported differing lines 39 eligible ROWs 39 binding misses 0
+G_ref REPRODUCED-WITHIN-TOLERANCE log agrees only
+G_h16 LF split 44 reported differing lines 39 eligible ROWs 39 binding misses 0
+G_h16 REPRODUCED-WITHIN-TOLERANCE log agrees only
+force_table.csv selected rows 16 log identical
+verdict.csv selected rows 36 log identical
+FT REPRODUCED-BYTE-IDENTICAL log agrees only
+A1-b log only, zero cited column changes
+outside FT {'test': 'c', 'grid': 'G_r52', 'R0': '36', 'metric': 'D1/Fcorr-1', 'value': '-0.0371643', 'threshold': '0.02', 'pass_': 'False'}
+outside FT {'test': 'c', 'grid': 'G_z60', 'R0': '36', 'metric': 'D1/Fcorr-1', 'value': '-0.0239105', 'threshold': '0.02', 'pass_': 'False'}

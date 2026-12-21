@@ -1,0 +1,19 @@
+REJECTED C1 stage-2c verdict changed: exit 1; expected D5; FAIL D5 stage-2c governing verdict not NOT-REPRODUCED
+REJECTED C2 OD-013 marker removed: exit 1; expected C1; FAIL C1 G7-2c: required phrase missing: 'final wording pending OD-013'
+REJECTED C3 G6 exclusion removed: exit 1; expected C1; FAIL C1 G6: required phrase missing: 'Excluded from this reproduction statement: the smaller-box test (c) failures at $R_0=36$ on G_r52 and 
+REJECTED C4 G5 peak cited as binding: exit 1; expected D2; FAIL D2 G5 peak cited as binding: binding: peak
+REJECTED C5 full-entry claim for B4K-06: exit 1; expected D3; FAIL D3 full-entry reproduction claim for B4K-06: reproduction of the full entries B4K-06, B4K-07 or B4K-08 (restriction
+REJECTED C6 number changed 1.9194->1.9195: exit 1; expected B3; FAIL B3 G7-2d: declared token '1.9194' absent from row (changed number?)
+REJECTED C7 register Status cell changed (B6D-31): exit 1; expected F2; FAIL F2 register changed outside the additive r16 note and table (Status/Kind/Reviews/label cells included)
+REJECTED C8 line outside §10 changed: exit 1; expected F1; FAIL F1 report changed outside §10.4/§10.5 and the r22 header line
+REJECTED C9 G3 open gap altered: exit 1; expected C2; FAIL C2 G3 open-gap row changed or missing
+REJECTED C10 unchanged G4 row mutated (8 -> 99 items): exit 1; expected F3; FAIL F3 an unchanged line of §10.4/§10.5 (G3, G4, U10-1..U10-13, bullets) or elsewhere differs from the pinned text
+REJECTED C11 unchanged U10-11 row mutated: exit 1; expected F3; FAIL F3 an unchanged line of §10.4/§10.5 (G3, G4, U10-1..U10-13, bullets) or elsewhere differs from the pinned text
+REJECTED C12 full-entry claim for B6C-12: exit 1; expected D3; FAIL D3 full-entry reproduction claim for B6C-12: reproduction of the full entries B6C-12, B1-02 to B1-10 or B1-19 (rest
+REJECTED C13 full-entry claim for B4S-01: exit 1; expected D3; FAIL D3 full-entry reproduction claim for B4S-01: reproduction of the full entries B4S-01, B4S-02, B4S-03 or B4S-14 (res
+REJECTED C14 'OD-013 is resolved' in D1 r16 note body: exit 1; expected D1; FAIL D1 open owner decision treated as resolved: OD-013 is resolved
+REJECTED C15 G6 never-re-run count changed 13 -> 18: exit 1; expected E2; FAIL E2 G6 inventory sentence does not match the inventory CSVs: 13 of 25 family rows have no re-execution record (7 NO-RECOR
+REJECTED C16 G6 P7-scope phrase removed: exit 1; expected C1; FAIL C1 G6: required phrase missing: 'not that a family was never re-run'
+REJECTED C17 G5 command reverted to direct g5_final.sh: exit 1; expected D7; FAIL D7 G5 documents g5_final.sh as a direct command
+REJECTED C18 LaTeX-bar register row B4K-22 mutated (register_fields.py): exit 1; expected CHANGED B4K-22; CHANGED B4K-22
+controls: 18/18 rejected with the named diagnostic -> PASS

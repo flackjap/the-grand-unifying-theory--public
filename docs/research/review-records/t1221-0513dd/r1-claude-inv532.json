@@ -1,0 +1,158 @@
+{
+  "schema": "gutlab-review-record/1",
+  "task_id": "t1221-0513dd",
+  "task_title": "Blind cross-provider text audit of technical-report §7.1 and §§7.9–7.12 (negative-results section: scope, operational failures, N3/model-assumptions register, unregistered statements, strongest-claims",
+  "track": "D",
+  "task_author_provider": "antigravity",
+  "reviewer_provider": "claude",
+  "reviewer_model": "claude-opus-5-5",
+  "reviewer_session": "ccf500ee-9a07-4c70-b28b-87d494a55e66",
+  "invocation_id": 532,
+  "reviewed_at": "2026-12-21T12:17:08+01:00",
+  "independence": "cross-provider",
+  "revision": 1,
+  "reviewed_patch_sha256": "c8d3155d94430f229a038c33c85dc9dfb34dd9ffaeaf492f775119ffc286c49d",
+  "integrated_revision": true,
+  "commit_sha": "988a4c6976e388d530de42786c57616af90e0a21",
+  "pr": "https://github.com/flackjap/the-grand-unifying-theory/pull/127",
+  "verdict": "accept",
+  "review": {
+    "verdict": "accept",
+    "summary": "Revision 1 of the cross-provider, advance-sealed text audit of TECHNICAL_REPORT.md §7.1 and §§7.9–7.12 is reproducible and its findings hold up against the sources. I confirmed the target and PREREG hashes. Running the control generator from seed 20261221 on an isolated scratch copy reproduces the sealed controls_key hash f287f208… exactly. My own mechanical extraction finds the same 53 units, each listed once in statements, verdicts and primary_trace, with verbatim text. All 54 in-scope [reg: ID; KIND; STATUS] tags match the register's Kind and Status cells, which supports 0 STATUS-MISMATCH. A mechanical scan confirms that L801, L802 and L809 are the only rows mixing Kind labels in the statement column. The author's stale-locator findings are correct: :41 and :69 are blank, :228 is B4K-22, :64 is the §3.2 B4S-14 row, and OWNER_DECISIONS.md:31 is inside OD-007. The dgeev split-type sentences quoted by U7-23 and U7-36 no longer appear anywhere in §§7.2–7.8, while every other quoted 'Fixed:' phrase is still present. The P1 omission at L771 and the §3.20 omission at L761 are confirmed. The read-only check_section7.py result and the regression suite (30 passed, 0 failed) both reproduce. There are no critical or major issues. Two minor issues remain. First, the rationale and proposed wording for the B6b unit at L754 treat the OD-002 significance text as owner-governing, which is contestable. The proposal also repeats 'without scientific adjudication' although the daily report records a scientific review outcome. Second, two of the author's own locators are off by one line. The verdict is accept.",
+    "findings": [
+      {
+        "id": "R1",
+        "severity": "minor",
+        "target": "research/track-d/D2-s7rest-xverify-t1221-0513dd/VERIFICATION.md §2 item 1 (L754, U009) and verdicts.csv row 754",
+        "finding": "The NEEDS-QUALIFICATION grade at L754 rests on treating OD-002's 'Significance' sentence as governing because OD-002 is 'owner-resolved'. The owner resolved only the scratch-policy option (a); the owner did not rule on the B6b characterisation. The more detailed record, the 2026-12-02 daily report, says the reviewer assessed the scientific content: 'Outcome: the coefficient algebra is supported' (:50), a 'Major open finding' on undressed charges (:62), and 'Critical: the write outside scope. Major: the dressed-charge ... control' (:74). The draft's 'its scientific content was not adjudicated' is therefore contradicted by that record, yet the proposed replacement wording still says 'without scientific adjudication'. The rationale also calls OD-002 'the source cited by U7-10', but U7-10 (L777) cites OWNER_DECISIONS.md:31, which is OD-007. The author grades that locator SOURCE-MISMATCH elsewhere.",
+        "evidence": "docs/research/OWNER_DECISIONS.md:111, :117; docs/research/daily-reports/2026-12-02-lab-20261202-0859-5fff.md:10, :18, :50, :62, :74; TECHNICAL_REPORT.md:754, :777",
+        "confidence": "high",
+        "requested_action": "In a later revision or in the correction-only task, describe OD-002:111 as the coordinator's significance text, not an owner adjudication. Revise the proposed L754 wording so it does not say that the scientific content was 'not adjudicated' or was rejected 'without scientific adjudication'. Instead, it should state that the rejection criterion was write scope while the review also recorded scientific findings (daily report :50, :74). Fix the 'source cited by U7-10' phrasing."
+      },
+      {
+        "id": "R2",
+        "severity": "minor",
+        "target": "VERIFICATION.md §1.3 item 2 and §2 item 4 rationale; §2 item 12 proposal",
+        "finding": "The author's own locators are off by one line in two places. D2 r18's P1 restoration for B4S-09 in §7.4 is at TECHNICAL_REPORT.md:707, not :708; line 708 is the B4K-17 OPEN_QUESTION bullet. The §7.5 massive-σ control phrase that the U7-29 split proposal says to quote is at :717, not :716; line 716 is the C1A-12/C1A-13 DERIVATION bullet. audit_tools.py check-trace verifies only that cited files exist, not that line content matches, so it cannot catch this kind of error.",
+        "evidence": "sed -n 707p / 708p / 716p / 717p publication/2026-12/TECHNICAL_REPORT.md; awk index search places 'was run at one frequency with a pure-Yukawa outer boundary condition' at line 717 only",
+        "confidence": "high",
+        "requested_action": "Correct :708→:707 and :716→:717 in VERIFICATION.md, verdicts.csv and primary_trace.csv wherever they occur. Consider adding a line-content spot check to check-trace."
+      },
+      {
+        "id": "R3",
+        "severity": "suggestion",
+        "target": "controls.log / controls_key.csv",
+        "finding": "Only 6 of the 12 controls mutate FAITHFUL originals, which the author discloses. The two 'premise' controls (U014, U035) change the eligibility status ('not yet eligible' to 'already certified eligible') rather than dropping a premise, and both mutate originals that were already non-FAITHFUL. The premise class is therefore not exercised discriminatingly. The task criterion of at least 10 altered variants, all flagged, is met literally.",
+        "evidence": "controls_key.csv rows U014, U035; controls.log DISCRIMINATING_CONTROLS line",
+        "confidence": "high",
+        "requested_action": "No change is needed for acceptance. In future audits, draw at least one premise-dropping control from a FAITHFUL unit."
+      }
+    ],
+    "reproduced": [
+      {
+        "cmd": "shasum -a 256 research/track-d/D2-s7rest-xverify-t1221-0513dd/PREREG.md publication/2026-12/{TECHNICAL_REPORT,CLAIMS_REGISTER,REFERENCES}.md",
+        "matched": true,
+        "notes": "PREREG 81e676e5…5d8b, and all three target hashes match the hashes recorded in PREREG §2."
+      },
+      {
+        "cmd": "awk CRLF-restore controls_key.csv | shasum -a 256; LAB_SCRATCH=<scratch> python3 -I <scratch copy>/audit_tools.py prepare --seed 20261221",
+        "matched": true,
+        "notes": "Both give f287f208632ad9d008ffcd512d7a0b64ab3e678877fcc9888639c57eb1ea27dc. Prepare generated 12 controls (2 per class) and a 65-row pool on an isolated copy under data/lab/scratch/rev/root."
+      },
+      {
+        "cmd": "python3 -I data/lab/d2_s7rest_xverify_t1221-0513dd/audit_tools.py check-trace",
+        "matched": true,
+        "notes": "TRACE_CHECK_OK rows=53 unique_paths=30 path_refs=126 missing_paths=0"
+      },
+      {
+        "cmd": "python3 -I data/lab/scratch/rev/cov.py (independent extraction per PREREG §4)",
+        "matched": true,
+        "notes": "53 units; statements, verdicts and primary_trace each have 0 duplicates, 0 missing and 0 extra; statement text is verbatim for all 53."
+      },
+      {
+        "cmd": "python3 -I data/lab/scratch/rev/tagcheck.py (all [reg:] tags in L667-671, L750-820 vs register main-table Kind/Status)",
+        "matched": true,
+        "notes": "54 of 54 tags match, which independently supports zero STATUS-MISMATCH and no tag-level KIND errors."
+      },
+      {
+        "cmd": "python3 -I data/lab/scratch/rev/kindmix.py",
+        "matched": true,
+        "notes": "Statement-column Kind mixing occurs only at L801, L802 and L809. Kinds other than the row label appear outside the statement column only at L792, L797, L798, L805, L810, L811 and L816, exactly as the author reports."
+      },
+      {
+        "cmd": "python3 -I sim/lab/d2_report/check_section7.py",
+        "matched": true,
+        "notes": "RESULT: FAIL (14 failures; rules A1,N1,S0). A1 fails for U7-23, U7-36, U7-37 and U7-42, as the author reports. Run read-only."
+      },
+      {
+        "cmd": "awk phrase search in TECHNICAL_REPORT.md L672-749 for every quoted 'Fixed:' phrase",
+        "matched": true,
+        "notes": "Found at lines 683, 689, 717, 741 and 743. The phrase 'attributed to the `dgeev` split type' is absent, which confirms the SOURCE-MISMATCH grades at L795 and L808."
+      },
+      {
+        "cmd": "g++ <Makefile CXXFLAGS> -o data/lab/scratch/rev/verify_regressions sim/verify_regressions.cpp && ./data/lab/scratch/rev/verify_regressions",
+        "matched": true,
+        "notes": "SUMMARY: 30 passed, 0 failed (Apple clang 21.0.0, Python 3.14.8). This is equivalent to `make verify` but built in scratch to avoid writing into sim/."
+      },
+      {
+        "cmd": "sed/awk on cited locators (TECHNICAL_REPORT.md :41,:64,:69,:134,:226,:228,:352,:364,:371,:384,:707,:708,:716,:717; OWNER_DECISIONS.md:31,:111; OPERATIONS_ASSESSMENT :25,:33-35,:76-88; daily report :10,:18,:50,:62,:74; step3/summary.txt:1,:24; B2 criteria :139-145; B4s REPORT :229-251)",
+        "matched": true,
+        "notes": "All of the author's stale-locator findings are confirmed. The FAITHFUL primary sources I spot-checked (U7-3, U7-9, U7-11, U7-12, U7-16, U7-17) support their rows. Two of the author's own locators are off by one line (see finding R2)."
+      }
+    ],
+    "claim_dispositions": [
+      {
+        "statement": "PREREG.md was written and SHA-256 sealed before any in-scope body, register, reference or primary-source line was read, fixing hashes, ranges, extraction rule, taxonomy, tie-break and control design.",
+        "disposition": "supported_with_caveats",
+        "notes": "The hash and content are verified, and the seal fixes all the listed elements. Seal timing is self-attested and cannot be verified independently, which the author discloses."
+      },
+      {
+        "statement": "53 units across §7.1 (2), §7.9 (6), §7.10 (2), §7.11 (17), §7.12 (26) with exact 1-to-1 coverage; tally 37 FAITHFUL / 16 non-FAITHFUL (8 SOURCE-MISMATCH, 3 NEEDS-QUALIFICATION, 3 KIND-MISMATCH, 2 MISSING-PREMISE).",
+        "disposition": "supported",
+        "notes": "My independent extraction reproduces the 53 units and the coverage. The tally matches verdicts.csv. The L809 regrade was made after unblinding, which is disclosed."
+      },
+      {
+        "statement": "12/12 controls flagged non-FAITHFUL; 6/6 discriminating; sealed CRLF key hash reproduces.",
+        "disposition": "supported_with_caveats",
+        "notes": "The key hash reproduces exactly from the seed. Pool grades were not re-graded by me; the controls.log rationales match the key. Only 6 controls are discriminating, and the 'premise' class is exercised only on originals that were already non-FAITHFUL (finding R3)."
+      },
+      {
+        "statement": "Exactly three §7.12 rows (L801, L802, L809) are KIND-MISMATCH under a uniform statement-column rule.",
+        "disposition": "supported",
+        "notes": "Reproduced by a mechanical scan. The rule was formulated after unblinding, which is disclosed, and it is applied uniformly."
+      },
+      {
+        "statement": "U7-23 (L795) and U7-36 (L808) are SOURCE-MISMATCH because they quote dgeev split-type sentences removed from §7.4 per r12/drafts.",
+        "disposition": "supported",
+        "notes": "The quoted phrase is absent from §§7.2–7.8. r12/drafts at CLAIMS_REGISTER.md:1408 confirms the removal, and the A1 checker corroborates it."
+      },
+      {
+        "statement": "Six §7.11/§7.12 rows have stale locators (SOURCE-MISMATCH), and U7-8 cites a bullet heading (:76) instead of :88 (NEEDS-QUALIFICATION).",
+        "disposition": "supported",
+        "notes": "Every cited line was checked directly and the author's descriptions are correct."
+      },
+      {
+        "statement": "L761 omits the §3.20 B4k register and U7-4 (L771) omits premise P1 (MISSING-PREMISE).",
+        "disposition": "supported_with_caveats",
+        "notes": "Both are substantively confirmed (§3.20 is at :295; P1 is in B4S-09 and B4s REPORT :229, :247). The author's locator for P1 in §7.4 should be :707, not :708 (finding R2)."
+      },
+      {
+        "statement": "Every §7.9 unit says operational failures are not evidence; L754 graded NEEDS-QUALIFICATION with OD-002 treated as governing over the daily report.",
+        "disposition": "supported_with_caveats",
+        "notes": "The policy-compliance part is confirmed. Treating the OD-002 significance text as owner-governing is contestable, and the proposed wording keeps 'without scientific adjudication' despite daily report :50 and :74 (finding R1)."
+      },
+      {
+        "statement": "Zero in-scope units cite an external literature key; no unretrieved source marked verified.",
+        "disposition": "supported",
+        "notes": "No literature key appears in L667-671 or L750-820. The author's result has an empty references list."
+      },
+      {
+        "statement": "make verify passes (30 passed, 0 failed) with 11 in-scope plain-text artifacts and nothing modified outside scope.",
+        "disposition": "supported",
+        "notes": "The equivalent build and run in scratch gives 30 passed, 0 failed. The patch has 11 files, all under scope_paths, 162,608 bytes, with no binaries."
+      }
+    ],
+    "independence_note": "I wrote none of the work under review. I independently checked the PREREG and target hashes. I reproduced the control-key hash by running audit_tools.py prepare on an isolated scratch copy, and I re-ran check-trace and check_section7.py read-only. I built and ran the verify_regressions suite in scratch (30 passed, 0 failed). I wrote my own scripts in data/lab/scratch/rev/ for unit extraction and coverage, for comparing every in-scope [reg:] Kind and Status tag against the register's main-table cells, and for scanning Kind mixing per column. I directly read the report lines behind every stale-locator claim, the §7.4 text and the r12/drafts note, the quoted 'Fixed:' phrases, and the primary sources for several FAITHFUL units: the operations assessment, OWNER_DECISIONS, the 2026-12-02 daily report, the step3 summary, the B2 criteria and the B4s REPORT. I did not re-grade the blind pool and did not verify the seal timing; the latter is self-attested and cannot be checked. I wrote nothing outside data/lab/scratch/."
+  },
+  "note": "Recorded verbatim by the lab runner from its local invocation log, under owner decision OD-003 (option A). This record is provenance only. It does not change the status of any claim; claims-register updates require a reviewed lab PR."
+}

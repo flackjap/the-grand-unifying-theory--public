@@ -1,0 +1,87 @@
+[
+ {
+  "phase": "prep",
+  "command": "sh sim/lab/b4k/run_step3c.sh prep",
+  "cwd": "repository root",
+  "overrides": {
+   "B4K3C_OUT": "$LAB_SCRATCH/reexec_t1221/out",
+   "B4K3C_SCRATCH": "$LAB_SCRATCH/reexec_t1221/scr",
+   "TMPDIR": "$LAB_SCRATCH/reexec_t1221/tmp"
+  },
+  "prereg_sha_start": "ab6d36f825dc54ff11ad929f091cee803572e4f7192016203ce37e8478109fef",
+  "prereg_ok_start": true,
+  "total_used_before_s": 0,
+  "cap_seconds": 540.0,
+  "start_utc": "2026-12-21T11:31:58Z",
+  "end_utc": "2026-12-21T11:32:03Z",
+  "wall_seconds": 5.1,
+  "exit_code": 0,
+  "timed_out": false,
+  "prereg_sha_end": "ab6d36f825dc54ff11ad929f091cee803572e4f7192016203ce37e8478109fef",
+  "prereg_ok_end": true
+ },
+ {
+  "phase": "A",
+  "command": "sh sim/lab/b4k/run_step3c.sh A",
+  "cwd": "repository root",
+  "overrides": {
+   "B4K3C_OUT": "$LAB_SCRATCH/reexec_t1221/out",
+   "B4K3C_SCRATCH": "$LAB_SCRATCH/reexec_t1221/scr",
+   "TMPDIR": "$LAB_SCRATCH/reexec_t1221/tmp"
+  },
+  "prereg_sha_start": "ab6d36f825dc54ff11ad929f091cee803572e4f7192016203ce37e8478109fef",
+  "prereg_ok_start": true,
+  "total_used_before_s": 5.1,
+  "cap_seconds": 540.0,
+  "start_utc": "2026-12-21T11:32:07Z",
+  "end_utc": "2026-12-21T11:40:54Z",
+  "wall_seconds": 526.5,
+  "exit_code": 0,
+  "timed_out": false,
+  "prereg_sha_end": "ab6d36f825dc54ff11ad929f091cee803572e4f7192016203ce37e8478109fef",
+  "prereg_ok_end": true
+ },
+ {
+  "phase": "B",
+  "command": "sh sim/lab/b4k/run_step3c.sh B",
+  "cwd": "repository root",
+  "overrides": {
+   "B4K3C_OUT": "$LAB_SCRATCH/reexec_t1221/out",
+   "B4K3C_SCRATCH": "$LAB_SCRATCH/reexec_t1221/scr",
+   "TMPDIR": "$LAB_SCRATCH/reexec_t1221/tmp"
+  },
+  "prereg_sha_start": "ab6d36f825dc54ff11ad929f091cee803572e4f7192016203ce37e8478109fef",
+  "prereg_ok_start": true,
+  "total_used_before_s": 531.6,
+  "cap_seconds": 540.0,
+  "start_utc": "2026-12-21T11:41:04Z",
+  "end_utc": "2026-12-21T11:50:04Z",
+  "wall_seconds": 540.1,
+  "exit_code": -9,
+  "timed_out": true,
+  "prereg_sha_end": "ab6d36f825dc54ff11ad929f091cee803572e4f7192016203ce37e8478109fef",
+  "prereg_ok_end": true
+ },
+ {
+  "phase": "finish",
+  "command": "sh sim/lab/b4k/run_step3c.sh finish",
+  "cwd": "repository root",
+  "overrides": {
+   "B4K3C_OUT": "$LAB_SCRATCH/reexec_t1221/out",
+   "B4K3C_SCRATCH": "$LAB_SCRATCH/reexec_t1221/scr",
+   "TMPDIR": "$LAB_SCRATCH/reexec_t1221/tmp"
+  },
+  "prereg_sha_start": "ab6d36f825dc54ff11ad929f091cee803572e4f7192016203ce37e8478109fef",
+  "prereg_ok_start": true,
+  "total_used_before_s": 1071.7,
+  "cap_seconds": 428.3,
+  "start_utc": "2026-12-21T11:50:10Z",
+  "end_utc": "2026-12-21T11:50:11Z",
+  "wall_seconds": 0.2,
+  "exit_code": 0,
+  "timed_out": false,
+  "prereg_sha_end": "ab6d36f825dc54ff11ad929f091cee803572e4f7192016203ce37e8478109fef",
+  "prereg_ok_end": true,
+  "missing_outputs": []
+ }
+]

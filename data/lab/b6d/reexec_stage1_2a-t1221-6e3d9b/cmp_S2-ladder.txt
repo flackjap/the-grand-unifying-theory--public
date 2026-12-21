@@ -1,0 +1,7 @@
+S2-ladder (stage2a, binding): REPRODUCED-BYTE-IDENTICAL
+coverage complete: 13 producing phases clean (build, gate, collect, pilot, ladder h32, ladder h16_24, ladder h16_30, ladder h16_36, ladder r80, ladder ref_24, ladder r52, ladder z60, collect#2)
+regenerated: data/lab/b6d/reexec_stage1_2a-t1221-6e3d9b/regen/stage2/ladder.csv
+committed:   data/lab/b6d/stage2/ladder.csv
+dropped (timing, PREREG sec. 4): ['wall_s']
+rows: regenerated 120, committed 120; columns compared 47
+all 5640 cells identical after normalisation

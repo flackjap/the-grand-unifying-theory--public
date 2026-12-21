@@ -1,0 +1,127 @@
+{
+  "schema": "gutlab-review-record/1",
+  "task_id": "t1221-9da2ce",
+  "task_title": "Independent cross-provider re-scoring audit of the four same-provider-reviewed reproduction verdicts (G1/G2 B4k steps 3a/3b, G7 stage-2d B6d, G6 B1 TEST 2 + B6c ladders, G5 B4s spectra); finishing, si",
+  "track": "B",
+  "task_author_provider": "codex",
+  "reviewer_provider": "claude",
+  "reviewer_model": "claude-opus-5-5",
+  "reviewer_session": "f21c42ed-97cc-4ec3-8cc5-3ae2a019dc58",
+  "invocation_id": 507,
+  "reviewed_at": "2026-12-21T08:17:14+01:00",
+  "independence": "cross-provider",
+  "revision": 0,
+  "reviewed_patch_sha256": "ffa51fad66f867520110dc6c632fabebd77c3e114b1484bb5b0d7d475949fc41",
+  "integrated_revision": true,
+  "commit_sha": "415d751f8123b80fb80546bb084933da72665891",
+  "pr": "https://github.com/flackjap/the-grand-unifying-theory/pull/124",
+  "verdict": "accept",
+  "review": {
+    "verdict": "accept",
+    "summary": "The audit applies the task's sealed category rule correctly. I re-ran the author's comparator and it regenerated all seven committed outputs byte for byte, with all checksums and the protocol seal verifying. A comparator I wrote myself in scratch agrees on every binding field. G1/G2: 0 binding differences, and rule (a) tallies are FAIL 4/PASS 1 and FAIL 1/PASS 2. G7-2d: ladder, extrapolation, control and derivation are byte-identical, ck_rows has 0 non-wall differences, and the VERDICT and X3 lines are equal. G5: 0 R1 flag differences in A–D, no Re λ ≥ 1e-3, and the peak is 1.320615E-7 in every run. Each claim-bearing field that the author marks nonbinding is checked against its preregistration. B4k E3 makes S_sign, the dgeev magnitude and factor, minK_delta and the conjugacy/inertia diagnostics information-only. B6C-12, at register line 529, claims test-(c) failures on G_r52 and G_z60, which G6 P3 makes information-only and whose raw inputs were reused, not regenerated. B4S-03 claims an exact peak value that G5 R3 makes descriptive. VERDICT-NOT-SUPPORTED therefore follows mechanically for G1/G2, G6 and G5 under the task's own definition, and the author clearly states that no execution score or observed value changed. G7-2d CONFIRMED is supported, since P4 binds every quantity that B6D-31 asserts. The patch adds 13 new text files (73 KB diff) inside scope_paths only. It imports no audited comparison code, edits no frozen or audited file and changes no threshold. make verify and make replay-check pass in my scratch mirror. Remaining issues are minor: some claim-category labels in AUDIT.md are misused, the family-level label does not show which entries are fully covered, and the verdict mapping is hard-coded and brittle. None of these blocks acceptance.",
+    "findings": [
+      {
+        "id": "F1",
+        "severity": "minor",
+        "target": "research/track-b/xaudit-reexec-t1221-9da2ce/AUDIT.md (family table) and data/lab/xaudit_reexec_t1221-9da2ce/verdicts.csv",
+        "finding": "The family-level VERDICT-NOT-SUPPORTED label hides that several draft-cited entries are fully covered by binding fields. A later §10.4 editor could read the label as 'nothing in the family is citable' or as 'a reproduction failed'. In fact all observed claim values matched, including every information-only results.csv cell in B4k.",
+        "evidence": "field_map.csv lists nonbinding 'none' for B4K-08, B1-08, B1-09, B1-10, B1-19 and B4S-02 (classification only), and 'none for UNDECIDED' for B6D-31. My spot comparator found that the only B4k differences are cert_seconds, seconds_lo/hi and one checks.value scratch hash. S_sign is -1 in every row in both the archive and the rerun.",
+        "confidence": "high",
+        "requested_action": "Add one column to the AUDIT table, or one CSV, giving per-entry citeability: fully binding, partially binding (list the nonbinding quantities), or not covered. State next to each NOT-SUPPORTED that it is a coverage outcome and that no binding or information-only value differed, wherever that is true."
+      },
+      {
+        "id": "F2",
+        "severity": "minor",
+        "target": "research/track-b/xaudit-reexec-t1221-9da2ce/AUDIT.md",
+        "finding": "Some claim categories are misused. The self-attested procedure paragraph is labelled MODEL_ASSUMPTION. The register table labels the result type as 'CONDITIONAL_CONSTRUCTION … DERIVED' and tags file-comparison choices as MODEL_ASSUMPTION/IMPOSED. A procedural attestation is not a model assumption.",
+        "evidence": "AUDIT.md contains the paragraphs 'MODEL_ASSUMPTION · procedure, self-attested.' and 'Result type | CONDITIONAL_CONSTRUCTION. Evidence audit given the recorded rules | DERIVED'.",
+        "confidence": "medium",
+        "requested_action": "Relabel the procedure paragraph as a self-attested procedural statement (or OPEN_QUESTION for chronology), and use NOT APPLICABLE or a plain description for the non-physical register rows."
+      },
+      {
+        "id": "F3",
+        "severity": "suggestion",
+        "target": "sim/lab/xaudit_reexec_t1221-9da2ce/audit.py:549-554",
+        "finding": "The final audit decision is hard-coded: NOT-SUPPORTED if any finding is 'major', otherwise CONFIRMED. CONFIRMED-WITH-CORRECTION and CONFIRMED-LOGS-ONLY can never be produced, even though the protocol lists them. The outputs are correct for this snapshot, since all three NOT-SUPPORTED families have a major coverage finding. But G6 would silently become CONFIRMED rather than LOGS-ONLY if its coverage finding were resolved.",
+        "evidence": "decision = \"VERDICT-NOT-SUPPORTED\" if major else \"CONFIRMED\"; the evidence column 'logs only' is set separately and never feeds the decision.",
+        "confidence": "high",
+        "requested_action": "Encode the full five-step precedence (including logs-only and correction-needed flags) so the table follows the sealed rule mechanically."
+      },
+      {
+        "id": "F4",
+        "severity": "suggestion",
+        "target": "Comparator design (fail-closed, snapshot-specific)",
+        "finding": "The comparator asserts equality with recorded per-file counts and checksums, so any mutation stops it at the first assertion. That makes it a strong reconciliation check. But its binding/information classification logic is exercised only by four synthetic asserts, not by mutation controls on the binding paths.",
+        "evidence": "In my mirror control, a one-digit change to x_inf in G7 extrapolation.csv (with SHA256SUMS updated) raised AssertionError at audit.py:272, the byte_identical check, before any binding count was reached.",
+        "confidence": "medium",
+        "requested_action": "Optionally add classify/summary unit controls, e.g. a binding cell flip giving binding=1 and a wall_s change giving excluded=1, run on in-memory copies."
+      }
+    ],
+    "reproduced": [
+      {
+        "cmd": "sh sim/lab/xaudit_reexec_t1221-9da2ce/run.sh (after backing up outputs to data/lab/scratch/rev/orig_data); diff -r against the backup",
+        "matched": true,
+        "notes": "Exit 0. PROTOCOL.md: OK, all four families checked, all seven SHA256SUMS entries OK. The regenerated directory is byte-identical to the committed one."
+      },
+      {
+        "cmd": "shasum -a 256 research/track-b/xaudit-reexec-t1221-9da2ce/PROTOCOL.md",
+        "matched": true,
+        "notes": "935c143e…fbdc2, matching PROTOCOL.sha256.txt and the author's reported digest. Seal chronology remains self-attested."
+      },
+      {
+        "cmd": "python3 -I data/lab/scratch/rev/code/mycheck.py $PWD (reviewer-written independent comparator)",
+        "matched": true,
+        "notes": "G1/G2: 0 binding differences in every E2 file. The differing fields are only cert_seconds, seconds_lo/hi and one checks.value (3b row 109, scratch dgeev hash). All verdicts are INDEX-ZERO-PROVEN, rule_a is 4F/1P and 1F/2P, and S_sign is -1 throughout. G7-2d: ladder, extrapolation, control and derivation are byte-equal, ck_rows has 0 non-wall differences in 32 rows, and the 4 VERDICT/X3 lines are equal. G5 A–D: 0 R1 flag differences and 0 signature differences, max max_re_* = max spectrum max_re = 1.320615E-7, none ≥ 1e-3."
+      },
+      {
+        "cmd": "Control: in a scratch mirror, change the G7 rerun extrapolation.csv X3 two RESULT x_inf last digit, update SHA256SUMS, run audit.py",
+        "matched": true,
+        "notes": "The comparator stopped with AssertionError at audit.py:272. A mutated binding cell is not silently affirmed."
+      },
+      {
+        "cmd": "make verify (scratch mirror data/lab/scratch/rev/mirror)",
+        "matched": true,
+        "notes": "SUMMARY: 30 passed, 0 failed. Exit 0."
+      },
+      {
+        "cmd": "make replay-check (scratch mirror)",
+        "matched": true,
+        "notes": "REPLAY REGRESSION CHECKS: 82 passed, 0 failed. BOUNDARY SELF-TEST SUMMARY: 11/11 discriminating controls passed. --self-test-fail exited 1 as required. Exit 0."
+      },
+      {
+        "cmd": "grep new-file/deleted/Binary markers in .lab/PATCH.diff; wc -c",
+        "matched": true,
+        "notes": "13 new files, no deletions or binaries, 73,071-byte diff, all inside scope_paths."
+      }
+    ],
+    "claim_dispositions": [
+      {
+        "statement": "G1/G2 receives VERDICT-NOT-SUPPORTED. Both recorded execution decisions reproduce, but information-only fields include quoted signs, numerical deltas and dgeev diagnostics.",
+        "disposition": "supported",
+        "notes": "PREREG E3 classes S_sign, minK_delta, dgeev_mag, pred_mag, the statement field, obs_type_A, n_posreal_A, K0fl_nonsingular and checks.value as information-only. Register entries B4K-06/07/09/10/11 (lines 602–607) quote those quantities. Both steps re-score as REPRODUCED-WITHIN-TOLERANCE with 0 binding differences, and no information-only claim cell actually differed. The label is a coverage outcome, as the author states."
+      },
+      {
+        "statement": "G7-2d receives CONFIRMED. All nine file decisions agree and both X3 limit decisions remain UNDECIDED.",
+        "disposition": "supported",
+        "notes": "Independently confirmed: extrapolation, ladder, control and derivation byte-equal; ck_rows differ only in wall_s; the VERDICT and X3 lines are identical. P4 binds every quantity asserted in B6D-31."
+      },
+      {
+        "statement": "G6 receives VERDICT-NOT-SUPPORTED. The six execution decisions are internally consistent with retained logs. The B6C-12 smaller-box failure rows are information-only, and the separate configuration comparison is nonbinding.",
+        "disposition": "supported",
+        "notes": "Register line 529 claims test-(c) failures at G_r52/G_z60 for R0=36. P3 makes other grids' rows information-only and reuses their committed raw inputs. A1 is post-output, but it is disclosed and information-only. Only logs are available; raw reruns are absent."
+      },
+      {
+        "statement": "G5 receives VERDICT-NOT-SUPPORTED. All four executions match the six binding verdict fields without threshold crossings. Exact peak and rounding-string comparisons are descriptive under R3.",
+        "disposition": "supported",
+        "notes": "R3 makes the max_re strings descriptive, and B4S-03 asserts the exact peak 1.320615e-7. I reproduced 0 R1 differences and no threshold crossing in A–D. max_re string identity is 46/48 (C) and 38/48 (D). Both g5_outcome and g5_final record CLOSED-VERDICT-FIELDS."
+      },
+      {
+        "statement": "All four preregistration seals, both amendment seals and the ordinary before/after manifests verify. No undisclosed governing criterion change was identified.",
+        "disposition": "supported_with_caveats",
+        "notes": "The seals, manifests and checksums verify on rerun. 'No undisclosed change' is limited to the documents available in the snapshot, and chronology is self-attested, as the author notes."
+      }
+    ],
+    "independence_note": "Independently of the author's code, I read the four preregistrations, both amendments and the cited register lines. I checked each binding/information classification against them (B4k E2/E3, stage-2d P4, G6 P3/A1, G5 §3 R1–R3). I wrote my own comparator in scratch and used it to re-score the B4k E2 binding fields, the stage-2d binding files and the G5 R1/R2d fields for runs A–D. I re-ran the author's run.sh and confirmed byte-identical regeneration. I ran one mutation control in a scratch mirror, and ran make verify and make replay-check in that mirror. I did not re-execute any solver. I also did not check the G6 line-ending explanation or chronology, because neither can be checked from this snapshot."
+  },
+  "note": "Recorded verbatim by the lab runner from its local invocation log, under owner decision OD-003 (option A). This record is provenance only. It does not change the status of any claim; claims-register updates require a reviewed lab PR."
+}

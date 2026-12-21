@@ -1,0 +1,7 @@
+S2-horder (stage2a, binding): REPRODUCED-BYTE-IDENTICAL
+coverage complete: 14 producing phases clean (build, gate, collect, pilot, ladder h32, ladder h16_24, ladder h16_30, ladder h16_36, ladder r80, ladder ref_24, ladder r52, ladder z60, collect#2, analyze)
+regenerated: data/lab/b6d/reexec_stage1_2a-t1221-6e3d9b/regen/stage2/horder.csv
+committed:   data/lab/b6d/stage2/horder.csv
+dropped (timing, PREREG sec. 4): []
+rows: regenerated 12, committed 12; columns compared 17
+all 204 cells identical after normalisation

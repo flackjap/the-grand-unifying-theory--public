@@ -1,0 +1,6 @@
+PREREG_STEP3C SHA256 99ec68601cd9595eb039d336dc2fd8084ad3a02f9c02eb331897a6ad24c028d1 = recorded value: UNCHANGED
+start peval #A w900_r60_h01 lo lam=0x1.2fc0000000000p-25
+start peval #A w900_r60_h01 hi lam=0x1.3600000000000p-25
+done peval #A lo: n_neg=600 sign_detQ=-1 seconds=526.1 
+done peval #A hi: n_neg=599 sign_detQ=1 seconds=514.8 
+RUNTIME step=A 527s (exit 0)

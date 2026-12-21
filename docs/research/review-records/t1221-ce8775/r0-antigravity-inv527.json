@@ -1,0 +1,158 @@
+{
+  "schema": "gutlab-review-record/1",
+  "task_id": "t1221-ce8775",
+  "task_title": "B6d stage 1 and stage 2a pre-registered re-execution: final fix (continue_from t1221-2888a9). Close the remaining review findings only; no new runs unless a finding requires a single bounded re-check,",
+  "track": "B",
+  "task_author_provider": "claude",
+  "reviewer_provider": "antigravity",
+  "reviewer_model": "gemini-4-neon-high",
+  "reviewer_session": "6cf30f60-7e2e-47d1-aabe-429bd5fe836f",
+  "invocation_id": 527,
+  "reviewed_at": "2026-12-21T11:29:42+01:00",
+  "independence": "cross-provider",
+  "revision": 0,
+  "reviewed_patch_sha256": "b884191f0b0640dbc86c83c1e20c2d54bb4f284ab3170fb36522dff1fc2b469e",
+  "integrated_revision": true,
+  "commit_sha": "99ab7f1b4b3c5add9ce8397bc8027911e4daa907",
+  "pr": "https://github.com/flackjap/the-grand-unifying-theory/pull/126",
+  "verdict": "accept",
+  "review": {
+    "claim_dispositions": [
+      {
+        "disposition": "supported",
+        "notes": "Independently reproduced both via compare.py r5 in a scratch copy (all 13 binding items and both governing verdicts REPRODUCED-BYTE-IDENTICAL; verdicts.csv and all 15 cmp_*.txt byte-identical to workspace copies) and via an independent Python script without importing compare.py (cell-by-cell N0 CSV comparisons, pilot.csv binding-row and full-width check, summary.txt raw bytes, and independent X1/X2/X3 bound recomputation). N3 scope is accurately stated.",
+        "statement": "Under the sealed PREREG §6 rule with ADDENDUM-A1 r2 and A2–A4, both governing verdicts are REPRODUCED-BYTE-IDENTICAL: stage 1 (S1-reguard, S1-ladder, S1-verdict) and stage 2a (S2-gate, S2-pilot, S2-ladder, S2-verdict, S2-horder, S2-diagnostics, S2-summary, S2-Xbounds, S2-noflip, S2-secondary)."
+      },
+      {
+        "disposition": "supported",
+        "notes": "Verified by line-by-line inspection of phase_status() in compare.py r5, independent re-run of checker.py (85 PASS, 0 FAIL, including W0–W14) and discriminate_r4.py (DISCRIMINATION AS EXPECTED against hash-pinned superseded/compare_r4.py). No remaining false-pass receipt path was found under adversarial inspection.",
+        "statement": "Review finding R1 is resolved. Under r5, a receipt with killed_at_cap, stdout_tail, exit or prereg_sha256 missing or malformed, or with the sealed digest unavailable, makes every dependent item NOT-EXECUTED with a diagnostic that names the field. On the pinned r4 comparator, W1–W3, W6, W7, W9, W11, W13 and W14 were false passes and W10 raised TypeError."
+      },
+      {
+        "disposition": "supported",
+        "notes": "Verified by mathematical proof that for any two NUM tokens ta, tb with integer/fractional digit counts (I_a, F_a) and (I_b, F_b), the exact difference has at most max(I_a,I_b) + max(F_a,F_b) + 1 <= len(ta) + len(tb) < ctx.prec = len(ta) + len(tb) + 3 digits, with Inexact and Rounded trapped. Independently re-ran checker.py (W15–W19) and discriminate_r4.py, plus 14 additional adversarial tests (5000-digit opposite-sign pairs, integer-boundary pairs, signed zeros, and all Unicode \\\\d digits). ADDENDUM-A4 §1 properly withdraws the A3 universal claim without editing ADDENDUM-A3.md.",
+        "statement": "Review finding R2 is resolved. r5 evaluates the sealed unit rule exactly for NUM tokens beyond the interpreter's int-string limit of 4300 digits. Tested cases: 4306 characters at the boundary gives WITHIN-TOLERANCE; 4306 characters beyond by 1e-4304 gives NOT-REPRODUCED; 4406 characters on the lower side gives NOT-REPRODUCED; 100006 characters at the boundary gives WITHIN-TOLERANCE. r5 agrees with exact Fraction evaluation on 20000 seeded pairs, including 5000 exact-boundary pairs. r4 returned NOT-EXECUTED for W15–W18."
+      },
+      {
+        "disposition": "supported_with_caveats",
+        "notes": "Correct that rule 14 can never produce a REPRODUCED-* verdict and that rule 15 preserves the evaluated set on NUM tokens within memory/MAX_PREC. Minor caveat on the parenthetical enumeration of rule 14 transitions: on a non-partitionable item with both an incomplete receipt and a data mismatch, rule 14 moves NOT-REPRODUCED to NOT-EXECUTED (still a failing verdict), and for non-string stdout_tail elements (W10) it converts an uncaught TypeError into NOT-EXECUTED.",
+        "statement": "Relative to r4, A4 rule 14 can only add rejection paths (REPRODUCED-* to NOT-EXECUTED, or to NOT-REPRODUCED through A1 rule 4). Rule 15 leaves the evaluated set unchanged and can move only NOT-EXECUTED (a conversion exception) to a value verdict."
+      },
+      {
+        "disposition": "supported",
+        "notes": "Verified via shasum -a 256 -c on all five hash files (five OK) and independent SHA-256 computation. PREREG.md (d0201398fc80b44d...) and ADDENDUM-A1..A3 are unchanged.",
+        "statement": "PREREG.md (d0201398…) and ADDENDUM-A1 r2, A2 and A3 are unchanged. ADDENDUM-A4 (4714e44b…) verifies against its hash file."
+      },
+      {
+        "disposition": "supported_with_caveats",
+        "notes": "Independently verified all 59 hashes in section (D), all 18 hashes in section (A) against disk and committed B6d manifests, and all 12 hashes in section (B) against disk and section (D), plus negative controls on sums.py --record-check (1-byte edit and untracked file both exit 1 with MISMATCH). Byte-identity of sections (A)–(C) to the prior r4 file cannot be independently verified from this snapshot alone because the r4 SHA256SUMS.txt is absent.",
+        "statement": "Section (D) of SHA256SUMS.txt lists all 59 other record files with matching hashes. Sections (A)–(C) are byte-identical to the previous version."
+      },
+      {
+        "disposition": "supported",
+        "notes": "Appropriate OPEN_QUESTION framing and accurate summary of the revision history.",
+        "statement": "It is an open question whether comparator r5 has further false-pass defects not yet exercised by a control. This is the fourth successive revision in which a reviewer found a comparator defect."
+      }
+    ],
+    "findings": [
+      {
+        "confidence": "high",
+        "evidence": "REPORT.md line 453 (§5): lists \"the three repository checks, in a scratch copy of the tree\" among the commands run by revision r5, whereas line 565 (§9) and AUTHOR_RESULT.json state \"`make replay-check` and `make stage0-verify` were not re-run in r5.\" REPORT.md lines 331–346 (§3 Controls): still reports \"**64 PASS, 0 FAIL** (r4)\", \"**H** (7)\" (omitting ADDENDUM-A4), omits W0–W19, and omits discriminate_r4.py, contradicting checker_log.txt (85 PASS, 0 FAIL) and REPORT.md §§2f, 9. REPORT.md line 269 (§2c) still reads \"The governing verdicts come from comparator r2\", and line 280 (§2c table, change r2→r3) still says \"R1–R3 fixes (stricter only; §2d)\" despite that claim being withdrawn in ADDENDUM-A3 §1 and REPORT.md §§0, 2d, 2e. REPORT.md §1 (lines 70–80) omits ADDENDUM-A4; §6 item 2 (line 462) starts \"`compare.py` was revised twice:\" and omits r5; §7 (line 518) omits the §2f r4→r5 derivation. checker.py line 900 and checker_log.txt line 1 still print \"task t1221-2888a9\".",
+        "finding": "Stale r2/r4 text and an internal contradiction in REPORT.md (§5 vs §9 on repository checks; §3 stale 64-PASS r4 checker summary; §2c stale r2 reference and withdrawn \"stricter only\" label; minor omissions in §§1, 6, 7 and task ID string in checker.py/checker_log.txt).",
+        "id": "R1",
+        "requested_action": "Optionally reconcile the stale lines in REPORT.md (§1, §2c, §3, §5, §6 item 2, §7) and the header task ID in checker.py/checker_log.txt (updating SHA256SUMS.txt section D afterward) before or at integration; none of these affect any verdict, hash, comparator rule, or scientific claim.",
+        "severity": "minor",
+        "target": "research/track-b/B6d-two-body-solver-control/reexec-stage1-2a-t1221-6e3d9b/REPORT.md (and sim/lab/b6d/reexec_stage1_2a_t1221-6e3d9b/checker.py, data/lab/b6d/reexec_stage1_2a-t1221-6e3d9b/checker_log.txt)"
+      },
+      {
+        "confidence": "high",
+        "evidence": "AUTHOR_RESULT.json claim 4 states rule 14 moves \"(REPRODUCED-* to NOT-EXECUTED, or to NOT-REPRODUCED through A1 rule 4)\"; on a non-partitionable item (e.g., S1-verdict) with both a missing receipt field and a file mismatch, r4 ran the comparison and returned NOT-REPRODUCED whereas r5 returns NOT-EXECUTED (still a failing verdict, never a pass), and on W10 rule 14 replaces an uncaught TypeError with NOT-EXECUTED. Separately, AUTHOR_RESULT.json notes_for_reviewer states make verify ran before the final REPORT, ADDENDUM-A4 and sums.py edits (and make replay-check / make stage0-verify were not re-run in r5); independent reviewer execution on a clean scratch copy of the exact final tree confirms all three checks exit 0.",
+        "finding": "Minor completeness caveat in Claim 4's enumeration of rule 14 transitions and timing of the author's make verify run relative to final document edits.",
+        "id": "R2",
+        "requested_action": "No blocking action required; note the failing-to-failing transition (NOT-REPRODUCED -> NOT-EXECUTED) if Claim 4 is cited verbatim, and rely on the verified final-tree check results (all three repository checks pass).",
+        "severity": "minor",
+        "target": ".lab/AUTHOR_RESULT.json (claim 4, notes_for_reviewer) and research/track-b/B6d-two-body-solver-control/reexec-stage1-2a-t1221-6e3d9b/ADDENDUM-A4.md rule 14"
+      },
+      {
+        "confidence": "high",
+        "evidence": "compare.py line 484: sealed_hash() executes open(p).read().split()[0], which raises IndexError in evaluate() (outside classify()'s try-block) if PREREG.sha256.txt exists but is empty/whitespace. compare.py line 567: timing_desc() calls r.get(\"family\") without checking isinstance(r, dict) (unlike phase_status() line 491). Both fail loudly rather than producing a false pass.",
+        "finding": "Two minor fail-loud edge cases in compare.py (empty PREREG.sha256.txt in sealed_hash(); non-dict entry in runs list in timing_desc()).",
+        "id": "R3",
+        "requested_action": "Optional future hardening: have sealed_hash() return None when PREREG.sha256.txt has no tokens so it flows into the W14 fail-closed diagnostic, and guard isinstance(r, dict) in timing_desc().",
+        "severity": "suggestion",
+        "target": "sim/lab/b6d/reexec_stage1_2a_t1221-6e3d9b/compare.py (lines 482–485, 566–571)"
+      }
+    ],
+    "independence_note": "Independently re-ran all record scripts (compare.py, controls.py, checker.py, discriminate_r4.py, discriminate_r3.py, discriminate_r2.py, discriminate_r1.py, shasum -a 256 -c, sums.py --record-check) and all three repository checks (make verify, make replay-check, make stage0-verify) in a clean scratch copy ($LAB_SCRATCH/rev_copy) on Apple clang 21.0.0 arm64 / Python 3.14.8, verifying byte-identical regeneration of every data/lab/b6d/reexec_stage1_2a-t1221-6e3d9b output file. Independently verified all 13 binding items from scratch without importing compare.py (including N0 CSV cell comparisons, pilot.csv full-width and binding-key checks, summary.txt raw bytes, and independent recomputation of X1/X2/X3 bounds). Independently hashed and checked all entries in SHA256SUMS.txt sections A, B, and D, committed B6d manifests, and REPORT.md §3a, plus ran negative controls on sums.py --record-check (1-byte mutation and untracked file). Independently proved the exact-precision bound len(ta)+len(tb)+3 > max(I_a,I_b)+max(F_a,F_b)+1 for unit_ok() and ran 14 additional adversarial boundary, opposite-sign 5000-digit, and Unicode-digit tests. Audited PATCH.diff (60 new files, 597,463 bytes, 0 binary files, all within scope_paths, 0 frozen files touched).",
+    "reproduced": [
+      {
+        "cmd": "python3 -I -B sim/lab/b6d/reexec_stage1_2a_t1221-6e3d9b/compare.py (in scratch copy)",
+        "matched": true,
+        "notes": "Exit 0; 13/13 binding items and both governing verdicts REPRODUCED-BYTE-IDENTICAL; verdicts.csv and all 15 cmp_*.txt byte-identical to workspace copies."
+      },
+      {
+        "cmd": "python3 -I -B sim/lab/b6d/reexec_stage1_2a_t1221-6e3d9b/controls.py (in scratch copy)",
+        "matched": true,
+        "notes": "Exit 0; ALL CONTROLS BEHAVED AS STATED; controls.txt byte-identical to workspace copy."
+      },
+      {
+        "cmd": "python3 -I -B sim/lab/b6d/reexec_stage1_2a_t1221-6e3d9b/checker.py (in scratch copy)",
+        "matched": true,
+        "notes": "Exit 0; CHECKER ALL CHECKS BEHAVED AS STATED; 85 PASS, 0 FAIL; checker_log.txt and coverage.csv byte-identical to workspace copies."
+      },
+      {
+        "cmd": "python3 -I -B sim/lab/b6d/reexec_stage1_2a_t1221-6e3d9b/discriminate_r4.py (in scratch copy)",
+        "matched": true,
+        "notes": "Exit 0; DISCRIMINATION AS EXPECTED against pinned superseded/compare_r4.py (wrong verdict W1–W3, W6, W7, W9–W11, W13–W18; diag-only W4, W5, W8, W12; PASS W0, W19)."
+      },
+      {
+        "cmd": "python3 -I -B sim/lab/b6d/reexec_stage1_2a_t1221-6e3d9b/discriminate_r3.py (in scratch copy)",
+        "matched": true,
+        "notes": "Exit 0; DISCRIMINATION AS EXPECTED; z_controls_on_r3_r2.txt byte-identical to workspace copy."
+      },
+      {
+        "cmd": "python3 -I -B sim/lab/b6d/reexec_stage1_2a_t1221-6e3d9b/discriminate_r2.py (in scratch copy)",
+        "matched": true,
+        "notes": "Exit 0; DISCRIMINATION AS EXPECTED; y_controls_on_r2.txt byte-identical to workspace copy."
+      },
+      {
+        "cmd": "python3 -I -B sim/lab/b6d/reexec_stage1_2a_t1221-6e3d9b/discriminate_r1.py /nonexistent/r1.py (in scratch copy)",
+        "matched": true,
+        "notes": "Exit 3 as designed, naming the missing r1 input."
+      },
+      {
+        "cmd": "shasum -a 256 -c PREREG.sha256.txt ADDENDUM-A1.sha256.txt ADDENDUM-A2.sha256.txt ADDENDUM-A3.sha256.txt ADDENDUM-A4.sha256.txt",
+        "matched": true,
+        "notes": "Exit 0; all five OK."
+      },
+      {
+        "cmd": "python3 -I -B sim/lab/b6d/reexec_stage1_2a_t1221-6e3d9b/sums.py --record-check",
+        "matched": true,
+        "notes": "Exit 0; RECORD MANIFEST OK: 59 files. Negative controls (1-byte mutation of REPORT.md; untracked file added) both exited 1 with RECORD MANIFEST MISMATCH."
+      },
+      {
+        "cmd": "make verify (in scratch copy, Apple clang 21.0.0 arm64 / Python 3.14.8)",
+        "matched": true,
+        "notes": "Exit 0; SUMMARY: 30 passed, 0 failed."
+      },
+      {
+        "cmd": "make replay-check (in scratch copy, exact final patched tree)",
+        "matched": true,
+        "notes": "Exit 0; REPLAY REGRESSION CHECKS: 82 passed, 0 failed; BOUNDARY SELF-TEST SUMMARY: 11/11 discriminating controls passed; negative control failed 1/82 and exited 1 as required."
+      },
+      {
+        "cmd": "make stage0-verify (in scratch copy, exact final patched tree, Python 3.14.8)",
+        "matched": true,
+        "notes": "Exit 0; stage0-verify: VERIFIED OK, both optimization levels; corruption controls passed."
+      },
+      {
+        "cmd": "Independent Python verification (no compare.py import): 13 binding items, X1/X2/X3 bounds, SHA256SUMS.txt §§A/B/D, REPORT.md §3a, and 14 adversarial unit_ok cases",
+        "matched": true,
+        "notes": "Exit 0; all 13 binding items, X-bounds (X1 0.9346296747%, X2 1.0891861432%, X3 1.8918306681%), all hashes, and all 14 adversarial unit_ok cases matched."
+      }
+    ],
+    "summary": "Accept. Revision r5 cleanly resolves both remaining findings from the t1221-2888a9 r3 review (R1 major: affirmative receipt-field checks in phase_status() under ADDENDUM-A4 rule 14; R2 minor: dated withdrawal of ADDENDUM-A3's universal acceptance claim and replacement of Fraction with precision-sized exact Decimal with Inexact/Rounded traps in unit_ok() under ADDENDUM-A4 rule 15). Independent re-execution in a scratch copy reproduces all 13 binding items, both REPRODUCED-BYTE-IDENTICAL governing verdicts, all 85 checker assertions (0 FAIL), the r4/r3/r2 discrimination suites, all five sealed SHA-256 checks, the 59-file record manifest (including negative controls), and all three repository checks (make verify, make replay-check, make stage0-verify). Independent from-scratch re-verification of the 13 binding items and X1/X2/X3 bounds, plus a mathematical proof and adversarial tests of unit_ok() precision, uncovered no critical or major defects. The patch stays strictly within scope_paths (60 new files, 597 KB, 0 binary files, 0 frozen files edited). Only minor documentation staleness items remain in REPORT.md (an internal §5 vs §9 discrepancy on which repository checks ran in r5, stale r4 checker counts in §3, and a leftover \"stricter only\" table cell in §2c), none of which affect any verdict, rule, or numerical claim.",
+    "verdict": "accept"
+  },
+  "note": "Recorded verbatim by the lab runner from its local invocation log, under owner decision OD-003 (option A). This record is provenance only. It does not change the status of any claim; claims-register updates require a reviewed lab PR."
+}

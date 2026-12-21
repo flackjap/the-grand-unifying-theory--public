@@ -1,0 +1,5 @@
+family,audit_decision,evidence,recorded_scores,coverage_rule
+G1/G2,VERDICT-NOT-SUPPORTED,retained pairs,agree,E3
+G7-2d,CONFIRMED,retained pairs,agree,P4
+G6,VERDICT-NOT-SUPPORTED,logs only,agree,P3 and A1-b
+G5,VERDICT-NOT-SUPPORTED,retained pairs,agree,R3

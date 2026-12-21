@@ -1,0 +1,39 @@
+--- checker.py section Z against comparator r3 (superseded/compare_r3.py, sha256 459dbb5aef00f409bf4505309982342fecc8c6a82733f47ed8b64c85edb9595e)
+expected: FAIL ['Z1', 'Z3', 'Z4', 'Z5']; PASS ['Z2', 'Z6', 'Z7']
+== Z: review-finding controls (t1221-2888a9 r2 review R1-R3); expect the stated verdict + diagnostic
+FAIL  Z1 R1 reviewer's case: 'margin 0.0082 pp' -> '0.0083' + 32 zeros + '1 pp' (beyond one unit by 1e-37) -> S2-summary NOT-REPRODUCED
+      items {'S2-summary': 'REPRODUCED-WITHIN-TOLERANCE'}; governing {'stage2a': 'REPRODUCED-WITHIN-TOLERANCE'}; diagnostics named {'S2-summary': False}; summary.txt line 24: '0.0082 pp' -> '0.0083000000000000000000000000000000001 pp' | S2-summary: []
+PASS  Z2 R1 exact-boundary companion: '0.0082 pp' -> '0.0083' + 32 zeros + ' pp' (exactly one unit) -> S2-summary WITHIN-TOLERANCE
+      items {'S2-summary': 'REPRODUCED-WITHIN-TOLERANCE'}; governing {'stage2a': 'REPRODUCED-WITHIN-TOLERANCE'}; diagnostics named {'S2-summary': True}; summary.txt line 24: '0.0082 pp' -> '0.008300000000000000000000000000000000 pp' | S2-summary: ['lines differing: 1 of 144']
+FAIL  Z3 R1 lower side: '0.0082 pp' -> '0.0080' + 40 nines + ' pp' (below by one unit + 1e-44) -> S2-summary NOT-REPRODUCED
+      items {'S2-summary': 'REPRODUCED-WITHIN-TOLERANCE'}; governing {'stage2a': 'REPRODUCED-WITHIN-TOLERANCE'}; diagnostics named {'S2-summary': False}; summary.txt line 24: '0.0082 pp' -> '0.00809999999999999999999999999999999999999999 pp' | S2-summary: []
+FAIL  Z4 R2 reviewer's case: regenerated pilot.csv 'pilot_start_utc,' -> 'pilot_start_utc,EXTRA,' (nonbinding row) -> S2-pilot NOT-REPRODUCED
+      items {'S2-pilot': 'REPRODUCED-BYTE-IDENTICAL'}; governing {'stage2a': 'REPRODUCED-BYTE-IDENTICAL'}; diagnostics named {'S2-pilot': False}; pilot.csv line 2: 'pilot_start_utc,2026-12-21T08:30:14Z' -> 'pilot_start_utc,EXTRA,2026-12-21T08:30:14Z' | S2-pilot: []
+FAIL  Z5 R2 short nonbinding row: regenerated pilot.csv 'pilot_killed,0' -> 'pilot_killed' -> S2-pilot NOT-REPRODUCED
+      items {'S2-pilot': 'REPRODUCED-BYTE-IDENTICAL'}; governing {'stage2a': 'REPRODUCED-BYTE-IDENTICAL'}; diagnostics named {'S2-pilot': False}; pilot.csv line 4: 'pilot_killed,0' -> 'pilot_killed' | S2-pilot: []
+PASS  Z6 R3 reviewer's case: exactly one unit at magnitude 1e5 (float subtraction gives 0.10000000000582077) -> WITHIN-TOLERANCE under the sealed rule
+      text_lines_item(['x 100000.1'], ['x 100000.0']) -> REPRODUCED-WITHIN-TOLERANCE; ['lines differing: 1 of 1']
+PASS  Z7 R3 companion: two units at magnitude 1e5 -> NOT-REPRODUCED
+      text_lines_item(['x 100000.2'], ['x 100000.0']) -> NOT-REPRODUCED; ['lines differing: 1 of 1', 'line 1 token 100000.2 vs 100000.0 exceeds one unit of last decimal (exact decimal arithmetic)']
+r3: AS EXPECTED
+
+--- checker.py section Z against comparator r2 (superseded/compare_r2.py, sha256 7749b2a0492f0a1a606d71ed9a4997871ac7f572669f182916def431309cb85e)
+expected: FAIL ['Z1', 'Z3', 'Z4', 'Z5', 'Z6']; PASS ['Z2', 'Z7']
+== Z: review-finding controls (t1221-2888a9 r2 review R1-R3); expect the stated verdict + diagnostic
+FAIL  Z1 R1 reviewer's case: 'margin 0.0082 pp' -> '0.0083' + 32 zeros + '1 pp' (beyond one unit by 1e-37) -> S2-summary NOT-REPRODUCED
+      items {'S2-summary': 'REPRODUCED-WITHIN-TOLERANCE'}; governing {'stage2a': 'REPRODUCED-WITHIN-TOLERANCE'}; diagnostics named {'S2-summary': False}; summary.txt line 24: '0.0082 pp' -> '0.0083000000000000000000000000000000001 pp' | S2-summary: []
+PASS  Z2 R1 exact-boundary companion: '0.0082 pp' -> '0.0083' + 32 zeros + ' pp' (exactly one unit) -> S2-summary WITHIN-TOLERANCE
+      items {'S2-summary': 'REPRODUCED-WITHIN-TOLERANCE'}; governing {'stage2a': 'REPRODUCED-WITHIN-TOLERANCE'}; diagnostics named {'S2-summary': True}; summary.txt line 24: '0.0082 pp' -> '0.008300000000000000000000000000000000 pp' | S2-summary: ['lines differing: 1 of 144']
+FAIL  Z3 R1 lower side: '0.0082 pp' -> '0.0080' + 40 nines + ' pp' (below by one unit + 1e-44) -> S2-summary NOT-REPRODUCED
+      items {'S2-summary': 'REPRODUCED-WITHIN-TOLERANCE'}; governing {'stage2a': 'REPRODUCED-WITHIN-TOLERANCE'}; diagnostics named {'S2-summary': False}; summary.txt line 24: '0.0082 pp' -> '0.00809999999999999999999999999999999999999999 pp' | S2-summary: []
+FAIL  Z4 R2 reviewer's case: regenerated pilot.csv 'pilot_start_utc,' -> 'pilot_start_utc,EXTRA,' (nonbinding row) -> S2-pilot NOT-REPRODUCED
+      items {'S2-pilot': 'REPRODUCED-BYTE-IDENTICAL'}; governing {'stage2a': 'REPRODUCED-BYTE-IDENTICAL'}; diagnostics named {'S2-pilot': False}; pilot.csv line 2: 'pilot_start_utc,2026-12-21T08:30:14Z' -> 'pilot_start_utc,EXTRA,2026-12-21T08:30:14Z' | S2-pilot: []
+FAIL  Z5 R2 short nonbinding row: regenerated pilot.csv 'pilot_killed,0' -> 'pilot_killed' -> S2-pilot NOT-REPRODUCED
+      items {'S2-pilot': 'REPRODUCED-BYTE-IDENTICAL'}; governing {'stage2a': 'REPRODUCED-BYTE-IDENTICAL'}; diagnostics named {'S2-pilot': False}; pilot.csv line 4: 'pilot_killed,0' -> 'pilot_killed' | S2-pilot: []
+FAIL  Z6 R3 reviewer's case: exactly one unit at magnitude 1e5 (float subtraction gives 0.10000000000582077) -> WITHIN-TOLERANCE under the sealed rule
+      text_lines_item(['x 100000.1'], ['x 100000.0']) -> NOT-REPRODUCED; ['lines differing: 1 of 1', 'line 1 token 100000.1 vs 100000.0 exceeds one unit of last decimal']
+PASS  Z7 R3 companion: two units at magnitude 1e5 -> NOT-REPRODUCED
+      text_lines_item(['x 100000.2'], ['x 100000.0']) -> NOT-REPRODUCED; ['lines differing: 1 of 1', 'line 1 token 100000.2 vs 100000.0 exceeds one unit of last decimal']
+r2: AS EXPECTED
+
+DISCRIMINATION AS EXPECTED: r3 exhibits review findings R1-R2 (Z1, Z3, Z4, Z5); r2 additionally rejects the in-set one-unit case Z6 (finding R3: no monotonicity relative to the float implementation); r4 passes Z1-Z7

@@ -1,0 +1,26 @@
+seal research/track-b/B4k-krein-index/reexec-step3ab-t1219-d21a87/PREREG.md 02f5cc1d1e97b301fd619ffb450c03e79cdd173d17f441ad485520fb8c4f9ffe
+manifest archive entries rehashed 20
+manifest equal 37 09395fb17ae2a7335a6b50dc31d811881b64733feae5be234a27e1ca8ef862ee
+intermediate manifest equal
+data/lab/b4k/reexec_step3ab-t1219-d21a87 checksums verified 21 unavailable scratch
+data/lab/b4k/step3 checksums verified 4 unavailable scratch k0_export_w300_r40_h01.txt k0_export_w474_r40_h01.txt k0_export_w474_r60_h01.txt k0_export_w700_r40_h01.txt k0_export_w700_r40_h02.txt k0_export_w900_r40_h01.txt dgeev_w300_r40_h01.txt dgeev_w474_r40_h01.txt dgeev_w474_r60_h01.txt dgeev_w700_r40_h01.txt dgeev_w700_r40_h02.txt dgeev_w900_r40_h01.txt synthetic_control.csv
+data/lab/b4k/reexec_step3ab-t1219-d21a87/step3a checksums verified 4 unavailable scratch k0_export_w300_r40_h01.txt k0_export_w474_r40_h01.txt k0_export_w474_r60_h01.txt k0_export_w700_r40_h01.txt k0_export_w700_r40_h02.txt k0_export_w900_r40_h01.txt dgeev_w300_r40_h01.txt dgeev_w474_r40_h01.txt dgeev_w474_r60_h01.txt dgeev_w700_r40_h01.txt dgeev_w700_r40_h02.txt dgeev_w900_r40_h01.txt synthetic_control.csv
+3a results.csv bytes_equal False binding/info/excluded differences 0 0 5
+3a checks.csv bytes_equal True binding/info/excluded differences 0 0 0
+3a bracket.csv bytes_equal False binding/info/excluded differences 0 0 8
+3a summary.txt bytes_equal False binding/info/excluded differences 0 0 0 (summary after masks)
+binding lines 14
+3a REPRODUCED-WITHIN-TOLERANCE agrees rule_a {'FAIL': 4, 'PASS': 1}
+listed export digests agree 6
+data/lab/b4k/step3b checksums verified 5 unavailable scratch k0_export_w300_r60_h01.txt k0_export_w474_r60_h01.txt k0_export_w700_r40_h02.txt k0_export_w700_r60_h01.txt k0_export_w900_r60_h01.txt dgeev_w300_r60_h01.txt dgeev_w474_r60_h01.txt dgeev_w700_r40_h02.txt dgeev_w700_r60_h01.txt dgeev_w900_r60_h01.txt synthetic_control.csv
+data/lab/b4k/reexec_step3ab-t1219-d21a87/step3b checksums verified 5 unavailable scratch k0_export_w300_r60_h01.txt k0_export_w474_r60_h01.txt k0_export_w700_r40_h02.txt k0_export_w700_r60_h01.txt k0_export_w900_r60_h01.txt dgeev_w300_r60_h01.txt dgeev_w474_r60_h01.txt dgeev_w700_r40_h02.txt dgeev_w700_r60_h01.txt dgeev_w900_r60_h01.txt synthetic_control.csv
+3b results.csv bytes_equal False binding/info/excluded differences 0 0 3
+checks.csv 109 info value bd60f38df564a2b818a9003a9556d5600fa4f284d62f876f22f4cbfc3b21d5f8 => d3d36610c9eaa6fdbc381c8340b94a731333e0b79a67efd68d1e606cfd3143be
+3b checks.csv bytes_equal False binding/info/excluded differences 0 1 0
+3b bracket.csv bytes_equal False binding/info/excluded differences 0 0 2
+3b dual_tolerance.csv bytes_equal True binding/info/excluded differences 0 0 0
+info  ; dgeev file SHA256 bd60f38df564a2b8 vs step-3a fa36d167c6766e72 -> DIFFER (secondary) =>  ; dgeev file SHA256 d3d36610c9eaa6fd vs step-3a fa36d167c6766e72 -> DIFFER (secondary)
+3b summary.txt bytes_equal False binding/info/excluded differences 0 1 0 (summary after masks)
+binding lines 15
+3b REPRODUCED-WITHIN-TOLERANCE agrees rule_a {'PASS': 2, 'FAIL': 1}
+listed export digests agree 5

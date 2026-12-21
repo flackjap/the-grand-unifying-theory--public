@@ -1,0 +1,391 @@
+[
+ {
+  "family": "s1",
+  "phase": "build",
+  "cmd": "python3 -I sim/lab/b6d/run_b6d.py build",
+  "invocation_left_min": "",
+  "start_utc": "2026-12-21T08:29:30Z",
+  "end_utc": "2026-12-21T08:29:32Z",
+  "wall_s": 1.5,
+  "exit": 0,
+  "killed_at_cap": false,
+  "cap_s": 600,
+  "prereg_sha256": "d0201398fc80b44d1579dda6eefea4d41f687404a48a4752c9f2932635984f18",
+  "log_sha256": "ad8987b84d998c29110ca3a0f266f2b58a89fc5f184cc133570b47a609fca708",
+  "stdout_tail": [
+   "xcrun: error: couldn't create cache file '/var/folders/5m/_50245r93m9g0ws02tslzxdr0000gn/T/xcrun_db-rRtmrOoB' (errno=Operation not permitted)",
+   "xcrun: error: couldn't create cache file '/var/folders/5m/_50245r93m9g0ws02tslzxdr0000gn/T/xcrun_db-iZPiWqhb' (errno=Operation not permitted)",
+   "build exit 0"
+  ]
+ },
+ {
+  "family": "s1",
+  "phase": "reguard",
+  "cmd": "python3 -I sim/lab/b6d/run_b6d.py reguard",
+  "invocation_left_min": "",
+  "start_utc": "2026-12-21T08:29:32Z",
+  "end_utc": "2026-12-21T08:29:37Z",
+  "wall_s": 5.2,
+  "exit": 0,
+  "killed_at_cap": false,
+  "cap_s": 600,
+  "prereg_sha256": "d0201398fc80b44d1579dda6eefea4d41f687404a48a4752c9f2932635984f18",
+  "log_sha256": "0d80f66340ca72e7bfb69f0fd509bf62a46c0b85dedd41f2e5fc367a72fcc967",
+  "stdout_tail": [
+   "reguard wall 5.2 s; exits [0]"
+  ]
+ },
+ {
+  "family": "s1",
+  "phase": "pilot",
+  "cmd": "python3 -I sim/lab/b6d/run_b6d.py pilot",
+  "invocation_left_min": "",
+  "start_utc": "2026-12-21T08:29:37Z",
+  "end_utc": "2026-12-21T08:29:44Z",
+  "wall_s": 6.6,
+  "exit": 0,
+  "killed_at_cap": false,
+  "cap_s": 600,
+  "prereg_sha256": "d0201398fc80b44d1579dda6eefea4d41f687404a48a4752c9f2932635984f18",
+  "log_sha256": "30e3a023f275d0c59740781f2b392b75b07d367a9628216912b3ff4c722fbacd",
+  "stdout_tail": [
+   " \"u_20000\": 9.997003e-12,",
+   " \"rho1_20000\": 0.9994994527,",
+   " \"n_tol_estimate\": null",
+   "}"
+  ]
+ },
+ {
+  "family": "s1",
+  "phase": "ladder --nref 1000000 --r0 30,36",
+  "cmd": "python3 -I sim/lab/b6d/run_b6d.py ladder --nref 1000000 --r0 30,36",
+  "invocation_left_min": "",
+  "start_utc": "2026-12-21T08:29:44Z",
+  "end_utc": "2026-12-21T08:29:57Z",
+  "wall_s": 12.9,
+  "exit": 0,
+  "killed_at_cap": false,
+  "cap_s": 600,
+  "prereg_sha256": "d0201398fc80b44d1579dda6eefea4d41f687404a48a4752c9f2932635984f18",
+  "log_sha256": "9fea2be167224dbe53cd41d69a0470c9f4a88a3755bbfefe8ce88d8f328fd522",
+  "stdout_tail": [
+   "ladder wall 12.8 s; killed=False; exits [('single0_0', 0), ('two_29', 0), ('two_30', 0), ('two_31', 0), ('two_35', 0), ('two_36', 0), ('two_37', 0)]"
+  ]
+ },
+ {
+  "family": "s1",
+  "phase": "collect",
+  "cmd": "python3 -I sim/lab/b6d/run_b6d.py collect",
+  "invocation_left_min": "",
+  "start_utc": "2026-12-21T08:29:57Z",
+  "end_utc": "2026-12-21T08:29:57Z",
+  "wall_s": 0.1,
+  "exit": 0,
+  "killed_at_cap": false,
+  "cap_s": 600,
+  "prereg_sha256": "d0201398fc80b44d1579dda6eefea4d41f687404a48a4752c9f2932635984f18",
+  "log_sha256": "ee97ea46e4ba88799945d9c61245b582a7607eb199c8ea6f418c5a99c953a4d8",
+  "stdout_tail": [
+   "REGUARD PASS (11 configurations)"
+  ]
+ },
+ {
+  "family": "s1",
+  "phase": "analyze",
+  "cmd": "python3 -I sim/lab/b6d/run_b6d.py analyze",
+  "invocation_left_min": "",
+  "start_utc": "2026-12-21T08:29:57Z",
+  "end_utc": "2026-12-21T08:29:57Z",
+  "wall_s": 0.1,
+  "exit": 0,
+  "killed_at_cap": false,
+  "cap_s": 600,
+  "prereg_sha256": "d0201398fc80b44d1579dda6eefea4d41f687404a48a4752c9f2932635984f18",
+  "log_sha256": "98fafde0423e55a1d2b8a7597c6d25ca1d9f4525d911de607400598c5fa0d186",
+  "stdout_tail": [
+   "   {'R0': 36, 'item': 'verdict', 'cap': '', 'value': 'CAP-SMALL', 'note': 'max|d|@5000=0.1359pp flips=none'}",
+   "   {'R0': 'all', 'item': 'equiv_reguard_vs_ladder_cap5000', 'cap': '5000', 'value': 1, 'note': '7 rows compared, 42 fields each (all but wall_s); mismatches=[]'}",
+   "   {'R0': 30, 'item': 'equiv_pilot_vs_ladder_R30', 'cap': '500,5000,20000', 'value': 1, 'note': '3 rows compared, 42 fields each (all but wall_s); mismatches=[]'}",
+   "   {'R0': 'overall', 'item': 'verdict', 'cap': '', 'value': 'CAP-SMALL', 'note': 'R0 covered: [30, 36]; reguard=PASS'}"
+  ]
+ },
+ {
+  "family": "s2",
+  "phase": "build",
+  "cmd": "python3 -I sim/lab/b6d/stage2/run_stage2.py build",
+  "invocation_left_min": "",
+  "start_utc": "2026-12-21T08:30:01Z",
+  "end_utc": "2026-12-21T08:30:03Z",
+  "wall_s": 1.5,
+  "exit": 0,
+  "killed_at_cap": false,
+  "cap_s": 600,
+  "prereg_sha256": "d0201398fc80b44d1579dda6eefea4d41f687404a48a4752c9f2932635984f18",
+  "log_sha256": "eab9b5cb491e804c539e29ef889beb23b25423ff777ead808e9e8ad460bc2898",
+  "stdout_tail": [
+   "xcrun: error: couldn't create cache file '/var/folders/5m/_50245r93m9g0ws02tslzxdr0000gn/T/xcrun_db-nia4AhuN' (errno=Operation not permitted)",
+   "xcrun: error: couldn't create cache file '/var/folders/5m/_50245r93m9g0ws02tslzxdr0000gn/T/xcrun_db-5PMX6uKV' (errno=Operation not permitted)",
+   "build exit 0"
+  ]
+ },
+ {
+  "family": "s2",
+  "phase": "gate",
+  "cmd": "python3 -I sim/lab/b6d/stage2/run_stage2.py gate",
+  "invocation_left_min": "",
+  "start_utc": "2026-12-21T08:30:03Z",
+  "end_utc": "2026-12-21T08:30:13Z",
+  "wall_s": 10.3,
+  "exit": 0,
+  "killed_at_cap": false,
+  "cap_s": 600,
+  "prereg_sha256": "d0201398fc80b44d1579dda6eefea4d41f687404a48a4752c9f2932635984f18",
+  "log_sha256": "307c7c1c1687fd02f6e6ae7a30a9355ba04617acdcb7c4b0e4642afb3bd82417",
+  "stdout_tail": [
+   "gate attempt gate-20261221T083003313093Z-24627-6613010390850166 (earlier gate logs and gate.csv removed)",
+   "gate: wall 10.116 s (deadline 520.000 s) killed=False exits=[('G1_single0_0', 0), ('G1_two_29', 0), ('G1_two_30', 0), ('G1_two_31', 0), ('G2_two_30', 0)] | compute used so far 10.116 s"
+  ]
+ },
+ {
+  "family": "s2",
+  "phase": "collect",
+  "cmd": "python3 -I sim/lab/b6d/stage2/run_stage2.py collect",
+  "invocation_left_min": "",
+  "start_utc": "2026-12-21T08:30:13Z",
+  "end_utc": "2026-12-21T08:30:14Z",
+  "wall_s": 0.2,
+  "exit": 0,
+  "killed_at_cap": false,
+  "cap_s": 600,
+  "prereg_sha256": "d0201398fc80b44d1579dda6eefea4d41f687404a48a4752c9f2932635984f18",
+  "log_sha256": "1cdab9dfa91e5f972e10ab43dc98a0c75d9795fe659bdc5fd88b0bf5a70b141f",
+  "stdout_tail": [
+   "gate attempt: gate-20261221T083003313093Z-24627-6613010390850166 status: ran-ok",
+   "GATE PASS",
+   "cap-5000 vs B6c raw: 0 rows compared, 0 mismatches []"
+  ]
+ },
+ {
+  "family": "s2",
+  "phase": "pilot",
+  "cmd": "python3 -I sim/lab/b6d/stage2/run_stage2.py pilot",
+  "invocation_left_min": "",
+  "start_utc": "2026-12-21T08:30:14Z",
+  "end_utc": "2026-12-21T08:30:33Z",
+  "wall_s": 19.1,
+  "exit": 0,
+  "killed_at_cap": false,
+  "cap_s": 600,
+  "prereg_sha256": "d0201398fc80b44d1579dda6eefea4d41f687404a48a4752c9f2932635984f18",
+  "log_sha256": "3a4ec8e5b0c8e72023f40706c9cecab8a2a6edad51c2cb4f3d2e2444b3745f2e",
+  "stdout_tail": [
+   "budget_s,1500.0",
+   "decision,GO",
+   "decision_utc,2026-12-21T08:30:33Z",
+   "compute_used_s_after_pilot,29.0"
+  ]
+ },
+ {
+  "family": "s2",
+  "phase": "ladder h32",
+  "cmd": "python3 -I sim/lab/b6d/stage2/run_stage2.py ladder h32",
+  "invocation_left_min": "",
+  "start_utc": "2026-12-21T08:30:33Z",
+  "end_utc": "2026-12-21T08:30:42Z",
+  "wall_s": 8.7,
+  "exit": 0,
+  "killed_at_cap": false,
+  "cap_s": 600,
+  "prereg_sha256": "d0201398fc80b44d1579dda6eefea4d41f687404a48a4752c9f2932635984f18",
+  "log_sha256": "c87e7a44093aae174e0b2f99ddec26af60dff44a2a6f12e467e21bc8f5ed1b5a",
+  "stdout_tail": [
+   "command h32: projection 31.9 s, compute used 29.0 s, remaining 1771.0 s, decision=GO",
+   "ladder_h32: wall 8.633 s (deadline 520.000 s) killed=False exits=[('G_h32__single0_0', 0), ('G_h32__two_23', 0), ('G_h32__two_24', 0), ('G_h32__two_25', 0), ('G_h32__two_29', 0), ('G_h32__two_30', 0), ('G_h32__two_31', 0), ('G_h32__two_35', 0), ('G_h32__two_36', 0), ('G_h32__two_37', 0)] | compute used so far 37.639 s"
+  ]
+ },
+ {
+  "family": "s2",
+  "phase": "ladder h16_24",
+  "cmd": "python3 -I sim/lab/b6d/stage2/run_stage2.py ladder h16_24",
+  "invocation_left_min": "",
+  "start_utc": "2026-12-21T08:30:42Z",
+  "end_utc": "2026-12-21T08:31:16Z",
+  "wall_s": 34.7,
+  "exit": 0,
+  "killed_at_cap": false,
+  "cap_s": 600,
+  "prereg_sha256": "d0201398fc80b44d1579dda6eefea4d41f687404a48a4752c9f2932635984f18",
+  "log_sha256": "c500730ec74cfd33992682992223b22fffcf21e5eead1b53090f01b6743c6628",
+  "stdout_tail": [
+   "command h16_24: projection 42.5 s, compute used 37.6 s, remaining 1762.4 s, decision=GO",
+   "ladder_h16_24: wall 34.536 s (deadline 520.000 s) killed=False exits=[('G_h16__two_24', 0), ('G_h16__two_25', 0), ('G_h16__two_23', 0)] | compute used so far 72.175 s"
+  ]
+ },
+ {
+  "family": "s2",
+  "phase": "ladder h16_30",
+  "cmd": "python3 -I sim/lab/b6d/stage2/run_stage2.py ladder h16_30",
+  "invocation_left_min": "",
+  "start_utc": "2026-12-21T08:31:16Z",
+  "end_utc": "2026-12-21T08:32:05Z",
+  "wall_s": 48.5,
+  "exit": 0,
+  "killed_at_cap": false,
+  "cap_s": 600,
+  "prereg_sha256": "d0201398fc80b44d1579dda6eefea4d41f687404a48a4752c9f2932635984f18",
+  "log_sha256": "5f44e093f7495d1e9a9ce995722bdf21b87b20e955c6e567eebfe1e72ffc80b7",
+  "stdout_tail": [
+   "command h16_30: projection 42.5 s, compute used 72.2 s, remaining 1727.8 s, decision=GO",
+   "ladder_h16_30: wall 48.230 s (deadline 520.000 s) killed=False exits=[('G_h16__two_29', 0), ('G_h16__two_30', 0), ('G_h16__two_31', 0)] | compute used so far 120.405 s"
+  ]
+ },
+ {
+  "family": "s2",
+  "phase": "ladder h16_36",
+  "cmd": "python3 -I sim/lab/b6d/stage2/run_stage2.py ladder h16_36",
+  "invocation_left_min": "",
+  "start_utc": "2026-12-21T08:32:05Z",
+  "end_utc": "2026-12-21T08:33:11Z",
+  "wall_s": 66.3,
+  "exit": 0,
+  "killed_at_cap": false,
+  "cap_s": 600,
+  "prereg_sha256": "d0201398fc80b44d1579dda6eefea4d41f687404a48a4752c9f2932635984f18",
+  "log_sha256": "c897cc25b5020d491b048b5b862d962b3064e2c471eb227411e851ede230101a",
+  "stdout_tail": [
+   "command h16_36: projection 42.5 s, compute used 120.4 s, remaining 1679.6 s, decision=GO",
+   "ladder_h16_36: wall 66.171 s (deadline 520.000 s) killed=False exits=[('G_h16__two_35', 0), ('G_h16__two_36', 0), ('G_h16__two_37', 0)] | compute used so far 186.576 s"
+  ]
+ },
+ {
+  "family": "s2",
+  "phase": "ladder r80",
+  "cmd": "python3 -I sim/lab/b6d/stage2/run_stage2.py ladder r80",
+  "invocation_left_min": "",
+  "start_utc": "2026-12-21T08:33:12Z",
+  "end_utc": "2026-12-21T08:34:13Z",
+  "wall_s": 61.6,
+  "exit": 0,
+  "killed_at_cap": false,
+  "cap_s": 600,
+  "prereg_sha256": "d0201398fc80b44d1579dda6eefea4d41f687404a48a4752c9f2932635984f18",
+  "log_sha256": "b212107a663787cad3620348aa8fdcd0222ae117698dde2fb6dabf13f23cf302",
+  "stdout_tail": [
+   "command r80: projection 65.3 s, compute used 186.6 s, remaining 1613.4 s, decision=GO",
+   "ladder_r80: wall 61.381 s (deadline 520.000 s) killed=False exits=[('G_r80__single0_0', 0), ('G_r80__two_25', 0), ('G_r80__two_24', 0), ('G_r80__two_23', 0), ('G_r80__two_29', 0), ('G_r80__two_30', 0), ('G_r80__two_31', 0), ('G_r80__two_35', 0), ('G_r80__two_36', 0), ('G_r80__two_37', 0)] | compute used so far 247.957 s"
+  ]
+ },
+ {
+  "family": "s2",
+  "phase": "ladder ref_24",
+  "cmd": "python3 -I sim/lab/b6d/stage2/run_stage2.py ladder ref_24",
+  "invocation_left_min": "",
+  "start_utc": "2026-12-21T08:34:13Z",
+  "end_utc": "2026-12-21T08:34:26Z",
+  "wall_s": 12.3,
+  "exit": 0,
+  "killed_at_cap": false,
+  "cap_s": 600,
+  "prereg_sha256": "d0201398fc80b44d1579dda6eefea4d41f687404a48a4752c9f2932635984f18",
+  "log_sha256": "96daf634f275208571cff8c5217190f8ccee642f37b4f4d64d559373506cbf8c",
+  "stdout_tail": [
+   "command ref_24: projection 17.4 s, compute used 248.0 s, remaining 1552.0 s, decision=GO",
+   "ladder_ref_24: wall 12.126 s (deadline 520.000 s) killed=False exits=[('G_ref__two_23', 0), ('G_ref__two_24', 0), ('G_ref__two_25', 0)] | compute used so far 260.083 s"
+  ]
+ },
+ {
+  "family": "s2",
+  "phase": "ladder r52",
+  "cmd": "python3 -I sim/lab/b6d/stage2/run_stage2.py ladder r52",
+  "invocation_left_min": "51",
+  "start_utc": "2026-12-21T08:34:26Z",
+  "end_utc": "2026-12-21T08:34:55Z",
+  "wall_s": 29.0,
+  "exit": 0,
+  "killed_at_cap": false,
+  "cap_s": 600,
+  "prereg_sha256": "d0201398fc80b44d1579dda6eefea4d41f687404a48a4752c9f2932635984f18",
+  "log_sha256": "37b8dd132467cf6e5014ba63b86134f1c8188e4a4981c6e1e18c0ab8ba4a3bbc",
+  "stdout_tail": [
+   "command r52: projection 42.5 s, compute used 260.1 s, remaining 1539.9 s, decision=GO",
+   "ladder_r52: wall 28.858 s (deadline 520.000 s) killed=False exits=[('G_r52__single0_0', 0), ('G_r52__two_23', 0), ('G_r52__two_24', 0), ('G_r52__two_25', 0), ('G_r52__two_29', 0), ('G_r52__two_30', 0), ('G_r52__two_31', 0), ('G_r52__two_35', 0), ('G_r52__two_36', 0), ('G_r52__two_37', 0)] | compute used so far 288.941 s"
+  ]
+ },
+ {
+  "family": "s2",
+  "phase": "ladder z60",
+  "cmd": "python3 -I sim/lab/b6d/stage2/run_stage2.py ladder z60",
+  "invocation_left_min": "51",
+  "start_utc": "2026-12-21T08:34:55Z",
+  "end_utc": "2026-12-21T08:35:19Z",
+  "wall_s": 24.5,
+  "exit": 0,
+  "killed_at_cap": false,
+  "cap_s": 600,
+  "prereg_sha256": "d0201398fc80b44d1579dda6eefea4d41f687404a48a4752c9f2932635984f18",
+  "log_sha256": "56ae7b40f6ec099842d38788552aca1e522fca13630d1a0e38b34e6a65996151",
+  "stdout_tail": [
+   "command z60: projection 39.2 s, compute used 288.9 s, remaining 1511.1 s, decision=GO",
+   "ladder_z60: wall 24.382 s (deadline 520.000 s) killed=False exits=[('G_z60__single0_0', 0), ('G_z60__two_25', 0), ('G_z60__two_24', 0), ('G_z60__two_23', 0), ('G_z60__two_29', 0), ('G_z60__two_30', 0), ('G_z60__two_31', 0), ('G_z60__two_35', 0), ('G_z60__two_36', 0), ('G_z60__two_37', 0)] | compute used so far 313.323 s"
+  ]
+ },
+ {
+  "family": "s2",
+  "phase": "collect#2",
+  "cmd": "python3 -I sim/lab/b6d/stage2/run_stage2.py collect",
+  "invocation_left_min": "",
+  "start_utc": "2026-12-21T08:35:19Z",
+  "end_utc": "2026-12-21T08:35:20Z",
+  "wall_s": 0.2,
+  "exit": 0,
+  "killed_at_cap": false,
+  "cap_s": 600,
+  "prereg_sha256": "d0201398fc80b44d1579dda6eefea4d41f687404a48a4752c9f2932635984f18",
+  "log_sha256": "89486ba9953d5e62b120f753bdaca53ea81975d88373f4038fcc73b9768d478e",
+  "stdout_tail": [
+   "gate attempt: gate-20261221T083003313093Z-24627-6613010390850166 status: ran-ok",
+   "GATE PASS",
+   "cap-5000 vs B6c raw: 53 rows compared, 0 mismatches []"
+  ]
+ },
+ {
+  "family": "s2",
+  "phase": "analyze",
+  "cmd": "python3 -I sim/lab/b6d/stage2/run_stage2.py analyze",
+  "invocation_left_min": "",
+  "start_utc": "2026-12-21T08:35:20Z",
+  "end_utc": "2026-12-21T08:35:20Z",
+  "wall_s": 0.2,
+  "exit": 0,
+  "killed_at_cap": false,
+  "cap_s": 600,
+  "prereg_sha256": "d0201398fc80b44d1579dda6eefea4d41f687404a48a4752c9f2932635984f18",
+  "log_sha256": "1623bc7c03da904b7d3f2e20f2951dd2d9ad1180ebf359989642b9f2a91cd616",
+  "stdout_tail": [
+   "  B6C-07: NOT-SUPPORTED (defined converged p: 9 of 12 converged (quantity,R0) pairs; 12 of 12 pairs have a converged h-set; capped defined: 0/12)",
+   "",
+   "Control: discriminating; cells meeting it: [('G_ref', 24, 0.0393), ('G_ref', 30, 0.0734), ('G_ref', 36, 0.1359), ('G_h32', 30, 0.0164), ('G_h32', 36, 0.0303), ('G_h16', 24, 0.184), ('G_h16', 30, 0.2935), ('G_h16', 36, 0.5485), ('G_r80', 24, 0.1226), ('G_r80', 30, 0.0144), ('G_r80', 36, 0.0441)] (evaluable binding cells: 12)",
+   "Gate: PASS"
+  ]
+ },
+ {
+  "family": "s2",
+  "phase": "diag",
+  "cmd": "python3 -I sim/lab/b6d/stage2/run_stage2.py diag",
+  "invocation_left_min": "",
+  "start_utc": "2026-12-21T08:35:20Z",
+  "end_utc": "2026-12-21T08:35:20Z",
+  "wall_s": 0.1,
+  "exit": 0,
+  "killed_at_cap": false,
+  "cap_s": 600,
+  "prereg_sha256": "d0201398fc80b44d1579dda6eefea4d41f687404a48a4752c9f2932635984f18",
+  "log_sha256": "8b5fd484c56d73da09f6db0d4d31c6b3ef9262bb0fba07442bb3da41834bf038",
+  "stdout_tail": [
+   "G_r52,5000,10,0,5000,5000,1.823e-08,1.166e-06,1.149e-03,1.822e-08,0.9993501768,0.9993843870,5.467e-05,4.01",
+   "G_r52,1000000,10,10,13202,16566,1.000e-11,6.395e-10,6.302e-07,9.993e-12,0.9993511434,0.9993846117,3.167e-08,10.64",
+   "G_z60,5000,10,0,5000,5000,4.594e-09,2.938e-07,3.144e-04,4.591e-09,0.9993855601,0.9994184801,1.457e-05,3.70",
+   "G_z60,1000000,10,10,13716,14974,9.999e-12,6.396e-10,6.839e-07,9.993e-12,0.9993856215,0.9994185040,3.351e-08,8.94"
+  ]
+ }
+]

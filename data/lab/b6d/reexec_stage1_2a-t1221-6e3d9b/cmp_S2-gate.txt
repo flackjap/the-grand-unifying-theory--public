@@ -1,0 +1,7 @@
+S2-gate (stage2a, binding): REPRODUCED-BYTE-IDENTICAL
+coverage complete: 3 producing phases clean (build, gate, collect)
+regenerated: data/lab/b6d/reexec_stage1_2a-t1221-6e3d9b/regen/stage2/gate.csv
+committed:   data/lab/b6d/stage2/gate.csv
+dropped (timing, PREREG sec. 4): ['attempt']
+rows: regenerated 10, committed 10; columns compared 9
+all 90 cells identical after normalisation

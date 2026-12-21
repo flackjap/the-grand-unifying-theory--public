@@ -1,0 +1,5 @@
+S2-pilot (stage2a, binding): REPRODUCED-BYTE-IDENTICAL
+coverage complete: 4 producing phases clean (build, gate, collect, pilot)
+binding rows: each key exactly once in both files, same order ['pilot_final_n', 'pilot_final_converged']
+pilot_final_n: regenerated 31424 committed 31424
+pilot_final_converged: regenerated 1 committed 1

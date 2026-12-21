@@ -1,0 +1,6 @@
+B4k step 3c (PREREG_STEP3C.md): exact brackets at (0.90,0.1,60) [#A] and (0.30,0.1,60) [#B], l=0, N=599; BRACKET=1.01 LAM_BITS=12; changes no verdict; the step-3b rule (a) FAIL at (0.90,0.1,60) stays counted as a FAIL
+PENCIL SELF-TEST: PASS
+MATRIX GATE #A (0.90,0.1,60): MATCH
+BRACKET #A (0.90,0.1,60): lo 0x1.2fc0000000000p-25 hi 0x1.3600000000000p-25 ; n_neg 600/599 ; sign detQ -1/1 ; seconds 526.1/514.8 -> CERTIFIED ; dgeev IMAG |lambda|=4.646556e-08: OUTSIDE ; unique positive real eigenvalue in [3.536115e-08, 3.608875e-08]; dgeev(A) |lambda| = 4.646556e-08 is OUTSIDE (dgeev magnitude off by factor 1.300)
+MATRIX GATE #B (0.30,0.1,60): MATCH
+BRACKET #B (0.30,0.1,60): lo 0x1.c940000000000p-25 hi 0x1.d2a0000000000p-25 ; n_neg None/None ; sign detQ None/None ; seconds -1.0/-1.0 -> NOT RUN (operational) ; dgeev REAL |lambda|=1.320616e-07: UNDECIDABLE ; NOT RUN: NOT RUN (operational): no evaluation output | NOT RUN (operational): no evaluation output

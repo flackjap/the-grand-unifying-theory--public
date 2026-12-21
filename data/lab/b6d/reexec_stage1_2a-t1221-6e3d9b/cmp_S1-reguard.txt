@@ -1,0 +1,7 @@
+S1-reguard (stage1, binding): REPRODUCED-BYTE-IDENTICAL
+coverage complete: 3 producing phases clean (build, reguard, collect)
+regenerated: data/lab/b6d/reexec_stage1_2a-t1221-6e3d9b/regen/stage1/reguard.csv
+committed:   data/lab/b6d/reguard.csv
+dropped (timing, PREREG sec. 4): ['wall_s']
+rows: regenerated 11, committed 11; columns compared 15
+all 165 cells identical after normalisation

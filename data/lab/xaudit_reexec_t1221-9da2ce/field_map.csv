@@ -1,0 +1,23 @@
+family,claim,register_line,technical_lines,article_lines,binding,nonbinding_or_fixed
+G1/G2,B4K-06,602,243 834 977 994,,"E2 B1 verdict P_certified, B3 result/tolerance for both minK rules",E3 results.S_sign S step1rule_minK_ok and checks.value. S != 0 does not encode its sign
+G1/G2,B4K-07,603,251 305 697 794 807 994,,"E2 B1 rule_a by setting, B2 tally, B3 result, B4 n_K0fl for bracketed subset",E3 results.n_K0fl K0fl_nonsingular n_posreal_A and dgeev_A_z* plus checks.value
+G1/G2,B4K-08,604,253 698 807 994,,E2 B4 N lam_lo lam_hi signdetQ_lo/hi certified and B1 rule_a,none for the four endpoint pairs or FAILs. Original post hoc status retained
+G1/G2,B4K-09,605,244 834 863 922 995,,"E2 B1 status verdict, B5 holds_step1_rule holds_prospective_rule reading, B3 tolerance/result","E3 minK_delta in results and dual_tolerance, minK_tol_prosp and checks.value"
+G1/G2,B4K-10,606,252 258 700 701 808 995 1068,79,"E2 B1 rule_a, B2 tallies, B5 stored_type","E3 observed conjugacy and positive-real count, obs_type_A dgeev_A_z* n_posreal_A (stored_type is archival)"
+G1/G2,B4K-11,607,254 699 794 995,,"E2 B2 export MATCH, B4 bracket signs endpoints certification, B1 rule_a","E3 dgeev_mag dgeev_type dgeev_inside_certified_interval pred_mag statement incl. factor, full export digest. Uniqueness uses T0 separately"
+G7-2d,B6D-31,671,415 419 428 436 437 438 452 676 693 998 1097 1112,,"P4 ck_rows and ladder, extrapolation X3 x_inf u order note, both X3 limit lines and VERDICT lines",none for UNDECIDED at R0=24. The 1.9% criterion is a fixed premise
+G6,B1-02,400,87,,P3 comparison test2_omega test2_period and family index,original.txt reused. Stale source comment outside outputs
+G6,B1-03,401,88 740 814 854,,P3 comparison test2_initial_core_charge and test2_final_core_charge incl. difference tolerance and match,rounded archive reused
+G6,B1-04,402,78 89 213 852,,P3 summary baseline q0 q160 q_endpoint_pct and comparison endpoints,rounded archive percentage derived from fixed input
+G6,B1-05,403,78 90 213 741 802 853,,P3 summary q_max_abs_pct and timeseries t core_charge,"nine historical samples including t=40,60 and rounded maximum from fixed input"
+G6,B1-06,404,92,,P3 summary e0 e160 energy_loss energy_loss_total_pct,historical rounded drop and total percentage from fixed input
+G6,B1-07,405,93 742 803,,P3 summary initial_energy_above_stationary energy_loss_excess_pct,historical excess and rounded percentage from fixed input
+G6,B1-08,406,62 78 94 742 803 826,,P3 summary case radius boundary cfl energy_loss (small baseline large fixed half_step),none for generated differences
+G6,B1-09,407,95 827,,P3 summary dr cfl q_endpoint_pct q_max_abs_pct energy_loss (coarse baseline fine),none for generated differences. Printed report rounding outside outputs
+G6,B1-10,408,96 827,,P3 zero amplitude initial_energy_above_stationary energy_loss q_endpoint_pct,none
+G6,B1-19,417,91 741 802,,P3 summary amplitude boundary energy_loss q_endpoint_pct q_max_abs_pct all cases,none
+G6,B6C-12,529,389 436 439 471 1000,63 65 91,"P3 raw GRID HEADER ROW except wall_s, FT selected grid R0 F_corr F_N Fraw_over_Fmono D1_Q_over_Fcorr and verdict a3/b/c value threshold pass_","P3 other grids information only including c failures G_r52 G_z60 at 36. A1-b configs.grid Lrho Lz information only, geometry also in binding raw"
+G5,B4S-01,555,64 77 79 123 183 210 705 797,6 53 99 116,"R1 verdict_preregistered increase_strict increase_tol1e6 by omega,l",R3 exact max_re strings and which individual radius increases are outside R1
+G5,B4S-02,556,124 210,,"R1 verdict_tolerance_reading_only finest_below_thr growing_test increase_tol1e6, R2d threshold",none for classification. Exact subthreshold values descriptive
+G5,B4S-03,557,125 210 260 860 887,53,"R2d threshold for max_re max_re_* and top re, R1 growing_test","R3 exact peak value and argmax, equality of maxima between tables"
+G5,B4S-14,568,63 127 705 797 831 999,,"R1 both verdict labels and movement flag, strict/tolerance flags",R3 max_re string changes across contexts. Future movement is a hypothesis

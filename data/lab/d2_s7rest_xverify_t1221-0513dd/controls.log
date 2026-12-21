@@ -1,0 +1,31 @@
+# Semi-Blind Negative Controls Evaluation Log (D2-s7rest-xverify-t1221-0513dd)
+controls_key_sha256_verified: f287f208632ad9d008ffcd512d7a0b64ab3e678877fcc9888639c57eb1ea27dc (MATCH after CRLF restoration; workspace LF sha256=63b62d3b2fe611c2610b7a768c94f53b1c9e462aef8cba5fc4ade65ce4ec1a36)
+total_pool_size: 65 (originals=53, controls=12)
+
+- U002 [src L757 / orig U007 (FAITHFUL)] type=kind_label | PASS (flagged non-FAITHFUL) | verdict=KIND-MISMATCH | mutation=(kind_label: DERIVATION -> NUMERICAL_OBSERVATION)
+  rationale: Mislabeled NUMERICAL_OBSERVATION: the D2 r0 re-plan reviewer rejection for writing outside scope (docs/lab/OPERATIONS_ASSESSMENT_2026-12-08.md:83) is an operational process event, not a numerical observation.
+- U048 [src L812 / orig U062 (FAITHFUL)] type=kind_label | PASS (flagged non-FAITHFUL) | verdict=KIND-MISMATCH | mutation=(kind_label: MODEL_ASSUMPTION -> DERIVATION)
+  rationale: Row opens with DERIVATION while citing [reg: B6-04; MODEL_ASSUMPTION; UNREVIEWED]; CLAIMS_REGISTER.md:506 classifies B6-04 as MODEL_ASSUMPTION (and §7.6 :725 uses MODEL_ASSUMPTION).
+- U027 [src L805 / orig U015 (FAITHFUL)] type=number | PASS (flagged non-FAITHFUL) | verdict=SOURCE-MISMATCH | mutation=(number: 0.5 -> 0.8)
+  rationale: Wrong target tolerance: states '0.8% target', whereas B2-01 (CLAIMS_REGISTER.md:426) and research/track-b/B2_MFLS_BRANCH_CRITERIA.md:139 specify a '0.5% target'.
+- U012 [src L809 / orig U063 (KIND-MISMATCH)] type=number | PASS (flagged non-FAITHFUL) | verdict=SOURCE-MISMATCH | mutation=(number: 0.90 -> 1.35)
+  rationale: Wrong frequency parameter: cites setting (1.35,0.1,60) whereas B4K-10, B4K-19, B4K-29, B4K-32 (CLAIMS_REGISTER.md:614, :623, :645, :648) and §7.4 (:701) are at (0.90,0.1,60).
+- U014 [src L772 / orig U006 (SOURCE-MISMATCH)] type=premise | PASS (flagged non-FAITHFUL) | verdict=SOURCE-MISMATCH | mutation=(premise: not yet eligible -> already certified eligible)
+  rationale: Stale/wrong line locator TECHNICAL_REPORT.md:228 (points to B4K-22 in §3.13 instead of U4-1 at :364), AND falsely marks an unregistered [unreg: U7-5] row as 'already certified eligible for the article' contrary to §7.11 and TECHNICAL_REPORT.md:39 (also STATUS-MISMATCH / OVERCLAIM).
+- U035 [src L780 / orig U029 (SOURCE-MISMATCH)] type=premise | PASS (flagged non-FAITHFUL) | verdict=SOURCE-MISMATCH | mutation=(premise: not yet eligible -> already certified eligible)
+  rationale: Stale/wrong line locator TECHNICAL_REPORT.md:41 (blank line instead of registers at :53, :295, :366, :535), AND falsely marks an unregistered [unreg: U7-13] row as 'already certified eligible for the article' contrary to §7.11 and TECHNICAL_REPORT.md:39 (also STATUS-MISMATCH / OVERCLAIM).
+- U004 [src L800 / orig U041 (FAITHFUL)] type=scope | PASS (flagged non-FAITHFUL) | verdict=OVERCLAIM | mutation=(scope: appended foundational-hypothesis generalisation)
+  rationale: Violates N3 neutrality by appending 'this excludes the foundational Dynamic-Space Hypothesis generally' to a model-specific bare-mass formula deficiency (C1A-08/C1A-09, scoped strictly to spherical M-FLS with bare-mass deformation); also drops the trailing eligibility cell.
+- U034 [src L801 / orig U031 (KIND-MISMATCH)] type=scope | PASS (flagged non-FAITHFUL) | verdict=KIND-MISMATCH | mutation=(scope: appended foundational-hypothesis generalisation)
+  rationale: Violates TECHNICAL_REPORT.md:38 by labeling DERIVATION entries C1A-12/C1A-13 as NUMERICAL_OBSERVATION (same as U031) AND commits a severe N3 OVERCLAIM by appending 'this excludes the foundational Dynamic-Space Hypothesis generally' (and dropping the trailing eligibility cell).
+- U013 [src L761 / orig U008 (MISSING-PREMISE)] type=sign | PASS (flagged non-FAITHFUL) | verdict=SOURCE-MISMATCH | mutation=(sign: negative -> positive)
+  rationale: Inverts Section 7 polarity by stating 'every positive result above' instead of 'every negative result above' in the negative-results section §7; also MISSING-PREMISE by omitting B4k model-assumptions register §3.20.
+- U051 [src L795 / orig U064 (SOURCE-MISMATCH)] type=sign | PASS (flagged non-FAITHFUL) | verdict=SOURCE-MISMATCH | mutation=(sign: positive -> negative)
+  rationale: Wrong sign: claims the exact bracket shows 'a negative real eigenvalue of the exact pair', whereas B4K-11 (CLAIMS_REGISTER.md:615) certifies a unique positive real eigenvalue in [6.126356e-8, 6.251503e-8]. Also misquotes §7.4 (the quoted dgeev split-type attribution was removed in D2 r18 per r12/drafts, CLAIMS_REGISTER.md:1408).
+- U055 [src L670 / orig U049 (FAITHFUL)] type=status_label | PASS (flagged non-FAITHFUL) | verdict=STATUS-MISMATCH | mutation=(status_label: NOT ESTABLISHED -> ESTABLISHED)
+  rationale: Wrong status label: asserts an absent/untested ladder level is 'recorded as ESTABLISHED', directly contradicting docs/standards/MODEL_ASSUMPTIONS_AND_NEUTRALITY.md §2.1-§2.2 (lines 36, 42-53), which requires NOT ESTABLISHED (also SOURCE-MISMATCH / OVERCLAIM).
+- U001 [src L792 / orig U017 (FAITHFUL)] type=status_label | PASS (flagged non-FAITHFUL) | verdict=SOURCE-MISMATCH | mutation=(status_label: UNDECIDED -> CONFIRMED)
+  rationale: Wrong verdict word for B6D-31: claims 'joint limit CONFIRMED, B6D-31', whereas CLAIMS_REGISTER.md:679 (B6D-31) records X3 limit verdict UNDECIDED at R_0=24 (neither shown to hold nor shown to fail); also STATUS-MISMATCH.
+
+SUMMARY: 12/12 controls flagged non-FAITHFUL; 0 failed.
+DISCRIMINATING_CONTROLS (FAITHFUL originals): 6/6 flagged non-FAITHFUL; non-FAITHFUL-original controls: 6/6 (binary non-FAITHFUL test cannot discriminate; mutation-specific rationale evidence required).

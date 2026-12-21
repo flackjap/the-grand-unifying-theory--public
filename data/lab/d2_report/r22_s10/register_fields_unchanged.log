@@ -1,0 +1,3 @@
+main-table claim rows pre=297 post=297 (rows not splitting into 7 cells: pre=0 post=0; compared by full line as well)
+rows with any change in Kind/Status/Reviews-PRs cell or full line: 0
+register_fields_unchanged: OK

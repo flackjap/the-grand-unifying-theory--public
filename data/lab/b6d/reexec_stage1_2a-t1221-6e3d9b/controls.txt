@@ -1,0 +1,17 @@
+B6d stage 1 / 2a re-execution: discriminating controls (sim/lab/b6d/reexec_stage1_2a_t1221-6e3d9b/controls.py)
+perturbed copies live in $LAB_SCRATCH only; comparison functions are those of compare.py
+
+PASS  C1 stage-1 ladder.csv, ladder/two/R=30/cap=1e6 F_ext x(1+1e-6) -> S1-ladder
+      expected NOT-REPRODUCED, got NOT-REPRODUCED | F_ext -5.703418521434464e-02 -> -5.703424224852985e-02; row 26 col F_ext: regenerated '-5.703424224852985e-02' committed '-5.703418521434464e-02' (class P)
+PASS  C2a stage-2a ladder.csv, G_h32/two/R=36/cap=1e6 F_ext x(1+1e-5) -> S2-ladder
+      expected NOT-REPRODUCED, got NOT-REPRODUCED | F_ext -3.985631591802492e-02 -> -3.985671448118411e-02; row 38 col F_ext: regenerated '-3.985671448118411e-02' committed '-3.985631591802492e-02' (class P)
+PASS  C2b same perturbed ladder -> S2-Xbounds (X3 margin 0.0082 pp cell)
+      expected NOT-REPRODUCED, got NOT-REPRODUCED | X3: regenerated BOUND-HOLDS max 1.8928117399% at G_h32 R0=36 margin 0.0071882601 pp | failing checks: X3 margin differs by 9.811e-04 pp > 1e-6 pp; X3 regenerated margin 0.0072 != committed printed 0.0082
+PASS  C3 same cell F_ext x(1+1e-13) (inside class-P tolerance) -> S2-ladder
+      expected REPRODUCED-WITHIN-TOLERANCE, got REPRODUCED-WITHIN-TOLERANCE | F_ext -3.985631591802492e-02 -> -3.985631591802891e-02 (string changed: True);   column F_ext class P: 1 differ, max|abs| 3.990e-15, max rel 1.001e-13, out of tolerance 0
+PASS  C4 summary.txt X3 'margin 0.0082 pp' -> 'margin 0.0092 pp' -> S2-summary
+      expected NOT-REPRODUCED, got NOT-REPRODUCED | raw bytes differ (14677 vs 14677 bytes); sealed line-by-line fallback applied; lines differing: 1 of 144; line 24 token 0.0092 vs 0.0082 exceeds one unit of last decimal (exact decimal arithmetic)
+PASS  C5 (additional, not pre-registered) no-flip table: test c G_h32 R0=36 'no-flip' -> 'FLIP' -> S2-noflip
+      expected NOT-REPRODUCED, got NOT-REPRODUCED | line 42 skeleton differs (non-numeric segments): '  c    G_h32            R0=36 FLIP | capped=P converged=P | value capped -0.01862 converged -0.01892 thr 0.02000' vs '  c    G_h32            R0=36 no-flip | capped=P converged=P | value capped -0.01862 converged -0.01892 thr 0.02000'
+
+ALL CONTROLS BEHAVED AS STATED

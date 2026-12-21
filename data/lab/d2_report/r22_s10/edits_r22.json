@@ -1,0 +1,391 @@
+{
+ "pre_report_sha256": "e850cf2b79580e608840c053bb220c8917189bc6521afd9dfc5dd1005c6a1c2b",
+ "pre_register_sha256": "191a7d1b159aabc0177d6530430ed392378a62942c0d76e830c900707432a59f",
+ "report_changed_lines": [
+  "> **D2 r22 with D1 r16 corrections, revision 1 (lab task D2 r22 with D1 r16, 2026-12-21; author: Claude, research-author role; revision 1 addresses the cross-provider review of this task), correction only, no status, Kind, Reviews or label change, UNREVIEWED until this task's review.** §10.4 now records the five merged re-execution records for G1, G2, G5, G6 and G7 with the restrictions of the cross-provider audit t1221-9da2ce (an audit of reproduction records, not a review of register entries), keeps G3 open, and §10.5 gains rows U10-14 to U10-19. No other report section changes. See `docs/lab/D2_R22_REPORT.md`.",
+  "### 10.4 Reproduction gaps and later re-execution records (scoped per gap; restricted per audit t1221-9da2ce)",
+  "| G1 | **[NUMERICAL_OBSERVATION]** B4k step 3a, five $h=0.1$ settings, re-executed by record t1219-d21a87: REPRODUCED-WITHIN-TOLERANCE on this host and toolchain only. Agreement is cited only for the binding fields of its rule E2: all 5 step-3a verdicts are INDEX-ZERO-PROVEN, the rule (a) binding tally FAIL=4, PASS=1, and the bracket certificates of `bracket.csv`. Observed matches outside the binding rule (E3), not reproduced claims: the sign of $S$, numerical deltas (`minK_delta`, `checks.csv` `value`) and the `dgeev` diagnostics. Uncommitted scratch exports, `dgeev` files and synthetic inputs are unavailable for rehashing. Not a reproduction of the full entries B4K-06, B4K-07 or B4K-08 (restriction of audit t1221-9da2ce, a cross-provider audit of reproduction records, not a review of register entries) | `sh sim/lab/b4k/run_step3.sh`; record `research/track-b/B4k-krein-index/reexec-step3ab-t1219-d21a87/REPORT.md` §§4.1, 4.3, `data/lab/b4k/reexec_step3ab-t1219-d21a87/verdicts.csv` | 643 s committed (`data/lab/b4k/step3/summary.txt`); 574.4 s re-run | [reg: B4K-06; NUMERICAL_OBSERVATION; REVIEWED-CROSS-PROVIDER] [reg: B4K-07; NUMERICAL_OBSERVATION; REVIEWED-CROSS-PROVIDER] [reg: B4K-08; NUMERICAL_OBSERVATION; REVIEWED-CROSS-PROVIDER] [unreg: U10-14] |",
+  "| G2 | **[NUMERICAL_OBSERVATION]** B4k step 3b at (0.30, 0.1, 60), (0.70, 0.1, 60), (0.90, 0.1, 60) with the exact bracket at (0.474, 0.1, 60), re-executed by record t1219-d21a87: REPRODUCED-WITHIN-TOLERANCE on this host and toolchain only. Agreement is cited only for the E2 binding fields: VERDICT TALLY INDEX-ZERO-PROVEN=3, the rule (a) binding tally FAIL=1, PASS=2, the dual-tolerance readings and the bracket certificate (`lam_lo`, `lam_hi`, signs). Observed matches outside the binding rule (E3), not reproduced claims: `minK_delta`, conjugacy and positive-real counts, `dgeev_mag`, `dgeev_type` and the B4K-11 magnitude and factor. Uncommitted scratch exports, `dgeev` files and synthetic inputs are unavailable for rehashing. Not a reproduction of the full entries B4K-09, B4K-10 or B4K-11 (restriction of audit t1221-9da2ce, a cross-provider audit of reproduction records, not a review of register entries) | `sh sim/lab/b4k/run_step3b.sh`; record `research/track-b/B4k-krein-index/reexec-step3ab-t1219-d21a87/REPORT.md` §§4.2, 4.3, `data/lab/b4k/reexec_step3ab-t1219-d21a87/verdicts.csv` | 700 s committed (`data/lab/b4k/step3b/summary.txt`); 705.7 s re-run | [reg: B4K-09; NUMERICAL_OBSERVATION; REVIEWED-CROSS-PROVIDER] [reg: B4K-10; NUMERICAL_OBSERVATION; REVIEWED-CROSS-PROVIDER] [reg: B4K-11; NUMERICAL_OBSERVATION; REVIEWED-CROSS-PROVIDER] [unreg: U10-14] |",
+  "| G5 | **[NUMERICAL_OBSERVATION]** B4s spectra, re-executed in the record lineage t1220-b1229c / t1220-663391 (runs C and D governing; packaging revision t1220-ecdb9d consolidated the tables and changed no finding): G5-CLOSED-VERDICT-FIELDS on this host and toolchain only. Governing are the C/D verdict fields and threshold checks: R1 12/12 IDENTICAL in both runs, R2 pass, the GROWING threshold NOT CROSSED; no verdict movement observed, so B4S-14 is neither confirmed nor refuted. Descriptive (R3) or post hoc, not binding: peak and rounding-level comparisons, e.g. `max_re` string-identical in 46/48 (C) and 38/48 (D) main rows. Disclosed: the H12 structural prediction fails at (0.70, 1) in run D (and A, B) outside the label; the A/B label mapping is post hoc; run B is not the historical r2 pinned rerun; runs C and D ran as chunked contexts, with the same chunk of C and D concurrently (8 omega jobs on 8 logical CPUs, deviation D10); the C3/C4 controls were not recomputed (archived r0 lines reused). Not a reproduction of the full entries B4S-01, B4S-02, B4S-03 or B4S-14 (restriction of audit t1221-9da2ce, a cross-provider audit of reproduction records, not a review of register entries) | `sh sim/lab/b4s/run_all.sh`; record `research/track-b/B4s-linear-spectral/reexec-t1220-b1229c/REPORT.md` §§9–12; the G5 record is re-checked by `sh sim/lab/b4s/reexec_t1220-b1229c/packaging_check.sh <scratch dir>/verdict_table.csv` (unpacks the consolidated tables in scratch; log `data/lab/b4s/reexec-t1220-b1229c/packaging_check.log`). `g5_final.sh` needs `pack_tables.py unpack` first and is not to be run directly on the committed packaged directory | 11 min (archived r0 run) and 13 min (r2 pinned run), B4s report §10 | [reg: B4S-01; NUMERICAL_OBSERVATION; REVIEWED-CROSS-PROVIDER] [reg: B4S-02; NUMERICAL_OBSERVATION; REVIEWED-CROSS-PROVIDER] [reg: B4S-03; NUMERICAL_OBSERVATION; REVIEWED-CROSS-PROVIDER] [reg: B4S-14; NUMERICAL_OBSERVATION; UNREVIEWED] [unreg: U10-18] |",
+  "| G6 | **[NUMERICAL_OBSERVATION]** Re-executed by record t1220-930aba, on log evidence only (no retained raw rerun pairs): the B1 TEST 2 generated controls (REPRODUCED-WITHIN-TOLERANCE; the historical rounded samples in `data/lab/b1/original.txt` remain a fixed input, not re-derived), and the B6c ladders of the four selected grids G_ref, G_h32, G_h16 and G_r80 under the capped origin-centred setup, with the selected rows (16 `force_table.csv` and 36 `verdict.csv` rows) REPRODUCED-BYTE-IDENTICAL. Excluded from this reproduction statement: the smaller-box test (c) failures at $R_0=36$ on G_r52 and G_z60, whose grids were not re-run (committed raw inputs reused). Not a reproduction of the full entries B6C-12, B1-02 to B1-10 or B1-19 (restriction of audit t1221-9da2ce, a cross-provider audit of reproduction records, not a review of register entries). Inventory in its P7 scope (`data/lab/repro_g6_t1220-930aba/inventory.csv`, where NOT-RE-RUN means no re-execution record in §10.2 or in t1220-930aba, not that a family was never re-run): 18 of 25 family rows are NOT-RE-RUN, carrying 143 draft-cited entries, 66 of them numerical or conditional (`n_numerical`: 63 NUMERICAL_OBSERVATION, 3 CONDITIONAL_CONSTRUCTION). Five of those 18 rows (66 draft-cited entries, 36 numerical or conditional) are the families whose re-execution records are reported in rows G1, G2, G5, G7-2d and G7-2c of this table (G7-2c with the governing NOT-REPRODUCED). Repository-wide (`data/lab/repro_g6_t1220-930aba/inventory_all_records.csv`), 13 of 25 family rows have no re-execution record (7 NO-RECORD-FOUND, 6 CROSS-VERIFIED-ONLY), carrying 77 draft-cited entries, 30 of them numerical or conditional (28 NUMERICAL_OBSERVATION, 2 CONDITIONAL_CONSTRUCTION), in the prefixes B4K, B6, B6D, C1N, E2S and J1R | the commands named in the respective reports; record `research/track-b/repro-g6-t1220-930aba/REPORT.md`, `data/lab/repro_g6_t1220-930aba/verdicts.csv` | not assessed | [reg: B6C-12; CONDITIONAL_CONSTRUCTION; REVIEWED-SAME-PROVIDER] [reg: B1-19; NUMERICAL_OBSERVATION; UNREVIEWED] [unreg: U10-17] |",
+  "| G7-2d | **[NUMERICAL_OBSERVATION]** B6d stage-2d ladder, re-executed by record t1219-df340f: governing verdict REPRODUCED-WITHIN-TOLERANCE on this host and toolchain only. It reproduces the X3 limit verdict UNDECIDED under both exterior conditions at $R_0=24$ only, with x_inf-1 = 1.9194 ± 0.0303 pp (two-centre) and 1.9234 ± 0.0951 pp (origin-centred), string-identical to the committed `summary.txt`. Nothing is stated for other $R_0$, for solver accuracy or for the joint limit | stage-2d runner in `sim/lab/b6d/stage2d/`; record `research/track-b/B6d-two-body-solver-control/reexec-stage2d-t1219-df340f/REPORT.md`, `data/lab/b6d/reexec_stage2d-t1219-df340f/summary.txt` | summed `__command__` wall time 964 s in the committed `timing.csv` | [reg: B6D-31; NUMERICAL_OBSERVATION; UNREVIEWED] [unreg: U10-15] |",
+  "| G7-2c | **[NUMERICAL_OBSERVATION]** B6d stage-2c ladder, re-executed by the record t1220-a8a32f (finished in t1220-dcffc0): the governing pre-registered verdict of record is NOT-REPRODUCED (`verdicts.csv` row `OVERALL`, column `verdict`), from one binding difference, the pilot label `decision` (committed PARTIAL-GO, regenerated GO). Beside it, not replacing it: the record's diagnosis that `decision` depends on wall-clock time alone, and the reading under the sealed P4 rule, which excluded `decision`, REPRODUCED-WITHIN-TOLERANCE (column `verdict_sealed_P4`). Whether `decision` is a timing field is an open owner decision; final wording pending OD-013. No register entry is credited by this row; the stage-2c entries B6D-21 … B6D-28 stay uncredited | stage-2c runner in `sim/lab/b6d/stage2c/`; record `research/track-b/B6d-two-body-solver-control/reexec-stage2c-t1220-a8a32f/REPORT.md` §§1, 3, 4; `data/lab/b6d/reexec_stage2c-t1220-a8a32f/verdicts.csv` | summed `__command__` wall time 1366 s in the committed `timing.csv` | [unreg: U10-16] |",
+  "- **[MODEL_ASSUMPTION]** Every re-execution statement in this table concerns only committed finite outputs of the classical M-FLS implementations on the recorded host and toolchain of each record; it says nothing about physical accuracy, continuum limits, portability or the Dynamic-Space Hypothesis, raises no register status, and OD-005, OD-007, OD-009, OD-010, OD-012 and OD-013 remain open. [unreg: U10-19]",
+  "| U10-14 | **[NUMERICAL_OBSERVATION]** B4k steps 3a/3b re-execution t1219-d21a87: binding verdicts, rule (a) tallies and bracket certificates agree; E3 fields are observed matches only; no full-entry reproduction of B4K-06 to B4K-11 | `research/track-b/B4k-krein-index/reexec-step3ab-t1219-d21a87/REPORT.md`, `data/lab/b4k/reexec_step3ab-t1219-d21a87/verdicts.csv`, `data/lab/xaudit_reexec_t1221-9da2ce/findings.csv` | not yet eligible for the article |",
+  "| U10-15 | **[NUMERICAL_OBSERVATION]** Stage-2d re-execution t1219-df340f: UNDECIDED under both exterior conditions at $R_0=24$ only | `research/track-b/B6d-two-body-solver-control/reexec-stage2d-t1219-df340f/REPORT.md`, `data/lab/b6d/reexec_stage2d-t1219-df340f/summary.txt` | not yet eligible for the article |",
+  "| U10-16 | **[NUMERICAL_OBSERVATION]** Stage-2c re-execution: governing NOT-REPRODUCED; timing diagnosis and sealed-P4 reading beside it; final wording pending OD-013 | `research/track-b/B6d-two-body-solver-control/reexec-stage2c-t1220-a8a32f/REPORT.md`, `data/lab/b6d/reexec_stage2c-t1220-a8a32f/verdicts.csv` | not yet eligible for the article |",
+  "| U10-17 | **[NUMERICAL_OBSERVATION]** G6 re-execution t1220-930aba: B1 TEST 2 generated controls (`original.txt` a fixed historical input) and selected rows of four grids, log evidence only; G_r52/G_z60 test (c) failures excluded; inventory counts in the P7 scope and repository-wide (13 of 25 family rows with no re-execution record) | `research/track-b/repro-g6-t1220-930aba/REPORT.md`, `data/lab/repro_g6_t1220-930aba/verdicts.csv`, `data/lab/repro_g6_t1220-930aba/inventory.csv`, `data/lab/repro_g6_t1220-930aba/inventory_all_records.csv`, `data/lab/repro_g6_t1220-930aba/inventory_entries.csv` | not yet eligible for the article |",
+  "| U10-18 | **[NUMERICAL_OBSERVATION]** G5 record (lineage t1220-b1229c / t1220-663391, packaging t1220-ecdb9d): C/D verdict fields and thresholds governing, no movement observed; peaks and rounding descriptive or post hoc; H12 failure, post hoc A/B mapping, chunked concurrent C/D contexts and reused C3/C4 controls disclosed; run B is not historical r2 | `research/track-b/B4s-linear-spectral/reexec-t1220-b1229c/REPORT.md` §§9–12, `data/lab/b4s/reexec-t1220-b1229c/g5_final.txt`, `data/lab/b4s/reexec-t1220-b1229c/packaging_check.log` | not yet eligible for the article |",
+  "| U10-19 | **[MODEL_ASSUMPTION]** Scope of all §10.4 re-execution statements (N3); audit t1221-9da2ce restricts, and does not review, register entries | `research/track-b/xaudit-reexec-t1221-9da2ce/AUDIT.md`, `data/lab/xaudit_reexec_t1221-9da2ce/findings.csv` | not yet eligible for the article |"
+ ],
+ "register_added_lines": [
+  "## D1 r16 revision note (task D1 r16 with D2 r22, 2026-12-21; author: Claude, research-author role; UNREVIEWED)",
+  "",
+  "**What r16 records.** Five merged pre-registered re-execution records bear on entries of this register: t1219-d21a87 (B4k steps 3a/3b), t1219-df340f (B6d stage 2d), t1220-a8a32f finished in t1220-dcffc0 (B6d stage 2c), t1220-b1229c / t1220-663391 (B4s spectra) and t1220-930aba (B1 TEST 2, B6c ladders, inventory). The cross-provider audit t1221-9da2ce (`research/track-b/xaudit-reexec-t1221-9da2ce/AUDIT.md`) is an audit of those reproduction records, not a review of register entries, and promotes no entry. Its findings were re-checked against each record's own PREREG rule and data files (`docs/lab/D2_R22_REPORT.md`). The dated r16 notes below are additive reproduction-record notes with the audit's restrictions; they are not review dispositions.",
+  "",
+  "**They change no claim cell and no status.** No entry is added or deleted; no Claim, Kind, Scope, Source, Status or Reviews / PRs cell changes; this note and the r16 table at the end of the file are the only register changes (`data/lab/d2_report/r22_s10/register_fields_unchanged.log`).",
+  "",
+  "**Revision 1 (same task, after its cross-provider review).** The r16 notes for B4K, B6D-31 and B4S were corrected (locators, the B4s packaging revision t1220-ecdb9d, the B6D-21 … B6D-28 non-credit, the chunked-context and reused-control disclosure). The field comparison now covers every main-table claim row (`data/lab/d2_report/r22_s10/register_fields_unchanged.log`). Still UNREVIEWED.",
+  "",
+  "",
+  "### Per-entry notes, r16: re-execution records, restricted per audit t1221-9da2ce (D1 r16, 2026-12-21; UNREVIEWED)",
+  "",
+  "| Item | Entries | Primary source re-checked | Note |",
+  "|---|---|---|---|",
+  "| r16/B4K | B4K-06, B4K-07, B4K-08, B4K-09, B4K-10, B4K-11 | `research/track-b/B4k-krein-index/reexec-step3ab-t1219-d21a87/REPORT.md` §§4.1–4.3; `data/lab/b4k/reexec_step3ab-t1219-d21a87/verdicts.csv`; PREREG E2/E3 | **Reproduction-record note (NUMERICAL_OBSERVATION, host-limited).** Record t1219-d21a87 gives REPRODUCED-WITHIN-TOLERANCE for steps 3a and 3b on its recorded host and toolchain. Only binding verdicts, rule (a) tallies, dual-tolerance readings and bracket certificates are reproduced; signs, numerical deltas and `dgeev` diagnostics are observed matches outside the binding rule (E3). Not a reproduction of the full entries. No status change. |",
+  "| r16/B6D-31 | B6D-31 | `research/track-b/B6d-two-body-solver-control/reexec-stage2d-t1219-df340f/REPORT.md`; `data/lab/b6d/reexec_stage2d-t1219-df340f/summary.txt` | **Reproduction-record note (NUMERICAL_OBSERVATION, host-limited).** Record t1219-df340f reproduces the stage-2d X3 limit verdict UNDECIDED under both exterior conditions at $R_0=24$ only (1.9194 ± 0.0303 pp and 1.9234 ± 0.0951 pp). The separate stage-2c record is NOT-REPRODUCED as governing verdict, final wording pending OD-013; it is not credited here, and B6D-21 … B6D-28 stay uncredited. No status change. |",
+  "| r16/B6C-12 | B6C-12 | `research/track-b/repro-g6-t1220-930aba/PREREG.md` P3; `data/lab/repro_g6_t1220-930aba/cmp_FT.txt` | **Reproduction-record note (NUMERICAL_OBSERVATION, log evidence only).** Record t1220-930aba reproduces the selected rows of the four grids G_ref, G_h32, G_h16 and G_r80 under the capped origin-centred setup. The test (c) failures at $R_0=36$ on G_r52 and G_z60 are excluded from the reproduction statement (grids not re-run). Not a reproduction of the full entry. No status change. |",
+  "| r16/B1 | B1-02, B1-03, B1-04, B1-05, B1-06, B1-07, B1-08, B1-09, B1-10, B1-19 | `research/track-b/repro-g6-t1220-930aba/REPORT.md`; `data/lab/repro_g6_t1220-930aba/verdicts.csv` row `B1` | **Reproduction-record note (NUMERICAL_OBSERVATION, log evidence only).** Record t1220-930aba gives REPRODUCED-WITHIN-TOLERANCE for the B1 TEST 2 generated controls on its recorded host; the historical rounded samples in `data/lab/b1/original.txt` remain fixed inputs, not re-derived. Cited with the G6 family restriction of the audit; not a reproduction of the full entries. No status change. |",
+  "| r16/B4S | B4S-01, B4S-02, B4S-03, B4S-14 | `research/track-b/B4s-linear-spectral/reexec-t1220-b1229c/REPORT.md` §§11–12; `data/lab/b4s/reexec-t1220-b1229c/g5_final.txt`; `data/lab/b4s/reexec-t1220-b1229c/packaging_check.log` | **Reproduction-record note (NUMERICAL_OBSERVATION, host-limited).** Runs C/D (tables consolidated by packaging revision t1220-ecdb9d, no finding changed; re-check with `packaging_check.sh`, not `g5_final.sh` on the committed directory) give G5-CLOSED-VERDICT-FIELDS: verdict fields and threshold checks agree, no verdict movement observed (B4S-14 neither confirmed nor refuted). Peak and rounding comparisons are descriptive (R3) or post hoc; the H12 failure, the post hoc A/B mapping and that run B is not historical r2 are disclosed in the record, as are the chunked contexts with concurrent C/D chunks (deviation D10) and the reused, not recomputed, C3/C4 controls. Not a reproduction of the full entries. No status change. |"
+ ],
+ "row_tokens": {
+  "G1": [
+   [
+    "INDEX-ZERO-PROVEN",
+    "research/track-b/B4k-krein-index/reexec-step3ab-t1219-d21a87/REPORT.md"
+   ],
+   [
+    "FAIL=4, PASS=1",
+    "research/track-b/B4k-krein-index/reexec-step3ab-t1219-d21a87/REPORT.md"
+   ],
+   [
+    "574.4 s",
+    "research/track-b/B4k-krein-index/reexec-step3ab-t1219-d21a87/REPORT.md"
+   ],
+   [
+    "643",
+    "data/lab/b4k/step3/summary.txt"
+   ],
+   [
+    "REPRODUCED-WITHIN-TOLERANCE",
+    "research/track-b/B4k-krein-index/reexec-step3ab-t1219-d21a87/REPORT.md"
+   ]
+  ],
+  "G2": [
+   [
+    "INDEX-ZERO-PROVEN=3",
+    "research/track-b/B4k-krein-index/reexec-step3ab-t1219-d21a87/REPORT.md"
+   ],
+   [
+    "FAIL=1, PASS=2",
+    "research/track-b/B4k-krein-index/reexec-step3ab-t1219-d21a87/REPORT.md"
+   ],
+   [
+    "705.7 s",
+    "research/track-b/B4k-krein-index/reexec-step3ab-t1219-d21a87/REPORT.md"
+   ],
+   [
+    "700",
+    "data/lab/b4k/step3b/summary.txt"
+   ]
+  ],
+  "G7-2d": [
+   [
+    "1.9194",
+    "data/lab/b6d/reexec_stage2d-t1219-df340f/summary.txt"
+   ],
+   [
+    "0.0303",
+    "data/lab/b6d/reexec_stage2d-t1219-df340f/summary.txt"
+   ],
+   [
+    "1.9234",
+    "data/lab/b6d/reexec_stage2d-t1219-df340f/summary.txt"
+   ],
+   [
+    "0.0951",
+    "data/lab/b6d/reexec_stage2d-t1219-df340f/summary.txt"
+   ],
+   [
+    "UNDECIDED",
+    "data/lab/b6d/reexec_stage2d-t1219-df340f/summary.txt"
+   ]
+  ],
+  "G7-2c": [
+   [
+    "NOT-REPRODUCED",
+    "data/lab/b6d/reexec_stage2c-t1220-a8a32f/verdicts.csv"
+   ],
+   [
+    "REPRODUCED-WITHIN-TOLERANCE",
+    "data/lab/b6d/reexec_stage2c-t1220-a8a32f/verdicts.csv"
+   ],
+   [
+    "PARTIAL-GO",
+    "research/track-b/B6d-two-body-solver-control/reexec-stage2c-t1220-a8a32f/REPORT.md"
+   ],
+   [
+    "OVERALL",
+    "data/lab/b6d/reexec_stage2c-t1220-a8a32f/verdicts.csv"
+   ],
+   [
+    "verdict_sealed_P4",
+    "data/lab/b6d/reexec_stage2c-t1220-a8a32f/verdicts.csv"
+   ],
+   [
+    "B6D-21 … B6D-28",
+    "research/track-b/repro-g6-t1220-930aba/REPORT.md"
+   ]
+  ],
+  "G5": [
+   [
+    "G5-CLOSED-VERDICT-FIELDS",
+    "research/track-b/B4s-linear-spectral/reexec-t1220-b1229c/REPORT.md"
+   ],
+   [
+    "12/12 IDENTICAL",
+    "research/track-b/B4s-linear-spectral/reexec-t1220-b1229c/REPORT.md"
+   ],
+   [
+    "46/48",
+    "research/track-b/B4s-linear-spectral/reexec-t1220-b1229c/REPORT.md"
+   ],
+   [
+    "38/48",
+    "research/track-b/B4s-linear-spectral/reexec-t1220-b1229c/REPORT.md"
+   ],
+   [
+    "NOT CROSSED",
+    "research/track-b/B4s-linear-spectral/reexec-t1220-b1229c/REPORT.md"
+   ],
+   [
+    "not** the historical r2",
+    "research/track-b/B4s-linear-spectral/reexec-t1220-b1229c/REPORT.md"
+   ],
+   [
+    "t1220-ecdb9d",
+    "research/track-b/B4s-linear-spectral/reexec-t1220-b1229c/REPORT.md"
+   ],
+   [
+    "8 omega jobs",
+    "research/track-b/B4s-linear-spectral/reexec-t1220-b1229c/REPORT.md"
+   ],
+   [
+    "C3/C4 controls were not recomputed",
+    "research/track-b/B4s-linear-spectral/reexec-t1220-b1229c/REPORT.md"
+   ],
+   [
+    "G5-CLOSED-VERDICT-FIELDS",
+    "data/lab/b4s/reexec-t1220-b1229c/packaging_check.log"
+   ],
+   [
+    "packaging_check.sh",
+    "research/track-b/B4s-linear-spectral/reexec-t1220-b1229c/REPORT.md"
+   ]
+  ],
+  "G6": [
+   [
+    "ref=16",
+    "data/lab/repro_g6_t1220-930aba/cmp_FT.txt"
+   ],
+   [
+    "ref=36",
+    "data/lab/repro_g6_t1220-930aba/cmp_FT.txt"
+   ],
+   [
+    "REPRODUCED-BYTE-IDENTICAL",
+    "data/lab/repro_g6_t1220-930aba/verdicts.csv"
+   ],
+   [
+    "REPRODUCED-WITHIN-TOLERANCE",
+    "data/lab/repro_g6_t1220-930aba/verdicts.csv"
+   ],
+   [
+    "G_r52",
+    "research/track-b/repro-g6-t1220-930aba/PREREG.md"
+   ],
+   [
+    "NOT-RE-RUN means",
+    "research/track-b/repro-g6-t1220-930aba/REPORT.md"
+   ],
+   [
+    "original.txt",
+    "data/lab/xaudit_reexec_t1221-9da2ce/findings.csv"
+   ]
+  ]
+ },
+ "header": "> **D2 r22 with D1 r16 corrections, revision 1 (lab task D2 r22 with D1 r16, 2026-12-21; author: Claude, research-author role; revision 1 addresses the cross-provider review of this task), correction only, no status, Kind, Reviews or label change, UNREVIEWED until this task's review.** §10.4 now records the five merged re-execution records for G1, G2, G5, G6 and G7 with the restrictions of the cross-provider audit t1221-9da2ce (an audit of reproduction records, not a review of register entries), keeps G3 open, and §10.5 gains rows U10-14 to U10-19. No other report section changes. See `docs/lab/D2_R22_REPORT.md`.",
+ "heading_10_4": "### 10.4 Reproduction gaps and later re-execution records (scoped per gap; restricted per audit t1221-9da2ce)",
+ "inventory": {
+  "p7": {
+   "rows": 25,
+   "not_re_run": 18,
+   "draft_cited": 143,
+   "numkind": 66,
+   "numobs": 63,
+   "cc": 3
+  },
+  "p7_with_record": {
+   "rows": 5,
+   "draft_cited": 66,
+   "numkind": 36
+  },
+  "all_records_none": {
+   "rows": 13,
+   "no_record_found": 7,
+   "cross_verified_only": 6,
+   "draft_cited": 77,
+   "numkind": 30,
+   "numobs": 28,
+   "cc": 2,
+   "prefixes": [
+    "B4K",
+    "B6",
+    "B6D",
+    "C1N",
+    "E2S",
+    "J1R"
+   ]
+  }
+ },
+ "post_report_sha256": "652d2ec43d44e126090d3d8127a1f4341f7df90f4c43afb93676e6e4f68d2ef3",
+ "post_register_sha256": "c2b537924155aa61b3b669550b33a057d4096be4f8d568befe16f8ae0d88c1ab",
+ "revision": 1,
+ "numbers": {
+  "header": {
+   "1": "data/lab/d2_report/r22_s10/PREREG_R22_REV1.md"
+  },
+  "heading": {
+   "10.4": "publication/2026-12/TECHNICAL_REPORT.md"
+  },
+  "G1": {
+   "0.1": "research/track-b/B4k-krein-index/reexec-step3ab-t1219-d21a87/REPORT.md",
+   "1": "research/track-b/B4k-krein-index/reexec-step3ab-t1219-d21a87/REPORT.md",
+   "4": "research/track-b/B4k-krein-index/reexec-step3ab-t1219-d21a87/REPORT.md",
+   "5": "research/track-b/B4k-krein-index/reexec-step3ab-t1219-d21a87/REPORT.md",
+   "574.4": "research/track-b/B4k-krein-index/reexec-step3ab-t1219-d21a87/REPORT.md",
+   "643": "data/lab/b4k/step3/summary.txt"
+  },
+  "G2": {
+   "0.1": "research/track-b/B4k-krein-index/reexec-step3ab-t1219-d21a87/REPORT.md",
+   "0.30": "research/track-b/B4k-krein-index/REPORT_STEP3B.md",
+   "0.474": "research/track-b/B4k-krein-index/reexec-step3ab-t1219-d21a87/REPORT.md",
+   "0.70": "research/track-b/B4k-krein-index/REPORT_STEP3B.md",
+   "0.90": "research/track-b/B4k-krein-index/REPORT_STEP3B.md",
+   "1": "research/track-b/B4k-krein-index/reexec-step3ab-t1219-d21a87/REPORT.md",
+   "2": "research/track-b/B4k-krein-index/reexec-step3ab-t1219-d21a87/REPORT.md",
+   "3": "research/track-b/B4k-krein-index/reexec-step3ab-t1219-d21a87/REPORT.md",
+   "60": "research/track-b/B4k-krein-index/REPORT_STEP3B.md",
+   "700": "data/lab/b4k/step3b/summary.txt",
+   "705.7": "research/track-b/B4k-krein-index/reexec-step3ab-t1219-d21a87/REPORT.md"
+  },
+  "G5": {
+   "0.70": "research/track-b/B4s-linear-spectral/reexec-t1220-b1229c/REPORT.md",
+   "1": "research/track-b/B4s-linear-spectral/reexec-t1220-b1229c/REPORT.md",
+   "8": "research/track-b/B4s-linear-spectral/reexec-t1220-b1229c/REPORT.md",
+   "11": "research/track-b/B4s-linear-spectral/REPORT.md",
+   "12": "research/track-b/B4s-linear-spectral/reexec-t1220-b1229c/REPORT.md",
+   "13": "research/track-b/B4s-linear-spectral/REPORT.md",
+   "38": "research/track-b/B4s-linear-spectral/reexec-t1220-b1229c/REPORT.md",
+   "46": "research/track-b/B4s-linear-spectral/reexec-t1220-b1229c/REPORT.md",
+   "48": "research/track-b/B4s-linear-spectral/reexec-t1220-b1229c/REPORT.md"
+  },
+  "G6": {
+   "2": "COMPUTED:inventory",
+   "3": "COMPUTED:inventory",
+   "6": "COMPUTED:inventory",
+   "7": "COMPUTED:inventory",
+   "13": "COMPUTED:inventory",
+   "16": "data/lab/repro_g6_t1220-930aba/cmp_FT.txt",
+   "18": "COMPUTED:inventory",
+   "25": "COMPUTED:inventory",
+   "28": "COMPUTED:inventory",
+   "30": "COMPUTED:inventory",
+   "36": "data/lab/repro_g6_t1220-930aba/cmp_FT.txt",
+   "63": "COMPUTED:inventory",
+   "66": "COMPUTED:inventory",
+   "77": "COMPUTED:inventory",
+   "143": "COMPUTED:inventory"
+  },
+  "G7-2d": {
+   "0.0303": "data/lab/b6d/reexec_stage2d-t1219-df340f/summary.txt",
+   "0.0951": "data/lab/b6d/reexec_stage2d-t1219-df340f/summary.txt",
+   "1.9194": "data/lab/b6d/reexec_stage2d-t1219-df340f/summary.txt",
+   "1.9234": "data/lab/b6d/reexec_stage2d-t1219-df340f/summary.txt",
+   "24": "data/lab/xaudit_reexec_t1221-9da2ce/findings.csv",
+   "964": "COMPUTED:timing2d"
+  },
+  "G7-2c": {
+   "1366": "COMPUTED:timing2c"
+  },
+  "U10-15": {
+   "24": "data/lab/xaudit_reexec_t1221-9da2ce/findings.csv"
+  },
+  "U10-17": {
+   "2": "research/track-b/repro-g6-t1220-930aba/REPORT.md",
+   "13": "COMPUTED:inventory",
+   "25": "COMPUTED:inventory"
+  },
+  "r16note": {
+   "1": "data/lab/d2_report/r22_s10/PREREG_R22_REV1.md",
+   "2": "research/track-b/repro-g6-t1220-930aba/REPORT.md"
+  },
+  "r16/B6D-31": {
+   "0.0303": "data/lab/b6d/reexec_stage2d-t1219-df340f/summary.txt",
+   "0.0951": "data/lab/b6d/reexec_stage2d-t1219-df340f/summary.txt",
+   "1.9194": "data/lab/b6d/reexec_stage2d-t1219-df340f/summary.txt",
+   "1.9234": "data/lab/b6d/reexec_stage2d-t1219-df340f/summary.txt",
+   "24": "data/lab/xaudit_reexec_t1221-9da2ce/findings.csv"
+  },
+  "r16/B6C-12": {
+   "36": "research/track-b/repro-g6-t1220-930aba/PREREG.md"
+  },
+  "r16/B1": {
+   "2": "research/track-b/repro-g6-t1220-930aba/REPORT.md"
+  }
+ },
+ "prereg_rev1": "data/lab/d2_report/r22_s10/PREREG_R22_REV1.md",
+ "rev1_before_after": [
+  {
+   "before": "> **D2 r22 with D1 r16 corrections (lab task D2 r22 with D1 r16, 2026-12-21; author: Claude, research-author role), correction only, no status, Kind, Reviews or label change, UNREVIEWED until this task's review.** §10.4 now records the five merged re-execution records for G1, G2, G5, G6 and G7 with the restrictions of the cross-provider audit t1221-9da2ce (an audit of reproduction records, not a review of register entries), keeps G3 open, and §10.5 gains rows U10-14 to U10-19. No other report section changes. See `docs/lab/D2_R22_REPORT.md`.",
+   "after": "> **D2 r22 with D1 r16 corrections, revision 1 (lab task D2 r22 with D1 r16, 2026-12-21; author: Claude, research-author role; revision 1 addresses the cross-provider review of this task), correction only, no status, Kind, Reviews or label change, UNREVIEWED until this task's review.** §10.4 now records the five merged re-execution records for G1, G2, G5, G6 and G7 with the restrictions of the cross-provider audit t1221-9da2ce (an audit of reproduction records, not a review of register entries), keeps G3 open, and §10.5 gains rows U10-14 to U10-19. No other report section changes. See `docs/lab/D2_R22_REPORT.md`."
+  },
+  {
+   "before": "| G1 | **[NUMERICAL_OBSERVATION]** B4k step 3a, five $h=0.1$ settings, re-executed by record t1219-d21a87: REPRODUCED-WITHIN-TOLERANCE on this host and toolchain only. Agreement is cited only for the binding fields of its rule E2: all 5 step-3a verdicts are INDEX-ZERO-PROVEN, the rule (a) binding tally FAIL=4, PASS=1, and the bracket certificates of `bracket.csv`. Observed matches outside the binding rule (E3), not reproduced claims: the sign of $S$, numerical deltas (`minK_delta`, `checks.csv` `value`) and the `dgeev` diagnostics. Uncommitted scratch exports, `dgeev` files and synthetic inputs are unavailable for rehashing. Not a reproduction of the full entries B4K-06, B4K-07 or B4K-08 (restriction of audit t1221-9da2ce, a cross-provider audit of reproduction records, not a review of register entries) | `sh sim/lab/b4k/run_step3.sh`; record `research/track-b/B4k-krein-index/reexec-step3ab-t1219-d21a87/REPORT.md` §4, `data/lab/b4k/reexec_step3ab-t1219-d21a87/verdicts.csv` | 643 s committed (`data/lab/b4k/step3/summary.txt`); 574.4 s re-run | [reg: B4K-06; NUMERICAL_OBSERVATION; REVIEWED-CROSS-PROVIDER] [reg: B4K-07; NUMERICAL_OBSERVATION; REVIEWED-CROSS-PROVIDER] [reg: B4K-08; NUMERICAL_OBSERVATION; REVIEWED-CROSS-PROVIDER] [unreg: U10-14] |",
+   "after": "| G1 | **[NUMERICAL_OBSERVATION]** B4k step 3a, five $h=0.1$ settings, re-executed by record t1219-d21a87: REPRODUCED-WITHIN-TOLERANCE on this host and toolchain only. Agreement is cited only for the binding fields of its rule E2: all 5 step-3a verdicts are INDEX-ZERO-PROVEN, the rule (a) binding tally FAIL=4, PASS=1, and the bracket certificates of `bracket.csv`. Observed matches outside the binding rule (E3), not reproduced claims: the sign of $S$, numerical deltas (`minK_delta`, `checks.csv` `value`) and the `dgeev` diagnostics. Uncommitted scratch exports, `dgeev` files and synthetic inputs are unavailable for rehashing. Not a reproduction of the full entries B4K-06, B4K-07 or B4K-08 (restriction of audit t1221-9da2ce, a cross-provider audit of reproduction records, not a review of register entries) | `sh sim/lab/b4k/run_step3.sh`; record `research/track-b/B4k-krein-index/reexec-step3ab-t1219-d21a87/REPORT.md` §§4.1, 4.3, `data/lab/b4k/reexec_step3ab-t1219-d21a87/verdicts.csv` | 643 s committed (`data/lab/b4k/step3/summary.txt`); 574.4 s re-run | [reg: B4K-06; NUMERICAL_OBSERVATION; REVIEWED-CROSS-PROVIDER] [reg: B4K-07; NUMERICAL_OBSERVATION; REVIEWED-CROSS-PROVIDER] [reg: B4K-08; NUMERICAL_OBSERVATION; REVIEWED-CROSS-PROVIDER] [unreg: U10-14] |"
+  },
+  {
+   "before": "| G2 | **[NUMERICAL_OBSERVATION]** B4k step 3b at (0.30, 0.1, 60), (0.70, 0.1, 60), (0.90, 0.1, 60) with the exact bracket at (0.474, 0.1, 60), re-executed by record t1219-d21a87: REPRODUCED-WITHIN-TOLERANCE on this host and toolchain only. Agreement is cited only for the E2 binding fields: VERDICT TALLY INDEX-ZERO-PROVEN=3, the rule (a) binding tally FAIL=1, PASS=2, the dual-tolerance readings and the bracket certificate (`lam_lo`, `lam_hi`, signs). Observed matches outside the binding rule (E3), not reproduced claims: `minK_delta`, conjugacy and positive-real counts, `dgeev_mag`, `dgeev_type` and the B4K-11 magnitude and factor. Uncommitted scratch exports, `dgeev` files and synthetic inputs are unavailable for rehashing. Not a reproduction of the full entries B4K-09, B4K-10 or B4K-11 (restriction of audit t1221-9da2ce, a cross-provider audit of reproduction records, not a review of register entries) | `sh sim/lab/b4k/run_step3b.sh`; record `research/track-b/B4k-krein-index/reexec-step3ab-t1219-d21a87/REPORT.md` §5 | 700 s committed (`data/lab/b4k/step3b/summary.txt`); 705.7 s re-run | [reg: B4K-09; NUMERICAL_OBSERVATION; REVIEWED-CROSS-PROVIDER] [reg: B4K-10; NUMERICAL_OBSERVATION; REVIEWED-CROSS-PROVIDER] [reg: B4K-11; NUMERICAL_OBSERVATION; REVIEWED-CROSS-PROVIDER] [unreg: U10-14] |",
+   "after": "| G2 | **[NUMERICAL_OBSERVATION]** B4k step 3b at (0.30, 0.1, 60), (0.70, 0.1, 60), (0.90, 0.1, 60) with the exact bracket at (0.474, 0.1, 60), re-executed by record t1219-d21a87: REPRODUCED-WITHIN-TOLERANCE on this host and toolchain only. Agreement is cited only for the E2 binding fields: VERDICT TALLY INDEX-ZERO-PROVEN=3, the rule (a) binding tally FAIL=1, PASS=2, the dual-tolerance readings and the bracket certificate (`lam_lo`, `lam_hi`, signs). Observed matches outside the binding rule (E3), not reproduced claims: `minK_delta`, conjugacy and positive-real counts, `dgeev_mag`, `dgeev_type` and the B4K-11 magnitude and factor. Uncommitted scratch exports, `dgeev` files and synthetic inputs are unavailable for rehashing. Not a reproduction of the full entries B4K-09, B4K-10 or B4K-11 (restriction of audit t1221-9da2ce, a cross-provider audit of reproduction records, not a review of register entries) | `sh sim/lab/b4k/run_step3b.sh`; record `research/track-b/B4k-krein-index/reexec-step3ab-t1219-d21a87/REPORT.md` §§4.2, 4.3, `data/lab/b4k/reexec_step3ab-t1219-d21a87/verdicts.csv` | 700 s committed (`data/lab/b4k/step3b/summary.txt`); 705.7 s re-run | [reg: B4K-09; NUMERICAL_OBSERVATION; REVIEWED-CROSS-PROVIDER] [reg: B4K-10; NUMERICAL_OBSERVATION; REVIEWED-CROSS-PROVIDER] [reg: B4K-11; NUMERICAL_OBSERVATION; REVIEWED-CROSS-PROVIDER] [unreg: U10-14] |"
+  },
+  {
+   "before": "| G7-2c | **[NUMERICAL_OBSERVATION]** B6d stage-2c ladder, re-executed by the record t1220-a8a32f (finished in t1220-dcffc0): the governing pre-registered verdict of record is NOT-REPRODUCED (`verdicts.csv` row `OVERALL`, column `verdict`), from one binding difference, the pilot label `decision` (committed PARTIAL-GO, regenerated GO). Beside it, not replacing it: the record's diagnosis that `decision` depends on wall-clock time alone, and the reading under the sealed P4 rule, which excluded `decision`, REPRODUCED-WITHIN-TOLERANCE (column `verdict_sealed_P4`). Whether `decision` is a timing field is an open owner decision; final wording pending OD-013. No register entry is credited by this row | stage-2c runner in `sim/lab/b6d/stage2c/`; record `research/track-b/B6d-two-body-solver-control/reexec-stage2c-t1220-a8a32f/REPORT.md` §§1, 3, 4; `data/lab/b6d/reexec_stage2c-t1220-a8a32f/verdicts.csv` | summed `__command__` wall time 1366 s in the committed `timing.csv` | [unreg: U10-16] |",
+   "after": "| G7-2c | **[NUMERICAL_OBSERVATION]** B6d stage-2c ladder, re-executed by the record t1220-a8a32f (finished in t1220-dcffc0): the governing pre-registered verdict of record is NOT-REPRODUCED (`verdicts.csv` row `OVERALL`, column `verdict`), from one binding difference, the pilot label `decision` (committed PARTIAL-GO, regenerated GO). Beside it, not replacing it: the record's diagnosis that `decision` depends on wall-clock time alone, and the reading under the sealed P4 rule, which excluded `decision`, REPRODUCED-WITHIN-TOLERANCE (column `verdict_sealed_P4`). Whether `decision` is a timing field is an open owner decision; final wording pending OD-013. No register entry is credited by this row; the stage-2c entries B6D-21 … B6D-28 stay uncredited | stage-2c runner in `sim/lab/b6d/stage2c/`; record `research/track-b/B6d-two-body-solver-control/reexec-stage2c-t1220-a8a32f/REPORT.md` §§1, 3, 4; `data/lab/b6d/reexec_stage2c-t1220-a8a32f/verdicts.csv` | summed `__command__` wall time 1366 s in the committed `timing.csv` | [unreg: U10-16] |"
+  },
+  {
+   "before": "| G5 | **[NUMERICAL_OBSERVATION]** B4s spectra, re-executed in the record lineage t1220-b1229c / t1220-663391 (runs C and D governing): G5-CLOSED-VERDICT-FIELDS on this host and toolchain only. Governing are the C/D verdict fields and threshold checks: R1 12/12 IDENTICAL in both runs, R2 pass, the GROWING threshold NOT CROSSED; no verdict movement observed, so B4S-14 is neither confirmed nor refuted. Descriptive (R3) or post hoc, not binding: peak and rounding-level comparisons, e.g. `max_re` string-identical in 46/48 (C) and 38/48 (D) main rows. Disclosed: the H12 structural prediction fails at (0.70, 1) in run D (and A, B) outside the label; the A/B label mapping is post hoc; run B is not the historical r2 pinned rerun. Not a reproduction of the full entries B4S-01, B4S-02, B4S-03 or B4S-14 (restriction of audit t1221-9da2ce, a cross-provider audit of reproduction records, not a review of register entries) | `sh sim/lab/b4s/run_all.sh`; record `research/track-b/B4s-linear-spectral/reexec-t1220-b1229c/REPORT.md` §§9–11, `sh sim/lab/b4s/reexec_t1220-b1229c/g5_final.sh` | 11 min (archived r0 run) and 13 min (r2 pinned run), B4s report §10 | [reg: B4S-01; NUMERICAL_OBSERVATION; REVIEWED-CROSS-PROVIDER] [reg: B4S-02; NUMERICAL_OBSERVATION; REVIEWED-CROSS-PROVIDER] [reg: B4S-03; NUMERICAL_OBSERVATION; REVIEWED-CROSS-PROVIDER] [reg: B4S-14; NUMERICAL_OBSERVATION; UNREVIEWED] [unreg: U10-18] |",
+   "after": "| G5 | **[NUMERICAL_OBSERVATION]** B4s spectra, re-executed in the record lineage t1220-b1229c / t1220-663391 (runs C and D governing; packaging revision t1220-ecdb9d consolidated the tables and changed no finding): G5-CLOSED-VERDICT-FIELDS on this host and toolchain only. Governing are the C/D verdict fields and threshold checks: R1 12/12 IDENTICAL in both runs, R2 pass, the GROWING threshold NOT CROSSED; no verdict movement observed, so B4S-14 is neither confirmed nor refuted. Descriptive (R3) or post hoc, not binding: peak and rounding-level comparisons, e.g. `max_re` string-identical in 46/48 (C) and 38/48 (D) main rows. Disclosed: the H12 structural prediction fails at (0.70, 1) in run D (and A, B) outside the label; the A/B label mapping is post hoc; run B is not the historical r2 pinned rerun; runs C and D ran as chunked contexts, with the same chunk of C and D concurrently (8 omega jobs on 8 logical CPUs, deviation D10); the C3/C4 controls were not recomputed (archived r0 lines reused). Not a reproduction of the full entries B4S-01, B4S-02, B4S-03 or B4S-14 (restriction of audit t1221-9da2ce, a cross-provider audit of reproduction records, not a review of register entries) | `sh sim/lab/b4s/run_all.sh`; record `research/track-b/B4s-linear-spectral/reexec-t1220-b1229c/REPORT.md` §§9–12; the G5 record is re-checked by `sh sim/lab/b4s/reexec_t1220-b1229c/packaging_check.sh <scratch dir>/verdict_table.csv` (unpacks the consolidated tables in scratch; log `data/lab/b4s/reexec-t1220-b1229c/packaging_check.log`). `g5_final.sh` needs `pack_tables.py unpack` first and is not to be run directly on the committed packaged directory | 11 min (archived r0 run) and 13 min (r2 pinned run), B4s report §10 | [reg: B4S-01; NUMERICAL_OBSERVATION; REVIEWED-CROSS-PROVIDER] [reg: B4S-02; NUMERICAL_OBSERVATION; REVIEWED-CROSS-PROVIDER] [reg: B4S-03; NUMERICAL_OBSERVATION; REVIEWED-CROSS-PROVIDER] [reg: B4S-14; NUMERICAL_OBSERVATION; UNREVIEWED] [unreg: U10-18] |"
+  },
+  {
+   "before": "| G6 | **[NUMERICAL_OBSERVATION]** Re-executed by record t1220-930aba, on log evidence only (no retained raw rerun pairs): the B1 TEST 2 generated controls (REPRODUCED-WITHIN-TOLERANCE), and the B6c ladders of the four selected grids G_ref, G_h32, G_h16 and G_r80 under the capped origin-centred setup, with the selected rows (16 `force_table.csv` and 36 `verdict.csv` rows) REPRODUCED-BYTE-IDENTICAL. Excluded from this reproduction statement: the smaller-box test (c) failures at $R_0=36$ on G_r52 and G_z60, whose grids were not re-run (committed raw inputs reused). Not a reproduction of the full entries B6C-12, B1-02 to B1-10 or B1-19 (restriction of audit t1221-9da2ce, a cross-provider audit of reproduction records, not a review of register entries). Never re-run (inventory `data/lab/repro_g6_t1220-930aba/inventory.csv`): 18 of 25 family rows are NOT-RE-RUN, carrying 143 draft-cited entries, 66 of them numerical, in the prefixes B4K, B4S, B6, B6D, C1N, E2S and J1R | the commands named in the respective reports; record `research/track-b/repro-g6-t1220-930aba/REPORT.md`, `data/lab/repro_g6_t1220-930aba/verdicts.csv` | not assessed | [reg: B6C-12; CONDITIONAL_CONSTRUCTION; REVIEWED-SAME-PROVIDER] [reg: B1-19; NUMERICAL_OBSERVATION; UNREVIEWED] [unreg: U10-17] |",
+   "after": "| G6 | **[NUMERICAL_OBSERVATION]** Re-executed by record t1220-930aba, on log evidence only (no retained raw rerun pairs): the B1 TEST 2 generated controls (REPRODUCED-WITHIN-TOLERANCE; the historical rounded samples in `data/lab/b1/original.txt` remain a fixed input, not re-derived), and the B6c ladders of the four selected grids G_ref, G_h32, G_h16 and G_r80 under the capped origin-centred setup, with the selected rows (16 `force_table.csv` and 36 `verdict.csv` rows) REPRODUCED-BYTE-IDENTICAL. Excluded from this reproduction statement: the smaller-box test (c) failures at $R_0=36$ on G_r52 and G_z60, whose grids were not re-run (committed raw inputs reused). Not a reproduction of the full entries B6C-12, B1-02 to B1-10 or B1-19 (restriction of audit t1221-9da2ce, a cross-provider audit of reproduction records, not a review of register entries). Inventory in its P7 scope (`data/lab/repro_g6_t1220-930aba/inventory.csv`, where NOT-RE-RUN means no re-execution record in §10.2 or in t1220-930aba, not that a family was never re-run): 18 of 25 family rows are NOT-RE-RUN, carrying 143 draft-cited entries, 66 of them numerical or conditional (`n_numerical`: 63 NUMERICAL_OBSERVATION, 3 CONDITIONAL_CONSTRUCTION). Five of those 18 rows (66 draft-cited entries, 36 numerical or conditional) are the families whose re-execution records are reported in rows G1, G2, G5, G7-2d and G7-2c of this table (G7-2c with the governing NOT-REPRODUCED). Repository-wide (`data/lab/repro_g6_t1220-930aba/inventory_all_records.csv`), 13 of 25 family rows have no re-execution record (7 NO-RECORD-FOUND, 6 CROSS-VERIFIED-ONLY), carrying 77 draft-cited entries, 30 of them numerical or conditional (28 NUMERICAL_OBSERVATION, 2 CONDITIONAL_CONSTRUCTION), in the prefixes B4K, B6, B6D, C1N, E2S and J1R | the commands named in the respective reports; record `research/track-b/repro-g6-t1220-930aba/REPORT.md`, `data/lab/repro_g6_t1220-930aba/verdicts.csv` | not assessed | [reg: B6C-12; CONDITIONAL_CONSTRUCTION; REVIEWED-SAME-PROVIDER] [reg: B1-19; NUMERICAL_OBSERVATION; UNREVIEWED] [unreg: U10-17] |"
+  },
+  {
+   "before": "| U10-17 | **[NUMERICAL_OBSERVATION]** G6 re-execution t1220-930aba: B1 TEST 2 generated controls and selected rows of four grids, log evidence only; G_r52/G_z60 test (c) failures excluded; never-re-run inventory counts | `research/track-b/repro-g6-t1220-930aba/REPORT.md`, `data/lab/repro_g6_t1220-930aba/verdicts.csv`, `data/lab/repro_g6_t1220-930aba/inventory.csv` | not yet eligible for the article |",
+   "after": "| U10-17 | **[NUMERICAL_OBSERVATION]** G6 re-execution t1220-930aba: B1 TEST 2 generated controls (`original.txt` a fixed historical input) and selected rows of four grids, log evidence only; G_r52/G_z60 test (c) failures excluded; inventory counts in the P7 scope and repository-wide (13 of 25 family rows with no re-execution record) | `research/track-b/repro-g6-t1220-930aba/REPORT.md`, `data/lab/repro_g6_t1220-930aba/verdicts.csv`, `data/lab/repro_g6_t1220-930aba/inventory.csv`, `data/lab/repro_g6_t1220-930aba/inventory_all_records.csv`, `data/lab/repro_g6_t1220-930aba/inventory_entries.csv` | not yet eligible for the article |"
+  },
+  {
+   "before": "| U10-18 | **[NUMERICAL_OBSERVATION]** G5 record: C/D verdict fields and thresholds governing, no movement observed; peaks and rounding descriptive or post hoc; H12 failure and post hoc A/B mapping disclosed; run B is not historical r2 | `research/track-b/B4s-linear-spectral/reexec-t1220-b1229c/REPORT.md` §§9–11, `data/lab/b4s/reexec-t1220-b1229c/g5_final.txt` | not yet eligible for the article |",
+   "after": "| U10-18 | **[NUMERICAL_OBSERVATION]** G5 record (lineage t1220-b1229c / t1220-663391, packaging t1220-ecdb9d): C/D verdict fields and thresholds governing, no movement observed; peaks and rounding descriptive or post hoc; H12 failure, post hoc A/B mapping, chunked concurrent C/D contexts and reused C3/C4 controls disclosed; run B is not historical r2 | `research/track-b/B4s-linear-spectral/reexec-t1220-b1229c/REPORT.md` §§9–12, `data/lab/b4s/reexec-t1220-b1229c/g5_final.txt`, `data/lab/b4s/reexec-t1220-b1229c/packaging_check.log` | not yet eligible for the article |"
+  },
+  {
+   "before": "| r16/B4K | B4K-06, B4K-07, B4K-08, B4K-09, B4K-10, B4K-11 | `research/track-b/B4k-krein-index/reexec-step3ab-t1219-d21a87/REPORT.md` §§4–5; `data/lab/b4k/reexec_step3ab-t1219-d21a87/verdicts.csv`; PREREG E2/E3 | **Reproduction-record note (NUMERICAL_OBSERVATION, host-limited).** Record t1219-d21a87 gives REPRODUCED-WITHIN-TOLERANCE for steps 3a and 3b on its recorded host and toolchain. Only binding verdicts, rule (a) tallies, dual-tolerance readings and bracket certificates are reproduced; signs, numerical deltas and `dgeev` diagnostics are observed matches outside the binding rule (E3). Not a reproduction of the full entries. No status change. |",
+   "after": "| r16/B4K | B4K-06, B4K-07, B4K-08, B4K-09, B4K-10, B4K-11 | `research/track-b/B4k-krein-index/reexec-step3ab-t1219-d21a87/REPORT.md` §§4.1–4.3; `data/lab/b4k/reexec_step3ab-t1219-d21a87/verdicts.csv`; PREREG E2/E3 | **Reproduction-record note (NUMERICAL_OBSERVATION, host-limited).** Record t1219-d21a87 gives REPRODUCED-WITHIN-TOLERANCE for steps 3a and 3b on its recorded host and toolchain. Only binding verdicts, rule (a) tallies, dual-tolerance readings and bracket certificates are reproduced; signs, numerical deltas and `dgeev` diagnostics are observed matches outside the binding rule (E3). Not a reproduction of the full entries. No status change. |"
+  },
+  {
+   "before": "| r16/B6D-31 | B6D-31 | `research/track-b/B6d-two-body-solver-control/reexec-stage2d-t1219-df340f/REPORT.md`; `data/lab/b6d/reexec_stage2d-t1219-df340f/summary.txt` | **Reproduction-record note (NUMERICAL_OBSERVATION, host-limited).** Record t1219-df340f reproduces the stage-2d X3 limit verdict UNDECIDED under both exterior conditions at $R_0=24$ only (1.9194 ± 0.0303 pp and 1.9234 ± 0.0951 pp). The separate stage-2c record is NOT-REPRODUCED as governing verdict, final wording pending OD-013; it is not credited here. No status change. |",
+   "after": "| r16/B6D-31 | B6D-31 | `research/track-b/B6d-two-body-solver-control/reexec-stage2d-t1219-df340f/REPORT.md`; `data/lab/b6d/reexec_stage2d-t1219-df340f/summary.txt` | **Reproduction-record note (NUMERICAL_OBSERVATION, host-limited).** Record t1219-df340f reproduces the stage-2d X3 limit verdict UNDECIDED under both exterior conditions at $R_0=24$ only (1.9194 ± 0.0303 pp and 1.9234 ± 0.0951 pp). The separate stage-2c record is NOT-REPRODUCED as governing verdict, final wording pending OD-013; it is not credited here, and B6D-21 … B6D-28 stay uncredited. No status change. |"
+  },
+  {
+   "before": "| r16/B4S | B4S-01, B4S-02, B4S-03, B4S-14 | `research/track-b/B4s-linear-spectral/reexec-t1220-b1229c/REPORT.md` §11; `data/lab/b4s/reexec-t1220-b1229c/g5_final.txt` | **Reproduction-record note (NUMERICAL_OBSERVATION, host-limited).** Runs C/D give G5-CLOSED-VERDICT-FIELDS: verdict fields and threshold checks agree, no verdict movement observed (B4S-14 neither confirmed nor refuted). Peak and rounding comparisons are descriptive (R3) or post hoc; the H12 failure, the post hoc A/B mapping and that run B is not historical r2 are disclosed in the record. Not a reproduction of the full entries. No status change. |",
+   "after": "| r16/B4S | B4S-01, B4S-02, B4S-03, B4S-14 | `research/track-b/B4s-linear-spectral/reexec-t1220-b1229c/REPORT.md` §§11–12; `data/lab/b4s/reexec-t1220-b1229c/g5_final.txt`; `data/lab/b4s/reexec-t1220-b1229c/packaging_check.log` | **Reproduction-record note (NUMERICAL_OBSERVATION, host-limited).** Runs C/D (tables consolidated by packaging revision t1220-ecdb9d, no finding changed; re-check with `packaging_check.sh`, not `g5_final.sh` on the committed directory) give G5-CLOSED-VERDICT-FIELDS: verdict fields and threshold checks agree, no verdict movement observed (B4S-14 neither confirmed nor refuted). Peak and rounding comparisons are descriptive (R3) or post hoc; the H12 failure, the post hoc A/B mapping and that run B is not historical r2 are disclosed in the record, as are the chunked contexts with concurrent C/D chunks (deviation D10) and the reused, not recomputed, C3/C4 controls. Not a reproduction of the full entries. No status change. |"
+  },
+  {
+   "before": null,
+   "after": "**Revision 1 (same task, after its cross-provider review).** The r16 notes for B4K, B6D-31 and B4S were corrected (locators, the B4s packaging revision t1220-ecdb9d, the B6D-21 … B6D-28 non-credit, the chunked-context and reused-control disclosure). The field comparison now covers every main-table claim row (`data/lab/d2_report/r22_s10/register_fields_unchanged.log`). Still UNREVIEWED."
+  }
+ ],
+ "pre_r22_rows_verbatim": "unrecoverable in this workspace (revision-0 scratch snapshot no longer present; no git history); pre-r22 report SHA-256 = pre_report_sha256",
+ "post0_report_sha256": "894c67632e6eb4bc1ebfddda8c7e9330cb66cd90fd571c91418398082549ffe7",
+ "post0_register_sha256": "6f1730424bdf1eb8988c516806322fb994c6085cf172ad38f0df605c69aaa6d9"
+}

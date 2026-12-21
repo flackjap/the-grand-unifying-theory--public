@@ -1,0 +1,4 @@
+S2-noflip (stage2a, binding): REPRODUCED-BYTE-IDENTICAL
+coverage complete: 14 producing phases clean (build, gate, collect, pilot, ladder h32, ladder h16_24, ladder h16_30, ladder h16_36, ladder r80, ladder ref_24, ladder r52, ladder z60, collect#2, analyze)
+93 capped->converged lines compared (90 no-flip, 3 FLIP in committed)
+93 lines identical (line content; line terminators not compared)

@@ -1,0 +1,13 @@
+date_utc 2026-12-21T11:31:55Z
+Darwin 192.168.1.7 25.6.0 Darwin Kernel Version 25.6.0: Fri Jul 31 19:18:43 PDT 2026; root:xnu-12377.161.14~5/RELEASE_ARM64_T8112 arm64
+ProductName:		macOS
+ProductVersion:		26.6.2
+BuildVersion:		25G83
+hw.ncpu 8
+Apple M2
+Apple clang version 21.0.0 (clang-2100.3.34.2)
+Target: arm64-apple-darwin25.6.0
+Thread model: posix
+InstalledDir: /Library/Developer/CommandLineTools/usr/bin
+Python 3.14.8
+LAPACK: macOS Accelerate framework (run_step3c.sh on Darwin)

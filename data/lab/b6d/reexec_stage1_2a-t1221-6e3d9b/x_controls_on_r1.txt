@@ -1,0 +1,26 @@
+checker.py section X run against comparator r1 (sha256 655562d6e05f463f641bd4e7b60ed8566b51b062e8b34f42f6c82bab6ddd9af9)
+expected: FAIL ['X1', 'X10', 'X2', 'X3', 'X4', 'X5', 'X6', 'X7']; PASS ['X8', 'X9']
+
+== X: review-finding controls (t1221-2888a9 r0 review R1-R4); expect the stated verdict + diagnostic
+FAIL  X1 R1 mixed gap: r52 missing AND z60 F_ext=99 -> S2-secondary NOT-EXECUTED (sealed rule), S2-ladder NOT-REPRODUCED
+      items {'S2-secondary': 'NOT-REPRODUCED', 'S2-ladder': 'NOT-REPRODUCED'}; governing {'stage2a': 'NOT-REPRODUCED'}; diagnostics named {'S2-secondary': False, 'S2-ladder': True}; r52 rows removed 20; z60 row 81 F_ext 3.307882272486406e-03 -> 99 | S2-secondary: [] | S2-ladder: ["row 81 col F_ext: regenerated '99' committed '3.307882272486406e-03' (class P)"]
+FAIL  X2 R2 duplicate binding pilot row (pilot_final_n,0 before the original) -> S2-pilot NOT-REPRODUCED
+      items {'S2-pilot': 'REPRODUCED-BYTE-IDENTICAL'}; governing {'stage2a': 'REPRODUCED-BYTE-IDENTICAL'}; diagnostics named {'S2-pilot': False}; inserted pilot_final_n,0 before row 7 | S2-pilot: []
+FAIL  X3 R2 binding pilot rows reordered (values unchanged) -> S2-pilot NOT-REPRODUCED
+      items {'S2-pilot': 'REPRODUCED-BYTE-IDENTICAL'}; governing {'stage2a': 'REPRODUCED-BYTE-IDENTICAL'}; diagnostics named {'S2-pilot': False}; swapped rows 7 and 8 | S2-pilot: []
+FAIL  X4 R3 S1 verdict.csv first cap 5000 -> 5000.001 (inside class V) -> S1-verdict NOT-REPRODUCED
+      items {'S1-verdict': 'REPRODUCED-WITHIN-TOLERANCE'}; governing {'stage1': 'REPRODUCED-WITHIN-TOLERANCE'}; diagnostics named {'S1-verdict': False}; row 4 cap 5000 -> 5000.001; within class-V tolerance: True | S1-verdict: []
+FAIL  X5 R3 S1 verdict.csv first R0 30 -> 30.00001 (inside class V) -> S1-verdict NOT-REPRODUCED
+      items {'S1-verdict': 'REPRODUCED-WITHIN-TOLERANCE'}; governing {'stage1': 'REPRODUCED-WITHIN-TOLERANCE'}; diagnostics named {'S1-verdict': False}; row 1 R0 30 -> 30.00001; within class-V tolerance: True | S1-verdict: []
+FAIL  X6 R3 S2 verdict.csv first R0 24 -> 24.00001 (inside class V) -> S2-verdict NOT-REPRODUCED
+      items {'S2-verdict': 'REPRODUCED-WITHIN-TOLERANCE'}; governing {'stage2a': 'REPRODUCED-WITHIN-TOLERANCE'}; diagnostics named {'S2-verdict': False}; row 1 R0 24 -> 24.00001; within class-V tolerance: True | S2-verdict: []
+FAIL  X7 R3 S2 horder.csv first all_converged 1 -> 1.0000001 (inside class V) -> S2-horder NOT-REPRODUCED
+      items {'S2-horder': 'REPRODUCED-WITHIN-TOLERANCE'}; governing {'stage2a': 'REPRODUCED-WITHIN-TOLERANCE'}; diagnostics named {'S2-horder': False}; row 1 all_converged 1 -> 1.0000001; within class-V tolerance: True | S2-horder: []
+PASS  X8 R3 audit: S2 diagnostics.csv first cap 5000 -> 5000.001 -> S2-diagnostics NOT-REPRODUCED
+      items {'S2-diagnostics': 'NOT-REPRODUCED'}; governing {'stage2a': 'NOT-REPRODUCED'}; diagnostics named {'S2-diagnostics': True}; row 1 cap 5000 -> 5000.001; within class-V tolerance: True | S2-diagnostics: ["row 1 col cap: regenerated '5000.001' committed '5000' (class E)"]
+PASS  X9 R3 insensitivity: S1 verdict.csv first nonzero value x(1+1e-8) (class V) -> S1-verdict WITHIN-TOLERANCE
+      items {'S1-verdict': 'REPRODUCED-WITHIN-TOLERANCE'}; governing {'stage1': 'REPRODUCED-WITHIN-TOLERANCE'}; diagnostics named {'S1-verdict': True}; row 1 value -0.0511141 -> -5.111410051114100e-02 | S1-verdict: ['  column value class V: 1 differ, max|abs| 5.111e-10, max rel 1.000e-08, out of tolerance 0']
+FAIL  X10 R4 summary.txt LF->CRLF -> S2-summary WITHIN-TOLERANCE, never BYTE-IDENTICAL
+      items {'S2-summary': 'REPRODUCED-BYTE-IDENTICAL', 'S2-noflip': 'REPRODUCED-BYTE-IDENTICAL'}; governing {'stage2a': 'REPRODUCED-BYTE-IDENTICAL'}; diagnostics named {'S2-summary': False}; bytes 14677 -> 14821 | S2-summary: []
+
+DISCRIMINATION AS EXPECTED: r1 exhibits the four reviewer-reported defects; r2 rejects them

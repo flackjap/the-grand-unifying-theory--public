@@ -1,0 +1,9 @@
+family,unit,severity,finding,proposed_correction
+G1/G2,B4K-06/07/09/10/11,major,E3 permits claim quantities to change,"Cite verdicts, rule tallies and brackets. Label signs, numerical deltas and dgeev details separately as observed matches."
+G1/G2,3b summary,info,Original log omits secondary hash suffix difference disclosed in report,Retain disclosure. No binding change.
+G1/G2,runner checksums,provenance,"Scratch exports, dgeev files and synthetic inputs unavailable",Cite recorded hashes only for those files.
+G7-2d,B6D-31,info,Binding output agrees,"Cite stage 2d only, R0=24, UNDECIDED for both conditions."
+G6,B6C-12,major,Two failure rows outside FT and configs geometry information only,Name four selected grids and origin-centred condition. Exclude smaller-box failures from reproduction statement.
+G6,B1 and FT,provenance,"Logs only, fixed original.txt and other grids reused",Credit generated controls and selected FT rows on log evidence only. Preserve historical-input distinction.
+G5,B4S-03/14,major,Peak and rounding changes descriptive,Cite R1/R2 and no observed movement for C/D. Give peak comparisons separately.
+G5,G5 lineage,info,"A/B label mapping post hoc, C/D governing by amendment",Name chunked contexts and reused controls. Do not equate B with historical r2.

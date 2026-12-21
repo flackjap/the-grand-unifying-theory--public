@@ -1,0 +1,182 @@
+B6d stage 1 / 2a re-execution checker (sim/lab/b6d/reexec_stage1_2a_t1221-6e3d9b/checker.py), task t1221-2888a9
+perturbed copies live in $LAB_SCRATCH only; comparison functions are those of compare.py (r5)
+== H: sealed hashes and on-disk verdicts
+PASS  H PREREG.md sha256 equals PREREG.sha256.txt
+      sha256 d0201398fc80b44d1579dda6eefea4d41f687404a48a4752c9f2932635984f18
+PASS  H ADDENDUM-A1.md sha256 equals ADDENDUM-A1.sha256.txt
+      sha256 bcb027b539b55c4bd20caac0113549a4727fa22aecad2ca9cf32e952478f8fcd
+PASS  H ADDENDUM-A2.md sha256 equals ADDENDUM-A2.sha256.txt
+      sha256 4c02a463bda97790904d50ed5dd0fdd096a52791ce2777acaedf2347d91a4e11
+PASS  H ADDENDUM-A3.md sha256 equals ADDENDUM-A3.sha256.txt
+      sha256 ae5020d148677529d248960fa99faf5aec81e98acdb1895ed2ce9132cbad7657
+PASS  H ADDENDUM-A4.md sha256 equals ADDENDUM-A4.sha256.txt
+      sha256 4714e44b47b1e35b8745e333571649ad04f5e0f204aefd11a40d66943fa1e004
+PASS  H PREREG sealed digest is the d0201398... digest carried by all 21 receipts
+      receipts 21
+PASS  H fresh evaluation equals verdicts.csv on disk
+      governing {'stage1': 'REPRODUCED-BYTE-IDENTICAL', 'stage2a': 'REPRODUCED-BYTE-IDENTICAL'}
+PASS  H both governing verdicts REPRODUCED-BYTE-IDENTICAL
+      {'stage1': 'REPRODUCED-BYTE-IDENTICAL', 'stage2a': 'REPRODUCED-BYTE-IDENTICAL'}
+== N: negative controls (mutated binding fields); expect item NOT-REPRODUCED + named diagnostic
+PASS  N01 S1-reguard: reguard.csv solver_iters mutated -> S1-reguard
+      item NOT-REPRODUCED, governing NOT-REPRODUCED, diagnostic names 'solver_iters': True | ['  column solver_iters class I: 1 differ, max|abs| 5.000e+01, max rel 9.901e-03, out of tolerance 1']
+PASS  N02 S1-ladder: ladder.csv F_ext mutated -> S1-ladder
+      item NOT-REPRODUCED, governing NOT-REPRODUCED, diagnostic names 'F_ext': True | ['  column F_ext class P: 1 differ, max|abs| 5.703e-08, max rel 1.000e-06, out of tolerance 1']
+PASS  N03 S1-verdict: verdict.csv value mutated -> S1-verdict
+      item NOT-REPRODUCED, governing NOT-REPRODUCED, diagnostic names 'value': True | ['  column value class V: 1 differ, max|abs| 0.000e+00, max rel 0.000e+00, out of tolerance 1']
+PASS  N04 S2-gate: gate.csv identical mutated -> S2-gate
+      item NOT-REPRODUCED, governing NOT-REPRODUCED, diagnostic names 'identical': True | ['  column identical class P: 1 differ, max|abs| 1.000e+00, max rel 1.000e+00, out of tolerance 1']
+PASS  N05 S2-pilot: pilot.csv value mutated -> S2-pilot
+      item NOT-REPRODUCED, governing NOT-REPRODUCED, diagnostic names 'pilot_final_n': True | ["binding rows: each key exactly once in both files, same order ['pilot_final_n', 'pilot_final_converged']"]
+PASS  N06 S2-ladder: ladder.csv F_ext mutated -> S2-ladder
+      item NOT-REPRODUCED, governing NOT-REPRODUCED, diagnostic names 'F_ext': True | ['  column F_ext class P: 1 differ, max|abs| 3.986e-07, max rel 1.000e-05, out of tolerance 1']
+PASS  N07 S2-verdict: verdict.csv margin_pp mutated -> S2-verdict
+      item NOT-REPRODUCED, governing NOT-REPRODUCED, diagnostic names 'margin_pp': True | ['  column margin_pp class V: 1 differ, max|abs| 8.169e-06, max rel 9.990e-04, out of tolerance 1']
+PASS  N08 S2-horder: horder.csv converged_p mutated -> S2-horder
+      item NOT-REPRODUCED, governing NOT-REPRODUCED, diagnostic names 'converged_p': True | ['  column converged_p class V: 1 differ, max|abs| 2.854e-03, max rel 9.990e-04, out of tolerance 1']
+PASS  N09 S2-diagnostics: diagnostics.csv n_converged mutated -> S2-diagnostics
+      item NOT-REPRODUCED, governing NOT-REPRODUCED, diagnostic names 'n_converged': True | ['  column n_converged class E: 1 differ, max|abs| 1.000e+00, max rel 1.000e-01, out of tolerance 1']
+PASS  N10 S2-secondary: ladder.csv F_ext mutated -> S2-secondary
+      item NOT-REPRODUCED, governing NOT-REPRODUCED, diagnostic names 'F_ext': True | ['  column F_ext class P: 1 differ, max|abs| 4.028e-08, max rel 1.000e-06, out of tolerance 1']
+PASS  N11 S2-summary: summary.txt token mutated -> S2-summary
+      item NOT-REPRODUCED, governing NOT-REPRODUCED, diagnostic: ['raw bytes differ (14677 vs 14677 bytes); sealed line-by-line fallback applied']
+PASS  N12 S2-noflip: summary.txt token mutated -> S2-noflip
+      item NOT-REPRODUCED, governing NOT-REPRODUCED, diagnostic: ['93 capped->converged lines compared (90 no-flip, 3 FLIP in committed)']
+PASS  N13 S2-Xbounds: X3-maximising cell F_ext x(1+1e-5) -> S2-Xbounds
+      item NOT-REPRODUCED; diagnostic: ['X3 margin differs by 9.811e-04 pp > 1e-6 pp']
+PASS  N14 S1-ladder: one row deleted -> row count mismatch
+      rows deleted 1; item NOT-REPRODUCED; governing NOT-REPRODUCED
+PASS  N15 S2-gate: header column renamed -> header mismatch
+      item NOT-REPRODUCED; governing NOT-REPRODUCED
+== G: operational-gap controls (review finding R2); expect NOT-EXECUTED, never a false mismatch/pass
+PASS  G1 r52 receipt and its 20 ladder rows removed
+      items {'S2-secondary': 'NOT-EXECUTED', 'S2-ladder': 'NOT-EXECUTED', 'S2-Xbounds': 'REPRODUCED-BYTE-IDENTICAL', 'S2-pilot': 'REPRODUCED-BYTE-IDENTICAL', 'S2-verdict': 'NOT-EXECUTED', 'S2-horder': 'NOT-EXECUTED', 'S2-summary': 'NOT-EXECUTED', 'S2-noflip': 'NOT-EXECUTED', 'S2-diagnostics': 'NOT-EXECUTED'}; governing {'stage2a': 'NOT-EXECUTED', 'stage1': 'REPRODUCED-BYTE-IDENTICAL'}
+PASS  G2 stage-1 ladder receipt removed, outputs retained
+      items {'S1-ladder': 'NOT-EXECUTED', 'S1-verdict': 'NOT-EXECUTED', 'S1-reguard': 'REPRODUCED-BYTE-IDENTICAL'}; governing {'stage1': 'NOT-EXECUTED', 'stage2a': 'REPRODUCED-BYTE-IDENTICAL'}
+PASS  G3 stage-2a pilot.csv removed (receipt and timing.csv present)
+      items {'S2-pilot': 'NOT-EXECUTED'}; governing {'stage2a': 'NOT-EXECUTED'}
+PASS  G4 r52 receipt removed AND G_h32 R0=36 F_ext x(1+1e-5): genuine mismatch preserved
+      items {'S2-ladder': 'NOT-REPRODUCED', 'S2-Xbounds': 'NOT-REPRODUCED', 'S2-secondary': 'NOT-EXECUTED'}; governing {'stage2a': 'NOT-REPRODUCED'}
+PASS  G5 z60 receipt reports SKIP
+      items {'S2-secondary': 'NOT-EXECUTED', 'S2-ladder': 'NOT-EXECUTED', 'S2-Xbounds': 'REPRODUCED-BYTE-IDENTICAL'}; governing {'stage2a': 'NOT-EXECUTED'}
+PASS  G6 diag receipt carries a different prereg hash
+      items {'S2-diagnostics': 'NOT-EXECUTED', 'S2-summary': 'REPRODUCED-BYTE-IDENTICAL'}; governing {'stage2a': 'NOT-EXECUTED'}
+PASS  G7 stage-1 pilot NO-GO exit 7 (PREREG sec. 3: does not stop the plan)
+      items {'S1-ladder': 'REPRODUCED-BYTE-IDENTICAL', 'S1-verdict': 'REPRODUCED-BYTE-IDENTICAL'}; governing {'stage1': 'REPRODUCED-BYTE-IDENTICAL'}
+PASS  G8 collect#2 receipt missing (ladder file not attributable)
+      items {'S2-ladder': 'NOT-EXECUTED', 'S2-secondary': 'NOT-EXECUTED', 'S2-Xbounds': 'NOT-EXECUTED', 'S2-gate': 'REPRODUCED-BYTE-IDENTICAL'}; governing {'stage2a': 'NOT-EXECUTED'}
+PASS  G9 ladder h32 killed at cap
+      items {'S2-Xbounds': 'NOT-EXECUTED', 'S2-ladder': 'NOT-EXECUTED', 'S2-secondary': 'REPRODUCED-BYTE-IDENTICAL'}; governing {'stage2a': 'NOT-EXECUTED'}
+PASS  G10 all receipts missing
+      items {'S1-reguard': 'NOT-EXECUTED', 'S1-ladder': 'NOT-EXECUTED', 'S1-verdict': 'NOT-EXECUTED', 'S2-gate': 'NOT-EXECUTED', 'S2-pilot': 'NOT-EXECUTED', 'S2-ladder': 'NOT-EXECUTED', 'S2-verdict': 'NOT-EXECUTED', 'S2-horder': 'NOT-EXECUTED', 'S2-diagnostics': 'NOT-EXECUTED', 'S2-summary': 'NOT-EXECUTED', 'S2-Xbounds': 'NOT-EXECUTED', 'S2-noflip': 'NOT-EXECUTED', 'S2-secondary': 'NOT-EXECUTED'}; governing {'stage1': 'NOT-EXECUTED', 'stage2a': 'NOT-EXECUTED'}
+PASS  G11 timing_desc with timing.csv and pilot.csv missing does not raise
+      regenerated timing.csv missing (descriptive gap only) | regenerated timing.csv missing (descriptive gap only)
+== X: review-finding controls (t1221-2888a9 r0 review R1-R4); expect the stated verdict + diagnostic
+PASS  X1 R1 mixed gap: r52 missing AND z60 F_ext=99 -> S2-secondary NOT-EXECUTED (sealed rule), S2-ladder NOT-REPRODUCED
+      items {'S2-secondary': 'NOT-EXECUTED', 'S2-ladder': 'NOT-REPRODUCED'}; governing {'stage2a': 'NOT-REPRODUCED'}; diagnostics named {'S2-secondary': True, 'S2-ladder': True}; r52 rows removed 20; z60 row 81 F_ext 3.307882272486406e-03 -> 99 | S2-secondary: ['PREREG sec. 5 S2-secondary rule: a secondary ladder phase did not run -> NOT-EXECUTED (ADDENDUM-A1 rule 4 not applied; rule 4a)'] | S2-ladder: ["row 81 col F_ext: regenerated '99' committed '3.307882272486406e-03' (class P)"]
+PASS  X2 R2 duplicate binding pilot row (pilot_final_n,0 before the original) -> S2-pilot NOT-REPRODUCED
+      items {'S2-pilot': 'NOT-REPRODUCED'}; governing {'stage2a': 'NOT-REPRODUCED'}; diagnostics named {'S2-pilot': True}; inserted pilot_final_n,0 before row 7 | S2-pilot: ['regenerated pilot.csv has 2 rows for binding key pilot_final_n (exactly 1 required): duplicate or missing binding pilot row']
+PASS  X3 R2 binding pilot rows reordered (values unchanged) -> S2-pilot NOT-REPRODUCED
+      items {'S2-pilot': 'NOT-REPRODUCED'}; governing {'stage2a': 'NOT-REPRODUCED'}; diagnostics named {'S2-pilot': True}; swapped rows 7 and 8 | S2-pilot: ["binding pilot row order differs: regenerated ['pilot_final_converged', 'pilot_final_n'] vs committed ['pilot_final_n', 'pilot_final_converged']"]
+PASS  X4 R3 S1 verdict.csv first cap 5000 -> 5000.001 (inside class V) -> S1-verdict NOT-REPRODUCED
+      items {'S1-verdict': 'NOT-REPRODUCED'}; governing {'stage1': 'NOT-REPRODUCED'}; diagnostics named {'S1-verdict': True}; row 4 cap 5000 -> 5000.001; within class-V tolerance: True | S1-verdict: ["row 4 col cap: regenerated '5000.001' committed '5000' (class E)"]
+PASS  X5 R3 S1 verdict.csv first R0 30 -> 30.00001 (inside class V) -> S1-verdict NOT-REPRODUCED
+      items {'S1-verdict': 'NOT-REPRODUCED'}; governing {'stage1': 'NOT-REPRODUCED'}; diagnostics named {'S1-verdict': True}; row 1 R0 30 -> 30.00001; within class-V tolerance: True | S1-verdict: ["row 1 col R0: regenerated '30.00001' committed '30' (class E)"]
+PASS  X6 R3 S2 verdict.csv first R0 24 -> 24.00001 (inside class V) -> S2-verdict NOT-REPRODUCED
+      items {'S2-verdict': 'NOT-REPRODUCED'}; governing {'stage2a': 'NOT-REPRODUCED'}; diagnostics named {'S2-verdict': True}; row 1 R0 24 -> 24.00001; within class-V tolerance: True | S2-verdict: ["row 1 col R0: regenerated '24.00001' committed '24' (class E)"]
+PASS  X7 R3 S2 horder.csv first all_converged 1 -> 1.0000001 (inside class V) -> S2-horder NOT-REPRODUCED
+      items {'S2-horder': 'NOT-REPRODUCED'}; governing {'stage2a': 'NOT-REPRODUCED'}; diagnostics named {'S2-horder': True}; row 1 all_converged 1 -> 1.0000001; within class-V tolerance: True | S2-horder: ["row 1 col all_converged: regenerated '1.0000001' committed '1' (class E)"]
+PASS  X8 R3 audit: S2 diagnostics.csv first cap 5000 -> 5000.001 -> S2-diagnostics NOT-REPRODUCED
+      items {'S2-diagnostics': 'NOT-REPRODUCED'}; governing {'stage2a': 'NOT-REPRODUCED'}; diagnostics named {'S2-diagnostics': True}; row 1 cap 5000 -> 5000.001; within class-V tolerance: True | S2-diagnostics: ["row 1 col cap: regenerated '5000.001' committed '5000' (class E)"]
+PASS  X9 R3 insensitivity: S1 verdict.csv first nonzero value x(1+1e-8) (class V) -> S1-verdict WITHIN-TOLERANCE
+      items {'S1-verdict': 'REPRODUCED-WITHIN-TOLERANCE'}; governing {'stage1': 'REPRODUCED-WITHIN-TOLERANCE'}; diagnostics named {'S1-verdict': True}; row 1 value -0.0511141 -> -5.111410051114100e-02 | S1-verdict: ['  column value class V: 1 differ, max|abs| 5.111e-10, max rel 1.000e-08, out of tolerance 0']
+PASS  X10 R4 summary.txt LF->CRLF -> S2-summary WITHIN-TOLERANCE, never BYTE-IDENTICAL
+      items {'S2-summary': 'REPRODUCED-WITHIN-TOLERANCE', 'S2-noflip': 'REPRODUCED-BYTE-IDENTICAL'}; governing {'stage2a': 'REPRODUCED-WITHIN-TOLERANCE'}; diagnostics named {'S2-summary': True}; bytes 14677 -> 14821 | S2-summary: ['raw bytes differ (14821 vs 14677 bytes); sealed line-by-line fallback applied']
+== Y: review-finding controls (t1221-2888a9 r1 review R1-R3); expect the stated verdict + diagnostic
+PASS  Y1 R1 S1 verdict.csv first data row + ',EXTRA' (header unchanged) -> S1-verdict NOT-REPRODUCED
+      items {'S1-verdict': 'NOT-REPRODUCED'}; governing {'stage1': 'NOT-REPRODUCED'}; diagnostics named {'S1-verdict': True}; stage1/verdict.csv data row 1: 5 -> 6 cells | S1-verdict: ['malformed row: regenerated file data row 1 has 6 cells, header has 5 (PREREG sec. 5 N0; ADDENDUM-A2 rule 9)']
+PASS  Y2 R1 S2 ladder.csv first data row loses its last cell -> S2-ladder and S2-Xbounds NOT-REPRODUCED
+      items {'S2-ladder': 'NOT-REPRODUCED', 'S2-Xbounds': 'NOT-REPRODUCED'}; governing {'stage2a': 'NOT-REPRODUCED'}; diagnostics named {'S2-ladder': True, 'S2-Xbounds': True}; stage2/ladder.csv data row 1: 48 -> 47 cells | S2-ladder: ['malformed row: regenerated file data row 1 has 47 cells, header has 48 (PREREG sec. 5 N0; ADDENDUM-A2 rule 9)'] | S2-Xbounds: ['malformed row: regenerated ladder file data row 1 has 47 cells, header has 48 (PREREG sec. 5 N0; ADDENDUM-A2 rule 9)']
+PASS  Y3 R1 S2 gate.csv first data row + one empty trailing cell -> S2-gate NOT-REPRODUCED
+      items {'S2-gate': 'NOT-REPRODUCED'}; governing {'stage2a': 'NOT-REPRODUCED'}; diagnostics named {'S2-gate': True}; stage2/gate.csv data row 1: 10 -> 11 cells | S2-gate: ['malformed row: regenerated file data row 1 has 11 cells, header has 10 (PREREG sec. 5 N0; ADDENDUM-A2 rule 9)']
+PASS  Y4 R2 first 'thr 0.02000' -> 'thr #' (reviewer's case) -> S2-summary and S2-noflip NOT-REPRODUCED
+      items {'S2-summary': 'NOT-REPRODUCED', 'S2-noflip': 'NOT-REPRODUCED'}; governing {'stage2a': 'NOT-REPRODUCED'}; diagnostics named {'S2-summary': True, 'S2-noflip': True}; summary.txt line 39: 'thr 0.02000' -> 'thr #' | S2-summary: ["line 39 numeric token count differs: 5 vs 6: '  a3   G_ref            R0=24 no-flip | capped=P converged=P | value capped +0.00702 converged +0.00702 thr #' vs '  a3   G_ref            R0=24 no-flip | capped=P converged=P | value capped +0.00702 converged +0.00702 thr 0.02000'"] | S2-noflip: ["line 13 numeric token count differs: 5 vs 6: '  a3   G_ref            R0=24 no-flip | capped=P converged=P | value capped +0.00702 converged +0.00702 thr #' vs '  a3   G_ref            R0=24 no-flip | capped=P converged=P | value capped +0.00702 converged +0.00702 thr 0.02000'"]
+PASS  Y5 R2 last threshold token of section (ii) deleted -> S2-summary and S2-noflip NOT-REPRODUCED
+      items {'S2-summary': 'NOT-REPRODUCED', 'S2-noflip': 'NOT-REPRODUCED'}; governing {'stage2a': 'NOT-REPRODUCED'}; diagnostics named {'S2-summary': True, 'S2-noflip': True}; summary.txt line 120: last threshold token '0.0200' -> '' | S2-summary: ["line 120 numeric token count differs: 4 vs 5: '  a2r  full-set R0=36 no-flip | capped=P converged=P | converged value +0.01644 thr ' vs '  a2r  full-set R0=36 no-flip | capped=P converged=P | converged value +0.01644 thr 0.0200'"] | S2-noflip: ["line 87 numeric token count differs: 4 vs 5: '  a2r  full-set R0=36 no-flip | capped=P converged=P | converged value +0.01644 thr ' vs '  a2r  full-set R0=36 no-flip | capped=P converged=P | converged value +0.01644 thr 0.0200'"]
+PASS  Y6 R2 last threshold token of section (ii) replaced by '#' -> S2-summary and S2-noflip NOT-REPRODUCED
+      items {'S2-summary': 'NOT-REPRODUCED', 'S2-noflip': 'NOT-REPRODUCED'}; governing {'stage2a': 'NOT-REPRODUCED'}; diagnostics named {'S2-summary': True, 'S2-noflip': True}; summary.txt line 120: last threshold token '0.0200' -> '#' | S2-summary: ["line 120 numeric token count differs: 4 vs 5: '  a2r  full-set R0=36 no-flip | capped=P converged=P | converged value +0.01644 thr #' vs '  a2r  full-set R0=36 no-flip | capped=P converged=P | converged value +0.01644 thr 0.0200'"] | S2-noflip: ["line 87 numeric token count differs: 4 vs 5: '  a2r  full-set R0=36 no-flip | capped=P converged=P | converged value +0.01644 thr #' vs '  a2r  full-set R0=36 no-flip | capped=P converged=P | converged value +0.01644 thr 0.0200'"]
+PASS  Y7 R2 segment check: first 'thr 0.02000' -> 'thr=0.02000' (same token count) -> S2-summary and S2-noflip NOT-REPRODUCED
+      items {'S2-summary': 'NOT-REPRODUCED', 'S2-noflip': 'NOT-REPRODUCED'}; governing {'stage2a': 'NOT-REPRODUCED'}; diagnostics named {'S2-summary': True, 'S2-noflip': True}; summary.txt line 39: 'thr 0.02000' -> 'thr=0.02000' | S2-summary: ["line 39 skeleton differs (non-numeric segments): '  a3   G_ref            R0=24 no-flip | capped=P converged=P | value capped +0.00702 converged +0.00702 thr=0.02000' vs '  a3   G_ref            R0=24 no-flip | capped=P converged=P | value capped +0.00702 converged +0.00702 thr 0.02000'"] | S2-noflip: ["line 13 skeleton differs (non-numeric segments): '  a3   G_ref            R0=24 no-flip | capped=P converged=P | value capped +0.00702 converged +0.00702 thr=0.02000' vs '  a3   G_ref            R0=24 no-flip | capped=P converged=P | value capped +0.00702 converged +0.00702 thr 0.02000'"]
+PASS  Y8 R3 '0.0082 pp' -> '0.0083000000005 pp' (reviewer's case, beyond one unit) -> S2-summary NOT-REPRODUCED
+      items {'S2-summary': 'NOT-REPRODUCED'}; governing {'stage2a': 'NOT-REPRODUCED'}; diagnostics named {'S2-summary': True}; summary.txt line 24: '0.0082 pp' -> '0.0083000000005 pp' | S2-summary: ['line 24 token 0.0083000000005 vs 0.0082 exceeds one unit of last decimal (exact decimal arithmetic)']
+PASS  Y9 R3 boundary: '0.0082 pp' -> '0.0083 pp' (exactly one unit) -> S2-summary WITHIN-TOLERANCE
+      items {'S2-summary': 'REPRODUCED-WITHIN-TOLERANCE'}; governing {'stage2a': 'REPRODUCED-WITHIN-TOLERANCE'}; diagnostics named {'S2-summary': True}; summary.txt line 24: '0.0082 pp' -> '0.0083 pp' | S2-summary: ['lines differing: 1 of 144']
+PASS  Y10 R3 beyond boundary, same printed precision: '0.0082 pp' -> '0.0084 pp' -> S2-summary NOT-REPRODUCED
+      items {'S2-summary': 'NOT-REPRODUCED'}; governing {'stage2a': 'NOT-REPRODUCED'}; diagnostics named {'S2-summary': True}; summary.txt line 24: '0.0082 pp' -> '0.0084 pp' | S2-summary: ['line 24 token 0.0084 vs 0.0082 exceeds one unit of last decimal (exact decimal arithmetic)']
+PASS  Y11 R3 boundary on a no-flip line: 'converged -0.08947' -> '-0.08948' (one unit) -> S2-summary and S2-noflip WITHIN-TOLERANCE
+      items {'S2-summary': 'REPRODUCED-WITHIN-TOLERANCE', 'S2-noflip': 'REPRODUCED-WITHIN-TOLERANCE'}; governing {'stage2a': 'REPRODUCED-WITHIN-TOLERANCE'}; diagnostics named {'S2-noflip': True}; summary.txt line 27: 'converged -0.08947' -> 'converged -0.08948' | S2-noflip: ['lines differing: 1 of 93']
+PASS  Y12 R3 beyond boundary by 5e-16 on a no-flip line: '-0.08947' -> '-0.0894800000000005' -> S2-summary and S2-noflip NOT-REPRODUCED
+      items {'S2-summary': 'NOT-REPRODUCED', 'S2-noflip': 'NOT-REPRODUCED'}; governing {'stage2a': 'NOT-REPRODUCED'}; diagnostics named {'S2-summary': True, 'S2-noflip': True}; summary.txt line 27: 'converged -0.08947' -> 'converged -0.0894800000000005' | S2-summary: ['line 27 token -0.0894800000000005 vs -0.08947 exceeds one unit of last decimal (exact decimal arithmetic)'] | S2-noflip: ['line 1 token -0.0894800000000005 vs -0.08947 exceeds one unit of last decimal (exact decimal arithmetic)']
+== Z: review-finding controls (t1221-2888a9 r2 review R1-R3); expect the stated verdict + diagnostic
+PASS  Z1 R1 reviewer's case: 'margin 0.0082 pp' -> '0.0083' + 32 zeros + '1 pp' (beyond one unit by 1e-37) -> S2-summary NOT-REPRODUCED
+      items {'S2-summary': 'NOT-REPRODUCED'}; governing {'stage2a': 'NOT-REPRODUCED'}; diagnostics named {'S2-summary': True}; summary.txt line 24: '0.0082 pp' -> '0.0083000000000000000000000000000000001 pp' | S2-summary: ['line 24 token 0.0083000000000000000000000000000000001 vs 0.0082 exceeds one unit of last decimal (exact decimal arithmetic)']
+PASS  Z2 R1 exact-boundary companion: '0.0082 pp' -> '0.0083' + 32 zeros + ' pp' (exactly one unit) -> S2-summary WITHIN-TOLERANCE
+      items {'S2-summary': 'REPRODUCED-WITHIN-TOLERANCE'}; governing {'stage2a': 'REPRODUCED-WITHIN-TOLERANCE'}; diagnostics named {'S2-summary': True}; summary.txt line 24: '0.0082 pp' -> '0.008300000000000000000000000000000000 pp' | S2-summary: ['lines differing: 1 of 144']
+PASS  Z3 R1 lower side: '0.0082 pp' -> '0.0080' + 40 nines + ' pp' (below by one unit + 1e-44) -> S2-summary NOT-REPRODUCED
+      items {'S2-summary': 'NOT-REPRODUCED'}; governing {'stage2a': 'NOT-REPRODUCED'}; diagnostics named {'S2-summary': True}; summary.txt line 24: '0.0082 pp' -> '0.00809999999999999999999999999999999999999999 pp' | S2-summary: ['line 24 token 0.00809999999999999999999999999999999999999999 vs 0.0082 exceeds one unit of last decimal (exact decimal arithmetic)']
+PASS  Z4 R2 reviewer's case: regenerated pilot.csv 'pilot_start_utc,' -> 'pilot_start_utc,EXTRA,' (nonbinding row) -> S2-pilot NOT-REPRODUCED
+      items {'S2-pilot': 'NOT-REPRODUCED'}; governing {'stage2a': 'NOT-REPRODUCED'}; diagnostics named {'S2-pilot': True}; pilot.csv line 2: 'pilot_start_utc,2026-12-21T08:30:14Z' -> 'pilot_start_utc,EXTRA,2026-12-21T08:30:14Z' | S2-pilot: ['malformed row: regenerated pilot.csv file data row 1 has 3 cells, header has 2 (PREREG sec. 5 N0; ADDENDUM-A2 rule 9)']
+PASS  Z5 R2 short nonbinding row: regenerated pilot.csv 'pilot_killed,0' -> 'pilot_killed' -> S2-pilot NOT-REPRODUCED
+      items {'S2-pilot': 'NOT-REPRODUCED'}; governing {'stage2a': 'NOT-REPRODUCED'}; diagnostics named {'S2-pilot': True}; pilot.csv line 4: 'pilot_killed,0' -> 'pilot_killed' | S2-pilot: ['malformed row: regenerated pilot.csv file data row 3 has 1 cells, header has 2 (PREREG sec. 5 N0; ADDENDUM-A2 rule 9)']
+PASS  Z6 R3 reviewer's case: exactly one unit at magnitude 1e5 (float subtraction gives 0.10000000000582077) -> WITHIN-TOLERANCE under the sealed rule
+      text_lines_item(['x 100000.1'], ['x 100000.0']) -> REPRODUCED-WITHIN-TOLERANCE; ['lines differing: 1 of 1']
+PASS  Z7 R3 companion: two units at magnitude 1e5 -> NOT-REPRODUCED
+      text_lines_item(['x 100000.2'], ['x 100000.0']) -> NOT-REPRODUCED; ['lines differing: 1 of 1', 'line 1 token 100000.2 vs 100000.0 exceeds one unit of last decimal (exact decimal arithmetic)']
+== W: review-finding controls (t1221-2888a9 r3 review R1-R2); expect the stated verdict + diagnostic
+PASS  W0 complete records: fresh evaluation re-renders all 15 cmp_*.txt files byte for byte; 13 items and both governing verdicts REPRODUCED-BYTE-IDENTICAL
+      verdicts_ok=True diag_ok=True; governing {'stage1': 'REPRODUCED-BYTE-IDENTICAL', 'stage2a': 'REPRODUCED-BYTE-IDENTICAL'}
+PASS  W1 R1 missing field: stage-1 reguard receipt without killed_at_cap -> S1 items NOT-EXECUTED
+      verdicts_ok=True diag_ok=True; items {'S1-reguard': 'NOT-EXECUTED', 'S1-ladder': 'NOT-EXECUTED', 'S1-verdict': 'NOT-EXECUTED'}; governing {'stage1': 'NOT-EXECUTED', 'stage2a': 'REPRODUCED-BYTE-IDENTICAL'}; ['coverage incomplete (ADDENDUM-A1 rule 3): reguard (receipt field killed_at_cap missing (ADDENDUM-A4 rule 14))']
+PASS  W2 R1 missing field: stage-1 reguard receipt without stdout_tail -> S1 items NOT-EXECUTED
+      verdicts_ok=True diag_ok=True; items {'S1-reguard': 'NOT-EXECUTED', 'S1-ladder': 'NOT-EXECUTED', 'S1-verdict': 'NOT-EXECUTED'}; governing {'stage1': 'NOT-EXECUTED', 'stage2a': 'REPRODUCED-BYTE-IDENTICAL'}; ['coverage incomplete (ADDENDUM-A1 rule 3): reguard (receipt field stdout_tail missing (ADDENDUM-A4 rule 14))']
+PASS  W3 R1 reviewer's case: reguard receipt without stdout_tail and killed_at_cap -> NOT-EXECUTED
+      verdicts_ok=True diag_ok=True; items {'S1-reguard': 'NOT-EXECUTED', 'S1-ladder': 'NOT-EXECUTED', 'S1-verdict': 'NOT-EXECUTED'}; governing {'stage1': 'NOT-EXECUTED', 'stage2a': 'REPRODUCED-BYTE-IDENTICAL'}; ['coverage incomplete (ADDENDUM-A1 rule 3): reguard (receipt field killed_at_cap missing (ADDENDUM-A4 rule 14))']
+PASS  W4 R1 missing field: reguard receipt without exit -> NOT-EXECUTED
+      verdicts_ok=True diag_ok=True; items {'S1-reguard': 'NOT-EXECUTED', 'S1-ladder': 'NOT-EXECUTED', 'S1-verdict': 'NOT-EXECUTED'}; governing {'stage1': 'NOT-EXECUTED', 'stage2a': 'REPRODUCED-BYTE-IDENTICAL'}; ['coverage incomplete (ADDENDUM-A1 rule 3): reguard (receipt field exit missing (ADDENDUM-A4 rule 14))']
+PASS  W5 R1 missing field: reguard receipt without prereg_sha256 -> NOT-EXECUTED
+      verdicts_ok=True diag_ok=True; items {'S1-reguard': 'NOT-EXECUTED', 'S1-ladder': 'NOT-EXECUTED', 'S1-verdict': 'NOT-EXECUTED'}; governing {'stage1': 'NOT-EXECUTED', 'stage2a': 'REPRODUCED-BYTE-IDENTICAL'}; ['coverage incomplete (ADDENDUM-A1 rule 3): reguard (receipt field prereg_sha256 missing (ADDENDUM-A4 rule 14))']
+PASS  W6 R1 malformed field: killed_at_cap = None -> NOT-EXECUTED
+      verdicts_ok=True diag_ok=True; items {'S1-reguard': 'NOT-EXECUTED', 'S1-ladder': 'NOT-EXECUTED', 'S1-verdict': 'NOT-EXECUTED'}; governing {'stage1': 'NOT-EXECUTED', 'stage2a': 'REPRODUCED-BYTE-IDENTICAL'}; ['coverage incomplete (ADDENDUM-A1 rule 3): reguard (receipt field killed_at_cap malformed: None, Boolean false required (ADDENDUM-A4 rule 14))']
+PASS  W7 R1 malformed field: killed_at_cap = 0 (falsy, not Boolean) -> NOT-EXECUTED
+      verdicts_ok=True diag_ok=True; items {'S1-reguard': 'NOT-EXECUTED', 'S1-ladder': 'NOT-EXECUTED', 'S1-verdict': 'NOT-EXECUTED'}; governing {'stage1': 'NOT-EXECUTED', 'stage2a': 'REPRODUCED-BYTE-IDENTICAL'}; ['coverage incomplete (ADDENDUM-A1 rule 3): reguard (receipt field killed_at_cap malformed: 0, Boolean false required (ADDENDUM-A4 rule 14))']
+PASS  W8 R1 malformed field: killed_at_cap = 'false' (string) -> NOT-EXECUTED
+      verdicts_ok=True diag_ok=True; items {'S1-reguard': 'NOT-EXECUTED', 'S1-ladder': 'NOT-EXECUTED', 'S1-verdict': 'NOT-EXECUTED'}; governing {'stage1': 'NOT-EXECUTED', 'stage2a': 'REPRODUCED-BYTE-IDENTICAL'}; ["coverage incomplete (ADDENDUM-A1 rule 3): reguard (receipt field killed_at_cap malformed: 'false', Boolean false required (ADDENDUM-A4 rule 14))"]
+PASS  W9 R1 malformed field: stdout_tail = 'ok' (string, not list) -> NOT-EXECUTED
+      verdicts_ok=True diag_ok=True; items {'S1-reguard': 'NOT-EXECUTED', 'S1-ladder': 'NOT-EXECUTED', 'S1-verdict': 'NOT-EXECUTED'}; governing {'stage1': 'NOT-EXECUTED', 'stage2a': 'REPRODUCED-BYTE-IDENTICAL'}; ['coverage incomplete (ADDENDUM-A1 rule 3): reguard (receipt field stdout_tail malformed: str, list of strings required (ADDENDUM-A4 rule 14))']
+PASS  W10 R1 malformed field: stdout_tail = [None] (non-string element) -> NOT-EXECUTED
+      verdicts_ok=True diag_ok=True; items {'S1-reguard': 'NOT-EXECUTED', 'S1-ladder': 'NOT-EXECUTED', 'S1-verdict': 'NOT-EXECUTED'}; governing {'stage1': 'NOT-EXECUTED', 'stage2a': 'REPRODUCED-BYTE-IDENTICAL'}; ['coverage incomplete (ADDENDUM-A1 rule 3): reguard (receipt field stdout_tail malformed: list, list of strings required (ADDENDUM-A4 rule 14))']
+PASS  W11 R1 malformed field: exit = False (bool, equal to 0 in Python) -> NOT-EXECUTED
+      verdicts_ok=True diag_ok=True; items {'S1-reguard': 'NOT-EXECUTED', 'S1-ladder': 'NOT-EXECUTED', 'S1-verdict': 'NOT-EXECUTED'}; governing {'stage1': 'NOT-EXECUTED', 'stage2a': 'REPRODUCED-BYTE-IDENTICAL'}; ['coverage incomplete (ADDENDUM-A1 rule 3): reguard (receipt field exit malformed: False, integer required (ADDENDUM-A4 rule 14))']
+PASS  W12 R1 malformed field: exit = '0' (string) -> NOT-EXECUTED
+      verdicts_ok=True diag_ok=True; items {'S1-reguard': 'NOT-EXECUTED', 'S1-ladder': 'NOT-EXECUTED', 'S1-verdict': 'NOT-EXECUTED'}; governing {'stage1': 'NOT-EXECUTED', 'stage2a': 'REPRODUCED-BYTE-IDENTICAL'}; ["coverage incomplete (ADDENDUM-A1 rule 3): reguard (receipt field exit malformed: '0', integer required (ADDENDUM-A4 rule 14))"]
+PASS  W13 R1 stage 2a: ladder h32 receipt without killed_at_cap -> S2-ladder, S2-Xbounds NOT-EXECUTED; S2-secondary unaffected
+      verdicts_ok=True diag_ok=True; items {'S2-ladder': 'NOT-EXECUTED', 'S2-Xbounds': 'NOT-EXECUTED', 'S2-secondary': 'REPRODUCED-BYTE-IDENTICAL'}; governing {'stage2a': 'NOT-EXECUTED', 'stage1': 'REPRODUCED-BYTE-IDENTICAL'}; ['coverage incomplete (ADDENDUM-A1 rule 3): ladder h32 (receipt field killed_at_cap missing (ADDENDUM-A4 rule 14))']
+PASS  W14 R1 sealed digest unavailable (want_hash=None) -> every item NOT-EXECUTED
+      verdicts_ok=True diag_ok=True; items {'S1-reguard': 'NOT-EXECUTED', 'S1-ladder': 'NOT-EXECUTED', 'S1-verdict': 'NOT-EXECUTED', 'S2-gate': 'NOT-EXECUTED', 'S2-pilot': 'NOT-EXECUTED', 'S2-ladder': 'NOT-EXECUTED', 'S2-verdict': 'NOT-EXECUTED', 'S2-horder': 'NOT-EXECUTED', 'S2-diagnostics': 'NOT-EXECUTED', 'S2-summary': 'NOT-EXECUTED', 'S2-Xbounds': 'NOT-EXECUTED', 'S2-noflip': 'NOT-EXECUTED', 'S2-secondary': 'NOT-EXECUTED'}; governing {'stage1': 'NOT-EXECUTED', 'stage2a': 'NOT-EXECUTED'}; ['coverage incomplete (ADDENDUM-A1 rule 3): build (sealed prereg digest unavailable (ADDENDUM-A4 rule 14)); reguard (sealed prereg digest unavailable (ADDENDUM-A4 rule 14)); collect (sealed prereg digest unavailable (ADDENDUM-A4 rule 14))']
+PASS  W15 R2 reviewer's case: '0.0083' + 4300 zeros (exactly one unit; beyond the int-string limit) -> S2-summary WITHIN-TOLERANCE
+      verdicts_ok=True diag_ok=True; token of 4306 characters; S2-summary REPRODUCED-WITHIN-TOLERANCE; governing {'stage1': 'REPRODUCED-BYTE-IDENTICAL', 'stage2a': 'REPRODUCED-WITHIN-TOLERANCE'}; ['lines differing: 1 of 144']; interpreter int-string digit limit 4300
+PASS  W16 R2 '0.0083' + 4299 zeros + '1' (beyond one unit by 1e-4304) -> NOT-REPRODUCED
+      verdicts_ok=True diag_ok=True; token of 4306 characters; S2-summary NOT-REPRODUCED; governing {'stage1': 'REPRODUCED-BYTE-IDENTICAL', 'stage2a': 'NOT-REPRODUCED'}; ['line 24 token 0.008300000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000']; interpreter int-string digit limit 4300
+PASS  W17 R2 lower side: '0.0080' + 4400 nines (below by one unit + 1e-4404) -> NOT-REPRODUCED
+      verdicts_ok=True diag_ok=True; token of 4406 characters; S2-summary NOT-REPRODUCED; governing {'stage1': 'REPRODUCED-BYTE-IDENTICAL', 'stage2a': 'NOT-REPRODUCED'}; ['line 24 token 0.008099999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999']; interpreter int-string digit limit 4300
+PASS  W18 R2 '0.0083' + 100000 zeros (exactly one unit, 100006 characters) -> WITHIN-TOLERANCE
+      verdicts_ok=True diag_ok=True; token of 100006 characters; S2-summary REPRODUCED-WITHIN-TOLERANCE; governing {'stage1': 'REPRODUCED-BYTE-IDENTICAL', 'stage2a': 'REPRODUCED-WITHIN-TOLERANCE'}; ['lines differing: 1 of 144']; interpreter int-string digit limit 4300
+PASS  W19 unit_ok equals the exact Fraction reference on 20000 seeded pairs (seed 20261221; 5000 exact-boundary pairs), tokens of at most 62 characters
+      verdicts_ok=True diag_ok=True; mismatches 0: []
+== M: register coverage map B6D-01 ... B6D-12 (checked on regenerated AND committed files)
+PASS  M coverage tokens identical on committed files (value and check columns)
+      45 rows compared
+PASS  M every FIELD/DERIVED token located and matching (36 tokens; 9 NONE rows are not-covered markers)
+      failures: []
+
+CHECKER ALL CHECKS BEHAVED AS STATED

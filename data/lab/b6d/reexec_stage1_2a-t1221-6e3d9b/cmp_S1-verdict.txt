@@ -1,0 +1,7 @@
+S1-verdict (stage1, binding): REPRODUCED-BYTE-IDENTICAL
+coverage complete: 6 producing phases clean (build, reguard, pilot, ladder --nref 1000000 --r0 30,36, collect, analyze)
+regenerated: data/lab/b6d/reexec_stage1_2a-t1221-6e3d9b/regen/stage1/verdict.csv
+committed:   data/lab/b6d/verdict.csv
+dropped (timing, PREREG sec. 4): []
+rows: regenerated 32, committed 32; columns compared 5
+all 160 cells identical after normalisation

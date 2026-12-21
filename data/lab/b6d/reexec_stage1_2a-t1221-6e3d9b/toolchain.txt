@@ -1,0 +1,13 @@
+recorded_utc: 2026-12-21T08:29:30Z
+os: macOS-26.6.2-arm64-arm-64bit-Mach-O
+machine: arm64
+python3 (driver interpreter): 3.14.8 (main, Sep 30 2026, 17:55:09) [Clang 21.0.0 (clang-2100.3.34.2)]
+g++ --version: Apple clang version 21.0.0 (clang-2100.3.34.2)
+g++ --version: Target: arm64-apple-darwin25.6.0
+g++ --version: Thread model: posix
+g++ --version: InstalledDir: /Library/Developer/CommandLineTools/usr/bin
+sha256 2f876b865049b993cee92ae9d850b0e8b1166885ff6dd5d979a71a28b558b4a4 sim/lab/b6d/e7_two_body_b6d.cpp
+sha256 5dd683666275efadba74d852351a4e1bc7dfa8371bfd48fd43019c2597a240d2 sim/lab/b6d/run_b6d.py
+sha256 381adc9fee3b8580c7bf3e29fc6b89911bfd27e1964842a7c918bb3c8425857c sim/lab/b6d/stage2/run_stage2.py
+sha256 0cc102d607548eccc150aa81bc0e9cb172cdbc728c771c388a60cfb9c71afc31 data/lab/b6d/ladder.csv
+committed outputs produced: stage 1 2026-12-08, stage 2a 2026-12-10 (dates from committed timing.csv); the compiler version of the original runs is not recorded in the committed outputs

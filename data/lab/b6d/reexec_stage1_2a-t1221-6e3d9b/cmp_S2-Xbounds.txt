@@ -1,0 +1,6 @@
+S2-Xbounds (stage2a, binding): REPRODUCED-BYTE-IDENTICAL
+coverage complete: 11 producing phases clean (build, gate, collect, pilot, ladder h32, ladder h16_24, ladder h16_30, ladder h16_36, ladder r80, ladder ref_24, collect#2)
+X1: regenerated BOUND-HOLDS max 0.9346296747% at G_h16 R0=36 margin 0.0653703253 pp | committed-ladder recompute margin 0.0653703253 pp | committed summary BOUND-HOLDS max 0.9346% at G_h16 R0=36 margin 0.0654 pp | |d margin| 0.000e+00 pp
+X2: regenerated BOUND-HOLDS max 1.0891861432% at G_h32 R0=36 margin 0.0108138568 pp | committed-ladder recompute margin 0.0108138568 pp | committed summary BOUND-HOLDS max 1.0892% at G_h32 R0=36 margin 0.0108 pp | |d margin| 0.000e+00 pp
+X3: regenerated BOUND-HOLDS max 1.8918306681% at G_h32 R0=36 margin 0.0081693319 pp | committed-ladder recompute margin 0.0081693319 pp | committed summary BOUND-HOLDS max 1.8918% at G_h32 R0=36 margin 0.0082 pp | |d margin| 0.000e+00 pp
+margins bit-identical between regenerated and committed-ladder recomputations

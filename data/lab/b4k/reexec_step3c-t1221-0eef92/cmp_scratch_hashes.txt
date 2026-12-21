@@ -1,0 +1,19 @@
+R4 information only (timing-dependent per PREREG R2 T3/T4/T6 unless noted)
+bracket.csv                      ref a7b6b9d57b300d57  new fc0ca1827efdcb05  differ  [timing-dependent, not binding]
+checks.csv                       ref 668f5f82a3692e91  new 668f5f82a3692e91  equal  [BINDING (C1, byte identity)]
+eval_w300_r60_h01_hi.json        ref cac96fb36429528e  new absent  differ  [timing-dependent, not binding]
+eval_w300_r60_h01_lo.json        ref a56567877d90928d  new absent  differ  [timing-dependent, not binding]
+eval_w900_r60_h01_hi.json        ref 377a5d322c659a3f  new 02726a090da3d4b2  differ  [timing-dependent, not binding]
+eval_w900_r60_h01_lo.json        ref 62ac3426f6ff73ec  new 44f11a585122ce73  differ  [timing-dependent, not binding]
+gate.json                        ref 130cbb8b718f99de  new edafaf7068026a4e  differ  [timing-dependent, not binding]
+k0_export_w300_r60_h01.txt       ref cf2ca27fe3f14e3a  new cf2ca27fe3f14e3a  equal  [BINDING (I4)]
+k0_export_w900_r60_h01.txt       ref 1b14b1d474406672  new 1b14b1d474406672  equal  [BINDING (I4)]
+peval_w300_r60_h01_hi.json       ref 06dc2da09a9c8a44  new absent  differ  [timing-dependent, not binding]
+peval_w300_r60_h01_lo.json       ref b08a1340262ec939  new absent  differ  [timing-dependent, not binding]
+peval_w900_r60_h01_hi.json       ref e79f517517150397  new e673c6f41c9056fc  differ  [timing-dependent, not binding]
+peval_w900_r60_h01_lo.json       ref efcea9dd5c4e16ef  new f1f5fa28a998ddd3  differ  [timing-dependent, not binding]
+summary.txt                      ref 01f4b516bbf81726  new c2230ff05dda24a8  differ  [timing-dependent, not binding]
+phase prep   wall 5.1 s exit 0 timed_out False cap 540.0
+phase A      wall 526.5 s exit 0 timed_out False cap 540.0
+phase B      wall 540.1 s exit -9 timed_out True cap 540.0
+phase finish wall 0.2 s exit 0 timed_out False cap 428.3

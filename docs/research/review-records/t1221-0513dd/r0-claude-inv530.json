@@ -1,0 +1,176 @@
+{
+  "schema": "gutlab-review-record/1",
+  "task_id": "t1221-0513dd",
+  "task_title": "Blind cross-provider text audit of technical-report §7.1 and §§7.9–7.12 (negative-results section: scope, operational failures, N3/model-assumptions register, unregistered statements, strongest-claims",
+  "track": "D",
+  "task_author_provider": "antigravity",
+  "reviewer_provider": "claude",
+  "reviewer_model": "claude-opus-5-5",
+  "reviewer_session": "c89a534d-048e-4ae9-a564-1a61ee3c3b5c",
+  "invocation_id": 530,
+  "reviewed_at": "2026-12-21T12:05:12+01:00",
+  "independence": "cross-provider",
+  "revision": 0,
+  "reviewed_patch_sha256": "70806639c1528922b2c3dd9cce475b5bcb02dd4b49947ed3aeaf21431eca4265",
+  "integrated_revision": false,
+  "commit_sha": null,
+  "pr": null,
+  "verdict": "revise",
+  "review": {
+    "verdict": "revise",
+    "summary": "The audit is mostly sound and reproducible, but one verdict applies the author's own KIND-MISMATCH rule inconsistently. That changes the reported tally, so I recommend revise rather than accept.\n\nGovernance is clean. The patch adds 11 plain-text files, all inside scope_paths. No draft, register, checker, frozen file or acceptance criterion is touched. The three target-file hashes match the sealed PREREG, and PREREG.sha256.txt verifies.\n\nReproduction:\n- I re-ran `audit_tools.py prepare --seed 20261221` in a scratch copy of the tree. It regenerates controls_key.csv with exactly the sealed SHA (f287…).\n- I rebuilt the pool verdicts from the committed artifacts and re-ran unblind and check-trace. statements.csv, verdicts.csv, coverage.log and controls.log come out byte-identical apart from line endings. Coverage is exact 1-to-1 over 53 units (2 / 6 / 2 / 17 / 26). The tally is 38 FAITHFUL and 15 non-FAITHFUL, and 12 of 12 controls are flagged.\n- A clean build of `sim/verify_regressions` (into scratch) reports SUMMARY: 30 passed, 0 failed.\n\nI checked the substantive non-FAITHFUL findings against the sources and they hold:\n- Six stale locators point at the wrong lines: TECHNICAL_REPORT :228, :69, :41 and :64; the six locators of U7-7; and OWNER_DECISIONS :31.\n- U7-23 and U7-36 quote §7.4 sentences that §7.4 no longer contains. D2 r18 removed them under the r12/drafts note (CLAIMS_REGISTER:1408). The repo's own `check_section7.py` corroborates this independently: rule A1 reports 'fix phrase not found' for U7-23 and U7-36.\n- §7.10 omits the B4k register §3.20.\n- U7-4 omits premise P1.\n- My mechanical check of all 54 `[reg: …]` tags in scope found 0 Kind or Status mismatches, consistent with the author finding no TAG-MISMATCH.\n\nProblems found:\n1. L809 (U7-37) is graded FAITHFUL, but it shows the same statement-column pattern the author graded KIND-MISMATCH at L801: a `[NUMERICAL_OBSERVATION]` row carrying `[reg: B4K-32; DERIVATION; …]`. The governing r12/drafts note also says the B4K-32 count discrepancy is to be labelled DERIVATION. Applied consistently, the tally becomes 16 non-FAITHFUL, or the auditor must document a rule that separates L801 from L809.\n2. The controls_key seal covers CRLF bytes. The delivered patch has LF endings, so `shasum -c` fails in the applied tree. Converting back to CRLF reproduces the sealed SHA, so there was no tampering.\n3. Five of the 12 controls mutate units that were already non-FAITHFUL, so the binary pass test cannot discriminate for them. This is disclosed. Blinding is also weak, because any pool text that differs from the report is identifiable as a control.\n4. A few smaller accuracy slips in the author's account, listed in the findings.",
+    "findings": [
+      {
+        "id": "F1",
+        "severity": "major",
+        "target": "data/lab/d2_s7rest_xverify_t1221-0513dd/verdicts.csv row L809 (U063, §7.12 U7-37); VERIFICATION.md tally",
+        "finding": "The author applies the KIND-MISMATCH rule inconsistently. L801 (U7-29) is graded KIND-MISMATCH because a [NUMERICAL_OBSERVATION] row cites DERIVATION entries (C1A-12/13) in its statement column. L809 (U7-37) shows the identical pattern: a [NUMERICAL_OBSERVATION] row whose statement column cites [reg: B4K-32; DERIVATION; REVIEWED-SAME-PROVIDER]. Its verdict column also restates the B4K-32 count-discrepancy derivation ('so the positive-real count discrepancy is certified'). Yet L809 is graded FAITHFUL. The governing dated note r12/drafts (CLAIMS_REGISTER.md:1408) explicitly requires the drafts to 'label the B4K-32 count discrepancy as a DERIVATION', and PREREG §5.1 says dated notes govern. Applied consistently, the deliverable's per-unit labels and its tally (15/53 non-FAITHFUL) are off by at least one.",
+        "evidence": "My scan (data/lab/scratch/kindmix.py) over L667–671 and L750–820 for rows whose statement-column reg tags carry a Kind different from the row label returns exactly L801 (DERIVATION under NUMERICAL_OBSERVATION), L802 (NUMERICAL_OBSERVATION under MODEL_ASSUMPTION) and L809 (DERIVATION under NUMERICAL_OBSERVATION). The first two are graded KIND-MISMATCH; L809 is graded FAITHFUL ('Accurately reproduces B4K-10, B4K-19, B4K-29, B4K-32 …'). CLAIMS_REGISTER.md:648 gives B4K-32 Kind = DERIVATION; :1408 r12/drafts gives the labelling instruction. TECHNICAL_REPORT.md:38 says 'every sentence on that line carries that label'.",
+        "confidence": "medium",
+        "requested_action": "Do one of two things. (a) Regrade L809 as KIND-MISMATCH, or IGNORES-SUPERSEDING-NOTE if r12/drafts is read as governing §7.12 restatements, with a proposed split wording, and update the tally and controls bookkeeping. (b) State explicitly in VERIFICATION.md the rule that distinguishes L801/L802 from L809, for example 'the substance of the audited statement, not the cited tags', and justify why L809's verdict-column restatement of the B4K-32 derivation does not trigger it. In either case, re-run unblind and coverage."
+      },
+      {
+        "id": "F2",
+        "severity": "minor",
+        "target": "data/lab/d2_s7rest_xverify_t1221-0513dd/controls_key.csv / controls_key.sha256.txt",
+        "finding": "The controls-key seal depends on line endings. audit_tools.py writes its CSVs with csv.writer (CRLF terminators), and the seal hashes those CRLF bytes. In the applied patch the file has LF endings, so the documented `shasum -a 256 -c … controls_key.sha256.txt` FAILS in the integrated tree. The same normalisation affects statements.csv and verdicts.csv (their workspace git blob ids differ from the patch index lines). The content is not tampered: converting the file back to CRLF reproduces both the patch blob id and the sealed SHA.",
+        "evidence": "`shasum -a 256 -c` gives controls_key.csv: FAILED (workspace sha 63b62d3b…). After `sed 's/$/\\r/'`, git hash-object = 42aa44bb… (equal to the patch index) and sha256 = f287f208… (equal to the seal). Re-running `prepare --seed 20261221` in a scratch tree also yields f287f208….",
+        "confidence": "high",
+        "requested_action": "Do not re-seal, since that would break advance-sealing. Instead, add a note to VERIFICATION.md that the seal is over CRLF bytes and give a verification command that works after LF normalisation (e.g. `sed 's/$/\\r/' controls_key.csv | shasum -a 256`). Alternatively, ensure the PR preserves CRLF for these three CSVs."
+      },
+      {
+        "id": "F3",
+        "severity": "minor",
+        "target": "controls.log; VERIFICATION.md §4",
+        "finding": "Five of the 12 negative controls cannot discriminate under the binary pass criterion. U013, U014, U034, U035 and U051 mutate units already graded non-FAITHFUL, so 'flagged non-FAITHFUL' would pass even if the mutation were missed. In addition, the grader reads the report while grading, so any pool text that differs from the report is identifiable as a control. The blinding is therefore weaker than 'semi-blind' suggests. The author discloses the five, and every rationale does name its mutation, so detection evidence exists. But only 7 controls are discriminating under the stated criterion, below the task's 'at least 10'.",
+        "evidence": "controls.log lines for U014 (orig U006 SOURCE-MISMATCH), U035 (orig U029 SOURCE-MISMATCH), U034 (orig U031 KIND-MISMATCH), U013 (orig U008 MISSING-PREMISE) and U051 (orig U064 SOURCE-MISMATCH). VERIFICATION.md:171 acknowledges the five.",
+        "confidence": "high",
+        "requested_action": "In VERIFICATION.md, report the discriminating-control count separately (7/7 from FAITHFUL originals) and note the text-diff route to unblinding. In future audits, draw controls only from units not yet graded, or score detection of the specific mutation rather than the binary non-FAITHFUL outcome."
+      },
+      {
+        "id": "F4",
+        "severity": "minor",
+        "target": ".lab/AUTHOR_RESULT.json commands_run (check-trace); VERIFICATION.md §6",
+        "finding": "The author attributes a check to the wrong command and miscounts the rationale fixes. (a) The result says `audit_tools.py check-trace` verified '0 missing file paths on disk', but cmd_check_trace only checks key alignment and non-empty cells; it never checks that paths exist. (b) VERIFICATION.md and AUTHOR_RESULT say '6 off-by-1..8' rationale locator fixes but list 7 mappings.",
+        "evidence": "audit_tools.py:655–682 (no os.path.exists). VERIFICATION.md:198 lists 1340→1346, 1348→1354, 1337→1343, 1357→1365, 1361→1369, 1409→1408 and 949→948 (7 mappings). My own existence check over the 97 paths in primary_trace.csv found 0 missing, so the underlying fact is true.",
+        "confidence": "high",
+        "requested_action": "Attribute the path-existence check to the command that actually performed it, or add it to check-trace. Correct the count to 7, or explain the discrepancy."
+      },
+      {
+        "id": "F5",
+        "severity": "suggestion",
+        "target": "VERIFICATION.md (no mention of sim/lab/d2_report/check_section7.py)",
+        "finding": "The repo's own Section-7 checker gives an independent mechanical cross-check that the audit did not use. On this snapshot it FAILS with 14 failures (rules A1, N1, S0). Its A1 failures independently confirm the U7-23 and U7-36 misquotes. It also flags U7-37 and U7-42 (NEEDS-QUALIFICATION without 'Fixed:'), which reflects checker or format drift rather than content. I checked U7-42 against §7.6 and B6-23's r8 note, and it is content-faithful.",
+        "evidence": "`python3 -I sim/lab/d2_report/check_section7.py` → 'FAIL A1: U7-23: fix phrase not found…', 'FAIL A1: U7-36: …', 'FAIL A1: U7-37: NEEDS-QUALIFICATION without 'Fixed:'', 'FAIL A1: U7-42: …', 'RESULT: FAIL (14 failures; rules A1,N1,S0)'.",
+        "confidence": "high",
+        "requested_action": "Mention the checker outcome (summary line only) as corroboration. Record the stale-checker state as an open item for the correction-only task. Do not edit the checker."
+      },
+      {
+        "id": "F6",
+        "severity": "suggestion",
+        "target": "verdicts.csv L754 (U009, §7.9)",
+        "finding": "The NEEDS-QUALIFICATION grade at L754 is defensible but lenient. The 2026-12-02 daily report (:18) gives two reasons for the B6b rejection, one being 'an open major finding' on scientific content. That directly conflicts with the draft's 'solely on the write-scope criterion… scientific content was not adjudicated', which follows OD-002 (:111). The draft therefore presents as purely operational an event that, by one primary source, also involved an unresolved scientific review finding.",
+        "evidence": "docs/research/daily-reports/2026-12-02-lab-20261202-0859-5fff.md:18 ('One reason is a process failure… The other is an open major finding…'); docs/research/OWNER_DECISIONS.md:111.",
+        "confidence": "medium",
+        "requested_action": "Consider MISSING-PREMISE or SOURCE-MISMATCH, or state explicitly in the rationale why OD-002 is treated as governing over the daily report."
+      }
+    ],
+    "reproduced": [
+      {
+        "cmd": "shasum -a 256 -c research/track-d/D2-s7rest-xverify-t1221-0513dd/PREREG.sha256.txt data/lab/d2_s7rest_xverify_t1221-0513dd/controls_key.sha256.txt; shasum -a 256 publication/2026-12/{TECHNICAL_REPORT,CLAIMS_REGISTER,REFERENCES}.md",
+        "matched": false,
+        "notes": "PREREG.md: OK, and all three target hashes match PREREG/EXPECTED_HASHES. controls_key.csv: FAILED in the applied tree because the CRLF endings were converted to LF in patch transport. A CRLF reconstruction gives the sealed SHA f287f208… and patch blob 42aa44bb… (see F2)."
+      },
+      {
+        "cmd": "(scratch copy of tree) LAB_SCRATCH=… python3 -I data/lab/d2_s7rest_xverify_t1221-0513dd/audit_tools.py prepare --seed 20261221",
+        "matched": true,
+        "notes": "controls_generated=12 (2 per class), blind_pool_size=65, controls_key_sha256=f287f208632ad9d008ffcd512d7a0b64ab3e678877fcc9888639c57eb1ea27dc. This is exactly the sealed value."
+      },
+      {
+        "cmd": "(scratch) python3 -I mkpool.py <ws artifacts> → pool_verdicts.csv; audit_tools.py unblind --pool-verdicts scr/pool_verdicts.csv; audit_tools.py check-trace",
+        "matched": true,
+        "notes": "UNBLIND_OK originals=53 controls_pass=12/12 coverage=PASS; VERDICT_TALLY FAITHFUL:38, SOURCE-MISMATCH:8, NEEDS-QUALIFICATION:3, MISSING-PREMISE:2, KIND-MISMATCH:2; TRACE_CHECK_OK rows=53. Regenerated statements.csv, verdicts.csv, coverage.log and controls.log are identical to the committed files after stripping CR. Caveat: pool verdicts were rebuilt from the committed outputs, because the author's scratch pool_verdicts.csv is not integrated."
+      },
+      {
+        "cmd": "g++ -O3 -std=c++17 [Makefile flags] -o data/lab/scratch/verify_regressions sim/verify_regressions.cpp && ./data/lab/scratch/verify_regressions",
+        "matched": true,
+        "notes": "SUMMARY: 30 passed, 0 failed, exit 0. Built into scratch rather than sim/ so nothing was written outside the sanctioned area."
+      },
+      {
+        "cmd": "python3 -I data/lab/scratch/tagcheck.py publication/2026-12/TECHNICAL_REPORT.md publication/2026-12/CLAIMS_REGISTER.md",
+        "matched": true,
+        "notes": "Independent control: 54 [reg: ID; KIND; STATUS] tags in the in-scope lines, 0 mismatches against the register Kind and Status cells. Consistent with no TAG- or STATUS-MISMATCH among the originals."
+      },
+      {
+        "cmd": "python3 -I data/lab/scratch/kindmix.py publication/2026-12/TECHNICAL_REPORT.md",
+        "matched": false,
+        "notes": "Discriminating control for the KIND-MISMATCH rule: statement-column Kind mixes occur at L801, L802 and L809. The author graded only L801 and L802 non-FAITHFUL (F1)."
+      },
+      {
+        "cmd": "python3 -I sim/lab/d2_report/check_section7.py",
+        "matched": true,
+        "notes": "RESULT: FAIL (14 failures; rules A1, N1, S0) on the unchanged snapshot. Its A1 failures for U7-23 and U7-36 independently corroborate the author's misquote findings at L795 and L808."
+      },
+      {
+        "cmd": "sed/grep on TECHNICAL_REPORT.md lines 41,53,55,64,69,76,80,81,134,148,226,228,295,352,362-364,366,371,384,494,506,513,526,535,694-709; OWNER_DECISIONS.md:31,:111; OPERATIONS_ASSESSMENT_2026-12-08.md:20-40,74-90; daily report 2026-12-02:1-25; CLAIMS_REGISTER rows B4K-07/08/10/11/19/29/32, B4S-09/27, C1A-09/12/13/33, B6-01..04/07/23, B6D-04/16/22/31/33, B1-19, B2-20 and notes r12/drafts, r16/*, S3C-4/8, B6-07/B6-23 r8",
+        "matched": true,
+        "notes": "Confirmed all 8 SOURCE-MISMATCH findings (6 stale locators and 2 misquotes of removed §7.4 sentences), both MISSING-PREMISE findings (§3.20 omitted; P1 omitted) and the L775 locator issue. I spot-checked the FAITHFUL grades at L752, L753, L755–757, L776, L779, L792, L800, L803, L813, L814 and L816 against their sources and found no defect."
+      }
+    ],
+    "claim_dispositions": [
+      {
+        "statement": "PREREG.md was written and SHA-256 sealed before any in-scope body, register, reference or primary-source line was read.",
+        "disposition": "supported_with_caveats",
+        "notes": "The seal file verifies and the pre-seal read list is explicit. Nothing in PREREG reveals body content beyond what the heading grep and TASK.json provide. Timing remains self-attested and cannot be checked independently; the author says so."
+      },
+      {
+        "statement": "53 statement units with exact 1-to-1 coverage; 38 FAITHFUL, 15 non-FAITHFUL (8 SOURCE-MISMATCH, 3 NEEDS-QUALIFICATION, 2 MISSING-PREMISE, 2 KIND-MISMATCH).",
+        "disposition": "supported_with_caveats",
+        "notes": "I reproduced coverage and the tally mechanically and confirmed the unit count by reading the lines. The tally is not robust to consistent application of the author's own KIND-MISMATCH rule: L809 should arguably be non-FAITHFUL (F1)."
+      },
+      {
+        "statement": "12/12 semi-blind negative controls flagged non-FAITHFUL; controls_key.sha256.txt verified unchanged.",
+        "disposition": "supported_with_caveats",
+        "notes": "Control generation reproduces the sealed key hash exactly. 5 of the 12 controls are non-discriminating because their source units were already non-FAITHFUL (F3). The seal check fails on the LF-normalised file in the applied tree (F2)."
+      },
+      {
+        "statement": "U7-23 (L795) and U7-36 (L808) are SOURCE-MISMATCH: they quote dgeev split-type sentences removed from §7.4 under r12/drafts and overstate B4K-08/B4K-11.",
+        "disposition": "supported",
+        "notes": "§7.4 (L698–700) contains no 'attributed to the dgeev split type' sentence. r12/drafts (:1408) says to drop such attributions. check_section7.py A1 independently fails on both rows."
+      },
+      {
+        "statement": "Six §7.11/§7.12 rows have stale line locators (L772, L773, L774, L777, L780, L807); L775 cites :76 instead of :88.",
+        "disposition": "supported",
+        "notes": "Verified each cited line directly: :228 is B4K-22; :69 and :41 are blank; :64 is the 'Other numerical choices' row; U7-7's six locators point at blank lines, a table separator or unrelated lines; OWNER_DECISIONS:31 is in OD-007, not OD-002 (:111). OPERATIONS_ASSESSMENT:76 is the 'Failed or rejected' heading and :88 the conclusion."
+      },
+      {
+        "statement": "§7.10 L761 omits the §3.20 B4k register; §7.11 U7-4 omits premise P1 (MISSING-PREMISE).",
+        "disposition": "supported",
+        "notes": "Confirmed: §3.20 (B4k) exists at :295 and is not cited at :761; §3.2 (:55) covers only B1/B2/B4s. B4S-09 and §7.4 :708 state P1 and P2, while :771 states only P2. I also checked whether the §6.1 register is needed: §7 contains no causal-set negative results, so it is not."
+      },
+      {
+        "statement": "L801 and L802 are KIND-MISMATCH.",
+        "disposition": "supported_with_caveats",
+        "notes": "The register Kinds are as stated. Whether rule :38 forbids citing other-Kind entries is a judgement call. The author did not apply the same rule to L809 (F1)."
+      },
+      {
+        "statement": "Every §7.9 unit states non-evidence and no register entry depends on the listed events; only L754 needs qualification.",
+        "disposition": "supported_with_caveats",
+        "notes": "The non-evidence wording is present in all six units, and I confirmed their content against OPERATIONS_ASSESSMENT :25, :29–35 and :74–88. The L754 grade may be lenient given the daily report's 'open major finding' (F6)."
+      },
+      {
+        "statement": "Zero in-scope units cite an external literature key; nothing unretrieved is marked verified.",
+        "disposition": "supported",
+        "notes": "A grep of L667–820 for every REFERENCES.md key, 'arXiv' and 'doi' returns nothing. Every primary_trace.csv row has literature_verified=N/A."
+      },
+      {
+        "statement": "make verify passes (SUMMARY: 30 passed, 0 failed); no files modified outside scope_paths.",
+        "disposition": "supported_with_caveats",
+        "notes": "I reproduced 30/0 with an equivalent build in scratch. The patch touches only scope_paths. The author's make verify transiently wrote sim/verify_regressions outside scope and deleted it, as disclosed. The task itself requires running make verify, so I do not count this as a violation."
+      }
+    ],
+    "independence_note": "I did not write this work, and I did not trust the author's outputs.\n\nReproduction runs:\n- Recomputed all target and seal hashes.\n- Reproduced control-key generation from the sealed seed in a scratch copy of the tree.\n- Rebuilt the pool verdicts from the committed artifacts and re-ran unblind and check-trace, diffing every output.\n- Built and ran the regression verifier into scratch.\n\nIndependent controls I wrote, all under data/lab/scratch:\n- tagcheck.py: compares all 54 in-scope reg tags against the register's Kind and Status cells.\n- kindmix.py: detects rows whose cited entries have a Kind different from the row label.\n- h.py: line-ending hash variants, which explained the seal mismatch.\n\nI also ran the repo's existing check_section7.py read-only as a cross-check. I read every in-scope line myself and checked each non-FAITHFUL verdict, plus a sample of FAITHFUL verdicts, directly against the cited register rows, dated notes (r12/drafts, r16/*, S3C-4/8, r8 B6 notes) and primary sources (OPERATIONS_ASSESSMENT, OWNER_DECISIONS, the 2026-12-02 daily report, the report's own §§3–7 lines).\n\nAll my writes went to data/lab/scratch. I made no network retrievals, because no in-scope unit cites external literature."
+  },
+  "note": "Recorded verbatim by the lab runner from its local invocation log, under owner decision OD-003 (option A). This record is provenance only. It does not change the status of any claim; claims-register updates require a reviewed lab PR.",
+  "revision_note": "This review is of an earlier revision whose patch is not the integrated one; the integrated revision has its own record."
+}

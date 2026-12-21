@@ -1,0 +1,16 @@
+S1-timing (stage1, descriptive): DESCRIPTIVE
+descriptive only (PREREG sec. 4/5); never enters a verdict
+phase build                                exit 0 wall    1.5 s left_min -
+phase reguard                              exit 0 wall    5.2 s left_min -
+phase pilot                                exit 0 wall    6.6 s left_min -
+phase ladder --nref 1000000 --r0 30,36     exit 0 wall   12.9 s left_min -
+phase collect                              exit 0 wall    0.1 s left_min -
+phase analyze                              exit 0 wall    0.1 s left_min -
+regenerated pilot_gate N_ref = 1000000
+regenerated pilot_gate decision = "GO"
+regenerated pilot_gate rho1_20000 = 0.9994994527
+regenerated pilot_gate tau_s_per_iter = 0.00031985
+regenerated pilot_gate u_20000 = 9.997003e-12
+committed   pilot_gate decision = "GO"
+committed   pilot_gate rho1_20000 = 0.9994994527
+committed   pilot_gate u_20000 = 9.997003e-12

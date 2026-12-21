@@ -1,0 +1,18 @@
+family,item,binding,verdict,detail
+stage1,S1-reguard,1,REPRODUCED-BYTE-IDENTICAL,all 165 cells identical after normalisation
+stage1,S1-ladder,1,REPRODUCED-BYTE-IDENTICAL,all 1974 cells identical after normalisation
+stage1,S1-verdict,1,REPRODUCED-BYTE-IDENTICAL,all 160 cells identical after normalisation
+stage2a,S2-gate,1,REPRODUCED-BYTE-IDENTICAL,all 90 cells identical after normalisation
+stage2a,S2-pilot,1,REPRODUCED-BYTE-IDENTICAL,pilot_final_converged: regenerated 1 committed 1
+stage2a,S2-ladder,1,REPRODUCED-BYTE-IDENTICAL,all 5640 cells identical after normalisation
+stage2a,S2-verdict,1,REPRODUCED-BYTE-IDENTICAL,all 2748 cells identical after normalisation
+stage2a,S2-horder,1,REPRODUCED-BYTE-IDENTICAL,all 204 cells identical after normalisation
+stage2a,S2-diagnostics,1,REPRODUCED-BYTE-IDENTICAL,all 156 cells identical after normalisation
+stage2a,S2-summary,1,REPRODUCED-BYTE-IDENTICAL,summary.txt byte-identical (14677 bytes)
+stage2a,S2-Xbounds,1,REPRODUCED-BYTE-IDENTICAL,margins bit-identical between regenerated and committed-ladder recomputations
+stage2a,S2-noflip,1,REPRODUCED-BYTE-IDENTICAL,93 lines identical (line content; line terminators not compared)
+stage2a,S2-secondary,1,REPRODUCED-BYTE-IDENTICAL,all 1880 cells identical after normalisation
+stage1,S1-timing,0,DESCRIPTIVE,committed   pilot_gate u_20000 = 9.997003e-12
+stage2a,S2-timing,0,DESCRIPTIVE,pilot decision: regenerated GO committed GO
+stage1,GOVERNING,1,REPRODUCED-BYTE-IDENTICAL,ordered rule PREREG sec. 6 over binding items
+stage2a,GOVERNING,1,REPRODUCED-BYTE-IDENTICAL,ordered rule PREREG sec. 6 over binding items

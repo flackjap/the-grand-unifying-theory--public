@@ -1,0 +1,30 @@
+checker.py section Y run against comparator r2 (superseded/compare_r2.py, sha256 7749b2a0492f0a1a606d71ed9a4997871ac7f572669f182916def431309cb85e)
+expected: FAIL ['Y1', 'Y12', 'Y2', 'Y3', 'Y4', 'Y5', 'Y6', 'Y8']; PASS ['Y10', 'Y11', 'Y7', 'Y9']
+
+== Y: review-finding controls (t1221-2888a9 r1 review R1-R3); expect the stated verdict + diagnostic
+FAIL  Y1 R1 S1 verdict.csv first data row + ',EXTRA' (header unchanged) -> S1-verdict NOT-REPRODUCED
+      items {'S1-verdict': 'REPRODUCED-BYTE-IDENTICAL'}; governing {'stage1': 'REPRODUCED-BYTE-IDENTICAL'}; diagnostics named {'S1-verdict': False}; stage1/verdict.csv data row 1: 5 -> 6 cells | S1-verdict: []
+FAIL  Y2 R1 S2 ladder.csv first data row loses its last cell -> S2-ladder and S2-Xbounds NOT-REPRODUCED
+      items {'S2-ladder': 'NOT-EXECUTED', 'S2-Xbounds': 'NOT-EXECUTED'}; governing {'stage2a': 'NOT-EXECUTED'}; diagnostics named {'S2-ladder': False, 'S2-Xbounds': False}; stage2/ladder.csv data row 1: 48 -> 47 cells | S2-ladder: [] | S2-Xbounds: []
+FAIL  Y3 R1 S2 gate.csv first data row + one empty trailing cell -> S2-gate NOT-REPRODUCED
+      items {'S2-gate': 'REPRODUCED-BYTE-IDENTICAL'}; governing {'stage2a': 'REPRODUCED-BYTE-IDENTICAL'}; diagnostics named {'S2-gate': False}; stage2/gate.csv data row 1: 10 -> 11 cells | S2-gate: []
+FAIL  Y4 R2 first 'thr 0.02000' -> 'thr #' (reviewer's case) -> S2-summary and S2-noflip NOT-REPRODUCED
+      items {'S2-summary': 'REPRODUCED-WITHIN-TOLERANCE', 'S2-noflip': 'REPRODUCED-WITHIN-TOLERANCE'}; governing {'stage2a': 'REPRODUCED-WITHIN-TOLERANCE'}; diagnostics named {'S2-summary': False, 'S2-noflip': False}; summary.txt line 39: 'thr 0.02000' -> 'thr #' | S2-summary: [] | S2-noflip: []
+FAIL  Y5 R2 last threshold token of section (ii) deleted -> S2-summary and S2-noflip NOT-REPRODUCED
+      items {'S2-summary': 'NOT-REPRODUCED', 'S2-noflip': 'NOT-REPRODUCED'}; governing {'stage2a': 'NOT-REPRODUCED'}; diagnostics named {'S2-summary': False, 'S2-noflip': False}; summary.txt line 120: last threshold token '0.0200' -> '' | S2-summary: [] | S2-noflip: []
+FAIL  Y6 R2 last threshold token of section (ii) replaced by '#' -> S2-summary and S2-noflip NOT-REPRODUCED
+      items {'S2-summary': 'REPRODUCED-WITHIN-TOLERANCE', 'S2-noflip': 'REPRODUCED-WITHIN-TOLERANCE'}; governing {'stage2a': 'REPRODUCED-WITHIN-TOLERANCE'}; diagnostics named {'S2-summary': False, 'S2-noflip': False}; summary.txt line 120: last threshold token '0.0200' -> '#' | S2-summary: [] | S2-noflip: []
+PASS  Y7 R2 segment check: first 'thr 0.02000' -> 'thr=0.02000' (same token count) -> S2-summary and S2-noflip NOT-REPRODUCED
+      items {'S2-summary': 'NOT-REPRODUCED', 'S2-noflip': 'NOT-REPRODUCED'}; governing {'stage2a': 'NOT-REPRODUCED'}; diagnostics named {'S2-summary': True, 'S2-noflip': True}; summary.txt line 39: 'thr 0.02000' -> 'thr=0.02000' | S2-summary: ["line 39 skeleton differs: '  a3   G_ref            R0=24 no-flip | capped=P converged=P | value capped +0.00702 converged +0.00702 thr=0.02000' vs '  a3   G_ref            R0=24 no-flip | capped=P converged=P | value capped +0.00702 converged +0.00702 thr 0.02000'"] | S2-noflip: ["line 13 skeleton differs: '  a3   G_ref            R0=24 no-flip | capped=P converged=P | value capped +0.00702 converged +0.00702 thr=0.02000' vs '  a3   G_ref            R0=24 no-flip | capped=P converged=P | value capped +0.00702 converged +0.00702 thr 0.02000'"]
+FAIL  Y8 R3 '0.0082 pp' -> '0.0083000000005 pp' (reviewer's case, beyond one unit) -> S2-summary NOT-REPRODUCED
+      items {'S2-summary': 'REPRODUCED-WITHIN-TOLERANCE'}; governing {'stage2a': 'REPRODUCED-WITHIN-TOLERANCE'}; diagnostics named {'S2-summary': False}; summary.txt line 24: '0.0082 pp' -> '0.0083000000005 pp' | S2-summary: []
+PASS  Y9 R3 boundary: '0.0082 pp' -> '0.0083 pp' (exactly one unit) -> S2-summary WITHIN-TOLERANCE
+      items {'S2-summary': 'REPRODUCED-WITHIN-TOLERANCE'}; governing {'stage2a': 'REPRODUCED-WITHIN-TOLERANCE'}; diagnostics named {'S2-summary': True}; summary.txt line 24: '0.0082 pp' -> '0.0083 pp' | S2-summary: ['lines differing: 1 of 144']
+PASS  Y10 R3 beyond boundary, same printed precision: '0.0082 pp' -> '0.0084 pp' -> S2-summary NOT-REPRODUCED
+      items {'S2-summary': 'NOT-REPRODUCED'}; governing {'stage2a': 'NOT-REPRODUCED'}; diagnostics named {'S2-summary': True}; summary.txt line 24: '0.0082 pp' -> '0.0084 pp' | S2-summary: ['line 24 token 0.0084 vs 0.0082 exceeds one unit of last decimal']
+PASS  Y11 R3 boundary on a no-flip line: 'converged -0.08947' -> '-0.08948' (one unit) -> S2-summary and S2-noflip WITHIN-TOLERANCE
+      items {'S2-summary': 'REPRODUCED-WITHIN-TOLERANCE', 'S2-noflip': 'REPRODUCED-WITHIN-TOLERANCE'}; governing {'stage2a': 'REPRODUCED-WITHIN-TOLERANCE'}; diagnostics named {'S2-noflip': True}; summary.txt line 27: 'converged -0.08947' -> 'converged -0.08948' | S2-noflip: ['lines differing: 1 of 93']
+FAIL  Y12 R3 beyond boundary by 5e-16 on a no-flip line: '-0.08947' -> '-0.0894800000000005' -> S2-summary and S2-noflip NOT-REPRODUCED
+      items {'S2-summary': 'REPRODUCED-WITHIN-TOLERANCE', 'S2-noflip': 'REPRODUCED-WITHIN-TOLERANCE'}; governing {'stage2a': 'REPRODUCED-WITHIN-TOLERANCE'}; diagnostics named {'S2-summary': False, 'S2-noflip': False}; summary.txt line 27: 'converged -0.08947' -> 'converged -0.0894800000000005' | S2-summary: [] | S2-noflip: []
+
+DISCRIMINATION AS EXPECTED: r2 exhibits the reviewer-reported defects R1-R3; r3 rejects them

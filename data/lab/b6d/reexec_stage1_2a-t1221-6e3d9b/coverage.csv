@@ -1,0 +1,46 @@
+entry,token,coverage,binding_item,locator,value,check
+B6D-01,30 verdict CAP-NEGLIGIBLE,FIELD,S1-verdict,verdict.csv R0=30 item=verdict,CAP-NEGLIGIBLE,OK
+B6D-01,36 verdict CAP-SMALL,FIELD,S1-verdict,verdict.csv R0=36 item=verdict,CAP-SMALL,OK
+B6D-01,overall verdict CAP-SMALL,FIELD,S1-verdict,verdict.csv R0=overall item=verdict,CAP-SMALL,OK
+B6D-01,no flips R0=30,FIELD,S1-verdict,verdict.csv R0=30 verdict note,max|d|@5000=0.0734pp flips=none,OK
+B6D-01,reference solves converged R0=30,FIELD,S1-verdict,ref_all_converged,1,OK
+B6D-01,no flips R0=36,FIELD,S1-verdict,verdict.csv R0=36 verdict note,max|d|@5000=0.1359pp flips=none,OK
+B6D-01,reference solves converged R0=36,FIELD,S1-verdict,ref_all_converged,1,OK
+B6D-02,dX1_pp R0=30 -0.0047 pp,FIELD,S1-verdict,verdict.csv cap=5000,-0.00467903,OK
+B6D-02,dX1_pp R0=36 -0.0107 pp,FIELD,S1-verdict,verdict.csv cap=5000,-0.0106998,OK
+B6D-02,dX2_pp R0=30 -0.0043 pp,FIELD,S1-verdict,verdict.csv cap=5000,-0.00427929,OK
+B6D-02,dX2_pp R0=36 -0.0115 pp,FIELD,S1-verdict,verdict.csv cap=5000,-0.0114922,OK
+B6D-02,dX3_pp R0=30 0.0734 pp,FIELD,S1-verdict,verdict.csv cap=5000,0.0734328,OK
+B6D-02,dX3_pp R0=36 0.1359 pp,FIELD,S1-verdict,verdict.csv cap=5000,0.135854,OK
+B6D-03,test (c) moves away from agreement R0=30 (|X3-1| converged > capped),DERIVED,S2-verdict (cell rows from S1-ladder rows),stage2 verdict.csv cell G_ref X3-1_pct,-0.71528921 -> -0.78872204,OK
+B6D-03,G_ref R0=30 within B6C-12 bounds (1/1.1/1.9 %),DERIVED,S2-verdict,cell G_ref,,OK
+B6D-03,test (c) moves away from agreement R0=36 (|X3-1| converged > capped),DERIVED,S2-verdict (cell rows from S1-ladder rows),stage2 verdict.csv cell G_ref X3-1_pct,-1.7006841 -> -1.8365386,OK
+B6D-03,G_ref R0=36 within B6C-12 bounds (1/1.1/1.9 %),DERIVED,S2-verdict,cell G_ref,,OK
+B6D-03,stage-1 analyze stdout table (REPORT.md:25 source),NONE,-,"stdout, not a committed file",,NOT-COVERED
+B6D-04,X1 max 0.9346% margin 0.065 pp at R0=36,FIELD,S2-Xbounds + S2-summary,summary.txt bound line; recomputed,0.9346296747/0.0653703253 R0=36,OK
+B6D-04,X2 max 1.0892% margin 0.011 pp at R0=36,FIELD,S2-Xbounds + S2-summary,summary.txt bound line; recomputed,1.0891861432/0.0108138568 R0=36,OK
+B6D-04,X3 max 1.8918% margin 0.008 pp at R0=36,FIELD,S2-Xbounds + S2-summary,summary.txt bound line; recomputed,1.8918306681/0.0081693319 R0=36,OK
+B6D-04,12 binding cells converged,FIELD,S2-Xbounds,ladder.csv converged,12,OK
+B6D-04,'the bounds are not conservative' (interpretive),NONE,-,prose,,NOT-COVERED
+B6D-05,G_r52 R0=36 |F_corr/F_N-1| 1.9932 capped / 2.0065 converged,FIELD,S2-verdict,verdict.csv cell G_r52 36 X1-1_pct,1.9932041/2.00649,OK
+B6D-05,(a3) FLIP at G_r52 R0=36,FIELD,S2-verdict + S2-noflip,verdict.csv secondary a3,FLIP,OK
+B6D-05,F1 CONFIRMED,FIELD,S2-verdict,verdict.csv section F1,CONFIRMED,OK
+B6D-05,test (a) FAILS on six-grid set,FIELD,S2-summary,summary.txt,,OK
+B6D-05,test (a) passes on four binding grids capped and converged,FIELD,S2-verdict,verdict.csv test a*,35 rows,OK
+B6D-05,B6c (a1) cells outside the retest set not recomputed (omission statement),NONE,-,prose,,NOT-COVERED
+B6D-06,(b) G_r52 R0=36 +2.520%,FIELD,S2-verdict,secondary b converged,0.025198335,OK
+B6D-06,(c) G_r52 R0=36 -3.8895%,FIELD,S2-verdict,cell X3-1_pct converged,-3.8894815,OK
+B6D-06,(c) G_z60 R0=36 -2.390%,FIELD,S2-verdict,cell X3-1_pct converged,-2.3902985,OK
+B6D-06,no flip on binding grids,FIELD,S2-verdict + S2-noflip,verdict.csv section test,0 flips,OK
+B6D-06,'same points as in B6c' (comparison with B6c records),NONE,-,B6c files not an item,,NOT-COVERED
+B6D-07,"B6C-07 NOT-SUPPORTED, 9 of 12 converged, 0/12 capped",FIELD,S2-summary,summary.txt B6C-07,B6C-07: NOT-SUPPORTED (defined converged p: 9 of 12 converge,OK
+B6D-07,F_corr order inadmissible at all three R0,FIELD,S2-horder,horder.csv F_corr converged_p,"NA,NA,NA",OK
+B6D-07,"E_int and D1 alone: 0/6 capped, 6/6 converged",DERIVED,S2-horder,"horder.csv E_int_Q, D1_Q","0/6 capped, 6/6 converged",OK
+B6D-07,'does not test dominated by' (interpretive),NONE,-,prose,,NOT-COVERED
+B6D-08,60 reference solves met the stopping rule,DERIVED,S2-diagnostics,diagnostics.csv cap=1000000 n_converged summed,60,OK
+B6D-08,2.2-8.2 times the iteration cap (cap 5000),DERIVED,S2-diagnostics,iters_min/max / 5000,2.1784-8.2160,OK
+B6D-08,"cap changes X1,X2 by <= 0.044 pp and X3 by <= 0.55 pp",DERIVED,S2-verdict,max |delta_pp| over all cell rows (binding+secondary),0.043590 / 0.548545,OK
+B6D-09,MODEL_ASSUMPTION (meaning of 'converged'; configuration),NONE,-,no regenerable field,,NOT-COVERED
+B6D-10,OPEN_QUESTION (historical; answered r4 by stage-2b entries B6D-15...B6D-17),NONE,-,stage 2b is not in this record,,NOT-COVERED
+B6D-11,OPEN_QUESTION (algebraic-error bound),NONE,-,no regenerable field,,NOT-COVERED
+B6D-12,OPEN_QUESTION (F_corr h-order),NONE,-,no regenerable field,,NOT-COVERED
