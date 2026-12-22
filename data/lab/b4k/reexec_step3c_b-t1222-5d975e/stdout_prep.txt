@@ -1,0 +1,10 @@
+PREREG_STEP3C SHA256 99ec68601cd9595eb039d336dc2fd8084ad3a02f9c02eb331897a6ad24c028d1 = recorded value: UNCHANGED
+xcrun: error: couldn't create cache file '/var/folders/5m/_50245r93m9g0ws02tslzxdr0000gn/T/xcrun_db-UAof1Nd4' (errno=Operation not permitted)
+xcrun: error: couldn't create cache file '/var/folders/5m/_50245r93m9g0ws02tslzxdr0000gn/T/xcrun_db-IeLd4JhQ' (errno=Operation not permitted)
+ENDPOINTS #A w900_r60_h01: bracket_jobs reproduces PREREG P2 hex end points: OK
+ENDPOINTS #B w300_r60_h01: bracket_jobs reproduces PREREG P2 hex end points: OK
+PENCIL SELF-TEST (tooling control, review r1 F1): premise violations rejected 4/4
+PENCIL SELF-TEST random valid pencils (seed 20261208): real sign det Q agree 30/30 (signs seen [-1, 1]); imaginary n(Q(i mu)) agree 30/30 (n values seen [1, 2, 3, 4, 5, 6, 7]) -> PASS
+MATRIX GATE #A w900_r60_h01: re-export SHA256 1b14b1d4744066720fa432cc64bc16abbf48eefd446dcb6e6ebdb7213c71181c vs step-3b 1b14b1d4744066720fa432cc64bc16abbf48eefd446dcb6e6ebdb7213c71181c -> MATCH (export rc 0, 1.5 s)
+MATRIX GATE #B w300_r60_h01: re-export SHA256 cf2ca27fe3f14e3a9916aab3bd66d2f42e3b4df5946081b136b98e5de27cdb01 vs step-3b cf2ca27fe3f14e3a9916aab3bd66d2f42e3b4df5946081b136b98e5de27cdb01 -> MATCH (export rc 0, 1.0 s)
+RUNTIME step=prep 4s (exit 0)

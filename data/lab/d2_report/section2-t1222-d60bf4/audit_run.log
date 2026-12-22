@@ -1,0 +1,8 @@
+CONFLICT P064 omega_range: O2 (publication/2026-12/TECHNICAL_REPORT.md:65) vs O5 (docs/standards/MODEL_ASSUMPTIONS_AND_NEUTRALITY.md:100) [R2; secondary=yes] exclusive tokens x1:established-interval / x1:sampled-points-only
+CONFLICT P103 boundary_exterior: B5 (publication/2026-12/TECHNICAL_REPORT.md:376) vs B8 (publication/2026-12/CLAIMS_REGISTER.md:678) [R3; secondary=no] B5 enumerates bc exhaustively over a scope containing B8's; B5 lacks bc:origin@B6d-2d,bc:twocentre@B6d-2d
+CONFLICT P153 discretisation_box: D1 (publication/2026-12/TECHNICAL_REPORT.md:374) vs D3 (publication/2026-12/CLAIMS_REGISTER.md:677) [R3; secondary=no] D1 enumerates h exhaustively over a scope containing D3's; D1 lacks h:0.20
+CONFLICT P161 discretisation_box: D2 (publication/2026-12/TECHNICAL_REPORT.md:375) vs D3 (publication/2026-12/CLAIMS_REGISTER.md:677) [R3; secondary=no] D2 enumerates Lrho exhaustively over a scope containing D3's; D2 lacks Lrho:96
+CONFLICT P195 discretisation_box: D8 (publication/2026-12/TECHNICAL_REPORT.md:600) vs D10 (docs/standards/MODEL_ASSUMPTIONS_AND_NEUTRALITY.md:132) [R2; secondary=yes] exclusive tokens count:fixed / count:poisson
+CONFLICT P196 discretisation_box: D9 (publication/2026-12/CLAIMS_REGISTER.md:702) vs D10 (docs/standards/MODEL_ASSUMPTIONS_AND_NEUTRALITY.md:132) [R2; secondary=yes] exclusive tokens count:fixed / count:poisson
+pairs=224 attribution_rows=13 tally=[(('AGREE', 'no'), 47), (('AGREE', 'yes'), 5), (('CONFLICT', 'no'), 3), (('CONFLICT', 'yes'), 3), (('NOT-COMPARABLE', 'no'), 154), (('NOT-COMPARABLE', 'yes'), 12)]
+RESULT: PASS (audit complete)

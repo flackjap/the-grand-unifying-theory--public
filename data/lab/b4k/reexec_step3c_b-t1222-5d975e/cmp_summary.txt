@@ -1,0 +1,11 @@
+C3 line 6: IDENTICAL
+  ref: BRACKET #B (0.30,0.1,60): lo 0x1.c940000000000p-25 hi 0x1.d2a0000000000p-25 ; n_neg 600/599 ; sign detQ -1/1 ; seconds <T> -> CERTIFIED ; dgeev REAL |lambda|=1.320616e-07: OUTSIDE ; unique positive real eigenvalue in [5.323091e-08, 5.432230e-08]; dgeev(A) |lambda| = 1.320616e-07 is OUTSIDE (dgeev magnitude off by factor 2.456)
+  new: BRACKET #B (0.30,0.1,60): lo 0x1.c940000000000p-25 hi 0x1.d2a0000000000p-25 ; n_neg 600/599 ; sign detQ -1/1 ; seconds <T> -> CERTIFIED ; dgeev REAL |lambda|=1.320616e-07: OUTSIDE ; unique positive real eigenvalue in [5.323091e-08, 5.432230e-08]; dgeev(A) |lambda| = 1.320616e-07 is OUTSIDE (dgeev magnitude off by factor 2.456)
+T2 tokens (excluded): ref ['seconds 390.4/395.3'] new ['seconds 714.7/721.9']
+line 6 raw byte-identical: False
+line count ref 6 new 6
+line 1 (not binding, Q4): equal after T2 mask
+line 2 (not binding, Q4): equal after T2 mask
+line 3 (not binding, Q4): equal after T2 mask
+line 4 (not binding, Q4): differs: new = BRACKET #A (0.90,0.1,60): lo 0x1.2fc0000000000p-25 hi 0x1.3600000000000p-25 ; n_neg None/None ; sign detQ None/None ; seconds -1.0/-1.0 -> NOT RUN (operational)
+line 5 (not binding, Q4): equal after T2 mask

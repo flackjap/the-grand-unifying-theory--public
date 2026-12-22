@@ -1,0 +1,9 @@
+entry,verdict,evidence,command,classification,scope
+E2S-01,CONFIRMED,cmp_files.txt,README replay via runs.json,NUMERICAL_OBSERVATION,Only historical fixed-count finite E2 on the tested toolchain.
+E2S-02,CONFIRMED,REPORT.md V5,sed -n '43-111p' sim/e2_poisson_causal_network.cpp,DERIVATION,Only historical fixed-count finite E2 on the tested toolchain.
+E2S-03,CONFIRMED,verdicts.csv,README replay via runs.json,NUMERICAL_OBSERVATION,Only historical fixed-count finite E2 on the tested toolchain.
+E2S-04,CONFIRMED-WITH-CORRECTION,verdicts.csv and cmp_bias.txt,README replay via runs.json,NUMERICAL_OBSERVATION,Only historical fixed-count finite E2 on the tested toolchain.
+E2S-05,CONFIRMED,verdicts.csv,README replay via runs.json,NUMERICAL_OBSERVATION,Only historical fixed-count finite E2 on the tested toolchain.
+E2S-06,CONFIRMED-WITH-CORRECTION,mc_summary.csv and verdicts.csv,README replay via runs.json,NUMERICAL_OBSERVATION,Only historical fixed-count finite E2 on the tested toolchain.
+E2S-07,CONFIRMED,DERIVATION_E2-3.md and quadrature.csv,README replay via runs.json,DERIVATION,Only historical fixed-count finite E2 on the tested toolchain.
+E2S-08,CONFIRMED,REPORT.md V6 and verdicts.csv,README replay via runs.json,DERIVATION,Only historical fixed-count finite E2 on the tested toolchain.

@@ -1,0 +1,7 @@
+a63324039b581d88ac11db9d09a8361f7a6b7572b819d6054c787ed7f9fb9bf4  /Users/flackjap/gut-lab/ws/t1222-755f26/author-r0-ffa817/sim/lab/e2_xverify_t1222-755f26/independent.cpp
+29a263936fbe399545e00b8a8cb5de0f6abb2d0cbd6e96cf2b9d3683f8de8f69  /Users/flackjap/gut-lab/ws/t1222-755f26/author-r0-ffa817/sim/lab/e2_xverify_t1222-755f26/summary.py
+fa4b2c5a5e4d2b8146014c7f4e1b80c38cbe8406a0549632ff9983b132570a9b  research/track-c/E2-section6-xverify-t1222-755f26/DERIVATION_E2-3.md
+26284043f7fe11c3bf3c5265b3d15d6eabc379230adad718bf9e526f0081aa04  data/lab/e2_xverify_t1222-755f26/mc.sha256
+4535a00a2b6107fc7e6f1da5b27df7a678ca35aeb2823544e4ed83a4b0c7ac1c  data/lab/e2_xverify_t1222-755f26/quadrature.csv
+b99e93ac4aea4d57769c87872e46bd497c583af044d1b3a305dd1083c5aa89e3  data/lab/e2_xverify_t1222-755f26/mc_summary.csv
+5897a794df22c64dbeedd342d86c4dc4d0e3eaacfbaa34d5a1b3152a18cd4d86  data/lab/e2_xverify_t1222-755f26/negctl_layer.log

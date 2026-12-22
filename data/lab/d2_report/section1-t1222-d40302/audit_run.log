@@ -1,0 +1,6 @@
+command: python3 -I sim/lab/d2_report/section1-t1222-d40302/audit_overreach.py
+hits: 9 (written to data/lab/d2_report/section1-t1222-d40302)
+determinism run 1 overreach_hits.csv: IDENTICAL
+determinism run 1 overreach_totals.csv: IDENTICAL
+determinism run 2 overreach_hits.csv: IDENTICAL
+determinism run 2 overreach_totals.csv: IDENTICAL

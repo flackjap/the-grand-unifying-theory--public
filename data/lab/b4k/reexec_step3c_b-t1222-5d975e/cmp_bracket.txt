@@ -1,0 +1,4 @@
+C2 row B: IDENTICAL; header equal True; non-timing cells differing: none
+T1 (excluded, information only): seconds_lo 390.4->714.7, seconds_hi 395.3->721.9
+row B raw line byte-identical incl. timing: False
+row A (not binding; phase A not run by design, PREREG Q1/Q4): outcome NOT RUN (operational)

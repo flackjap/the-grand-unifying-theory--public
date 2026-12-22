@@ -1,0 +1,18 @@
+control | corruption | rule | location | outcome
+C01 | stale Status in a TR report tag | T3-STATUS | publication/2026-12/TECHNICAL_REPORT.md:65 | DETECTED
+C02 | stale Kind in a TR report tag | T2-KIND | publication/2026-12/TECHNICAL_REPORT.md:63 | DETECTED
+C03 | nonexistent ID B6D-999 in a TR report tag | T1-NONEXISTENT | publication/2026-12/TECHNICAL_REPORT.md:45 | DETECTED
+C03b | B6D-999 partition | NOT-IN-REGISTER | cited_ids.csv | DETECTED
+C04 | ART reg-unrev on a REVIEWED entry | A2-STATUS | publication/2026-12/POPULAR_SCIENCE_ARTICLE.md:6 | DETECTED
+C05 | ART reg on UNREVIEWED B1-01 in a headline zone | A1-HEADLINE | publication/2026-12/POPULAR_SCIENCE_ARTICLE.md:2 | DETECTED
+C06 | ART reg on REVIEWED-SAME-PROVIDER B4K-22 in a headline zone | A1-HEADLINE | publication/2026-12/POPULAR_SCIENCE_ARTICLE.md:2 | DETECTED
+C07 | exclusive upper bound in range expansion | O-RANGE | inventory.py copy | DETECTED
+C08 | duplicated register row | R-DUP | publication/2026-12/CLAIMS_REGISTER.md:414 | DETECTED
+C09 | one byte appended to the article copy | H-CHANGED | publication/2026-12/POPULAR_SCIENCE_ARTICLE.md | DETECTED
+C10 | S1 [unreg:] naming registered B6D-05 | T5-UNREG-REGISTERED | research/track-d/D2-section1-t1222-d40302/SECTION1_DRAFT.md:5 | DETECTED
+C11 | ART withdrawn on a non-RETRACTED entry | A3-STATUS | publication/2026-12/POPULAR_SCIENCE_ARTICLE.md:6 | DETECTED
+C12 | ART reg-unrev with marker removed | A2-MARKER | publication/2026-12/POPULAR_SCIENCE_ARTICLE.md:33 | DETECTED
+C13 | S9 fam all-status set wrong | S-FAM-ALL | research/track-d/D2-section9-t1218-fb2b1d/SECTION9_DRAFT.md:58 | DETECTED
+C14 | stale Status in an S2 report tag | T3-STATUS | research/track-d/D2-section2-t1222-d60bf4/SECTION2_DRAFT.md:17 | DETECTED
+baseline findings on uncorrupted copy: 0
+CONTROLS: 15/15 detected

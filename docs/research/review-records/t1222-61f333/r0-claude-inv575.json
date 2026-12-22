@@ -1,0 +1,198 @@
+{
+  "schema": "gutlab-review-record/1",
+  "task_id": "t1222-61f333",
+  "task_title": "Release-readiness inventory at this snapshot: partition every draft-cited claims-register entry by live review status and open owner-decision block, and audit every inline draft tag against the live r",
+  "track": "D",
+  "task_author_provider": "claude",
+  "reviewer_provider": "claude",
+  "reviewer_model": "claude-opus-5-5",
+  "reviewer_session": "263b876b-e141-49f0-9846-1e6daccb0811",
+  "invocation_id": 575,
+  "reviewed_at": "2026-12-22T14:17:50+01:00",
+  "independence": "same-provider",
+  "revision": 0,
+  "reviewed_patch_sha256": "172ccb24f9fd5f5e88aeda7a40935c5308df719e7e6e2d904659c7cafddd7a84",
+  "integrated_revision": true,
+  "commit_sha": "46829d91920d8fedfb2d650eb506d5a4247aca21",
+  "pr": "https://github.com/flackjap/the-grand-unifying-theory/pull/136",
+  "verdict": "accept",
+  "review": {
+    "verdict": "accept",
+    "summary": "The inventory and tag audit reproduce exactly. Two fresh runs of inventory.py give byte-identical copies of all four committed CSVs (cited_ids, tag_mismatches, partition_totals, od_blocks). The independent tally reproduces its committed log (\"TALLY CHECK: AGREE\"). run_controls.py reproduces 15/15 DETECTED with a byte-identical controls.log. The input-hash verification gives \"145 files, 0 changed\". PREREG.md matches its sealed SHA-256 (bb1414db…).\n\nI wrote a third audit with a different register parser (right-anchored columns). It also finds 868 report-form tags with 0 Kind/Status mismatches and 146 article tags with 0 eligibility mismatches. It reproduces the register totals (297 rows: 190 UNREVIEWED / 2 UNREVIEWED · CONTESTED / 37 SAME / 45 CROSS / 23 RETRACTED). The owner-decision mapping matches the verbatim blocks fields in owner-decisions.json and OWNER_DECISIONS.md.\n\nThe patch touches 16 text files (about 172 KB), all inside scope_paths. It has no binaries and edits no frozen, publication, register, review-record or owner-decision file. In a scratch copy of the patched tree, make verify (30 passed, 0 failed), make stage0-verify (VERIFIED OK at both optimization levels; negative control PASS) and make replay-check all pass. replay-check gave 82 passed, 0 failed; boundary self-test 11/11; self-test-fail PASS. The author did not run replay-check.\n\nThe remaining issues are minor:\n- (a) Prose ranges written as \"X to Y\" are not expanded. This causes a small undisclosed per-ID undercount but does not change any partition.\n- (b) OD-010 blocks[2] also refers to \"the stage-2d entries\", an unclear non-ID reference that is not labelled AMBIGUOUS.\n- (c) The REPORT's list of IDs named outside blocks omits B4K-22…26 for OD-008.\n- (d) The run-to-run comparison was a shell loop that is not committed, and README and REPORT disagree about where its command is recorded.\n- (e) The seal-before-first-run ordering cannot be verified without Git history.\n\nNone of these undermines the partition totals, the zero-mismatch result or the governance constraints.",
+    "findings": [
+      {
+        "id": "F1",
+        "severity": "minor",
+        "target": "sim/lab/release_inventory-t1222-61f333/inventory.py RANGE_RE; PREREG.md §4; REPORT.md §4 item 4; cited_ids.csv counts",
+        "finding": "The range grammar accepts only '…', '...' and '–'. Prose ranges written with 'to' are not expanded: only their endpoints are counted, and the interior members get no count from that line. The tally_check.py scanner shares this convention, so the second tally cannot catch it. Deviation 4 discloses only ranges split across lines, not this case.",
+        "evidence": "My probe (data/lab/scratch/rev/audit2.py) finds TECHNICAL_REPORT.md:1009 'B1-02 to B1-10' and TECHNICAL_REPORT.md:1030 'no full-entry reproduction of B4K-06 to B4K-11'. B1-03…B1-09 and B4K-07…B4K-10 are still in cited_ids.csv through other citations, so no partition total changes. Their per-ID TR mention counts are each low by 1 relative to the text.",
+        "confidence": "high",
+        "requested_action": "In a follow-up or in the REPORT limitations, disclose that 'X to Y' ranges are outside the PREREG grammar, and list the two affected lines and the per-ID undercount. Do not change the sealed grammar after the fact without recording a deviation."
+      },
+      {
+        "id": "F2",
+        "severity": "minor",
+        "target": "PREREG.md §7 classification rule; od_blocks.csv row OD-010,2",
+        "finding": "An item that names any ID is classified ID-NAMED as a whole. OD-010 blocks[2] reads 'Draft wording of the review status of B4K-25 and the stage-2d entries'. Its non-ID part, 'the stage-2d entries', is an unclear reference to a set of register entries. It is neither mapped nor labelled AMBIGUOUS, although the task requires 'Any unclear mapping is labelled AMBIGUOUS'. The practical impact is probably small, because the stage-2d B6D entries seem to be already ID-named under OD-010[0], but that has not been shown.",
+        "evidence": "od_blocks.csv: 'OD-010,2,ID-NAMED,B4K-25,Draft wording of the review status of B4K-25 and the stage-2d entries,...'. REPORT §2.2 says only 'B4K-25 by name'.",
+        "confidence": "high",
+        "requested_action": "Record the 'stage-2d entries' part of OD-010[2] as AMBIGUOUS, or as a section/wording-level residue, in the REPORT, disclosed as a reading of the sealed rule rather than a change to it."
+      },
+      {
+        "id": "F3",
+        "severity": "minor",
+        "target": "research/track-d/release-inventory-t1222-61f333/REPORT.md §2.2, named_outside_blocks bullet",
+        "finding": "The REPORT says the IDs named outside an open decision's blocks are B4K-27 (OD-008), B6C-12 (OD-006, OD-007, OD-008) and B6D-25 (OD-013). The data also show B4K-22…B4K-26 named in OD-008's question/significance/options, and OD-008's blocks contain no IDs. As phrased ('not in its blocks'), the list is incomplete. The author may have meant 'not in any decision's blocks', but the text does not say so.",
+        "evidence": "cited_ids.csv od_named_outside_blocks: B4K-22…B4K-26 = 'OD-008 OD-010'.",
+        "confidence": "high",
+        "requested_action": "Either add B4K-22…B4K-26 (OD-008) to the list, or rephrase it as 'not named in any open decision's blocks field'."
+      },
+      {
+        "id": "F4",
+        "severity": "minor",
+        "target": "Task success criterion 'make verify, make replay-check and make stage0-verify all pass'",
+        "finding": "The author did not run make replay-check, so this criterion was not shown in the author session. The omission is disclosed, citing runtime and OD-001. I ran it in a scratch copy of the patched tree and it passes, so the criterion is satisfied on reviewer evidence. The PR description still needs the summary line.",
+        "evidence": "Reviewer run (data/lab/scratch/rev/replay.log): 'REPLAY REGRESSION CHECKS: 82 passed, 0 failed'; 'BOUNDARY SELF-TEST SUMMARY: 11/11 discriminating controls passed'; '[PASS] --self-test-fail exited with status 1 ... as required'; make exit 0.",
+        "confidence": "high",
+        "requested_action": "Include the replay-check summary lines (from the runner's integration run or this review) in the PR description."
+      },
+      {
+        "id": "F5",
+        "severity": "minor",
+        "target": "sim/lab/release_inventory-t1222-61f333/README.md; REPORT.md §4 item 3; data/lab/release_inventory-t1222-61f333/run_compare.log",
+        "finding": "run_compare.log comes from a shell loop that is not committed. The README says the command is in 'REPORT.md §2', but REPORT.md §4 item 3 says it is in the task's commands_run. commands_run gives only an abbreviated form ('(cmp + shasum -a 256 of $D/$f vs $R2/$f)'). The comparison is therefore not exactly reproducible from committed material. I re-did it independently and it matches.",
+        "evidence": "README line: '(command in `REPORT.md` §2)'. REPORT §2 contains no such command.",
+        "confidence": "high",
+        "requested_action": "Put the exact loop in the README, or add a small compare script, and fix the cross-reference."
+      },
+      {
+        "id": "F6",
+        "severity": "suggestion",
+        "target": "PREREG.sha256.txt / seal ordering",
+        "finding": "Without Git history or a timestamped artifact, the claim that PREREG.md was sealed before the first real run is self-attested. The hash matches the current file, which proves no change since sealing, but it cannot prove the ordering.",
+        "evidence": "shasum -a 256 PREREG.md = bb1414db…086, equal to PREREG.sha256.txt. The workspace has no Git history.",
+        "confidence": "medium",
+        "requested_action": "Note in the REPORT that the seal ordering is self-attested. In future, a seal commit could precede the run commit."
+      },
+      {
+        "id": "F7",
+        "severity": "suggestion",
+        "target": ".lab/AUTHOR_RESULT.json claim 7 (citation weights)",
+        "finding": "The structured claim is classified MODEL_ASSUMPTION but mainly states numerical counts. REPORT.md §2.4 correctly splits it into a NUMERICAL_OBSERVATION (the counts) and a procedural MODEL_ASSUMPTION (their use).",
+        "evidence": "AUTHOR_RESULT claims[6].kind = MODEL_ASSUMPTION; REPORT §2.4 uses both labels.",
+        "confidence": "high",
+        "requested_action": "In the PR summary, label the counts as NUMERICAL_OBSERVATION."
+      },
+      {
+        "id": "F8",
+        "severity": "suggestion",
+        "target": "inventory.py article rules",
+        "finding": "The d3 README also forbids register tags on '*Editorial:*' lines. This rule is not among the PREREG A-rules. The task asks only for the status-condition and headline-zone rules, so this is not a defect, but the audit is not a full re-implementation of the d3 checker.",
+        "evidence": "sim/lab/d3_article/README.md:36: 'editorial lines may not carry register tags at all'.",
+        "confidence": "medium",
+        "requested_action": "Mention in REPORT limitations that the article audit covers status, marker and headline rules only."
+      }
+    ],
+    "reproduced": [
+      {
+        "cmd": "python3 -I sim/lab/release_inventory-t1222-61f333/inventory.py --out data/lab/scratch/rev/r1 (and again to r2); cmp against the committed data/lab/release_inventory-t1222-61f333/*.csv",
+        "matched": true,
+        "notes": "Both runs printed 'inventory: done, 0 tag findings'. cited_ids.csv, tag_mismatches.csv, partition_totals.csv and od_blocks.csv are byte-identical between r1, r2 and the committed files."
+      },
+      {
+        "cmd": "python3 -I sim/lab/release_inventory-t1222-61f333/inventory.py --verify-hashes data/lab/release_inventory-t1222-61f333/inputs_sha256.txt",
+        "matched": true,
+        "notes": "'hash check: 145 files, 0 changed', exit 0. All publication, register, review-record and owner-decision files are byte-unchanged since the author's start block."
+      },
+      {
+        "cmd": "cd research/track-d/release-inventory-t1222-61f333 && shasum -a 256 PREREG.md",
+        "matched": true,
+        "notes": "bb1414db5adf53565b4ce4009b5fa7379edce0316c5205f10fae8a1b8ff42086, equal to PREREG.sha256.txt."
+      },
+      {
+        "cmd": "python3 -I sim/lab/release_inventory-t1222-61f333/tally_check.py --log data/lab/scratch/rev/tally.log",
+        "matched": true,
+        "notes": "'TALLY CHECK: AGREE'. The log is byte-identical to the committed tally_check.log."
+      },
+      {
+        "cmd": "python3 -I sim/lab/release_inventory-t1222-61f333/run_controls.py",
+        "matched": true,
+        "notes": "'CONTROLS: 15/15 detected'; baseline findings 0. controls.log is byte-identical to the committed copy (restored afterwards)."
+      },
+      {
+        "cmd": "python3 -I data/lab/scratch/rev/audit2.py (independent register parser with right-anchored columns, plus tag audit and range/ID probes)",
+        "matched": true,
+        "notes": "297 rows, 297 distinct, no IDs with a non-numeric suffix. Status counts 190/2/37/45/23. 868 report-form tags with 0 Kind/Status mismatches; 146 article tags with 0 eligibility mismatches; no [unreg:] tag names a registered ID. Discriminating probe: two 'X to Y' ranges at TR:1009 and TR:1030 are not expanded by the PREREG grammar (F1). No split-line ranges, lower-case IDs or suffixed IDs were found in the five documents."
+      },
+      {
+        "cmd": "python3 -I data/lab/scratch/rev/prose_status.py (probe for review-status words next to IDs outside tags)",
+        "matched": true,
+        "notes": "15 lines. All are draft-revision status notes, or prose consistent with live status (e.g. TR:331 'B4K-22, a same-provider-reviewed identification', where live is REVIEWED-SAME-PROVIDER). No hidden stale status found outside the tag grammar."
+      },
+      {
+        "cmd": "python3 -I -c (cross-check of REPORT numbers against cited_ids.csv / partition_totals.csv)",
+        "matched": true,
+        "notes": "278 IDs; occurrence total 1721; 34 blocked IDs (OD-006 8 UNREV, OD-007 9 UNREV, OD-010 10 UNREV + 7 SAME). Headline IDs B4K-01, B4K-03, B4K-17, B4S-01, B4S-13, C1A-02. Top-cited lists and AMBIGUOUS counts (OD-008 81, OD-005 44, OD-012 44) match the REPORT. One discrepancy: the named-outside-blocks list (F3)."
+      },
+      {
+        "cmd": "make verify (in the scratch copy data/lab/scratch/rev/repo of the patched tree)",
+        "matched": true,
+        "notes": "SUMMARY: 30 passed, 0 failed."
+      },
+      {
+        "cmd": "make stage0-verify (scratch copy)",
+        "matched": true,
+        "notes": "stage0-verify: VERIFIED OK at both optimization levels; negative control PASS at both."
+      },
+      {
+        "cmd": "make replay-check (scratch copy, background)",
+        "matched": true,
+        "notes": "The author did not run this. Reviewer run: REPLAY REGRESSION CHECKS 82 passed, 0 failed; BOUNDARY SELF-TEST 11/11; self-test-fail PASS; make exit 0."
+      }
+    ],
+    "claim_dispositions": [
+      {
+        "statement": "278 distinct cited register IDs split CROSS 44 / SAME 36 / UNREVIEWED 174 / CONTESTED-OR-RETRACTED 24 / NOT-IN-REGISTER 0, each in exactly one partition",
+        "disposition": "supported",
+        "notes": "Reproduced byte-exactly and confirmed by tally_check and my own parser. Holds under the PREREG grammar. 'X to Y' prose ranges are not expanded, but every affected member is cited elsewhere, so the totals do not change (F1)."
+      },
+      {
+        "statement": "Per-document and headline-zone distinct-ID partition counts (TR 274, ART 82, S1 17, S2 47, S9 17, headline 6 all CROSS)",
+        "disposition": "supported",
+        "notes": "partition_totals.csv reproduced. The headline-zone definition matches sim/lab/d3_article/README.md (structural zones plus marked zones). The six headline IDs are all REVIEWED-CROSS-PROVIDER in the live register."
+      },
+      {
+        "statement": "34 cited IDs named as blocked by OD-006/OD-007/OD-010; OD-005/008/012 family-level AMBIGUOUS; 8 section/wording items; JSON and Markdown consistent",
+        "disposition": "supported_with_caveats",
+        "notes": "The mapping matches the verbatim blocks fields of both files. Caveat: the 'stage-2d entries' part of OD-010[2] is unclear and not labelled AMBIGUOUS (F2). The REPORT's named-outside-blocks list omits B4K-22…26 for OD-008 (F3)."
+      },
+      {
+        "statement": "0 tag–register disagreements over 823/20/25 report tags, 19 S9 aggregate tags, 146 article tags and 241 unreg tags",
+        "disposition": "supported",
+        "notes": "Independently re-derived with a different register parser: 868 report tags and 146 article tags with 0 mismatches. Opener counts in the raw files match (TR 824 = 823 + 1 template). The S9 aggregates match the live status counts."
+      },
+      {
+        "statement": "The zero-finding result is not explained by inert rules for the exercised corruption classes (14 controls + C03b detected)",
+        "disposition": "supported",
+        "notes": "Controls re-run 15/15 DETECTED at the injected locations, with 0 baseline findings. The DERIVATION is correctly scoped to the exercised classes and the grammar-matched tags."
+      },
+      {
+        "statement": "Two runs byte-identical; 145 hashed inputs unchanged start to end",
+        "disposition": "supported",
+        "notes": "Re-run twice; the outputs match each other and the committed files. --verify-hashes gives 0 changed. The comparison command is not committed (F5)."
+      },
+      {
+        "statement": "Per-ID citation counts inform, not decide, cross-provider review ordering; top non-cross IDs B6C-12 32, B4K-25 28, B6D-17 30, B6D-16 29, B6D-31 29",
+        "disposition": "supported_with_caveats",
+        "notes": "The counts match cited_ids.csv. They are slightly undercounted for IDs inside 'X to Y' ranges (F1; this does not affect the listed top IDs). The kind label in AUTHOR_RESULT should be NUMERICAL_OBSERVATION for the counts (F7). It is correctly scoped as not resolving OD-008."
+      },
+      {
+        "statement": "The 12-21 cutoff state cannot be reconstructed in this workspace (OPEN_QUESTION)",
+        "disposition": "supported",
+        "notes": "The workspace has no Git history. The question is correctly labelled OPEN_QUESTION and not attempted."
+      }
+    ],
+    "independence_note": "I re-ran inventory.py twice into scratch and compared the outputs byte-for-byte with each other and with the committed CSVs. I re-ran tally_check.py and run_controls.py; the committed controls.log was restored afterwards and the regenerated one was byte-identical. I verified the PREREG seal hash and the input-hash immutability.\n\nI wrote my own audit script (data/lab/scratch/rev/audit2.py) with a different register parser. It re-derives the register status counts and every report-form and article tag comparison, and it includes discriminating probes for alternative range separators, split-line ranges, lower-case and suffixed IDs, and descending or huge ranges. These probes found the 'X to Y' gap (F1). I also wrote a probe for review-status words in prose outside tags.\n\nI checked the owner-decision mapping by hand against owner-decisions.json and OWNER_DECISIONS.md, and the headline-zone and tag rules against sim/lab/d3_article/README.md. I ran make verify, make stage0-verify and make replay-check myself in a scratch copy of the patched tree; all three pass.\n\nI could not independently verify that PREREG.md was sealed before the first real run, because there is no Git history. The task involves no literature references, and none are cited. All my temporary files are under data/lab/scratch/rev/."
+  },
+  "note": "Recorded verbatim by the lab runner from its local invocation log, under owner decision OD-003 (option A). This record is provenance only. It does not change the status of any claim; claims-register updates require a reviewed lab PR."
+}

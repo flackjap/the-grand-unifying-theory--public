@@ -1,0 +1,3 @@
+command: python3 -I sim/lab/d2_report/section1-t1222-d40302/check_section1.py
+RESULT: PASS (46 units, 45 quotations, 20 register citations, 14 unreg rows)
+exit=0

@@ -2,7 +2,7 @@
 
 Maintained by the research lab. Decisions are resolved only by the owner through the lab's authorization mechanism (`labctl decide`, or a policy change approved with `labctl approve-policy`). A pending decision blocks only the work listed under it.
 
-## Open (9)
+## Open (10)
 
 ### OD-005: For publication wording, may the B4k INDEX-ZERO-PROVEN verdicts that depend on the prospectively fixed minK tolerance (half a printed unit plus 1e-8) be reported as proven, provided the step-1 rule (1e-8) result is shown beside them?
 
@@ -93,6 +93,26 @@ Maintained by the research lab. Decisions are resolved only by the owner through
 - **Can continue meanwhile:** G6 re-execution planned today; D2/D1 editorial mapping of the G1, G2, G5 and G7 stage-2d outcomes; All other finishing work
 - **Needs a policy change:** no
 - Opened 2026-12-20
+
+### OD-014: After the 12-21 evidence cutoff, may the parked research threads resume during 12-22 to 12-31, with their results explicitly excluded from the provisional release? The threads are:
+- B4k OQ5-1, a rigorous Robin-bracketing evaluation that could make the conditional continuum l=0 count unconditional;
+- B4k OQ5-2 to OQ5-4;
+- a new pre-registered B6d stage for the X3 joint (L,h) limit at R0=24;
+- the B6b redo.
+
+Or should all work until the 12-31 release be limited to resolving review findings and reproduction gaps in claims the drafts already make?
+
+- **Significance:** Two owner-approved documents conflict for the period 12-22 to 12-31:
+- The backlog timeline (owner-approved 12-06) allows new research after the cutoff only to resolve a review finding or a reproduction gap.
+- The finishing-focus document (owner decision 12-12) says exploration resumes on 12-22 and that new results cannot enter the provisional release.
+
+The coordinator follows the stricter rule until the owner decides. The parked B4k step is the one mathematical stability analysis that could turn the drafts' headline conditional count into an unconditional one for this background, or show that the condition fails.
+- **Options:** A: Resume the parked threads from 12-22, as the finishing-focus document says. Their results go only into post-release reports, and the drafts keep presenting them as open questions.; B: Keep the backlog's post-cutoff rule until the 12-31 release. Parked threads resume only after the release.; C: Resume only B4k OQ5-1, a mathematical derivation with a size-bounded stage-1 preregistration, from 12-22. Keep the B6d new stage and the B6b redo parked until after the release.
+- **Recommended:** C (OQ5-1 is mathematical stability analysis, which the backlog prefers to broad numerical sweeps. Its preregistration and derivation stage is small and does not compete with release work for cross-provider reviewers if it uses a same-provider review at stage 1. Its result cannot enter the release, so it cannot bias release wording. The B6d new stage is a numerical ladder with heavy runtime and review cost, and the B6b redo depends on it. Both would compete with the review-package work this week.)
+- **Blocks:** Planning of B4k OQ5-1 to OQ5-4 before 12-31; Planning of a new B6d X3 joint-limit stage and the B6b redo before 12-31
+- **Can continue meanwhile:** Technical report Sections 1, 2 and 5 and the Section 9 splice; §10.4 refresh for the step-3c, stage 1/2a and E2 re-execution records; Register mapping and article alignment; Review-finding and reproduction-gap work on draft-cited claims
+- **Needs a policy change:** no
+- Opened 2026-12-22
 
 ## Resolved (4)
 

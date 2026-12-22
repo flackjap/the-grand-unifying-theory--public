@@ -1,0 +1,107 @@
+FAIL C0 publication/2026-12/TECHNICAL_REPORT.md base hash 550660fe19c6 does not match PREREG a2fb8c294bfe
+ok   C0 publication/2026-12/CLAIMS_REGISTER.md base hash matches PREREG (c2b537924155...)
+ok   C1 305 entry IDs, none added or deleted
+ok   C1 no ID, Kind, Status or Reviews cell changed
+ok   C1 no other entry cell changed (Claim, Scope, Source identical)
+ok   C2 report replace base lines 19-19 -> new 19-19 in header log
+ok   C2 report replace base lines 619-619 -> new 619-619 in §§6.3-6.6
+ok   C2 report replace base lines 629-629 -> new 629-629 in §§6.3-6.6
+ok   C2 report replace base lines 631-631 -> new 631-631 in §§6.3-6.6
+ok   C2 report replace base lines 634-634 -> new 634-634 in §§6.3-6.6
+ok   C2 report replace base lines 652-652 -> new 652-652 in §§6.3-6.6
+ok   C2 report replace base lines 1002-1002 -> new 1002-1004 in §§10.4-10.5
+ok   C2 report replace base lines 1007-1007 -> new 1009-1009 in §§10.4-10.5
+ok   C2 report replace base lines 1009-1009 -> new 1011-1011 in §§10.4-10.5
+ok   C2 report insert base lines 1034-1033 -> new 1036-1038 in §§10.4-10.5
+ok   C2 10 changed blocks in the report
+ok   C2 register: D1 r17 revision note inserted before the r16 note (6 lines)
+ok   C2 register: r17 per-entry notes appended at end (9 lines)
+ok   C3 report '0.5725' = '0.5725'
+ok   C3 report '0.2350' = '0.2350'
+ok   C3 report '0.1325' = '0.1325'
+ok   C3 report '0.1300' = '0.1300'
+ok   C3 report ': 0.250574,' = ': 0.250574,'
+ok   C3 report ' 0.111828, 0.047889 (printed)' = ' 0.111828, 0.047889 (printed)'
+ok   C3 report '+0.31, −0.64, +0.03' = '+0.31, −0.64, +0.03'
+ok   C3 report '(+3.27)' = '(+3.27)'
+ok   C3 report '(+1.51)' = '(+1.51)'
+ok   C3 report '$z$ = +2.66' = '$z$ = +2.66'
+ok   C3 report '$z$ = +1.49' = '$z$ = +1.49'
+ok   C3 report '+6.72, +3.29, +6.56' = '+6.72, +3.29, +6.56'
+ok   C3 report '0.0008173' = '0.0008173'
+ok   C3 report '$z$ = +2.66' = '$z$ = +2.66'
+ok   C3 report '$z$ = +3.27' = '$z$ = +3.27'
+ok   C3 report 'eight committed section-6 data files' = 'eight committed section-6 data files'
+ok   C3 report 'with 12 items IDENTICAL, 0 DIFFERS and 6 NOT-DETERMINED' = 'with 12 items IDENTICAL, 0 DIFFERS and 6 NOT-DETERMINED'
+ok   C3 report '526.5 s phase A' = '526.5 s phase A'
+ok   C3 report 'killed at 540.1 s (cap 540 s)' = 'killed at 540.1 s (cap 540 s)'
+ok   C3 report '323.2/316.4 s (A) and 390.4/395.3 s (B)' = '323.2/316.4 s (A) and 390.4/395.3 s (B)'
+ok   C3 report '$[3.536115, 3.608875]\\times10^{-8}$' = '$[3.536115, 3.608875]\\times10^{-8}$'
+ok   C3 report '`n_neg` 600/599, `sign detQ` −1/+1' = '`n_neg` 600/599, `sign detQ` −1/+1'
+ok   C3 report 'over the 13 binding items' = 'over the 13 binding items'
+ok   C3 report '(21 receipts' = '(21 receipts'
+ok   C3 register '0.5725, 0.2350, 0.1325' = '0.5725, 0.2350, 0.1325'
+ok   C3 register '0.1300' = '0.1300'
+ok   C3 register '(−0.0002, +0.0015, +0.0008)' = '(−0.0002, +0.0015, +0.0008)'
+ok   C3 register '($z$ = +3.27)' = '($z$ = +3.27)'
+ok   C3 register '($z$ = +2.66)' = '($z$ = +2.66)'
+ok   C3 register '($z$ = +1.49)' = '($z$ = +1.49)'
+ok   C3 register '+6.72, +3.29, +6.56' = '+6.72, +3.29, +6.56'
+ok   C3 register '(0.01607427, 0.01689155)' = '(0.01607427, 0.01689155)'
+ok   C3 report 'CONSISTENT ($z$ = +2.66)' = 'CONSISTENT ($z$ = +2.66)'
+ok   C3 report 'INCONSISTENT ($z$ = +3.27)' = 'INCONSISTENT ($z$ = +3.27)'
+ok   C3 report 'eight section-6 files' = 'eight section-6 files'
+ok   C3 report '12 IDENTICAL, 0 DIFFERS, 6 NOT-DETERMINED' = '12 IDENTICAL, 0 DIFFERS, 6 NOT-DETERMINED'
+ok   C3 report 'sealed 540 s cap' = 'sealed 540 s cap'
+ok   C3 register 'fractions 0.250574, 0.111828 and 0.047889 (printed' = 'fractions 0.250574, 0.111828 and 0.047889 (printed'
+ok   C3 register '(+0.31, −0.64, +0.03)' = '(+0.31, −0.64, +0.03)'
+ok   C3 report '(3 stage-1, 10 stage-2a)' = '(3 stage-1, 10 stage-2a)'
+ok   C3 report 'over 13 binding items' = 'over 13 binding items'
+ok   C6 report line 'header': 16 numeric tokens outside the value map, all declared
+ok   C6 report line 'bullet E2S-01': 5 numeric tokens outside the value map, all declared
+ok   C6 report line 'E2-2a $d_{\\rm MM}$, $d=2,3,4$; and $f_{\\': 15 numeric tokens outside the value map, all declared
+ok   C6 report line 'E2-3 four test fields': 12 numeric tokens outside the value map, all declared
+ok   C6 report line 'bullet E2S-07': 19 numeric tokens outside the value map, all declared
+ok   C6 report line 'bullet E2S-08': 7 numeric tokens outside the value map, all declared
+ok   C6 report line 'G3': 14 numeric tokens outside the value map, all declared
+ok   C6 report line 'B6d-S1/2a': 7 numeric tokens outside the value map, all declared
+ok   C6 report line 'E2-R': 6 numeric tokens outside the value map, all declared
+ok   C6 report line 'G6': 23 numeric tokens outside the value map, all declared
+ok   C6 report line '- **[MODEL_ASSUMPTION]** Every re-execut': 0 numeric tokens outside the value map, all declared
+ok   C6 report line 'U10-20': 6 numeric tokens outside the value map, all declared
+ok   C6 report line 'U10-21': 3 numeric tokens outside the value map, all declared
+ok   C6 report line 'U10-22': 2 numeric tokens outside the value map, all declared
+ok   C6 register line '## D1 r17 revision note (task D1 r17 wit': 1 numeric tokens outside the value map, all declared
+ok   C6 register line '**What r17 records.** The merged cross-p': 1 numeric tokens outside the value map, all declared
+ok   C6 register line '**They change no claim cell and no statu': 1 numeric tokens outside the value map, all declared
+ok   C6 register line '### Per-entry notes, r17: E2 cross-provi': 1 numeric tokens outside the value map, all declared
+ok   C6 register line 'Item': 0 numeric tokens outside the value map, all declared
+ok   C6 register line '|---|---|---|---|': 0 numeric tokens outside the value map, all declared
+ok   C6 register line 'r17/E2S-04': 3 numeric tokens outside the value map, all declared
+ok   C6 register line 'r17/E2S-06': 3 numeric tokens outside the value map, all declared
+ok   C6 register line 'r17/E2S-07': 14 numeric tokens outside the value map, all declared
+ok   C6 register line 'r17/E2S-08': 1 numeric tokens outside the value map, all declared
+ok   C6 160 numeric tokens examined on 24 changed lines
+ok   C7a 21 ensemble-size tokens examined (frozen K=400, audit K=200)
+ok   C7b report E2S-07: beta=0.80, D=3, phase, map and rectangle [0,L/3]x[0,3L] agree with the executable
+ok   C7b register E2S-07: beta=0.80, D=3, phase, map and rectangle [0,L/3]x[0,3L] agree with the executable
+ok   C8 the |z| <= 3 label rule reproduces all 42 recorded consistency labels (frozen consistency.csv and audit verdicts.csv)
+ok   C8 label split (v5, review R3): 21 frozen labels in consistency.csv + 21 audit labels in verdicts.csv; ID sets identical (21 common IDs)
+ok   C8 report C8a E2-2a f quantiles (d=2,3,4) + full-precision d=4: TYPICAL, 0.5725, 0.2350, 0.1325, 0.1300, TYPICAL
+ok   C8 register C8a E2-2a f quantiles (d=2,3,4) + full-precision d=4: TYPICAL, 0.5725, 0.2350, 0.1325, 0.1300, TYPICAL
+ok   C8 report C8b frozen K=400 continuum (light, rest, boost): INCONSISTENT, +8.13, +3.76, +7.41
+ok   C8 report C8b frozen K=400 paired (zero, finite): INCONSISTENT, +3.27, CONSISTENT, +1.51, 400
+ok   C8 report C8b independent K=200 paired (zero, finite): 200, CONSISTENT, +2.66, CONSISTENT, +1.49
+ok   C8 register C8b frozen K=400 paired zero test: INCONSISTENT, +3.27, 400
+ok   C8 register C8b independent K=200 paired (zero, finite): 200, CONSISTENT, +2.66, CONSISTENT, +1.49
+ok   C8 register C8b independent K=200 continuum (light, rest, boost): INCONSISTENT, 200, +6.72, +3.29, +6.56
+ok   C8 report C8b independent zero test vs frozen (U10-22): 200, CONSISTENT, +2.66, 400, INCONSISTENT, +3.27
+ok   C8 report C8d exact means on the fixed square (rest, boosted, continuum): 0.0160743, 0.0168915, 0.0144
+ok   C8 register C8d audit Simpson values (rest, boost): 0.01607427, 0.01689155
+ok   C8 report C8c G3 completed setting (binding fields): (0.90, 0.1, 60)
+ok   C8 report C8c G3 timed-out setting and phase: (0.30, 0.1, 60), B, 540
+ok   C8 report C8c G3 open setting: (0.30, 0.1, 60)
+ok   C8 report C8c G3 completed and killed settings (U10-20): (0.90, 0.1, 60), (0.30, 0.1, 60)
+ok   C4 G7-2c row unchanged
+ok   C5 the §10.4 heading stays at line 996; no line number above it shifts
+check_r24 v5: FAIL (1 failures; rules C0)

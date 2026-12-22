@@ -1,0 +1,33 @@
+# Existing draft checkers, run unmodified with python3 -I from the repository root, before (pre) and after (post) the r24/r17 edits.
+# Lines: exit summary per checker, then FAIL lines present after but not before the edits (all others are pre-existing).
+== sim/lab/d1_register/check_register.py
+pre:  RESULT: FAIL (31 problems)
+post: RESULT: FAIL (31 problems)
+== sim/lab/d2_report/check_section10.py
+pre:  check_section10: 53 units, 3 failures -> FAIL
+post: check_section10: 58 units, 3 failures -> FAIL
+== sim/lab/d2_report/r22_s10/check_r22.py
+pre:  check_r22: 2 failures -> FAIL
+post: check_r22: 7 failures -> FAIL
+new:  FAIL A1 report line missing/altered: > **D2 r22 with D1 r16 corrections, revision 1 (lab task D2 r22 with D
+new:  FAIL A1 report line missing/altered: | G6 | **[NUMERICAL_OBSERVATION]** Re-executed by record t1220-930aba,
+new:  FAIL A1 report line missing/altered: - **[MODEL_ASSUMPTION]** Every re-execution statement in this table co
+new:  FAIL C2 G3 open-gap row changed or missing
+new:  FAIL F2 register changed outside the additive r16 note and table (Status/Kind/Reviews/label cells included)
+== sim/lab/d2_report/check_section11.py
+pre:  check_section11: 70 units, 61 in-scope open entries, 61 audit rows (CONSISTENT 52, NOT-CITED 6, STALE-OPEN 3), 4 failures -> FAIL
+post: check_section11: 70 units, 61 in-scope open entries, 61 audit rows (CONSISTENT 52, NOT-CITED 6, STALE-OPEN 3), 4 failures -> FAIL
+== sim/lab/d2_report/check_section7.py
+pre:  RESULT: FAIL (21 failures; rules A1,A2,N1,S0,U1)
+post: RESULT: FAIL (21 failures; rules A1,A2,N1,S0,U1)
+== sim/lab/d2_report/r23_s7/check_r23.py
+pre:  RESULT: PASS (rules C1-C9; §§7.9-7.12 of the technical report)
+post: RESULT: FAIL (3 failures; rules C1-REGISTER-HASH,C2-PREFIX,C2-SUFFIX)
+new:  FAIL C1-REGISTER-HASH: register differs from the pre-edit SHA-256
+new:  FAIL C2-PREFIX: report lines 1-749 differ from the pre-edit file
+new:  FAIL C2-SUFFIX: report text from the Section-7 end marker to EOF differs from the pre-edit file
+== repository checks (scratch copy of the edited tree)
+make verify: SUMMARY: 30 passed, 0 failed
+make replay-check: REPLAY REGRESSION CHECKS: 82 passed, 0 failed
+make replay-check: BOUNDARY SELF-TEST SUMMARY: 11/11 discriminating controls passed
+make replay-check: [PASS] --self-test-fail exited with status 1 on single-field boundary corruption (1/82 failed) as required.

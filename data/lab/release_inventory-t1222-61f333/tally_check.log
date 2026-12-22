@@ -1,0 +1,46 @@
+ALL           CONTESTED-OR-RETRACTED   tally=  24 inventory=  24 OK
+ALL           CROSS-PROVIDER           tally=  44 inventory=  44 OK
+ALL           NOT-IN-REGISTER          tally=   0 inventory=   0 OK
+ALL           SAME-PROVIDER-ONLY       tally=  36 inventory=  36 OK
+ALL           TOTAL                    tally= 278 inventory= 278 OK
+ALL           UNREVIEWED               tally= 174 inventory= 174 OK
+ART           CONTESTED-OR-RETRACTED   tally=   3 inventory=   3 OK
+ART           CROSS-PROVIDER           tally=  29 inventory=  29 OK
+ART           NOT-IN-REGISTER          tally=   0 inventory=   0 OK
+ART           SAME-PROVIDER-ONLY       tally=  22 inventory=  22 OK
+ART           TOTAL                    tally=  82 inventory=  82 OK
+ART           UNREVIEWED               tally=  28 inventory=  28 OK
+ART_HEADLINE  CONTESTED-OR-RETRACTED   tally=   0 inventory=   0 OK
+ART_HEADLINE  CROSS-PROVIDER           tally=   6 inventory=   6 OK
+ART_HEADLINE  NOT-IN-REGISTER          tally=   0 inventory=   0 OK
+ART_HEADLINE  SAME-PROVIDER-ONLY       tally=   0 inventory=   0 OK
+ART_HEADLINE  TOTAL                    tally=   6 inventory=   6 OK
+ART_HEADLINE  UNREVIEWED               tally=   0 inventory=   0 OK
+S1            CONTESTED-OR-RETRACTED   tally=   0 inventory=   0 OK
+S1            CROSS-PROVIDER           tally=   3 inventory=   3 OK
+S1            NOT-IN-REGISTER          tally=   0 inventory=   0 OK
+S1            SAME-PROVIDER-ONLY       tally=   2 inventory=   2 OK
+S1            TOTAL                    tally=  17 inventory=  17 OK
+S1            UNREVIEWED               tally=  12 inventory=  12 OK
+S2            CONTESTED-OR-RETRACTED   tally=   0 inventory=   0 OK
+S2            CROSS-PROVIDER           tally=   6 inventory=   6 OK
+S2            NOT-IN-REGISTER          tally=   0 inventory=   0 OK
+S2            SAME-PROVIDER-ONLY       tally=   3 inventory=   3 OK
+S2            TOTAL                    tally=  47 inventory=  47 OK
+S2            UNREVIEWED               tally=  38 inventory=  38 OK
+S9            CONTESTED-OR-RETRACTED   tally=   0 inventory=   0 OK
+S9            CROSS-PROVIDER           tally=   0 inventory=   0 OK
+S9            NOT-IN-REGISTER          tally=   0 inventory=   0 OK
+S9            SAME-PROVIDER-ONLY       tally=   0 inventory=   0 OK
+S9            TOTAL                    tally=  17 inventory=  17 OK
+S9            UNREVIEWED               tally=  17 inventory=  17 OK
+TR            CONTESTED-OR-RETRACTED   tally=  24 inventory=  24 OK
+TR            CROSS-PROVIDER           tally=  42 inventory=  42 OK
+TR            NOT-IN-REGISTER          tally=   0 inventory=   0 OK
+TR            SAME-PROVIDER-ONLY       tally=  36 inventory=  36 OK
+TR            TOTAL                    tally= 274 inventory= 274 OK
+TR            UNREVIEWED               tally= 172 inventory= 172 OK
+register rows (naive read): 297
+per-ID totals compared: 278 IDs, 0 differ
+partition cells compared: 42, 0 differ
+TALLY CHECK: AGREE

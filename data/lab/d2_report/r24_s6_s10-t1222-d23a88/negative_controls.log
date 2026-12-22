@@ -1,0 +1,6 @@
+PASS control clean                                                   exit 0 expected PASS; check_r24 v1: PASS (0 failures; rules -)
+PASS control status-change E2S-06                                    exit 1 expected FAIL C1; FAIL C1 E2S-06 Status cell changed: 'UNREVIEWED' -> 'REVIEWED-SAME-PROVIDER'
+PASS control out-of-section edit §7.1                                exit 1 expected FAIL C2; FAIL C2 report insert base lines 668-667 -> new 668-669 outside the permitted sections (None/None): ''
+PASS control corrupted number +2.66->+2.76                           exit 1 expected FAIL C3; FAIL C3 report: token '$z$ = +2.66' not on the anchored line 'E2-3 four test fields'
+PASS control frozen K=400 verdict relabelled in E2S-06 claim cell    exit 1 expected FAIL C1; FAIL C1 other entry cells changed (none are pre-registered as changing in r17): [('E2S-06', 1)]
+negative controls: 5/5 behaved as required

@@ -1,0 +1,166 @@
+{
+  "schema": "gutlab-review-record/1",
+  "task_id": "t1222-d60bf4",
+  "task_title": "D2 Section 2: model classes studied and consolidated model-assumptions registers, with a pre-registered cross-section consistency audit of model assumptions (drafting and consistency check only; no ne",
+  "track": "D",
+  "task_author_provider": "claude",
+  "reviewer_provider": "antigravity",
+  "reviewer_model": "gemini-4-neon-high",
+  "reviewer_session": "6361066c-d4e7-41a4-be9f-4df697d978ff",
+  "invocation_id": 546,
+  "reviewed_at": "2026-12-22T08:58:11+01:00",
+  "independence": "cross-provider",
+  "revision": 0,
+  "reviewed_patch_sha256": "f2ae54026ce3e06dbbad1aa7bb5ab96107e6c93826c2862e30e3fdb0587819b6",
+  "integrated_revision": false,
+  "commit_sha": null,
+  "pr": null,
+  "verdict": "revise",
+  "review": {
+    "claim_dispositions": [
+      {
+        "disposition": "supported",
+        "notes": "Independently verified baseline across all 16 committed checkers (14 fail at baseline; check_r23.py and check_section9.py pass before and after) and spliced the actual SECTION2_DRAFT.md before <!-- D2-SECTION-3-BEGIN --> in a scratch copy: check_r23.py exited 1 with 32 failures (rules C2-PREFIX,C9-LOCATOR). TECHNICAL_REPORT.md, CLAIMS_REGISTER.md, POPULAR_SCIENCE_ARTICLE.md and REFERENCES.md are byte-unchanged.",
+        "statement": "Inserting a Section 2 block plus a header line into TECHNICAL_REPORT.md makes the currently passing committed checker check_r23.py fail (C2-PREFIX, C9-LOCATOR; 32 failures). Section 2 is therefore a standalone draft, and the report is not edited."
+      },
+      {
+        "disposition": "supported_with_caveats",
+        "notes": "Re-running audit_section2.py reproduced the exact 224-pair tally (47/3/154 primary; 5/3/12 secondary) and byte-identical CSVs and SHA256SUMS.txt. However, 17 of 224 rows in pairwise_comparison.csv record wrong file:line locators due to un-scoped text.find(quote) in locate() (F1: B7/REG:B6D-09 points to L527 B6C-02 instead of L634; G5/S7.10 points to L561 S4.18 instead of L762), and sub-model scope partitioning causes all 15 direct pairs among CL1 registers on shared physical keys to be marked NOT-COMPARABLE (F5).",
+        "statement": "The pre-registered audit over 224 pairs gives primary 47 AGREE / 3 CONFLICT / 154 NOT-COMPARABLE and secondary 5 AGREE / 3 CONFLICT / 12 NOT-COMPARABLE."
+      },
+      {
+        "disposition": "supported_with_caveats",
+        "notes": "All three primary conflicts (P103, P153, P161), their verbatim quotes, and their exact source locators (TECHNICAL_REPORT.md:374-376, CLAIMS_REGISTER.md:677-678) were independently verified. Caveat: §4.2 also omits B6d stage 2c (B6D-21..B6D-28, which also uses both exterior conditions and partial ladder grids) and unscored B6c G_r40 (L_rho=40), which were not included in statements.json despite B6d-2c appearing in B5/D1/D2's scope list (F2).",
+        "statement": "CONFLICT P103/P153/P161: the §4.2 register (TECHNICAL_REPORT.md:374-376) does not cover the stage-2d grids (h=0.20; L_rho=96; L_z=100,120) or its use of both exterior conditions recorded in B6D-29/B6D-30 (CLAIMS_REGISTER.md:677-678)."
+      },
+      {
+        "disposition": "supported",
+        "notes": "All three secondary conflicts (P064, P195, P196), their verbatim quotes, and their exact locators (MODEL_ASSUMPTIONS_AND_NEUTRALITY.md:100,:132; TECHNICAL_REPORT.md:65,:600; CLAIMS_REGISTER.md:702) were independently verified.",
+        "statement": "Secondary conflicts: the neutrality standard §4.1 'X1 ... ESTABLISHED ... for ω̃∈[0.22,0.95]' vs §3.2 'X1 numerical at sampled points' (P064); the neutrality standard §4.4 'Poisson sprinkling procedure' vs fixed point counts in §6.1 and E2S-09 (P195, P196)."
+      },
+      {
+        "disposition": "supported",
+        "notes": "Independently scanned all 1418 lines of CLAIMS_REGISTER.md and confirmed there are exactly 13 table rows with Kind MODEL_ASSUMPTION (no missed rows), verified all tr_citations and article_mentions counts in assumption_attribution.csv (including 0/0 for B4S-42 and J1R-17), and confirmed CL3 has no MODEL_ASSUMPTION row. Note F4 flags that SECTION2_DRAFT.md:45 mislabels this gap observation as MODEL_ASSUMPTION.",
+        "statement": "All 13 MODEL_ASSUMPTION rows are attributed: 12 to exactly one class, with J1R-17 UNATTRIBUTED (a review premise). CL3 has no MODEL_ASSUMPTION entry. B4S-42 is cited nowhere in the report or the article."
+      },
+      {
+        "disposition": "supported_with_caveats",
+        "notes": "Matches neutrality standard N3 (docs/standards/MODEL_ASSUMPTIONS_AND_NEUTRALITY.md:16) and is properly stated in SECTION2_DRAFT.md §2.1. Caveat: N3 is a methodological standard rather than a physical MODEL_ASSUMPTION, although tagging N3 scope sentences as MODEL_ASSUMPTION follows the convention of TECHNICAL_REPORT.md §§3.21, 4.18, 7.10, 11.9 (F6).",
+        "statement": "Model-specific results and failures say nothing about the foundational Dynamic-Space Hypothesis."
+      },
+      {
+        "disposition": "supported_with_caveats",
+        "notes": "Independently re-ran check_section2.py (exit 0, 0 failures) and run_negative_controls.py (exit 0, PC00 passed, all 15 NC01-NC15 rejected with expected rules). Caveat: independent adversarial controls in scratch showed Rule R fails open on malformed [reg: ...] tags (CTRL1) and Rule A allows extra non-MODEL_ASSUMPTION rows in assumption_attribution.csv when hashes match (CTRL2), and mut_data does not update SHA256SUMS so NC05/NC11 trigger rules A,S together rather than isolating A (F3).",
+        "statement": "check_section2.py passes on the draft and rejects all 15 pre-registered negative controls."
+      }
+    ],
+    "findings": [
+      {
+        "confidence": "high",
+        "evidence": "audit_section2.py:47-51 calls text.find(quote) across the whole file. Independent locator check against all 61 statements in statements.json showed: (1) B7 (src=REG:B6D-09, actual row CLAIMS_REGISTER.md:634) matches first at CLAIMS_REGISTER.md:527 (row B6C-02), corrupting locators in 10 CSV rows (P072, P081, P089, P096, P102, P107, P112, P113, P114, P115; including AGREE pairs P102, P107); (2) G5 (src=S7.10, actual line TECHNICAL_REPORT.md:762) matches first at TECHNICAL_REPORT.md:561 (§4.18), corrupting locators in 7 CSV rows (P200, P206, P211, P215, P219, P220, P221; including AGREE pairs P200, P206, P211, P215, P219). D3 (REG:B6D-29) also matches 9 lines (677-685) and gets 677 only by order. All 6 CONFLICT locators are accurate and no verdict changes.",
+        "finding": "Un-scoped locate(text, quote) in audit_section2.py writes wrong file:line locators into 17 of 224 rows of pairwise_comparison.csv (including 7 of 47 primary AGREE rows), pointing REG:B6D-09 to row B6C-02 and §7.10 to §4.18.",
+        "id": "F1",
+        "requested_action": "Scope locate() in sim/lab/d2_report/section2-t1222-d60bf4/audit_section2.py to the declared source (the '| <RID> |' row for REG:<RID>, the '### <sec>' block for S<sec>, and the '### <sec>' block for NS:<sec>), record a dated deviation in REPORT.md without altering the frozen statements.json, and regenerate pairwise_comparison.csv, SHA256SUMS.txt, and audit_run.log.",
+        "severity": "major",
+        "target": "sim/lab/d2_report/section2-t1222-d60bf4/audit_section2.py:47-51 and data/lab/d2_report/section2-t1222-d60bf4/pairwise_comparison.csv"
+      },
+      {
+        "confidence": "high",
+        "evidence": "In statements.json, B5 (TECHNICAL_REPORT.md:376), D1 (:374), and D2 (:375) declare scope ['B6c','B6d-1','B6d-2a','B6d-2b','B6d-2c','B6d-2d'], and §4.2's editorial line (:368) stops at stage2b/. CLAIMS_REGISTER.md:669-673 (B6D-21..B6D-25, cited in §4.5 and §7.2-§7.3) record stage-2c use of both exterior conditions and partial stage-2c ladder grids, and B6C-03/B6C-04 (:528-529) record unscored G_r40 (L_rho=40), yet statements.json contains no stage-2c or G_r40 row. SECTION2_DRAFT.md:70 (U2-12) and REPORT.md §3 therefore name only stage 2d (B6D-29..B6D-37) as uncovered by §4.2.",
+        "finding": "The frozen audit inventory omits B6d stage 2c (despite listing B6d-2c in §4.2's scope) and unscored B6c G_r40, making the U2-12 reading consequence slightly too narrow by mentioning only stage 2d.",
+        "id": "F2",
+        "requested_action": "Keep statements.json frozen, and add a brief qualification in SECTION2_DRAFT.md (§2.5/§2.7 U2-12) and REPORT.md §3/§6 noting that §4.2's exterior-condition enumeration and editorial pointer also omit stage 2c (B6D-21..B6D-28), which was outside the 61-statement inventory.",
+        "severity": "minor",
+        "target": "research/track-d/D2-section2-t1222-d60bf4/SECTION2_DRAFT.md:70, REPORT.md §3, and sim/lab/d2_report/section2-t1222-d60bf4/statements.json"
+      },
+      {
+        "confidence": "high",
+        "evidence": "Independent discriminating controls run in scratch: (1) CTRL1 replaced '[reg: B6-02; MODEL_ASSUMPTION; REVIEWED-SAME-PROVIDER]' with '[reg: B6-02; MODEL_ASSUMPTION; UNREVIEWED · CONTESTED]' and check_section2.py exited 0 (PASS), because Rule R only checks strings already matching the strict TAG regex rather than rejecting non-conforming '[reg: ...]' brackets; (2) CTRL2 appended 'C1A-01,DERIVATION,REVIEWED-CROSS-PROVIDER,CL1,extra non-MA row,1,0' to assumption_attribution.csv with updated SHA256SUMS.txt and check_section2.py exited 0 (PASS), because Rule A checks completeness of ma without rejecting extra non-MODEL_ASSUMPTION rows. Also, run_negative_controls.py:30 defines unused keep_sha=False so NC05/NC11 trigger rules A,S instead of isolating A. Verified that all 23 '[reg: ...]' tags in SECTION2_DRAFT.md are well-formed and exact, and assumption_attribution.csv has only the 13 MODEL_ASSUMPTION rows.",
+        "finding": "check_section2.py fails open on malformed [reg: ...] tags (Rule R) and on extra non-MODEL_ASSUMPTION rows in assumption_attribution.csv (Rule A); mut_data in run_negative_controls.py leaves keep_sha unused.",
+        "id": "F3",
+        "requested_action": "In check_section2.py: (1) scan every r'\\[reg:[^\\]]*\\]' occurrence and fail Rule R if any does not strictly match TAG; (2) fail Rule A if assumption_attribution.csv contains any register_id not in ma or any row with kind != 'MODEL_ASSUMPTION'. In run_negative_controls.py, update SHA256SUMS.txt in mut_data when keep_sha=False (for NC05, NC11) so rule A is isolated cleanly from rule S, and add negative controls for CTRL1 and CTRL2.",
+        "severity": "minor",
+        "target": "sim/lab/d2_report/section2-t1222-d60bf4/check_section2.py:84-113 and run_negative_controls.py:30-37"
+      },
+      {
+        "confidence": "high",
+        "evidence": "(1) SECTION2_DRAFT.md:45 tags 'No MODEL_ASSUMPTION register entry states the CL3 deformations themselves; they enter only as premises of DERIVATION entries' [unreg: U2-6] as MODEL_ASSUMPTION, whereas this is a factual register-inventory observation (compare §2.7 line 66, tagged NUMERICAL_OBSERVATION); furthermore CL3 deformations also enter as tested variants in NUMERICAL_OBSERVATION entries (C1A-09, C1A-33, B6-07, B6-23), not only DERIVATION entries. (2) SECTION2_DRAFT.md:9 ('concern five model classes and nothing wider') omits that §3/§8 include B4s's C3 single-field Klein-Gordon pipeline control (B4S-36, B4S-38, 'not of M-FLS') and B4k's general finite gyroscopic-pencil Theorem T / synthetic batch (B4K-01, B4K-02, B4K-22), and §10.4's inventory mentions J1R. (3) SECTION2_DRAFT.md:42 ('the corrected M_g/M_i formula with the factor 1/(1-alpha_b)') compresses C1A-08, where 1/(1-alpha_b) multiplies the correction term in the denominator, not the whole formula.",
+        "finding": "Claim-category misuse on the CL3 Register gap row (tagged MODEL_ASSUMPTION instead of NUMERICAL_OBSERVATION, with inaccurate 'only as premises of DERIVATION entries') and two minor wording compressions in SECTION2_DRAFT.md (§2.1 line 9, §2.4 line 42).",
+        "id": "F4",
+        "requested_action": "Change SECTION2_DRAFT.md:45 from **[MODEL_ASSUMPTION]** to **[NUMERICAL_OBSERVATION]** (citing audit_section2.py / assumption_attribution.csv) and replace 'only as premises of DERIVATION entries' with 'as premises of DERIVATION entries and tested variants of NUMERICAL_OBSERVATION entries'. Qualify line 9 to 'five physical model classes (excluding pipeline/synthetic controls and general linear-algebra theorems)' and line 42 to 'with the factor 1/(1-\\alpha_b) in the correction term'.",
+        "severity": "minor",
+        "target": "research/track-d/D2-section2-t1222-d60bf4/SECTION2_DRAFT.md:9, :42, :45"
+      },
+      {
+        "confidence": "high",
+        "evidence": "In pairwise_comparison.csv, all 15 direct pairs among S3.2, S3.20, S4.2, and S4.17 on field_content (P001-P003, P010-P011, P018), sigma_normalisation (P044-P045, P049), and background_geometry (6 pairs) are marked NOT-COMPARABLE under R1 because statements.json assigns study-subset scopes (e.g. ['B1','B2','B4s'] vs ['C1a']) even for CL1-wide physical keys. Consistency among them is checked only indirectly via the union-scoped hub statements REG:B4S-42 and §7.10.",
+        "finding": "Sub-model scope partitioning prevents direct pairwise comparison among the four CL1 registers (§3.2, §3.20, §4.2, §4.17) on shared physical keys, inflating NOT-COMPARABLE (154/204 primary pairs).",
+        "id": "F5",
+        "requested_action": "Disclose explicitly in REPORT.md §3/§6 and SECTION2_DRAFT.md §2.7 line 73 that the four CL1 registers were compared on field content, sigma(infinity)=1, and flat background indirectly via union-scoped hub statements (REG:B4S-42 and §7.10) rather than directly against one another.",
+        "severity": "minor",
+        "target": "sim/lab/d2_report/section2-t1222-d60bf4/statements.json and research/track-d/D2-section2-t1222-d60bf4/REPORT.md §6"
+      },
+      {
+        "confidence": "medium",
+        "evidence": "AUTHOR_RESULT.json claim #6 and SECTION2_DRAFT.md:10 tag the N3 principle ('model-specific results and failures say nothing about the foundational Dynamic-Space Hypothesis') as MODEL_ASSUMPTION, whereas docs/standards/MODEL_ASSUMPTIONS_AND_NEUTRALITY.md defines N3 as a methodological standard rather than a physical model assumption (though existing report sections §§3.21, 4.18, 7.10, 11.9 follow the same tag convention). Also, §§2.2, 2.3, and 2.6 include a Scope (N3) row while §§2.4 (CL3) and 2.5 (CL4) do not.",
+        "finding": "N3 methodological principle tagged as MODEL_ASSUMPTION (matching existing report convention) and Scope (N3) rows omitted from CL3 and CL4 tables.",
+        "id": "F6",
+        "requested_action": "Optionally add Scope (N3) rows to §§2.4 (CL3) and 2.5 (CL4) for uniformity across all five class registers, and note the methodological-standard nature of N3 in U2-2.",
+        "severity": "suggestion",
+        "target": "research/track-d/D2-section2-t1222-d60bf4/SECTION2_DRAFT.md:10, :38-55"
+      }
+    ],
+    "independence_note": "Independently audited all 15 patched files against scope_paths and patch limits, verified all SHA-256 seals (PREREG.sha256.txt and SHA256SUMS.txt), re-ran audit_section2.py (confirming byte-identical regeneration), check_section2.py, run_negative_controls.py, all 16 committed D2 checkers, an independent scratch splice of SECTION2_DRAFT.md into TECHNICAL_REPORT.md against check_r23.py, and all three mandatory repository checks (make verify, make replay-check, make stage0-verify; Apple clang 21.0.0 / Python 3.14.8). Independently wrote scripts to: (a) scan all 1418 lines of CLAIMS_REGISTER.md to confirm exactly 13 MODEL_ASSUMPTION rows and verify all citation/mention counts in TECHNICAL_REPORT.md and POPULAR_SCIENCE_ARTICLE.md; (b) verify every one of the 61 statement quotes and its exact source row/section locator (uncovering F1: 17 mislocated CSV rows for B7 and G5); (c) verify all 6 conflict quotes verbatim against source files, draft, and report; (d) verify all 23 [reg: ...] and 21 [unreg: ...] tags and bold labels in SECTION2_DRAFT.md; (e) execute 4 adversarial discriminating controls against check_section2.py in $LAB_SCRATCH (uncovering F3: CTRL1 malformed reg tag and CTRL2 extra non-MA row bypassing Rules R and A); and (f) verify both cited references (LPS2018 arXiv:1805.11929 and Deser1970 arXiv:gr-qc/0411023) via web search, publication/2026-12/REFERENCES.md, and research/track-c/C2-reference-verification/REPORT.md.",
+    "reproduced": [
+      {
+        "cmd": "shasum -a 256 -c <(head -n 6 research/track-d/D2-section2-t1222-d60bf4/PREREG.sha256.txt) && (cd data/lab/d2_report/section2-t1222-d60bf4 && shasum -a 256 -c SHA256SUMS.txt)",
+        "matched": true,
+        "notes": "All 6 PREREG/input SHA-256 pins and both output CSV SHA-256 sums verified OK. Patch verified: 15 new files, all within scope_paths, 154110 bytes, 0 binary files, 0 frozen files modified."
+      },
+      {
+        "cmd": "python3 -I sim/lab/d2_report/section2-t1222-d60bf4/audit_section2.py",
+        "matched": true,
+        "notes": "Exit 0; pairs=224, attribution_rows=13, tally primary 47 AGREE / 3 CONFLICT / 154 NOT-COMPARABLE, secondary 5 AGREE / 3 CONFLICT / 12 NOT-COMPARABLE; assumption_attribution.csv, pairwise_comparison.csv, and SHA256SUMS.txt regenerated byte-identically. Independent locator check found 17 mislocated non-CONFLICT rows (F1)."
+      },
+      {
+        "cmd": "python3 -I sim/lab/d2_report/section2-t1222-d60bf4/check_section2.py",
+        "matched": true,
+        "notes": "Exit 0; RESULT: PASS (0 failures; rules -). Independent adversarial controls CTRL1 and CTRL2 exposed validation gaps in Rules R and A (F3)."
+      },
+      {
+        "cmd": "python3 -I sim/lab/d2_report/section2-t1222-d60bf4/run_negative_controls.py",
+        "matched": true,
+        "notes": "Exit 0; PC00 unmodified accepted, all 15 controls NC01-NC15 rejected with expected rule (NC05 and NC11 report rules A,S)."
+      },
+      {
+        "cmd": "for c in sim/lab/d2_report/check_section*.py sim/lab/d2_report/r*/check_r*.py sim/lab/d2_report/section9-t1218-fb2b1d/check_section9.py; do python3 -I \"$c\"; done",
+        "matched": true,
+        "notes": "Confirmed 14 of 16 fail at baseline; check_r23.py and check_section9.py both PASS on the unmodified report."
+      },
+      {
+        "cmd": "python3 -I sim/lab/d2_report/r23_s7/check_r23.py --report $LAB_SCRATCH/review_check/TR_spliced.md",
+        "matched": true,
+        "notes": "Spliced actual SECTION2_DRAFT.md before <!-- D2-SECTION-3-BEGIN --> in scratch copy; exit 1, RESULT: FAIL (32 failures; rules C2-PREFIX,C9-LOCATOR), confirming the standalone-draft splice decision."
+      },
+      {
+        "cmd": "make verify",
+        "matched": true,
+        "notes": "Exit 0; SUMMARY: 30 passed, 0 failed (Apple clang 21.0.0, arm64-apple-darwin25.6.0)."
+      },
+      {
+        "cmd": "make replay-check",
+        "matched": true,
+        "notes": "Exit 0; REPLAY REGRESSION CHECKS: 82 passed, 0 failed; BOUNDARY SELF-TEST SUMMARY: 11/11 discriminating controls passed; --self-test-fail exited 1 (81 passed, 1 failed) as required."
+      },
+      {
+        "cmd": "make stage0-verify",
+        "matched": true,
+        "notes": "stage0-verify: VERIFIED OK, both optimization levels; corruption controls passed (Python 3.14.8)."
+      }
+    ],
+    "summary": "Verdict: revise. The task is well-scoped, governance-compliant (15 new files all inside scope_paths, 154 KB, no frozen files or committed checkers modified, all three mandatory checks pass), the standalone-draft splice decision is independently reproduced (check_r23.py fails with 32 C2-PREFIX/C9-LOCATOR errors upon insertion), all 13 MODEL_ASSUMPTION register entries are completely accounted for, both literature references (LPS2018, Deser1970) exist and match REFERENCES.md, and all 6 reported CONFLICTs (P103, P153, P161 primary; P064, P195, P196 secondary) are real and accurately quoted. However, independent verification found one major fixable defect in the audit script/data: audit_section2.py's un-scoped locate() writes wrong file:line locators into 17 of 224 rows of pairwise_comparison.csv (mapping REG:B6D-09 to row B6C-02 at line 527 instead of line 634, and §7.10 to §4.18 at line 561 instead of line 762). Four minor fixable issues were also found: §4.2's omission of stage 2c is absent from U2-12, check_section2.py fails open on malformed [reg: ...] tags (Rule R) and extra non-MODEL_ASSUMPTION rows (Rule A), the CL3 Register gap row in SECTION2_DRAFT.md:45 is misclassified as MODEL_ASSUMPTION with slightly inaccurate wording (alongside two minor wording compressions), and sub-model scope partitioning prevents direct pairwise comparison among the four CL1 registers on shared physical keys.",
+    "verdict": "revise"
+  },
+  "note": "Recorded verbatim by the lab runner from its local invocation log, under owner decision OD-003 (option A). This record is provenance only. It does not change the status of any claim; claims-register updates require a reviewed lab PR.",
+  "revision_note": "This review is of an earlier revision whose patch is not the integrated one; the integrated revision has its own record."
+}

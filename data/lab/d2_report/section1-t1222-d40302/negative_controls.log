@@ -1,0 +1,24 @@
+command: python3 -I sim/lab/d2_report/section1-t1222-d40302/run_negative_controls.py
+BASELINE exit=0 RESULT: PASS (46 units, 45 quotations, 20 register citations, 14 unreg rows)
+NC01 expect=L exit=1 rules=L -> REJECTED
+NC02 expect=L exit=1 rules=L -> REJECTED
+NC03 expect=Q exit=1 rules=Q -> REJECTED
+NC04 expect=Q exit=1 rules=Q -> REJECTED
+NC05 expect=R exit=1 rules=R -> REJECTED
+NC06 expect=R exit=1 rules=R -> REJECTED
+NC07 expect=U exit=1 rules=U -> REJECTED
+NC08 expect=U exit=1 rules=U -> REJECTED
+NC09 expect=G exit=1 rules=G -> REJECTED
+NC10 expect=G exit=1 rules=G -> REJECTED
+NC11 expect=T exit=1 rules=T -> REJECTED
+NC12 expect=SC exit=1 rules=SC -> REJECTED
+NC13 expect=X exit=1 rules=X -> REJECTED
+NC14 expect=C exit=1 rules=C -> REJECTED
+NC15 expect=H exit=1 rules=H -> REJECTED
+NC16 expect=S exit=1 rules=S -> REJECTED
+NC17 expect=P exit=1 rules=P -> REJECTED
+NC18 expect=Q exit=1 rules=Q -> REJECTED
+NC19 expect=G exit=1 rules=G -> REJECTED
+NC20 expect=N exit=1 rules=N -> REJECTED
+SUMMARY: all controls rejected with the named rule; baseline PASS
+exit=0

@@ -1,0 +1,22 @@
+PC00 unmodified: exit 0 RESULT: PASS (0 failures; rules -)
+NC01 expect R: exit 1 RESULT: FAIL (1 failures; rules R) -> REJECTED-AS-EXPECTED
+NC02 expect R: exit 1 RESULT: FAIL (1 failures; rules R) -> REJECTED-AS-EXPECTED
+NC03 expect P: exit 1 RESULT: FAIL (1 failures; rules P) -> REJECTED-AS-EXPECTED
+NC04 expect C: exit 1 RESULT: FAIL (1 failures; rules C) -> REJECTED-AS-EXPECTED
+NC05 expect A: exit 1 RESULT: FAIL (2 failures; rules A) -> REJECTED-AS-EXPECTED
+NC06 expect N: exit 1 RESULT: FAIL (1 failures; rules N) -> REJECTED-AS-EXPECTED
+NC07 expect K: exit 1 RESULT: FAIL (2 failures; rules K) -> REJECTED-AS-EXPECTED
+NC08 expect L: exit 1 RESULT: FAIL (1 failures; rules L) -> REJECTED-AS-EXPECTED
+NC09 expect L: exit 1 RESULT: FAIL (1 failures; rules L) -> REJECTED-AS-EXPECTED
+NC10 expect U: exit 1 RESULT: FAIL (1 failures; rules U) -> REJECTED-AS-EXPECTED
+NC11 expect A: exit 1 RESULT: FAIL (1 failures; rules A) -> REJECTED-AS-EXPECTED
+NC12 expect H: exit 1 RESULT: FAIL (1 failures; rules H) -> REJECTED-AS-EXPECTED
+NC13 expect S: exit 1 RESULT: FAIL (1 failures; rules S) -> REJECTED-AS-EXPECTED
+NC14 expect A: exit 1 RESULT: FAIL (1 failures; rules A) -> REJECTED-AS-EXPECTED
+NC15 expect G: exit 1 RESULT: FAIL (1 failures; rules G) -> REJECTED-AS-EXPECTED
+NC16 expect R: exit 1 RESULT: FAIL (1 failures; rules R) -> REJECTED-AS-EXPECTED
+NC17 expect A: exit 1 RESULT: FAIL (1 failures; rules A) -> REJECTED-AS-EXPECTED
+NC18 expect Q: exit 1 RESULT: FAIL (1 failures; rules Q) -> REJECTED-AS-EXPECTED
+NC19 expect Q: exit 1 RESULT: FAIL (1 failures; rules Q) -> REJECTED-AS-EXPECTED
+NC20 expect A: exit 1 RESULT: FAIL (1 failures; rules A) -> REJECTED-AS-EXPECTED
+RESULT: PASS (all 20 controls rejected, unmodified accepted)

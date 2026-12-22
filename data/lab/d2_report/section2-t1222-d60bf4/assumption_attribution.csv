@@ -1,0 +1,14 @@
+register_id,kind,status,class,reason,tr_citations,article_mentions
+B1-14,MODEL_ASSUMPTION,UNREVIEWED,CL1,"imposed stationary spherical reduction of the classical model (layer ii, ansatz)",8,1
+C1A-34,MODEL_ASSUMPTION,UNREVIEWED,CL1,interpretive identification inside the classical M-FLS model (its scope cell),3,0
+B6-01,MODEL_ASSUMPTION,UNREVIEWED,CL2,postulated tensor sector (scope cell: M-FLS plus its postulated linear tensor sector),4,4
+B6-02,MODEL_ASSUMPTION,REVIEWED-SAME-PROVIDER,CL2,tensor coupling set by hand (scope: as B6-01),4,3
+B6-04,MODEL_ASSUMPTION,UNREVIEWED,CL2,inherited linearized-GR probe laws and imposed G_h (scope: as B6-01),4,0
+B6C-14,MODEL_ASSUMPTION,REVIEWED-SAME-PROVIDER,CL1,"constrained-configuration ansatz (fixed adiabatic psi, only sigma relaxed), a layer-ii premise",2,3
+J1R-17,MODEL_ASSUMPTION,UNREVIEWED,UNATTRIBUTED,"review premise of the J1.1 Stage 3 review, not a physical model assumption (its scope cell); none of the five classes",0,0
+B4S-15,MODEL_ASSUMPTION,UNREVIEWED,CL4,"Dirichlet-box discretization limit (computational representation, N2)",2,0
+B4S-42,MODEL_ASSUMPTION,UNREVIEWED,CL1,field equations of the classical two-field M-FLS model,0,0
+B6D-09,MODEL_ASSUMPTION,UNREVIEWED,CL4,"meaning of 'converged' (SOR stopping rule), layer vi",9,0
+B4K-26,MODEL_ASSUMPTION,UNREVIEWED,CL1,premises (A1)-(A4) on the continuum background family and its linearization,7,4
+B6D-19,MODEL_ASSUMPTION,UNREVIEWED,CL4,"computational exterior boundary conditions, layer v",8,3
+E2S-09,MODEL_ASSUMPTION,UNREVIEWED,CL5,supplied ingredients of the historical E2 programs,12,0

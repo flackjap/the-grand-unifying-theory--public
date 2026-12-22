@@ -1,0 +1,11 @@
+ok   P1 D = 3.000000000000, gam(1-beta) = 0.333333333333, gam(1+beta) = 3.000000000000
+ok   P2 max |phi_B(a,b) - phi_R(a/D, D b)| = 5.551e-16 (executable map)
+ok   P3 max |phi_B(a,b) - phi_R(D a, b/D)| = 1.995e+00 (r24 v1 orientation is not the pointwise map)
+ok   P4 at (a,b) = (1,0): boosted phase magnitude m*gam*|t - beta x| = 0.028284, m(a/3+3b)/sqrt2 = 0.028284, m(3a+b/3)/sqrt2 = 0.254558
+info panels/axis=40: rest 0.0160742580 | boosted on square 0.0168915328 | phi_R on [0,L/D]x[0,DL] 0.0168915328 | phi_R on [0,DL]x[0,L/D] 0.0168915328
+info panels/axis=80: rest 0.0160742580 | boosted on square 0.0168915328 | phi_R on [0,L/D]x[0,DL] 0.0168915328 | phi_R on [0,DL]x[0,L/D] 0.0168915328
+ok   I1 rest mean 0.0160743 = e2_3_quadrature.csv 0.0160743
+ok   I2 boosted mean on the fixed square 0.0168915 = e2_3_quadrature.csv 0.0168915
+ok   I3 phi_R on the executable-map rectangle [0,L/3]x[0,3L] equals it (|diff| = 1.08e-16)
+ok   I4 the exchanged rectangle [0,3L]x[0,L/3] gives the same value (|diff| = 6.01e-15), because H and phi_R are symmetric under a<->b
+boostmap_check: PASS (0 failures)

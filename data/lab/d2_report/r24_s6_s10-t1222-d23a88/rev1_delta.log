@@ -1,0 +1,5 @@
+ok   C2 report replace base lines 19-19 -> new 19-19 in header log
+ok   C2 report replace base lines 634-634 -> new 634-634 in §§6.3-6.6
+ok   C2 report replace base lines 1038-1038 -> new 1038-1038 in §§10.4-10.5
+FAIL C2 register replace base lines 36-36 -> new 36-36 is not a dated-note insertion: '**What r17 records.** T
+FAIL C2 register replace base lines 1432-1432 -> new 1432-1432 is not a dated-note insertion: '| r17/E2S-07 | 

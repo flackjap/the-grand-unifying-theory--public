@@ -1,0 +1,311 @@
+{
+ "_doc": "check_r24 v3 C6 declarations. Per changed line: the full multiset of numeric tokens left after masking the C3 value-map tokens is r24 + pre_r24. r24 = tokens written by r24; pre_r24 = tokens of the pre-r24 text kept on the line (split against a reconstructed base, which is exact for every line except G3, whose pre-r24 row is not in this workspace; the split is documentation only and the check uses the sum). Ensemble sizes are also checked by C7a and the boost-map/rectangle numbers by C7b.",
+ "report header": {
+  "r24": [
+   "1",
+   "10.4",
+   "10.5",
+   "2",
+   "200",
+   "2026",
+   "400",
+   "6",
+   "6.3",
+   "6.4",
+   "6.6"
+  ],
+  "pre_r24": [
+   "1",
+   "1",
+   "10.4",
+   "10.5",
+   "2026"
+  ],
+  "reason": "r24 sentence: section numbers 6, 6.3, 6.4, 6.6, 10.4, 10.5; date year 2026; frozen K=400 and independent K=200 (C7a-checked); \"Revision 1\"; \"stage-1/2a\" (the 1 after \"-\" is excluded by the pattern, the 2 after \"/\" counts); pre_r24: numbers of the r22 log sentence on the same line (date 2026, \"revision 1\", 10.4, 10.5)"
+ },
+ "report bullet E2S-01": {
+  "r24": [
+   "400"
+  ],
+  "pre_r24": [
+   "0",
+   "2",
+   "3",
+   "5"
+  ],
+  "reason": "r24: \"the 400-seed ensembles\" (frozen ensemble size, C7a-checked); pre_r24: README step numbers 0, 3, 5 and \"revision 2\" of the r14 text"
+ },
+ "report E2-2a $d_{\\rm MM}$, $d=2,3,4$; and $f_{\\rm meas}$ (added in r24: listed in the frozen PREREG but omitted from the r14 table)": {
+  "r24": [
+   "4"
+  ],
+  "pre_r24": [
+   "0.0002",
+   "0.0008",
+   "0.0015",
+   "0.4250",
+   "0.7650",
+   "0.8675",
+   "1.9969",
+   "2",
+   "3",
+   "3.0269",
+   "4",
+   "4",
+   "4.0512",
+   "5"
+  ],
+  "reason": "r24: \"$d=4$\" in the full-precision clause; pre_r24: the r14 cell values (d=2,3,4; 1.9969, 3.0269, 4.0512; quantiles 0.4250, 0.7650, 0.8675; README steps 4-5; mean d_MM-d 0.0002, 0.0015, 0.0008), pinned unchanged"
+ },
+ "report E2-3 four test fields": {
+  "r24": [
+   "200",
+   "400",
+   "400"
+  ],
+  "pre_r24": [
+   "0.0110",
+   "0.0155",
+   "0.0228",
+   "1.8712",
+   "3.76",
+   "4",
+   "5",
+   "7.41",
+   "8.13"
+  ],
+  "reason": "r24: frozen K=400 (twice) and independent K=200 (C7a-checked); pre_r24: r14 values (-1.8712, +0.0110, +0.0155, +0.0228, README steps 4-5, z = +8.13, +3.76, +7.41), pinned unchanged"
+ },
+ "report bullet E2S-07": {
+  "r24": [
+   "0",
+   "0",
+   "0",
+   "0.80",
+   "1",
+   "221",
+   "223",
+   "240",
+   "251",
+   "252",
+   "276",
+   "3",
+   "3",
+   "3"
+  ],
+  "pre_r24": [
+   "0.0144",
+   "0.0160743",
+   "0.0168915",
+   "0.08",
+   "24"
+  ],
+  "reason": "r24: source locators 240, 251-252, 276 and 221-223 of sim/e2_poisson_causal_network.cpp; beta=0.80 and D=3 (C7b-checked against the executable); [0,L] intervals (0); unit Jacobian (1); L/3 and 3L (C7b); pre_r24: epsilon=0.08, L=24, means 0.0160743, 0.0168915 and continuum 0.0144 of the r14 text"
+ },
+ "report bullet E2S-08": {
+  "r24": [
+   "200",
+   "200",
+   "400",
+   "400",
+   "5",
+   "6.4"
+  ],
+  "pre_r24": [
+   "5"
+  ],
+  "reason": "r24: K=400 and K=200 (each twice, C7a-checked); PREREG section 5; section 6.4; pre_r24: \"PREREG section 5\" of the r14 text"
+ },
+ "report G3": {
+  "r24": [
+   "0.1",
+   "0.1",
+   "0.1",
+   "0.30",
+   "0.30",
+   "0.90",
+   "2",
+   "3",
+   "3",
+   "5",
+   "540",
+   "60",
+   "60",
+   "60"
+  ],
+  "pre_r24": [],
+  "reason": "whole row written by r24 (the pre-r24 G3 row is not in this workspace, so no token is credited to it): \"step 3c\" (3); settings (0.30, 0.1, 60) twice and (0.90, 0.1, 60) once of the record; \"sealed 540 s per-phase cap\" (540; value-mapped from runs.json in the \"(cap 540 s)\" token); record REPORT section locators sections 2-3, 5 (2, 3, 5)"
+ },
+ "report B6d-S1/2a": {
+  "r24": [
+   "0",
+   "1",
+   "2",
+   "2",
+   "24",
+   "4",
+   "5"
+  ],
+  "pre_r24": [],
+  "reason": "r24 row: \"stage-1/2a\" style names (1 after \"S\", 2 after \"/\"), \"B6d-S1/2a\" key (2), R0=24 of the family name quoted from the record, REPORT section locators 0, 4-5, \"S2-pilot\" excluded by the pattern"
+ },
+ "report E2-R": {
+  "r24": [
+   "0",
+   "200",
+   "400",
+   "400",
+   "400",
+   "5"
+  ],
+  "pre_r24": [],
+  "reason": "r24 row: README steps 0-5; \"400-seed ensembles\", frozen K=400 (twice) and independent K=200 (C7a-checked)"
+ },
+ "report G6": {
+  "r24": [
+   "2"
+  ],
+  "pre_r24": [
+   "10.2",
+   "13",
+   "143",
+   "16",
+   "18",
+   "18",
+   "2",
+   "2",
+   "25",
+   "25",
+   "28",
+   "3",
+   "30",
+   "36",
+   "36",
+   "36",
+   "6",
+   "63",
+   "66",
+   "66",
+   "7",
+   "77"
+  ],
+  "reason": "r24: \"B6d-S1/2a\" (2 after \"/\"); pre_r24: the t1220-930aba inventory counts of the record (kept as of record, pinned)"
+ },
+ "report U10-20": {
+  "r24": [
+   "0.1",
+   "0.1",
+   "0.30",
+   "0.90",
+   "60",
+   "60"
+  ],
+  "pre_r24": [],
+  "reason": "r24 row: settings (0.30, 0.1, 60) and (0.90, 0.1, 60) of the record"
+ },
+ "report U10-21": {
+  "r24": [
+   "0",
+   "2",
+   "4"
+  ],
+  "pre_r24": [],
+  "reason": "r24 row: \"stage-1/2a\" (2 after \"/\"); REPORT section locators 0, 4"
+ },
+ "report U10-22": {
+  "r24": [
+   "200",
+   "400"
+  ],
+  "pre_r24": [],
+  "reason": "r24 row: independent K=200 and frozen K=400 (C7a-checked)"
+ },
+ "register ## D1 r17 revision note (task D1 r17 wit": {
+  "r24": [
+   "2026"
+  ],
+  "pre_r24": [],
+  "reason": "date year 2026"
+ },
+ "register **What r17 records.** The merged cross-p": {
+  "r24": [
+   "1"
+  ],
+  "pre_r24": [],
+  "reason": "\"Revision 1\""
+ },
+ "register **They change no claim cell and no statu": {
+  "r24": [
+   "400"
+  ],
+  "pre_r24": [],
+  "reason": "frozen K=400 (C7a-checked)"
+ },
+ "register ### Per-entry notes, r17: E2 cross-provi": {
+  "r24": [
+   "2026"
+  ],
+  "pre_r24": [],
+  "reason": "date year 2026"
+ },
+ "register r17/E2S-04": {
+  "r24": [
+   "4",
+   "7",
+   "9"
+  ],
+  "pre_r24": [],
+  "reason": "d=4 (dimension); historical_binary_output_O3.txt lines 7-9 (the three printed fractions are on lines 7, 8, 9)"
+ },
+ "register r17/E2S-06": {
+  "r24": [
+   "200",
+   "200",
+   "400"
+  ],
+  "pre_r24": [],
+  "reason": "independent K=200 (twice, one in \"(K=200: $z$ = ...)\") and frozen K=400 (C7a-checked)"
+ },
+ "register r17/E2S-07": {
+  "r24": [
+   "0",
+   "0",
+   "0",
+   "0.80",
+   "1",
+   "221",
+   "223",
+   "240",
+   "251",
+   "252",
+   "276",
+   "3",
+   "3",
+   "3"
+  ],
+  "pre_r24": [],
+  "reason": "as report bullet E2S-07: source locators, beta=0.80, D=3, [0,L] (0), unit Jacobian (1), L/3 and 3L (C7b)"
+ },
+ "register r17/E2S-08": {
+  "r24": [
+   "400"
+  ],
+  "pre_r24": [],
+  "reason": "frozen K=400 (C7a-checked)"
+ },
+ "report - **[MODEL_ASSUMPTION]** Every re-execut": {
+  "r24": [],
+  "pre_r24": [],
+  "reason": "changed line without numeric tokens (scope sentence of section 10.4)"
+ },
+ "register Item": {
+  "r24": [],
+  "pre_r24": [],
+  "reason": "table header of the r17 per-entry notes (no numbers)"
+ },
+ "register |---|---|---|---|": {
+  "r24": [],
+  "pre_r24": [],
+  "reason": "table rule (no numbers)"
+ }
+}

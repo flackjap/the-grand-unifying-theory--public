@@ -1,0 +1,4 @@
+bracket.csv: OK
+checks.csv: OK
+summary.txt: OK
+exit 0

@@ -1,0 +1,42 @@
+[
+  {
+    "utc": "2026-12-22T07:08:11.851093",
+    "seconds": 1.6162381172180176,
+    "command": " (uname -sm; g++ --version; python3 --version) >$D/toolchain.txt; g++ -std=c++17 -O3 $S/independent.cpp -o $W/ind; time $W/ind 2 >$W/pilot",
+    "exit": 0,
+    "hash_ok": "6de9eae7844f021b5ea530f30fa665582d81f383b73a082f7d445219026aa42e",
+    "audit_hash_ok": true
+  },
+  {
+    "utc": "2026-12-22T07:08:41.305192",
+    "seconds": 8.622551918029785,
+    "command": "$W/ind >$D/quadrature.csv; $W/ind 200 >$W/mc; head -2 $W/mc | cmp - $W/pilot; shasum -a 256 $W/mc | cut -d\" \" -f1 >$D/mc.sha256; python3 $S/summary.py >$D/negctl_layer.log; shasum -a 256 $S/independent.cpp $S/summary.py $R/DERIVATION_E2-3.md $D/{mc.sha256,quadrature.csv,mc_summary.csv,negctl_layer.log} >$D/seal.txt",
+    "exit": 0,
+    "hash_ok": "6de9eae7844f021b5ea530f30fa665582d81f383b73a082f7d445219026aa42e",
+    "audit_hash_ok": true
+  },
+  {
+    "utc": "2026-12-22T07:09:03.765480",
+    "seconds": 20.856240034103394,
+    "command": "mkdir -p $W/out; (cd $B && shasum -a 256 -c SHA256SUMS.txt) >$D/cmp_manifest.txt; sed -n \"/^# 0\\./,/^# 6\\./p\" $P/README.md | sed \"s@data/lab/d2_report/section6@$W/out@g;s@\\\\\\$S@$W@g\" >$W/replay.sh; bash -eo pipefail $W/replay.sh >$W/replay.log",
+    "exit": 0,
+    "hash_ok": "6de9eae7844f021b5ea530f30fa665582d81f383b73a082f7d445219026aa42e",
+    "audit_hash_ok": true
+  },
+  {
+    "utc": "2026-12-22T07:09:40.075862",
+    "seconds": 349.17679810523987,
+    "command": "mkdir -p $W/check/sim; cp Makefile $W/check; cp sim/{verify_regressions,replay_f1_h1_i1_fixed_tqli}.cpp $W/check/sim; cd $W/check; make verify >../verify.log; make replay-check >../check.log",
+    "exit": 0,
+    "hash_ok": "6de9eae7844f021b5ea530f30fa665582d81f383b73a082f7d445219026aa42e",
+    "audit_hash_ok": true
+  },
+  {
+    "utc": "2026-12-22T07:15:35.270138",
+    "seconds": 0.3494899272918701,
+    "command": "python3 $S/audit.py >$D/cmp_bias.txt",
+    "exit": 0,
+    "hash_ok": "6de9eae7844f021b5ea530f30fa665582d81f383b73a082f7d445219026aa42e",
+    "audit_hash_ok": true
+  }
+]

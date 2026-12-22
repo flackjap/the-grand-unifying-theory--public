@@ -1,0 +1,6 @@
+# failing rules per attribution control (check_r24 v4, approximate report base: C0 is the disclosed base-hash line). C1-C7 accept every permutation; only C8 rejects it.
+perm_quant ['C0', 'C8']
+perm_z ['C0', 'C8']
+perm_g3 ['C0', 'C8']
+perm_frozen_z ['C0', 'C8']
+perm_reg_verdict ['C0', 'C8']

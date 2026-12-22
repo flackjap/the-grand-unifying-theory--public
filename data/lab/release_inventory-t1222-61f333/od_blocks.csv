@@ -1,0 +1,17 @@
+od,item,classification,ids_or_families,verbatim_item,locator,json_md_consistent
+OD-005,0,FAMILY-AMBIGUOUS,B4K,Final wording of the B4k results in technical-report §3.6 and in the popular article,ODJ#OD-005.blocks[0]; ODM:12,yes
+OD-006,0,ID-NAMED,B6D-13 B6D-14 B6D-15 B6D-16 B6D-17 B6D-18 B6D-19 B6D-20,Register promotion of B6D-13…B6D-20 (D1),ODJ#OD-006.blocks[0]; ODM:22,yes
+OD-006,1,SECTION-OR-WORDING-LEVEL,,Review status of the boundary-sensitivity caveat in technical report §4.5 and §7.2 and in the article's §5,ODJ#OD-006.blocks[1]; ODM:22,yes
+OD-007,0,ID-NAMED,B6D-04 B6D-05 B6D-06 B6D-07 B6D-08 B6D-09 B6D-10 B6D-11 B6D-12,Register promotion of B6D-04…B6D-12 (D1),ODJ#OD-007.blocks[0]; ODM:32,yes
+OD-007,1,SECTION-OR-WORDING-LEVEL,,Final wording of the stage-2a material in technical report §4.4 and article §5,ODJ#OD-007.blocks[1]; ODM:32,yes
+OD-008,0,SECTION-OR-WORDING-LEVEL,,Order of cross-provider reviews once the providers' caps reset,ODJ#OD-008.blocks[0]; ODM:42,yes
+OD-008,1,FAMILY-AMBIGUOUS,B4K B6D,Promotion of the same-provider B4k and B6d entries cited by the drafts,ODJ#OD-008.blocks[1]; ODM:42,yes
+OD-009,0,SECTION-OR-WORDING-LEVEL,,Whether same-provider-only report sections may appear in the 12-28 review package,ODJ#OD-009.blocks[0]; ODM:52,yes
+OD-010,0,ID-NAMED,B6D-29 B6D-30 B6D-31 B6D-32 B6D-33 B6D-34 B6D-35 B6D-36 B6D-37,Promotion of B6D-29…B6D-37 on the existing cross-provider accept,ODJ#OD-010.blocks[0]; ODM:62,yes
+OD-010,1,ID-NAMED,B4K-22 B4K-23 B4K-24 B4K-25 B4K-26 B4K-36 B4K-37 B4K-38,"Promotion of B4K-22…B4K-26 and B4K-36…B4K-38 on today's planned independent verification, if it is accepted",ODJ#OD-010.blocks[1]; ODM:62,yes
+OD-010,2,ID-NAMED,B4K-25,Draft wording of the review status of B4K-25 and the stage-2d entries,ODJ#OD-010.blocks[2]; ODM:62,yes
+OD-011,0,SECTION-OR-WORDING-LEVEL,,Restoring 'all controls rejected' for the popular-article checker,ODJ#OD-011.blocks[0]; ODM:72,yes
+OD-011,1,SECTION-OR-WORDING-LEVEL,,Whether later D3 article tasks can meet their controls success criterion,ODJ#OD-011.blocks[1]; ODM:72,yes
+OD-012,0,FAMILY-AMBIGUOUS,B4K,Review-status labelling of the B4k part of Section 3 in the 12-28 review package,ODJ#OD-012.blocks[0]; ODM:82,yes
+OD-012,1,SECTION-OR-WORDING-LEVEL,,Whether a second cross-provider audit of §§3.13–3.23 and §7.4 is planned,ODJ#OD-012.blocks[1]; ODM:82,yes
+OD-013,0,SECTION-OR-WORDING-LEVEL,,Final wording of the G7 stage-2c row in technical-report §10 and in the 12-28 review package,ODJ#OD-013.blocks[0]; ODM:92,yes

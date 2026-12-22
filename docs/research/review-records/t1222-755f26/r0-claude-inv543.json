@@ -1,0 +1,193 @@
+{
+  "schema": "gutlab-review-record/1",
+  "task_id": "t1222-755f26",
+  "task_title": "E2 Section-6 audit: independent cross-provider re-derivation and re-execution of E2S-01…E2S-08 (reproduction gap and review gap of a draft-cited family; size-bounded, pre-registered; no new physics, n",
+  "track": "C",
+  "task_author_provider": "codex",
+  "reviewer_provider": "claude",
+  "reviewer_model": "claude-opus-5-5",
+  "reviewer_session": "b9091498-9a98-44cf-920e-af2929804333",
+  "invocation_id": 543,
+  "reviewed_at": "2026-12-22T08:16:37+01:00",
+  "independence": "cross-provider",
+  "revision": 0,
+  "reviewed_patch_sha256": "831e27aa653f5eeef8e9c74f4a79c5d26e3cf3afb870a36b5b01f945769a99ad",
+  "integrated_revision": true,
+  "commit_sha": "26b87588e7f036d80fcd800f78e07f93b8ac5150",
+  "pr": "https://github.com/flackjap/the-grand-unifying-theory/pull/131",
+  "verdict": "accept",
+  "review": {
+    "verdict": "accept",
+    "summary": "The work holds up under independent checking. (1) Re-derivation: I re-derived by hand the binomial expectation of the historical E2-3 estimator (sim/e2_poisson_causal_network.cpp:229–257). Its term-by-term factorisation equals the E2S-07 G(p) after pulling out q^{N-3}. I also re-derived the four continuum apex values (−2, 0, +0.0144, +0.0144) in signature (−,+), and the boosted-phase identity cos(0.12(a/3+3b)/√2). (2) Quadrature: my own composite Gauss–Legendre code in raw (t,x) field definitions gives rest 0.0160742701, boost 0.0168915450, quadratic −1.9965338 and light 0.0032397. These agree with the author's Simpson values to about 1e-9 and with E2S-07 to within 5e-7. (3) Monte Carlo: rebuilding and re-running the author's splitmix64 code reproduced quadrature.csv byte-identically and the raw MC file hash in mc.sha256. My separate recomputation of the statistics matches mc_summary.csv. (4) V1 replay: re-running README steps 0–5 into scratch gave all 12 regenerated files byte-identical to the committed ones, O2-IDENTICAL, and the committed manifest verifies. (5) Mandatory checks: make verify and make replay-check pass. (6) Scope: the patch has 24 text files, all inside scope_paths. No frozen file was edited, and the hashes of both preregistrations, the seal and SHA256SUMS all verify. The headline negative result (the independent K=200 paired boost-minus-rest z = +2.66 does not reach the frozen 3-SE rejection) is reported honestly. It does not touch S1 UNSUPPORTED, which already rests on three continuum comparisons. All remaining findings are minor or suggestions: one inconsistency in per-entry labels (E2S-08 vs E2S-06), a missing power remark, one debatable correction proposal (E2S-04), one invalid command string, a weak layer control, an unclear note about concurrent execution, and one line-citation slip.",
+    "findings": [
+      {
+        "id": "R1",
+        "severity": "minor",
+        "target": "data/lab/e2_xverify_t1222-755f26/findings.csv (E2S-08 row); REPORT.md per-entry table",
+        "finding": "E2S-08 is marked CONFIRMED while E2S-06 is CONFIRMED-WITH-CORRECTION for the same reason. The E2S-08 register wording justifies S1 UNSUPPORTED with \"three of four continuum comparisons and the rest-versus-boost comparison are INCONSISTENT\", and the second half of that justification did not replicate in the independent ensemble (z=+2.66, CONSISTENT). The S1 verdict survives (REPORT V6 says so correctly), but the stated rationale needs the same qualification as E2S-06.",
+        "evidence": "CLAIMS_REGISTER.md:701 parenthetical. mc_summary.csv row boost-rest zcontinuum=2.6615. findings.csv: E2S-06 CONFIRMED-WITH-CORRECTION, E2S-08 CONFIRMED.",
+        "confidence": "high",
+        "requested_action": "Either mark E2S-08 CONFIRMED-WITH-CORRECTION with a proposed rewording that rests S1 on the three continuum INCONSISTENT verdicts (with the paired test given as the frozen K=400 result only), or state explicitly why the label differs from E2S-06."
+      },
+      {
+        "id": "R2",
+        "severity": "suggestion",
+        "target": "REPORT.md V2–V4 discussion; proposed E2S-06 qualification",
+        "finding": "The paired mismatch was expected a priori and the report should say so. The quadrature difference is 8.17e-4 (confirmed by my independent Gauss–Legendre, rest−boost = −8.1727e-4). The expected z against zero is then about 1.17 at the author's K=200 SE of 6.98e-4, and about 1.77 at the frozen K=400 SE of 4.63e-4. The frozen INCONSISTENT verdict (+3.27) therefore sits about 1.5 SE above its finite expectation (consistency.csv: +1.51). The robust evidence that the estimator's mean is not boost-invariant on the truncated diamond is the deterministic quadrature difference, not the statistical paired test.",
+        "evidence": "Reviewer GL quadrature: 0.0160742701 vs 0.0168915450. consistency.csv C-E2-3-boost-minus-rest-quad z=+1.51. mc_summary.csv boost-rest SE=0.000698.",
+        "confidence": "high",
+        "requested_action": "Add a one-sentence power statement (DERIVATION, premises: quadrature target and observed SE) to the E2S-06 qualification proposal. Do not present the mismatch as evidence about E2S-07."
+      },
+      {
+        "id": "R3",
+        "severity": "minor",
+        "target": "REPORT.md 'proposed D1/D2 qualifications'; findings.csv E2S-04",
+        "finding": "The CONFIRMED-WITH-CORRECTION for E2S-04 rests on the reading that the frozen audit §§4–5 require typicality rows for f_meas. In the frozen §4 table, the 'Archived value(s)' column lists only the d_MM values, and §5 applies TYPICAL/ATYPICAL to 'each archived single-seed number in §4'. Omitting the T-f rows is therefore arguably faithful to the frozen text. The author's recomputed T-f ranks (0.5725, 0.235, 0.1325, all TYPICAL) are correct (I reproduced them from ens_e2_2.csv), but asserting that rows are 'omitted' states an ambiguity as fact.",
+        "evidence": "research/track-c/E2-section6-audit/PREREG.md §4 table row E2-2a. Reviewer recomputation: f2 lo=229 hi=171, f3 94/306, f4 53/347.",
+        "confidence": "medium",
+        "requested_action": "Reword as: the frozen §4 is ambiguous about f_meas typicality; under the inclusive reading all three are TYPICAL. Consider CONFIRMED with a note rather than a correction."
+      },
+      {
+        "id": "R4",
+        "severity": "minor",
+        "target": "data/lab/e2_xverify_t1222-755f26/findings.csv (E2S-02 command field)",
+        "finding": "The evidence command recorded for E2S-02 is not executable: BSD sed rejects '43-111p'.",
+        "evidence": "sed -n '43-111p' sim/e2_poisson_causal_network.cpp → \"sed: 1: \"43-111p\": invalid command code -\"",
+        "confidence": "high",
+        "requested_action": "Replace with sed -n '43,111p' sim/e2_poisson_causal_network.cpp and regenerate SHA256SUMS.txt."
+      },
+      {
+        "id": "R5",
+        "severity": "suggestion",
+        "target": "V7(a) negative control (summary.py / negctl_layer.log)",
+        "finding": "The chosen layer control (middle coefficient −1) misses the target by 0.2–0.41, five orders of magnitude above the 5e-7 tolerance, so it barely tests the tolerance. A finer control the task explicitly allows, N−1 → N in the binomial, is also caught: in my independent quadrature it moves rest to 0.0157410 and boost to 0.0165552, a miss of about 3.3e-4.",
+        "evidence": "Reviewer run: python3 -I data/lab/scratch/rev/gl.py, case M=576 → rest 0.0157409831, boost 0.0165551547.",
+        "confidence": "high",
+        "requested_action": "Optionally add the N−1→N control to summary.py and negctl_layer.log."
+      },
+      {
+        "id": "R6",
+        "severity": "minor",
+        "target": "REPORT.md 'Execution limitations'; runs.json",
+        "finding": "The report says the first audit.py comparison ran 'while make ran', using a separate scratch timing log. That implies concurrent execution which runs.json does not record. The task forbids launching and polling background jobs. Impact is negligible (audit.py takes 0.35 s, was re-run sequentially, and the total recorded wall time is about 381 s, under the 1200 s cap), but the mode of execution should be stated.",
+        "evidence": "REPORT.md: 'The first audit.py comparison used a separate scratch timing log while make ran.' runs.json: make entry 07:09:40, 349 s; audit entry 07:15:35.",
+        "confidence": "medium",
+        "requested_action": "State whether a background job was used. If it was, record it as an operational deviation."
+      },
+      {
+        "id": "R7",
+        "severity": "minor",
+        "target": "PREREG.md / PREREG.sha256.txt provenance",
+        "finding": "The preregistration could not be committed (no git metadata), and an empty file was hashed at first. The claim that the hash came before the results rests only on the self-written runs.json and seal.txt. This is disclosed. The current hash verifies, and run.py asserts it on every run.",
+        "evidence": "shasum -a 256 PREREG.md = 6de9eae7…aa42e, which matches PREREG.sha256.txt. The REPORT execution-limitations paragraph discloses the empty-hash incident.",
+        "confidence": "high",
+        "requested_action": "None beyond keeping the disclosure. When integrating via PR, commit PREREG in its own first commit if possible."
+      },
+      {
+        "id": "R8",
+        "severity": "minor",
+        "target": "REPORT.md V1 paragraph (historical document line citations)",
+        "finding": "REPORT cites historical document lines '91–94' for the E2-2b rows. Line 91 is a table separator, and the N=7200 row (L_max 155) is at line 95, so the cited range leaves out one row it claims to have read.",
+        "evidence": "sed -n '91,95p' docs/Faza_E2_Kauzalna_Mreza_i_Lorencova_Simetrija.md; the register E2S-05 cites 92–95.",
+        "confidence": "high",
+        "requested_action": "Correct to 92–95."
+      }
+    ],
+    "reproduced": [
+      {
+        "cmd": "shasum -a 256 research/track-c/E2-section6-xverify-t1222-755f26/PREREG.md (compare with PREREG.sha256.txt)",
+        "matched": true,
+        "notes": "6de9eae7844f021b5ea530f30fa665582d81f383b73a082f7d445219026aa42e"
+      },
+      {
+        "cmd": "g++ -std=c++17 -O3 sim/lab/e2_xverify_t1222-755f26/independent.cpp -o $LAB_SCRATCH/rev/ind; ind > quad.csv; diff with data/lab/e2_xverify_t1222-755f26/quadrature.csv",
+        "matched": true,
+        "notes": "Byte-identical Simpson convergence table (256–2048 panels plus the middle −1 control)."
+      },
+      {
+        "cmd": "$LAB_SCRATCH/rev/ind 200 > mc; shasum -a 256 mc",
+        "matched": true,
+        "notes": "b275c11c… matches mc.sha256. Run took 5.6 s."
+      },
+      {
+        "cmd": "python3 -I (reviewer's own statistics on raw mc)",
+        "matched": true,
+        "notes": "Means, SEs and z-scores match mc_summary.csv: quad +0.38, light +6.72, rest +3.29, boost +6.56, boost−rest +2.66 vs 0 and +1.49 vs finite."
+      },
+      {
+        "cmd": "python3 -I data/lab/scratch/rev/gl.py (reviewer-written composite Gauss–Legendre, fields in raw (t,x), 4×16 to 16×24 nodes per axis)",
+        "matched": true,
+        "notes": "quad −1.9965337955, light 0.0032396926, rest 0.0160742701, boost 0.0168915450, rest−boost −0.0008172749. Converged at all three resolutions and within about 1.3e-9 of the author's Simpson values. Discriminating control: N−1→N gives rest 0.0157410, outside the 5e-7 tolerance."
+      },
+      {
+        "cmd": "sed-extracted README steps 0–5 of sim/lab/d2_section6 redirected to $LAB_SCRATCH/rev/v1 (bash -eo pipefail replay.sh)",
+        "matched": true,
+        "notes": "make_reimpl --check OK, O2-IDENTICAL, 400 seeds per test, 19 s. All 12 outputs are byte-identical to data/lab/d2_report/section6, including the 8 required files."
+      },
+      {
+        "cmd": "(cd data/lab/d2_report/section6 && shasum -a 256 -c SHA256SUMS.txt)",
+        "matched": true,
+        "notes": "All entries OK. The committed audit outputs are unmodified."
+      },
+      {
+        "cmd": "shasum -a 256 -c data/lab/e2_xverify_t1222-755f26/SHA256SUMS.txt; seal.txt with path normalisation",
+        "matched": true,
+        "notes": "23/23 OK. The seal verifies, so DERIVATION_E2-3.md, independent.cpp and summary.py are unchanged since sealing."
+      },
+      {
+        "cmd": "python3 -I recompute T-f2/f3/f4 typicality from ens_e2_2.csv with archived 0.250574/0.111828/0.047889",
+        "matched": true,
+        "notes": "Ranks 0.5725, 0.235, 0.1325, all TYPICAL, as in the author's verdicts.csv."
+      },
+      {
+        "cmd": "make verify (scratch copy of unchanged Makefile + sim/verify_regressions.cpp)",
+        "matched": true,
+        "notes": "SUMMARY: 30 passed, 0 failed"
+      },
+      {
+        "cmd": "make replay-check (scratch copy of unchanged Makefile + sim/replay_f1_h1_i1_fixed_tqli.cpp)",
+        "matched": true,
+        "notes": "REPLAY REGRESSION CHECKS: 82 passed, 0 failed. BOUNDARY SELF-TEST SUMMARY: 11/11. [PASS] --self-test-fail exited with status 1 as required. Took 346 s."
+      },
+      {
+        "cmd": "sed -n '43-111p' sim/e2_poisson_causal_network.cpp (findings.csv E2S-02 command)",
+        "matched": false,
+        "notes": "Invalid sed syntax on this host (finding R4)."
+      }
+    ],
+    "claim_dispositions": [
+      {
+        "statement": "All eight requested pipeline outputs reproduce byte-for-byte, and all published frozen verdicts agree with independent rule application.",
+        "disposition": "supported",
+        "notes": "My own replay gives byte-identity for all 8 files (plus 4 more). I checked the audit.py rule logic against the frozen §5 (strict tails, >390 of 400, |z|≤3, sample SE) and independently recomputed the T-f rows."
+      },
+      {
+        "statement": "The independently derived binomial expectation is algebraically equivalent to E2S-07. The four continuum values are -2, 0, +0.0144 and +0.0144.",
+        "disposition": "supported",
+        "notes": "Re-derived by hand: E[(1−e)^n] = q^M, E[n(1−e)^{n−1}] = Mp q^{M−1}, E[C(n,2)(1−e)^{n−2}] = C(M,2)p² q^{M−2}. Factoring q^{N−3} gives G(p) exactly. Box values checked in signature (−,+), including γ²(1−β²)=1."
+      },
+      {
+        "statement": "Independent Simpson quadrature gives massive-wave expectations 0.01607427015 at rest and 0.01689154629 boosted. All four independent ensemble means are within 3 SE of their finite expectations.",
+        "disposition": "supported",
+        "notes": "Reproduced the author's run bit-for-bit. My separate Gauss–Legendre agrees to about 1e-9. Finite-expectation |z| ≤ 1.54 for all four fields."
+      },
+      {
+        "statement": "The independent paired boost-minus-rest comparison gives +2.66 SE against zero, versus +3.27 SE in the original ensemble. The required classification agreement fails.",
+        "disposition": "supported_with_caveats",
+        "notes": "Numbers reproduced. Caveat (R2): with the finite expectation 8.17e-4, the expected z is about 1.17 at K=200 and about 1.77 at K=400, so the mismatch reflects low power plus a fluctuation in the frozen ensemble. It is not evidence against E2S-07."
+      },
+      {
+        "statement": "The original audit's S1 and S2 remain UNSUPPORTED. S3 remains SUPPORTED as an ensemble property of the supplied finite-window construction.",
+        "disposition": "supported_with_caveats",
+        "notes": "S1 is robust because three continuum INCONSISTENT verdicts reproduce independently (light +6.72, rest +3.29, boost +6.56). S2: my own reading of the source finds no multi-field propagation. S3: the V5 boost-window argument checks out (preimage bound 30γ(1+β)=90<110, unit Jacobian, candidates within 27<30, empty half-cone conditioning). Caveat R1: the E2S-08 rationale also cites the paired test, which did not replicate."
+      },
+      {
+        "statement": "All three preregistered negative controls were detected.",
+        "disposition": "supported_with_caveats",
+        "notes": "The logs and code confirm the layer, sign and CSV controls. The layer control is very coarse (R5). My N−1→N control is also caught."
+      }
+    ],
+    "independence_note": "I wrote my own composite Gauss–Legendre quadrature in pure Python (data/lab/scratch/rev/gl.py), using the historical (t,x) field definitions instead of the author's depth-coordinate rewrite. I used it to check the E2S-07 values and to run an N−1→N discriminating control. By hand, I re-derived the binomial expectation of the historical E2-3 kernel and its equivalence to E2S-07, the four continuum d'Alembertian values, the boosted-phase reduction, and the E2-1 window-law argument (V5) from the historical source lines. I rebuilt and re-ran the author's independent.cpp: quadrature and MC hash match. I recomputed the MC statistics with my own code. I replayed README steps 0–5 of sim/lab/d2_section6 into scratch and byte-compared all outputs. I verified every manifest, seal and preregistration hash. I recomputed the T-f typicality rows. I re-ran make verify and make replay-check on scratch copies of the unchanged sources. I did not write an independent Monte Carlo of my own. Instead, I code-reviewed independent.cpp line by line against the historical estimator and checked that it is not a copy of e2_reimpl.cpp. All my runs wrote only to data/lab/scratch/rev."
+  },
+  "note": "Recorded verbatim by the lab runner from its local invocation log, under owner decision OD-003 (option A). This record is provenance only. It does not change the status of any claim; claims-register updates require a reviewed lab PR."
+}

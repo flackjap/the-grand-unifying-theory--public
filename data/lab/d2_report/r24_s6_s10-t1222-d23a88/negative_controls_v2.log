@@ -1,0 +1,9 @@
+PASS control clean                                                   exit 1 expected only the disclosed C0 report-base line; FAIL C0 publication/2026-12/TECHNICAL_REPORT.md base hash 819ff619d445 does not match PREREG a2fb8c294bfe
+PASS control status-change E2S-06                                    exit 1 expected FAIL C1; FAIL C1 E2S-06 Status cell changed: 'UNREVIEWED' -> 'REVIEWED-SAME-PROVIDER'
+PASS control out-of-section edit §7.1                                exit 1 expected FAIL C2; FAIL C2 report insert base lines 668-667 -> new 668-669 outside the permitted sections (None/None): ''
+PASS control corrupted number +2.66->+2.76                           exit 1 expected FAIL C3; FAIL C3 report: token '$z$ = +2.66' not on the anchored line 'E2-3 four test fields'
+PASS control frozen K=400 verdict relabelled in E2S-06 claim cell    exit 1 expected FAIL C1; FAIL C1 other entry cells changed (none are pre-registered as changing in r17): [('E2S-06', 1)]
+PASS control archived fraction 0.111828->0.999999 (review R2)        exit 1 expected FAIL C3; FAIL C3 report: token ' 0.111828, 0.047889 (printed)' not on the anchored line '$f_{\\rm meas}$: 0.250574'
+PASS control §10.5 U10-20 count 12->13 IDENTICAL                     exit 1 expected FAIL C3; FAIL C3 report: token '12 IDENTICAL, 0 DIFFERS, 6 NOT-DETERMINED' not on the anchored line '| U10-20 |'
+PASS control §10.5 U10-20 setting 0.30->0.31 (declared literal)      exit 1 expected FAIL C6; FAIL C6 report line 'U10-20': undeclared or unchecked numbers ['0.31']; declared but absent ['0.30']
+negative controls: 8/8 behaved as required

@@ -1,0 +1,47 @@
+ok   A1-K: E2-2 ensemble size 400
+ok   A1-f2: archived 0.250574 below 229 above 171 ties 0 quantile 0.5725 -> TYPICAL
+ok   A1-f3: archived 0.111828 below 94 above 306 ties 0 quantile 0.2350 -> TYPICAL
+ok   A1-f4: archived 0.047889 below 53 above 347 ties 0 quantile 0.1325 -> TYPICAL
+ok   A1-audit-f2: audit row T-f2: TYPICAL / unlisted / 0.250574 229 171 0.5725
+ok   A1-audit-f3: audit row T-f3: TYPICAL / unlisted / 0.111828 94 306 0.235
+ok   A1-audit-f4: audit row T-f4: TYPICAL / unlisted / 0.047889 53 347 0.1325
+info A1-fullprec-f2: archived 0.25057382953181273 below 229 above 171 quantile 0.5725
+info A1-fullprec-f3: archived 0.11182809123649459 below 94 above 306 quantile 0.2350
+info A1-fullprec-f4: archived 0.047888595438175273 below 52 above 348 quantile 0.1300
+ok   A2-bias2: mean d_MM-d = -0.000173 (rounds -0.0002)
+ok   A2-bias3: mean d_MM-d = +0.001510 (rounds +0.0015)
+ok   A2-bias4: mean d_MM-d = +0.000821 (rounds +0.0008)
+ok   A2-z-f2: consistency.csv z=+0.31
+ok   A2-z-f3: consistency.csv z=-0.64
+ok   A2-z-f4: consistency.csv z=+0.03
+ok   A3-K400: K=400 mean 0.00151481 SE 0.000463029 z +3.2715; consistency.csv z=+3.27 INCONSISTENT (frozen)
+ok   A3-K400-quad: vs exact finite value z=+1.51 CONSISTENT
+ok   A3-K200-zero: z vs zero +2.6615 -> CONSISTENT
+ok   A3-K200-finite: z vs exact finite +1.4907 -> CONSISTENT
+ok   A3-K200-finite-sign: exact finite boost-minus-rest 0.00081728
+ok   A4-light: K=200 vs continuum z +6.72 INCONSISTENT; K=400 +8.13 INCONSISTENT
+ok   A4-rest: K=200 vs continuum z +3.29 INCONSISTENT; K=400 +3.76 INCONSISTENT
+ok   A4-boost: K=200 vs continuum z +6.56 INCONSISTENT; K=400 +7.41 INCONSISTENT
+ok   A4-quad: K=200 vs continuum z +0.38 CONSISTENT; K=400 -1.30 CONSISTENT
+ok   A6-quad: Simpson -1.9965338465 vs GL -1.9965338
+ok   A6-light: Simpson 0.0032396942 vs GL 0.0032397
+ok   A6-rest: Simpson 0.0160742702 vs GL 0.0160743
+ok   A6-boost: Simpson 0.0168915463 vs GL 0.0168915
+ok   A6-diff: boost minus rest 0.00081727614
+ok   A7-S1: S1 UNSUPPORTED/UNSUPPORTED
+ok   A7-S2: S2 UNSUPPORTED/UNSUPPORTED
+ok   A7-S3: S3 SUPPORTED/SUPPORTED
+ok   A7-S4: S4 NOT-ASSESSED/NOT-ASSESSED
+ok   A7-nolabelmoved: audit labels that differ from original: none
+info findings.csv: E2S-01=CONFIRMED, E2S-02=CONFIRMED, E2S-03=CONFIRMED, E2S-04=CONFIRMED-WITH-CORRECTION, E2S-05=CONFIRMED, E2S-06=CONFIRMED-WITH-CORRECTION, E2S-07=CONFIRMED, E2S-08=CONFIRMED
+ok   B3-cmp: E2 replay: 8 files + overall REPRODUCED-BYTE-IDENTICAL, O2-IDENTICAL
+ok   B1-G3: OVERALL NOT-DETERMINED; counts: IDENTICAL 12, DIFFERS 0, NOT-DETERMINED 6
+info B1 NOT-DETERMINED items: [('C2 bracket.csv non-timing cells', 'all'), ('C3 summary.txt non-timing tokens', 'all'), ('I5 n_neg/sign detQ', 'B'), ('I6 outcome', 'B'), ('I7 eigenvalue location (statement)', 'B'), ('I8 dgeev vs location', 'B')]
+ok   B1-G3-A: #A I5-I8 IDENTICAL
+ok   B2-B6d: governing {'stage1': 'REPRODUCED-BYTE-IDENTICAL', 'stage2a': 'REPRODUCED-BYTE-IDENTICAL'}; 13 binding items
+info review record t1221-0eef92: ['accept']
+info review record t1221-ce8775: ['accept']
+info review record t1221-6e3d9b: ABSENT from snapshot
+info review record t1221-2888a9: ABSENT from snapshot
+info review record t1222-755f26: ABSENT from snapshot
+RECHECK: PASS (0 failures)
