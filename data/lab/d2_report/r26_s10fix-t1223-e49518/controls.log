@@ -1,0 +1,17 @@
+# r26 negative controls (seed 20261223, order shuffled); baseline on corrected files: exit=0 check_r26: 0 failures -> PASS
+C06	REJECTED	restore wrong README path on 1004	exit=1	P: line 1004 contains forbidden phrase 'replay of `sim/lab/e2_xverify_t1222-755f26/README.md` (steps 0–5)'	+1 more
+C07	REJECTED	delete the D1 r19 header	exit=1	E2: need exactly one D1 r19 header placed before the D1 r18 header (found 0)	+8 more
+C04	REJECTED	change E2S-01 Status cell	exit=1	E2: register differs from base outside the r19 block and the r17 erratum	
+C03	REJECTED	reintroduce undated absence phrase on 1038	exit=1	A: line 1038 contains an undated 'this snapshot' phrase	+5 more
+C05	REJECTED	edit unlisted report line 983	exit=1	E1: report differs from base outside lines (982, 991, 1003, 1004, 1022, 1038) (or line count changed)	
+C08	REJECTED	alter original r17 text	exit=1	E2: register differs from base outside the r19 block and the r17 erratum	+1 more
+C01	REJECTED	revert F1 count to 12	exit=1	P: line 982 contains forbidden phrase '12 stage-2b solves'	+2 more
+C10	REJECTED	state the 6e-R1 owner question resolved	exit=1	P: line 1003 lacks required phrase 'OPEN'	+1 more
+C12	REJECTED	revert F5 wording	exit=1	P: line 1022 contains forbidden phrase 'differ only through the wall-time lines'	
+C13	REJECTED	change E2S-01 Kind cell	exit=1	E2: register differs from base outside the r19 block and the r17 erratum	
+C02	REJECTED	drop 'owner disposition requested' (F3)	exit=1	P: line 1003 lacks required phrase 'owner disposition requested'	
+C15	REJECTED	drop the r17 erratum pointer	exit=1	E3: r17 phrase not followed by the dated D1 r19 erratum pointer	
+C14	REJECTED	undated 'this snapshot' about t1222-755f26 on 1004	exit=1	A: line 1004 contains an undated 'this snapshot' phrase	+2 more
+C09	REJECTED	cite a nonexistent file on 1004	exit=1	X: line 1004 cites missing path sim/lab/e2_xverify_t1222-755f26/driver.py	
+C11	REJECTED	drop the §10.4 G6 pointer on 991	exit=1	P: line 991 lacks required phrase 't1220-930aba'	+1 more
+controls: 15/15 rejected -> PASS

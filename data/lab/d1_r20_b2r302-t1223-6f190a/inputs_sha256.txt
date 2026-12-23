@@ -1,0 +1,20 @@
+# SHA-256 of the fixed inputs, task t1223-6f190a. start = 2026-12-23 12:52 CET (before any work); end = after all edits and runs
+# start
+842f0c2225d392e8b6bcd7a16f930668967615a5087dc4968ffbb973b16580b7  data/lab/b2_refine.csv
+b05d1b0b4bc61e23d4deb3e7a96fb30be41dfc95cb376fd6b5dc97ddf49368b6  data/lab/b2_mfls_branch.csv
+3b07df9b893206860767a193b2e0a87937deb037a5710e6fbb95dc6107dcc1ac  data/lab/b2_prec.csv
+feb9e3a7586017b85c17c209c8f965494caeb795fe9b4e9c1a47449c455866b8  data/lab/b2_summary.txt
+3ccdb5529b2791f4441165620441fe1eccd6aedacff79460c4bb1f6b82d3f6ba  docs/research/review-records/t1129-d71986/r3-codex-inv52.json
+aa4fb6ac040be9802eb90c406f12893794eee65d2ce677435eac113344670b30  sim/lab/b2_analyze.py
+e1274aa7ebf3aa13409a280e7f11b4a6fbbc854e52aefd2b35926cecbb7c2ce5  research/track-b/B2_MFLS_BRANCH_CRITERIA.md
+# sim/lab/d1_register/* (47 files): combined digest of the per-file list at start b9987631bee85c00f7d70862ab9becbe27f739751f4315f8d65814f4a9c996a0
+# end
+842f0c2225d392e8b6bcd7a16f930668967615a5087dc4968ffbb973b16580b7  data/lab/b2_refine.csv
+b05d1b0b4bc61e23d4deb3e7a96fb30be41dfc95cb376fd6b5dc97ddf49368b6  data/lab/b2_mfls_branch.csv
+3b07df9b893206860767a193b2e0a87937deb037a5710e6fbb95dc6107dcc1ac  data/lab/b2_prec.csv
+feb9e3a7586017b85c17c209c8f965494caeb795fe9b4e9c1a47449c455866b8  data/lab/b2_summary.txt
+3ccdb5529b2791f4441165620441fe1eccd6aedacff79460c4bb1f6b82d3f6ba  docs/research/review-records/t1129-d71986/r3-codex-inv52.json
+aa4fb6ac040be9802eb90c406f12893794eee65d2ce677435eac113344670b30  sim/lab/b2_analyze.py
+e1274aa7ebf3aa13409a280e7f11b4a6fbbc854e52aefd2b35926cecbb7c2ce5  research/track-b/B2_MFLS_BRANCH_CRITERIA.md
+# sim/lab/d1_register/* (47 files): combined digest at end b9987631bee85c00f7d70862ab9becbe27f739751f4315f8d65814f4a9c996a0
+RESULT: all 54 input hashes unchanged start to end

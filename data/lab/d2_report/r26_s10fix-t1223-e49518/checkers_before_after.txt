@@ -1,0 +1,75 @@
+# existing checkers, run unmodified (python3 -I -B, cwd = tree copy, 60 s timeout): before
+sim/lab/d1_register/check_register.py	exit=1	RESULT: FAIL (37 problems)
+sim/lab/d2_report/check_section10.py	exit=1	check_section10: 59 units, 3 failures -> FAIL
+sim/lab/d2_report/check_section11.py	exit=1	check_section11: 70 units, 61 in-scope open entries, 61 audit rows (CONSISTENT 52, NOT-CITED 6, STALE-OPEN 3), 4 failures -> FAIL
+sim/lab/d2_report/check_section3.py	exit=1	RESULT: FAIL (4 failures; rules R2,S0)
+sim/lab/d2_report/check_section3_b4k.py	exit=1	RESULT FAIL (19 failing checks; rules: N,S)
+sim/lab/d2_report/check_section4_c1a.py	exit=1	RESULT: FAIL (3 failures; rules S0,U1)
+sim/lab/d2_report/check_section4_force.py	exit=1	RESULT: FAIL (63 failures; rules N1,N2,S0,U2,V1)
+sim/lab/d2_report/check_section4_force_r6.py	exit=1	RESULT: FAIL (40 failures; rules INNER-A1,INNER-A2,INNER-N1,INNER-U1,INNER-V1,NT6,S0R6)
+sim/lab/d2_report/check_section7.py	exit=1	RESULT: FAIL (21 failures; rules A1,A2,N1,S0,U1)
+sim/lab/d2_report/check_section8.py	exit=1	check_section8: 89 units, 4 failures -> FAIL
+sim/lab/d2_report/r18_s3b4k/check_r18.py	exit=1	RESULT FAIL (2)
+sim/lab/d2_report/r19_b4s_s4/check_r19.py	exit=1	RESULT FAIL (7)
+sim/lab/d2_report/r20_c1a_s4/check_r20.py	exit=1	RESULT FAIL (80)
+sim/lab/d2_report/r21_s8/check_r21.py	exit=1	check_r21: 13 edits, 22 register citations checked, 18 failures -> FAIL
+sim/lab/d2_report/r22_s10/check_r22.py	exit=1	check_r22: 7 failures -> FAIL
+sim/lab/d2_report/r23_s7/check_r23.py	exit=1	RESULT: FAIL (4 failures; rules C1-REGISTER-HASH,C2-PREFIX,C2-SUFFIX,C9-LOCATOR)
+sim/lab/d2_report/r24_s6_s10-t1222-d23a88/check_r24.py	exit=2	check_r24.py: error: the following arguments are required: --base-report, --base-register
+sim/lab/d2_report/section1-t1222-d40302/check_section1.py	exit=1	RESULT: FAIL (3)
+sim/lab/d2_report/section2-t1222-d60bf4/check_section2.py	exit=1	RESULT: FAIL (169 failures; rules H,Q)
+sim/lab/d2_report/section9-t1218-fb2b1d/check_section9.py	exit=0	RESULT: PASS (0 failures)
+
+# existing checkers, run unmodified (python3 -I -B, cwd = tree copy, 60 s timeout): after
+sim/lab/d1_register/check_register.py	exit=1	RESULT: FAIL (37 problems)
+sim/lab/d2_report/check_section10.py	exit=1	check_section10: 59 units, 3 failures -> FAIL
+sim/lab/d2_report/check_section11.py	exit=1	check_section11: 70 units, 61 in-scope open entries, 61 audit rows (CONSISTENT 52, NOT-CITED 6, STALE-OPEN 3), 4 failures -> FAIL
+sim/lab/d2_report/check_section3.py	exit=1	RESULT: FAIL (4 failures; rules R2,S0)
+sim/lab/d2_report/check_section3_b4k.py	exit=1	RESULT FAIL (19 failing checks; rules: N,S)
+sim/lab/d2_report/check_section4_c1a.py	exit=1	RESULT: FAIL (3 failures; rules S0,U1)
+sim/lab/d2_report/check_section4_force.py	exit=1	RESULT: FAIL (63 failures; rules N1,N2,S0,U2,V1)
+sim/lab/d2_report/check_section4_force_r6.py	exit=1	RESULT: FAIL (40 failures; rules INNER-A1,INNER-A2,INNER-N1,INNER-U1,INNER-V1,NT6,S0R6)
+sim/lab/d2_report/check_section7.py	exit=1	RESULT: FAIL (21 failures; rules A1,A2,N1,S0,U1)
+sim/lab/d2_report/check_section8.py	exit=1	check_section8: 89 units, 4 failures -> FAIL
+sim/lab/d2_report/r18_s3b4k/check_r18.py	exit=1	RESULT FAIL (2)
+sim/lab/d2_report/r19_b4s_s4/check_r19.py	exit=1	RESULT FAIL (6)
+sim/lab/d2_report/r20_c1a_s4/check_r20.py	exit=1	RESULT FAIL (80)
+sim/lab/d2_report/r21_s8/check_r21.py	exit=1	check_r21: 13 edits, 22 register citations checked, 18 failures -> FAIL
+sim/lab/d2_report/r22_s10/check_r22.py	exit=1	check_r22: 7 failures -> FAIL
+sim/lab/d2_report/r23_s7/check_r23.py	exit=1	RESULT: FAIL (4 failures; rules C1-REGISTER-HASH,C2-PREFIX,C2-SUFFIX,C9-LOCATOR)
+sim/lab/d2_report/r24_s6_s10-t1222-d23a88/check_r24.py	exit=2	check_r24.py: error: the following arguments are required: --base-report, --base-register
+sim/lab/d2_report/r26_s10fix-t1223-e49518/check_r26.py	exit=0	check_r26: 0 failures -> PASS
+sim/lab/d2_report/section1-t1222-d40302/check_section1.py	exit=1	RESULT: FAIL (3)
+sim/lab/d2_report/section2-t1222-d60bf4/check_section2.py	exit=1	RESULT: FAIL (169 failures; rules H,Q)
+sim/lab/d2_report/section9-t1218-fb2b1d/check_section9.py	exit=0	RESULT: PASS (0 failures)
+
+# full-output diffs (before vs after tree copy), unmodified checkers
+## check_register
+918c918
+<   0a78c128459d6f3e08d380a4897856be2de072deece8f982ba1a7c3c82592beb  publication/2026-12/CLAIMS_REGISTER.md
+---
+>   38dcf890ee8f72b23bae4bdb0e9b9254e464d3a9e284f9bacf6dec6db1650d4b  publication/2026-12/CLAIMS_REGISTER.md
+921c921
+<   2ae9776b175d888a8aad0279d9250eee42a881a6885601b9606dea6f11abd6a2  publication/2026-12/TECHNICAL_REPORT.md
+---
+>   8111230a011cb4eb170237a54c76562d239c74409f494bb829a9abae635992ed  publication/2026-12/TECHNICAL_REPORT.md
+(diff exit 0)
+## check_section10
+(diff exit 0)
+## check_r19
+6c6
+< FAIL register: reversed text differs from the pinned lines (first differing pinned lines [34, 36, 38, 40, 42], 1441 vs 1389 lines): an undeclared change
+---
+> FAIL register: reversed text differs from the pinned lines (first differing pinned lines [34, 36, 38, 40, 42], 1447 vs 1389 lines): an undeclared change
+8,9c8
+< FAIL G-35: numerals not in the declared primary sources: [5.323091e-08, 5.43223e-08, 12.0]
+< FAIL G-41: numerals not in the declared primary sources: [2.0, 4.0]
+---
+> FAIL G-35: numerals not in the declared primary sources: [5.323091e-08, 5.43223e-08]
+12c11
+< RESULT FAIL (7)
+---
+> RESULT FAIL (6)
+(diff exit 0)
+## check_r22
+(diff exit 0)

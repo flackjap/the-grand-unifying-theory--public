@@ -1,0 +1,4 @@
+report base mode: G3-masked
+units checked: U-23, U-G3, U-H, U-RN, r18/B4K-30, r18/B4K-31
+coverage: 18 items; by t1221-0eef92 12, by t1222-5d975e 4, by composition 2, NOT-DETERMINED 0
+RESULT: PASS (0 failures; rules K0-K10)

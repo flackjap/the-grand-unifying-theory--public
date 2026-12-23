@@ -1,0 +1,33 @@
+R14: 248 of 248 r4 rows unchanged in Claim, Kind, Scope and Source
+R15: 52 source items (negative=14, open=12, verdict=26), 52 crosswalk rows
+R16: 87 sentences in 22 texts, 28 with verdict words, all approved and none affirming a limit hold/fail
+R17: 265 of 265 r5 rows unchanged in Claim, Kind, Scope and Source
+R15: 38 source items (claim=11, limitation=4, open=7, prediction=7, result=3, verdict=6), 38 crosswalk rows
+R18: 8 verdict words checked; 246 sentences in 23 texts (5 r6 sections), 9 with proof/stability/bound words, all negated
+R19: 283 of 283 r6 rows unchanged in Claim, Kind, Scope and Source
+R20: 283 of 283 statuses equal the r6 baseline
+R21: 14 r7 notes checked (verdict words, source lines, citations, correction phrases)
+R22: 5 factor-one occurrences, all negated or withdrawn; 12 required and 4 forbidden TR phrases checked
+R23: 283 of 283 r7 rows unchanged in Claim, Kind, Scope and Source
+R24: 283 of 283 statuses equal the r7 baseline
+R25: 15 r8 notes checked (exact set, verdict words, source lines, citations, correction phrases)
+R26 (rev2): 2 sentences or lines citing an entry with a suppression rule assert suppression
+R26: 2 TR sections, 2 TR rows, 4 article sentences citing listed entries, 0 forbidden-token hits
+R27: 283 of 283 r8 statuses unchanged; 14 declared r9 rows present
+R28: 47 register tags in Section 6 checked
+R27/R28: 0 problems
+R29: 297 of 297 statuses equal the r9 baseline; 297 register rows
+R29a (r2): claim table has 297 body lines, 297 distinct baseline IDs, 0 claim-like lines outside it
+R30: 13 r10 notes checked (exact set, verdict words against source lines, locators, citations, phrases)
+R30b (r2): r10 table has 13 body lines, exactly the 13 declared items
+R31: header, 6 forbidden patterns, 4 attribution sentences (all conditional), 5 sections, 3 rows, 169 register tags checked
+R31a/R31b (r1): 14 attribution sentences affirmatively conditional and undenied; 2 presupposition sentences conditional on cluster correspondence; 3 r1 sections
+R31d (r3): 907 logical blocks (9 soft-wrapped over several lines); 14 attribution and 2 presupposition sentences, all conditional
+R31e (r4): 5 forbidden patterns, 0 hits in 2254 lines and logical blocks of the technical report and the article; 2 required article caveats present
+R29-R31: 0 problems
+R32: 297 of 297 statuses and 297 of 297 Claim/Kind/Scope/Source cell hashes equal the r10 baseline; 297 register rows
+R33: 17 r11 notes checked (exact set, verdict words against verdicts.csv and VERIFICATION.md lines, locators, phrases, Reviews flags, values)
+R34: header, 6 forbidden patterns and the R_0=36 joint-limit rule over 2254 lines and blocks of the technical report and the article, 4 units, 15 register tags, 1 article phrases
+R32-R34: 0 problems
+status rule: hash 2bf92c72b003ecd1 matches the value recorded before any r2 status change
+RESULT: PASS (all numeric tokens mapped and matched)

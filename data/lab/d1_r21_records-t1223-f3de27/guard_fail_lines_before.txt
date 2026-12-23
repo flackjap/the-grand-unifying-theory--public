@@ -1,0 +1,5 @@
+FAIL: R31a: technical report line 796 attributes without an affirmative conditional on the cluster-correspondence premise: The rule (a) FAIL stays counted as a FAIL by pre-registration." No `dgeev` split-type attribution of a particular pair is made at this setti
+FAIL: R31a: technical report line 811 attributes without an affirmative conditional on the cluster-correspondence premise: the rule (a) FAILs remain counted." No `dgeev` split-type attribution of a particular pair is made at these settings (none is in the Claim c
+FAIL: R31: technical report row U7-37 lacks 'cluster-correspondence premise'
+FAIL: R31d: block at line 796 attributes without an affirmative conditional on the cluster-correspondence premise: The rule (a) FAIL stays counted as a FAIL by pre-registration." No `dgeev` split-type attribution of a particular pair is made at this setti
+FAIL: R31d: block at line 811 attributes without an affirmative conditional on the cluster-correspondence premise: the rule (a) FAILs remain counted." No `dgeev` split-type attribution of a particular pair is made at these settings (none is in the Claim c

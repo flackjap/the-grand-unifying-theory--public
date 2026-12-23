@@ -1,0 +1,27 @@
+# D3 r4 (task t1223-66c8d0) input hashes, SHA-256
+# pre-edit (recorded 2026-12-23 before any edit; article and register match the audit-pinned values)
+e16d654b87a6990fbffe4775be5929512b41422ca10a8d928074afaa886a5172  publication/2026-12/POPULAR_SCIENCE_ARTICLE.md
+38dcf890ee8f72b23bae4bdb0e9b9254e464d3a9e284f9bacf6dec6db1650d4b  publication/2026-12/CLAIMS_REGISTER.md
+b744c5f4002a25322a8e9736f5f26a1edd459f48c9f66de82312f4badb77248d  sim/lab/d3_article/README.md
+24257928f334e4390ff5e272643f77eeb95ddedbb552166ecd0fd5d5308d0dfa  sim/lab/d3_article/approved_headings.txt
+c44bc59391ec934940a2a59518dbf7e2d18eb97d74b53c805992e9eda7f93dbd  sim/lab/d3_article/check_article.py
+58fa02b13d46be2f0cc83f08176bb0aae3133d8f33c308f12cab4679412a90d0  sim/lab/d3_article/forbidden_phrases.txt
+fe07dcd441f23fc02d5f103930ee95115c2c7c8bb6c32d1c09ec47fed5bc08a0  sim/lab/d3_article/run_controls.py
+6a2ce5a05c4d269c799d5f3cec52537c67b10b5b0a7eac70d3f01abd81eb814c  sim/lab/d3_article/untagged_allowlist.txt
+065f09eff75b7cff3c4935ae3ffa889cde86bb03ec1713360063b4c3396f51d8  data/lab/d3_article/check_pass.log
+5cebf9510b8d028b56cbce436574acb6fe0a4a37bf42b14267438048715ec589  data/lab/d3_article/controls.txt
+# post-edit (verify: sed -n '/^# post-edit/,$p' data/lab/d3_article/r4/inputs_sha256.txt | grep -v '^#' | shasum -a 256 -c)
+13eb381e710cce1925d745a73c73c1cd02bbb6ae8a1d2257d68ca6303fe3f210  publication/2026-12/POPULAR_SCIENCE_ARTICLE.md
+38dcf890ee8f72b23bae4bdb0e9b9254e464d3a9e284f9bacf6dec6db1650d4b  publication/2026-12/CLAIMS_REGISTER.md
+8111230a011cb4eb170237a54c76562d239c74409f494bb829a9abae635992ed  publication/2026-12/TECHNICAL_REPORT.md
+b744c5f4002a25322a8e9736f5f26a1edd459f48c9f66de82312f4badb77248d  sim/lab/d3_article/README.md
+24257928f334e4390ff5e272643f77eeb95ddedbb552166ecd0fd5d5308d0dfa  sim/lab/d3_article/approved_headings.txt
+c44bc59391ec934940a2a59518dbf7e2d18eb97d74b53c805992e9eda7f93dbd  sim/lab/d3_article/check_article.py
+58fa02b13d46be2f0cc83f08176bb0aae3133d8f33c308f12cab4679412a90d0  sim/lab/d3_article/forbidden_phrases.txt
+fe07dcd441f23fc02d5f103930ee95115c2c7c8bb6c32d1c09ec47fed5bc08a0  sim/lab/d3_article/run_controls.py
+6a2ce5a05c4d269c799d5f3cec52537c67b10b5b0a7eac70d3f01abd81eb814c  sim/lab/d3_article/untagged_allowlist.txt
+0c76ffd86ecbb8c51d190545abd8d32eb81fb2c1c6834c402339f5e515c095be  data/lab/d3_article/check_pass.log
+9ab42094d67f856bd73416fdf5f0761d4bb0daae5551a15feef404071b7492e9  data/lab/d3_article/controls.txt
+1d4910eb8c8308f6953ec65635514e1cfa33d291d5713d48c0a817b6423b42bf  data/lab/d3_article/r4/edits.py
+9355b8c428fa9347e86f85ab1772f8ed1395588e4bc93337f544874529930949  data/lab/d3_article/r4/diff_sentences.py
+a7eb02d922e29cabf0f48b3d6fab0237c142127aa3e4302ae5704bf6700bd0ba  data/lab/d3_article/r4/diff_sentences.txt

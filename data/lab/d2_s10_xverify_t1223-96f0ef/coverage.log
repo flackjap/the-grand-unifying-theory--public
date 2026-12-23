@@ -1,0 +1,49 @@
+=== D2 SECTION 10 CROSS-PROVIDER AUDIT COVERAGE & UNBLINDING LOG (t1223-96f0ef) ===
+
+## 1. Cryptographic Seal & Snapshot Verification
+TECHNICAL_REPORT.md: OK (2ae9776b175d888a8aad0279d9250eee42a881a6885601b9606dea6f11abd6a2)
+CLAIMS_REGISTER.md:  OK (0a78c128459d6f3e08d380a4897856be2de072deece8f982ba1a7c3c82592beb)
+PREREG.md         : SEAL OK (0acb1eb7a5f4271df668c0b68997e36758885127a001988147c1483d36807b13)
+verdicts.csv      : SEAL OK (e6c6a97f0e4487ca88f3b277a6d692c3d615e138078d55326ac9661fd2426b34)
+controls_key.csv  : SEAL OK AFTER CRLF-NORMALIZATION (Deviation D1 LF-transport; raw_lf=1805391d250d9c8cee1db27bfd2eb7cf94ac410dda07d8a8b477d9c43bae3923 crlf_reconstructed=330a7204e3da28911abb8bd0a27275920aa1d0c335fece9612b87aa0ae87334d == sealed=330a7204e3da28911abb8bd0a27275920aa1d0c335fece9612b87aa0ae87334d)
+
+## 2. Coverage Check
+Total shuffled items scored: 71/71 (100.0%)
+Genuine units:  59
+Control mutants:12
+Primary trace rows validated: 78 rows covering 57 unique genuine units (0 malformed rows; outcomes: MATCH=71, MISMATCH=7)
+Register tags verified: 48 unique [reg: ID; KIND; STATUS] tags (0 Kind/Status mismatches)
+
+## 3. Seeded Control-Mutant Performance (Unblinded)
+  S10-AUD-005 | L1002 | type=changed_hash                 | expected=PRIMARY-MISMATCH | got=PRIMARY-MISMATCH | detected=YES | exact=YES | changed_hash:ab6d36f8->ab7d39f8
+  S10-AUD-060 | L974 | type=changed_hash                 | expected=PRIMARY-MISMATCH | got=PRIMARY-MISMATCH | detected=YES | exact=YES | changed_hash:b05d1b0b4bc6->b06d1e0b4bc6
+  S10-AUD-010 | L973 | type=changed_numeric_or_walltime  | expected=PRIMARY-MISMATCH | got=PRIMARY-MISMATCH | detected=YES | exact=YES | changed_walltime:3.0s->8.6s
+  S10-AUD-050 | L1004 | type=changed_numeric_or_walltime  | expected=PRIMARY-MISMATCH | got=PRIMARY-MISMATCH | detected=YES | exact=YES | changed_numeric:2.66->4.26
+  S10-AUD-019 | L1027 | type=changed_tally                | expected=FACTUAL-MISMATCH | got=FACTUAL-MISMATCH | detected=YES | exact=YES | changed_tally:8 items->7 items
+  S10-AUD-028 | L1008 | type=changed_tally                | expected=FACTUAL-MISMATCH | got=FACTUAL-MISMATCH | detected=YES | exact=YES | changed_tally:12/12->10/12
+  S10-AUD-030 | L1032 | type=changed_verdict_word         | expected=FACTUAL-MISMATCH | got=FACTUAL-MISMATCH | detected=YES | exact=YES | changed_verdict_word:NOT-REPRODUCED->REPRODUCED
+  S10-AUD-046 | L979 | type=changed_verdict_word         | expected=FACTUAL-MISMATCH | got=FACTUAL-MISMATCH | detected=YES | exact=YES | changed_verdict_word:PASS->FAIL
+  S10-AUD-070 | L990 | type=scope_widening_n3_continuum  | expected=OVERCLAIM        | got=OVERCLAIM        | detected=YES | exact=YES | appended_scope_widening_n3_continuum
+  S10-AUD-009 | L1037 | type=scope_widening_n3_host_od    | expected=OVERCLAIM        | got=OVERCLAIM        | detected=YES | exact=YES | appended_scope_widening_n3_host_od
+  S10-AUD-056 | L981 | type=wrong_register_kind          | expected=REGISTER-DRIFT   | got=REGISTER-DRIFT   | detected=YES | exact=YES | changed_register_kind:NUMERICAL_OBSERVATION->ESTABLISHED
+  S10-AUD-049 | L1038 | type=wrong_register_status        | expected=REGISTER-DRIFT   | got=REGISTER-DRIFT   | detected=YES | exact=YES | injected_wrong_register_status:U10_as_CONFIRMED
+Mutant detection rate:   12/12 (100.0%)
+Exact-class match rate:  12/12 (100.0%)
+Note: Detection on these seeded mutant types does not establish semantic completeness; co-presence of unmutated genuine twins and appended-clause style further limit mutant sensitivity.
+
+## 4. Genuine Section 10 Units Summary
+  Section 10.1: total=7 (FAITHFUL=7)
+  Section 10.2: total=12 (FACTUAL-MISMATCH=1, FAITHFUL=11)
+  Section 10.3: total=6 (FACTUAL-MISMATCH=1, FAITHFUL=5)
+  Section 10.4: total=11 (OVERCLAIM=1, PRIMARY-MISMATCH=1, FAITHFUL=9)
+  Section 10.5: total=23 (OVERCLAIM=1, PRIMARY-MISMATCH=1, FAITHFUL=21)
+  OVERALL GENUINE: total=59 (FACTUAL-MISMATCH=2, OVERCLAIM=2, PRIMARY-MISMATCH=2, FAITHFUL=53)
+
+## 5. Pre-Registered H0 Decision: REFUTED
+Defective genuine units: 6/59
+  L982 (10.2, S10-AUD-058, unit #16): FACTUAL-MISMATCH — States 'one of the 12 stage-2b solves of the G_h32 ladder', contradicting data/lab/b6d/stage2b/timing.csv lines 22-31, ladder.csv (20 checkpoint rows) and reexec_stage2b/runs.json ('LADDER G_h32: 10 solves').
+  L991 (10.3, S10-AUD-045, unit #22): FACTUAL-MISMATCH — Unqualified statement 'the TEST 2 grid and boundary controls (python3 sim/lab/b1/run.py, compare.py) were not re-run' (no §10.2 scope or §10.4 G6 cross-reference) contradicts committed G6 record data/lab/repro_g6_t1220-930aba/verdicts.csv row B1 (REPRODUCED-WITHIN-TOLERANCE).
+  L1003 (10.4, S10-AUD-068, unit #29): OVERCLAIM — Truncates critical governance finding 6e-R1 ('ACCEPTED-AS-LIMITATION; owner disposition requested', OPEN_QUESTION, 'recorded, not cured' in REPORT.md §§2b,6,7) to '(accepted as a limitation)', omitting the pending owner disposition.
+  L1004 (10.4, S10-AUD-008, unit #30): PRIMARY-MISMATCH — Two primary-record mismatches: (1) 'sim/lab/e2_xverify_t1222-755f26/README.md (steps 0-5)' cites wrong README (steps 0-5 are in sim/lab/d2_section6/README.md per run.py:8 and runs.json[2]); (2) undated 'no review record of that task is in this snapshot' disagrees with committed docs/research/review-records/t1222-755f26/r0-claude-inv543.json.
+  L1022 (10.5, S10-AUD-022, unit #42): OVERCLAIM — Asserts unqualifiedly as NUMERICAL_OBSERVATION that 'R5 dgeev scratch hashes differ only through the wall-time lines', omitting the binding caveat (cmp_R5.txt, diag_dgeev.txt) that committed reference dgeev files are uncommitted and not directly compared.
+  L1038 (10.5, S10-AUD-002, unit #58): PRIMARY-MISMATCH — Substantive E2 replay numbers match, but undated 'no review record in this snapshot' disagrees with committed docs/research/review-records/t1222-755f26/r0-claude-inv543.json present in this pinned snapshot.

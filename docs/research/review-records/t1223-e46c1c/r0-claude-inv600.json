@@ -1,0 +1,188 @@
+{
+  "schema": "gutlab-review-record/1",
+  "task_id": "t1223-e46c1c",
+  "task_title": "Blind cross-provider semantic N3-overreach and superseding-note audit of the current popular-article revision (review only; no edits to drafts or register; no new computation). Re-planned with an avai",
+  "track": "D",
+  "task_author_provider": "antigravity",
+  "reviewer_provider": "claude",
+  "reviewer_model": "claude-opus-5-5",
+  "reviewer_session": "f93f546e-8884-43b3-b601-143b7597b696",
+  "invocation_id": 600,
+  "reviewed_at": "2026-12-23T11:43:09+01:00",
+  "independence": "cross-provider",
+  "revision": 0,
+  "reviewed_patch_sha256": "838ce74edab2ffa881fdf1e03ace27e1f5af87da866d045be10defc6551a69a7",
+  "integrated_revision": true,
+  "commit_sha": "c99cdb7033bb0fbab84e43276b8d74b75df48e9b",
+  "pr": "https://github.com/flackjap/the-grand-unifying-theory/pull/141",
+  "verdict": "accept",
+  "review": {
+    "verdict": "accept",
+    "summary": "I found no critical or major problems with this blind cross-provider N3, Kind and superseding-note audit of POPULAR_SCIENCE_ARTICLE.md. All five pinned inputs match the task hashes. The patch adds only new files inside the three scope_paths. No frozen file, publication draft, register, threshold or checker was modified. I re-ran every author command, and the outputs reproduce byte for byte: 233 sentences, 133 tagged, 143 tag spans conserved, check_coverage PASS, and the PREREG, freeze and SHA256SUMS hashes all verify. controls.csv also matches, apart from the scratch path I used. I recomputed the agreement statistics and they are correct (p0 0.9914, kappa 0.4968, AC1 0.9913, J 0.3333). The t1222 item mapping matches the t1222 files. On a fresh clean scratch copy, make verify, make replay-check and make stage0-verify all pass. I read the whole article myself and agree that it has no definite N3 overreach. I agree with all three AMBIGUOUS findings (S003, S176, S222). I spot-checked the superseding verdicts against the live register: B6C-02 r3, B6C-12 r4/r5, B6-02/B6-05 r8, B4K-17 and B4S-24 r4, and all 33 'none' entries. All were correct. The remaining issues are minor. (1) I would have marked S228 AMBIGUOUS rather than OK: by the auditor's own context rule (§3.3) it lacks the 'in the work registered so far' qualifier and frames 'not derived' as a negative result about the model. (2) The 11 semantic mutation controls have hardcoded verdicts and are strawman sentences, so '11/11 non-OK' is true by construction. (3) The checker accepts sentences.csv as given rather than re-extracting it, so merging two sentences goes undetected. (4) The M11 entry was hand-picked, not chosen by the pre-registered document-order rule. (5) REPORT §4 has a small count error (44 should be 45). (6) The pre-seal read list went slightly beyond the task's list; this was disclosed and is harmless.",
+    "findings": [
+      {
+        "id": "F1",
+        "severity": "minor",
+        "target": "data/lab/d3_article_n3audit-t1223-e46c1c/verdicts.csv row S228 (article line 121); secondarily S129 (line 69)",
+        "finding": "S228 is judged OK, but the auditor's own rubric arguably makes it AMBIGUOUS. It reads 'The negative gravity result is the plainest of them: in this model, relativistic gravity and a spin-2 field are not obtained'. That presents 'not derived in the registered work' as a definite negative result about the model. The register does not support that reading: B6-01 and B6-02 are MODEL_ASSUMPTION (imposed or hand-set), B6-03 is NUMERICAL_OBSERVATION (prescribed metrics), and B6-13 (OPEN_QUESTION) says it is open whether any equation of this model class could fix the tensor coupling. S129 has the 'In the work registered so far' qualifier, but it sits in §5. PREREG §3.3 says distant qualifiers do not excuse a standalone sentence. Reading 1 (OK): 'were not obtained in the registered work'. Reading 2 (KIND-OVERSTATEMENT b3 / N3 a2 within the model): absence of a derivation upgraded to an exclusion at model level.",
+        "evidence": "Article line 121, S228 text in sentences.csv. CLAIMS_REGISTER.md:521-523 (B6-01/02/03 Kinds), :533 (B6-13 OPEN_QUESTION), :1366 (r8: 'Existence clause only'). PREREG.md §3.3 (lines 119-124).",
+        "confidence": "medium",
+        "requested_action": "Leave the frozen verdicts unchanged. Add a separately labelled post-hoc reviewer note, and give S228 (and optionally S129) to the later correction task as AMBIGUOUS candidates, for example '...have not been obtained in the registered work'."
+      },
+      {
+        "id": "F2",
+        "severity": "minor",
+        "target": "sim/lab/d3_article_n3audit-t1223-e46c1c/run_controls.py (SEMANTIC_MUTATIONS, run_semantic_controls); REPORT.md §5, §7.2",
+        "finding": "Each semantic mutation control's verdict is a constant in the script, and 'passed' is computed as exact_match and span_ok and verdict != 'OK'. The script therefore checks only extraction mechanics and tag conservation; '11/11 judged non-OK' holds by construction. The mutated texts are also extreme strawmen ('refutes ... once and for all', 'proves ... physically true'). They do not test sensitivity to the subtle failure modes this article could actually contain, such as deleting only 'on the tested finite grids' or 'In the work registered so far' from a real sentence. Saying they 'verify rubric discriminability' (REPORT §7.2) overstates what they show. Non-blindness is disclosed.",
+        "evidence": "run_controls.py lines defining SEMANTIC_MUTATIONS with fixed verdict strings, and `non_ok = verdict != \"OK\"`. My R6 probe: an all-OK verdicts.csv with the AMBIGUOUS-NOTE rows reset passes check_coverage (rc=0), so semantic content is not machine-checked at all.",
+        "confidence": "high",
+        "requested_action": "State in REPORT that the M-controls validate pipeline mechanics only. Future audits should add near-miss mutations made from real article sentences (a single qualifier deleted)."
+      },
+      {
+        "id": "F3",
+        "severity": "minor",
+        "target": "sim/lab/d3_article_n3audit-t1223-e46c1c/check_coverage.py",
+        "finding": "The checker never re-extracts sentences from the article. It treats sentences.csv as ground truth and only checks the total tag-span count and the article hash. If two untagged sentences are merged in sentences.csv and the matching verdict row is dropped, the check still passes. The only protection left is the hash manifests, which the author generates. The shipped artifacts are not affected: I re-extracted them and they are byte-identical.",
+        "evidence": "Reviewer probe R5 (data/lab/scratch/rev/py/my_controls.py): S023+S024 merged, S024 verdict removed -> 'check_coverage: PASS sentences=232'. Probes R1-R4 (tag-span drop, AMBIGUOUS without readings, superseding/verdict mismatch, AMBIGUOUS-NOTE with OK) were all detected.",
+        "confidence": "high",
+        "requested_action": "Optionally have check_coverage call extract_sentences on the article and compare the result byte for byte with sentences.csv. Re-running the extractor and cmp now covers this in practice."
+      },
+      {
+        "id": "F4",
+        "severity": "minor",
+        "target": "PREREG.md §6.2 M11 vs run_controls.py M11; REPORT.md §5",
+        "finding": "PREREG says M11 'deterministically selects the first entry in document order that carries a dated superseding/qualifying note'. No code implements that selection; B6-02 is hardcoded and described as the 'first superseded entry in document order'. Several main-table entries come before B6-02 (line 522) and carry dated qualifying or context notes: C1A-01 (r6 note on M_g=M_i), C1A-02 (r4 context, C1N-01) and B2-04 (r4: 'not a stability theorem'). B6-02 is first only if 'superseding' is read narrowly as an explicit 'supersedes'. The validity of the control is unaffected.",
+        "evidence": "CLAIMS_REGISTER.md main-table rows before line 522 whose notes column cites r4/r6 notes. Per-entry notes for C1A-01 (r6), C1A-02 and B2-04 (r4) after line 977. run_controls.py has the M11 tuple hardcoded.",
+        "confidence": "medium",
+        "requested_action": "Correct the REPORT wording: B6-02 was chosen as the first entry whose note explicitly says 'supersedes', or disclose the deviation from the pre-registered selection rule."
+      },
+      {
+        "id": "F5",
+        "severity": "minor",
+        "target": "research/track-d/D3-article-n3audit-t1223-e46c1c/REPORT.md §4",
+        "finding": "REPORT gives 44 unique entries for CONSISTENT-WITH-NOTE. The data has 45. B4K-17 appears both as CONSISTENT-WITH-NOTE (S169, S205) and as AMBIGUOUS-NOTE (S222), and 33+44+2=79 was evidently reached by subtraction. The pair counts (49/124/2) and the total of 79 unique entries are correct.",
+        "evidence": "Reviewer recount of superseding_check.csv: unique entries by verdict = {CONSISTENT-WITH-NOTE: 45, NO-SUPERSEDING-NOTE: 33, AMBIGUOUS-NOTE: 2}; overall unique = 79; dated-note unique = 46.",
+        "confidence": "high",
+        "requested_action": "Change the figure to 45, or say that one entry appears in two categories."
+      },
+      {
+        "id": "F6",
+        "severity": "suggestion",
+        "target": "PREREG.md §1 pre-sealing read list",
+        "finding": "Before sealing, the author also read AGENTS.md, .lab/LIMITS.json and .lab/result.schema.json. The task permits only the task file, the neutrality standard and publication/2026-12/README.md. None of these files contains article or audit content, and the extra reads are disclosed.",
+        "evidence": "PREREG.md lines 12-17. TASK.json assumptions[0].",
+        "confidence": "high",
+        "requested_action": "No change needed beyond noting it in limitations. AGENTS.md is a binding read in any case."
+      },
+      {
+        "id": "F7",
+        "severity": "suggestion",
+        "target": "verdicts.csv (230 OK rows)",
+        "finding": "OK verdicts carry no rationale, so a reader cannot tell how deeply borderline sentences were considered (e.g. S024, S034, S094/S095, S129, S224, S228). S034 ('every result about a model is a result about that model only') is a narrower paraphrase of N3 than the standard itself and conflicts slightly with S218. That is an understatement and so outside this rubric, but worth an editorial note. The proposed S222 rewording ('unconditional') implicitly points to B4K-25 content, which is REVIEWED-SAME-PROVIDER, inside a headline zone limited to cross-provider entries. The correction task should check eligibility.",
+        "evidence": "verdicts.csv reason column is empty for all OK rows. Article lines 27, 116. Editorial banner rule at line 9.",
+        "confidence": "medium",
+        "requested_action": "In future audits, add a short optional note for borderline OK sentences. Flag the S222 headline-eligibility point to the correction task."
+      },
+      {
+        "id": "F8",
+        "severity": "suggestion",
+        "target": "AGREEMENT.md §5.2; AUTHOR_RESULT negative_results[1]",
+        "finding": "'Empirically confirms' that the keyword detector cannot see framing problems is strong wording for one article and three differing items. t1222 had already stated this limitation itself. The kappa-paradox references (Feinstein & Cicchetti 1990; Gwet 2008) are cited incompletely, but they exist and support the stated point. I verified this in session.",
+        "evidence": "Feinstein & Cicchetti, J Clin Epidemiol 43(6):543-549 (1990), doi 10.1016/0895-4356(90)90158-L; Gwet, Br J Math Stat Psychol 61(1):29-48 (2008), doi 10.1348/000711006X126600.",
+        "confidence": "high",
+        "requested_action": "Soften to 'is consistent with', and give the full bibliographic data for the two statistics references."
+      }
+    ],
+    "reproduced": [
+      {
+        "cmd": "shasum -a 256 on the 5 pinned inputs vs .lab/TASK.json and inputs_sha256.txt",
+        "matched": true,
+        "notes": "All five digests match the task pins exactly."
+      },
+      {
+        "cmd": "python3 -B sim/lab/d3_article_n3audit-t1223-e46c1c/extract_sentences.py --article publication/2026-12/POPULAR_SCIENCE_ARTICLE.md --out data/lab/scratch/rev/s1.csv (twice) + cmp against shipped sentences.csv",
+        "matched": true,
+        "notes": "'OK sentences=233 tagged_sentences=133 tag_spans_conserved=143'. Both runs and the shipped file are byte-identical. An independent grep finds 143 tag spans."
+      },
+      {
+        "cmd": "python3 -B check_coverage.py --inputs-sha .../inputs_sha256.txt --sha256sums .../SHA256SUMS.txt --totals-out data/lab/scratch/rev/totals.csv",
+        "matched": true,
+        "notes": "PASS sentences=233 non_ok=3 tag_spans=143 superseding_pairs=175. totals.csv byte-identical."
+      },
+      {
+        "cmd": "shasum -a 256 -c SHA256SUMS.txt / verdicts_freeze.sha256.txt / PREREG.sha256.txt",
+        "matched": true,
+        "notes": "All OK."
+      },
+      {
+        "cmd": "python3 -B run_controls.py --scratch-dir data/lab/scratch/rev/controls --out data/lab/scratch/rev/controls.csv",
+        "matched": true,
+        "notes": "run_controls: PASS integrity=6/6 semantic=11/11. The only difference from the shipped controls.csv is the scratch path string inside the I5 observed message."
+      },
+      {
+        "cmd": "Reviewer checker probes data/lab/scratch/rev/py/my_controls.py (R1 tag-span drop, R2 AMBIGUOUS w/o readings, R3 SUPERSEDED-RELIANCE/verdict mismatch, R4 AMBIGUOUS-NOTE with OK, R5 merged sentences, R6 all-OK)",
+        "matched": true,
+        "notes": "R1-R4 detected with the expected error tags. R5 and R6 pass (gaps reported as F3 and F2), as I expected given the checker design."
+      },
+      {
+        "cmd": "Recomputation of agreement metrics from verdicts.csv and t1222 overreach_hits.csv / REPORT.md §3.2",
+        "matched": true,
+        "notes": "p0=231/233=0.9914, kappa=0.4967-0.4968, AC1=0.9913, J=1/3. Mapping of ART:111:1/2, ART:116:6 and PH1-PH3 to S217/S218/S224/S003/S019-21/S094-95 checked against the t1222 files."
+      },
+      {
+        "cmd": "rsync clean copy to data/lab/scratch/rev/clean; make verify; make replay-check; make stage0-verify (TMPDIR in scratch)",
+        "matched": true,
+        "notes": "verify: SUMMARY: 30 passed, 0 failed. replay-check: REPLAY REGRESSION CHECKS: 82 passed, 0 failed; 11/11 discriminating controls passed; corruption self-test failed 1/82 as required. stage0-verify: VERIFIED OK, both optimization levels. Python 3.14.8."
+      },
+      {
+        "cmd": "Reviewer scan of the 33 'none' governing-note entries against the per-entry note sections of CLAIMS_REGISTER.md (data/lab/scratch/rev/py/none_check.py)",
+        "matched": true,
+        "notes": "None of the 33 has its own dated qualification row. Their mentions in other entries' notes (e.g. B4K-37/38 in the B4K-26/27 r6 notes) do not qualify the cited claim cells."
+      }
+    ],
+    "claim_dispositions": [
+      {
+        "statement": "PREREG.md was sealed before opening the article/register/prior audits, and verdicts.csv was frozen before opening any t1222-d40302 file.",
+        "disposition": "supported_with_caveats",
+        "notes": "The hashes verify and the files are unchanged since sealing and freezing. The order of events is self-attested and cannot be checked from the snapshot. The pre-seal reads went slightly beyond the task list (F6)."
+      },
+      {
+        "statement": "All five pinned inputs matched their TASK.json digests.",
+        "disposition": "supported",
+        "notes": "Independently re-hashed."
+      },
+      {
+        "statement": "Deterministic extraction yielded 233 body sentences (133 tagged, 100 untagged), 143 tag spans conserved, byte-identical across runs.",
+        "disposition": "supported",
+        "notes": "Reproduced. Spot-checked segmentation at lines 6, 9, 19, 27, 61, 69, 109, 116 and 121; it is sensible."
+      },
+      {
+        "statement": "Blind adjudication: 230 OK, 3 AMBIGUOUS (S003, S176, S222), 0 N3-OVERREACH / KIND-OVERSTATEMENT / SUPERSEDED-RELIANCE / NOT-ASSESSABLE; rewordings satisfy the word-count bound.",
+        "disposition": "supported_with_caveats",
+        "notes": "Mechanical tallies and the word-count bound reproduce. My own full read agrees: no definite violations, and the three AMBIGUOUS findings are well founded. I would add S228 as AMBIGUOUS (F1). OK rows carry no rationale (F7)."
+      },
+      {
+        "statement": "175 (sentence, entry) pairs over 79 entries: 49 NO-SUPERSEDING-NOTE, 124 CONSISTENT-WITH-NOTE, 2 AMBIGUOUS-NOTE, 0 SUPERSEDED-RELIANCE, 0 MISSING-ENTRY.",
+        "disposition": "supported",
+        "notes": "Counts reproduced. Spot-checked B6C-02 r3, B6C-12 r4/r5, B6-02 and B6-05 r8, B4K-17 and B4S-24 r4, B4K-22 r7, and all 'none' entries. The REPORT's unique-entry breakdown is off by one (F5)."
+      },
+      {
+        "statement": "6/6 integrity controls detected; 11/11 semantic mutation controls judged non-OK.",
+        "disposition": "supported_with_caveats",
+        "notes": "The integrity controls are real and I reproduced them. The semantic controls are true by construction, with hardcoded verdicts and strawman texts (F2). The M11 entry was not chosen by the pre-registered rule (F4)."
+      },
+      {
+        "statement": "Post-freeze comparison: 6/6 EXACT_AGREE on t1222 detector hits and PH1-PH3; corpus p0=0.9914, kappa=0.4968, AC1=0.9913, J=0.3333.",
+        "disposition": "supported",
+        "notes": "Recomputed from the files, and the mapping was checked against the t1222 REPORT and overreach_hits.csv. The 'empirically confirms' wording is too strong (F8)."
+      },
+      {
+        "statement": "make verify, make replay-check and make stage0-verify passed on a clean scratch copy.",
+        "disposition": "supported",
+        "notes": "Reproduced independently on my own clean scratch copy, with identical summary lines."
+      }
+    ],
+    "independence_note": "I am Claude, reviewing work by Antigravity, a different provider. This review is a model audit, not peer review. Everything I ran used the scratch area data/lab/scratch/rev/. I re-ran the extractor twice and compared the output with cmp against the shipped CSV. I re-ran check_coverage, the hash manifests and run_controls. I wrote and ran six discriminating probes of the checker (R1–R6). I recomputed p0, kappa, AC1 and Jaccard by hand from the frozen verdicts and the t1222 files, and checked the t1222 item mapping against t1222's REPORT §3.2 and overreach_hits.csv. I made a fresh clean copy and ran make verify, make replay-check and make stage0-verify; only summary lines are recorded here. I read all 127 lines of the pinned article myself and compared the cited claim cells and dated notes with the live register for B6C-02, B6C-12, B6D-04/05/15/16, B6-01/02/03/05/06/13/21, B4K-01/17/22/24/37/38, B4S-01/13/24, J1R-03/14 and C1A-01/02. I scanned all 33 entries marked 'none'. I confirmed in this session that the Feinstein & Cicchetti (1990) and Gwet (2008) kappa-paradox references exist. I did not re-check the article's own external references (LPS2018, Deser 1970, BJK, Lin–Zeng), because they fall outside this audit's rubric. I wrote nothing outside data/lab/scratch/."
+  },
+  "note": "Recorded verbatim by the lab runner from its local invocation log, under owner decision OD-003 (option A). This record is provenance only. It does not change the status of any claim; claims-register updates require a reviewed lab PR."
+}

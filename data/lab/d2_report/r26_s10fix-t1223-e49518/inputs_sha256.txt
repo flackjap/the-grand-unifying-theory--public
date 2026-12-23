@@ -1,0 +1,11 @@
+# base (task start, = PREREG.md §2 and audit pin)
+2ae9776b175d888a8aad0279d9250eee42a881a6885601b9606dea6f11abd6a2  publication/2026-12/TECHNICAL_REPORT.md
+0a78c128459d6f3e08d380a4897856be2de072deece8f982ba1a7c3c82592beb  publication/2026-12/CLAIMS_REGISTER.md
+# read-only inputs (unchanged)
+1e95e9766af7dabdd3688081e2dfb0eede7dc6ae76649775afd348f92e6d3923  research/track-d/D2-s10-xverify-t1223-96f0ef/VERIFICATION.md
+e6c6a97f0e4487ca88f3b277a6d692c3d615e138078d55326ac9661fd2426b34  data/lab/d2_s10_xverify_t1223-96f0ef/verdicts.csv
+bce89eea95b0bc9677df74390bb39e698932bad57cc129437b4662e1e837abd3  data/lab/d2_report/r26_s10fix-t1223-e49518/base_lines.json
+8bc4457efa0f1255c6a7414bebc1ee48bfe8b53b911f388d049389301ad002e1  research/track-d/D2-r26-s10fix-t1223-e49518/PREREG.md
+# after edit
+8111230a011cb4eb170237a54c76562d239c74409f494bb829a9abae635992ed  publication/2026-12/TECHNICAL_REPORT.md
+38dcf890ee8f72b23bae4bdb0e9b9254e464d3a9e284f9bacf6dec6db1650d4b  publication/2026-12/CLAIMS_REGISTER.md

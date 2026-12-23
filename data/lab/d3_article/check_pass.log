@@ -1,7 +1,7 @@
 D3 article check: publication/2026-12/POPULAR_SCIENCE_ARTICLE.md
-register publication/2026-12/CLAIMS_REGISTER.md sha256 9a702dbf1986321d0a255ed844bd782eac65da94bf1ee74399df1eb65a898534 (297 entries)
+register publication/2026-12/CLAIMS_REGISTER.md sha256 38dcf890ee8f72b23bae4bdb0e9b9254e464d3a9e284f9bacf6dec6db1650d4b (297 entries)
 phrases sha256 58fa02b13d46be2f0cc83f08176bb0aae3133d8f33c308f12cab4679412a90d0 (41 plain, 2 @od005)
-article sha256 e16d654b87a6990fbffe4775be5929512b41422ca10a8d928074afaa886a5172
+article sha256 13eb381e710cce1925d745a73c73c1cd02bbb6ae8a1d2257d68ca6303fe3f210
 headline zones: 2
 body word count: 4999 (range 3000-5000)
 citations ESTABLISHED LPS2018                      1

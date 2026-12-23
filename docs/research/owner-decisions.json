@@ -371,5 +371,30 @@
     "needs_policy_change": false,
     "opened": "2026-12-22",
     "resolution": null
+  },
+  "OD-015": {
+    "question": "Record t1221-6e3d9b (B6d stage 1/2a re-execution) has finding 6e-R1, severity critical, disposition 'ACCEPTED-AS-LIMITATION; owner disposition requested'. Its first attempt ran make verify in-tree and wrote the build product sim/verify_regressions outside its scope. All 21 numerical phases ran in scratch copies, and the build product is absent from the workspace. Does the owner accept that record's numerical evidence (and the REPRODUCED-BYTE-IDENTICAL verdicts built on it in t1221-ce8775) despite that governance failure? Or does the owner require a fresh full re-execution?",
+    "significance": "Technical-report §10.4 row B6d-S1/2a and the related register notes cite this re-execution as closing the B6d stage-1/2a reproduction gap. Until the owner decides, the row has to say an owner disposition is pending, and the reproduction status of B6D stage-1/2a items in the 12-28 review package stays qualified. The question is not currently registered as an OD in STATE.md or in OWNER_DECISIONS.md.",
+    "options": [
+      "A: Accept the numerical evidence as is. The governance failure stays recorded as a limitation, not cured.",
+      "B: Require a fresh, pre-registered full re-execution of stage 1/2a from a scratch working copy before the reproduction gap counts as closed.",
+      "C: Accept it for the provisional release, labelled 'owner-accepted despite recorded governance failure 6e-R1', and schedule a fresh re-execution after 12-31."
+    ],
+    "recommended": "C",
+    "reasoning": "The record documents that no numerical phase depended on the out-of-scope build product. The follow-up t1221-ce8775 ran every repository check from scratch copies and got byte-identical verdicts on all 13 binding items. So the governance failure does not obviously contaminate the numbers, but the record says it cannot certify that alone. Option C keeps the release honest with an explicit label and does not spend post-cutoff capacity on a re-run whose expected outcome is the same. A fresh re-execution later would remove the qualification.",
+    "blocks": [
+      "Final wording of technical-report §10.4 row B6d-S1/2a and its §10.5 row beyond 'owner disposition requested'",
+      "Treating the B6d stage-1/2a reproduction gap as closed without qualification in the 12-28 review package"
+    ],
+    "continues": [
+      "D2 r26 Section-10 correction task (it reports the question as open)",
+      "All other technical-report and register finishing work",
+      "Cross-provider audits of other sections and the popular article"
+    ],
+    "id": "OD-015",
+    "status": "OPEN",
+    "needs_policy_change": false,
+    "opened": "2026-12-23",
+    "resolution": null
   }
 }

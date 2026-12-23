@@ -1,0 +1,140 @@
+# existing checkers, run unmodified (python3 -I -B, cwd = tree copy, 60 s timeout): before
+sim/lab/d1_register/check_register.py	exit=1	RESULT: FAIL (31 problems)
+sim/lab/d2_report/check_section10.py	exit=1	check_section10: 58 units, 3 failures -> FAIL
+sim/lab/d2_report/check_section11.py	exit=1	check_section11: 70 units, 61 in-scope open entries, 61 audit rows (CONSISTENT 52, NOT-CITED 6, STALE-OPEN 3), 4 failures -> FAIL
+sim/lab/d2_report/check_section3.py	exit=1	RESULT: FAIL (4 failures; rules R2,S0)
+sim/lab/d2_report/check_section3_b4k.py	exit=1	RESULT FAIL (19 failing checks; rules: N,S)
+sim/lab/d2_report/check_section4_c1a.py	exit=1	RESULT: FAIL (3 failures; rules S0,U1)
+sim/lab/d2_report/check_section4_force.py	exit=1	RESULT: FAIL (63 failures; rules N1,N2,S0,U2,V1)
+sim/lab/d2_report/check_section4_force_r6.py	exit=1	RESULT: FAIL (40 failures; rules INNER-A1,INNER-A2,INNER-N1,INNER-U1,INNER-V1,NT6,S0R6)
+sim/lab/d2_report/check_section7.py	exit=1	RESULT: FAIL (21 failures; rules A1,A2,N1,S0,U1)
+sim/lab/d2_report/check_section8.py	exit=1	check_section8: 89 units, 4 failures -> FAIL
+sim/lab/d2_report/r18_s3b4k/check_r18.py	exit=1	RESULT FAIL (2)
+sim/lab/d2_report/r19_b4s_s4/check_r19.py	exit=1	RESULT FAIL (7)
+sim/lab/d2_report/r20_c1a_s4/check_r20.py	exit=1	RESULT FAIL (80)
+sim/lab/d2_report/r21_s8/check_r21.py	exit=1	check_r21: 13 edits, 22 register citations checked, 18 failures -> FAIL
+sim/lab/d2_report/r22_s10/check_r22.py	exit=1	check_r22: 7 failures -> FAIL
+sim/lab/d2_report/r23_s7/check_r23.py	exit=1	RESULT: FAIL (3 failures; rules C1-REGISTER-HASH,C2-PREFIX,C2-SUFFIX)
+sim/lab/d2_report/r24_s6_s10-t1222-d23a88/check_r24.py	exit=2	check_r24.py: error: the following arguments are required: --base-report, --base-register
+sim/lab/d2_report/section1-t1222-d40302/check_section1.py	exit=0	RESULT: PASS (46 units, 45 quotations, 20 register citations, 14 unreg rows)
+sim/lab/d2_report/section2-t1222-d60bf4/check_section2.py	exit=1	RESULT: FAIL (169 failures; rules H,Q)
+sim/lab/d2_report/section9-t1218-fb2b1d/check_section9.py	exit=0	RESULT: PASS (0 failures)
+
+# existing checkers, run unmodified (python3 -I -B, cwd = tree copy, 60 s timeout): after
+sim/lab/d1_register/check_register.py	exit=1	RESULT: FAIL (31 problems)
+sim/lab/d2_report/check_section10.py	exit=1	check_section10: 59 units, 3 failures -> FAIL
+sim/lab/d2_report/check_section11.py	exit=1	check_section11: 70 units, 61 in-scope open entries, 61 audit rows (CONSISTENT 52, NOT-CITED 6, STALE-OPEN 3), 4 failures -> FAIL
+sim/lab/d2_report/check_section3.py	exit=1	RESULT: FAIL (4 failures; rules R2,S0)
+sim/lab/d2_report/check_section3_b4k.py	exit=1	RESULT FAIL (19 failing checks; rules: N,S)
+sim/lab/d2_report/check_section4_c1a.py	exit=1	RESULT: FAIL (3 failures; rules S0,U1)
+sim/lab/d2_report/check_section4_force.py	exit=1	RESULT: FAIL (63 failures; rules N1,N2,S0,U2,V1)
+sim/lab/d2_report/check_section4_force_r6.py	exit=1	RESULT: FAIL (40 failures; rules INNER-A1,INNER-A2,INNER-N1,INNER-U1,INNER-V1,NT6,S0R6)
+sim/lab/d2_report/check_section7.py	exit=1	RESULT: FAIL (21 failures; rules A1,A2,N1,S0,U1)
+sim/lab/d2_report/check_section8.py	exit=1	check_section8: 89 units, 4 failures -> FAIL
+sim/lab/d2_report/r18_s3b4k/check_r18.py	exit=1	RESULT FAIL (2)
+sim/lab/d2_report/r19_b4s_s4/check_r19.py	exit=1	RESULT FAIL (7)
+sim/lab/d2_report/r20_c1a_s4/check_r20.py	exit=1	RESULT FAIL (80)
+sim/lab/d2_report/r21_s8/check_r21.py	exit=1	check_r21: 13 edits, 22 register citations checked, 18 failures -> FAIL
+sim/lab/d2_report/r22_s10/check_r22.py	exit=1	check_r22: 7 failures -> FAIL
+sim/lab/d2_report/r23_s7/check_r23.py	exit=1	RESULT: FAIL (3 failures; rules C1-REGISTER-HASH,C2-PREFIX,C2-SUFFIX)
+sim/lab/d2_report/r24_s6_s10-t1222-d23a88/check_r24.py	exit=2	check_r24.py: error: the following arguments are required: --base-report, --base-register
+sim/lab/d2_report/section1-t1222-d40302/check_section1.py	exit=1	RESULT: FAIL (3)
+sim/lab/d2_report/section2-t1222-d60bf4/check_section2.py	exit=1	RESULT: FAIL (169 failures; rules H,Q)
+sim/lab/d2_report/section9-t1218-fb2b1d/check_section9.py	exit=0	RESULT: PASS (0 failures)
+
+# newly failing after the edit: sim/lab/d2_report/section1-t1222-d40302/check_section1.py -> FAIL (3): rules H (report and register differ from their pre-task SHA-256) and S (report hash in SHA256SUMS.txt); snapshot-hash only, expected for any edit of these two files; no content rule (quotation, citation, verdict phrase) fails.
+# check_section10.py: same 3 pre-existing S0 failures; unit count 58 -> 59 (the new U10-23 row passes its label rule L1).
+
+# existing checkers, run unmodified (python3 -I -B, cwd = tree copy, 60 s timeout): after-rev1
+sim/lab/d1_register/check_register.py	exit=1	RESULT: FAIL (31 problems)
+sim/lab/d2_report/check_section10.py	exit=1	check_section10: 59 units, 3 failures -> FAIL
+sim/lab/d2_report/check_section11.py	exit=1	check_section11: 70 units, 61 in-scope open entries, 61 audit rows (CONSISTENT 52, NOT-CITED 6, STALE-OPEN 3), 4 failures -> FAIL
+sim/lab/d2_report/check_section3.py	exit=1	RESULT: FAIL (4 failures; rules R2,S0)
+sim/lab/d2_report/check_section3_b4k.py	exit=1	RESULT FAIL (19 failing checks; rules: N,S)
+sim/lab/d2_report/check_section4_c1a.py	exit=1	RESULT: FAIL (3 failures; rules S0,U1)
+sim/lab/d2_report/check_section4_force.py	exit=1	RESULT: FAIL (63 failures; rules N1,N2,S0,U2,V1)
+sim/lab/d2_report/check_section4_force_r6.py	exit=1	RESULT: FAIL (40 failures; rules INNER-A1,INNER-A2,INNER-N1,INNER-U1,INNER-V1,NT6,S0R6)
+sim/lab/d2_report/check_section7.py	exit=1	RESULT: FAIL (21 failures; rules A1,A2,N1,S0,U1)
+sim/lab/d2_report/check_section8.py	exit=1	check_section8: 89 units, 4 failures -> FAIL
+sim/lab/d2_report/r18_s3b4k/check_r18.py	exit=1	RESULT FAIL (2)
+sim/lab/d2_report/r19_b4s_s4/check_r19.py	exit=1	RESULT FAIL (7)
+sim/lab/d2_report/r20_c1a_s4/check_r20.py	exit=1	RESULT FAIL (80)
+sim/lab/d2_report/r21_s8/check_r21.py	exit=1	check_r21: 13 edits, 22 register citations checked, 18 failures -> FAIL
+sim/lab/d2_report/r22_s10/check_r22.py	exit=1	check_r22: 7 failures -> FAIL
+sim/lab/d2_report/r23_s7/check_r23.py	exit=1	RESULT: FAIL (3 failures; rules C1-REGISTER-HASH,C2-PREFIX,C2-SUFFIX)
+sim/lab/d2_report/r24_s6_s10-t1222-d23a88/check_r24.py	exit=2	check_r24.py: error: the following arguments are required: --base-report, --base-register
+sim/lab/d2_report/section1-t1222-d40302/check_section1.py	exit=1	RESULT: FAIL (3)
+sim/lab/d2_report/section2-t1222-d60bf4/check_section2.py	exit=1	RESULT: FAIL (169 failures; rules H,Q)
+sim/lab/d2_report/section9-t1218-fb2b1d/check_section9.py	exit=0	RESULT: PASS (0 failures)
+# revision 1 (register U-RN labels added; report byte-unchanged): all 20 summary lines identical to the 'after' block above (diff of the two blocks is empty).
+
+# revision 2 (2026-12-23). Snapshot note: in this revision's snapshot, check_register (31 -> 37 problems) and check_r23 (+C9-LOCATOR on docs/research/OWNER_DECISIONS.md:111) differ from the revision-0/1 blocks already in the pre-edit state below; the difference comes from files outside this task's units, not from this edit.
+# before-rev2-snapshot: exact register base (reconstructed) + G3-masked report base (the exact report base is not in the workspace; report-hash rules such as section1 H therefore differ from a true 'before')
+# existing checkers, run unmodified (python3 -I -B, cwd = tree copy, 60 s timeout): before-rev2-snapshot
+sim/lab/d1_register/check_register.py	exit=1	RESULT: FAIL (37 problems)
+sim/lab/d2_report/check_section10.py	exit=1	check_section10: 58 units, 5 failures -> FAIL
+sim/lab/d2_report/check_section11.py	exit=1	check_section11: 70 units, 61 in-scope open entries, 61 audit rows (CONSISTENT 52, NOT-CITED 6, STALE-OPEN 3), 4 failures -> FAIL
+sim/lab/d2_report/check_section3.py	exit=1	RESULT: FAIL (4 failures; rules R2,S0)
+sim/lab/d2_report/check_section3_b4k.py	exit=1	RESULT FAIL (19 failing checks; rules: N,S)
+sim/lab/d2_report/check_section4_c1a.py	exit=1	RESULT: FAIL (3 failures; rules S0,U1)
+sim/lab/d2_report/check_section4_force.py	exit=1	RESULT: FAIL (63 failures; rules N1,N2,S0,U2,V1)
+sim/lab/d2_report/check_section4_force_r6.py	exit=1	RESULT: FAIL (40 failures; rules INNER-A1,INNER-A2,INNER-N1,INNER-U1,INNER-V1,NT6,S0R6)
+sim/lab/d2_report/check_section7.py	exit=1	RESULT: FAIL (21 failures; rules A1,A2,N1,S0,U1)
+sim/lab/d2_report/check_section8.py	exit=1	check_section8: 89 units, 4 failures -> FAIL
+sim/lab/d2_report/r18_s3b4k/check_r18.py	exit=1	RESULT FAIL (2)
+sim/lab/d2_report/r19_b4s_s4/check_r19.py	exit=1	RESULT FAIL (7)
+sim/lab/d2_report/r20_c1a_s4/check_r20.py	exit=1	RESULT FAIL (80)
+sim/lab/d2_report/r21_s8/check_r21.py	exit=1	check_r21: 13 edits, 22 register citations checked, 18 failures -> FAIL
+sim/lab/d2_report/r22_s10/check_r22.py	exit=1	check_r22: 7 failures -> FAIL
+sim/lab/d2_report/r23_s7/check_r23.py	exit=1	RESULT: FAIL (4 failures; rules C1-REGISTER-HASH,C2-PREFIX,C2-SUFFIX,C9-LOCATOR)
+sim/lab/d2_report/r24_s6_s10-t1222-d23a88/check_r24.py	exit=2	check_r24.py: error: the following arguments are required: --base-report, --base-register
+sim/lab/d2_report/section1-t1222-d40302/check_section1.py	exit=1	RESULT: FAIL (2)
+sim/lab/d2_report/section2-t1222-d60bf4/check_section2.py	exit=1	RESULT: FAIL (169 failures; rules H,Q)
+sim/lab/d2_report/section9-t1218-fb2b1d/check_section9.py	exit=0	RESULT: PASS (0 failures)
+
+# existing checkers, run unmodified (python3 -I -B, cwd = tree copy, 60 s timeout): after-rev2
+sim/lab/d1_register/check_register.py	exit=1	RESULT: FAIL (37 problems)
+sim/lab/d2_report/check_section10.py	exit=1	check_section10: 59 units, 3 failures -> FAIL
+sim/lab/d2_report/check_section11.py	exit=1	check_section11: 70 units, 61 in-scope open entries, 61 audit rows (CONSISTENT 52, NOT-CITED 6, STALE-OPEN 3), 4 failures -> FAIL
+sim/lab/d2_report/check_section3.py	exit=1	RESULT: FAIL (4 failures; rules R2,S0)
+sim/lab/d2_report/check_section3_b4k.py	exit=1	RESULT FAIL (19 failing checks; rules: N,S)
+sim/lab/d2_report/check_section4_c1a.py	exit=1	RESULT: FAIL (3 failures; rules S0,U1)
+sim/lab/d2_report/check_section4_force.py	exit=1	RESULT: FAIL (63 failures; rules N1,N2,S0,U2,V1)
+sim/lab/d2_report/check_section4_force_r6.py	exit=1	RESULT: FAIL (40 failures; rules INNER-A1,INNER-A2,INNER-N1,INNER-U1,INNER-V1,NT6,S0R6)
+sim/lab/d2_report/check_section7.py	exit=1	RESULT: FAIL (21 failures; rules A1,A2,N1,S0,U1)
+sim/lab/d2_report/check_section8.py	exit=1	check_section8: 89 units, 4 failures -> FAIL
+sim/lab/d2_report/r18_s3b4k/check_r18.py	exit=1	RESULT FAIL (2)
+sim/lab/d2_report/r19_b4s_s4/check_r19.py	exit=1	RESULT FAIL (7)
+sim/lab/d2_report/r20_c1a_s4/check_r20.py	exit=1	RESULT FAIL (80)
+sim/lab/d2_report/r21_s8/check_r21.py	exit=1	check_r21: 13 edits, 22 register citations checked, 18 failures -> FAIL
+sim/lab/d2_report/r22_s10/check_r22.py	exit=1	check_r22: 7 failures -> FAIL
+sim/lab/d2_report/r23_s7/check_r23.py	exit=1	RESULT: FAIL (4 failures; rules C1-REGISTER-HASH,C2-PREFIX,C2-SUFFIX,C9-LOCATOR)
+sim/lab/d2_report/r24_s6_s10-t1222-d23a88/check_r24.py	exit=2	check_r24.py: error: the following arguments are required: --base-report, --base-register
+sim/lab/d2_report/section1-t1222-d40302/check_section1.py	exit=1	RESULT: FAIL (3)
+sim/lab/d2_report/section2-t1222-d60bf4/check_section2.py	exit=1	RESULT: FAIL (169 failures; rules H,Q)
+sim/lab/d2_report/section9-t1218-fb2b1d/check_section9.py	exit=0	RESULT: PASS (0 failures)
+# after-rev2 vs before-rev2-snapshot: two lines differ. section1-t1222-d40302 (2 -> 3; snapshot-hash rules H/S, as in revision 0) and check_section10 (58 units, 5 failures -> 59 units, 3 failures; the 2 extra "before" failures come from the placeholder line "| G3 | <masked> |" of the masked base, and the 3 remaining are the pre-existing S0 failures of revision 0). Every other summary line is identical. after-rev2 vs after-rev1: only check_register and check_r23 differ, and the snapshot note above explains both.
+
+# revision 3 (2026-12-23): U10-23 premise parenthesis reworded (F2); checker K9d/K6p added (F1/F2).
+# existing checkers, run unmodified (python3 -I -B, cwd = tree copy, 60 s timeout): after-rev3
+sim/lab/d1_register/check_register.py	exit=1	RESULT: FAIL (37 problems)
+sim/lab/d2_report/check_section10.py	exit=1	check_section10: 59 units, 3 failures -> FAIL
+sim/lab/d2_report/check_section11.py	exit=1	check_section11: 70 units, 61 in-scope open entries, 61 audit rows (CONSISTENT 52, NOT-CITED 6, STALE-OPEN 3), 4 failures -> FAIL
+sim/lab/d2_report/check_section3.py	exit=1	RESULT: FAIL (4 failures; rules R2,S0)
+sim/lab/d2_report/check_section3_b4k.py	exit=1	RESULT FAIL (19 failing checks; rules: N,S)
+sim/lab/d2_report/check_section4_c1a.py	exit=1	RESULT: FAIL (3 failures; rules S0,U1)
+sim/lab/d2_report/check_section4_force.py	exit=1	RESULT: FAIL (63 failures; rules N1,N2,S0,U2,V1)
+sim/lab/d2_report/check_section4_force_r6.py	exit=1	RESULT: FAIL (40 failures; rules INNER-A1,INNER-A2,INNER-N1,INNER-U1,INNER-V1,NT6,S0R6)
+sim/lab/d2_report/check_section7.py	exit=1	RESULT: FAIL (21 failures; rules A1,A2,N1,S0,U1)
+sim/lab/d2_report/check_section8.py	exit=1	check_section8: 89 units, 4 failures -> FAIL
+sim/lab/d2_report/r18_s3b4k/check_r18.py	exit=1	RESULT FAIL (2)
+sim/lab/d2_report/r19_b4s_s4/check_r19.py	exit=1	RESULT FAIL (7)
+sim/lab/d2_report/r20_c1a_s4/check_r20.py	exit=1	RESULT FAIL (80)
+sim/lab/d2_report/r21_s8/check_r21.py	exit=1	check_r21: 13 edits, 22 register citations checked, 18 failures -> FAIL
+sim/lab/d2_report/r22_s10/check_r22.py	exit=1	check_r22: 7 failures -> FAIL
+sim/lab/d2_report/r23_s7/check_r23.py	exit=1	RESULT: FAIL (4 failures; rules C1-REGISTER-HASH,C2-PREFIX,C2-SUFFIX,C9-LOCATOR)
+sim/lab/d2_report/r24_s6_s10-t1222-d23a88/check_r24.py	exit=2	check_r24.py: error: the following arguments are required: --base-report, --base-register
+sim/lab/d2_report/section1-t1222-d40302/check_section1.py	exit=1	RESULT: FAIL (3)
+sim/lab/d2_report/section2-t1222-d60bf4/check_section2.py	exit=1	RESULT: FAIL (169 failures; rules H,Q)
+sim/lab/d2_report/section9-t1218-fb2b1d/check_section9.py	exit=0	RESULT: PASS (0 failures)
+# revision 3: all 20 summary lines identical to the 'after-rev2' block above (diff of the two blocks is empty).

@@ -1,0 +1,4 @@
+tasks: 32; record files: 54; independence values: {'cross-provider': 25, 'same-provider': 7}
+category tally: DRAFT-OR-AUDIT-REVIEW-NO-ENTRY=31, OD-BLOCKED=1
+artifact-owning task IDs among the 32: 0
+TALLY: AGREE (0 problems)

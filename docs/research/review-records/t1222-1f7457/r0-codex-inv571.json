@@ -1,0 +1,130 @@
+{
+  "schema": "gutlab-review-record/1",
+  "task_id": "t1222-1f7457",
+  "task_title": "D2 r25 + D1 r18: apply the merged B4k step-3c bracket-#B re-execution record t1222-5d975e to technical-report §10.4 row G3, its §10.5 row and the header, with a per-item coverage composition of the tw",
+  "track": "D",
+  "task_author_provider": "claude",
+  "reviewer_provider": "codex",
+  "reviewer_model": "default",
+  "reviewer_session": "01a29dc0-2b0b-7d91-9891-492b6ecd647f",
+  "invocation_id": 571,
+  "reviewed_at": "2026-12-22T13:35:46+01:00",
+  "independence": "cross-provider",
+  "revision": 0,
+  "reviewed_patch_sha256": "e4bd429146e8eae25ed3faca67b975bb9625ede3ed80b2a7bd840669ad9220f7",
+  "integrated_revision": false,
+  "commit_sha": null,
+  "pr": null,
+  "verdict": "revise",
+  "review": {
+    "verdict": "revise",
+    "summary": "The 18-item composition is supported for the recorded finite outputs. Both governing verdicts are preserved, and the repository regression checks pass. Revision is required because the new checker accepts demonstrably incorrect numbers, verdicts and paths, and the register revision note lacks the required claim label.",
+    "findings": [
+      {
+        "id": "F1",
+        "severity": "major",
+        "target": "sim/lab/d2_report/r25_s10-t1222-1f7457/check_r25.py:37,270–316",
+        "finding": "The checker does not verify every number, verdict and path in the changed units as required. Numeric membership in a global value set permits incorrect field assignments. Verdict checks concentrate on G3, and the path expression misses paths embedded in commands.",
+        "evidence": "NUMERICAL_OBSERVATION. In scratch copies I reversed B4K-30 n_neg from 600/599 to 599/600, changed the U10-23 t1222 governing verdict to DIFFERS, and replaced run_step3c.sh with missing.sh in G3. Running check_r25.py with --report $LAB_SCRATCH/rev/badR --register $LAB_SCRATCH/rev/badG and the reconstructed base files returned RESULT: PASS (0 failures; rules K0-K8).",
+        "confidence": "high",
+        "requested_action": "Validate numerical fields and verdicts against their specific record and setting in every changed unit. Validate embedded command paths as well as standalone paths. Add separate negative controls for these three mutations and require each to fail."
+      },
+      {
+        "id": "F2",
+        "severity": "minor",
+        "target": "publication/2026-12/CLAIMS_REGISTER.md:34–39 and sim/lab/d2_report/r25_s10-t1222-1f7457/check_r25.py:319–325",
+        "finding": "The substantive D1 r18 revision note U-RN lacks an allowed claim label. K5 explicitly exempts this unit despite the task requiring a label on every changed unit.",
+        "evidence": "DERIVATION from the task success criterion and the changed text. U-RN reports numerical execution parameters and governing verdicts without a classification. The checker sets labs=[] for U-RN and skips its label assertion.",
+        "confidence": "high",
+        "requested_action": "Classify the revision note's substantive statements and enforce the label requirement for U-RN. Add a control removing that label."
+      }
+    ],
+    "reproduced": [
+      {
+        "cmd": "shasum -a 256 research/track-d/D2-r25-g3-t1222-1f7457/PREREG.md",
+        "matched": true,
+        "notes": "NUMERICAL_OBSERVATION. Digest 0f4b450217296c09fb4b817dc2dcd0151ea0ac25ba39d123283c42d2e1d1b38c matches the seal. The snapshot cannot independently establish edit chronology."
+      },
+      {
+        "cmd": "python3 -IB sim/lab/d2_report/r25_s10-t1222-1f7457/edits_r25.py <base-report> <base-register> <scratch-report> <scratch-register>",
+        "matched": true,
+        "notes": "NUMERICAL_OBSERVATION. Both regenerated files matched the submitted files byte for byte. Base files were reconstructed by reversing the publication patch in scratch."
+      },
+      {
+        "cmd": "python3 -IB sim/lab/d2_report/r25_s10-t1222-1f7457/check_r25.py --base-report $LAB_SCRATCH/rev/R --base-register $LAB_SCRATCH/rev/G --write-coverage $LAB_SCRATCH/rev/c",
+        "matched": true,
+        "notes": "NUMERICAL_OBSERVATION. PASS, 12/4/2 and zero uncovered. The regenerated coverage CSV matched. An initial reviewer scratch filename collision on the case-insensitive filesystem caused a base-hash failure. Reconstructing the bases under distinct paths resolved it."
+      },
+      {
+        "cmd": "python3 -IB sim/lab/d2_report/r25_s10-t1222-1f7457/run_negative_controls_r25.py $LAB_SCRATCH/rev/R $LAB_SCRATCH/rev/G $LAB_SCRATCH/rev/nc",
+        "matched": true,
+        "notes": "NUMERICAL_OBSERVATION. Clean control passed and all 17 supplied mutations were rejected. Output matched the committed log."
+      },
+      {
+        "cmd": "python3 -IB sim/lab/d2_report/r25_s10-t1222-1f7457/check_r25.py --base-report $LAB_SCRATCH/rev/R --base-register $LAB_SCRATCH/rev/G --report $LAB_SCRATCH/rev/badR --register $LAB_SCRATCH/rev/badG",
+        "matched": false,
+        "notes": "NUMERICAL_OBSERVATION. Incorrect register counts, an incorrect governing verdict and a nonexistent command path passed together. See F1."
+      },
+      {
+        "cmd": "python3 -IB sim/lab/d2_report/r25_s10-t1222-1f7457/run_existing_checkers.py <scratch-tree> before / after",
+        "matched": true,
+        "notes": "NUMERICAL_OBSERVATION. All 40 summary lines matched. Section 1 newly failed on H, H and S snapshot hashes. Section 9 passed both times. The r24 checker exited 2 both times because required historical base arguments were unavailable. Other pre-existing failures remained disclosed."
+      },
+      {
+        "cmd": "make verify",
+        "matched": true,
+        "notes": "NUMERICAL_OBSERVATION. 30 passed, 0 failed."
+      },
+      {
+        "cmd": "make replay-check",
+        "matched": true,
+        "notes": "NUMERICAL_OBSERVATION. 82 passed, 0 failed. Boundary controls 11/11. The intentional single-field corruption exited 1 as required."
+      },
+      {
+        "cmd": "make stage0-verify",
+        "matched": true,
+        "notes": "NUMERICAL_OBSERVATION. Initial default Python 3.9.6 run failed on unsupported union type annotations. With Python 3.14.8, VERIFIED OK at both optimization levels and both corruption controls passed. Compiler was Apple clang 21.0.0."
+      }
+    ],
+    "claim_dispositions": [
+      {
+        "statement": "All 18 original items are covered by the 12/4/2 composition.",
+        "disposition": "supported",
+        "notes": "DERIVATION from both verdict tables and comparison records. I independently matched the four B reference strings and observations, checked the two bracket rows excluding only seconds_lo and seconds_hi, and checked the summary-line assignments and matching masked line-6 reference. No binding part remains uncovered."
+      },
+      {
+        "statement": "The two governing verdicts remain distinct, with the disclosed execution-parameter change.",
+        "disposition": "supported",
+        "notes": "NUMERICAL_OBSERVATION from the two OVERALL rows and the committed reports. The earlier operational NOT-DETERMINED remains of record. The later record reports REPRODUCED-WITHIN-TOLERANCE with KILL_S 1500 s and outer cap 1620 s."
+      },
+      {
+        "statement": "G3 reports the exact bracket-B fields and host timings.",
+        "disposition": "supported",
+        "notes": "NUMERICAL_OBSERVATION. The committed records support 600/599, −1/+1, CERTIFIED, [5.323091, 5.432230] × 10^-8 and OUTSIDE for frozen 1.320616e-07, with archive and rerun timings as quoted."
+      },
+      {
+        "statement": "All supplied negative controls are rejected.",
+        "disposition": "supported_with_caveats",
+        "notes": "NUMERICAL_OBSERVATION. The supplied controls reproduce exactly. The additional counterexample in F1 shows incomplete verification."
+      },
+      {
+        "statement": "Only the Section 1 checker newly fails.",
+        "disposition": "supported_with_caveats",
+        "notes": "NUMERICAL_OBSERVATION. The before/after summaries and Section 1 diagnostics agree. The r24 usage failure supplies no substantive r24 verification."
+      },
+      {
+        "statement": "The ratio interval remains outside the binding items and cluster correspondence remains unaddressed.",
+        "disposition": "supported",
+        "notes": "DERIVATION from the binding-item lists and register scope. Neither record establishes those additional claims."
+      },
+      {
+        "statement": "The preregistration was sealed before publication edits and the later record merged following cross-provider review.",
+        "disposition": "supported_with_caveats",
+        "notes": "The digest and reconstructed base hashes match. Seal chronology is author-reported. PR #135 and its review provenance are task-supplied premises. The missing review artifact was correctly disclosed and could not be independently verified."
+      }
+    ],
+    "independence_note": "I independently reconstructed the publication bases, regenerated the edits, rederived the per-item coverage from committed data, inspected the cited local records, reran both checker inventories and repository checks in scratch, and introduced an additional adversarial mutation. I found no frozen-file changes, weakened existing thresholds, register status changes or out-of-scope durable edits in the patch. No solver, certifier or bracket evaluation was rerun. Conclusions concern the recorded finite outputs and their documentation only."
+  },
+  "note": "Recorded verbatim by the lab runner from its local invocation log, under owner decision OD-003 (option A). This record is provenance only. It does not change the status of any claim; claims-register updates require a reviewed lab PR.",
+  "revision_note": "This review is of an earlier revision whose patch is not the integrated one; the integrated revision has its own record."
+}

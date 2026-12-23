@@ -1,0 +1,19 @@
+item,setting,t1221_result,t1222_result,covering_record,coverage,parts
+I1,all,IDENTICAL,IDENTICAL,t1221-0eef92,IDENTICAL (single record),
+I2,A,IDENTICAL,,t1221-0eef92,IDENTICAL (single record),
+I3,A,IDENTICAL,,t1221-0eef92,IDENTICAL (single record),
+I4,A,IDENTICAL,,t1221-0eef92,IDENTICAL (single record),
+I5,A,IDENTICAL,,t1221-0eef92,IDENTICAL (single record),
+I6,A,IDENTICAL,,t1221-0eef92,IDENTICAL (single record),
+I7,A,IDENTICAL,,t1221-0eef92,IDENTICAL (single record),
+I8,A,IDENTICAL,,t1221-0eef92,IDENTICAL (single record),
+I2,B,IDENTICAL,IDENTICAL,t1221-0eef92,IDENTICAL (single record),
+I3,B,IDENTICAL,IDENTICAL,t1221-0eef92,IDENTICAL (single record),
+I4,B,IDENTICAL,IDENTICAL,t1221-0eef92,IDENTICAL (single record),
+I5,B,NOT-DETERMINED,IDENTICAL,t1222-5d975e,IDENTICAL (single record),
+I6,B,NOT-DETERMINED,IDENTICAL,t1222-5d975e,IDENTICAL (single record),
+I7,B,NOT-DETERMINED,IDENTICAL,t1222-5d975e,IDENTICAL (single record),
+I8,B,NOT-DETERMINED,IDENTICAL,t1222-5d975e,IDENTICAL (single record),
+C1,all,IDENTICAL,,t1221-0eef92,IDENTICAL (single record),
+C2,all,NOT-DETERMINED,IDENTICAL (row B),t1221-0eef92+t1222-5d975e,IDENTICAL per part (composition),row A:t1221-0eef92; row B:t1222-5d975e
+C3,all,NOT-DETERMINED,IDENTICAL (line 6),t1221-0eef92+t1222-5d975e,IDENTICAL per part (composition),line 1:t1221-0eef92; line 2:t1221-0eef92; line 3:t1221-0eef92; line 4:t1221-0eef92; line 5:t1221-0eef92; line 6:t1222-5d975e

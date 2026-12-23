@@ -1,0 +1,14 @@
+metric,value
+total_sentences,233
+tagged_sentences,133
+untagged_sentences,100
+tag_spans_conserved,143
+superseding_pairs,175
+superseding_with_dated_note,126
+non_ok_total,3
+verdict_AMBIGUOUS,3
+verdict_KIND-OVERSTATEMENT,0
+verdict_N3-OVERREACH,0
+verdict_NOT-ASSESSABLE,0
+verdict_OK,230
+verdict_SUPERSEDED-RELIANCE,0

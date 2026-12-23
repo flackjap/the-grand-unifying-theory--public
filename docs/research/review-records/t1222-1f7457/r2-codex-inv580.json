@@ -1,0 +1,135 @@
+{
+  "schema": "gutlab-review-record/1",
+  "task_id": "t1222-1f7457",
+  "task_title": "D2 r25 + D1 r18: apply the merged B4k step-3c bracket-#B re-execution record t1222-5d975e to technical-report §10.4 row G3, its §10.5 row and the header, with a per-item coverage composition of the tw",
+  "track": "D",
+  "task_author_provider": "claude",
+  "reviewer_provider": "codex",
+  "reviewer_model": "default",
+  "reviewer_session": "01a2a1cc-a525-77c1-9d6a-b0ddaa9da981",
+  "invocation_id": 580,
+  "reviewed_at": "2026-12-23T08:27:52+01:00",
+  "independence": "cross-provider",
+  "revision": 2,
+  "reviewed_patch_sha256": "19e57397143f70df8fbacd9869b33621fd7c19211a9307cf2d8767c4f79367f0",
+  "integrated_revision": false,
+  "commit_sha": null,
+  "pr": null,
+  "verdict": "revise",
+  "review": {
+    "verdict": "revise",
+    "summary": "The scientific correction is supported. All 18 original binding items are covered by the two records under the stated composition rule, with both governing verdicts preserved. The revised checker passes all 41 registered controls, but two independent counterexamples expose a remaining gap in citation validation. Both repository regression suites pass.",
+    "findings": [
+      {
+        "id": "F1",
+        "severity": "major",
+        "target": "sim/lab/d2_report/r25_s10-t1222-1f7457/k9_r25.py:152–192,242–268",
+        "finding": "NUMERICAL_OBSERVATION: The checker accepts incorrect file attribution in G3 whenever the substituted file exists and the citation falls outside a bound template. This leaves the task's requirement to verify every changed file reference incompletely satisfied.",
+        "evidence": "Using check_r25.py with the independently reconstructed exact base and scratch copies, I changed `checks.csv` byte for byte to `bracket.csv` byte for byte. The checker returned PASS with zero failures, although C1 covers checks.csv and C2 explicitly excludes timing differences in bracket.csv. Independently, replacing G3's coverage.csv citation with negative_controls.log also returned PASS. K10 checks existence, then K9 removes these unmatched paths and filenames from residual validation.",
+        "confidence": "high",
+        "requested_action": "Bind the G3 byte-identity filename to C1 and its coverage citation to the generated coverage.csv. Check other remaining evidence filenames and paths against their intended contexts. Add both counterexamples as mandatory negative controls and regenerate the checker logs."
+      },
+      {
+        "id": "F2",
+        "severity": "minor",
+        "target": "docs/lab/D2_R25_REPORT.md §3 and research/track-d/D2-r25-g3-t1222-1f7457/PREREG.md P1/P3",
+        "finding": "DERIVATION: The documented evidence set extends beyond the four files specified as the only evidence in TASK.json. The extra files corroborate the result, but the distinction between governing evidence and supplementary checks is unclear.",
+        "evidence": "The task report explicitly lists cmp_bracket.txt, cmp_summary.txt, the archive bracket.csv and the regenerated bracket.csv as derivation premises. The original REPORT §3 already identifies C2 row A and C3 lines 1–5 as IDENTICAL. The later REPORT §3 identifies row B and line 6 as IDENTICAL. The two verdict CSVs provide the corresponding governing results.",
+        "confidence": "high",
+        "requested_action": "State the composition derivation using the four authorized primary records and distinguish supplementary consistency checks from governing evidence. Preserve the existing checks and disclose the additional inputs."
+      }
+    ],
+    "reproduced": [
+      {
+        "cmd": "shasum -a 256 -c *.sha256.txt",
+        "matched": true,
+        "notes": "All three preregistration hashes match. The first two files produce harmless formatting warnings for their timestamp lines. Seal chronology cannot be independently established from the snapshot."
+      },
+      {
+        "cmd": "python3 -I -B recon_bases_r25.py; python3 -I -B edits_r25.py --masked; python3 -I -B edits_r25.py (exact base reconstructed using PATCH.diff)",
+        "matched": true,
+        "notes": "Both regeneration modes produced the submitted report and register byte for byte. The masked base hash and exact register base matched."
+      },
+      {
+        "cmd": "python3 -I -B check_r25.py --base-report <scratch-base> --base-register <scratch-register> --write-coverage <scratch-csv>",
+        "matched": true,
+        "notes": "PASS, zero failures. Coverage 12/4/2, zero remaining NOT-DETERMINED. Recomputed coverage.csv is byte-identical."
+      },
+      {
+        "cmd": "python3 -I -B run_negative_controls_r25.py <masked-base> <register-base> <scratch-controls>",
+        "matched": true,
+        "notes": "All 41 controls behaved as expected. The output matches the committed log byte for byte, including c30–c32."
+      },
+      {
+        "cmd": "python3 -I -B check_r25.py --base-report <exact-base> --base-register <register-base> --report <mutated-G3-copy>",
+        "matched": false,
+        "notes": "Two independent incorrect citations each passed with zero failures. See F1."
+      },
+      {
+        "cmd": "python3 -I -B run_existing_checkers.py <scratch-tree> <label>",
+        "matched": true,
+        "notes": "All 20 final summaries match. Masked-base differences reproduce the author's account. Against the exact base, Section 1 changes from PASS to three hash failures and Section 10 retains three failures. Section 9 passes throughout. An initial incomplete scratch copy produced additional missing-source errors, resolved by including the public review dependencies."
+      },
+      {
+        "cmd": "make verify",
+        "matched": true,
+        "notes": "30 passed, 0 failed."
+      },
+      {
+        "cmd": "make replay-check",
+        "matched": true,
+        "notes": "82 passed, 0 failed. Boundary controls 11/11. The single-field corruption produced the required exit 1 with exactly one failure."
+      }
+    ],
+    "claim_dispositions": [
+      {
+        "statement": "The revised checker rejects c30, c31 and c32.",
+        "disposition": "supported",
+        "notes": "NUMERICAL_OBSERVATION from the independently rerun negative-control suite. K9 fired in all three cases."
+      },
+      {
+        "statement": "All 41 registered controls behave as expected.",
+        "disposition": "supported",
+        "notes": "NUMERICAL_OBSERVATION from run_negative_controls_r25.py. This does not establish completeness of citation checks."
+      },
+      {
+        "statement": "The clean checker passes and coverage.csv matches the recomputation.",
+        "disposition": "supported",
+        "notes": "NUMERICAL_OBSERVATION from check_r25.py and byte comparison."
+      },
+      {
+        "statement": "All 18 original binding items are covered by the two records, with no new governing verdict.",
+        "disposition": "supported",
+        "notes": "DERIVATION from both REPORT §3 tables and verdict CSVs. Twelve original IDENTICAL items remain covered. The four B items I5–I8 have matching reference strings and IDENTICAL later observations. C2 combines row A with row B, and C3 combines lines 1–5 with line 6 under their timing exclusions. This applies only to the recorded finite outputs and host/toolchain scope."
+      },
+      {
+        "statement": "KILL_S was raised from 570 to 1500 seconds, with separate driver caps of 1620 and 300 seconds.",
+        "disposition": "supported",
+        "notes": "NUMERICAL_OBSERVATION from the later record's REPORT §§1–2 and independently rerun K9c checks. The revised wording distinguishes the evaluation override and driver limits."
+      },
+      {
+        "statement": "Masked-base regeneration equals exact-base regeneration.",
+        "disposition": "supported",
+        "notes": "NUMERICAL_OBSERVATION from independently restoring the original G3 line from PATCH.diff and running both edit modes."
+      },
+      {
+        "statement": "The existing checker differences are attributable to snapshot hashes and the masked placeholder.",
+        "disposition": "supported",
+        "notes": "NUMERICAL_OBSERVATION from three scratch comparisons. The exact original report confirms that Section 1 newly fails, as disclosed in the task report."
+      },
+      {
+        "statement": "Both required repository regression suites pass.",
+        "disposition": "supported",
+        "notes": "NUMERICAL_OBSERVATION from make verify and make replay-check."
+      },
+      {
+        "statement": "The preregistrations were sealed before edits and the later record merged through PR #135 after review.",
+        "disposition": "supported_with_caveats",
+        "notes": "The hashes match and the supplied task establishes the merge and review as premises. The snapshot cannot independently establish chronological ordering or external PR history. No external scientific references were submitted."
+      }
+    ],
+    "independence_note": "I independently inspected the cumulative patch, checked the two governing records and per-item comparison evidence, reconstructed the exact pre-edit report, regenerated both publication files, reran the checker and its controls, compared all legacy checker summaries, and ran both required regression suites in scratch. I introduced two additional discriminating mutations. I found no frozen-file edits, register status changes, weakened existing checks or durable writes outside the permitted patch scope. I did not rerun any solver, bracket evaluation, certifier or stage0-verify. The author's disclosed stray background timeout was not reproduced and supplies no evidence. The conclusions concern only the committed finite-output reproduction records."
+  },
+  "note": "Recorded verbatim by the lab runner from its local invocation log, under owner decision OD-003 (option A). This record is provenance only. It does not change the status of any claim; claims-register updates require a reviewed lab PR.",
+  "revision_note": "This review is of an earlier revision whose patch is not the integrated one; the integrated revision has its own record."
+}

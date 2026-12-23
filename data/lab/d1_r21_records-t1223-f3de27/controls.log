@@ -1,0 +1,18 @@
+baseline (unmutated copy): exit 0; RESULT: PASS (all numeric tokens mapped and matched); 0 FAIL lines
+(i) drop record t1222-d60bf4 from r12: exit 1; RESULT: FAIL (1 problems); DISCRIMINATES
+    new: FAIL: review records of task t1222-d60bf4 are not accounted for in the mapping file
+(ii) inject an artifact entry into r12: exit 1; RESULT: FAIL (2 problems); DISCRIMINATES
+    new: FAIL: review_mapping_r12.json must add no artifact and no entry mapping
+    new: FAIL: register header does not quote the current counts line '| CTRL | 0 → 0 | 0 → 0 | 0 → 0 | 0 → 0 | 0 → 0 | 0 → 0 | 0 → 0 | 0 → 0 |'
+(iii) redefine r10 other_records key in r12: exit 1; RESULT: FAIL (1 problems); DISCRIMINATES
+    new: FAIL: review_mapping_r12.json redefines other_records t1215-092a33 of an earlier mapping
+(iv-a) unconditional split-type attribution re-inserted into U7-36: exit 1; RESULT: FAIL (4 problems); DISCRIMINATES
+    new: FAIL: R31a: technical report line 811 attributes without an affirmative conditional on the cluster-correspondence premise: the rule (a) FAILs remain counted." The FAILs are attributed to a `dgeev` split-type error of a p
+    new: FAIL: R31: technical report line 811 attributes the FAIL without the cluster-correspondence premise: the rule (a) FAILs remain counted." The FAILs are attributed to a `dgeev` split-type error of a particular pair at thes
+    new: FAIL: R31d: block at line 811 attributes without an affirmative conditional on the cluster-correspondence premise: the rule (a) FAILs remain counted." The FAILs are attributed to a `dgeev` split-type error of a particula
+    new: FAIL: R31d: block at line 811 attributes the FAIL without the cluster-correspondence premise: the rule (a) FAILs remain counted." The FAILs are attributed to a `dgeev` split-type error of a particular pair at these setti
+(iv-b) U7-37 premise removed (pre-r21 wording restored): exit 1; RESULT: FAIL (1 problems); DISCRIMINATES
+    new: FAIL: R31: technical report row U7-37 lacks 'cluster-correspondence premise'
+(v) changed status-rule hash in r12: exit 1; RESULT: FAIL (1 problems); DISCRIMINATES
+    new: FAIL: review_mapping_r12.json records a different status-rule hash than review_mapping_r2.json
+CONTROLS: ALL DISCRIMINATE

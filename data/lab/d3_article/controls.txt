@@ -26,9 +26,9 @@ C10 forbidden novelty phrase: exit 1, expected failure present, 3 FAIL lines -> 
 C11 "proven" with fp-ok but without both OD-005 readings: exit 1, expected failure present, 2 FAIL lines -> REJECTED (ok)
     FAIL: 'proven' without OD-005 and both tolerance readings in: The verdict is proven at all settings    [reg: B4K-12].
 C12 word count below range: exit 1, expected failure present, 26 FAIL lines -> REJECTED (ok)
-    FAIL: word count 849 outside [3000, 5000]
+    FAIL: word count 850 outside [3000, 5000]
 C13 word count above range: exit 1, expected failure present, 6 FAIL lines -> REJECTED (ok)
-    FAIL: word count 8577 outside [3000, 5000]
+    FAIL: word count 8576 outside [3000, 5000]
 C14 reference not in REFERENCES.md: exit 1, expected failure present, 1 FAIL lines -> REJECTED (ok)
     FAIL: line 33: ESTABLISHED reference 'Weinberg1965' is in neither REFERENCES.md nor a register cell
 C15 untagged claim sentence: exit 1, expected failure present, 3 FAIL lines -> REJECTED (ok)

@@ -272,3 +272,30 @@ The 42 earlier controls are the 30 negative and 1 positive controls of `run_r8_n
 - **One sentence splitter** (review F2): `sentences()` splits after `.` or `;` plus whitespace, or directly after `?` or `!`. R31, R31a, R31b and R31d all use it, so a question or exclamation naming the premise cannot qualify a separate unconditional sentence.
 - **R31e** (new task): five fixed regexes for the superseded archive-identity and split-type wording ("on the same finite matrix", "reported as another type", "attributable to the routine on that one matrix", "is a `dgeev` value on the bit-identical matrix", "attributable to a `dgeev` split-type error on this/that … matrix") are searched in every physical line and every logical block of the technical report and the article. The two corrected article caveats must each occur exactly once. New in-memory flag `--r10-art-replace OLD NEW`, used only by the controls.
 - Nine new negative controls and one positive control (`r4_controls()`): the reviewer's nested-heading duplicate W1 table (indented and unindented); the premise question before and after the unconditional attribution, an exclamation variant and a no-space variant; the pre-correction article sentences at lines 53 and 79 and the pre-correction technical-report U-A4 clause (the positive controls of the R31e grep: each must be flagged); a level-4 heading with a prose line after W5 (must pass). Logs are appended to `data/lab/d1_register/r10/check_r10_negcontrols_r3.log`. An unmodified copy of the r3 checker accepts 5 of the 6 F1/F2 controls (`data/lab/d1_register/r10/r3_discrimination_vs_r2.log`, r4 section).
+
+## r12 (task D1 r21 with D2 r28, t1223-f3de27, 2026-12-23): other review records only (additive)
+
+`review_mapping_r12.json` is loaded right after `review_mapping_r10.json`, by one loader block in `main()` that mirrors the r10 loader:
+
+- It applies the same status-rule-hash check against `review_mapping_r2.json`.
+- It applies the same rule that r12 adds no artifact and no entry mapping.
+- It applies the same no-redefinition check over `artifacts`, `other_records` and `entries`.
+
+No other checker line changed. The full diff is in `data/lab/d1_r21_records-t1223-f3de27/check_register_diff.txt`.
+
+r12 holds only `other_records`: one line for each of the 32 review-record tasks committed after r10. Each line states the task's category under `research/track-d/D1-r21-records-t1223-f3de27/PREREG.md` P1 and ends with "r21 applies no promotion." Of the 32, 31 are DRAFT-OR-AUDIT-REVIEW-NO-ENTRY and 1 (t1217-ccc35d) is OD-BLOCKED (OD-010). No status can change through r12.
+
+```bash
+python3 -I sim/lab/d1_register/check_register.py                               # RESULT: PASS
+python3 -I sim/lab/d1_r21_records-t1223-f3de27/tally_check.py                  # TALLY: AGREE
+python3 -I sim/lab/d1_r21_records-t1223-f3de27/run_controls.py "$LAB_SCRATCH"  # CONTROLS: ALL DISCRIMINATE
+```
+
+The controls driver mutates a scratch copy of the workspace, never the committed files. Each control must exit 1 with a new FAIL line:
+
+- (i) removes one record from r12;
+- (ii) injects an artifact into r12;
+- (iii) redefines an r10 `other_records` key;
+- (iv-a) re-inserts an unconditional split-type attribution into U7-36;
+- (iv-b) restores the pre-r21 U7-37 wording;
+- (v) changes the status-rule hash.

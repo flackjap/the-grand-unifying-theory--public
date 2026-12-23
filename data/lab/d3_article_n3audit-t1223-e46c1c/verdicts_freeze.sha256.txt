@@ -1,0 +1,3 @@
+87bfe6fcec30c59f6484319264a5980fad936f5240f76d12fa0c78307c340841  data/lab/d3_article_n3audit-t1223-e46c1c/sentences.csv
+82b7c8f78bf1681616c0d4ea5a3e81f542477875a8d46fc427ab771407c7e9e4  data/lab/d3_article_n3audit-t1223-e46c1c/verdicts.csv
+ee175f7d8e19f43888d917d4bb8fde08636cc81941ec5a41b54ae1fdfc023c1d  data/lab/d3_article_n3audit-t1223-e46c1c/superseding_check.csv

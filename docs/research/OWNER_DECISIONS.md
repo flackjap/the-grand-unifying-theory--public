@@ -2,7 +2,7 @@
 
 Maintained by the research lab. Decisions are resolved only by the owner through the lab's authorization mechanism (`labctl decide`, or a policy change approved with `labctl approve-policy`). A pending decision blocks only the work listed under it.
 
-## Open (10)
+## Open (11)
 
 ### OD-005: For publication wording, may the B4k INDEX-ZERO-PROVEN verdicts that depend on the prospectively fixed minK tolerance (half a printed unit plus 1e-8) be reported as proven, provided the step-1 rule (1e-8) result is shown beside them?
 
@@ -113,6 +113,16 @@ The coordinator follows the stricter rule until the owner decides. The parked B4
 - **Can continue meanwhile:** Technical report Sections 1, 2 and 5 and the Section 9 splice; §10.4 refresh for the step-3c, stage 1/2a and E2 re-execution records; Register mapping and article alignment; Review-finding and reproduction-gap work on draft-cited claims
 - **Needs a policy change:** no
 - Opened 2026-12-22
+
+### OD-015: Record t1221-6e3d9b (B6d stage 1/2a re-execution) has finding 6e-R1, severity critical, disposition 'ACCEPTED-AS-LIMITATION; owner disposition requested'. Its first attempt ran make verify in-tree and wrote the build product sim/verify_regressions outside its scope. All 21 numerical phases ran in scratch copies, and the build product is absent from the workspace. Does the owner accept that record's numerical evidence (and the REPRODUCED-BYTE-IDENTICAL verdicts built on it in t1221-ce8775) despite that governance failure? Or does the owner require a fresh full re-execution?
+
+- **Significance:** Technical-report §10.4 row B6d-S1/2a and the related register notes cite this re-execution as closing the B6d stage-1/2a reproduction gap. Until the owner decides, the row has to say an owner disposition is pending, and the reproduction status of B6D stage-1/2a items in the 12-28 review package stays qualified. The question is not currently registered as an OD in STATE.md or in OWNER_DECISIONS.md.
+- **Options:** A: Accept the numerical evidence as is. The governance failure stays recorded as a limitation, not cured.; B: Require a fresh, pre-registered full re-execution of stage 1/2a from a scratch working copy before the reproduction gap counts as closed.; C: Accept it for the provisional release, labelled 'owner-accepted despite recorded governance failure 6e-R1', and schedule a fresh re-execution after 12-31.
+- **Recommended:** C (The record documents that no numerical phase depended on the out-of-scope build product. The follow-up t1221-ce8775 ran every repository check from scratch copies and got byte-identical verdicts on all 13 binding items. So the governance failure does not obviously contaminate the numbers, but the record says it cannot certify that alone. Option C keeps the release honest with an explicit label and does not spend post-cutoff capacity on a re-run whose expected outcome is the same. A fresh re-execution later would remove the qualification.)
+- **Blocks:** Final wording of technical-report §10.4 row B6d-S1/2a and its §10.5 row beyond 'owner disposition requested'; Treating the B6d stage-1/2a reproduction gap as closed without qualification in the 12-28 review package
+- **Can continue meanwhile:** D2 r26 Section-10 correction task (it reports the question as open); All other technical-report and register finishing work; Cross-provider audits of other sections and the popular article
+- **Needs a policy change:** no
+- Opened 2026-12-23
 
 ## Resolved (4)
 

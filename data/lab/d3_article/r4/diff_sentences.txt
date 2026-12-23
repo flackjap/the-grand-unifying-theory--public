@@ -1,0 +1,19 @@
+# D3 r4 sentence-level diff; splitter: split_sentences imported from sim/lab/d3_article/check_article.py
+# command: python3 -I data/lab/d3_article/r4/diff_sentences.py
+pre  (reconstructed) sha256 e16d654b87a6990fbffe4775be5929512b41422ca10a8d928074afaa886a5172  audit-pinned match: yes
+post (live)          sha256 13eb381e710cce1925d745a73c73c1cd02bbb6ae8a1d2257d68ca6303fe3f210
+body units (sentences + headings): pre 240, post 240
+opcode replace pre[3:4] post[3:4]
+  - [unit 4, 20 words] This article reports what one research project's computations and derivations support on that question so far, and where they stop [PROVENANCE: publication/2026-12/CLAIMS_REGISTER.md].
+  + [unit 4, 20 words] This article reports what one research project's computations and derivations show in candidate models so far, and where they stop [PROVENANCE: publication/2026-12/CLAIMS_REGISTER.md].
+opcode replace pre[177:178] post[177:178]
+  - [unit 178, 12 words] The continuum structure of that mode is now an open question instead [reg: B4S-24].
+  + [unit 178, 11 words] That mode's unconditional continuum structure is now an open question instead [reg: B4S-24].
+opcode replace pre[226:227] post[226:227]
+  - [unit 227, 7 words] Its continuum counterpart remains an open question [reg: B4K-17].
+  + [unit 227, 8 words] Its unconditional continuum counterpart remains an open question [reg: B4K-17].
+summary: 3 one-for-one replaced unit(s) (total 3 sentences), 0 insert/delete/unequal opcode(s), net word change +0
+editorial lines: pre 1, post 1, changed: yes
+  - *Editorial:* PROVISIONAL DRAFT (task D3 r2, 2026-12-14, a correction of the D3 r1 draft of 2026-12-11 to the current register; author: Claude, research-author role). Not released, not peer-reviewed. Tag syntax and eligibility rules: `sim/lab/d3_article/README.md`. Every reg-unrev tag and every PLACEHOLDER tag must be resolved or removed before release text. Headline zones (title block, Conclusions) cite only REVIEWED-CROSS-PROVIDER entries. Machine check: `python3 -I sim/lab/d3_article/check_article.py`.
+  + *Editorial:* PROVISIONAL DRAFT (task D3 r4, 2026-12-23, a correction-only closure of the three AMBIGUOUS findings of audit t1223-e46c1c; earlier revisions D3 r3, 2026-12-17, and D3 r2, 2026-12-14, the latter a correction of the D3 r1 draft of 2026-12-11 to the then-current register; author: Claude, research-author role). Not released, not peer-reviewed. Tag syntax and eligibility rules: `sim/lab/d3_article/README.md`. Every reg-unrev tag and every PLACEHOLDER tag must be resolved or removed before release text. Headline zones (title block, Conclusions) cite only REVIEWED-CROSS-PROVIDER entries. Machine check: `python3 -I sim/lab/d3_article/check_article.py`.
+    register-like tags in new editorial line: 0

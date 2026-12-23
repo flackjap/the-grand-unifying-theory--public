@@ -1,0 +1,5 @@
+run A: data/lab/d1_r20_b2r302-t1223-6f190a ; run B: data/lab/scratch/r20/run2
+thresholds.csv: byte-identical
+bd903813dac9df1e1b8e212a2930ac58a2620ada30b9ba1bfe8b52a8ffea91cf thresholds.csv
+controls.log: byte-identical
+748edad8053b261a2dc4b0aebc6e42482bd65755d8bfc5e5ff6e4b495dd68547 controls.log

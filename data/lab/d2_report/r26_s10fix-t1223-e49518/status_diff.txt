@@ -1,0 +1,4 @@
+# D1 r19 status diff: claim-table cells (ID, column) differing from the base register
+claim_rows_candidate=297 claim_rows_base=297
+table_rows_identical=True
+changed_cells=0

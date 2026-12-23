@@ -1,0 +1,4 @@
+info E1: changed pre-registered report lines: [982, 991, 1003, 1004, 1022, 1038]
+info S1: 297 claim rows, 0 changed cells, table rows identical: True
+info X: 26 cited paths checked
+check_r26: 0 failures -> PASS

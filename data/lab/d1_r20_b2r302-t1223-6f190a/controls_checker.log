@@ -1,0 +1,139 @@
+reference run (no flags): exit 1, 37 FAIL lines, 0 naming B2-19 or B2-20
+r1_corrupt                   flags ['--corrupt', 'B1-05:0.00517']: exit 1, new FAIL lines 1: REJECTED (discriminating)
+      + FAIL: B1-05: MISMATCH display 0.00510 vs data 0.00517344699589 (|diff| 7.34e-05, tol 5e-06)
+r1_corrupt2                  flags ['--corrupt', 'B6C-03:+2.504']: exit 1, new FAIL lines 1: REJECTED (discriminating)
+      + FAIL: B6C-03: MISMATCH display +2.507 vs data 2.5038 (|diff| 0.0032, tol 0.0005)
+r1_inject                    flags ['--inject', 'B2-02']: exit 1, new FAIL lines 1: REJECTED (discriminating)
+      + FAIL: B2-02: unmapped numeric token '7.777'
+r1_bound                     flags ['--replace', 'C1A-03', '5\\times10^{-12}', '4.9\\times10^{-12}']: exit 1, new FAIL lines 1: REJECTED (discriminating)
+      + FAIL: C1A-03: MISMATCH bound 4.9e-12 > data 4.937e-12
+r1_bound2                    flags ['--replace', 'C1A-09', '3.3e-12', '3.2e-12']: exit 1, new FAIL lines 1: REJECTED (discriminating)
+      + FAIL: C1A-09: MISMATCH bound 3.2e-12 >= data 3.265e-12
+r1_retag                     flags ['--retag', 'B2-42', 'NUMERICAL_OBSERVATION']: exit 1, new FAIL lines 1: REJECTED (discriminating)
+      + FAIL: coverage table B2: B2-42 listed as open question but kind is NUMERICAL_OBSERVATION
+r2_norecord                  flags ['--drop-record', 't1130-15b529']: exit 1, new FAIL lines 71: REJECTED (discriminating)
+      + FAIL: B6C-01: mapped to dispositions, but the accepting record has none available
+      + FAIL: B6C-01: mapping-table record cell lacks '???????'
+      + FAIL: B6C-01: mapping-table record cell lacks 'rNone'
+      + FAIL: B6C-01: status 'REVIEWED-SAME-PROVIDER' EXCEEDS the rule outcome 'UNREVIEWED' (no valid accepting record)
+      + FAIL: B6C-01: unlabelled-artifact row lacks 'the artifact carries no revision label; cited revision rNone = the unique integrated record `t1130-15b529/r0-claude-inv48.json`'
+      + FAIL: B6C-02: mapped to dispositions, but the accepting record has none available
+      + FAIL: B6C-02: mapping-table record cell lacks '???????'
+      + FAIL: B6C-02: mapping-table record cell lacks 'rNone'
+      + FAIL: B6C-02: status 'REVIEWED-SAME-PROVIDER' EXCEEDS the rule outcome 'UNREVIEWED' (no valid accepting record)
+      + FAIL: B6C-02: unlabelled-artifact row lacks 'the artifact carries no revision label; cited revision rNone = the unique integrated record `t1130-15b529/r0-claude-inv48.json`'
+      + FAIL: B6C-03: mapped to dispositions, but the accepting record has none available
+      + FAIL: B6C-03: mapping-table record cell lacks '???????'
+      + ... (59 more)
+r2_revision                  flags ['--cited-revision', 'B2', '2']: exit 1, new FAIL lines 4: REJECTED (discriminating)
+      + FAIL: B2-15: status 'REVIEWED-CROSS-PROVIDER' EXCEEDS the rule outcome 'UNREVIEWED' (no valid accepting record)
+      + FAIL: B2-16: status 'REVIEWED-CROSS-PROVIDER' EXCEEDS the rule outcome 'UNREVIEWED' (no valid accepting record)
+      + FAIL: B2-17: status 'REVIEWED-CROSS-PROVIDER' EXCEEDS the rule outcome 'UNREVIEWED' (no valid accepting record)
+      + FAIL: B2-43: status 'REVIEWED-CROSS-PROVIDER' EXCEEDS the rule outcome 'UNREVIEWED' (no valid accepting record)
+r2_unsupported               flags ['--promote', 'J1R-12', 'REVIEWED-CROSS-PROVIDER']: exit 1, new FAIL lines 11: REJECTED (discriminating)
+      + FAIL: J1R-12: mapping-table status cell 'UNREVIEWED · CONTESTED → UNREVIEWED · CONTESTED', expected 'UNREVIEWED · CONTESTED → REVIEWED-CROSS-PROVIDER'
+      + FAIL: J1R-12: status 'REVIEWED-CROSS-PROVIDER' EXCEEDS the rule outcome 'UNREVIEWED · CONTESTED' (rule (d): unsupported disposition)
+      + FAIL: R20: J1R-12 status 'REVIEWED-CROSS-PROVIDER' differs from the r6 baseline 'UNREVIEWED · CONTESTED'
+      + FAIL: R24: J1R-12 status 'REVIEWED-CROSS-PROVIDER' differs from the r7 baseline 'UNREVIEWED · CONTESTED'
+      + FAIL: R27: J1R-12 status 'REVIEWED-CROSS-PROVIDER' differs from the r8 baseline 'UNREVIEWED · CONTESTED'
+      + FAIL: R29: J1R-12 status 'REVIEWED-CROSS-PROVIDER' differs from the r9 baseline 'UNREVIEWED · CONTESTED'
+      + FAIL: R29a: J1R-12 status 'REVIEWED-CROSS-PROVIDER' differs from the r9 baseline 'UNREVIEWED · CONTESTED'
+      + FAIL: R32: J1R-12 status 'REVIEWED-CROSS-PROVIDER' differs from the r10 baseline 'UNREVIEWED · CONTESTED'
+      + FAIL: register header does not quote the current counts line '| ALL | 133 → 190 | 3 → 1 | 0 → 37 | 0 → 0 | 0 → 46 | 0 → 0 | 19 → 23 | 155 → 297 |'
+      + FAIL: register header does not quote the current counts line '| J1R | 17 → 14 | 1 → 0 | 0 → 0 | 0 → 0 | 0 → 4 | 0 → 0 | 0 → 0 | 18 → 18 |'
+      + FAIL: register header does not state the current number of status changes (32)
+r2_finding                   flags ['--promote', 'B2-19', 'REVIEWED-CROSS-PROVIDER']: exit 1, new FAIL lines 11: REJECTED (discriminating)
+      + FAIL: B2-19: mapping-table status cell 'UNREVIEWED → UNREVIEWED', expected 'UNREVIEWED → REVIEWED-CROSS-PROVIDER'
+      + FAIL: B2-19: status 'REVIEWED-CROSS-PROVIDER' EXCEEDS the rule outcome 'UNREVIEWED' (rule (d): coverage partial: finding)
+      + FAIL: R20: B2-19 status 'REVIEWED-CROSS-PROVIDER' differs from the r6 baseline 'UNREVIEWED'
+      + FAIL: R24: B2-19 status 'REVIEWED-CROSS-PROVIDER' differs from the r7 baseline 'UNREVIEWED'
+      + FAIL: R27: B2-19 status 'REVIEWED-CROSS-PROVIDER' differs from the r8 baseline 'UNREVIEWED'
+      + FAIL: R29: B2-19 status 'REVIEWED-CROSS-PROVIDER' differs from the r9 baseline 'UNREVIEWED'
+      + FAIL: R29a: B2-19 status 'REVIEWED-CROSS-PROVIDER' differs from the r9 baseline 'UNREVIEWED'
+      + FAIL: R32: B2-19 status 'REVIEWED-CROSS-PROVIDER' differs from the r10 baseline 'UNREVIEWED'
+      + FAIL: register header does not quote the current counts line '| ALL | 133 → 189 | 3 → 2 | 0 → 37 | 0 → 0 | 0 → 46 | 0 → 0 | 19 → 23 | 155 → 297 |'
+      + FAIL: register header does not quote the current counts line '| B2 | 33 → 28 | 0 → 0 | 0 → 0 | 0 → 0 | 0 → 5 | 0 → 0 | 10 → 10 | 43 → 43 |'
+      + FAIL: register header does not state the current number of status changes (32)
+r2_withheld                  flags ['--promote', 'B1-01', 'REVIEWED-CROSS-PROVIDER']: exit 1, new FAIL lines 11: REJECTED (discriminating)
+      + FAIL: B1-01: status 'REVIEWED-CROSS-PROVIDER' EXCEEDS the rule outcome 'UNREVIEWED' (rule (e): review text withheld)
+      + FAIL: R20: B1-01 status 'REVIEWED-CROSS-PROVIDER' differs from the r6 baseline 'UNREVIEWED'
+      + FAIL: R24: B1-01 status 'REVIEWED-CROSS-PROVIDER' differs from the r7 baseline 'UNREVIEWED'
+      + FAIL: R27: B1-01 status 'REVIEWED-CROSS-PROVIDER' differs from the r8 baseline 'UNREVIEWED'
+      + FAIL: R29: B1-01 status 'REVIEWED-CROSS-PROVIDER' differs from the r9 baseline 'UNREVIEWED'
+      + FAIL: R29a: B1-01 status 'REVIEWED-CROSS-PROVIDER' differs from the r9 baseline 'UNREVIEWED'
+      + FAIL: R31: tag 'B1-01; NUMERICAL_OBSERVATION; UNREVIEWED' in ### 3.12 does not quote the register (NUMERICAL_OBSERVATION; REVIEWED-CROSS-PROVIDER)
+      + FAIL: R32: B1-01 status 'REVIEWED-CROSS-PROVIDER' differs from the r10 baseline 'UNREVIEWED'
+      + FAIL: register header does not quote the current counts line '| ALL | 133 → 189 | 3 → 2 | 0 → 37 | 0 → 0 | 0 → 46 | 0 → 0 | 19 → 23 | 155 → 297 |'
+      + FAIL: register header does not quote the current counts line '| B1 | 19 → 18 | 0 → 0 | 0 → 0 | 0 → 0 | 0 → 1 | 0 → 0 | 0 → 0 | 19 → 19 |'
+      + FAIL: register header does not state the current number of status changes (32)
+r2_retracted                 flags ['--promote', 'B2-41', 'REVIEWED-CROSS-PROVIDER']: exit 1, new FAIL lines 12: REJECTED (discriminating)
+      + FAIL: B2-41: RETRACTED in r1 but now REVIEWED-CROSS-PROVIDER (rule f)
+      + FAIL: B2-41: status 'REVIEWED-CROSS-PROVIDER' EXCEEDS the rule outcome 'RETRACTED' (rule (f))
+      + FAIL: R20: B2-41 status 'REVIEWED-CROSS-PROVIDER' differs from the r6 baseline 'RETRACTED'
+      + FAIL: R24: B2-41 status 'REVIEWED-CROSS-PROVIDER' differs from the r7 baseline 'RETRACTED'
+      + FAIL: R27: B2-41 status 'REVIEWED-CROSS-PROVIDER' differs from the r8 baseline 'RETRACTED'
+      + FAIL: R29: B2-41 status 'REVIEWED-CROSS-PROVIDER' differs from the r9 baseline 'RETRACTED'
+      + FAIL: R29a: B2-41 status 'REVIEWED-CROSS-PROVIDER' differs from the r9 baseline 'RETRACTED'
+      + FAIL: R32: B2-41 status 'REVIEWED-CROSS-PROVIDER' differs from the r10 baseline 'RETRACTED'
+      + FAIL: coverage table B2: B2-41 listed as withdrawn but status is REVIEWED-CROSS-PROVIDER
+      + FAIL: register header does not quote the current counts line '| ALL | 133 → 190 | 3 → 2 | 0 → 37 | 0 → 0 | 0 → 46 | 0 → 0 | 19 → 22 | 155 → 297 |'
+      + FAIL: register header does not quote the current counts line '| B2 | 33 → 29 | 0 → 0 | 0 → 0 | 0 → 0 | 0 → 5 | 0 → 0 | 10 → 9 | 43 → 43 |'
+      + FAIL: register header does not state the current number of status changes (32)
+r2_tamper                    flags ['--tamper-rule']: exit 1, new FAIL lines 1: REJECTED (discriminating)
+      + FAIL: status-rule block hash 4543f528da8381d7 differs from the recorded 2bf92c72b003ecd1 (rule changed without a recorded amendment)
+r2_dropcaveat                flags ['--drop-caveat', 'B2-16']: exit 1, new FAIL lines 1: REJECTED (discriminating)
+      + FAIL: B2-16: caveat not carried into the register mapping row (rule c)
+r2_b4s_margin                flags ['--replace', 'B4S-04', '2.76e3', '2.76e4']: exit 1, new FAIL lines 1: REJECTED (discriminating)
+      + FAIL: B4S-04: MISMATCH display 2.76e4 vs data 2761.19831589 (|diff| 2.48e+04, tol 50)
+r2_unlabelled                flags ['--drop-unlabelled', 'J1R-04']: exit 1, new FAIL lines 1: REJECTED (discriminating)
+      + FAIL: J1R-04: 0 rows in '### Per-entry notes, r2: artifacts without a revision label', expected 1 (artifact has no revision label)
+S2a_inject_unrounded_B2-19   flags ['--r10-reg-replace', 'or $K<183.8$ (local form)', 'or $K<183.7993$ (local form)']: exit 1, new FAIL lines 7: REJECTED (discriminating)
+      + FAIL: B2-19: Claim/Kind/Scope/Source differ from the r4 snapshot (R14)
+      + FAIL: B2-19: Claim/Kind/Scope/Source differ from the r5 snapshot (R17)
+      + FAIL: B2-19: Claim/Kind/Scope/Source differ from the r6 snapshot (R19)
+      + FAIL: B2-19: Claim/Kind/Scope/Source differ from the r7 snapshot (R23)
+      + FAIL: B2-19: stale spec, token '183.8' not present in claim/scope
+      + FAIL: B2-19: unmapped numeric token '183.7993'
+      + FAIL: R32: B2-19 Claim/Kind/Scope/Source cells differ from the r10 baseline
+S2b_inject_B2-19             flags ['--inject', 'B2-19']: exit 1, new FAIL lines 1: REJECTED (discriminating)
+      + FAIL: B2-19: unmapped numeric token '7.777'
+S3_promote_B2-20             flags ['--promote', 'B2-20', 'REVIEWED-CROSS-PROVIDER']: exit 1, new FAIL lines 11: REJECTED (discriminating)
+      + FAIL: B2-20: status 'REVIEWED-CROSS-PROVIDER' EXCEEDS the rule outcome 'UNREVIEWED' (unmapped)
+      + FAIL: R20: B2-20 status 'REVIEWED-CROSS-PROVIDER' differs from the r6 baseline 'UNREVIEWED'
+      + FAIL: R24: B2-20 status 'REVIEWED-CROSS-PROVIDER' differs from the r7 baseline 'UNREVIEWED'
+      + FAIL: R27: B2-20 status 'REVIEWED-CROSS-PROVIDER' differs from the r8 baseline 'UNREVIEWED'
+      + FAIL: R29: B2-20 status 'REVIEWED-CROSS-PROVIDER' differs from the r9 baseline 'UNREVIEWED'
+      + FAIL: R29a: B2-20 status 'REVIEWED-CROSS-PROVIDER' differs from the r9 baseline 'UNREVIEWED'
+      + FAIL: R31: tag 'B2-20; NUMERICAL_OBSERVATION; UNREVIEWED' in ### 7.12 does not quote the register (NUMERICAL_OBSERVATION; REVIEWED-CROSS-PROVIDER)
+      + FAIL: R32: B2-20 status 'REVIEWED-CROSS-PROVIDER' differs from the r10 baseline 'UNREVIEWED'
+      + FAIL: register header does not quote the current counts line '| ALL | 133 → 189 | 3 → 2 | 0 → 37 | 0 → 0 | 0 → 46 | 0 → 0 | 19 → 23 | 155 → 297 |'
+      + FAIL: register header does not quote the current counts line '| B2 | 33 → 28 | 0 → 0 | 0 → 0 | 0 → 0 | 0 → 5 | 0 → 0 | 10 → 10 | 43 → 43 |'
+      + FAIL: register header does not state the current number of status changes (32)
+literal-threshold scan (unrounded values from thresholds.csv):
+   TR line citing B2-19                          K < 67.8     nearest unrounded 67.80305045663857      SAFE
+   TR line citing B2-19                          K < 1.727    nearest unrounded 1.7271031683351912     SAFE
+   TR line citing B2-19                          K < 34.36    nearest unrounded 34.364521107106775     SAFE
+   TR line citing B2-19                          K < 67.8     nearest unrounded 67.80305045663857      SAFE
+   TR line citing B2-19                          K < 183.7    nearest unrounded 183.79936146881573     SAFE
+   register D1 r20 note                          K < 67.8     nearest unrounded 67.80305045663857      SAFE
+   register D1 r20 note                          K < 67.8     nearest unrounded 67.80305045663857      SAFE
+   register D1 r20 note                          K < 1.727    nearest unrounded 1.7271031683351912     SAFE
+   register D1 r20 note                          K < 34.36    nearest unrounded 34.364521107106775     SAFE
+   register D1 r20 note                          K < 67.8     nearest unrounded 67.80305045663857      SAFE
+   register D1 r20 note                          K < 1.727    nearest unrounded 1.7271031683351912     SAFE
+   register D1 r20 note                          K < 67.8     nearest unrounded 67.80305045663857      SAFE
+   register D1 r20 note                          K < 183.7    nearest unrounded 183.79936146881573     SAFE
+   register D1 r20 note                          K < 34.36    nearest unrounded 34.364521107106775     SAFE
+   register r20 table                            K < 67.8     nearest unrounded 67.80305045663857      SAFE
+   register r20 table                            K < 1.727    nearest unrounded 1.7271031683351912     SAFE
+   register r20 table                            K < 67.8     nearest unrounded 67.80305045663857      SAFE
+   register r20 table                            K < 183.7    nearest unrounded 183.79936146881573     SAFE
+   register r20 table                            K < 34.36    nearest unrounded 34.364521107106775     SAFE
+   register B2-19 Claim+Scope cell (frozen)      K < 1.727    nearest unrounded 1.7271031683351912     SAFE
+   register B2-19 Claim+Scope cell (frozen)      K < 183.8    nearest unrounded 183.79936146881573     PERMISSIVE
+   register B2-19 Claim+Scope cell (frozen)      K < 67.8     nearest unrounded 67.80305045663857      SAFE
+   register B2-19 Claim+Scope cell (frozen)      K < 34.36    nearest unrounded 34.364521107106775     SAFE
+S0 corrected wording (TR line, r20 note, r20 table): all literals SAFE
+frozen B2-19/B2-20 cells: 1 permissive literal(s) remain (cells not editable; read via r20 note)
+S1 seeded (TR line: K<183.7 -> K<183.8, in memory): REJECTED (flagged PERMISSIVE)
+RESULT: ALL CONTROLS DISCRIMINATE

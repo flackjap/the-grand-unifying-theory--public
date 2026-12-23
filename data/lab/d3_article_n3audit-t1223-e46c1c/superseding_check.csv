@@ -1,0 +1,176 @@
+sentence_id,line_start,tag_type,entry_id,register_kind,register_status,governing_note_rev,verdict,note
+S004,6,reg,B4S-01,NUMERICAL_OBSERVATION,REVIEWED-CROSS-PROVIDER,r16,CONSISTENT-WITH-NOTE,r16: host-limited re-execution note (G5-CLOSED-VERDICT-FIELDS); binding INCONCLUSIVE verdicts unchanged.
+S005,6,reg,B4S-13,DERIVATION,REVIEWED-CROSS-PROVIDER,none,NO-SUPERSEDING-NOTE,No later dated per-entry qualification or superseding note applies in live register.
+S006,6,reg,B4K-01,DERIVATION,REVIEWED-CROSS-PROVIDER,none,NO-SUPERSEDING-NOTE,No later dated per-entry qualification or superseding note applies in live register.
+S043,33,reg,C1A-01,DERIVATION,REVIEWED-CROSS-PROVIDER,r6;r14,CONSISTENT-WITH-NOTE,"r6: Mg=Mi is separate C1A-34, C1A-01 states identity only; r14 PREMISES-SUFFICIENT; article states identity only."
+S044,33,reg,C1A-01,DERIVATION,REVIEWED-CROSS-PROVIDER,r6;r14,CONSISTENT-WITH-NOTE,"r6: Mg=Mi is separate C1A-34, C1A-01 states identity only; r14 PREMISES-SUFFICIENT; article states identity only."
+S045,33,reg,C1A-01,DERIVATION,REVIEWED-CROSS-PROVIDER,r6;r14,CONSISTENT-WITH-NOTE,"r6: Mg=Mi is separate C1A-34, C1A-01 states identity only; r14 PREMISES-SUFFICIENT; article states identity only."
+S046,33,reg,B2-43,DERIVATION,REVIEWED-CROSS-PROVIDER,none,NO-SUPERSEDING-NOTE,No later dated per-entry qualification or superseding note applies in live register.
+S048,33,reg-unrev,B1-13,DERIVATION,UNREVIEWED,none,NO-SUPERSEDING-NOTE,No later dated per-entry qualification or superseding note applies in live register.
+S052,35,reg,C1A-01,DERIVATION,REVIEWED-CROSS-PROVIDER,r6;r14,CONSISTENT-WITH-NOTE,"r6: Mg=Mi is separate C1A-34, C1A-01 states identity only; r14 PREMISES-SUFFICIENT; article states identity only."
+S054,37,reg,C1A-01,DERIVATION,REVIEWED-CROSS-PROVIDER,r6;r14,CONSISTENT-WITH-NOTE,"r6: Mg=Mi is separate C1A-34, C1A-01 states identity only; r14 PREMISES-SUFFICIENT; article states identity only."
+S055,37,reg,C1A-01,DERIVATION,REVIEWED-CROSS-PROVIDER,r6;r14,CONSISTENT-WITH-NOTE,"r6: Mg=Mi is separate C1A-34, C1A-01 states identity only; r14 PREMISES-SUFFICIENT; article states identity only."
+S056,37,reg,C1A-01,DERIVATION,REVIEWED-CROSS-PROVIDER,r6;r14,CONSISTENT-WITH-NOTE,"r6: Mg=Mi is separate C1A-34, C1A-01 states identity only; r14 PREMISES-SUFFICIENT; article states identity only."
+S057,37,reg,C1A-01,DERIVATION,REVIEWED-CROSS-PROVIDER,r6;r14,CONSISTENT-WITH-NOTE,"r6: Mg=Mi is separate C1A-34, C1A-01 states identity only; r14 PREMISES-SUFFICIENT; article states identity only."
+S058,37,reg,C1A-01,DERIVATION,REVIEWED-CROSS-PROVIDER,r6;r14,CONSISTENT-WITH-NOTE,"r6: Mg=Mi is separate C1A-34, C1A-01 states identity only; r14 PREMISES-SUFFICIENT; article states identity only."
+S059,37,reg,C1A-01,DERIVATION,REVIEWED-CROSS-PROVIDER,r6;r14,CONSISTENT-WITH-NOTE,"r6: Mg=Mi is separate C1A-34, C1A-01 states identity only; r14 PREMISES-SUFFICIENT; article states identity only."
+S060,39,reg,C1A-02,DERIVATION,REVIEWED-CROSS-PROVIDER,r4;r14,CONSISTENT-WITH-NOTE,r4 context C1N-01 REFORMULATED; r14 PREMISES-SUFFICIENT; article consistent.
+S061,39,reg,C1A-02,DERIVATION,REVIEWED-CROSS-PROVIDER,r4;r14,CONSISTENT-WITH-NOTE,r4 context C1N-01 REFORMULATED; r14 PREMISES-SUFFICIENT; article consistent.
+S064,39,reg,C1A-01,DERIVATION,REVIEWED-CROSS-PROVIDER,r6;r14,CONSISTENT-WITH-NOTE,"r6: Mg=Mi is separate C1A-34, C1A-01 states identity only; r14 PREMISES-SUFFICIENT; article states identity only."
+S065,39,reg,C1A-02,DERIVATION,REVIEWED-CROSS-PROVIDER,r4;r14,CONSISTENT-WITH-NOTE,r4 context C1N-01 REFORMULATED; r14 PREMISES-SUFFICIENT; article consistent.
+S066,39,reg,C1A-21,OPEN_QUESTION,REVIEWED-CROSS-PROVIDER,none,NO-SUPERSEDING-NOTE,No later dated per-entry qualification or superseding note applies in live register.
+S067,39,reg-unrev,C1N-01,DERIVATION,UNREVIEWED,r4,CONSISTENT-WITH-NOTE,r4: read against operative matrix §13; article consistent.
+S068,41,reg-unrev,C1A-03,NUMERICAL_OBSERVATION,UNREVIEWED,none,NO-SUPERSEDING-NOTE,No later dated per-entry qualification or superseding note applies in live register.
+S069,41,reg,C1A-04,NUMERICAL_OBSERVATION,REVIEWED-CROSS-PROVIDER,none,NO-SUPERSEDING-NOTE,No later dated per-entry qualification or superseding note applies in live register.
+S070,41,reg-unrev,C1A-05,NUMERICAL_OBSERVATION,UNREVIEWED,none,NO-SUPERSEDING-NOTE,No later dated per-entry qualification or superseding note applies in live register.
+S071,45,reg-unrev,B1-14,MODEL_ASSUMPTION,UNREVIEWED,none,NO-SUPERSEDING-NOTE,No later dated per-entry qualification or superseding note applies in live register.
+S074,47,reg-unrev,B2-01,NUMERICAL_OBSERVATION,UNREVIEWED,none,NO-SUPERSEDING-NOTE,No later dated per-entry qualification or superseding note applies in live register.
+S075,47,reg,B2-15,NUMERICAL_OBSERVATION,REVIEWED-CROSS-PROVIDER,none,NO-SUPERSEDING-NOTE,No later dated per-entry qualification or superseding note applies in live register.
+S075,47,reg,B2-43,DERIVATION,REVIEWED-CROSS-PROVIDER,none,NO-SUPERSEDING-NOTE,No later dated per-entry qualification or superseding note applies in live register.
+S076,47,reg,B2-16,HYPOTHESIS,REVIEWED-CROSS-PROVIDER,none,NO-SUPERSEDING-NOTE,No later dated per-entry qualification or superseding note applies in live register.
+S078,49,reg-unrev,B2-18,NUMERICAL_OBSERVATION,UNREVIEWED,none,NO-SUPERSEDING-NOTE,No later dated per-entry qualification or superseding note applies in live register.
+S080,51,reg,B2-17,DERIVATION,REVIEWED-CROSS-PROVIDER,none,NO-SUPERSEDING-NOTE,No later dated per-entry qualification or superseding note applies in live register.
+S081,51,reg,B2-17,DERIVATION,REVIEWED-CROSS-PROVIDER,none,NO-SUPERSEDING-NOTE,No later dated per-entry qualification or superseding note applies in live register.
+S082,53,reg,B4S-01,NUMERICAL_OBSERVATION,REVIEWED-CROSS-PROVIDER,r16,CONSISTENT-WITH-NOTE,r16: host-limited re-execution note (G5-CLOSED-VERDICT-FIELDS); binding INCONCLUSIVE verdicts unchanged.
+S083,53,reg,B4S-01,NUMERICAL_OBSERVATION,REVIEWED-CROSS-PROVIDER,r16,CONSISTENT-WITH-NOTE,r16: host-limited re-execution note (G5-CLOSED-VERDICT-FIELDS); binding INCONCLUSIVE verdicts unchanged.
+S084,53,reg,B4S-01,NUMERICAL_OBSERVATION,REVIEWED-CROSS-PROVIDER,r16,CONSISTENT-WITH-NOTE,r16: host-limited re-execution note (G5-CLOSED-VERDICT-FIELDS); binding INCONCLUSIVE verdicts unchanged.
+S085,53,reg,B4S-01,NUMERICAL_OBSERVATION,REVIEWED-CROSS-PROVIDER,r16,CONSISTENT-WITH-NOTE,r16: host-limited re-execution note (G5-CLOSED-VERDICT-FIELDS); binding INCONCLUSIVE verdicts unchanged.
+S086,53,reg,B4S-01,NUMERICAL_OBSERVATION,REVIEWED-CROSS-PROVIDER,r16,CONSISTENT-WITH-NOTE,r16: host-limited re-execution note (G5-CLOSED-VERDICT-FIELDS); binding INCONCLUSIVE verdicts unchanged.
+S086,53,reg,B4S-02,NUMERICAL_OBSERVATION,REVIEWED-CROSS-PROVIDER,r16,CONSISTENT-WITH-NOTE,r16: host-limited re-execution note; non-binding tolerance-only reading unchanged.
+S087,53,reg,B4S-03,NUMERICAL_OBSERVATION,REVIEWED-CROSS-PROVIDER,r6;r10;r16,CONSISTENT-WITH-NOTE,"r6 caveat superseded by r10 S3C-5 (archive matrix identity unknown, ratio 2.43-2.48); r16 re-execution note; S087 incorporates r10 wording."
+S087,53,reg,B4K-33,NUMERICAL_OBSERVATION,REVIEWED-SAME-PROVIDER,r10,CONSISTENT-WITH-NOTE,"r10 MISSING-PREMISE: archive matrix identity unknown (rebuilt matrix), ratio 2.43-2.48 reproduces; S087 incorporates rebuilt-matrix caveat."
+S088,55,reg,B4S-13,DERIVATION,REVIEWED-CROSS-PROVIDER,none,NO-SUPERSEDING-NOTE,No later dated per-entry qualification or superseding note applies in live register.
+S089,55,reg,B4S-13,DERIVATION,REVIEWED-CROSS-PROVIDER,none,NO-SUPERSEDING-NOTE,No later dated per-entry qualification or superseding note applies in live register.
+S090,55,reg,B4S-10,NUMERICAL_OBSERVATION,REVIEWED-CROSS-PROVIDER,none,NO-SUPERSEDING-NOTE,No later dated per-entry qualification or superseding note applies in live register.
+S091,55,reg,B4S-11,NUMERICAL_OBSERVATION,REVIEWED-CROSS-PROVIDER,none,NO-SUPERSEDING-NOTE,No later dated per-entry qualification or superseding note applies in live register.
+S092,57,reg-unrev,B1-05,NUMERICAL_OBSERVATION,UNREVIEWED,r16,CONSISTENT-WITH-NOTE,r16: host-limited re-execution note (REPRODUCED-WITHIN-TOLERANCE for B1 TEST 2 controls); no claim superseded.
+S093,57,reg-unrev,B1-05,NUMERICAL_OBSERVATION,UNREVIEWED,r16,CONSISTENT-WITH-NOTE,r16: host-limited re-execution note (REPRODUCED-WITHIN-TOLERANCE for B1 TEST 2 controls); no claim superseded.
+S095,61,reg,B6C-02,NUMERICAL_OBSERVATION,REVIEWED-SAME-PROVIDER,r3,CONSISTENT-WITH-NOTE,r3: do not cite as converged-solver pass (F1 fails under origin-centred converged solves); S095 cites only attraction at sampled separations.
+S095,61,reg,B6C-14,MODEL_ASSUMPTION,REVIEWED-SAME-PROVIDER,none,NO-SUPERSEDING-NOTE,No later dated per-entry qualification or superseding note applies in live register.
+S096,61,reg,B6-05,NUMERICAL_OBSERVATION,REVIEWED-SAME-PROVIDER,r8,CONSISTENT-WITH-NOTE,"r8 ERROR-FOUND: 2.71%-19.74% is TEST 3A only, explicit charge estimator constructed by hand; S096 omits range and includes explicit charge correction."
+S097,61,reg,B6-06,DERIVATION,REVIEWED-SAME-PROVIDER,r8,CONSISTENT-WITH-NOTE,"r8 CONFIRMED: leading coefficient derived, SI scale calibrated; S097 consistent."
+S100,63,reg,B6C-14,MODEL_ASSUMPTION,REVIEWED-SAME-PROVIDER,none,NO-SUPERSEDING-NOTE,No later dated per-entry qualification or superseding note applies in live register.
+S101,63,reg,B6C-14,MODEL_ASSUMPTION,REVIEWED-SAME-PROVIDER,none,NO-SUPERSEDING-NOTE,No later dated per-entry qualification or superseding note applies in live register.
+S102,63,reg,B6C-12,CONDITIONAL_CONSTRUCTION,REVIEWED-SAME-PROVIDER,r3;r4;r5;r6;r16,CONSISTENT-WITH-NOTE,r5 supersedes r4 (finite-grid statement with origin-centred condition plus joint limit at R0=24 UNDECIDED); r6 status note; r16 re-execution note; article incorporates r5 qualifiers.
+S102,63,reg-unrev,B6D-31,NUMERICAL_OBSERVATION,UNREVIEWED,r11;r16,CONSISTENT-WITH-NOTE,r11 CONFIRMED; r16 host-limited re-execution reproduces UNDECIDED at R0=24; article consistent.
+S104,63,reg,B6C-12,CONDITIONAL_CONSTRUCTION,REVIEWED-SAME-PROVIDER,r3;r4;r5;r6;r16,CONSISTENT-WITH-NOTE,r5 supersedes r4 (finite-grid statement with origin-centred condition plus joint limit at R0=24 UNDECIDED); r6 status note; r16 re-execution note; article incorporates r5 qualifiers.
+S104,63,reg,B6D-24,DERIVATION,REVIEWED-CROSS-PROVIDER,r11,CONSISTENT-WITH-NOTE,"r11 CONFIRMED: failures depend on computational exterior condition, neither selected; article consistent."
+S106,65,reg,B6C-05,NUMERICAL_OBSERVATION,REVIEWED-SAME-PROVIDER,r3,CONSISTENT-WITH-NOTE,r3: cap effect quantified in B6D-01/02/08; article consistent.
+S107,65,reg,B6D-03,NUMERICAL_OBSERVATION,REVIEWED-SAME-PROVIDER,none,NO-SUPERSEDING-NOTE,No later dated per-entry qualification or superseding note applies in live register.
+S108,65,reg-unrev,B6D-17,NUMERICAL_OBSERVATION,UNREVIEWED,r4;r5;r7,CONSISTENT-WITH-NOTE,"r5: finite-box result at tested grids, X3 gap shrinks at R0=24; r7 CONFIRMED; article preserves finite-grid and R0=24 qualifiers."
+S108,65,reg-unrev,B6D-19,MODEL_ASSUMPTION,UNREVIEWED,r4;r5;r7,CONSISTENT-WITH-NOTE,"r4/r5 status note; r7 CONFIRMED (equally admissible describes computational comparison, neither selected); article consistent."
+S109,65,reg-unrev,B6D-04,NUMERICAL_OBSERVATION,UNREVIEWED,r4,CONSISTENT-WITH-NOTE,r4: holds with origin-centred condition only (two-centre fails X3 at R0=24 on finite grids); S109 specifies origin-centred and S110-S111 give two-centre split.
+S110,65,reg-unrev,B6D-15,NUMERICAL_OBSERVATION,UNREVIEWED,r4;r5;r7,CONSISTENT-WITH-NOTE,r4/r5 status note (rule h); r7 CONFIRMED; article consistent.
+S110,65,reg-unrev,B6D-19,MODEL_ASSUMPTION,UNREVIEWED,r4;r5;r7,CONSISTENT-WITH-NOTE,"r4/r5 status note; r7 CONFIRMED (equally admissible describes computational comparison, neither selected); article consistent."
+S111,65,reg-unrev,B6D-16,NUMERICAL_OBSERVATION,UNREVIEWED,r4;r5;r7,CONSISTENT-WITH-NOTE,"r5: finite-box result at tested grids, joint limit at R0=24 UNDECIDED; r7 CONFIRMED_WITH_CAVEATS; article preserves finite-grid and joint-limit qualifiers."
+S112,65,reg-unrev,B6D-17,NUMERICAL_OBSERVATION,UNREVIEWED,r4;r5;r7,CONSISTENT-WITH-NOTE,"r5: finite-box result at tested grids, X3 gap shrinks at R0=24; r7 CONFIRMED; article preserves finite-grid and R0=24 qualifiers."
+S112,65,reg-unrev,B6D-33,NUMERICAL_OBSERVATION,UNREVIEWED,r11,CONSISTENT-WITH-NOTE,r11 CONFIRMED: per-grid X3 gaps at R0=24 only; S112 restricted to X3 at R0=24.
+S113,65,reg-unrev,B6D-19,MODEL_ASSUMPTION,UNREVIEWED,r4;r5;r7,CONSISTENT-WITH-NOTE,"r4/r5 status note; r7 CONFIRMED (equally admissible describes computational comparison, neither selected); article consistent."
+S114,65,reg,B6C-12,CONDITIONAL_CONSTRUCTION,REVIEWED-SAME-PROVIDER,r3;r4;r5;r6;r16,CONSISTENT-WITH-NOTE,r5 supersedes r4 (finite-grid statement with origin-centred condition plus joint limit at R0=24 UNDECIDED); r6 status note; r16 re-execution note; article incorporates r5 qualifiers.
+S114,65,reg-unrev,B6D-16,NUMERICAL_OBSERVATION,UNREVIEWED,r4;r5;r7,CONSISTENT-WITH-NOTE,"r5: finite-box result at tested grids, joint limit at R0=24 UNDECIDED; r7 CONFIRMED_WITH_CAVEATS; article preserves finite-grid and joint-limit qualifiers."
+S114,65,reg-unrev,B6D-33,NUMERICAL_OBSERVATION,UNREVIEWED,r11,CONSISTENT-WITH-NOTE,r11 CONFIRMED: per-grid X3 gaps at R0=24 only; S112 restricted to X3 at R0=24.
+S115,65,reg-unrev,B6D-30,NUMERICAL_OBSERVATION,UNREVIEWED,r11,CONSISTENT-WITH-NOTE,r11 CONFIRMED: stage-2d X3 sub-verdicts UNDECIDED at R0=24; article consistent.
+S115,65,reg-unrev,B6D-31,NUMERICAL_OBSERVATION,UNREVIEWED,r11;r16,CONSISTENT-WITH-NOTE,r11 CONFIRMED; r16 host-limited re-execution reproduces UNDECIDED at R0=24; article consistent.
+S116,65,reg-unrev,B6D-32,NUMERICAL_OBSERVATION,UNREVIEWED,r11,CONSISTENT-WITH-NOTE,"r11 CONFIRMED: BC-CONSISTENT-LIMIT at R0=24, selects neither condition; article consistent."
+S117,65,reg-unrev,B6D-31,NUMERICAL_OBSERVATION,UNREVIEWED,r11;r16,CONSISTENT-WITH-NOTE,r11 CONFIRMED; r16 host-limited re-execution reproduces UNDECIDED at R0=24; article consistent.
+S118,65,reg-unrev,B6D-04,NUMERICAL_OBSERVATION,UNREVIEWED,r4,CONSISTENT-WITH-NOTE,r4: holds with origin-centred condition only (two-centre fails X3 at R0=24 on finite grids); S109 specifies origin-centred and S110-S111 give two-centre split.
+S118,65,reg-unrev,B6D-15,NUMERICAL_OBSERVATION,UNREVIEWED,r4;r5;r7,CONSISTENT-WITH-NOTE,r4/r5 status note (rule h); r7 CONFIRMED; article consistent.
+S118,65,reg-unrev,B6D-36,NUMERICAL_OBSERVATION,UNREVIEWED,r11,CONSISTENT-WITH-NOTE,r11 CONFIRMED: no admissible extrapolation for X1/X2 at R0=24; S118 consistent.
+S122,67,reg,B6-03,NUMERICAL_OBSERVATION,REVIEWED-SAME-PROVIDER,r8,CONSISTENT-WITH-NOTE,r8 CONFIRMED: prescribed optical metrics; article consistent.
+S123,67,reg,B6-03,NUMERICAL_OBSERVATION,REVIEWED-SAME-PROVIDER,r8,CONSISTENT-WITH-NOTE,r8 CONFIRMED: prescribed optical metrics; article consistent.
+S124,67,reg,B6-02,MODEL_ASSUMPTION,REVIEWED-SAME-PROVIDER,r8,CONSISTENT-WITH-NOTE,r8 CONFIRMED-WITH-CORRECTION: equal G values by convention supersedes defined-to-equal wording; S124 incorporates by-convention wording.
+S125,67,reg-unrev,B6-01,MODEL_ASSUMPTION,UNREVIEWED,r8,CONSISTENT-WITH-NOTE,"r8 CONFIRMED: spin-2 sector imposed, no kinetic term derived; article consistent."
+S126,67,reg-unrev,B6-21,ESTABLISHED,UNREVIEWED,r8,CONSISTENT-WITH-NOTE,r8 CONFIRMED: inherited Deser 1970 literature; article consistent.
+S127,67,reg-unrev,B6-21,ESTABLISHED,UNREVIEWED,r8,CONSISTENT-WITH-NOTE,r8 CONFIRMED: inherited Deser 1970 literature; article consistent.
+S129,69,reg,B6-02,MODEL_ASSUMPTION,REVIEWED-SAME-PROVIDER,r8,CONSISTENT-WITH-NOTE,r8 CONFIRMED-WITH-CORRECTION: equal G values by convention supersedes defined-to-equal wording; S124 incorporates by-convention wording.
+S129,69,reg,B6-03,NUMERICAL_OBSERVATION,REVIEWED-SAME-PROVIDER,r8,CONSISTENT-WITH-NOTE,r8 CONFIRMED: prescribed optical metrics; article consistent.
+S129,69,reg-unrev,B6-01,MODEL_ASSUMPTION,UNREVIEWED,r8,CONSISTENT-WITH-NOTE,"r8 CONFIRMED: spin-2 sector imposed, no kinetic term derived; article consistent."
+S130,69,reg-unrev,B6-13,OPEN_QUESTION,UNREVIEWED,r8,CONSISTENT-WITH-NOTE,r8 CONFIRMED: open existence clause; article consistent.
+S131,69,reg,B6-09,OPEN_QUESTION,REVIEWED-SAME-PROVIDER,none,NO-SUPERSEDING-NOTE,No later dated per-entry qualification or superseding note applies in live register.
+S132,71,reg-unrev,C1N-04,DERIVATION,UNREVIEWED,r4,CONSISTENT-WITH-NOTE,r4: read against operative matrix §13; article consistent.
+S133,71,reg-unrev,C1N-04,DERIVATION,UNREVIEWED,r4,CONSISTENT-WITH-NOTE,r4: read against operative matrix §13; article consistent.
+S134,71,reg-unrev,C1N-04,DERIVATION,UNREVIEWED,r4,CONSISTENT-WITH-NOTE,r4: read against operative matrix §13; article consistent.
+S136,75,reg,B4S-07,DERIVATION,REVIEWED-CROSS-PROVIDER,none,NO-SUPERSEDING-NOTE,No later dated per-entry qualification or superseding note applies in live register.
+S136,75,reg,B4K-12,NUMERICAL_OBSERVATION,REVIEWED-CROSS-PROVIDER,r6;r12,CONSISTENT-WITH-NOTE,r6: finite-matrix counts not continuum evidence (B4K-39); r12: draft alignment; both reflected in article.
+S137,75,reg,B4K-01,DERIVATION,REVIEWED-CROSS-PROVIDER,none,NO-SUPERSEDING-NOTE,No later dated per-entry qualification or superseding note applies in live register.
+S138,75,reg,B4K-01,DERIVATION,REVIEWED-CROSS-PROVIDER,none,NO-SUPERSEDING-NOTE,No later dated per-entry qualification or superseding note applies in live register.
+S139,77,reg,B4K-22,DERIVATION,REVIEWED-SAME-PROVIDER,r4;r7;r12,CONSISTENT-WITH-NOTE,r7 ERROR-FOUND withdraws factor-one (D=S/||Phi||^2); r12 fixes BJK locator (3.9); Q1 SPECIAL-CASE-OF-PUBLISHED and not-new stand; article does not repeat withdrawn clauses.
+S140,77,reg,B4K-22,DERIVATION,REVIEWED-SAME-PROVIDER,r4;r7;r12,CONSISTENT-WITH-NOTE,r7 ERROR-FOUND withdraws factor-one (D=S/||Phi||^2); r12 fixes BJK locator (3.9); Q1 SPECIAL-CASE-OF-PUBLISHED and not-new stand; article does not repeat withdrawn clauses.
+S141,77,reg-unrev,C1N-02,DERIVATION,UNREVIEWED,r4,CONSISTENT-WITH-NOTE,r4: read against operative matrix §13; article consistent.
+S142,77,reg,B4K-02,NUMERICAL_OBSERVATION,REVIEWED-CROSS-PROVIDER,none,NO-SUPERSEDING-NOTE,No later dated per-entry qualification or superseding note applies in live register.
+S143,79,reg,B4K-12,NUMERICAL_OBSERVATION,REVIEWED-CROSS-PROVIDER,r6;r12,CONSISTENT-WITH-NOTE,r6: finite-matrix counts not continuum evidence (B4K-39); r12: draft alignment; both reflected in article.
+S144,79,reg,B4K-03,NUMERICAL_OBSERVATION,REVIEWED-CROSS-PROVIDER,none,NO-SUPERSEDING-NOTE,No later dated per-entry qualification or superseding note applies in live register.
+S145,79,reg,B4K-12,NUMERICAL_OBSERVATION,REVIEWED-CROSS-PROVIDER,r6;r12,CONSISTENT-WITH-NOTE,r6: finite-matrix counts not continuum evidence (B4K-39); r12: draft alignment; both reflected in article.
+S146,79,reg,B4K-12,NUMERICAL_OBSERVATION,REVIEWED-CROSS-PROVIDER,r6;r12,CONSISTENT-WITH-NOTE,r6: finite-matrix counts not continuum evidence (B4K-39); r12: draft alignment; both reflected in article.
+S147,79,reg,B4K-12,NUMERICAL_OBSERVATION,REVIEWED-CROSS-PROVIDER,r6;r12,CONSISTENT-WITH-NOTE,r6: finite-matrix counts not continuum evidence (B4K-39); r12: draft alignment; both reflected in article.
+S148,79,reg-unrev,B4K-15,DERIVATION,UNREVIEWED,r12,CONSISTENT-WITH-NOTE,r12: draft alignment (Theorem T premises); article restricts to finite matrices.
+S149,79,reg,B4K-10,NUMERICAL_OBSERVATION,REVIEWED-CROSS-PROVIDER,r12;r16,CONSISTENT-WITH-NOTE,r12: draft alignment; r16: host-limited re-execution note; 5 FAIL / 3 PASS tally stands.
+S150,79,reg,B4K-29,NUMERICAL_OBSERVATION,REVIEWED-SAME-PROVIDER,r10,CONSISTENT-WITH-NOTE,"r10 CONFIRMED exact bracket at (0.90,0.1,60); article consistent."
+S150,79,reg,B4K-32,DERIVATION,REVIEWED-SAME-PROVIDER,r10;r12,CONSISTENT-WITH-NOTE,"r10 MISSING-PREMISE: split-type attribution conditional on cluster correspondence, count mismatch stands, FAIL stays counted; r12 draft alignment; S150 incorporates premise."
+S151,79,reg,B4K-16,NUMERICAL_OBSERVATION,REVIEWED-CROSS-PROVIDER,none,NO-SUPERSEDING-NOTE,No later dated per-entry qualification or superseding note applies in live register.
+S154,81,reg,B4K-23,DERIVATION,REVIEWED-SAME-PROVIDER,r4;r7,CONSISTENT-WITH-NOTE,r7 CONFIRMED-WITH-CORRECTION refines weighted proof; (h1)/(h2) compactness failure in L^2 stands; article consistent.
+S154,81,reg,B4K-25,CONDITIONAL_CONSTRUCTION,REVIEWED-SAME-PROVIDER,r4;r7;r12,CONSISTENT-WITH-NOTE,"r7 CONFIRMED-WITH-CORRECTION specifies nonzero imaginary eigenvalues, separated phase zero, weak pairing, A1 in H^1 x H^1-dot; r12 draft alignment; article incorporates these."
+S155,81,reg,B4K-23,DERIVATION,REVIEWED-SAME-PROVIDER,r4;r7,CONSISTENT-WITH-NOTE,r7 CONFIRMED-WITH-CORRECTION refines weighted proof; (h1)/(h2) compactness failure in L^2 stands; article consistent.
+S156,81,reg,B4K-24,DERIVATION,REVIEWED-SAME-PROVIDER,r4;r7,CONSISTENT-WITH-NOTE,r7 CONFIRMED (H1)-(H3) in X; article preserves compactness-sketch caveat.
+S157,81,reg,B4K-25,CONDITIONAL_CONSTRUCTION,REVIEWED-SAME-PROVIDER,r4;r7;r12,CONSISTENT-WITH-NOTE,"r7 CONFIRMED-WITH-CORRECTION specifies nonzero imaginary eigenvalues, separated phase zero, weak pairing, A1 in H^1 x H^1-dot; r12 draft alignment; article incorporates these."
+S158,81,reg-unrev,B4K-26,MODEL_ASSUMPTION,UNREVIEWED,r4;r6;r7,CONSISTENT-WITH-NOTE,"r6: narrowed by step 5 (n^- >= 1 derived, (A2) and n^- <= 1 remain assumed); r7 CONFIRMED; article reports step-5 narrowing in S167."
+S159,81,reg-unrev,B4K-26,MODEL_ASSUMPTION,UNREVIEWED,r4;r6;r7,CONSISTENT-WITH-NOTE,"r6: narrowed by step 5 (n^- >= 1 derived, (A2) and n^- <= 1 remain assumed); r7 CONFIRMED; article reports step-5 narrowing in S167."
+S160,81,reg,B4K-25,CONDITIONAL_CONSTRUCTION,REVIEWED-SAME-PROVIDER,r4;r7;r12,CONSISTENT-WITH-NOTE,"r7 CONFIRMED-WITH-CORRECTION specifies nonzero imaginary eigenvalues, separated phase zero, weak pairing, A1 in H^1 x H^1-dot; r12 draft alignment; article incorporates these."
+S161,81,reg,B4K-25,CONDITIONAL_CONSTRUCTION,REVIEWED-SAME-PROVIDER,r4;r7;r12,CONSISTENT-WITH-NOTE,"r7 CONFIRMED-WITH-CORRECTION specifies nonzero imaginary eigenvalues, separated phase zero, weak pairing, A1 in H^1 x H^1-dot; r12 draft alignment; article incorporates these."
+S162,81,reg,B4K-25,CONDITIONAL_CONSTRUCTION,REVIEWED-SAME-PROVIDER,r4;r7;r12,CONSISTENT-WITH-NOTE,"r7 CONFIRMED-WITH-CORRECTION specifies nonzero imaginary eigenvalues, separated phase zero, weak pairing, A1 in H^1 x H^1-dot; r12 draft alignment; article incorporates these."
+S162,81,reg-unrev,B4K-26,MODEL_ASSUMPTION,UNREVIEWED,r4;r6;r7,CONSISTENT-WITH-NOTE,"r6: narrowed by step 5 (n^- >= 1 derived, (A2) and n^- <= 1 remain assumed); r7 CONFIRMED; article reports step-5 narrowing in S167."
+S163,81,reg-unrev,B4K-26,MODEL_ASSUMPTION,UNREVIEWED,r4;r6;r7,CONSISTENT-WITH-NOTE,"r6: narrowed by step 5 (n^- >= 1 derived, (A2) and n^- <= 1 remain assumed); r7 CONFIRMED; article reports step-5 narrowing in S167."
+S164,81,reg,B4K-25,CONDITIONAL_CONSTRUCTION,REVIEWED-SAME-PROVIDER,r4;r7;r12,CONSISTENT-WITH-NOTE,"r7 CONFIRMED-WITH-CORRECTION specifies nonzero imaginary eigenvalues, separated phase zero, weak pairing, A1 in H^1 x H^1-dot; r12 draft alignment; article incorporates these."
+S165,81,reg,B4K-25,CONDITIONAL_CONSTRUCTION,REVIEWED-SAME-PROVIDER,r4;r7;r12,CONSISTENT-WITH-NOTE,"r7 CONFIRMED-WITH-CORRECTION specifies nonzero imaginary eigenvalues, separated phase zero, weak pairing, A1 in H^1 x H^1-dot; r12 draft alignment; article incorporates these."
+S166,81,reg,B4K-12,NUMERICAL_OBSERVATION,REVIEWED-CROSS-PROVIDER,r6;r12,CONSISTENT-WITH-NOTE,r6: finite-matrix counts not continuum evidence (B4K-39); r12: draft alignment; both reflected in article.
+S166,81,reg-unrev,B4K-15,DERIVATION,UNREVIEWED,r12,CONSISTENT-WITH-NOTE,r12: draft alignment (Theorem T premises); article restricts to finite matrices.
+S167,81,reg,B4K-37,DERIVATION,REVIEWED-SAME-PROVIDER,none,NO-SUPERSEDING-NOTE,No later dated per-entry qualification or superseding note applies in live register.
+S167,81,reg,B4K-38,DERIVATION,REVIEWED-SAME-PROVIDER,none,NO-SUPERSEDING-NOTE,No later dated per-entry qualification or superseding note applies in live register.
+S167,81,reg,B4K-41,CONDITIONAL_CONSTRUCTION,REVIEWED-SAME-PROVIDER,r10,CONSISTENT-WITH-NOTE,"r10 W3 CONFIRMED-WITH-CORRECTION: exposition corrections on H^1_rad(B_R)^2 and theta in (0,1]; (C_Rob) stays unevaluated; S167 consistent."
+S168,81,reg,B4K-39,DERIVATION,REVIEWED-SAME-PROVIDER,r10,CONSISTENT-WITH-NOTE,"r10 W1 CONFIRMED-WITH-CORRECTION: no-direction transfer confirmed, irreducible content scoped to finite Dirichlet-ball sets and index half of A4; S168 states only confirmed transfer."
+S169,81,reg,B4K-27,OPEN_QUESTION,REVIEWED-SAME-PROVIDER,r4;r6,CONSISTENT-WITH-NOTE,"r6: partly answered by step 5 (B4K-36..41), stays OPEN_QUESTION; article consistent."
+S169,81,reg,B4K-17,OPEN_QUESTION,REVIEWED-CROSS-PROVIDER,r4,CONSISTENT-WITH-NOTE,"r4: answered conditionally in energy space X under assumed (A1)-(A3) and (A4) (B4K-25, B4K-26); (A2)-(A4) not derived."
+S176,89,reg,B4S-24,OPEN_QUESTION,REVIEWED-CROSS-PROVIDER,r4,AMBIGUOUS-NOTE,"r4: conditionally characterized in energy space X under assumed (A2)-(A3) (B4K-25), other spaces can differ (B4K-28, OQ-6). Sentence omits ""unconditional"" qualifier."
+S180,91,reg-unrev,B2-12,NUMERICAL_OBSERVATION,UNREVIEWED,none,NO-SUPERSEDING-NOTE,No later dated per-entry qualification or superseding note applies in live register.
+S181,91,reg-unrev,B2-13,NUMERICAL_OBSERVATION,UNREVIEWED,none,NO-SUPERSEDING-NOTE,No later dated per-entry qualification or superseding note applies in live register.
+S182,91,reg-unrev,C1A-08,DERIVATION,UNREVIEWED,none,NO-SUPERSEDING-NOTE,No later dated per-entry qualification or superseding note applies in live register.
+S183,91,reg,B6C-05,NUMERICAL_OBSERVATION,REVIEWED-SAME-PROVIDER,r3,CONSISTENT-WITH-NOTE,r3: cap effect quantified in B6D-01/02/08; article consistent.
+S183,91,reg,B6C-12,CONDITIONAL_CONSTRUCTION,REVIEWED-SAME-PROVIDER,r3;r4;r5;r6;r16,CONSISTENT-WITH-NOTE,r5 supersedes r4 (finite-grid statement with origin-centred condition plus joint limit at R0=24 UNDECIDED); r6 status note; r16 re-execution note; article incorporates r5 qualifiers.
+S184,91,reg,B6C-12,CONDITIONAL_CONSTRUCTION,REVIEWED-SAME-PROVIDER,r3;r4;r5;r6;r16,CONSISTENT-WITH-NOTE,r5 supersedes r4 (finite-grid statement with origin-centred condition plus joint limit at R0=24 UNDECIDED); r6 status note; r16 re-execution note; article incorporates r5 qualifiers.
+S184,91,reg-unrev,B6D-16,NUMERICAL_OBSERVATION,UNREVIEWED,r4;r5;r7,CONSISTENT-WITH-NOTE,"r5: finite-box result at tested grids, joint limit at R0=24 UNDECIDED; r7 CONFIRMED_WITH_CAVEATS; article preserves finite-grid and joint-limit qualifiers."
+S184,91,reg-unrev,B6D-17,NUMERICAL_OBSERVATION,UNREVIEWED,r4;r5;r7,CONSISTENT-WITH-NOTE,"r5: finite-box result at tested grids, X3 gap shrinks at R0=24; r7 CONFIRMED; article preserves finite-grid and R0=24 qualifiers."
+S184,91,reg-unrev,B6D-31,NUMERICAL_OBSERVATION,UNREVIEWED,r11;r16,CONSISTENT-WITH-NOTE,r11 CONFIRMED; r16 host-limited re-execution reproduces UNDECIDED at R0=24; article consistent.
+S193,99,reg,B4S-01,NUMERICAL_OBSERVATION,REVIEWED-CROSS-PROVIDER,r16,CONSISTENT-WITH-NOTE,r16: host-limited re-execution note (G5-CLOSED-VERDICT-FIELDS); binding INCONCLUSIVE verdicts unchanged.
+S194,99,reg,B4S-06,NUMERICAL_OBSERVATION,REVIEWED-CROSS-PROVIDER,none,NO-SUPERSEDING-NOTE,No later dated per-entry qualification or superseding note applies in live register.
+S194,99,reg,B4K-02,NUMERICAL_OBSERVATION,REVIEWED-CROSS-PROVIDER,none,NO-SUPERSEDING-NOTE,No later dated per-entry qualification or superseding note applies in live register.
+S198,101,reg,J1R-14,DERIVATION,REVIEWED-CROSS-PROVIDER,none,NO-SUPERSEDING-NOTE,No later dated per-entry qualification or superseding note applies in live register.
+S198,101,reg,J1R-03,DERIVATION,REVIEWED-CROSS-PROVIDER,none,NO-SUPERSEDING-NOTE,No later dated per-entry qualification or superseding note applies in live register.
+S199,101,reg,J1R-14,DERIVATION,REVIEWED-CROSS-PROVIDER,none,NO-SUPERSEDING-NOTE,No later dated per-entry qualification or superseding note applies in live register.
+S205,107,reg,B4K-17,OPEN_QUESTION,REVIEWED-CROSS-PROVIDER,r4,CONSISTENT-WITH-NOTE,"r4: answered conditionally in energy space X under assumed (A1)-(A3) and (A4) (B4K-25, B4K-26); (A2)-(A4) not derived."
+S205,107,reg,B4K-27,OPEN_QUESTION,REVIEWED-SAME-PROVIDER,r4;r6,CONSISTENT-WITH-NOTE,"r6: partly answered by step 5 (B4K-36..41), stays OPEN_QUESTION; article consistent."
+S206,107,reg,C1A-19,OPEN_QUESTION,REVIEWED-CROSS-PROVIDER,none,NO-SUPERSEDING-NOTE,No later dated per-entry qualification or superseding note applies in live register.
+S207,107,reg,C1A-23,OPEN_QUESTION,REVIEWED-CROSS-PROVIDER,none,NO-SUPERSEDING-NOTE,No later dated per-entry qualification or superseding note applies in live register.
+S209,107,reg,B4S-13,DERIVATION,REVIEWED-CROSS-PROVIDER,none,NO-SUPERSEDING-NOTE,No later dated per-entry qualification or superseding note applies in live register.
+S209,107,reg,B4K-25,CONDITIONAL_CONSTRUCTION,REVIEWED-SAME-PROVIDER,r4;r7;r12,CONSISTENT-WITH-NOTE,"r7 CONFIRMED-WITH-CORRECTION specifies nonzero imaginary eigenvalues, separated phase zero, weak pairing, A1 in H^1 x H^1-dot; r12 draft alignment; article incorporates these."
+S211,109,reg,B6-03,NUMERICAL_OBSERVATION,REVIEWED-SAME-PROVIDER,r8,CONSISTENT-WITH-NOTE,r8 CONFIRMED: prescribed optical metrics; article consistent.
+S211,109,reg-unrev,B6-01,MODEL_ASSUMPTION,UNREVIEWED,r8,CONSISTENT-WITH-NOTE,"r8 CONFIRMED: spin-2 sector imposed, no kinetic term derived; article consistent."
+S212,109,reg-unrev,B6-13,OPEN_QUESTION,UNREVIEWED,r8,CONSISTENT-WITH-NOTE,r8 CONFIRMED: open existence clause; article consistent.
+S214,109,reg,J1R-03,DERIVATION,REVIEWED-CROSS-PROVIDER,none,NO-SUPERSEDING-NOTE,No later dated per-entry qualification or superseding note applies in live register.
+S214,109,reg,J1R-14,DERIVATION,REVIEWED-CROSS-PROVIDER,none,NO-SUPERSEDING-NOTE,No later dated per-entry qualification or superseding note applies in live register.
+S214,109,reg-unrev,C1N-04,DERIVATION,UNREVIEWED,r4,CONSISTENT-WITH-NOTE,r4: read against operative matrix §13; article consistent.
+S219,116,reg,B4S-01,NUMERICAL_OBSERVATION,REVIEWED-CROSS-PROVIDER,r16,CONSISTENT-WITH-NOTE,r16: host-limited re-execution note (G5-CLOSED-VERDICT-FIELDS); binding INCONCLUSIVE verdicts unchanged.
+S220,116,reg,B4S-13,DERIVATION,REVIEWED-CROSS-PROVIDER,none,NO-SUPERSEDING-NOTE,No later dated per-entry qualification or superseding note applies in live register.
+S221,116,reg,B4K-01,DERIVATION,REVIEWED-CROSS-PROVIDER,none,NO-SUPERSEDING-NOTE,No later dated per-entry qualification or superseding note applies in live register.
+S222,116,reg,B4K-17,OPEN_QUESTION,REVIEWED-CROSS-PROVIDER,r4,AMBIGUOUS-NOTE,"r4: answered conditionally in energy space X under assumed (A1)-(A3) and (A4) (B4K-25, B4K-26); (A2)-(A4) not derived. Sentence omits ""unconditional"" qualifier."
+S223,116,reg,C1A-02,DERIVATION,REVIEWED-CROSS-PROVIDER,r4;r14,CONSISTENT-WITH-NOTE,r4 context C1N-01 REFORMULATED; r14 PREMISES-SUFFICIENT; article consistent.
+S224,116,reg,B4S-01,NUMERICAL_OBSERVATION,REVIEWED-CROSS-PROVIDER,r16,CONSISTENT-WITH-NOTE,r16: host-limited re-execution note (G5-CLOSED-VERDICT-FIELDS); binding INCONCLUSIVE verdicts unchanged.
+S224,116,reg,B4K-03,NUMERICAL_OBSERVATION,REVIEWED-CROSS-PROVIDER,none,NO-SUPERSEDING-NOTE,No later dated per-entry qualification or superseding note applies in live register.
+S226,121,reg,B6-03,NUMERICAL_OBSERVATION,REVIEWED-SAME-PROVIDER,r8,CONSISTENT-WITH-NOTE,r8 CONFIRMED: prescribed optical metrics; article consistent.
+S226,121,reg,B4K-22,DERIVATION,REVIEWED-SAME-PROVIDER,r4;r7;r12,CONSISTENT-WITH-NOTE,r7 ERROR-FOUND withdraws factor-one (D=S/||Phi||^2); r12 fixes BJK locator (3.9); Q1 SPECIAL-CASE-OF-PUBLISHED and not-new stand; article does not repeat withdrawn clauses.
+S226,121,reg-unrev,B6D-16,NUMERICAL_OBSERVATION,UNREVIEWED,r4;r5;r7,CONSISTENT-WITH-NOTE,"r5: finite-box result at tested grids, joint limit at R0=24 UNDECIDED; r7 CONFIRMED_WITH_CAVEATS; article preserves finite-grid and joint-limit qualifiers."
+S226,121,reg-unrev,B6D-17,NUMERICAL_OBSERVATION,UNREVIEWED,r4;r5;r7,CONSISTENT-WITH-NOTE,"r5: finite-box result at tested grids, X3 gap shrinks at R0=24; r7 CONFIRMED; article preserves finite-grid and R0=24 qualifiers."
+S226,121,reg-unrev,B6D-31,NUMERICAL_OBSERVATION,UNREVIEWED,r11;r16,CONSISTENT-WITH-NOTE,r11 CONFIRMED; r16 host-limited re-execution reproduces UNDECIDED at R0=24; article consistent.
+S227,121,reg,B6D-24,DERIVATION,REVIEWED-CROSS-PROVIDER,r11,CONSISTENT-WITH-NOTE,"r11 CONFIRMED: failures depend on computational exterior condition, neither selected; article consistent."
+S228,121,reg,B6-02,MODEL_ASSUMPTION,REVIEWED-SAME-PROVIDER,r8,CONSISTENT-WITH-NOTE,r8 CONFIRMED-WITH-CORRECTION: equal G values by convention supersedes defined-to-equal wording; S124 incorporates by-convention wording.
+S228,121,reg,B6-03,NUMERICAL_OBSERVATION,REVIEWED-SAME-PROVIDER,r8,CONSISTENT-WITH-NOTE,r8 CONFIRMED: prescribed optical metrics; article consistent.
+S228,121,reg-unrev,B6-01,MODEL_ASSUMPTION,UNREVIEWED,r8,CONSISTENT-WITH-NOTE,"r8 CONFIRMED: spin-2 sector imposed, no kinetic term derived; article consistent."

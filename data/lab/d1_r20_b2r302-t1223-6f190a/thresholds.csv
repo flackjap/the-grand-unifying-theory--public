@@ -1,0 +1,7 @@
+entry,token,quantity,eps_w,eta_or_eta_m,unrounded_repr,display_minus_unrounded,direction,floor_same_digits,literal_K_less_than_token,disposition
+B2-19,1.727,"dQ/domega sign change, global form, refine",1e-06,1e-02,1.7271031683351912,-1.032e-04,BELOW,1.727,yes,NOT-A-DEFECT
+B2-19,183.8,"dQ/domega sign change, local form, refine",1e-06,1e-02,183.79936146881573,6.385e-04,ABOVE,183.7,yes,CORRECTED
+B2-19,67.80,"omega(p) turning, global, refine",1e-06,1e-02,67.80305045663857,-3.050e-03,BELOW,67.80,yes,NOT-A-DEFECT
+B2-19,34.36,"E/Q=1 crossing, global, refine (eta_m=1e-4)",1e-06,1e-04,34.364521107106775,-4.521e-03,BELOW,34.36,yes,NOT-A-DEFECT
+B2-20,0.210,"dQ/domega sign change, global form, coarse branch",1e-06,1e-02,0.21004819884439382,-4.820e-05,BELOW,0.210,no,NOT-A-DEFECT
+B2-20,1.42,"omega(p) turning, global, coarse branch",1e-06,1e-02,1.415058012278868,4.942e-03,ABOVE,1.41,no,NOT-A-DEFECT

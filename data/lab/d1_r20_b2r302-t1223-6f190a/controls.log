@@ -1,0 +1,17 @@
+branch pool: 77 gaps, outer omega 0.203263099146 / 0.951797227026, coverage margin 1.797e-03, all chain-point signs ok: True
+refine pool: 578 gaps, outer omega 0.219695569767 / 0.950570879298, coverage margin 3.044e-04, all chain-point signs ok: True
+C1 line 155: MATCH
+C1 line 174: MATCH
+C1 line 175: MATCH
+C1 line 176: MATCH
+C1b all r3 K_max rows (lines 142-157, 161-176): 32 of 32 MATCH
+C2 refine local form eps_w=1e-6 eta=1e-2: 183.799361468816 vs finding 183.799361468816: MATCH
+C3 negative control (slope at the pool point nearest omega=0.95 scaled by 1.001): 1 of 3 refine C1 lines change: DISCRIMINATES
+token B2-19 1.727: unrounded 1.7271031683351912; display BELOW unrounded; nearest rounding reproduced: True; NOT-A-DEFECT
+token B2-19 183.8: unrounded 183.79936146881573; display ABOVE unrounded; nearest rounding reproduced: True; CORRECTED
+token B2-19 67.80: unrounded 67.80305045663857; display BELOW unrounded; nearest rounding reproduced: True; NOT-A-DEFECT
+token B2-19 34.36: unrounded 34.364521107106775; display BELOW unrounded; nearest rounding reproduced: True; NOT-A-DEFECT
+token B2-20 0.210: unrounded 0.21004819884439382; display BELOW unrounded; nearest rounding reproduced: True; NOT-A-DEFECT
+token B2-20 1.42: unrounded 1.415058012278868; display ABOVE unrounded; nearest rounding reproduced: True; NOT-A-DEFECT
+D4 precondition, refine eps_w=1e-6 eta=1e-2: K_max(local slope)=183.79936146881573 exceeds K_max(turning)=67.80305045663857: True
+RESULT: ALL CONTROLS PASS

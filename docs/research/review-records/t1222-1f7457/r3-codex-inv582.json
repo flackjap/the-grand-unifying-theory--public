@@ -1,0 +1,144 @@
+{
+  "schema": "gutlab-review-record/1",
+  "task_id": "t1222-1f7457",
+  "task_title": "D2 r25 + D1 r18: apply the merged B4k step-3c bracket-#B re-execution record t1222-5d975e to technical-report §10.4 row G3, its §10.5 row and the header, with a per-item coverage composition of the tw",
+  "track": "D",
+  "task_author_provider": "claude",
+  "reviewer_provider": "codex",
+  "reviewer_model": "default",
+  "reviewer_session": "01a2a1e0-f2f6-72b1-a963-7647a84bcbbc",
+  "invocation_id": 582,
+  "reviewed_at": "2026-12-23T08:50:03+01:00",
+  "independence": "cross-provider",
+  "revision": 3,
+  "reviewed_patch_sha256": "99610cefed824a8487c28622e064e0adacfba18055aae119762a3de82ddb0e9a",
+  "integrated_revision": true,
+  "commit_sha": "c41277127573b4850c8dfc988aae0396a7a270f1",
+  "pr": "https://github.com/flackjap/the-grand-unifying-theory/pull/138",
+  "verdict": "accept",
+  "review": {
+    "verdict": "accept",
+    "summary": "DERIVATION: The four authorized records support the 12/4/2 composition of all 18 original binding items, with zero remaining uncovered. Both governing verdicts are preserved, and the conclusions are appropriately limited to the recorded finite outputs. NUMERICAL_OBSERVATION: Independent regeneration, coverage comparison, all 51 controls and repository regression checks succeeded. Two minor checker blind spots remain. No frozen-file changes or out-of-scope patch changes were found.",
+    "findings": [
+      {
+        "id": "F1",
+        "severity": "minor",
+        "target": "sim/lab/d2_report/r25_s10-t1222-1f7457/k9_r25.py:18,281–283,306–310",
+        "finding": "NUMERICAL_OBSERVATION: K9d and K10 do not recognize bare backticked .log filenames. An additional nonexistent citation was accepted.",
+        "evidence": "In a scratch copy of G3, replacing 'byte for byte' with 'byte for byte (see `nonexistent.log`)' produced RESULT: PASS (0 failures; rules K0-K10). The BARE expression enumerates py, csv, txt, json, md and sh only. The submitted citations themselves are correct.",
+        "confidence": "high",
+        "requested_action": "Extend bare-filename detection to include .log and add a negative control for an unbound nonexistent log citation."
+      },
+      {
+        "id": "F2",
+        "severity": "minor",
+        "target": "sim/lab/d2_report/r25_s10-t1222-1f7457/k9_r25.py:DECLARED_CTX and G3 register citations",
+        "finding": "NUMERICAL_OBSERVATION: The checker accepts a duplicated register citation that removes the B4K-29 reference from G3.",
+        "evidence": "Changing only '[reg: B4K-29;' to '[reg: B4K-31;' in a scratch G3 row produced RESULT: PASS (0 failures; rules K0-K10). The submitted row correctly cites B4K-29, B4K-30 and B4K-31.",
+        "confidence": "high",
+        "requested_action": "Check the G3 register citation sequence against the preserved original citation set, including its labels, and add a duplicate-citation negative control."
+      }
+    ],
+    "reproduced": [
+      {
+        "cmd": "shasum -a 256 -c PREREG*.txt",
+        "matched": true,
+        "notes": "All four preregistration hashes verified. Two older checksum files produced formatting warnings. The snapshot alone cannot establish the chronological order of sealing and editing."
+      },
+      {
+        "cmd": "python3 -I -B recon_bases_r25.py; python3 -I -B edits_r25.py --masked; cmp",
+        "matched": true,
+        "notes": "Reconstructed masked report and exact register bases. Both regenerated publication files were byte-identical to the submitted files."
+      },
+      {
+        "cmd": "patch -R -p1 on the publication hunks in scratch; python3 -I -B edits_r25.py on exact bases; cmp",
+        "matched": true,
+        "notes": "Recovered the exact original bases from PATCH.diff. Exact-base regeneration produced the same report and register as masked-base regeneration."
+      },
+      {
+        "cmd": "python3 -I -B check_r25.py --base-report <base> --base-register <base> --write-coverage <scratch>/cov",
+        "matched": true,
+        "notes": "PASS with zero failures in masked and exact modes. Recomputed coverage.csv was byte-identical to the committed file."
+      },
+      {
+        "cmd": "python3 -I -B run_negative_controls_r25.py <masked-base> <register-base> <scratch>/nc",
+        "matched": true,
+        "notes": "All 51 controls behaved as expected, including clean c00. The complete output matched the committed negative_controls.log byte for byte."
+      },
+      {
+        "cmd": "check_r25.py on independently mutated scratch copies",
+        "matched": true,
+        "notes": "An appended bracket.csv citation triggered K9d alone. Altering the first record's REPORT §3 C2 row triggered K8 and K6p. A negative phase duration and an incorrect cluster-correspondence reference were rejected. Additional accepted mutations are documented in F1 and F2."
+      },
+      {
+        "cmd": "python3 -I -B run_existing_checkers.py <scratch-tree> before/after-rev3",
+        "matched": true,
+        "notes": "All 20 final summary lines matched the committed after-rev3 block. Exact-base comparison confirmed that section1 alone newly failed, with two H and one S snapshot-hash failures. Section10 retained three failures while gaining one unit. Section9 passed. The r24 checker returned its disclosed usage error because required historical bases were unavailable."
+      },
+      {
+        "cmd": "make verify",
+        "matched": true,
+        "notes": "SUMMARY: 30 passed, 0 failed. Apple clang 21.0.0."
+      },
+      {
+        "cmd": "make replay-check",
+        "matched": true,
+        "notes": "82 passed, 0 failed. Boundary self-test 11/11. Deliberate corruption yielded 81 passed, 1 failed as required. Overall exit 0."
+      },
+      {
+        "cmd": "make stage0-verify (default Python 3.9.6)",
+        "matched": false,
+        "notes": "Initial reviewer run failed because Python 3.9.6 cannot evaluate the existing Path | None annotation. No verification code was modified."
+      },
+      {
+        "cmd": "make stage0-verify (Python 3.14 selected through scratch PATH)",
+        "matched": true,
+        "notes": "VERIFIED OK at both optimization levels. Both corruption controls passed."
+      }
+    ],
+    "claim_dispositions": [
+      {
+        "statement": "The 51 registered controls behave as expected.",
+        "disposition": "supported",
+        "notes": "NUMERICAL_OBSERVATION: Independent execution reproduced the committed control log exactly."
+      },
+      {
+        "statement": "K9d independently rejects the extra bracket.csv citation and K6p detects the altered REPORT C2 row.",
+        "disposition": "supported",
+        "notes": "NUMERICAL_OBSERVATION: Both supplementary mutations were independently reconstructed and rejected. The author's scratch-only probe scripts were unavailable."
+      },
+      {
+        "statement": "All 18 original items are covered by 12 first-record items, four second-record items and two composed items.",
+        "disposition": "supported",
+        "notes": "DERIVATION: The first verdict file supplies 12 IDENTICAL rows. The second supplies matching reference strings and IDENTICAL outcomes for B I5–I8. Both REPORT §3 tables and verdict files establish C2 row A plus row B and C3 lines 1–5 plus line 6. This composition preserves both original governing verdicts."
+      },
+      {
+        "statement": "The revised checker passes on the submitted publication files and verifies their coverage.",
+        "disposition": "supported_with_caveats",
+        "notes": "NUMERICAL_OBSERVATION: Both exact and masked modes passed. The current content agrees with the records. F1 and F2 limit the broader claim of exhaustive mutation detection."
+      },
+      {
+        "statement": "Masked-base regeneration produces exactly the same publication files as exact-base regeneration.",
+        "disposition": "supported",
+        "notes": "NUMERICAL_OBSERVATION: Independent reversal of the publication patch and exact-mode regeneration confirmed byte identity."
+      },
+      {
+        "statement": "All 20 existing-checker summaries match revision 2 and no existing checker was edited.",
+        "disposition": "supported_with_caveats",
+        "notes": "NUMERICAL_OBSERVATION: The final summaries match the committed block and the patch leaves existing checkers unchanged. The r24 invocation is a usage failure, so it supplies no substantive validation."
+      },
+      {
+        "statement": "make verify and make replay-check pass on the final state.",
+        "disposition": "supported",
+        "notes": "NUMERICAL_OBSERVATION: Both commands independently exited zero on a scratch copy of the submitted state."
+      },
+      {
+        "statement": "The preregistrations were sealed before the corresponding edits.",
+        "disposition": "not_checked",
+        "notes": "The four hashes verify, but the sanitized snapshot provides no independent chronological evidence. There is no evidence of late sealing."
+      }
+    ],
+    "independence_note": "I independently read both committed verdict files and the two REPORT §3 tables, reconstructed the item-by-item coverage, checked the signs, bracket endpoints, frozen input classification, execution limits and timing disclosures, and inspected the publication patch and checker implementation. I recovered the exact original publication files by reversing the patch in scratch, regenerated both publications, reran the registered controls and existing checkers, and added independent mutations. I ran all three repository verification targets, resolving the initial Stage 0 interpreter incompatibility without editing any check. The task contains no external scientific references requiring retrieval. The stated merge and unavailable review history were treated as supplied task premises. No solver, certifier or bracket evaluation was performed. The result concerns only the specified committed finite outputs on the recorded host and toolchain."
+  },
+  "note": "Recorded verbatim by the lab runner from its local invocation log, under owner decision OD-003 (option A). This record is provenance only. It does not change the status of any claim; claims-register updates require a reviewed lab PR."
+}
