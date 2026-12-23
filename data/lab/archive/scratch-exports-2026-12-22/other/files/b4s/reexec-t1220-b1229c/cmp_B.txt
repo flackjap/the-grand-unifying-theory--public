@@ -1,0 +1,47 @@
+== R1 binding-verdict reproduction (6 fields per cell, string equality) ==
+omega=0.300 l=0  IDENTICAL  (verdict INCONCLUSIVE / tol-only NO RESOLVED GROWING MODE; inc_strict 1, inc_tol 0)
+omega=0.300 l=1  IDENTICAL  (verdict INCONCLUSIVE / tol-only NO RESOLVED GROWING MODE; inc_strict 1, inc_tol 0)
+omega=0.300 l=2  IDENTICAL  (verdict INCONCLUSIVE / tol-only NO RESOLVED GROWING MODE; inc_strict 1, inc_tol 0)
+omega=0.474 l=0  IDENTICAL  (verdict INCONCLUSIVE / tol-only NO RESOLVED GROWING MODE; inc_strict 1, inc_tol 0)
+omega=0.474 l=1  IDENTICAL  (verdict INCONCLUSIVE / tol-only NO RESOLVED GROWING MODE; inc_strict 1, inc_tol 0)
+omega=0.474 l=2  IDENTICAL  (verdict INCONCLUSIVE / tol-only NO RESOLVED GROWING MODE; inc_strict 1, inc_tol 0)
+omega=0.700 l=0  IDENTICAL  (verdict INCONCLUSIVE / tol-only NO RESOLVED GROWING MODE; inc_strict 1, inc_tol 0)
+omega=0.700 l=1  IDENTICAL  (verdict INCONCLUSIVE / tol-only NO RESOLVED GROWING MODE; inc_strict 1, inc_tol 0)
+omega=0.700 l=2  IDENTICAL  (verdict INCONCLUSIVE / tol-only NO RESOLVED GROWING MODE; inc_strict 1, inc_tol 0)
+omega=0.900 l=0  IDENTICAL  (verdict INCONCLUSIVE / tol-only NO RESOLVED GROWING MODE; inc_strict 1, inc_tol 0)
+omega=0.900 l=1  IDENTICAL  (verdict INCONCLUSIVE / tol-only NO RESOLVED GROWING MODE; inc_strict 1, inc_tol 0)
+omega=0.900 l=2  IDENTICAL  (verdict INCONCLUSIVE / tol-only NO RESOLVED GROWING MODE; inc_strict 1, inc_tol 0)
+
+== R2 physics-level reproduction ==
+R2 result: PHYSICS-REPRODUCED
+
+== R3 descriptive (no pass/fail) ==
+max_re string-identical: summary 36/48, supplementary 11/12
+spurious_floor string-identical: summary 36/48, supplementary 11/12
+l=0 zero1_abs string-identical: 12/16
+top_eigenvalues rows identical: 360/480
+background.csv rows identical: 21/22
+file background.csv byte-identical: False
+file spectrum_summary.csv byte-identical: False
+file spectrum_supplementary_h005.csv byte-identical: False
+file top_eigenvalues.csv byte-identical: False
+file verdicts.csv byte-identical: False
+
+== Structural prediction scoring (PREREG.md section 4) ==
+omega=0.300 l=0 H0a CONFIRMED  class pattern (F=floor,S=split; settings (0.2,40)(0.1,40)(0.2,60)(0.1,60)) run=FFFS archive=FFFS ; H0b: class pattern identical (fragility not observed in this rerun) ; inc_strict run=1 archive=1
+omega=0.300 l=1 H12 CONFIRMED  max_re=[1.282e-14 1.283e-13 1.189e-14 4.353e-14] ratios h0.1/h0.2: R40 10.01 R60 3.66
+omega=0.300 l=2 H12 CONFIRMED  max_re=[9.390e-15 3.653e-14 9.272e-15 9.099e-14] ratios h0.1/h0.2: R40 3.89 R60 9.81
+omega=0.474 l=0 H0a CONFIRMED  class pattern (F=floor,S=split; settings (0.2,40)(0.1,40)(0.2,60)(0.1,60)) run=FFFF archive=FFFF ; H0b: class pattern identical (fragility not observed in this rerun) ; inc_strict run=1 archive=1
+omega=0.474 l=1 H12 CONFIRMED  max_re=[1.013e-14 4.367e-14 1.377e-14 4.910e-14] ratios h0.1/h0.2: R40 4.31 R60 3.57
+omega=0.474 l=2 H12 CONFIRMED  max_re=[1.199e-14 5.742e-14 1.194e-14 1.014e-13] ratios h0.1/h0.2: R40 4.79 R60 8.49
+omega=0.700 l=0 H0a CONFIRMED  class pattern (F=floor,S=split; settings (0.2,40)(0.1,40)(0.2,60)(0.1,60)) run=SSSS archive=SSSS ; H0b: class pattern identical (fragility not observed in this rerun) ; inc_strict run=1 archive=1
+omega=0.700 l=1 H12 CONTRADICTED  max_re=[4.322e-14 3.382e-14 1.248e-14 5.106e-14] ratios h0.1/h0.2: R40 0.78 R60 4.09
+omega=0.700 l=2 H12 CONFIRMED  max_re=[1.393e-14 4.074e-14 1.068e-14 6.205e-14] ratios h0.1/h0.2: R40 2.92 R60 5.81
+omega=0.900 l=0 H0a CONFIRMED  class pattern (F=floor,S=split; settings (0.2,40)(0.1,40)(0.2,60)(0.1,60)) run=SFFF archive=SFFF ; H0b: class pattern identical (fragility not observed in this rerun) ; inc_strict run=1 archive=1
+omega=0.900 l=1 H12 CONFIRMED  max_re=[1.337e-14 3.721e-14 2.453e-14 1.221e-13] ratios h0.1/h0.2: R40 2.78 R60 4.98
+omega=0.900 l=2 H12 CONFIRMED  max_re=[1.442e-14 6.909e-14 1.407e-14 4.053e-14] ratios h0.1/h0.2: R40 4.79 R60 2.88
+
+CATEGORY_BINDING=BINDING-VERDICTS-REPRODUCED
+CATEGORY_PHYSICS=PHYSICS-REPRODUCED
+GROWING_THRESHOLD=NOT CROSSED
+B4S14_MOVEMENT=NOT OBSERVED

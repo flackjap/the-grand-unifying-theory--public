@@ -1,0 +1,2 @@
+command ref_24: projection 17.4 s, compute used 248.0 s, remaining 1552.0 s, decision=GO
+ladder_ref_24: wall 12.126 s (deadline 520.000 s) killed=False exits=[('G_ref__two_23', 0), ('G_ref__two_24', 0), ('G_ref__two_25', 0)] | compute used so far 260.083 s

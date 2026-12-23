@@ -1,0 +1,2 @@
+command z60: projection 39.2 s, compute used 288.9 s, remaining 1511.1 s, decision=GO
+ladder_z60: wall 24.382 s (deadline 520.000 s) killed=False exits=[('G_z60__single0_0', 0), ('G_z60__two_25', 0), ('G_z60__two_24', 0), ('G_z60__two_23', 0), ('G_z60__two_29', 0), ('G_z60__two_30', 0), ('G_z60__two_31', 0), ('G_z60__two_35', 0), ('G_z60__two_36', 0), ('G_z60__two_37', 0)] | compute used so far 313.323 s

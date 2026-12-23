@@ -1,0 +1,32 @@
+### (i) one binding verdict flipped (omega=0.474 l=1 verdict_preregistered -> NO RESOLVED GROWING MODE) => MOVED
+CATEGORY_BINDING=BINDING-VERDICTS-MOVED (1/12: omega=0.474 l=1)
+CATEGORY_PHYSICS=PHYSICS-REPRODUCED
+GROWING_THRESHOLD=NOT CROSSED
+B4S14_MOVEMENT=OBSERVED (omega=0.474 l=1)
+CONTROL CAUGHT: (i) one binding verdict flipped (omega=0.474 l=1 verdict_preregistered -> NO RESOLVED GROWING MODE) => MOVED
+### (ii) n_neg_K_below_m1e-8 altered in one spectrum_summary row (row 17: omega=0.474 l=1 h=0.1 R=40, 0->3) => PHYSICS-MISMATCH
+CATEGORY_BINDING=BINDING-VERDICTS-REPRODUCED
+CATEGORY_PHYSICS=PHYSICS-MISMATCH (1 field(s))
+GROWING_THRESHOLD=NOT CROSSED
+B4S14_MOVEMENT=NOT OBSERVED
+CONTROL CAUGHT: (ii) n_neg_K_below_m1e-8 altered in one spectrum_summary row (row 17: omega=0.474 l=1 h=0.1 R=40, 0->3) => PHYSICS-MISMATCH
+### (ii') n_neg_K_sig_all_settings altered in one verdicts.csv row (omega=0.7 l=1) => PHYSICS-MISMATCH
+CATEGORY_BINDING=BINDING-VERDICTS-REPRODUCED
+CATEGORY_PHYSICS=PHYSICS-MISMATCH (1 field(s))
+GROWING_THRESHOLD=NOT CROSSED
+B4S14_MOVEMENT=NOT OBSERVED
+CONTROL CAUGHT: (ii') n_neg_K_sig_all_settings altered in one verdicts.csv row (omega=0.7 l=1) => PHYSICS-MISMATCH
+### (iii) one max_re set to 2e-3 (verdicts.csv omega=0.9 l=0 max_re_h01_R60) => GROWING threshold crossed
+CATEGORY_BINDING=BINDING-VERDICTS-REPRODUCED
+CATEGORY_PHYSICS=PHYSICS-MISMATCH (1 field(s))
+GROWING_THRESHOLD=CROSSED
+B4S14_MOVEMENT=NOT OBSERVED
+CONTROL CAUGHT: (iii) one max_re set to 2e-3 (verdicts.csv omega=0.9 l=0 max_re_h01_R60) => GROWING threshold crossed
+### (iv) unmodified copy => IDENTICAL (12/12) and PHYSICS-REPRODUCED
+CATEGORY_BINDING=BINDING-VERDICTS-REPRODUCED
+CATEGORY_PHYSICS=PHYSICS-REPRODUCED
+GROWING_THRESHOLD=NOT CROSSED
+B4S14_MOVEMENT=NOT OBSERVED
+CONTROL CAUGHT: (iv) unmodified copy => IDENTICAL (12/12) and PHYSICS-REPRODUCED
+CONTROL CAUGHT: (iv) binding part REPRODUCED
+SUMMARY: 0 control(s) missed

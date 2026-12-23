@@ -1,0 +1,2 @@
+command r52: projection 42.5 s, compute used 260.1 s, remaining 1539.9 s, decision=GO
+ladder_r52: wall 28.858 s (deadline 520.000 s) killed=False exits=[('G_r52__single0_0', 0), ('G_r52__two_23', 0), ('G_r52__two_24', 0), ('G_r52__two_25', 0), ('G_r52__two_29', 0), ('G_r52__two_30', 0), ('G_r52__two_31', 0), ('G_r52__two_35', 0), ('G_r52__two_36', 0), ('G_r52__two_37', 0)] | compute used so far 288.941 s

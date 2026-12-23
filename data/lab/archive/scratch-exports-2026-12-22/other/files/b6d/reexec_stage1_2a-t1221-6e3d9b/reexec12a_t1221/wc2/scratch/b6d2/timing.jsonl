@@ -1,0 +1,70 @@
+{"phase": "build", "job": "g++", "start_utc": "2026-12-21T08:30:03Z", "wall_s": 1.414, "exit": 0, "killed": false}
+{"phase": "gate", "job": "ATTEMPT(gate)", "start_utc": "2026-12-21T08:30:03Z", "wall_s": 0.0, "exit": "", "killed": false, "attempt": "gate-20261221T083003313093Z-24627-6613010390850166", "note": "new gate attempt; earlier gate logs and receipt invalidated"}
+{"phase": "gate", "job": "G1_single0_0", "start_utc": "2026-12-21T08:30:03Z", "wall_s": 6.698, "exit": 0, "killed": false, "attempt": "gate-20261221T083003313093Z-24627-6613010390850166"}
+{"phase": "gate", "job": "G1_two_29", "start_utc": "2026-12-21T08:30:03Z", "wall_s": 7.393, "exit": 0, "killed": false, "attempt": "gate-20261221T083003313093Z-24627-6613010390850166"}
+{"phase": "gate", "job": "G1_two_30", "start_utc": "2026-12-21T08:30:03Z", "wall_s": 7.392, "exit": 0, "killed": false, "attempt": "gate-20261221T083003313093Z-24627-6613010390850166"}
+{"phase": "gate", "job": "G1_two_31", "start_utc": "2026-12-21T08:30:03Z", "wall_s": 7.391, "exit": 0, "killed": false, "attempt": "gate-20261221T083003313093Z-24627-6613010390850166"}
+{"phase": "gate", "job": "G2_two_30", "start_utc": "2026-12-21T08:30:10Z", "wall_s": 3.242, "exit": 0, "killed": false, "attempt": "gate-20261221T083003313093Z-24627-6613010390850166"}
+{"phase": "gate", "job": "ALL(command)", "start_utc": "2026-12-21T08:30:03Z", "wall_s": 10.116, "exit": 0, "killed": false, "note": "deadline 520.000 s", "attempt": "gate-20261221T083003313093Z-24627-6613010390850166"}
+{"phase": "pilot", "job": "G_h16__single0_0", "start_utc": "2026-12-21T08:30:14Z", "wall_s": 18.889, "exit": 0, "killed": false}
+{"phase": "pilot", "job": "ALL(command)", "start_utc": "2026-12-21T08:30:14Z", "wall_s": 18.89, "exit": 0, "killed": false, "note": "deadline 520.000 s"}
+{"phase": "ladder_h32", "job": "G_h32__single0_0", "start_utc": "2026-12-21T08:30:33Z", "wall_s": 3.318, "exit": 0, "killed": false}
+{"phase": "ladder_h32", "job": "G_h32__two_23", "start_utc": "2026-12-21T08:30:33Z", "wall_s": 3.885, "exit": 0, "killed": false}
+{"phase": "ladder_h32", "job": "G_h32__two_24", "start_utc": "2026-12-21T08:30:33Z", "wall_s": 3.884, "exit": 0, "killed": false}
+{"phase": "ladder_h32", "job": "G_h32__two_25", "start_utc": "2026-12-21T08:30:33Z", "wall_s": 3.883, "exit": 0, "killed": false}
+{"phase": "ladder_h32", "job": "G_h32__two_29", "start_utc": "2026-12-21T08:30:36Z", "wall_s": 2.656, "exit": 0, "killed": false}
+{"phase": "ladder_h32", "job": "G_h32__two_30", "start_utc": "2026-12-21T08:30:37Z", "wall_s": 2.288, "exit": 0, "killed": false}
+{"phase": "ladder_h32", "job": "G_h32__two_31", "start_utc": "2026-12-21T08:30:37Z", "wall_s": 2.286, "exit": 0, "killed": false}
+{"phase": "ladder_h32", "job": "G_h32__two_35", "start_utc": "2026-12-21T08:30:37Z", "wall_s": 2.386, "exit": 0, "killed": false}
+{"phase": "ladder_h32", "job": "G_h32__two_36", "start_utc": "2026-12-21T08:30:39Z", "wall_s": 2.226, "exit": 0, "killed": false}
+{"phase": "ladder_h32", "job": "G_h32__two_37", "start_utc": "2026-12-21T08:30:39Z", "wall_s": 2.19, "exit": 0, "killed": false}
+{"phase": "ladder_h32", "job": "ALL(command)", "start_utc": "2026-12-21T08:30:33Z", "wall_s": 8.633, "exit": 0, "killed": false, "note": "deadline 520.000 s"}
+{"phase": "ladder_h16_24", "job": "G_h16__two_24", "start_utc": "2026-12-21T08:30:42Z", "wall_s": 34.35, "exit": 0, "killed": false}
+{"phase": "ladder_h16_24", "job": "G_h16__two_25", "start_utc": "2026-12-21T08:30:42Z", "wall_s": 34.348, "exit": 0, "killed": false}
+{"phase": "ladder_h16_24", "job": "G_h16__two_23", "start_utc": "2026-12-21T08:30:42Z", "wall_s": 34.534, "exit": 0, "killed": false}
+{"phase": "ladder_h16_24", "job": "ALL(command)", "start_utc": "2026-12-21T08:30:42Z", "wall_s": 34.536, "exit": 0, "killed": false, "note": "deadline 520.000 s"}
+{"phase": "ladder_h16_30", "job": "G_h16__two_29", "start_utc": "2026-12-21T08:31:16Z", "wall_s": 47.724, "exit": 0, "killed": false}
+{"phase": "ladder_h16_30", "job": "G_h16__two_30", "start_utc": "2026-12-21T08:31:16Z", "wall_s": 48.068, "exit": 0, "killed": false}
+{"phase": "ladder_h16_30", "job": "G_h16__two_31", "start_utc": "2026-12-21T08:31:16Z", "wall_s": 48.225, "exit": 0, "killed": false}
+{"phase": "ladder_h16_30", "job": "ALL(command)", "start_utc": "2026-12-21T08:31:16Z", "wall_s": 48.23, "exit": 0, "killed": false, "note": "deadline 520.000 s"}
+{"phase": "ladder_h16_36", "job": "G_h16__two_35", "start_utc": "2026-12-21T08:32:05Z", "wall_s": 65.597, "exit": 0, "killed": false}
+{"phase": "ladder_h16_36", "job": "G_h16__two_36", "start_utc": "2026-12-21T08:32:05Z", "wall_s": 65.97, "exit": 0, "killed": false}
+{"phase": "ladder_h16_36", "job": "G_h16__two_37", "start_utc": "2026-12-21T08:32:05Z", "wall_s": 66.165, "exit": 0, "killed": false}
+{"phase": "ladder_h16_36", "job": "ALL(command)", "start_utc": "2026-12-21T08:32:05Z", "wall_s": 66.171, "exit": 0, "killed": false, "note": "deadline 520.000 s"}
+{"phase": "ladder_r80", "job": "G_r80__single0_0", "start_utc": "2026-12-21T08:33:12Z", "wall_s": 20.277, "exit": 0, "killed": false}
+{"phase": "ladder_r80", "job": "G_r80__two_25", "start_utc": "2026-12-21T08:33:12Z", "wall_s": 22.431, "exit": 0, "killed": false}
+{"phase": "ladder_r80", "job": "G_r80__two_24", "start_utc": "2026-12-21T08:33:12Z", "wall_s": 22.634, "exit": 0, "killed": false}
+{"phase": "ladder_r80", "job": "G_r80__two_23", "start_utc": "2026-12-21T08:33:12Z", "wall_s": 22.904, "exit": 0, "killed": false}
+{"phase": "ladder_r80", "job": "G_r80__two_29", "start_utc": "2026-12-21T08:33:32Z", "wall_s": 21.926, "exit": 0, "killed": false}
+{"phase": "ladder_r80", "job": "G_r80__two_30", "start_utc": "2026-12-21T08:33:34Z", "wall_s": 22.573, "exit": 0, "killed": false}
+{"phase": "ladder_r80", "job": "G_r80__two_31", "start_utc": "2026-12-21T08:33:34Z", "wall_s": 22.456, "exit": 0, "killed": false}
+{"phase": "ladder_r80", "job": "G_r80__two_35", "start_utc": "2026-12-21T08:33:35Z", "wall_s": 22.748, "exit": 0, "killed": false}
+{"phase": "ladder_r80", "job": "G_r80__two_36", "start_utc": "2026-12-21T08:33:54Z", "wall_s": 17.377, "exit": 0, "killed": false}
+{"phase": "ladder_r80", "job": "G_r80__two_37", "start_utc": "2026-12-21T08:33:57Z", "wall_s": 15.977, "exit": 0, "killed": false}
+{"phase": "ladder_r80", "job": "ALL(command)", "start_utc": "2026-12-21T08:33:12Z", "wall_s": 61.381, "exit": 0, "killed": false, "note": "deadline 520.000 s"}
+{"phase": "ladder_ref_24", "job": "G_ref__two_23", "start_utc": "2026-12-21T08:34:13Z", "wall_s": 12.123, "exit": 0, "killed": false}
+{"phase": "ladder_ref_24", "job": "G_ref__two_24", "start_utc": "2026-12-21T08:34:13Z", "wall_s": 12.121, "exit": 0, "killed": false}
+{"phase": "ladder_ref_24", "job": "G_ref__two_25", "start_utc": "2026-12-21T08:34:13Z", "wall_s": 12.12, "exit": 0, "killed": false}
+{"phase": "ladder_ref_24", "job": "ALL(command)", "start_utc": "2026-12-21T08:34:13Z", "wall_s": 12.126, "exit": 0, "killed": false, "note": "deadline 520.000 s"}
+{"phase": "ladder_r52", "job": "G_r52__single0_0", "start_utc": "2026-12-21T08:34:26Z", "wall_s": 7.985, "exit": 0, "killed": false}
+{"phase": "ladder_r52", "job": "G_r52__two_23", "start_utc": "2026-12-21T08:34:26Z", "wall_s": 10.131, "exit": 0, "killed": false}
+{"phase": "ladder_r52", "job": "G_r52__two_24", "start_utc": "2026-12-21T08:34:26Z", "wall_s": 10.129, "exit": 0, "killed": false}
+{"phase": "ladder_r52", "job": "G_r52__two_25", "start_utc": "2026-12-21T08:34:26Z", "wall_s": 10.127, "exit": 0, "killed": false}
+{"phase": "ladder_r52", "job": "G_r52__two_29", "start_utc": "2026-12-21T08:34:34Z", "wall_s": 10.785, "exit": 0, "killed": false}
+{"phase": "ladder_r52", "job": "G_r52__two_30", "start_utc": "2026-12-21T08:34:36Z", "wall_s": 10.075, "exit": 0, "killed": false}
+{"phase": "ladder_r52", "job": "G_r52__two_31", "start_utc": "2026-12-21T08:34:36Z", "wall_s": 10.273, "exit": 0, "killed": false}
+{"phase": "ladder_r52", "job": "G_r52__two_35", "start_utc": "2026-12-21T08:34:36Z", "wall_s": 10.271, "exit": 0, "killed": false}
+{"phase": "ladder_r52", "job": "G_r52__two_36", "start_utc": "2026-12-21T08:34:45Z", "wall_s": 8.856, "exit": 0, "killed": false}
+{"phase": "ladder_r52", "job": "G_r52__two_37", "start_utc": "2026-12-21T08:34:46Z", "wall_s": 8.241, "exit": 0, "killed": false}
+{"phase": "ladder_r52", "job": "ALL(command)", "start_utc": "2026-12-21T08:34:26Z", "wall_s": 28.858, "exit": 0, "killed": false, "note": "deadline 520.000 s"}
+{"phase": "ladder_z60", "job": "G_z60__single0_0", "start_utc": "2026-12-21T08:34:55Z", "wall_s": 7.756, "exit": 0, "killed": false}
+{"phase": "ladder_z60", "job": "G_z60__two_25", "start_utc": "2026-12-21T08:34:55Z", "wall_s": 8.392, "exit": 0, "killed": false}
+{"phase": "ladder_z60", "job": "G_z60__two_24", "start_utc": "2026-12-21T08:34:55Z", "wall_s": 8.592, "exit": 0, "killed": false}
+{"phase": "ladder_z60", "job": "G_z60__two_23", "start_utc": "2026-12-21T08:34:55Z", "wall_s": 8.797, "exit": 0, "killed": false}
+{"phase": "ladder_z60", "job": "G_z60__two_29", "start_utc": "2026-12-21T08:35:03Z", "wall_s": 9.131, "exit": 0, "killed": false}
+{"phase": "ladder_z60", "job": "G_z60__two_30", "start_utc": "2026-12-21T08:35:03Z", "wall_s": 8.864, "exit": 0, "killed": false}
+{"phase": "ladder_z60", "job": "G_z60__two_31", "start_utc": "2026-12-21T08:35:04Z", "wall_s": 8.661, "exit": 0, "killed": false}
+{"phase": "ladder_z60", "job": "G_z60__two_35", "start_utc": "2026-12-21T08:35:04Z", "wall_s": 8.77, "exit": 0, "killed": false}
+{"phase": "ladder_z60", "job": "G_z60__two_36", "start_utc": "2026-12-21T08:35:12Z", "wall_s": 6.82, "exit": 0, "killed": false}
+{"phase": "ladder_z60", "job": "G_z60__two_37", "start_utc": "2026-12-21T08:35:12Z", "wall_s": 6.816, "exit": 0, "killed": false}
+{"phase": "ladder_z60", "job": "ALL(command)", "start_utc": "2026-12-21T08:34:55Z", "wall_s": 24.382, "exit": 0, "killed": false, "note": "deadline 520.000 s"}

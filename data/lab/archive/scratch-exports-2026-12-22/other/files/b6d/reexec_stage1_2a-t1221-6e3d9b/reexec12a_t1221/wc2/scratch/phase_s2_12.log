@@ -1,0 +1,3 @@
+gate attempt: gate-20261221T083003313093Z-24627-6613010390850166 status: ran-ok
+GATE PASS
+cap-5000 vs B6c raw: 53 rows compared, 0 mismatches []

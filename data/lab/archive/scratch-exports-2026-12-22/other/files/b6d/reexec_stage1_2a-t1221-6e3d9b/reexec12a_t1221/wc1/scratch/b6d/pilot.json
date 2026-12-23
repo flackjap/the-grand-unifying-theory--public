@@ -1,0 +1,18 @@
+{
+ "start_utc": "2026-12-21T08:29:37Z",
+ "wall_s": 6.397,
+ "exit": 0,
+ "tau_s_per_iter": 0.00031985,
+ "N_ref_7jobs": 1000000,
+ "rounds_7": 2,
+ "projected_makespan_7": 959.55,
+ "decision": "GO",
+ "r0": [
+  30,
+  36
+ ],
+ "N_ref": 1000000,
+ "u_20000": 9.997003e-12,
+ "rho1_20000": 0.9994994527,
+ "n_tol_estimate": null
+}

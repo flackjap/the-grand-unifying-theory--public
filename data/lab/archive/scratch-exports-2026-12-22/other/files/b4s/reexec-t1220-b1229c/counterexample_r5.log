@@ -1,0 +1,24 @@
+== control EQ ==
+edit spectrum_summary.csv (0.700,1,0.2,40): max_re 4.322132e-14 -> 3.789388e-14
+R=40 rho_eps=3.987436 1/rho_eps=0.2507876969242311 rho_c=0.2507876969242311 rho_c<=1/rho_eps:True rho_c<1/4:False strict_increase_at_R:0
+edit spectrum_summary.csv (0.700,1,0.2,60): max_re 1.248081e-14 -> 5.105702e-14
+R=60 rho_eps=3.987436 1/rho_eps=0.2507876969242311 rho_c=0.2507876969242311 rho_c<=1/rho_eps:True rho_c<1/4:False strict_increase_at_R:0
+validate_exit=0
+analyzer_exit=0
+CELL omega=0.7 l=1 verdict_preregistered=NO RESOLVED GROWING MODE tolerance_reading=NO RESOLVED GROWING MODE increase_strict=0
+CATEGORY_BINDING=BINDING-VERDICTS-MOVED (1/12: omega=0.700 l=1)
+CATEGORY_PHYSICS=PHYSICS-REPRODUCED
+GROWING_THRESHOLD=NOT CROSSED
+B4S14_MOVEMENT=OBSERVED (omega=0.700 l=1)
+== control GT ==
+edit spectrum_summary.csv (0.700,1,0.2,40): max_re 4.322132e-14 -> 3.789384e-14
+R=40 rho_eps=3.987436 1/rho_eps=0.2507876969242311 rho_c=0.250787961650843 rho_c<=1/rho_eps:False rho_c<1/4:False strict_increase_at_R:1
+edit spectrum_summary.csv (0.700,1,0.2,60): max_re 1.248081e-14 -> 5.105697e-14
+R=60 rho_eps=3.987436 1/rho_eps=0.2507876969242311 rho_c=0.2507879425201771 rho_c<=1/rho_eps:False rho_c<1/4:False strict_increase_at_R:1
+validate_exit=0
+analyzer_exit=0
+CELL omega=0.7 l=1 verdict_preregistered=INCONCLUSIVE tolerance_reading=NO RESOLVED GROWING MODE increase_strict=1
+CATEGORY_BINDING=BINDING-VERDICTS-REPRODUCED
+CATEGORY_PHYSICS=PHYSICS-REPRODUCED
+GROWING_THRESHOLD=NOT CROSSED
+B4S14_MOVEMENT=NOT OBSERVED

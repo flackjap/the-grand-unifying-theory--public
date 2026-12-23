@@ -1,0 +1,78 @@
+B6d stage 2a r3 failure-path controls (sim/lab/b6d/stage2/controls.py); solver not run
+
+PASS  C0 baseline reproduces committed verdict/summary/horder
+      exit=0 identical=True
+PASS  C1 single-only ladder: no exception, everything NOT-RUN / NOT-DETERMINED
+      exit=0 stderr='' aggregates={'a1_aggregate': 'NOT-RUN (operational)', 'a2_aggregate': 'NOT-RUN (operational)', 'a3_aggregate': 'NOT-RUN (operational)', 'b_aggregate': 'NOT-RUN (operational)', 'c_aggregate': 'NOT-RUN (operational)'} F1=NOT-DETERMINED (G_r52 R0=36 not run) B6C-07=PARTIAL (no converged h-set: nothing determined)
+PASS  C2 no R0=36 stencils: R0=36 cells NOT-RUN, a_R0_36 / aggregates / bounds / F1 NOT-DETERMINED
+      exit=0 R0=36 test values=['NOT-DETERMINED (cells NOT-RUN or unconverged)', 'NOT-RUN (operational)'] aggregates={'a1_aggregate': 'NOT-DETERMINED (cells NOT-RUN or unconverged)', 'a2_aggregate': 'NOT-DETERMINED (cells NOT-RUN or unconverged)', 'a3_aggregate': 'NOT-DETERMINED (cells NOT-RUN or unconverged)', 'b_aggregate': 'NOT-DETERMINED (cells NOT-RUN or unconverged)', 'c_aggregate': 'NOT-DETERMINED (cells NOT-RUN or unconverged)'}
+PASS  C3 unconverged final row: dependent cells NOT-DETERMINED, aggregates NOT-DETERMINED, tail-based bound verdicts labelled conditional
+      exit=0 dependent cells=['NOT-DETERMINED (unconverged)'] bound G_h16 R0=30=['HOLDS [conditional: single-mode geometric-tail premise not established]', 'HOLDS [conditional: single-mode geometric-tail premise not established]', 'HOLDS [conditional: single-mode geometric-tail premise not established]'] bound aggregates=['BOUND-HOLDS [conditional: single-mode geometric-tail premise not established]', 'BOUND-HOLDS [conditional: single-mode geometric-tail premise not established]', 'BOUND-HOLDS [conditional: single-mode geometric-tail premise not established]'] aggregates={'a1_aggregate': 'NOT-DETERMINED (cells NOT-RUN or unconverged)', 'a2_aggregate': 'NOT-DETERMINED (cells NOT-RUN or unconverged)', 'a3_aggregate': 'NOT-DETERMINED (cells NOT-RUN or unconverged)', 'b_aggregate': 'NOT-DETERMINED (cells NOT-RUN or unconverged)', 'c_aggregate': 'NOT-DETERMINED (cells NOT-RUN or unconverged)'}
+PASS  C4 identical checkpoints: control non-discriminating, every no-flip qualified
+      exit=0 control=non-discriminating no-flip values=93 qualified=93
+PASS  C5 forced gate FAIL: exit 9, every verdict UNCERTIFIED, no verdict token in stdout/summary
+      exit=9 tokens in stdout=[] non-cell rows=14 all UNCERTIFIED=True
+PASS  C6 gate.csv missing: UNCERTIFIED, exit 9
+      exit=9
+PASS  C7 contradictory receipt (detail identical=0 mismatch=F_ext, summary PASS): UNCERTIFIED before scoring, exit 9
+      exit=9 reasons=['receipt without attempt id is not the pinned r0 receipt (sha256 5d79221e0fe91f13) | comparison G1 single0 R=0.0 cap=5000: identical=0 n_fields=43 mismatch=F_ext | summary row inconsistent with its comparison rows']
+PASS  C8 incomplete receipt (G2 comparison row removed, summary PASS): UNCERTIFIED, exit 9
+      exit=9 reasons=["receipt without attempt id is not the pinned r0 receipt (sha256 315e9fced68e7006) | comparison set differs from the 9 expected (missing [('G2', 'two', '30.0', '5000')], unexpected []) | summary row inconsistent with its comparison rows"]
+PASS  C9 gate process G1_two_30 exit 1 in timing.csv (comparisons identical): UNCERTIFIED, exit 9
+      exit=9 reasons=['gate process G1_two_30: exit=1 killed=False']
+PASS  C10 timing.csv missing (no gate process records): UNCERTIFIED, exit 9
+      exit=9
+PASS  C11 killed before final checkpoint: cell/bounds/tests 'timed out' (not NOT-RUN), aggregates NOT-DETERMINED
+      exit=0 cell=NOT-DETERMINED (operational: timed out) bounds=['NOT-DETERMINED (operational: timed out)', 'NOT-DETERMINED (operational: timed out)', 'NOT-DETERMINED (operational: timed out)'] dependent=['NOT-DETERMINED (operational: timed out)']
+PASS  C12 killed after its final checkpoint was printed (PREREG sec. 5 exception): scored, outputs identical to committed
+      exit=0 identical=True
+PASS  C13 job exit 1 with checkpoint rows present: cells 'job failed', bound and test aggregates NOT-DETERMINED
+      exit=0 bounds G_r80 R0=36=['NOT-DETERMINED (operational: job failed)', 'NOT-DETERMINED (operational: job failed)', 'NOT-DETERMINED (operational: job failed)']
+PASS  C14 unconverged final checkpoint in the h-set: no converged_* fit; final-checkpoint fit labelled diagnostic
+      exit=0 converged_p(R0=30)=['NA', 'NA', 'NA', 'NA'] diagnostic rows=4
+PASS  P1_pilot_exit0_no_output: decision is NO-GO (pilot failed), exit 4
+      exit=4 decision=NO-GO (pilot failed) pilot_ok=0 pilot_exit=0 done=0 final_converged=NA
+PASS  P2_pilot_exit1: decision is NO-GO (pilot failed), exit 4
+      exit=4 decision=NO-GO (pilot failed) pilot_ok=0 pilot_exit=1 done=0 final_converged=NA
+PASS  P3_pilot_unconverged_final: decision is NO-GO (pilot failed), exit 4
+      exit=4 decision=NO-GO (pilot failed) pilot_ok=0 pilot_exit=0 done=1 final_converged=0
+PASS  L1 GO decision but projection exceeds remaining budget: binding command skipped and logged
+      exit=3 stdout='projection 28.3 s, compute used 1790.0 s, remaining 10.0 s, decision=GO\nSKIP (projection 28.3 s exceeds remaining compute 10.0 s) -> cells NOT-RUN (operational)'
+PASS  L2 remaining budget 3 s: command killed before the cap (used + wall incl. cleanup <= 1800 s), failure
+      exit=8 wall=1.128 total=1798.128 killed=True
+PASS  L3 remaining budget 1.5 s < kill reserve: command skipped, nothing launched
+      exit=3 stdout='.0 s, compute used 1798.5 s, remaining 1.5 s, decision=GO\nSKIP (remaining compute 1.500 s does not exceed the kill reserve 2.0 s) -> cells NOT-RUN (operational)'
+PASS  S1 secondary command without B6D2_INVOCATION_LEFT_MIN: skipped (PREREG sec. 5 operational condition)
+      exit=3 stdout='n 0.0 s, compute used 100.0 s, remaining 1700.0 s, decision=GO\nSKIP (secondary rule: B6D2_INVOCATION_LEFT_MIN=None not >= 15 min) -> cells NOT-RUN (operational)'
+PASS  S2 secondary command with 10 min of invocation left (< 15): skipped
+      exit=3
+PASS  S3 secondary command with 20 min left and budget available: launched (positive control)
+      exit=0
+PASS  P4 pilot with 1 s of compute left: not launched, decision NO-GO (pilot failed), exit 4
+      exit=4 decision=NO-GO (pilot failed) pilot_ok=0
+PASS  G0 gate replay, matching checkpoints, exit 0, DONE (positive control): gate exit 0, GATE PASS
+      gate exit=0 collect exit=0 summary=PASS
+PASS  G1 gate replay, matching checkpoints but every process exits 1: gate exit 8, GATE FAIL, collect exit 9, analyze UNCERTIFIED exit 9
+      gate exit=8 collect exit=9 summary=FAIL analyze exit=9
+PASS  G2 gate replay, matching checkpoints, exit 0 but no DONE marker: GATE FAIL, analyze UNCERTIFIED
+      gate exit=0 collect exit=9 summary=FAIL analyze exit=9
+PASS  G3 gate with 1 s of compute left: not launched (exit 3), GATE FAIL (missing), analyze UNCERTIFIED
+      gate exit=3 collect exit=9 summary=FAIL analyze exit=9
+PASS  G4 previous PASS (positive: analyze accepts the receipt) then a budget-skipped gate attempt: gate exit 3 removes gate.csv; analyze without collect UNCERTIFIED exit 9; collect exit 9 GATE FAIL (attempt:skipped-budget); analyze UNCERTIFIED exit 9
+      first: gate=0 collect=0 summary=PASS analyze=0 receipt-accepted=True | retry: gate=3 gate.csv removed=True analyze(no collect)=9 collect=9 summary=FAIL analyze=9
+PASS  G5 stale PASS receipt restored after a later (skipped) attempt: analyze UNCERTIFIED exit 9 (receipt attempt is not the latest gate attempt)
+      analyze exit=9
+PASS  G6 previous PASS then a new attempt whose processes exit 1 and print nothing: gate exit 8, collect exit 9 GATE FAIL (missing, attempt:ran-failed), analyze UNCERTIFIED exit 9
+      first PASS=True retry: gate=8 collect=9 summary=FAIL analyze=9
+PASS  C16 legacy (pinned r0) receipt but timing.csv records a later gate attempt: UNCERTIFIED, exit 9
+      exit=9
+PASS  C17 receipt without attempt id that is not byte-identical to the pinned r0 receipt: UNCERTIFIED, exit 9
+      exit=9
+PASS  P5 pilot stand-in exits 1 with no output, then `ladder h32`: pilot exit 4, NO-GO; ladder exit 3, no process launched, no raw log
+      pilot exit=4 decision=NO-GO (pilot failed) pilot_ok=0 | ladder exit=3 raw logs=0 launched=False
+PASS  P6 positive control: stand-in prints a converged final checkpoint and DONE: pilot exit 0, pilot_ok=1, GO; `ladder h32` launches
+      pilot exit=0 decision=GO pilot_ok=1 | ladder exit=0 raw logs=10
+PASS  C15 (a2) with converged R0=24 forces -2,-1,+2,-2 on G_ref,G_h32,G_h16,G_r80: spread max|F|/min|F|-1 = 1 (100%), capped pass -> converged fail (FLIP); (a1) flips separately on G_h16
+      exit=0 a2=[('1', 'FLIP', 'capped=P converged=F')] a1(G_h16)=[('FLIP', 'capped=P converged=F')]
+
+SUMMARY: 37/37 controls passed

@@ -1,0 +1,34 @@
+# Revision 3 (task t1220-abd466) integrity record. Commands are run from the repository root.
+
+## Whole-scope manifest: every file under data/lab/b4s/, sim/lab/b4s/, research/track-b/B4s-linear-spectral/
+before: manifest_r3_before.txt (59 files, taken 2026-12-20 09:43:46 CET before any revision-3 edit; inline command identical to manifest_scope.sh)
+after:  manifest_r3_after.txt (sh sim/lab/b4s/reexec_t1220-b1229c/manifest_scope.sh, taken last)
+check:  diff manifest_r3_before.txt manifest_r3_after.txt
+Expected and observed difference: exactly the files below. Every other path is byte-unchanged. That covers all 15
+archived B4s files, PREREG.md, PREREG.sha256.txt, run_A/**, run_B/**, cmp_A.txt, cmp_B.txt, g5_outcome.txt and runs.json.
+  modified: research/track-b/B4s-linear-spectral/reexec-t1220-b1229c/REPORT.md (R6, R8, section 10)
+  modified: sim/lab/b4s/reexec_t1220-b1229c/g5_outcome.py (R7 input validation)
+  modified: sim/lab/b4s/reexec_t1220-b1229c/g5_controls.sh (R7 controls 7-11)
+  modified: data/lab/b4s/reexec-t1220-b1229c/g5_controls.log (regenerated: 12 controls, 0 missed)
+  modified: data/lab/b4s/reexec-t1220-b1229c/SHA256SUMS.txt (regenerated)
+  added:    sim/lab/b4s/reexec_t1220-b1229c/manifest_scope.sh
+  added:    data/lab/b4s/reexec-t1220-b1229c/manifest_r3_check.txt (this file)
+  (manifest_r3_before.txt and manifest_r3_after.txt are excluded from both manifests by construction)
+
+## B4s archive manifest (15 files): sh sim/lab/b4s/reexec_t1220-b1229c/manifest.sh | cmp - manifest_before.txt
+start of revision 3: byte-identical
+end of revision 3:   byte-identical
+
+## Frozen-file manifest (58 files): sh sim/lab/b4s/reexec_t1220-b1229c/frozen_manifest.sh | cmp - frozen_manifest_before.txt
+end of revision 3: byte-identical
+
+## PREREG.md: shasum -a 256 -> 269fbee11dbc2a8c6c990a25d0f2f19749981a7384907e7ff1b4791f9a751e7b (unchanged)
+
+## Fresh reading
+compare.py on run_A and run_B (into scratch): byte-identical to cmp_A.txt and cmp_B.txt
+g5_outcome.py on the regenerated files: byte-identical to g5_outcome.txt (G5_OUTCOME=G5-CLOSED-VERDICT-FIELDS)
+
+## Repository checks (scratch mirror: rsync -a --exclude data/lab/scratch --exclude .lab ./ $LAB_SCRATCH/mirror3/), summary lines only
+make verify: exit 0; SUMMARY: 30 passed, 0 failed
+make replay-check: exit 0; REPLAY REGRESSION CHECKS: 82 passed, 0 failed; BOUNDARY SELF-TEST SUMMARY: 11/11 discriminating controls passed; --self-test-fail exited 1 as required
+stage0-verify (PATH=/opt/homebrew/bin:$PATH): exit 0; VERIFIED OK, both optimization levels

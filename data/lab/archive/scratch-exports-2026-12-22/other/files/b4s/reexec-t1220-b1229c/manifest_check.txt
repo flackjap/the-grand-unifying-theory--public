@@ -1,0 +1,4 @@
+manifest_before.txt and manifest_after.txt are byte-identical (15 files: data/lab/b4s/*, sim/lab/b4s/* excluding this task's reexec directories, plus research/track-b/B4s-linear-spectral/REPORT.md): ARCHIVE AND CODE UNCHANGED
+revision 1 recheck: sh sim/lab/b4s/reexec_t1220-b1229c/manifest.sh output is byte-identical to manifest_before.txt after the revision-1 work: ARCHIVE AND CODE UNCHANGED
+revision 2 (task t1220-547d47): sh sim/lab/b4s/reexec_t1220-b1229c/manifest.sh output at the start and at the end of revision 2 is byte-identical to manifest_before.txt: ARCHIVE AND CODE UNCHANGED
+revision 2: frozen_manifest_before.txt and frozen_manifest_after.txt (sh sim/lab/b4s/reexec_t1220-b1229c/frozen_manifest.sh, 58 frozen/protected files) are byte-identical: FROZEN FILES UNCHANGED

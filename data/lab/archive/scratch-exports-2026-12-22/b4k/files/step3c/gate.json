@@ -1,0 +1,25 @@
+{
+ "endpoints": {
+  "A": true,
+  "B": true
+ },
+ "selftest": true,
+ "selftest_lines": [
+  "PENCIL SELF-TEST (tooling control, review r1 F1): premise violations rejected 4/4",
+  "PENCIL SELF-TEST random valid pencils (seed 20261208): real sign det Q agree 30/30 (signs seen [-1, 1]); imaginary n(Q(i mu)) agree 30/30 (n values seen [1, 2, 3, 4, 5, 6, 7]) -> PASS"
+ ],
+ "export": {
+  "A": {
+   "rc": 0,
+   "sha": "1b14b1d4744066720fa432cc64bc16abbf48eefd446dcb6e6ebdb7213c71181c",
+   "match": true,
+   "seconds": 1.2713830471038818
+  },
+  "B": {
+   "rc": 0,
+   "sha": "cf2ca27fe3f14e3a9916aab3bd66d2f42e3b4df5946081b136b98e5de27cdb01",
+   "match": true,
+   "seconds": 0.9615311622619629
+  }
+ }
+}

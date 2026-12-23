@@ -1,0 +1,3 @@
+xcrun: error: couldn't create cache file '/var/folders/5m/_50245r93m9g0ws02tslzxdr0000gn/T/xcrun_db-nia4AhuN' (errno=Operation not permitted)
+xcrun: error: couldn't create cache file '/var/folders/5m/_50245r93m9g0ws02tslzxdr0000gn/T/xcrun_db-5PMX6uKV' (errno=Operation not permitted)
+build exit 0

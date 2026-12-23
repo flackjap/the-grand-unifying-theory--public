@@ -1,0 +1,2 @@
+command h32: projection 31.9 s, compute used 29.0 s, remaining 1771.0 s, decision=GO
+ladder_h32: wall 8.633 s (deadline 520.000 s) killed=False exits=[('G_h32__single0_0', 0), ('G_h32__two_23', 0), ('G_h32__two_24', 0), ('G_h32__two_25', 0), ('G_h32__two_29', 0), ('G_h32__two_30', 0), ('G_h32__two_31', 0), ('G_h32__two_35', 0), ('G_h32__two_36', 0), ('G_h32__two_37', 0)] | compute used so far 37.639 s

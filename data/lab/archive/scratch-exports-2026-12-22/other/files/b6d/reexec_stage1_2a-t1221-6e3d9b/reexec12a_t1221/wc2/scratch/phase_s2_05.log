@@ -1,0 +1,2 @@
+command h16_24: projection 42.5 s, compute used 37.6 s, remaining 1762.4 s, decision=GO
+ladder_h16_24: wall 34.536 s (deadline 520.000 s) killed=False exits=[('G_h16__two_24', 0), ('G_h16__two_25', 0), ('G_h16__two_23', 0)] | compute used so far 72.175 s

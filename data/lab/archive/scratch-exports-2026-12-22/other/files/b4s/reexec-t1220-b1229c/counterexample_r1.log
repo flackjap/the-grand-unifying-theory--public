@@ -1,0 +1,10 @@
+edit spectrum_summary.csv: max_re 1.248081e-14 -> 6.000000e-14
+edit top_eigenvalues.csv: re 1.2480811417e-14 -> 6.0000000000e-14
+edit top_eigenvalues.csv: re 1.2480811417e-14 -> 6.0000000000e-14
+validate_exit=0
+analyzer_exit=0
+CEX_CELL omega=0.7 l=1 verdict_preregistered=NO RESOLVED GROWING MODE tolerance_reading=NO RESOLVED GROWING MODE increase_strict=0
+CATEGORY_BINDING=BINDING-VERDICTS-MOVED (1/12: omega=0.700 l=1)
+CATEGORY_PHYSICS=PHYSICS-REPRODUCED
+GROWING_THRESHOLD=NOT CROSSED
+B4S14_MOVEMENT=OBSERVED (omega=0.700 l=1)

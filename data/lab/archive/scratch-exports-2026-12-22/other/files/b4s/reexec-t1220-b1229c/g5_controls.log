@@ -1,0 +1,13 @@
+(0) unmodified copies: G5-CLOSED-VERDICT-FIELDS (expected G5-CLOSED-VERDICT-FIELDS) caught
+(1) run_B one cell MOVED: G5-PARTIAL (expected G5-PARTIAL) caught
+(2) run_A physics mismatch: G5-PARTIAL (expected G5-PARTIAL) caught
+(3) run_B threshold crossed: G5-PARTIAL (expected G5-PARTIAL) caught
+(4) run_B comparison missing: G5-OPEN (expected G5-OPEN) caught
+(5) run_A INCOMPLETE: G5-OPEN (expected G5-OPEN) caught
+(6) R3 rounding strings all differ (label must not change): G5-CLOSED-VERDICT-FIELDS (expected G5-CLOSED-VERDICT-FIELDS) caught
+(7) run_B duplicate omega=0.300 l=0, l=1 missing (reviewer R7 corruption): G5-OPEN (expected G5-OPEN) caught
+(8) run_A one R1 cell line deleted (11 lines): G5-OPEN (expected G5-OPEN) caught
+(9) run_B unexpected cell omega=0.350 replaces omega=0.300 l=0: G5-OPEN (expected G5-OPEN) caught
+(10) run_A one R1 cell line duplicated (13 lines): G5-OPEN (expected G5-OPEN) caught
+(11) run_B CATEGORY_BINDING given twice: G5-OPEN (expected G5-OPEN) caught
+SUMMARY: 0 control(s) missed

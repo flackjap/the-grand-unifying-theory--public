@@ -1,0 +1,14 @@
+host: Darwin 25.6.0 arm64 / Apple M2 / 8 logical CPUs
+ProductName:		macOS
+ProductVersion:		26.6.2
+BuildVersion:		25G83
+g++ --version:
+Apple clang version 21.0.0 (clang-2100.3.34.2)
+Target: arm64-apple-darwin25.6.0
+Thread model: posix
+InstalledDir: /Library/Developer/CommandLineTools/usr/bin
+python3: 3.14.8
+LAPACK: Apple Accelerate (-framework Accelerate)
+compile: g++ -O2 -std=c++17 sim/lab/b4s/b4s_spectral.cpp -o $LAB_SCRATCH/b4s_build/b4s_spectral -framework Accelerate
+eec2b3f58c189836dea4a5f1a597cc649c8a0968b99c730c5ff53314800695cf  b4s_spectral (scratch build, t1220-663391)
+runs C and D share this binary

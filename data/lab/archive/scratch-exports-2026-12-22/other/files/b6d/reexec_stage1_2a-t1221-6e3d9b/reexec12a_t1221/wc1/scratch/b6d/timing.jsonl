@@ -1,0 +1,22 @@
+{"phase": "build", "job": "g++", "start_utc": "2026-12-21T08:29:31Z", "wall_s": 1.293, "exit": 0, "killed": false}
+{"phase": "reguard", "job": "single0_0", "start_utc": "2026-12-21T08:29:32Z", "wall_s": 1.981, "exit": 0, "killed": false}
+{"phase": "reguard", "job": "two_28", "start_utc": "2026-12-21T08:29:32Z", "wall_s": 1.98, "exit": 0, "killed": false}
+{"phase": "reguard", "job": "two_29", "start_utc": "2026-12-21T08:29:32Z", "wall_s": 1.979, "exit": 0, "killed": false}
+{"phase": "reguard", "job": "two_30", "start_utc": "2026-12-21T08:29:32Z", "wall_s": 1.978, "exit": 0, "killed": false}
+{"phase": "reguard", "job": "two_31", "start_utc": "2026-12-21T08:29:34Z", "wall_s": 1.645, "exit": 0, "killed": false}
+{"phase": "reguard", "job": "two_32", "start_utc": "2026-12-21T08:29:34Z", "wall_s": 1.641, "exit": 0, "killed": false}
+{"phase": "reguard", "job": "two_34", "start_utc": "2026-12-21T08:29:34Z", "wall_s": 1.637, "exit": 0, "killed": false}
+{"phase": "reguard", "job": "two_35", "start_utc": "2026-12-21T08:29:34Z", "wall_s": 1.634, "exit": 0, "killed": false}
+{"phase": "reguard", "job": "two_36", "start_utc": "2026-12-21T08:29:35Z", "wall_s": 1.526, "exit": 0, "killed": false}
+{"phase": "reguard", "job": "two_37", "start_utc": "2026-12-21T08:29:35Z", "wall_s": 1.519, "exit": 0, "killed": false}
+{"phase": "reguard", "job": "two_38", "start_utc": "2026-12-21T08:29:35Z", "wall_s": 1.516, "exit": 0, "killed": false}
+{"phase": "reguard", "job": "ALL(command)", "start_utc": "2026-12-21T08:29:32Z", "wall_s": 5.164, "exit": 0, "killed": false}
+{"phase": "pilot", "job": "two_30", "start_utc": "2026-12-21T08:29:37Z", "wall_s": 6.397, "exit": 0, "killed": false}
+{"phase": "ladder", "job": "single0_0", "start_utc": "2026-12-21T08:29:44Z", "wall_s": 4.697, "exit": 0, "killed": false}
+{"phase": "ladder", "job": "two_29", "start_utc": "2026-12-21T08:29:44Z", "wall_s": 5.349, "exit": 0, "killed": false}
+{"phase": "ladder", "job": "two_30", "start_utc": "2026-12-21T08:29:44Z", "wall_s": 5.678, "exit": 0, "killed": false}
+{"phase": "ladder", "job": "two_31", "start_utc": "2026-12-21T08:29:44Z", "wall_s": 5.677, "exit": 0, "killed": false}
+{"phase": "ladder", "job": "two_35", "start_utc": "2026-12-21T08:29:48Z", "wall_s": 7.445, "exit": 0, "killed": false}
+{"phase": "ladder", "job": "two_36", "start_utc": "2026-12-21T08:29:49Z", "wall_s": 7.293, "exit": 0, "killed": false}
+{"phase": "ladder", "job": "two_37", "start_utc": "2026-12-21T08:29:49Z", "wall_s": 7.165, "exit": 0, "killed": false}
+{"phase": "ladder", "job": "ALL(command) nref=1000000 r0=[30, 36]", "start_utc": "2026-12-21T08:29:44Z", "wall_s": 12.849, "exit": 0, "killed": false}

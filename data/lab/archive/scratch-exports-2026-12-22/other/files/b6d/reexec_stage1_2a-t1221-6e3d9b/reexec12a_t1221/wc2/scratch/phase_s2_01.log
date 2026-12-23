@@ -1,0 +1,2 @@
+gate attempt gate-20261221T083003313093Z-24627-6613010390850166 (earlier gate logs and gate.csv removed)
+gate: wall 10.116 s (deadline 520.000 s) killed=False exits=[('G1_single0_0', 0), ('G1_two_29', 0), ('G1_two_30', 0), ('G1_two_31', 0), ('G2_two_30', 0)] | compute used so far 10.116 s

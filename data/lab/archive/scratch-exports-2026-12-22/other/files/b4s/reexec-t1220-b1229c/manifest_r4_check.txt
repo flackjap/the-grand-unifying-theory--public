@@ -1,0 +1,34 @@
+# Revision 4 (task t1220-663391) whole-scope check
+before: manifest_r3_after.txt (end of revision 3)
+after:  sh sim/lab/b4s/reexec_t1220-b1229c/manifest_scope.sh (scratch, taken before this file and SHA256SUMS.txt were written)
+diff (< removed/changed-old, > added/changed-new), paths only:
+> data/lab/b4s/reexec-t1220-b1229c/AMEND_t1220-663391.sha256.txt
+> data/lab/b4s/reexec-t1220-b1229c/cmp_C.txt
+> data/lab/b4s/reexec-t1220-b1229c/cmp_D.txt
+> data/lab/b4s/reexec-t1220-b1229c/g5_final.txt
+> data/lab/b4s/reexec-t1220-b1229c/run_C/background.csv
+> data/lab/b4s/reexec-t1220-b1229c/run_C/controls.txt
+> data/lab/b4s/reexec-t1220-b1229c/run_C/spectrum_summary.csv
+> data/lab/b4s/reexec-t1220-b1229c/run_C/spectrum_supplementary_h005.csv
+> data/lab/b4s/reexec-t1220-b1229c/run_C/toolchain.txt
+> data/lab/b4s/reexec-t1220-b1229c/run_C/top_eigenvalues.csv
+> data/lab/b4s/reexec-t1220-b1229c/run_C/verdicts.csv
+> data/lab/b4s/reexec-t1220-b1229c/run_D/background.csv
+> data/lab/b4s/reexec-t1220-b1229c/run_D/controls.txt
+> data/lab/b4s/reexec-t1220-b1229c/run_D/spectrum_summary.csv
+> data/lab/b4s/reexec-t1220-b1229c/run_D/spectrum_supplementary_h005.csv
+> data/lab/b4s/reexec-t1220-b1229c/run_D/top_eigenvalues.csv
+> data/lab/b4s/reexec-t1220-b1229c/run_D/verdicts.csv
+> data/lab/b4s/reexec-t1220-b1229c/runs_CD_log.tsv
+> research/track-b/B4s-linear-spectral/reexec-t1220-b1229c/AMEND_t1220-663391.md
+< research/track-b/B4s-linear-spectral/reexec-t1220-b1229c/REPORT.md
+> research/track-b/B4s-linear-spectral/reexec-t1220-b1229c/REPORT.md
+> sim/lab/b4s/reexec_t1220-b1229c/assemble_cd.sh
+> sim/lab/b4s/reexec_t1220-b1229c/g5_final.sh
+> sim/lab/b4s/reexec_t1220-b1229c/make_cd_scripts.sh
+> sim/lab/b4s/reexec_t1220-b1229c/run_chunk_cd.sh
+Result: only REPORT.md changed (expected: R9 reclassification, status line, section 11); every other line is an added file; manifest_r4_check.txt and SHA256SUMS.txt are written after.
+archive manifest (manifest.sh vs manifest_before.txt): byte-identical
+frozen manifest (frozen_manifest.sh vs frozen_manifest_before.txt): byte-identical
+PREREG.md sha256: 269fbee11dbc2a8c6c990a25d0f2f19749981a7384907e7ff1b4791f9a751e7b
+repository checks (scratch mirror4), summary lines only: make verify exit 0, SUMMARY: 30 passed, 0 failed; make replay-check exit 0, BOUNDARY SELF-TEST SUMMARY: 11/11 discriminating controls passed, --self-test-fail exited 1 as required; make stage0-verify exit 0, VERIFIED OK both optimization levels
