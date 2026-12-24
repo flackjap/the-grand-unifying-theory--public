@@ -1,0 +1,18 @@
+run_controls.py (task t1224-14e4f8)
+BASELINE check: exit 0, RESULT: PASS
+BASELINE diff: exit 0, RESULT: PASS
+NC01 corrupted quote (S1:10 'manifestacije' -> 'iluzije') | checker=check rule=Q1 | exit 1 | DETECTED | FAIL [Q1] S1:10 quote not verbatim at docs/Hipoteza_dinamickog_prostora_gravitacija_istrazivacki_dosije.md:76: **Aksiom 1.** Prostor i materija su iluzije jedne fundamenta
+NC02 shifted locator (S1:42 TR :45 -> :46) | checker=check rule=Q1 | exit 1 | DETECTED | FAIL [Q1] S1:42 quote not verbatim at publication/2026-12/TECHNICAL_REPORT.md:46: it is one candidate model class, not the foundational Dynami
+NC03 wrong register Status in a tag (S1:42 B4S-42 UNREVIEWED -> REVIEWED-CROSS-PROVIDER) | checker=check rule=R | exit 1 | DETECTED | FAIL [R] S1:42 B4S-42 tagged MODEL_ASSUMPTION; REVIEWED-CROSS-PROVIDER, register MODEL_ASSUMPTION; UNREVIEWED (line 639)
+NC04 wrong register Kind in a tag (S2:23 C1A-34 MODEL_ASSUMPTION -> DERIVATION) | checker=check rule=R | exit 1 | DETECTED | FAIL [R] S2:23 C1A-34 tagged DERIVATION; UNREVIEWED, register MODEL_ASSUMPTION; UNREVIEWED (line 537)
+NC05 dropped role label (S2:62 '+ `COMPUTATIONAL` (...)' removed) | checker=check rule=N2 | exit 1 | DETECTED | FAIL [N2] S2:62 Content names a computational choice but Role(s) lacks COMPUTATIONAL: `IMPOSED` + `INHERITED`
+NC06 changed non-finding line (S2:20 'only $\sigma$ relaxed' -> 'both fields relaxed') | checker=diff rule=D1 | exit 1 | DETECTED | FAIL [D1] S2:20 changed but is neither a finding line nor a lockstep dependant
+NC07 malformed Role(s) cell (S2:17 backticks removed from IMPOSED) | checker=check rule=RL | exit 1 | DETECTED | FAIL [RL] S2:17 Role(s) cell malformed: IMPOSED
+NC08 corrupted S2 quotation (S2:75 'all three tests' -> 'all two tests') | checker=check rule=Q2 | exit 1 | DETECTED | FAIL [Q2] S2:75 quote not verbatim at publication/2026-12/TECHNICAL_REPORT.md:601: fixed point counts, not Poisson counts, in all two tests
+NC09 S2 register locator on the wrong row (S2:69 REG :713 -> :714) | checker=check rule=Q2 | exit 1 | DETECTED | FAIL [Q2] S2:69 publication/2026-12/CLAIMS_REGISTER.md:714 is not the row of B6D-30
+NC10 label changed on a finding line (S2:62 MODEL_ASSUMPTION -> DERIVATION) | checker=diff rule=D3 | exit 1 | DETECTED | FAIL [D3] S2:62 labels changed: ['MODEL_ASSUMPTION'] -> ['DERIVATION']
+NC11 finding line reverted to its pre-task text (S2:74 TR :66 -> :65) | checker=diff rule=D1 | exit 1 | DETECTED | FAIL [D1] S2:74 is a finding/lockstep line but was not changed
+NC12 live register Status corrupted in a register copy (B4S-42 row UNREVIEWED -> CONTESTED) | checker=check rule=R | exit 1 | DETECTED | FAIL [R] S1:42 B4S-42 tagged MODEL_ASSUMPTION; UNREVIEWED, register MODEL_ASSUMPTION; CONTESTED (line 639)
+NC13 S1 basis cell reverted (S1:82 'TR line 45' -> 'TR line 44') | checker=check rule=B | exit 1 | DETECTED | FAIL [B] S1:82 U1-8 TR line does not hold the CL1 candidate-class statement
+CONTROLS_SUMMARY: 13/13 DETECTED; baseline PASS
+RESULT: PASS

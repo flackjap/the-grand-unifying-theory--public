@@ -1,0 +1,33 @@
+# Coverage & Live Register Tag Verification Log — t1224-7274e3
+register_main_rows_parsed: 297
+extracted_units: 98
+units_csv_rows: 98
+primary_trace_csv_rows: 98
+non_matching_lines_in_scope: 2 (non_matching_reg_tags=0)
+deviations_from_sealed_extraction_rule: 0
+reg_tags_present: 102
+reg_tags_checked: 102
+reg_tag_id_mismatches: 0
+reg_tag_kind_mismatches: 0
+reg_tag_status_mismatches: 0
+unhandled_reg_tag_mismatches: 0
+non_faithful_missing_proposal: 0
+validation_errors: 0
+coverage_status: PASS
+
+## Per-Subsection Mechanical Counts
+  §3.1: lines 43-53 | bullets=8 table_rows=0 total=8 non_matching=0
+  §3.2: lines 54-70 | bullets=0 table_rows=10 total=10 non_matching=1
+  §3.3: lines 71-85 | bullets=1 table_rows=8 total=9 non_matching=0
+  §3.7: lines 147-163 | bullets=14 table_rows=0 total=14 non_matching=0
+  §3.8: lines 164-178 | bullets=12 table_rows=0 total=12 non_matching=0
+  §3.10: lines 187-190 | bullets=1 table_rows=0 total=1 non_matching=0
+  §3.11: lines 191-202 | bullets=0 table_rows=7 total=7 non_matching=0
+  §4.1: lines 347-366 | bullets=17 table_rows=0 total=17 non_matching=0
+  §4.2: lines 367-383 | bullets=0 table_rows=10 total=10 non_matching=1
+  §4.8: lines 456-466 | bullets=0 table_rows=6 total=6 non_matching=0
+  §7.7: lines 733-739 | bullets=4 table_rows=0 total=4 non_matching=0
+
+## Non-Matching Lines Logged (Informational Only; Zero Deviations)
+  §3.2 L56 (tags=0): *Editorial:* Model assumptions register — M-FLS radial soliton family as used by B1 (`sim/e7_radial.cpp`, `sim/lab/b1/`), B2 (`sim/lab/b2_mfls_branch.cpp`) and B4s (`sim/lab/b4s/b4s_spectral.cpp`).
+  §4.2 L369 (tags=0): *Editorial:* Model assumptions register — M-FLS two-body scalar-force configuration as used by B6c (`sim/lab/b6c/`) and B6d (`sim/lab/b6d/`, `sim/lab/b6d/stage2b/`).

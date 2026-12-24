@@ -1,0 +1,13 @@
+=== BASELINE (UNCORRUPTED DRAFTS) ===
+UNITS=114 QUOTES=45/45(fail=10) REG_TAGS=45/45(fail=0) ROLE_ROWS=27/27(fail=0) OVERREACH_FLAGS=0
+BASELINE_AUTOMATED_FINDINGS=14
+
+=== NEGATIVE CONTROLS (SCRATCH COPIES ONLY) ===
+[DETECTED] NC1: corrupted quotation (S1:10) | expected=C1-QUOTE-LOC/LOCATOR-OR-QUOTE-DEFECT | got=C1-QUOTE-LOC/LOCATOR-OR-QUOTE-DEFECT: Quote not verbatim on line 76: '**Aksiom 1.** Prostor i materija su iluzije jedne fundamentalne fizičke strukture.'
+[DETECTED] NC2: wrong register Status (S1:42 B4S-42) | expected=C3-REG-TAG/TAG-MISMATCH | got=C3-REG-TAG/TAG-MISMATCH: Tag for B4S-42 says (MODEL_ASSUMPTION; REVIEWED-CROSS-PROVIDER), live register says (MODEL_ASSUMPTION; UNREVIEWED)
+[DETECTED] NC3: swapped role label IMPOSED->DERIVED (S2:23 C1A-34) | expected=C4-ROLE/ROLE-MISCLASSIFIED | got=C4-ROLE/ROLE-MISCLASSIFIED: Row cites MODEL_ASSUMPTION C1A-34 but assigns role DERIVED ('`DERIVED`')
+[DETECTED] NC4: inserted N3 overreach generalizing model failure to foundational hypothesis (S1:64) | expected=C5-N3-SCOPE/OVERREACH-N3 | got=C5-N3-SCOPE/OVERREACH-N3: Un-negated generalization of model result/failure to the foundational hypothesis
+[DETECTED] NC5: wrong locator line :76->:77 (S1:10) | expected=C1-QUOTE-LOC/LOCATOR-OR-QUOTE-DEFECT | got=C1-QUOTE-LOC/LOCATOR-OR-QUOTE-DEFECT: Quote not verbatim on line 77: '**Aksiom 1.** Prostor i materija su manifestacije jedne fundamentalne fizičke strukture.'
+[DETECTED] NC6: wrong register Kind (S2:23 C1A-34) | expected=C3-REG-TAG/TAG-MISMATCH | got=C3-REG-TAG/TAG-MISMATCH: Tag for C1A-34 says (DERIVATION; UNREVIEWED), live register says (MODEL_ASSUMPTION; UNREVIEWED)
+
+CONTROLS_SUMMARY: 6/6 DETECTED | EXIT=0

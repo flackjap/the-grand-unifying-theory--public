@@ -1,0 +1,35 @@
+run_committed_checkers.py (task t1224-14e4f8)
+RUN check_section1.py | exit 1 | RESULT: FAIL (5) | FAIL lines by rule: {'H': 3, 'S': 2}
+    FAIL [H] publication/2026-12/TECHNICAL_REPORT.md differs from its pre-task SHA-256
+    FAIL [H] publication/2026-12/POPULAR_SCIENCE_ARTICLE.md differs from its pre-task SHA-256
+    FAIL [H] publication/2026-12/CLAIMS_REGISTER.md differs from its pre-task SHA-256
+    FAIL [S] publication/2026-12/TECHNICAL_REPORT.md hash mismatch
+    FAIL [S] publication/2026-12/POPULAR_SCIENCE_ARTICLE.md hash mismatch
+RUN check_section2.py (committed 2026-12-22 CSV) | exit 1 | RESULT: FAIL (437 failures; rules C,H,Q) | FAIL lines by rule: {'C': 6, 'H': 3, 'Q': 428}
+    FAIL H: publication/2026-12/TECHNICAL_REPORT.md differs from its pre-task SHA-256
+    FAIL H: publication/2026-12/CLAIMS_REGISTER.md differs from its pre-task SHA-256
+    FAIL H: publication/2026-12/POPULAR_SCIENCE_ARTICLE.md differs from its pre-task SHA-256
+    FAIL C: conflict P064 not reported with both locators
+    FAIL C: conflict P103 not reported with both locators
+    FAIL C: conflict P153 not reported with both locators
+    FAIL C: conflict P161 not reported with both locators
+    FAIL C: conflict P195 not reported with both locators
+    FAIL C: conflict P196 not reported with both locators
+    FAIL Q: P001 a_locator publication/2026-12/TECHNICAL_REPORT.md:59 does not hold its quote
+    FAIL Q: P001 b_locator publication/2026-12/TECHNICAL_REPORT.md:372 does not hold its quote
+    FAIL Q: P002 a_locator publication/2026-12/TECHNICAL_REPORT.md:59 does not hold its quote
+    FAIL Q: P002 b_locator publication/2026-12/TECHNICAL_REPORT.md:541 does not hold its quote
+    FAIL Q: P003 a_locator publication/2026-12/TECHNICAL_REPORT.md:59 does not hold its quote
+    FAIL Q: P003 b_locator publication/2026-12/TECHNICAL_REPORT.md:301 does not hold its quote
+    FAIL Q: P004 a_locator publication/2026-12/TECHNICAL_REPORT.md:59 does not hold its quote
+    FAIL Q: P004 b_locator publication/2026-12/TECHNICAL_REPORT.md:762 does not hold its quote
+RUN audit_section2.py | exit 0 | RESULT: PASS (audit complete) | FAIL lines by rule: {}
+    pairs=224 attribution_rows=13 tally=[(('AGREE', 'no'), 47), (('AGREE', 'yes'), 5), (('CONFLICT', 'no'), 3), (('CONFLICT', 'yes'), 3), (('NOT-COMPARABLE', 'no'), 154), (('NOT-COMPARABLE', 'yes'), 12)]
+RUN check_section2.py (CSV refreshed by audit_section2.py) | exit 1 | RESULT: FAIL (3 failures; rules H) | FAIL lines by rule: {'H': 3}
+    FAIL H: publication/2026-12/TECHNICAL_REPORT.md differs from its pre-task SHA-256
+    FAIL H: publication/2026-12/CLAIMS_REGISTER.md differs from its pre-task SHA-256
+    FAIL H: publication/2026-12/POPULAR_SCIENCE_ARTICLE.md differs from its pre-task SHA-256
+SCRIPT_SHA256 9b043b4a63cf5ae1d5aa0aaeff9390159619ac425550d6f3fa136b0405e89012  sim/lab/d2_report/section1-t1222-d40302/check_section1.py (unchanged: True)
+SCRIPT_SHA256 117384771547a5e1df86d4920b674634dfba2750cf0ba6732940de7409edf06b  sim/lab/d2_report/section2-t1222-d60bf4/check_section2.py (unchanged: True)
+SCRIPT_SHA256 96a62f9fe7be7dc72e110e85c1d7eaccb92c7844d6baa19b60a8e88e44021f66  sim/lab/d2_report/section2-t1222-d60bf4/audit_section2.py (unchanged: True)
+RESTORE: OK (12 files in the two committed data directories byte-identical to their pre-run SHA-256)

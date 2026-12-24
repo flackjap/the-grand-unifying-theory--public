@@ -1,0 +1,38 @@
+{
+ "ART:111:1": {
+  "adjudication": "OK",
+  "reason": "N3 scope sentence: results are 'scoped to the model classes and computational settings actually tested, and they neither confirm nor exclude the foundational hypothesis'; explicit negated scope, matching neutrality standard N3. Consulted: the line only. [D2 r30 carry-over: sentence byte-identical to committed hit ART:111:1; line moved by earlier edits, not by D2 r30.]"
+ },
+ "ART:111:2": {
+  "adjudication": "OK",
+  "reason": "Restates the neutrality standard §7 preferred wording: a failed model excludes 'that construction', and broader conclusions would need a covering argument; the exclusion is restricted to the construction, not extended to the hypothesis. Consulted: the line only. [D2 r30 carry-over: sentence byte-identical to committed hit ART:111:2; line moved by earlier edits, not by D2 r30.]"
+ },
+ "ART:116:6": {
+  "adjudication": "OK",
+  "reason": "Conclusions N3 sentence: 'scoped to the classical two-field model on flat spacetime and neither confirm nor exclude the foundational hypothesis'; explicit negated scope. Consulted: the line only. [D2 r30 carry-over: sentence byte-identical to committed hit ART:116:6; line moved by earlier edits, not by D2 r30.]"
+ },
+ "TR:113:1": {
+  "adjudication": "OK",
+  "reason": "'HYPOTHESIS' is the unit's classification label and 'excluded' refers to logarithmic corrections to a large-charge estimate; no reference to the foundational hypothesis. Consulted: the line only. [D2 r30 carry-over: sentence byte-identical to committed hit TR:112:1; line moved by earlier edits, not by D2 r30.]"
+ },
+ "TR:118:1": {
+  "adjudication": "OK",
+  "reason": "'hypotheses' means the premises of a stability theorem ('no theorem with hypotheses verified for M-FLS'); 'proven' is negated and concerns the slope criterion; no reference to the foundational hypothesis. Consulted: the line only. [D2 r30 carry-over: sentence byte-identical to committed hit TR:117:1; line moved by earlier edits, not by D2 r30.]"
+ },
+ "TR:189:1": {
+  "adjudication": "OK",
+  "reason": "N3 scope sentence of §3.10: the B1/B2/B4s results are scoped to classical two-field M-FLS under the radial ansatz and stated settings, and are explicitly 'not statements about the foundational Dynamic-Space Hypothesis'; 'excludes nothing beyond this tested construction' restricts, does not extend. Consulted: the line only. [D2 r30 carry-over: sentence byte-identical to committed hit TR:188:1; line moved by earlier edits, not by D2 r30.]"
+ },
+ "TR:315:2": {
+  "adjudication": "OK",
+  "reason": "N3 scope sentence of §3.21 (B4k): 'says nothing about ... the foundational Dynamic-Space Hypothesis' and 'excludes nothing beyond this tested construction'; a denial of the link, not an assertion. Consulted: the line (sentence 1 scopes the B4k result). [D2 r30 carry-over: sentence byte-identical to committed hit TR:314:2; line moved by earlier edits, not by D2 r30.]"
+ },
+ "TR:397:1": {
+  "adjudication": "OK",
+  "reason": "'HYPOTHESIS' is the unit's classification label for a technical solver hypothesis (capped sigma-SOR dominates the h-behaviour); 'NOT-SUPPORTED' is the verdict of its pre-registered test (B6D-07). No reference to the foundational hypothesis. Consulted: the line only. [D2 r30 carry-over: sentence byte-identical to committed hit TR:396:1; line moved by earlier edits, not by D2 r30.]"
+ },
+ "TR:453:1": {
+  "adjudication": "OK",
+  "reason": "N3 scope sentence of §4.7 (B6c/B6d): results 'do not bear on ... the foundational Dynamic-Space Hypothesis, and they are evidence neither for nor against it'; explicit denial. Consulted: the line only. [D2 r30 carry-over: sentence byte-identical to committed hit TR:452:1; line moved by earlier edits, not by D2 r30.]"
+ }
+}

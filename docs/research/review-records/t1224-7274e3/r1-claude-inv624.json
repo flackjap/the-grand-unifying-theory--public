@@ -1,0 +1,200 @@
+{
+  "schema": "gutlab-review-record/1",
+  "task_id": "t1224-7274e3",
+  "task_title": "Blind cross-provider faithfulness, N3-overreach and superseding-note audit of the technical-report foundation units: §§3.1–3.3, 3.7, 3.8, 3.10, 3.11, §§4.1, 4.2, 4.8 and §7.7 (review only; no edits to",
+  "track": "D",
+  "task_author_provider": "antigravity",
+  "reviewer_provider": "claude",
+  "reviewer_model": "claude-opus-5-5",
+  "reviewer_session": "4457d5a3-b083-447f-be3e-b421b9f4c87a",
+  "invocation_id": 624,
+  "reviewed_at": "2026-12-24T10:02:24+01:00",
+  "independence": "cross-provider",
+  "revision": 1,
+  "reviewed_patch_sha256": "676f8d327e6858cf17e229ed0fd9cbd41324e0e4a05b375bbd7a8f2914369c7e",
+  "integrated_revision": true,
+  "commit_sha": "dbaef6f961f48b858f13c017a19c4dea772bba7b",
+  "pr": "https://github.com/flackjap/the-grand-unifying-theory/pull/147",
+  "verdict": "accept",
+  "review": {
+    "verdict": "accept",
+    "summary": "Revision r1 of the audit of the foundation units of TECHNICAL_REPORT.md holds up under independent re-execution and adversarial checking. All 29 patch files are new and inside scope_paths (about 340 KB, no binaries). No frozen file, draft, register, checker or threshold was touched, and the three input SHA-256 digests match the recorded start and end values. Every author command reproduces byte-for-byte: PREREG and control seals OK, COVERAGE PASS 98/98 units and 102/102 tags, LOCATOR PASS (1363 checks), TALLY 82 FAITHFUL / 16 non-FAITHFUL, RUN_COMPARE PASS, R0 and R1 control keys and deck byte-identical, R1 score 14/14 detected with 0 false positives. My own independent extractor gives the same 98 units on the same report lines (57 bullets, 41 table rows) and finds 0 mismatches among the 102 in-scope tags. My own fail-closed mutation controls also behave correctly. A Kind mutation, a non-existent ID and an extra in-scope bullet each make check_coverage fail (exit 1). A trace pointing at an out-of-range line, or at the wrong register row, makes check_locators fail. I checked the substance of the non-FAITHFUL findings against the register and primary sources and they hold: U-1 was registered as B4S-42 but is cited nowhere in the report. The §3.3 X3 l=0 row keeps a clause the r3 note on B4S-05 supersedes, and its deferral is recorded in D1 r13. The r3 and r4 notes on B4S-23 and B4S-24 are missing from the §3.8 bullets. The register-wide N3 sentence is now at line 420, not 106. The §4.2 F_corr tail belongs to AUDIT I-1 (B6-05), not I-4 (B6-19). summary.txt:18 is the R0=30 row. The B6c/B6d stage-2c and 2d grids and boxes, the max_iter cap and X1 are missing from §4.2. The §4.1 units already carry the r8 ERROR-FOUND and MISSING-PREMISE corrections, so FAITHFUL is right there. All 24 [reg:] tags in the proposed wording match live register rows. In my clean scratch copy make verify reports SUMMARY: 30 passed, 0 failed. Only minor or suggestion-level issues remain. One possibly missed staleness (U094/U4-15 against stage 2d) and a limit on the locator checker's coverage are the most notable. Neither affects the verdict.",
+    "findings": [
+      {
+        "id": "R1",
+        "severity": "minor",
+        "target": "data/lab/d2_foundation_xverify-t1224-7274e3/units.csv row U094 (§4.8 U4-15, TECHNICAL_REPORT.md:465)",
+        "finding": "U094 is graded FAITHFUL on numerical match alone. The row reports the stage-2b post hoc h-only Richardson estimate (+1.939%) at a fixed box. Later register entries qualify it: B6D-33 says the stage-2b R0=24 verdicts are finite-box results, and B6D-30/B6D-31 give a joint (L,h) estimate of 1.9194 pp with U=0.0303 pp, UNDECIDED. The author graded U081–U083 and U090–U092 STALE-OR-SUPERSEDED for not reflecting stages 2c/2d. Applied consistently, that rule would at least flag U094 as MISSING-PREMISE (fixed-box, h-only) or STALE-OR-SUPERSEDED.",
+        "evidence": "data/lab/b6d/stage2b/posthoc.txt:7 ('Rich(p=2.44) +1.9389', fixed G_ref-family box); CLAIMS_REGISTER.md:713 (B6D-30), :714 (B6D-31), :716 (B6D-33: 'stage 2b two-centre FAIL ... at R0=24 are therefore finite-box results'); the U094 rationale cites only number matching.",
+        "confidence": "medium",
+        "requested_action": "Re-examine U094 against B6D-30/31/33. Either re-grade it, with proposed wording that labels the Richardson value as fixed-box and h-only and points to the stage-2d joint-limit result, or record why the post hoc label makes the qualification unnecessary. Do this in the follow-up correction task or a short addendum."
+      },
+      {
+        "id": "R2",
+        "severity": "minor",
+        "target": "sim/lab/d2_foundation_xverify-t1224-7274e3/check_locators.py; VERIFICATION.md §0 item 1 and §3.1",
+        "finding": "check_locators.py verifies content binding only for CLAIMS_REGISTER.md and B4S_CONSISTENCY_AUDIT.md locators. For other primary-source locators it checks only that the file exists, the line is in range and the line is non-blank. Shifting the cited lines of a primary-source locator by one still passes. The figure '1363 locator checks, 0 errors' could be read as a content verification of every primary-source path:line, which it is not.",
+        "evidence": "Reviewer control: replacing 'research/track-b/B4s-linear-spectral/REPORT.md:77-79' with ':78-80' in a scratch copy of primary_trace.csv -> LOCATOR_CHECK=PASS checked=1363 errors=0 (exit 0). An out-of-range line (:99963) and a wrong register row (B4S-42 :639->:640) both FAIL as expected.",
+        "confidence": "high",
+        "requested_action": "State in VERIFICATION.md §3.1 and the README that primary-source (non-register) locators are checked for existence and range only, and that their content was checked manually."
+      },
+      {
+        "id": "R3",
+        "severity": "suggestion",
+        "target": "units.csv row U043 rationale; VERIFICATION.md §2.2 item 6",
+        "finding": "B4S_CONSISTENCY_AUDIT.md grades the B4S-24 bullet CONSISTENT ('nothing needs changing'). The U043 rationale does not mention this or explain why the later r4 note (CLAIMS_REGISTER.md:1021, REPORT_STEP4.md:176–177) governs. The STALE verdict is defensible because the r4 note postdates the audit, but the reasoning should be explicit.",
+        "evidence": "research/track-b/B4k-krein-index/B4S_CONSISTENCY_AUDIT.md:168 and :206 (B4S-24 CONSISTENT); CLAIMS_REGISTER.md:1021 (r4 note B4S-24).",
+        "confidence": "high",
+        "requested_action": "Add one sentence to the U043 rationale that names the audit's CONSISTENT grade and gives the r4 note as the later, governing qualification."
+      },
+      {
+        "id": "R4",
+        "severity": "suggestion",
+        "target": "VERIFICATION.md classification labels (§0, §2.2, §4)",
+        "finding": "Wording proposals are labelled [CONDITIONAL_CONSTRUCTION], and procedural disclosures are labelled [MODEL_ASSUMPTION] with a 'not a physical model assumption' gloss. This stretches the closed category set. It is disclosed and harmless, but a reader may take the CONDITIONAL_CONSTRUCTION label to mean scientific content.",
+        "evidence": "VERIFICATION.md:123, :129, :143 etc. ('Proposed replacement (proposal only): [CONDITIONAL_CONSTRUCTION]'); :11, :24, :273, :278.",
+        "confidence": "medium",
+        "requested_action": "Optionally note once that proposals are editorial constructions conditional on the cited register rows, not scientific claims."
+      },
+      {
+        "id": "R5",
+        "severity": "suggestion",
+        "target": "sim/lab/d2_foundation_xverify-t1224-7274e3/README.md steps 3–7",
+        "finding": "Several reproduction commands write over committed evidence logs (controls_r1.log, coverage.log, locators.log, tally_check.log, run_compare.log) rather than scratch paths. The outputs are deterministic, so I found no harm. Even so, a reproduction should not overwrite the evidence it is checking.",
+        "evidence": "README.md steps 3–7 use --log-out/--out under data/lab/d2_foundation_xverify-t1224-7274e3/. My reruns to scratch produced byte-identical logs.",
+        "confidence": "high",
+        "requested_action": "Point the reproduction commands at $LAB_SCRATCH and add a diff/cmp against the committed logs."
+      },
+      {
+        "id": "R6",
+        "severity": "suggestion",
+        "target": "Controls (VERIFICATION.md §3.2)",
+        "finding": "The controls carry limited evidential weight, though the author discloses this. The R0 controls are template-detectable. The R1 deck tests a same-provider subagent, not the author's own unit grading, and its 'originals' are units the author had already graded FAITHFUL. So neither round directly tests whether the author would miss subtle staleness among the 82 FAITHFUL units. R1 above is an example of such a possible miss.",
+        "evidence": "controls_r1_key.csv: all 14 originals have origin ORIGINAL_FAITHFUL taken from the author's r0 grades; VERIFICATION.md:254 and :280 disclose same-provider grading.",
+        "confidence": "high",
+        "requested_action": "No change required. Future audits could seed controls from units whose verdicts are not yet known to the grader."
+      }
+    ],
+    "reproduced": [
+      {
+        "cmd": "shasum -a 256 -c PREREG.sha256.txt / controls_key.sha256.txt / controls_r1_key.sha256.txt / controls_r1_blind_grades.sha256.txt; shasum -a 256 on the 3 inputs",
+        "matched": true,
+        "notes": "All four seals OK. Input digests 679336d0…, 7ad4e899…, 09ad8f24… match inputs_sha256.txt."
+      },
+      {
+        "cmd": "python3 -I sim/lab/d2_foundation_xverify-t1224-7274e3/extract_units.py --report publication/2026-12/TECHNICAL_REPORT.md --out-dir data/lab/scratch/rev/extract",
+        "matched": true,
+        "notes": "EXTRACTED_UNITS=98 NON_MATCHING_LINES=2 UNIT_REG_TAGS=102; per-subsection counts match VERIFICATION §1.2."
+      },
+      {
+        "cmd": "python3 -I sim/lab/d2_foundation_xverify-t1224-7274e3/check_coverage.py ... --log-out data/lab/scratch/rev/coverage.log",
+        "matched": true,
+        "notes": "COVERAGE_CHECK=PASS units=98/98 tags=102/102 errors=0; log byte-identical to the committed coverage.log."
+      },
+      {
+        "cmd": "python3 -I sim/lab/d2_foundation_xverify-t1224-7274e3/check_locators.py ... --log-out data/lab/scratch/rev/locators.log",
+        "matched": true,
+        "notes": "LOCATOR_CHECK=PASS checked=1363 errors=0; byte-identical to the committed log."
+      },
+      {
+        "cmd": "python3 -I sim/lab/d2_foundation_xverify-t1224-7274e3/tally_verdicts.py --units .../units.csv --out data/lab/scratch/rev/tally.log",
+        "matched": true,
+        "notes": "TALLY_OK total=98 faithful=82 non_faithful=16; byte-identical to tally_check.log. My own count: 13 STALE, 2 MISSING-PREMISE, 1 LOCATOR; secondary flags 8 LOCATOR + 2 MISSING-PREMISE; 18 units with OD dependencies."
+      },
+      {
+        "cmd": "python3 -I sim/lab/d2_foundation_xverify-t1224-7274e3/run_compare.py ... --scratch-dir data/lab/scratch/rev/det --log-out data/lab/scratch/rev/run_compare.log",
+        "matched": true,
+        "notes": "RUN_COMPARE=PASS; log byte-identical."
+      },
+      {
+        "cmd": "build_controls.py and build_subtle_controls_r1.py into scratch; cmp against committed keys and deck; score_subtle_controls_r1.py to scratch",
+        "matched": true,
+        "notes": "R0 key, R1 key and R1 deck byte-identical. R1_SUBTLE_SCORE controls=14/14 exact=12/14 missed=0 originals_TN=14/14 FP=0; log identical. R0 controls.log shows 14/14 detected."
+      },
+      {
+        "cmd": "python3 -I data/lab/scratch/rev/mine/indep.py (reviewer-written independent extractor and tag checker)",
+        "matched": true,
+        "notes": "98 units on exactly the same report lines as units.csv (57 bullets, 41 rows); 297 register rows; 102 tags, 0 ID/Kind/Status mismatches."
+      },
+      {
+        "cmd": "python3 -I data/lab/scratch/rev/mine/proptags.py (tags inside the proposed wording)",
+        "matched": true,
+        "notes": "24 proposal tags; the 2 apparent mismatches on B4K-25 came from my parser splitting on a '|' inside LaTeX; a direct check of CLAIMS_REGISTER.md:676 confirms REVIEWED-SAME-PROVIDER."
+      },
+      {
+        "cmd": "Reviewer discriminating controls on check_coverage.py: Kind mutation B2-10 DERIVATION->NUMERICAL_OBSERVATION; ID mutation B6-06->B6-96; extra bullet inserted in §3.10",
+        "matched": true,
+        "notes": "All three FAIL with exit 1 (errors=1, 1, 7)."
+      },
+      {
+        "cmd": "Reviewer discriminating controls on check_locators.py: out-of-range primary line; wrong register row; 1-line shift of a primary-source range",
+        "matched": false,
+        "notes": "The first two FAIL as expected. The 1-line shift of a non-register primary-source locator PASSES, so content is not checked for those locators (finding R2). This does not contradict any explicit claim."
+      },
+      {
+        "cmd": "rsync to data/lab/scratch/rev/repo_copy (excluding data/lab/scratch, .lab); make verify",
+        "matched": true,
+        "notes": "exit 0, SUMMARY: 30 passed, 0 failed."
+      },
+      {
+        "cmd": "Manual primary-source spot checks: B4s/REPORT.md:77–79, B1/REPORT.md:63–64, REPORT_STEP4.md:176–177, REPORT_STAGE2B.md:259–272, REPORT_STAGE2C.md:5,:18, REPORT_STAGE2D.md:9, B6c/REPORT.md:45–56,:208, B6/AUDIT.md:171,:174,:273–274, stage2b/summary.txt:15–20, posthoc.txt:7, B4S_CONSISTENCY_AUDIT.md:143,:166,:167,:193,:205",
+        "matched": true,
+        "notes": "All support the cited findings (for example, summary.txt:18 is the R0=30 row; AUDIT I-1 is the F_corr stress tail, which belongs to B6-05)."
+      }
+    ],
+    "claim_dispositions": [
+      {
+        "statement": "PREREG.md matches its SHA-256 seal and all three read-only inputs remained byte-unchanged.",
+        "disposition": "supported_with_caveats",
+        "notes": "Hashes reproduced. Seal timing before any body read is self-attested and cannot be verified from the snapshot; the author discloses this."
+      },
+      {
+        "statement": "98 units (57 bullets, 41 table rows; 0 deviations; 2 captions logged), 1-to-1 coverage with 0 errors; 102/102 tags match live register on ID/Kind/Status; fail-closed; tally 82 FAITHFUL / 16 non-FAITHFUL, byte-identical across runs.",
+        "disposition": "supported",
+        "notes": "Independently re-derived with my own extractor and tag checker. Fail-closed behaviour confirmed with three extra mutation controls of my own."
+      },
+      {
+        "statement": "All register, dated-note and B4S_CONSISTENCY_AUDIT locators were regenerated programmatically and pass fail-closed verification (1363 checks, 0 errors).",
+        "disposition": "supported_with_caveats",
+        "notes": "True for register and audit locators. Non-register primary-source locators get existence and range checks only; a 1-line shift passes (finding R2). I spot-checked those manually and found them correct."
+      },
+      {
+        "statement": "U023, U042 and U043 omit governing dated B4k qualifications (r3/r4/r6/r13 notes, B4K-12, B4K-39).",
+        "disposition": "supported",
+        "notes": "Verified at CLAIMS_REGISTER.md:83–85, :621, :651, :690, :989, :991, :1020, :1021, :1144 and B4S_CONSISTENCY_AUDIT.md:143, :166, :167. For U043 the audit's CONSISTENT grade is superseded by the later r4 note, but the rationale should say so (R3)."
+      },
+      {
+        "statement": "U001, U009, U010 and U055 still cite U-1 as unregistered after B4S-42; U055 and U060 cite the drifted :106 instead of :420.",
+        "disposition": "supported",
+        "notes": "B4S-42 at :639, PN-R6-MA at :1132; B4S-42 is cited nowhere in TECHNICAL_REPORT.md; the N3 paragraph is at :420."
+      },
+      {
+        "statement": "Eight Section 4 units have staleness or missing-premise defects (U081–U085, U090–U092), including the B6-19 vs B6-05 mis-citation and the summary.txt:17–19 range.",
+        "disposition": "supported",
+        "notes": "Verified against REPORT_STAGE2B.md:259–272, B6c/REPORT.md:45–56, :208, REPORT_STAGE2D.md:9, AUDIT.md:171/174, summary.txt:17–19 and B6D-22/23/29. Grading may be incomplete: U094 is a similar case left FAITHFUL (R1)."
+      },
+      {
+        "statement": "Zero N3 overreaches, zero tag mismatches, zero UNSUPPORTED among the 98 units.",
+        "disposition": "supported_with_caveats",
+        "notes": "Tag result confirmed. I found no N3 overreach or numerical contradiction in my reading of §§3.1–3.3, 3.7–3.11, 4.1, 4.2, 4.8 and 7.7. One FAITHFUL grade (U094) is arguable under the author's own staleness rule."
+      },
+      {
+        "statement": "R1 subtle-control deck: 14/14 detected, 12/14 exact, 0 FP on 14 unmodified originals, with key and blind-grade hashes sealed.",
+        "disposition": "supported_with_caveats",
+        "notes": "Score, hashes and deck reproduce. I cannot verify that a separate blind subagent did the grading. It tests a same-provider grader rather than the author's own unit grades (disclosed; R6)."
+      },
+      {
+        "statement": "make verify passes with the audit artifacts added (SUMMARY: 30 passed, 0 failed).",
+        "disposition": "supported",
+        "notes": "Reproduced in a clean scratch rsync copy."
+      },
+      {
+        "statement": "References LPS2018 and Deser1970 checked only via REFERENCES.md, marked verified:false.",
+        "disposition": "supported",
+        "notes": "I retrieved arXiv:1805.11929 (Loiko, Perapechka, Shnir, 'Q-balls without a potential', PRD 98, 045018, 2018) and arXiv:gr-qc/0411023 (Deser, 'Self-Interaction and Gauge Invariance', GRG 1, 9–18, 1970). Both exist as cited. The audit relies on them only through register rows."
+      }
+    ],
+    "independence_note": "I wrote my own extractor and register-tag checker in data/lab/scratch/rev/mine/ without using the author's code. It reproduced the 98-unit set line by line and found 0 mismatches among the 102 tags. I re-ran every author script with outputs in scratch and compared each against the committed logs and keys; all were byte-identical. I designed and ran six mutation controls of my own: Kind, ID, extra unit, out-of-range line, wrong register row, and a 1-line primary-source shift. The last one revealed the checker limitation in R2. I read the in-scope report subsections and the cited register rows and dated notes (r3, r4, r6, r8, r13), and checked the main non-FAITHFUL findings against primary sources (B4s, B1, B4k audit and STEP4, B6 AUDIT, B6c, B6d stages 2b–2d, summary.txt, posthoc.txt). That reading surfaced the possible U094 omission. I checked all [reg:] tags in the proposed wording against the live register. I ran make verify in my own clean scratch copy and retrieved both arXiv abstracts. I did not re-grade all 82 FAITHFUL units line by line against every primary source. The R0 blind grading cannot be re-checked because its grade file was not preserved, and I cannot verify the seal timing or the R1 subagent's independence. All my writes went to data/lab/scratch/."
+  },
+  "note": "Recorded verbatim by the lab runner from its local invocation log, under owner decision OD-003 (option A). This record is provenance only. It does not change the status of any claim; claims-register updates require a reviewed lab PR."
+}

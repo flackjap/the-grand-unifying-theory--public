@@ -1,0 +1,10 @@
+# Fail-Closed Programmatic Locator Verification Log — t1224-7274e3
+primary_trace_file_locators_checked: 681
+primary_trace_id_bound_locators_checked: 393
+units_csv_file_locators_checked: 32
+units_csv_id_bound_locators_checked: 1
+verification_md_file_locators_checked: 173
+verification_md_id_bound_locators_checked: 83
+total_locator_checks: 1363
+locator_errors: 0
+locator_status: PASS

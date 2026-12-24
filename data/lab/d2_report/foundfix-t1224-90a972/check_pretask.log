@@ -1,0 +1,61 @@
+register_rows_parsed: 297
+mode: pretask
+FAIL R1 L45: no stale [unreg: U-1] tag
+FAIL R1 L60: no stale [unreg: U-1] tag
+FAIL R1 L61: no stale [unreg: U-1] tag
+ok   R1 L195: no stale [unreg: U-1] tag
+FAIL R1 L0: no [unreg: U-1] anywhere
+FAIL R2 L195: no drifted :106 locator
+FAIL R2 L200: no drifted :106 locator
+FAIL R2 L0: no :106 anywhere
+FAIL R3 L45: B4S-42 tag
+FAIL R3 L60: B4S-42 tag
+FAIL R3 L61: B4S-42, B1-14, U-2 tags
+FAIL R3 L195: names B4S-42 and :420
+FAIL R3 L200: cites :420
+FAIL R4 L79: stale eigensolver clause absent
+FAIL R4 L79: dsyev caveat
+FAIL R4 L79: 15/1 coverage
+FAIL R4 L79: both minK readings and OD-005
+FAIL R4 L79: B4K-12/B4K-39 tags, INCONCLUSIVE kept
+ok   R5 L166: label OPEN_QUESTION
+FAIL R5 L166: required tags
+FAIL R5 L166: both readings, conditional
+ok   R5 L167: label OPEN_QUESTION
+FAIL R5 L167: B4K-25/B4K-28 tags, conditional
+ok   R6 L61: tag B1-14 MODEL_ASSUMPTION UNREVIEWED vs register ('MODEL_ASSUMPTION', 'UNREVIEWED')
+ok   R6 L79: tag B4S-01 NUMERICAL_OBSERVATION REVIEWED-CROSS-PROVIDER vs register ('NUMERICAL_OBSERVATION', 'REVIEWED-CROSS-PROVIDER')
+ok   R6 L79: tag B4S-05 NUMERICAL_OBSERVATION UNREVIEWED vs register ('NUMERICAL_OBSERVATION', 'UNREVIEWED')
+ok   R6 L166: tag B4S-23 OPEN_QUESTION UNREVIEWED vs register ('OPEN_QUESTION', 'UNREVIEWED')
+ok   R6 L167: tag B4S-24 OPEN_QUESTION REVIEWED-CROSS-PROVIDER vs register ('OPEN_QUESTION', 'REVIEWED-CROSS-PROVIDER')
+ok   R6 L376: tag B6-19 DERIVATION UNREVIEWED vs register ('DERIVATION', 'UNREVIEWED')
+ok   R6 L378: tag B6D-09 MODEL_ASSUMPTION UNREVIEWED vs register ('MODEL_ASSUMPTION', 'UNREVIEWED')
+ok   R7 L79: no cross-provider wording for step-4/5 entries
+ok   R7 L166: no cross-provider wording for step-4/5 entries
+ok   R7 L167: no cross-provider wording for step-4/5 entries
+FAIL R8 L375: h=0.20 listed
+FAIL R8 L376: B6c box 40, scaled ladder, B6-05 not B6-19
+FAIL R8 L377: stages 2c/2d and B6D-19
+FAIL R8 L378: cap, 1e-13 proxy, B6C-05, B6D-27
+FAIL R8 L379: X1 present
+FAIL R9 L461: B6c, 2c, 2d sources
+FAIL R9 L462: B6c:56, 2c, 2d sources
+FAIL R9 L463: split locator, B6D-22/23 named
+FAIL R10 L0: 1154 lines, appended editorial
+finding U001 (L45): REPRODUCED
+finding U009 (L60): REPRODUCED
+finding U010 (L61): REPRODUCED
+finding U023 (L79): REPRODUCED
+finding U042 (L166): REPRODUCED
+finding U043 (L167): REPRODUCED
+finding U055 (L195): REPRODUCED
+finding U060 (L200): REPRODUCED
+finding U081 (L375): REPRODUCED
+finding U082 (L376): REPRODUCED
+finding U083 (L377): REPRODUCED
+finding U084 (L378): REPRODUCED
+finding U085 (L379): REPRODUCED
+finding U090 (L461): REPRODUCED
+finding U091 (L462): REPRODUCED
+finding U092 (L463): REPRODUCED
+PRETASK_REPRODUCTION: PASS (16/16 findings)

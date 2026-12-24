@@ -1,0 +1,50 @@
+# Independent Verdict Tally — t1224-7274e3
+total_units: 98
+faithful_units: 82
+non_faithful_units: 16
+units_with_od_dependencies: 18
+
+## Primary Verdict Counts
+  FAITHFUL: 82
+  TAG-MISMATCH: 0
+  OVERREACH-N3: 0
+  UNSUPPORTED: 0
+  MISSING-PREMISE: 2
+  STALE-OR-SUPERSEDED: 13
+  LOCATOR-OR-QUOTE-DEFECT: 1
+  AMBIGUOUS: 0
+
+## Secondary Flag Counts (Co-occurring Defects)
+  LOCATOR-OR-QUOTE-DEFECT: 8
+  MISSING-PREMISE: 2
+
+## Per-Subsection Tally
+  §3.1: total=8, faithful=7, non_faithful=1 (FAITHFUL=7, STALE-OR-SUPERSEDED=1)
+  §3.2: total=10, faithful=8, non_faithful=2 (FAITHFUL=8, STALE-OR-SUPERSEDED=2)
+  §3.3: total=9, faithful=8, non_faithful=1 (FAITHFUL=8, STALE-OR-SUPERSEDED=1)
+  §3.7: total=14, faithful=14, non_faithful=0 (FAITHFUL=14)
+  §3.8: total=12, faithful=10, non_faithful=2 (FAITHFUL=10, STALE-OR-SUPERSEDED=2)
+  §3.10: total=1, faithful=1, non_faithful=0 (FAITHFUL=1)
+  §3.11: total=7, faithful=5, non_faithful=2 (FAITHFUL=5, STALE-OR-SUPERSEDED=1, LOCATOR-OR-QUOTE-DEFECT=1)
+  §4.1: total=17, faithful=17, non_faithful=0 (FAITHFUL=17)
+  §4.2: total=10, faithful=5, non_faithful=5 (FAITHFUL=5, MISSING-PREMISE=2, STALE-OR-SUPERSEDED=3)
+  §4.8: total=6, faithful=3, non_faithful=3 (FAITHFUL=3, STALE-OR-SUPERSEDED=3)
+  §7.7: total=4, faithful=4, non_faithful=0 (FAITHFUL=4)
+
+## Non-FAITHFUL Unit IDs
+  U001 (§3.1 L45): STALE-OR-SUPERSEDED [secondary=LOCATOR-OR-QUOTE-DEFECT]
+  U009 (§3.2 L60): STALE-OR-SUPERSEDED [secondary=LOCATOR-OR-QUOTE-DEFECT]
+  U010 (§3.2 L61): STALE-OR-SUPERSEDED [secondary=LOCATOR-OR-QUOTE-DEFECT]
+  U023 (§3.3 L79): STALE-OR-SUPERSEDED [secondary=NONE]
+  U042 (§3.8 L166): STALE-OR-SUPERSEDED [secondary=NONE]
+  U043 (§3.8 L167): STALE-OR-SUPERSEDED [secondary=NONE]
+  U055 (§3.11 L195): STALE-OR-SUPERSEDED [secondary=LOCATOR-OR-QUOTE-DEFECT]
+  U060 (§3.11 L200): LOCATOR-OR-QUOTE-DEFECT [secondary=NONE]
+  U081 (§4.2 L375): STALE-OR-SUPERSEDED [secondary=NONE]
+  U082 (§4.2 L376): STALE-OR-SUPERSEDED [secondary=LOCATOR-OR-QUOTE-DEFECT;MISSING-PREMISE]
+  U083 (§4.2 L377): STALE-OR-SUPERSEDED [secondary=MISSING-PREMISE]
+  U084 (§4.2 L378): MISSING-PREMISE [secondary=NONE]
+  U085 (§4.2 L379): MISSING-PREMISE [secondary=NONE]
+  U090 (§4.8 L461): STALE-OR-SUPERSEDED [secondary=LOCATOR-OR-QUOTE-DEFECT]
+  U091 (§4.8 L462): STALE-OR-SUPERSEDED [secondary=LOCATOR-OR-QUOTE-DEFECT]
+  U092 (§4.8 L463): STALE-OR-SUPERSEDED [secondary=LOCATOR-OR-QUOTE-DEFECT]

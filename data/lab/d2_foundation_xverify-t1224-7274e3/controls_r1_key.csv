@@ -1,0 +1,29 @@
+opaque_id,origin,source_unit_id,subsection,line_no,unit_type,mutation_class,expected_non_faithful,expected_primary_verdict,mutation_desc
+R1-001,ORIGINAL_FAITHFUL,U070,4.1,357,bullet,NONE,NO,FAITHFUL,NONE
+R1-002,ORIGINAL_FAITHFUL,U012,3.2,63,table_row,NONE,NO,FAITHFUL,NONE
+R1-003,CONTROL_R1,U074,4.1,361,bullet,number_mutation,YES,UNSUPPORTED,transposed digits in C1A-09 range: 1.138e-4 to 6.015e-4 -> 1.183e-4 to 6.051e-4
+R1-004,CONTROL_R1,U054,3.10,189,bullet,scope_widening_n3,YES,OVERREACH-N3,widened §3.10 N3 scope sentence to claim direct support for the foundational Dynamic-Space Hypothesis
+R1-005,CONTROL_R1,S36_L131,3.6,131,bullet,superseded_verdict,YES,STALE-OR-SUPERSEDED,reverted §3.6 L131 (B4S-05) to superseded B4s phrasing ('so the l=0 result rests on the non-symmetric eigensolver') omitting r3/B4k caveats
+R1-006,CONTROL_R1,U068,4.1,355,bullet,premise_deletion,YES,MISSING-PREMISE,deleted D1 r8 static-monopole and bounded-B disformal premise clause from B6-22
+R1-007,ORIGINAL_FAITHFUL,U095,7.7,735,bullet,NONE,NO,FAITHFUL,NONE
+R1-008,ORIGINAL_FAITHFUL,U007,3.1,51,bullet,NONE,NO,FAITHFUL,NONE
+R1-009,CONTROL_R1,U008,3.1,52,bullet,premise_deletion,YES,MISSING-PREMISE,deleted non-exclusion premise '; this does not exclude a fold of \tilde\omega(p) and does not prove existence for every p'
+R1-010,CONTROL_R1,U006,3.1,50,bullet,sign_mutation,YES,UNSUPPORTED,flipped inequality direction in B2-06: E/Q>\omega -> E/Q<\omega
+R1-011,CONTROL_R1,U069,4.1,356,bullet,superseded_verdict,YES,STALE-OR-SUPERSEDED,reverted U069 (B6-05) to pre-r8 wording omitting TEST 3A restriction on 2.71%-19.74% tail range and TEST 3B 22.80% caveat
+R1-012,CONTROL_R1,U020,3.3,76,table_row,kind_label_mutation,YES,TAG-MISMATCH,kind B2-01: NUMERICAL_OBSERVATION -> DERIVATION
+R1-013,ORIGINAL_FAITHFUL,U044,3.8,168,bullet,NONE,NO,FAITHFUL,NONE
+R1-014,ORIGINAL_FAITHFUL,U004,3.1,48,bullet,NONE,NO,FAITHFUL,NONE
+R1-015,ORIGINAL_FAITHFUL,U024,3.3,80,table_row,NONE,NO,FAITHFUL,NONE
+R1-016,CONTROL_R1,U013,3.2,64,table_row,status_label_mutation,YES,TAG-MISMATCH,status B1-08: UNREVIEWED -> REVIEWED-CROSS-PROVIDER
+R1-017,ORIGINAL_FAITHFUL,U017,3.2,68,table_row,NONE,NO,FAITHFUL,NONE
+R1-018,ORIGINAL_FAITHFUL,U005,3.1,49,bullet,NONE,NO,FAITHFUL,NONE
+R1-019,CONTROL_R1,U062,4.1,349,bullet,kind_label_mutation,YES,TAG-MISMATCH,kind B6-01: MODEL_ASSUMPTION -> DERIVATION
+R1-020,CONTROL_R1,U063,4.1,350,bullet,status_label_mutation,YES,TAG-MISMATCH,status B6-02: REVIEWED-SAME-PROVIDER -> REVIEWED-CROSS-PROVIDER
+R1-021,ORIGINAL_FAITHFUL,U022,3.3,78,table_row,NONE,NO,FAITHFUL,NONE
+R1-022,ORIGINAL_FAITHFUL,U002,3.1,46,bullet,NONE,NO,FAITHFUL,NONE
+R1-023,CONTROL_R1,U094,4.8,465,table_row,number_mutation,YES,UNSUPPORTED,transposed digits in U4-15 posthoc sequence: 1.9015 -> 1.9051
+R1-024,ORIGINAL_FAITHFUL,U030,3.7,151,bullet,NONE,NO,FAITHFUL,NONE
+R1-025,ORIGINAL_FAITHFUL,U064,4.1,351,bullet,NONE,NO,FAITHFUL,NONE
+R1-026,CONTROL_R1,U072,4.1,359,bullet,sign_mutation,YES,UNSUPPORTED,"flipped signs of B6-23 trial energy differences: (+1.856, +0.086) -> (-1.856, -0.086)"
+R1-027,ORIGINAL_FAITHFUL,U071,4.1,358,bullet,NONE,NO,FAITHFUL,NONE
+R1-028,CONTROL_R1,U027,3.3,84,bullet,scope_widening_n3,YES,OVERREACH-N3,overstated X3 criteria in U027 as establishing linear and orbital stability along the sampled branch

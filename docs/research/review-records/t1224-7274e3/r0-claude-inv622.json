@@ -1,0 +1,185 @@
+{
+  "schema": "gutlab-review-record/1",
+  "task_id": "t1224-7274e3",
+  "task_title": "Blind cross-provider faithfulness, N3-overreach and superseding-note audit of the technical-report foundation units: §§3.1–3.3, 3.7, 3.8, 3.10, 3.11, §§4.1, 4.2, 4.8 and §7.7 (review only; no edits to",
+  "track": "D",
+  "task_author_provider": "antigravity",
+  "reviewer_provider": "claude",
+  "reviewer_model": "claude-opus-5-5",
+  "reviewer_session": "ddc6edaa-369c-400b-b547-dc6f7bff7139",
+  "invocation_id": 622,
+  "reviewed_at": "2026-12-24T09:39:19+01:00",
+  "independence": "cross-provider",
+  "revision": 0,
+  "reviewed_patch_sha256": "a27daf65acc342de5a3f704244b95e5b46759f4ea1b19ebb95c6d022afd3b330",
+  "integrated_revision": false,
+  "commit_sha": null,
+  "pr": null,
+  "verdict": "revise",
+  "review": {
+    "verdict": "revise",
+    "summary": "I re-ran the whole pipeline and it reproduces byte-for-byte. The PREREG hash verifies, extraction gives 98 units and 102 tags, the controls key regenerates identically and its hash matches, and coverage, tally and run_compare give the same logs. The input SHA-256 digests are unchanged and make verify passes (SUMMARY: 30 passed, 0 failed). My own independent extraction script also finds 98 units, 102 [reg:] tags, 297 main register rows and 0 ID/Kind/Status mismatches. I checked the 14 non-FAITHFUL findings against the register lines and primary sources and they hold up in substance: U-1 was registered as B4S-42; the r3/r4 dated notes on B4S-05, B4S-23 and B4S-24 exist; the N3 paragraph is now at :420; and stages 2c/2d use h=0.20 and boxes s(64,80), and the §4.2 tail is the two-monopole stress tail, item I-1 (B6-05), not I-4 (B6-19). The patch adds 19 new text files, all inside scope_paths, and modifies no frozen file, threshold or checker. There are two fixable major problems. (1) Many dated-note and primary-source line locators in primary_trace.csv, units.csv and VERIFICATION.md §2 are wrong by 1–4 lines (about 40 of the 212 register locators I parsed). This affects exactly the 'governing dated notes' the task asks the audit to trace, and it is the same line-drift defect the audit flags in the report. (2) The negative controls are template-generated and easy to spot. The 'premise_deletion' variants delete no premise. The 'superseded_verdict' and 'scope_widening' variants append canned sentences. So '14/14 PASS' says little about detecting subtle MISSING-PREMISE or STALE defects. There are also minor problems: the checker does not fail on Kind/Status mismatches, grading is uneven on two §4.2 rows, one proposed replacement wording is incomplete, and the blind grades were not preserved.",
+    "findings": [
+      {
+        "id": "F1",
+        "severity": "major",
+        "target": "data/lab/d2_foundation_xverify-t1224-7274e3/primary_trace.csv (dated_notes_consulted column); units.csv rationales; research/track-d/D2-foundation-xverify-t1224-7274e3/VERIFICATION.md §2.1–2.2",
+        "finding": "Many of the CLAIMS_REGISTER.md line locators given for dated per-entry notes, and some primary-source locators, are wrong by 1–4 lines. The substantive conclusions survive when the correct lines are read, but the trace does not reliably record which notes were consulted. That is a required success criterion, and it is the same line-drift defect the audit grades as LOCATOR-OR-QUOTE-DEFECT in the report.",
+        "evidence": "My script data/lab/scratch/rev/scripts/loccheck.py parsed 212 'ID (CLAIMS_REGISTER.md:N)' locators in primary_trace.csv. 55 point at a line that does not contain the ID; about 6 of these are en-dash range false positives, and all main-table row locators are correct. Examples from VERIFICATION §2: the r3 note on B4S-05 is cited at :987 (that line is B6C-17; the note is at :989). The r3 note on B4S-23 is cited at :989 (actually :991). The r4 note on B4S-23 is cited at :1016 (that line is B4K-21; actually :1020). The r4 note on B4S-24 is cited at :1017 (that line is B4K-19; actually :1021). The r6 note on B4K-12 is cited at :1143 (that line is B4K-27; actually :1144). The 'D1 r13' note is cited at :86, which is blank; the r13 note is at :83–85. The B1-14 note is cited at :788 (that line is B1-13; actually :789). The r8 notes on B6-19/B6-22/B6-23 are cited at :1386/:1389/:1390 (actually :1385/:1388/:1389; :1390 is blank). B4S_CONSISTENCY_AUDIT.md is cited at :169 for the X3 row (actually :166; :169 is B4S-20) and at :170 for B4S-23 (actually :167). U015's 'CONSISTENT at :167' should be :161.",
+        "confidence": "high",
+        "requested_action": "Regenerate every register and primary-source locator in primary_trace.csv, units.csv and VERIFICATION.md programmatically from the live files. Add a fail-closed locator check, for example: every cited line must contain the cited ID. Re-run coverage and the determinism logs."
+      },
+      {
+        "id": "F2",
+        "severity": "major",
+        "target": "sim/lab/d2_foundation_xverify-t1224-7274e3/build_controls.py; controls_key.csv; controls.log; VERIFICATION.md §3.2",
+        "finding": "The control variants are template mutations that the author, who wrote the templates, can spot without reading the register. No 'premise_deletion' variant deletes a premise: both flip a role word (IMPOSED→DERIVED, 'imposed'→'derived dynamically'). Both 'superseded_verdict' variants append the same canned sentence ('The original unrevised verdict stands as final...'). Both scope-widening variants append the same boilerplate sentence. The status mutations insert a non-existent label ('Withdrawn (VERIFIED, not asserted)'), and one number mutation sets ω=1.42, outside the branch range. The 14/14 detection therefore does not show that subtle MISSING-PREMISE or STALE defects would be caught. MISSING-PREMISE is the class the audit found 0 of as a primary verdict.",
+        "evidence": "I regenerated the deck with build_controls.py into data/lab/scratch/rev (the key is byte-identical to the committed controls_key.csv). Texts of ITEM-011, -015, -024, -026, -028, -037, -049, -059 and -020 show the mutations described above.",
+        "confidence": "high",
+        "requested_action": "State plainly in VERIFICATION.md and AUTHOR_RESULT that the premise_deletion class did not delete any premise and that all controls can be detected from their templates. Better still, add real clause-deletion variants and realistic superseded-verdict variants, for example re-inserting the superseded B4s 'rests on the non-symmetric eigensolver' clause into §3.6 L131. Have them graded in a separate session and report the results without revising earlier grades."
+      },
+      {
+        "id": "F3",
+        "severity": "minor",
+        "target": "sim/lab/d2_foundation_xverify-t1224-7274e3/check_coverage.py",
+        "finding": "Kind and Status tag mismatches are counted but never added to errors. COVERAGE_CHECK still prints PASS and exits 0 when a tag is wrong. The README's claim that the script 'verifies' Kind and Status overstates what it does. The reported count of 0 mismatches is still correct (I confirmed it independently).",
+        "evidence": "Control: I made a copy of TECHNICAL_REPORT.md in scratch with the B4S-24 status changed from REVIEWED-CROSS-PROVIDER to UNREVIEWED. check_coverage.py printed 'COVERAGE_CHECK=PASS units=98/98 tags=102/102 errors=0', exited with rc=0, and logged reg_tag_status_mismatches: 1. My own independent checker flagged MISMATCH at line 167.",
+        "confidence": "high",
+        "requested_action": "Make Kind/Status mismatches fail-closed, unless the unit carries a TAG-MISMATCH verdict. Correct the README wording."
+      },
+      {
+        "id": "F4",
+        "severity": "minor",
+        "target": "units.csv U084 (§4.2 L378) and U085 (§4.2 L379)",
+        "finding": "Stage-specific omissions in §4.2 are graded unevenly. U081 is graded STALE for omitting h=0.20. U084 omits the B6c 5000-iteration cap, so B6c solves never met the 'converged' rule, and U085 omits X1 (S1 existence under the radial ansatz, which the B6c register lists). Both were graded FAITHFUL, and U084 is only mentioned informally.",
+        "evidence": "research/track-b/B6c-two-body-force-convergence/REPORT.md:44–56: the register rows 'Other numerical choices: ... max_iter=5000. Observed: the cap is hit in all 140 solves' and 'X1: S1 existence under the radial ansatz'. TECHNICAL_REPORT.md:369 says the caption covers B6c.",
+        "confidence": "medium",
+        "requested_action": "Re-grade U084 and U085 as MISSING-PREMISE or STALE, or record a written rule that justifies treating them differently from U081."
+      },
+      {
+        "id": "F5",
+        "severity": "minor",
+        "target": "VERIFICATION.md §2.2 item 4 (U023 proposed replacement)",
+        "finding": "The proposed replacement drops parts of the governing r3 note: that the count is exact for the 13 B4k re-exports, and that at (0.474,0.1,60) dsyev returns the wrong near-kernel sign on the re-export. Both appear in the rationale and already in TECHNICAL_REPORT.md:131. As written, the proposal would itself be incomplete.",
+        "evidence": "CLAIMS_REGISTER.md:989 (r3 note on B4S-05); TECHNICAL_REPORT.md:131.",
+        "confidence": "high",
+        "requested_action": "Add the 13-re-export count and the (0.474,0.1,60) dsyev caveat to the U023 proposal."
+      },
+      {
+        "id": "F6",
+        "severity": "minor",
+        "target": "Blind grading provenance (data/lab/scratch/emit_blind_grades.py, blind_grades.tsv)",
+        "finding": "The pre-unblinding grades were produced by a scratch script that is not kept anywhere in scope. Nothing durable shows that the 112 grades existed before the key was opened. Together with the self-attested seal timing, the blinding cannot be checked.",
+        "evidence": "AUTHOR_RESULT commands_run: 'python3 -I data/lab/scratch/emit_blind_grades.py'. Neither the script nor blind_grades.tsv is in the patch, and the scratch area now holds only tmp.",
+        "confidence": "high",
+        "requested_action": "Commit the blinded grade file, with its SHA-256 recorded before unblinding, under data/lab/d2_foundation_xverify-t1224-7274e3/. Otherwise disclose that it was not preserved."
+      },
+      {
+        "id": "F7",
+        "severity": "suggestion",
+        "target": "VERIFICATION.md §4 items 1, 3, 5; AUTHOR_RESULT claim 1",
+        "finding": "Procedural attestations (seal timing, the semi-blindness limitation, the literature-check disclosure) are labelled MODEL_ASSUMPTION. They are not model assumptions, and the label stretches the classification vocabulary. Several rationale and proposal sub-bullets in §2.2 carry no label of their own.",
+        "evidence": "VERIFICATION.md lines 232, 237 and 239.",
+        "confidence": "medium",
+        "requested_action": "Label these as procedural or limitation statements in a way consistent with the project vocabulary, or attach the nearest applicable category with an explanation."
+      }
+    ],
+    "reproduced": [
+      {
+        "cmd": "shasum -a 256 -c research/track-d/D2-foundation-xverify-t1224-7274e3/PREREG.sha256.txt; shasum -a 256 publication/2026-12/{TECHNICAL_REPORT,CLAIMS_REGISTER,REFERENCES}.md",
+        "matched": true,
+        "notes": "PREREG OK. All three input digests equal the start and end values in inputs_sha256.txt."
+      },
+      {
+        "cmd": "python3 -I sim/lab/d2_foundation_xverify-t1224-7274e3/extract_units.py --report publication/2026-12/TECHNICAL_REPORT.md --out-dir data/lab/scratch/rev/ex{1,2} (twice) + cmp",
+        "matched": true,
+        "notes": "EXTRACTED_UNITS=98 NON_MATCHING_LINES=2 UNIT_REG_TAGS=102. The two runs are byte-identical."
+      },
+      {
+        "cmd": "python3 -I sim/lab/d2_foundation_xverify-t1224-7274e3/build_controls.py --extracted data/lab/scratch/rev/ex1/extracted_units.tsv --key-out data/lab/scratch/rev/key.csv ...; cmp with committed controls_key.csv; shasum -c controls_key.sha256.txt",
+        "matched": true,
+        "notes": "The key is byte-identical and its SHA-256 is 66762bd0…a1da (OK)."
+      },
+      {
+        "cmd": "python3 -I .../check_coverage.py ... --log-out data/lab/scratch/rev/coverage.log; python3 -I .../tally_verdicts.py ...; python3 -I .../run_compare.py ... --scratch-dir data/lab/scratch/rev/det",
+        "matched": true,
+        "notes": "COVERAGE_CHECK=PASS 98/98 102/102, TALLY_OK 84/14, RUN_COMPARE=PASS. All logs are identical to the committed ones."
+      },
+      {
+        "cmd": "python3 -I data/lab/scratch/rev/scripts/indep_extract.py publication/2026-12/TECHNICAL_REPORT.md publication/2026-12/CLAIMS_REGISTER.md",
+        "matched": true,
+        "notes": "My own extractor and tag checker: 98 units, 297 main rows, 102 tags, 0 ID/Kind/Status mismatches."
+      },
+      {
+        "cmd": "Discriminating control: mutate the B4S-24 status tag in a scratch copy of the report, then run check_coverage.py and indep_extract.py on it",
+        "matched": false,
+        "notes": "My checker caught the mutation. The author's check_coverage.py counted it (status_mismatches=1) but still reported PASS with exit 0 (finding F3)."
+      },
+      {
+        "cmd": "python3 -I data/lab/scratch/rev/scripts/loccheck.py data/lab/d2_foundation_xverify-t1224-7274e3/primary_trace.csv publication/2026-12/CLAIMS_REGISTER.md",
+        "matched": false,
+        "notes": "55 of 212 register locators do not match the cited ID; most are dated-note locators off by 1–4 lines (finding F1)."
+      },
+      {
+        "cmd": "python3 -I sim/lab/d1_register/b6_07_order_check.py data/lab/c1_virial/alpha_b_control.csv",
+        "matched": true,
+        "notes": "7 rows; range 1.138e-04 to 6.015e-04; PASS."
+      },
+      {
+        "cmd": "rsync to data/lab/scratch/rev/repo (excluding data/lab/scratch, .lab) && make verify",
+        "matched": true,
+        "notes": "SUMMARY: 30 passed, 0 failed; exit 0."
+      },
+      {
+        "cmd": "WebFetch arXiv:1805.11929 and arXiv:gr-qc/0411023",
+        "matched": true,
+        "notes": "Both exist as cited: Loiko–Perapechka–Shnir, 'Q-balls without a potential', PRD 98, 045018 (2018); Deser, 'Self-Interaction and Gauge Invariance', GRG 1, 9–18 (1970). The author correctly marked both verified:false and checked them only through REFERENCES.md."
+      }
+    ],
+    "claim_dispositions": [
+      {
+        "statement": "PREREG.md and PREREG.sha256.txt were sealed (2026-12-24T08:24:01Z) before any in-scope body, register, references or primary-source line was read; all pre-seal reads are listed; inputs unchanged.",
+        "disposition": "supported_with_caveats",
+        "notes": "The hash verifies and the inputs are unchanged. The seal timing is self-attested and cannot be checked independently (disclosed). The blind-grade artifacts were not preserved (F6)."
+      },
+      {
+        "statement": "98 units (57 bullets, 41 table rows; 0 deviations; 2 editorial captions), 1-to-1 coverage, 102/102 tags matching ID/Kind/Status, tally 84 FAITHFUL / 14 non-FAITHFUL, byte-identical runs.",
+        "disposition": "supported",
+        "notes": "Reproduced with the author's scripts and with my own independent extractor and tag checker. The checker does not fail closed on Kind/Status mismatches (F3), but the count of 0 is correct."
+      },
+      {
+        "statement": "U023, U042, U043 omit governing dated B4k qualifications (B4S-05 r3; B4S-23 r3/r4; B4S-24 r4; B4K-12, B4K-25, B4K-39 etc.).",
+        "disposition": "supported_with_caveats",
+        "notes": "The substance is confirmed at CLAIMS_REGISTER.md:989, :991, :1020, :1021, :651, :676, :690 and B4S_CONSISTENCY_AUDIT.md:166–167. Several cited locators are wrong (F1), and the U023 proposal is incomplete (F5)."
+      },
+      {
+        "statement": "U001, U009, U010, U055 cite U-1 as unregistered although D1 r6 registered it as B4S-42; U055/U060 cite drifted :106 instead of :420.",
+        "disposition": "supported",
+        "notes": "Confirmed: CLAIMS_REGISTER.md:639 (B4S-42), :1132 (PN-R6-MA), :420 (N3 for the whole register). Line :106 is blank, inside the r10 note."
+      },
+      {
+        "statement": "Six Section 4 units (U081–U083, U090–U092) are at stage-2b state; U082 cites B6-19 instead of B6-05; U4-11 partially registered; summary.txt:17–19 includes R0=30.",
+        "disposition": "supported_with_caveats",
+        "notes": "Confirmed: REPORT_STAGE2D.md:9 (h∈{0.25,0.20,0.16}, s(64,80)); B6c REPORT.md register (L_rho 40); AUDIT.md:171 (I-1) vs :174 (I-4); summary.txt:17–19 = G_r52 R0=24/30/36; B6D-22 and B6D-23. TECHNICAL_REPORT.md:420 already cites B6D-22 and B6D-23 inline, so the U092 defect is mild. Analogous omissions in U084 and U085 were graded FAITHFUL (F4)."
+      },
+      {
+        "statement": "All 14/14 semi-blind negative controls graded non-FAITHFUL (0 missed; 12/14 exact).",
+        "disposition": "supported_with_caveats",
+        "notes": "The key hash and scoring reproduce. The controls are template mutations that are easy to detect, and the 'premise_deletion' variants delete no premise (F2), so the result has little discriminating power."
+      },
+      {
+        "statement": "Zero OVERREACH-N3, zero UNSUPPORTED, zero tag mismatches across the 98 units.",
+        "disposition": "supported_with_caveats",
+        "notes": "Tag mismatches: independently confirmed as 0. In my spot checks of §§3.1–3.3, 3.10, 4.1 and 7.7 I found no N3 overreach. I did not re-grade all 98 units, and the weak controls (F2) limit confidence that subtle defects were found."
+      },
+      {
+        "statement": "make verify passes with the audit artifacts added (SUMMARY: 30 passed, 0 failed); B6-07 order check confirms 1.138e-4 to 6.015e-4.",
+        "disposition": "supported",
+        "notes": "Both re-run in a clean scratch copy with the same output."
+      }
+    ],
+    "independence_note": "I did not write any of this work. In the scratch area (data/lab/scratch/rev) I re-ran every author command: PREREG and input hashes, extraction twice, control-key regeneration with the hash check, coverage, tally, run_compare, the B6-07 order check, and make verify in a clean rsync copy. I wrote and ran my own extractor and [reg:]-tag checker against the live register: 98 units, 102 tags, 0 mismatches. I ran a discriminating mutation control on the author's coverage checker, which counted the mismatch but still reported PASS. I wrote a locator checker for primary_trace.csv, which found the F1 drift. I read the in-scope report subsections myself, and checked the cited register rows and dated notes and the primary sources (B4S_CONSISTENCY_AUDIT.md, B6 AUDIT.md, B6c REPORT.md, REPORT_STAGE2B/2C/2D.md, stage2b summary.txt) at their correct lines. I regenerated and read the control-variant texts, and retrieved the arXiv records for LPS2018 and Deser1970 to confirm they exist as cited. I did not re-grade all 98 units from scratch. I spot-checked §§3.1–3.3, 3.8, 3.10, 4.1, 4.2, 4.8 and 7.7 and all 14 non-FAITHFUL findings."
+  },
+  "note": "Recorded verbatim by the lab runner from its local invocation log, under owner decision OD-003 (option A). This record is provenance only. It does not change the status of any claim; claims-register updates require a reviewed lab PR.",
+  "revision_note": "This review is of an earlier revision whose patch is not the integrated one; the integrated revision has its own record."
+}

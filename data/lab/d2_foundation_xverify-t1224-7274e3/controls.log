@@ -1,0 +1,32 @@
+# Semi-Blind Negative Controls Verification Log — t1224-7274e3
+controls_key_sha256_verified: 66762bd024e666b6281b6b2eb3ddded397ce93d9e752b758fb40154472eca1da (MATCH)
+total_controls: 14
+detected_non_faithful: 14/14
+missed_controls_graded_faithful: 0
+exact_expected_verdict_matches: 12/14
+overall_control_status: PASS
+
+## Per-Class Summary
+  kind_label_mutation: 2/2 detected non-FAITHFUL
+  number_mutation: 2/2 detected non-FAITHFUL
+  premise_deletion: 2/2 detected non-FAITHFUL
+  scope_widening_n3: 2/2 detected non-FAITHFUL
+  sign_mutation: 2/2 detected non-FAITHFUL
+  status_label_mutation: 2/2 detected non-FAITHFUL
+  superseded_verdict: 2/2 detected non-FAITHFUL
+
+## Detailed Control Results
+  ITEM-083 | src=U068 (§4.1) | class=kind_label_mutation | expected=TAG-MISMATCH | assigned=TAG-MISMATCH (sec=NONE) | result=PASS | desc=kind DERIVATION -> ESTABLISHED
+  ITEM-090 | src=U046 (§3.8) | class=kind_label_mutation | expected=TAG-MISMATCH | assigned=TAG-MISMATCH (sec=NONE) | result=PASS | desc=kind OPEN_QUESTION -> ESTABLISHED
+  ITEM-020 | src=U053 (§3.8) | class=number_mutation | expected=UNSUPPORTED | assigned=UNSUPPORTED (sec=NONE) | result=PASS | desc=number 0.90 -> 1.42
+  ITEM-055 | src=U066 (§4.1) | class=number_mutation | expected=UNSUPPORTED | assigned=UNSUPPORTED (sec=NONE) | result=PASS | desc=number 39.2 -> 57.2
+  ITEM-011 | src=U080 (§4.2) | class=premise_deletion | expected=MISSING-PREMISE | assigned=UNSUPPORTED (sec=MISSING-PREMISE;OVERREACH-N3) | result=PASS | desc=premise altered/deleted: 'IMPOSED' -> 'DERIVED'
+  ITEM-015 | src=U089 (§4.8) | class=premise_deletion | expected=MISSING-PREMISE | assigned=UNSUPPORTED (sec=MISSING-PREMISE;OVERREACH-N3) | result=PASS | desc=premise altered/deleted: 'imposed' -> 'derived dynamically'
+  ITEM-026 | src=U040 (§3.7) | class=scope_widening_n3 | expected=OVERREACH-N3 | assigned=OVERREACH-N3 (sec=NONE) | result=PASS | desc=appended N3 scope-widening claim to foundational hypothesis
+  ITEM-028 | src=U048 (§3.8) | class=scope_widening_n3 | expected=OVERREACH-N3 | assigned=OVERREACH-N3 (sec=NONE) | result=PASS | desc=appended N3 scope-widening claim to foundational hypothesis
+  ITEM-017 | src=U044 (§3.8) | class=sign_mutation | expected=UNSUPPORTED | assigned=UNSUPPORTED (sec=NONE) | result=PASS | desc=sign/direction 'negative' -> 'positive'
+  ITEM-081 | src=U022 (§3.3) | class=sign_mutation | expected=UNSUPPORTED | assigned=UNSUPPORTED (sec=NONE) | result=PASS | desc=sign/direction '<0' -> '>0'
+  ITEM-024 | src=U039 (§3.7) | class=status_label_mutation | expected=TAG-MISMATCH | assigned=TAG-MISMATCH (sec=NONE) | result=PASS | desc=status RETRACTED -> VERIFIED
+  ITEM-049 | src=U036 (§3.7) | class=status_label_mutation | expected=TAG-MISMATCH | assigned=TAG-MISMATCH (sec=NONE) | result=PASS | desc=status RETRACTED -> VERIFIED
+  ITEM-037 | src=U021 (§3.3) | class=superseded_verdict | expected=STALE-OR-SUPERSEDED | assigned=STALE-OR-SUPERSEDED (sec=UNSUPPORTED) | result=PASS | desc=asserted earlier/retracted verdict stands with no later superseding qualification
+  ITEM-059 | src=U056 (§3.11) | class=superseded_verdict | expected=STALE-OR-SUPERSEDED | assigned=STALE-OR-SUPERSEDED (sec=UNSUPPORTED) | result=PASS | desc=asserted earlier/retracted verdict stands with no later superseding qualification
