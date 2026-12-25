@@ -1,0 +1,13 @@
+5c6d6754c81c87f7f5dd897a96ae0c56256dc8cbb1603e7a95451c2117a3e301  data/lab/b6d/alg_bound_s4b-t1225-a6a97b/segments/GC_S1_R24.seg1.out
+66b058ed4b932c1b179fb127b987f4097f1c5f7f58db34ca02423bd34149af99  data/lab/b6d/alg_bound_s4b-t1225-a6a97b/segments/S1_R23.seg1.out
+386d3ebf0b351932dff2b523ac79194dbfbc8f552c53e472f2402014da946f05  data/lab/b6d/alg_bound_s4b-t1225-a6a97b/segments/S1_R23.seg2.out
+f41fc90377fa7846c98ed6eac8291a09942885f440ebd164671a521bc62089ca  data/lab/b6d/alg_bound_s4b-t1225-a6a97b/segments/S1_R23.seg3.out
+0b143b15b40c9a7a1aa19ee387abc70affc890f971e288e7589db58d6eec5870  data/lab/b6d/alg_bound_s4b-t1225-a6a97b/segments/S1_R23.seg4.out
+828ac2f0df77c710d923a33c8addad49c3ec03ec6b1e8e97fbe2d426495695e3  data/lab/b6d/alg_bound_s4b-t1225-a6a97b/segments/S1_R24.seg1.out
+b995714a47eaa3688379a76e7ff50df6d80cd0cce552da05f5317005c82857be  data/lab/b6d/alg_bound_s4b-t1225-a6a97b/segments/S1_R24.seg2.out
+2785272ba4698a252dcb007998a2a7c8968b558be25f237a031c6286c074f285  data/lab/b6d/alg_bound_s4b-t1225-a6a97b/segments/S1_R24.seg3.out
+bdf88f681a2f91bef4c45cf5ec89d7c5db1b526cb7b301a32b1a9f0bd9eef348  data/lab/b6d/alg_bound_s4b-t1225-a6a97b/segments/S1_R24.seg4.out
+32f354fd8262be78375133c1844093e74ec79f45c6ca5a0412ca1b5e53c1a3ef  data/lab/b6d/alg_bound_s4b-t1225-a6a97b/segments/S1_R25.seg1.out
+b2ebc09c256b1af3129be94449d2422f6897fa7d8e99aa0be39d3ddc63da67b9  data/lab/b6d/alg_bound_s4b-t1225-a6a97b/segments/S1_R25.seg2.out
+37efc216a210b40d80762be05d91b465993317f1427f97ff617308a6e3a01d23  data/lab/b6d/alg_bound_s4b-t1225-a6a97b/segments/S1_R25.seg3.out
+314456535cc5192008d3333848ff00128744ffcfa01d949a6063e27232cb2d90  data/lab/b6d/alg_bound_s4b-t1225-a6a97b/segments/S1_R25.seg4.out

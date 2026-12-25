@@ -1,0 +1,22 @@
+{
+  "task": "t1224-4a0c60",
+  "prereg_sha256": "c113cad348bca87443cfdaba8a4da8b813aa68b70bf3d5d639a57ad10491d7d3",
+  "prereg_sealed_utc": "2026-12-24T10:29:32Z",
+  "first_bound_evaluation_utc": "2026-12-24T10:32:19Z",
+  "toolchain": "Apple clang 21.0.0 (clang-2100.3.34.2), arm64-apple-darwin25.6.0, default -ffp-contract (PREREG sec. 3.6 flag not used: deviation D4); python3 standard library",
+  "revision0_runs": [
+    {"cmd": "g++ -O3 -std=c++17 -Wall -DSOLVER_SRC=<repo>/sim/lab/b6d/stage2b/e7_two_body_b6d_bc2.cpp sim/lab/b6d/alg_bound_t1224-4a0c60/algb.cpp -o $LAB_SCRATCH/algb/algb", "exit_code": 0, "note": "revision-0 builds (3); the 1st build had a fixed 6000-sweep adjoint"},
+    {"cmd": "algb 64 80 0.25 two {23,24,25} two (first version, fixed 6000 adjoint sweeps)", "start_utc": "2026-12-24T10:32:19Z", "wall_s": 94.6, "exit_code": 0, "note": "superseded: E_tot adjoint under-converged (s_max 3.4e-4, rho_E 1.15e-5); deviation D1"},
+    {"cmd": "algb 64 80 0.25 two {23,24,25} two (adaptive adjoint)", "start_utc": "2026-12-24T10:36:19Z", "wall_s": [312.91, 303.84, 288.68], "exit_code": 0, "note": "superseded by revision-1 runs; all non-WALL lines identical"}
+  ],
+  "revision1_runs": [
+    {"cmd": "g++ -O3 -std=c++17 -Wall -DSOLVER_SRC=\"\\\"$PWD/sim/lab/b6d/stage2b/e7_two_body_b6d_bc2.cpp\\\"\" sim/lab/b6d/alg_bound_t1224-4a0c60/algb.cpp -o $LAB_SCRATCH/algb/algb", "date": "2026-12-25", "exit_code": 0, "note": "revision-1 tool (MMS_DWR, SIGMA_RANGE, sb (1+4u)); solver SHA-256 6e55f910...72f5 unchanged"},
+    {"cmd": "cd $LAB_SCRATCH/algb && for R in 23 24 25; do ( /usr/bin/time -p ./algb 64 80 0.25 two $R two > P1_R$R.txt 2> P1_R$R.time ) & done; wait", "date": "2026-12-25", "wall_s": [248.26, 241.09, 230.13], "exit_code": 0, "note": "copied to raw_P1_R{23,24,25}.txt; pre-existing lines identical to revision 0 except WALL"},
+    {"cmd": "ALGB_GRADCHECK=1 ./algb 64 80 0.25 two 24 two > GRADCHECK_R24.txt", "date": "2026-12-25", "exit_code": 0, "note": "byte-identical to committed raw_GRADCHECK_R24.txt"},
+    {"cmd": "python3 -I sim/lab/b6d/alg_bound_t1224-4a0c60/run_algb.py $LAB_SCRATCH/algb", "date": "2026-12-25", "exit_code": 0, "summary": "repro_all_match=1 premises_ok=1 controls_ok=1 box_ok=1; B3=5.873619e-04 pp < 0.0015 pp: BOUND-BELOW-MARGIN; enclosure [1.9009191, 1.9020934]%"},
+    {"cmd": "repository checks with binaries built in $LAB_SCRATCH/repo_checks (see README)", "date": "2026-12-25", "exit_code": 0,
+     "summary": "verify: SUMMARY: 30 passed, 0 failed; replay-check: 82 passed, 0 failed, boundary self-test 11/11, --self-test-fail exit 1 as required; stage0-verify: VERIFIED OK, both optimization levels, negative corruption control passed"},
+    {"cmd": "head -1 research/track-b/B6d-two-body-solver-control/alg-bound-t1224-4a0c60/PREREG.sha256.txt | shasum -a 256 -c", "date": "2026-12-25", "exit_code": 0, "summary": "PREREG.md: OK"}
+  ],
+  "secondary_cells": {"S1": "NOT-RUN (operational: gate)", "S2": "NOT-RUN (operational: gate)", "S3": "NOT-RUN (operational: gate)", "S4": "NOT-RUN (operational: gate)"}
+}

@@ -1,0 +1,86 @@
+{
+ "task": "t1225-03ddfb",
+ "prereg_sha256": "7090c3f397d6e4e2fe978e8c671daa823a49a30c4a4fbd3f58b7d7890c94e4f3",
+ "prereg_sealed_utc": "2026-12-25T08:33:29Z",
+ "false_start": {
+  "utc": "2026-12-25T08:33:39Z",
+  "what": "zsh did not word-split the job string; both algb2 processes exited 2 at the argument check (usage) before any computation; outputs discarded",
+  "bound_evaluated": false
+ },
+ "first_bound_evaluation_start_utc": "2026-12-25T08:33:46Z",
+ "jobs": [
+  {
+   "solve": "r52_single0",
+   "args": "52 80 0.25 single0 0",
+   "start": "2026-12-25T08:33:46Z",
+   "end": "2026-12-25T08:36:38Z",
+   "exit": 0,
+   "wall_s": 171.65
+  },
+  {
+   "solve": "r52_two36",
+   "args": "52 80 0.25 two 36",
+   "start": "2026-12-25T08:33:46Z",
+   "end": "2026-12-25T08:36:19Z",
+   "exit": 0,
+   "wall_s": 153.32
+  },
+  {
+   "solve": "h32_two35",
+   "args": "64 80 0.32 two 35",
+   "start": "2026-12-25T08:36:48Z",
+   "end": "2026-12-25T08:38:22Z",
+   "exit": 0,
+   "wall_s": 93.43
+  },
+  {
+   "solve": "h32_two36",
+   "args": "64 80 0.32 two 36",
+   "start": "2026-12-25T08:36:48Z",
+   "end": "2026-12-25T08:38:22Z",
+   "exit": 0,
+   "wall_s": 93.44
+  },
+  {
+   "solve": "h32_two37",
+   "args": "64 80 0.32 two 37",
+   "start": "2026-12-25T08:36:48Z",
+   "end": "2026-12-25T08:38:22Z",
+   "exit": 0,
+   "wall_s": 93.45
+  }
+ ],
+ "gradcheck": [
+  "GC_r52_two36",
+  "GC_r52_single0",
+  "GC_h32_two36"
+ ],
+ "runtime_gate": "S3/S2 batch started 08:36:48Z with ~51 min of the invocation left (gate: >= 20 min): PASS",
+ "combiner_first_run_utc": "2026-12-25T08:40:24Z",
+ "diagnostic_qdiag_utc": "2026-12-25T08:41:31Z",
+ "toolchain": "Apple clang 21.0.0 (arm64-apple-darwin25.6.0); g++ -O3 -std=c++17 -Wall; default -ffp-contract",
+ "solver_sha256": "2f876b865049b993cee92ae9d850b0e8b1166885ff6dd5d979a71a28b558b4a4",
+ "revision1": {
+  "review": "t1225-03ddfb r1 (codex) findings F1-F4",
+  "tool_change": "algb2.cpp ALGB_GRADCHECK branch only (derived allowance, pass flags, exact perturbation) plus one comment; main path textually unchanged",
+  "gradcheck_rerun": {
+   "start": "2026-12-25T09:02:05Z",
+   "end": "2026-12-25T09:03:33Z",
+   "files": [
+    "GC_r52_two36",
+    "GC_r52_single0",
+    "GC_h32_two36"
+   ],
+   "exit": 0
+  },
+  "main_path_identity_check": "h32_two36 re-run with revised tool in scratch: byte-identical to raw/h32_two36.txt apart from WALL (cmp)",
+  "combiner": "run_algb2.py rewritten: exact rational propagation with serialization allowances, completeness validation, gating GRADCHECK, signed/margin checks",
+  "regression_control": "regress_combiner.py: 15 mutations + baseline, 0 failures (raw/combiner_regression.txt)",
+  "repository_checks_python": "/opt/homebrew/bin/python3, Python 3.14.8",
+  "verdicts": {
+   "S4": "BOUND-BELOW-MARGIN",
+   "S3": "NOT-CERTIFIED",
+   "S2": "BOUND-BELOW-MARGIN"
+  }
+ }
+}

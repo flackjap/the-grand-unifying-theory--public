@@ -1,0 +1,18 @@
+{
+ "task": "t1225-a6a97b",
+ "invocation_start_utc": "2026-12-25T12:35:09Z",
+ "T_END_UTC": "2026-12-25T13:35:00Z",
+ "seal_checks_utc": "2026-12-25T12:35:25Z",
+ "build": {"utc": "2026-12-25T12:35:26Z", "cmd": "bash sim/lab/b6d/alg_bound_s4a_t1225-e152b2/build.sh $LAB_SCRATCH/s4b/bin", "build_id": "289a6688c7b916d9"},
+ "segments": [
+  {"seg": 1, "cmd": "T_END_UTC=2026-12-25T13:35:00Z bash sim/lab/b6d/alg_bound_s4a_t1225-e152b2/run_seg.sh s1 $LAB_SCRATCH/s4b/bin $LAB_SCRATCH/s4b/s1", "gate_utc": "2026-12-25T12:35:32Z", "remaining_min": 59.47, "required": 50, "decision": "START", "end_utc": "2026-12-25T12:43:34Z", "run_seg_exit": 0, "process_exits": {"S1_R23": 75, "S1_R24": 75, "S1_R25": 75, "GC_S1_R24": 0}},
+  {"seg": 2, "gate_utc": "2026-12-25T12:43:38Z", "remaining_min": 51.37, "required": 12, "decision": "START", "end_utc": "2026-12-25T12:51:43Z", "run_seg_exit": 0, "process_exits": {"S1_R23": 75, "S1_R24": 75, "S1_R25": 75}},
+  {"seg": 3, "gate_utc": "2026-12-25T12:51:48Z", "remaining_min": 43.20, "required": 12, "decision": "START", "end_utc": "2026-12-25T12:59:50Z", "run_seg_exit": "not captured (console piped to tail; REPORT deviation 1)", "process_exits": {"S1_R23": 75, "S1_R24": 75, "S1_R25": 75}},
+  {"seg": 4, "gate_utc": "2026-12-25T12:59:56Z", "remaining_min": 35.07, "required": 12, "decision": "START", "end_utc": "2026-12-25T13:02:11Z", "run_seg_exit": 0, "process_exits": {"S1_R23": 0, "S1_R24": 0, "S1_R25": 0}}
+ ],
+ "S1_start_utc": "2026-12-25T12:35:32Z",
+ "S1_end_utc": "2026-12-25T13:02:11Z",
+ "combine4": {"utc": "2026-12-25T13:02:15Z", "cmd": "python3 -I sim/lab/b6d/alg_bound_s4a_t1225-e152b2/combine4.py $LAB_SCRATCH/s4b/s1 data/lab/b6d/alg_bound_s4b-t1225-a6a97b", "exit": 0, "verdict": "BOUND-BELOW-MARGIN"},
+ "repo_checks": {"utc": "2026-12-25T13:02:32Z..13:07:25Z", "where": "rsync copy of the workspace under $LAB_SCRATCH/repo", "verify_exit": 0, "replay_check_exit": 0, "stage0_verify_exit": 0},
+ "end_hash_checks_utc": "2026-12-25T13:07:52Z"
+}

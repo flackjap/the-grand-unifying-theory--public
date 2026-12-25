@@ -1,0 +1,148 @@
+{
+  "schema": "gutlab-review-record/1",
+  "task_id": "t1225-a6a97b",
+  "task_title": "B6d algebraic-error closure, stage 4b: decide the last undecided draft-cited cell S1 (G_h16, R0=24, two-centre rows, X3) under the sealed stage-3 and stage-4a rules (execution only; no new rules, code",
+  "track": "B",
+  "task_author_provider": "claude",
+  "reviewer_provider": "antigravity",
+  "reviewer_model": "gemini-4-neon-high",
+  "reviewer_session": "86ec1748-41a0-4d5e-9508-fe925f44e9bc",
+  "invocation_id": 664,
+  "reviewed_at": "2026-12-25T14:10:19+01:00",
+  "independence": "cross-provider",
+  "revision": 0,
+  "reviewed_patch_sha256": "44ce175d652af44b9acd199bba25457f985a118ffaa73601c69b62ed91215bb8",
+  "integrated_revision": false,
+  "commit_sha": null,
+  "pr": null,
+  "verdict": "revise",
+  "review": {
+    "claim_dispositions": [
+      {
+        "disposition": "supported_with_caveats",
+        "notes": "Consistent with T_END_UTC.txt, runs.json, and all four GATE4 arithmetic lines in segments_s1.txt. Caveat (carried over from stage 3/4a): UTC timestamps are self-recorded and not externally authenticated within the workspace snapshot.",
+        "statement": "T_END_UTC = 2026-12-25T13:35:00Z (invocation start 12:35:09Z rounded down to the minute, plus 60 min)."
+      },
+      {
+        "disposition": "supported",
+        "notes": "Independently verified both PREREG seal checks, all 17 entries of data/lab/b6d/alg_bound_s4a-t1225-e152b2/SHA256SUMS.txt, stage-3 combine.py SHA-256 (084828f411cd085d2fac58e0fbcad760c25428da7076c062040aa121de61a0b3), bc2 solver SHA-256 (6e55f910612c57df760b8f38812a2cd655e3d535ba852d752f883a68392f72f5), and rebuilt algb_ckpt via build.sh obtaining build_id=289a6688c7b916d9.",
+        "statement": "The seal checks passed at start and end. 4a PREREG: OK. Stage-3 PREREG: OK. algb_ckpt.cpp against the 4a SHA256SUMS: OK. All 17 files of the 4a SHA256SUMS: OK. Stage-3 combine.py SHA-256 at end = 084828f411cd...a0b3. bc2 solver = 6e55f910...72f5. build_id = 289a6688c7b916d9, the same as in 4a."
+      },
+      {
+        "disposition": "supported_with_caveats",
+        "notes": "Gate arithmetic, segment UTC windows, segments/*.err phase/elapsed logs, and final WALL totals are fully self-consistent, and an independent G_h16 run of ALGB_GRADCHECK=1 algb_ckpt matched GC_S1_R24.txt byte-for-byte. Caveats: (1) all 13 segments/*.out files are missing from PATCH.diff due to .gitignore (*.out), though all 13 SHA-256 digests in SHA256SUMS.txt match exact line prefixes of the committed final .txt files; (2) segment-3 run_seg.sh exit code was not directly captured due to piping to tail (disclosed); (3) UTC timestamps are self-recorded.",
+        "statement": "S1 ran in 4 segments, 12:35:32Z to 13:02:11Z. The GATE4 remaining_min values were 59.47 (required 50), 51.37, 43.20 and 35.07 (required 12), all START. GC_S1_R24 exited 0 in segment 1, and S1_R23/24/25 exited 75, 75, 75 and then 0 in segment 4. No alarm fired and no checkpoint was refused."
+      },
+      {
+        "disposition": "supported_with_caveats",
+        "notes": "Independently re-derived all quantities in exact rational arithmetic from S1_R2{3,4,5}.txt and ladder.csv (B_alg=8.46182733e-3, B_eval=2.53602034e-6, B_tot=8.46436335e-3, margin=2.630142414092e-2, enclosure [1.917837060788, 1.934764311650]), and verified combine4.py reproduces all four CSVs byte-identically when the 13 missing *.out files are reconstructed from their SHA-256-verified prefixes in scratch. HOWEVER, on the committed patch as-is (missing segments/*.out due to .gitignore), combine4.py returns NOT-CERTIFIED and the REPORT s11 recipe fails (Finding F1).",
+        "statement": "combine4.py returns BOUND-BELOW-MARGIN for S1. B_tot <= 8.464364e-03 pp, B_alg <= 8.461828e-03 pp, B_eval <= 2.537e-06 pp, margin >= 2.630142414e-02 pp, enclosure [1.9178370607, 1.9347643117] %, and proxy (iv) is passed."
+      },
+      {
+        "disposition": "supported_with_caveats",
+        "notes": "The mathematical derivation and N3 scoping are sound given the stated premises and committed S1_R2{3,4,5}.txt / GC_S1_R24.txt outputs. Caveat: end-to-end verification of the committed patch requires resolving F1 so all segment stdouts are tracked and SHA256SUMS.txt passes.",
+        "statement": "Conditional on the inherited assumptions (stage-1 certificate mathematics, the uncertified 1e-10 F allowance, the inferred algb_ckpt equivalence on G_h16, and committed input strings taken as exact), solver algebraic error plus evaluation error cannot bring the committed G_h16 X3 value of 1.9263 % to or below 1.9 %."
+      },
+      {
+        "disposition": "supported",
+        "notes": "Independently verified first-order contribution (1.142332e-07 pp), linearised headroom including E-eval (1.561470e-05), and exact nonlinear rational corner bisection (1.561068e-05), confirming ~1.56e-05 to 3 significant digits.",
+        "statement": "To first order, the uncertified F allowance contributes about 1.14e-07 pp to B_eval. The verdict would survive an F allowance up to about 1.56e-05 absolute."
+      },
+      {
+        "disposition": "supported",
+        "notes": "Verified directly from S1_R2{3,4,5}.txt and controls.csv: for each R, only E_tot case 0 has NEG_sign_flip_discriminating=1 (and NEG_sign_flip_rejected=1); the other 5/6 per R are non-discriminating (|eta| <= rho + errJ) and recorded as LIMITATION.",
+        "statement": "For each R, 5 of the 6 MMS_DWR sign-flip controls are NOT DISCRIMINATING. These are recorded as limitations, as the sealed rule requires."
+      },
+      {
+        "disposition": "supported",
+        "notes": "Independently re-ran all three checks on an rsync copy of the patched workspace in $LAB_SCRATCH: make verify (30 passed, 0 failed), make replay-check (82 passed, 0 failed; 11/11 boundary controls; --self-test-fail exited 1 as required), make stage0-verify (VERIFIED OK, both optimization levels; negative control PASS, both optimization levels).",
+        "statement": "The repository checks passed after the segments ended. verify: 30 passed, 0 failed. replay-check: 82 passed, 0 failed; 11/11 boundary controls; self-test-fail exited 1 as required. stage0-verify: VERIFIED OK, both optimization levels."
+      },
+      {
+        "disposition": "supported",
+        "notes": "Properly classified as OPEN_QUESTION and preserves N3 scope per B6D-31.",
+        "statement": "Whether the G_h16 X3 exceedance survives discretisation, box and joint-(L,h)-limit error is still undecided."
+      }
+    ],
+    "findings": [
+      {
+        "confidence": "high",
+        "evidence": ".gitignore:24 ignores `*.out`. As a result, .lab/PATCH.diff contains only 32 files and omits all 13 `data/lab/b6d/alg_bound_s4b-t1225-a6a97b/segments/*.out` files (`GC_S1_R24.seg1.out` and `S1_R2{3,4,5}.seg{1..4}.out`), even though all 13 are hashed in `data/lab/b6d/alg_bound_s4b-t1225-a6a97b/SHA256SUMS.txt` (44 entries). On the patched working tree: (1) `shasum -a 256 -c data/lab/b6d/alg_bound_s4b-t1225-a6a97b/SHA256SUMS.txt` exits 1 with `WARNING: 13 listed files could not be read`, violating TASK.json success criterion 3 and expected_evidence item 4; (2) the REPORT.md §11 re-derivation command fails because `segments/*.out` matches nothing; (3) running `combine4.py` on the committed files present (`segments_s1.txt`, `S1_R2{3,4,5}.txt`, `GC_S1_R24.txt`) returns `NOT-CERTIFIED` (`S1_R23/24/25/GC_S1_R24 final output differs from its last segment's stdout`, and the D4 prefix check also requires `seg{1..3}.out`). Crucially, independent SHA-256 verification confirms that all 13 missing digests in `SHA256SUMS.txt` match exact line prefixes of the committed final `.txt` files (GC_S1_R24 seg1: 3/3; S1_R2{3,4,5} seg1: 9/23 ending at `NEG_c_half_barrier`, seg2: 11/23 ending at `DWR,E_tot`, seg3: 16/23 ending at `MMS_DWR` case 0 `F_ext`, seg4: 23/23), and restoring those 13 hash-verified prefix files in scratch makes `combine4.py` reproduce all four CSVs byte-identically (`BOUND-BELOW-MARGIN`).",
+        "finding": "All 13 segment stdout files (`segments/*.out`) were dropped from `.lab/PATCH.diff` by `.gitignore` (`*.out`), breaking `SHA256SUMS.txt` verification and causing `combine4.py` to return `NOT-CERTIFIED` on the committed patch.",
+        "id": "F1",
+        "requested_action": "Without re-running `algb_ckpt` (prohibited by the no-re-run rule), commit the 13 segment stdout logs under a non-gitignored filename suffix inside `data/lab/b6d/alg_bound_s4b-t1225-a6a97b/segments/` (for example `<name>.seg<k>.out.txt`, since `.gitignore` is outside `scope_paths`), verifying that each file's SHA-256 matches its original digest in revision-0 `SHA256SUMS.txt` (13/13 uniquely verified prefixes). Update `SHA256SUMS.txt` so `shasum -a 256 -c` exits 0 with 44/44 OK on the integrated tree. Update `REPORT.md` §11's re-derivation recipe so it copies `segments/<name>.seg<k>.out.txt` to `X/<name>.seg<k>.out` before invoking `combine4.py`, and disclose this `.gitignore` filename adjustment in `REPORT.md` §9.",
+        "severity": "major",
+        "target": "data/lab/b6d/alg_bound_s4b-t1225-a6a97b/segments/*.out, data/lab/b6d/alg_bound_s4b-t1225-a6a97b/SHA256SUMS.txt, research/track-b/B6d-two-body-solver-control/alg-bound-s4b-t1225-a6a97b/REPORT.md (§11)"
+      },
+      {
+        "confidence": "high",
+        "evidence": "`AUTHOR_RESULT.json` `files_changed` lists `\"data/lab/b6d/alg_bound_s4b-t1225-a6a97b/segments/ (28 files: S1_R2{3,4,5}.seg{1..4}.{out,err}, GC_S1_R24.seg1.{out,err})\"`. The actual count of those files is 3*4*2 + 1*2 = 26 (confirmed by the 26 `segments/` entries in `SHA256SUMS.txt`, plus 18 top-level entries = 44 hashed files, plus `SHA256SUMS.txt` = 45 files total). Furthermore, only 32 files (13 in `segments/`) actually survived into `.lab/PATCH.diff` due to F1.",
+        "finding": "Arithmetic slip in `AUTHOR_RESULT.json` `files_changed` (`segments/` stated as 28 files instead of 26; total files in `.lab/PATCH.diff` is 32 rather than 45 due to F1).",
+        "id": "F2",
+        "requested_action": "Update `AUTHOR_RESULT.json` `files_changed` to reflect the 26 `segments/` files (with the non-gitignored `.out.txt` names) and verify the total matches the 45 files in the revised patch.",
+        "severity": "minor",
+        "target": ".lab/AUTHOR_RESULT.json (files_changed, notes_for_reviewer)"
+      },
+      {
+        "confidence": "high",
+        "evidence": "`data/lab/b6d/alg_bound_s4b-t1225-a6a97b/seal_check_end.txt` line 5 contains only the bare integer `17` with no command or label explaining that it counts the 17 `: OK` lines from `data/lab/b6d/alg_bound_s4a-t1225-e152b2/SHA256SUMS.txt`. All 17 files were independently verified OK.",
+        "finding": "`seal_check_end.txt` line 5 prints an unlabeled `17` instead of a labeled summary or explicit `shasum -a 256 -c` output for the 4a `SHA256SUMS.txt`.",
+        "id": "F3",
+        "requested_action": "Do not rewrite the historical timestamped `seal_check_end.txt` log; instead add a brief parenthetical note in `REPORT.md` §2 or §11 clarifying that line 5 (`17`) is the `: OK` line count of `data/lab/b6d/alg_bound_s4a-t1225-e152b2/SHA256SUMS.txt`.",
+        "severity": "minor",
+        "target": "data/lab/b6d/alg_bound_s4b-t1225-a6a97b/seal_check_end.txt, research/track-b/B6d-two-body-solver-control/alg-bound-s4b-t1225-a6a97b/REPORT.md (§2, §11)"
+      },
+      {
+        "confidence": "high",
+        "evidence": "(1) `REPORT.md` §6 is titled `Model-assumptions register (neutrality standard §3; all inherited, none introduced here)` and uses a compact A1-A6 table without the §3 role vocabulary (`IMPOSED`/`COMPUTATIONAL`/`NOT APPLICABLE`), X0-X5 ladder, or geometric-facets rows; while allowed because this execution-only task introduces or modifies no model (neutrality standard §7), it does not link to the full §3-format register in stage-4a `REPORT.md` §8. (2) `REPORT.md` §10 does not explicitly carry forward the stage-4a §10 caveat that UTC timestamps in `T_END_UTC.txt`, `segments_s1.txt`, and `runs.json` are self-recorded and not externally authenticated within the snapshot.",
+        "finding": "Minor documentation polish: cross-reference stage-4a's full neutrality-standard §3 register from `REPORT.md` §6 and carry forward the self-recorded UTC timestamp caveat in §10.",
+        "id": "F4",
+        "requested_action": "Add a one-line cross-reference in `REPORT.md` §6 to `research/track-b/B6d-two-body-solver-control/alg-bound-s4a-t1225-e152b2/REPORT.md` §8 and note the self-recorded UTC timestamp caveat in `REPORT.md` §10.",
+        "severity": "suggestion",
+        "target": "research/track-b/B6d-two-body-solver-control/alg-bound-s4b-t1225-a6a97b/REPORT.md (§6, §10)"
+      }
+    ],
+    "independence_note": "Independently audited all 32 files in .lab/PATCH.diff for write scope and frozen-file integrity; independently verified both PREREG SHA-256 seals, all 17 entries of data/lab/b6d/alg_bound_s4a-t1225-e152b2/SHA256SUMS.txt, stage-3 combine.py and bc2 solver hashes, and data/lab/b6d/alg_bound_s4b-t1225-a6a97b/SHA256SUMS.txt (which caught F1: 13 missing *.out files dropped by .gitignore); independently matched all 13 missing SHA-256 digests against exact line prefixes of the committed final .txt outputs; ran combine4.py both on the committed patch as-is (producing NOT-CERTIFIED) and on a scratch flat copy with the 13 hash-verified prefixes (reproducing all four CSVs byte-identically as BOUND-BELOW-MARGIN); ran 4 discriminating controls on the S1 data (REPRO perturbation -> NOT-CERTIFIED, 10x F_ext rho/qbar inflation -> BOUND-EXCEEDS-MARGIN, missing seg1.out -> NOT-CERTIFIED via D4 prefix rule, gate1 remaining_min=49.47 -> NOT-CERTIFIED); independently re-derived Xhat, margin, B_alg, B_eval, B_tot, outward enclosure, and both linear and exact nonlinear critical F-allowance sensitivity in exact rational Python arithmetic without importing combine.py or combine4.py; independently rebuilt algb_ckpt via build.sh (build_id=289a6688c7b916d9) and executed ALGB_GRADCHECK=1 algb_ckpt 64 80 0.16 two 24 two on G_h16 in scratch (19 s, byte-identical to committed GC_S1_R24.txt); and independently ran make verify, make replay-check, and make stage0-verify on a scratch rsync copy of the workspace.",
+    "reproduced": [
+      {
+        "cmd": "shasum -a 256 -c data/lab/b6d/alg_bound_s4b-t1225-a6a97b/SHA256SUMS.txt",
+        "matched": false,
+        "notes": "Exited 1: 31 files OK, 13 listed segments/*.out files missing (FAILED open or read) because .gitignore:24 ignores *.out and dropped them from PATCH.diff."
+      },
+      {
+        "cmd": "grep -v '^sealed_utc=' <4a|s3>/PREREG.sha256.txt | shasum -a 256 -c; shasum -a 256 -c data/lab/b6d/alg_bound_s4a-t1225-e152b2/SHA256SUMS.txt; shasum -a 256 sim/lab/b6d/alg_bound_s3_t1225-91c627/combine.py sim/lab/b6d/stage2b/e7_two_body_b6d_bc2.cpp",
+        "matched": true,
+        "notes": "All seals and all 17 entries of 4a SHA256SUMS passed OK; combine.py = 084828f4...a0b3; bc2 solver = 6e55f910...72f5; computed build_id = 289a6688c7b916d9."
+      },
+      {
+        "cmd": "python3 -I sim/lab/b6d/alg_bound_s4a_t1225-e152b2/combine4.py $SCR/asis_in $SCR/asis_out (using only committed files present in PATCH.diff)",
+        "matched": false,
+        "notes": "Returned NOT-CERTIFIED (S1_R23/24/25/GC_S1_R24 final output differs from its last segment's stdout) because segments/*.out are missing from PATCH.diff."
+      },
+      {
+        "cmd": "python3 -I sim/lab/b6d/alg_bound_s4a_t1225-e152b2/combine4.py $SCR/recon $SCR/recon_out (after restoring the 13 missing *.out files in scratch from exact 256-bit SHA-256-matched line prefixes of the committed final .txt files)",
+        "matched": true,
+        "notes": "Exited 0, returned BOUND-BELOW-MARGIN; bounds.csv, controls.csv, premise_checks.csv, and repro.csv matched committed files byte-for-byte. Four discriminating controls on S1 data behaved as expected: REPRO R23 E_tot +1 ulp -> NOT-CERTIFIED; 10x F_ext rho/qbar -> BOUND-EXCEEDS-MARGIN (B_tot=8.421837e-02); delete S1_R23.seg1.out -> NOT-CERTIFIED (D4 prefix check); gate1 remaining_min=49.47 -> NOT-CERTIFIED."
+      },
+      {
+        "cmd": "Independent exact-rational Python re-derivation of S1 bound and C5 (D-2) sensitivity from S1_R2{3,4,5}.txt and data/lab/b6d/stage2b/ladder.csv",
+        "matched": true,
+        "notes": "Xhat_pct=1.92630142414, margin=2.630142414092e-02, B_alg=8.461827333118e-03, B_eval=2.536020338015e-06, B_tot=8.464363353456e-03, enclosure [1.917837060788, 1.934764311650], B_tot/margin=0.321821; C5 first-order dF contribution 1.142332e-07 pp, exact nonlinear critical dF_max 1.561068e-05. All match bounds.csv and REPORT.md."
+      },
+      {
+        "cmd": "bash sim/lab/b6d/alg_bound_s4a_t1225-e152b2/build.sh $SCR/bin && ALGB_GRADCHECK=1 perl -e \"alarm 120; exec @ARGV\" $SCR/bin/algb_ckpt 64 80 0.16 two 24 two > $SCR/gc_r24_review.txt && cmp -s $SCR/gc_r24_review.txt data/lab/b6d/alg_bound_s4b-t1225-a6a97b/GC_S1_R24.txt",
+        "matched": true,
+        "notes": "Built cleanly with build_id=289a6688c7b916d9 (Apple clang 21.0.0, Python 3.14.8); G_h16 GRADCHECK run completed in 19 s and matched committed GC_S1_R24.txt byte-for-byte."
+      },
+      {
+        "cmd": "rsync workspace to $SCR/repo; make verify && make replay-check && make stage0-verify",
+        "matched": true,
+        "notes": "All three exited 0: verify 30 passed / 0 failed; replay-check 82 passed / 0 failed, 11/11 boundary controls, --self-test-fail exited 1 as required; stage0-verify VERIFIED OK, both optimization levels, negative control PASS both optimization levels."
+      }
+    ],
+    "summary": "The scientific computation, exact-rational bound arithmetic, N3 scoping, seal integrity, and repository checks are all independently verified and sound: conditional on the sealed stage-3/4a rules and inherited assumptions A1-A6, S1 reaches BOUND-BELOW-MARGIN (B_tot <= 8.464364e-03 pp vs margin >= 2.630142414e-02 pp, enclosure [1.9178370607, 1.9347643117] %). However, verdict is REVISE due to one major, cleanly fixable packaging defect (F1): repository .gitignore line 24 ignores `*.out`, so all 13 `data/lab/b6d/alg_bound_s4b-t1225-a6a97b/segments/*.out` files were dropped from `.lab/PATCH.diff`. Consequently, on the patched workspace `shasum -a 256 -c data/lab/b6d/alg_bound_s4b-t1225-a6a97b/SHA256SUMS.txt` fails (exit 1, 13 missing files), the REPORT.md §11 re-derivation command fails, and `combine4.py` returns NOT-CERTIFIED. Independent 256-bit SHA-256 verification confirms that all 13 missing digests match exact line prefixes of the already-committed final `.txt` files, and restoring them in scratch makes `combine4.py` reproduce all four CSVs byte-identically. The fix requires no re-run of `algb_ckpt`: commit the 13 hash-verified segment stdouts under a non-gitignored extension (e.g., `.out.txt`), update `SHA256SUMS.txt` and `REPORT.md` §11/§9, and fix minor reporting slips (F2-F4).",
+    "verdict": "revise"
+  },
+  "note": "Recorded verbatim by the lab runner from its local invocation log, under owner decision OD-003 (option A). This record is provenance only. It does not change the status of any claim; claims-register updates require a reviewed lab PR.",
+  "revision_note": "This review is of an earlier revision whose patch is not the integrated one; the integrated revision has its own record."
+}

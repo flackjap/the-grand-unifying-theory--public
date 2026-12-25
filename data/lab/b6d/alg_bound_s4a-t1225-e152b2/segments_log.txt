@@ -1,0 +1,33 @@
+# C1 segment status records (run_seg.sh p1eq; DEADLINE_S=3 for seg 1, 15 for seg 2, 45 for seg 3-7)
+P1_R24 seg=1 exit=75 start=2026-12-25T11:27:49Z end=2026-12-25T11:27:52Z
+P1_R24 seg=2 exit=75 start=2026-12-25T11:28:39Z end=2026-12-25T11:28:54Z
+P1_R24 seg=3 exit=75 start=2026-12-25T11:28:54Z end=2026-12-25T11:29:43Z
+P1_R24 seg=4 exit=75 start=2026-12-25T11:29:43Z end=2026-12-25T11:30:30Z
+P1_R24 seg=5 exit=75 start=2026-12-25T11:30:30Z end=2026-12-25T11:31:18Z
+P1_R24 seg=6 exit=75 start=2026-12-25T11:31:18Z end=2026-12-25T11:32:04Z
+P1_R24 seg=7 exit=0 start=2026-12-25T11:32:04Z end=2026-12-25T11:32:29Z
+# C1 per-segment stderr (checkpoint diagnostics)
+seg1: CKPT_SAVED,seg=1,phase=0,kind=regen,i0=14000,i1=0,elapsed=3.05 
+seg2: CKPT_RESUME,seg=2,phases=1,last_phase=0,last_kind=regen,last_done=0,i0=14000 CKPT_SAVED,seg=2,phase=1,kind=barrier,i0=10000,i1=20,elapsed=15.03 
+seg3: CKPT_RESUME,seg=3,phases=2,last_phase=1,last_kind=barrier,last_done=0,i0=10000 CKPT_SAVED,seg=3,phase=3,kind=adjoint,i0=18000,i1=0,elapsed=48.52 
+seg4: CKPT_RESUME,seg=4,phases=4,last_phase=3,last_kind=adjoint,last_done=0,i0=18000 CKPT_SAVED,seg=4,phase=3,kind=adjoint,i0=44000,i1=0,elapsed=47.32 
+seg5: CKPT_RESUME,seg=5,phases=4,last_phase=3,last_kind=adjoint,last_done=0,i0=44000 CKPT_SAVED,seg=5,phase=4,kind=adjoint,i0=10000,i1=0,elapsed=47.35 
+seg6: CKPT_RESUME,seg=6,phases=5,last_phase=4,last_kind=adjoint,last_done=0,i0=10000 CKPT_SAVED,seg=6,phase=6,kind=barrier,i0=500,i1=1,elapsed=46.45 
+seg7: CKPT_RESUME,seg=7,phases=7,last_phase=6,last_kind=barrier,last_done=0,i0=500 
+# C1 stdout line counts per segment (final segment = complete output)
+seg1 lines=0
+seg2 lines=4
+seg3 lines=9
+seg4 lines=9
+seg5 lines=11
+seg6 lines=16
+seg7 lines=23
+# C2 status record (run_seg.sh p1uni, no deadline)
+P1_R24u seg=1 exit=0 start=2026-12-25T11:28:39Z end=2026-12-25T11:32:32Z
+C2 stderr: 
+seg1 stdout bytes=0 byte_prefix_of_final=1
+seg2 stdout bytes=536 byte_prefix_of_final=1
+seg3 stdout bytes=973 byte_prefix_of_final=1
+seg4 stdout bytes=973 byte_prefix_of_final=1
+seg5 stdout bytes=1143 byte_prefix_of_final=1
+seg6 stdout bytes=1920 byte_prefix_of_final=1

@@ -1,0 +1,225 @@
+{
+  "schema": "gutlab-review-record/1",
+  "task_id": "t1225-e152b2",
+  "task_title": "B6d algebraic-error closure, stage 4a: preregistration, deterministic checkpoint/resume runner and equivalence controls for the last undecided draft-cited cell S1 (G_h16, R0=24, two-centre rows, X3); ",
+  "track": "B",
+  "task_author_provider": "claude",
+  "reviewer_provider": "claude",
+  "reviewer_model": "claude-opus-5-5",
+  "reviewer_session": "13decdde-7732-48d7-8bd7-12ae2dd46268",
+  "invocation_id": 659,
+  "reviewed_at": "2026-12-25T12:44:51+01:00",
+  "independence": "same-provider",
+  "revision": 0,
+  "reviewed_patch_sha256": "c556c48c7e81bb3a51f4552b08bef33dde5ea2be1b8b67896cd8dee83187c6e5",
+  "integrated_revision": false,
+  "commit_sha": null,
+  "pr": null,
+  "verdict": "revise",
+  "review": {
+    "verdict": "revise",
+    "summary": "The checkpointing tool, the equivalence controls and the combiner smoke test hold up under independent reproduction. Every preregistered control result I re-ran matched (C1–C6 and the repository checks). I also exercised the regeneration redo branch, which the author left untested, and it reproduces REPRO bit for bit. Disabling it changes E_tot in the 10th digit, so the branch is needed and the REPRO check discriminates. The B_alg vs B3 explanation reproduces exactly in my own rational recomputation. No G_h16 bound, eta, rho or verdict was computed. No frozen file, sealed PREREG, upstream tool or threshold was changed, and every written file is inside scope_paths.\n\nOne major defect remains, in the stage-4 wrapper combine4.py that stage 4b is meant to use. In the realistic case where the segment-1 start gate fails, run_seg.sh writes only a STOP gate record and an 'S1 end' line. stamps4 then gives NOT-CERTIFIED, but the sealed PREREG §3 requires NOT-RUN (operational). An operational failure would be reported in a certificate-outcome category, which goes against the task's failure criterion and against the report's statement that stamps4 'implements PREREG §3 exactly'. C6 missed this because mutation M12 keeps the process records after a STOP gate, which the real runner never produces.\n\nA related hazard: one extra run_seg.sh call after every process has finished turns a valid, complete record set into NOT-CERTIFIED. The PREREG's no-re-run rule would make that loss irreversible. There are also minor problems: undisclosed departures from the sealed PREREG §5 execution order, a regression case that does not test the rule it describes, and unchecked T_end consistency. All are fixable inside scope, and none affects the equivalence evidence, so the verdict is revise.",
+    "findings": [
+      {
+        "id": "F1",
+        "severity": "major",
+        "target": "sim/lab/b6d/alg_bound_s4a_t1225-e152b2/combine4.py (stamps4) together with run_seg.sh s1 mode; REPORT §7 claim 'stamps4 implements PREREG §3 exactly'; C6 mutation M12",
+        "finding": "A realistic segment-1 runtime-gate failure maps to NOT-CERTIFIED instead of the NOT-RUN (operational) required by the sealed PREREG §3 ('a first-segment gate with STOP or remaining < 50' -> notrun). On STOP, run_seg.sh writes only 'GATE4 seg=1 ... -> STOP' and 'S1 end' and launches no process. stamps4 evaluates gate decisions only for segment numbers that some process ran (`for k in sorted(ran)`), so the failed gate never reaches `notrun`. Meanwhile 'S1 start/end lines missing' and 'no segment record for …' go into `bad`. Stage 4b would therefore report an operational failure under a certificate-outcome category. C6 did not catch this because M12 flips the gate to STOP but keeps the synthetic process records, a state the real runner never produces.",
+        "evidence": "Reviewer run in scratch, using an empty BINDIR so nothing could be computed: `T_END_UTC=<now+20min> bash run_seg.sh s1 $LAB_SCRATCH/rev/emptybin $LAB_SCRATCH/rev/gate1` -> 'GATE4 seg=1 ... remaining_min=20.00 required=50 -> STOP', 'S1 end …', rc=3. Then `python3 -I combine4.py $LAB_SCRATCH/rev/gate1 …` -> 'NOT-CERTIFIED, S1 start/end lines missing; no segment record for S1_R23; … GC_S1_R24'. Code: combine4.py gate loop iterates over `ran` only; run_seg.sh writes 'S1 start' only when the decision is START.",
+        "confidence": "high",
+        "requested_action": "Make stamps4 put any recorded gate with STOP or failed arithmetic into `notrun`, including gates for segments in which no process ran. Accept a seg-1 STOP record without an 'S1 start' line or process records as NOT-RUN (operational), as PREREG §3 states. Add a regression mutation built from real run_seg.sh output (seg-1 STOP, no processes) and one for a later-segment STOP, both expecting NOT-RUN. Re-run C6, update SHA256SUMS and correct the REPORT §7 statement. The sealed PREREG needs no change, because the fix brings the code into line with it."
+      },
+      {
+        "id": "F2",
+        "severity": "minor",
+        "target": "sim/lab/b6d/alg_bound_s4a_t1225-e152b2/run_seg.sh (s1 mode) with combine4.py",
+        "finding": "One extra run_seg.sh s1 call after all processes have exited 0 still evaluates and records a START gate for a new segment and appends a second 'S1 end' line. stamps4 then flags 'duplicate S1 end line; seg 3 gate START but no segment ran', and a valid, complete record set becomes NOT-CERTIFIED. The PREREG §2 no-re-run rule would make this operator slip irreversible for stage 4b.",
+        "evidence": "Reviewer script $LAB_SCRATCH/rev/py/extra_call.py: the synthetic complete P1 smoke segdir gives BOUND-BELOW-MARGIN. After one extra `run_seg.sh s1 <emptybin> <segdir>` it gives 'NOT-CERTIFIED | duplicate S1 end line; seg 3 gate START but no segment ran'.",
+        "confidence": "high",
+        "requested_action": "Have run_seg.sh exit early, before writing any gate or S1 record, when no process is resumable, i.e. when 'S1 end' is already present or no job's last record is exit=75. Add the matching regression case."
+      },
+      {
+        "id": "F3",
+        "severity": "minor",
+        "target": "REPORT.md (no deviations section) vs PREREG.md §5 'Order (binding)'",
+        "finding": "The sealed PREREG says 'any departure is a numbered deviation in REPORT.md', but the execution order departed from §5 and this is not disclosed. First, C5 (G_h16 throughput, 11:33:08–11:33:43Z) ran before C4 (11:35:32Z) and C6 (11:36Z); §5 lists C4 and C6 as step 4 and C5 as step 5. Second, C2 ran concurrently with C1 segments 2–7, whereas §5 allows C2 in parallel with the first C1 segment and then the remaining C1 segments. Neither departure affects any result: the controls are deterministic, C5 is timing only, and C5 was not concurrent with the repository checks.",
+        "evidence": "runs.json timestamps for C5, C4, C6 and 'C1-seg2..7 + C2'; PREREG §5; grep for 'deviation' in REPORT.md finds nothing.",
+        "confidence": "high",
+        "requested_action": "Add a numbered deviations section to REPORT.md disclosing both order departures and why they do not matter."
+      },
+      {
+        "id": "F4",
+        "severity": "minor",
+        "target": "regress4.py mutation M25; REPORT §7",
+        "finding": "M25 is described as a 'pass-through: altered REPRO string, which the stage-3 logic rejects'. It is actually rejected by the GRADCHECK-REPRO-equals-R24-REPRO check ('GRADCHECK evidence incomplete'), not by the ladder.csv REPRO byte match. The author partly disclosed this. So the regression suite as published never shows the ladder byte-match path rejecting tampered evidence. The suite also checks only the verdict class, not the triggering rule.",
+        "evidence": "regress4.csv M25 reason 'GRADCHECK evidence incomplete'. Reviewer mutation X1 (altered E_tot in S1_R23 REPRO, no GC cross-check) -> 'NOT-CERTIFIED | repro mismatch R23 E_tot', showing that path works but is untested by C6.",
+        "confidence": "high",
+        "requested_action": "Add a mutation that alters a REPRO field in R23 or R25, where there is no GRADCHECK cross-check, and check the intended reason substring for each mutation as well as the class."
+      },
+      {
+        "id": "F5",
+        "severity": "suggestion",
+        "target": "combine4.py stamps4",
+        "finding": "Two consistency checks are missing, though PREREG §3 does not require them. (a) T_end is not checked for consistency across GATE4 records or against S1 start, so a gate record with a different, later T_end and a matching remaining_min is accepted. (b) Earlier segment stdouts are not checked to be byte prefixes of the final output, which would be a cheap in-4b determinism check of resume re-printing.",
+        "evidence": "Reviewer mutations X3 (second gate with T_end +120 min, remaining_min=180) and X4 (seg1 stdout altered so it is no longer a prefix) both still gave BOUND-BELOW-MARGIN on the P1 smoke data.",
+        "confidence": "high",
+        "requested_action": "Consider adding both checks, mapped to NOT-CERTIFIED, and record them as an addition that does not change the sealed S1 rules. Otherwise list them as limitations."
+      },
+      {
+        "id": "F6",
+        "severity": "suggestion",
+        "target": "REPORT §6 throughput projection",
+        "finding": "The 'worst case under caps' (≈1500 s) counts regeneration at the committed n ≤ 36423, not at its 10^6 cap (≈667 s). It also leaves out per-chunk barrier_slack and apply costs and the per-resume re-execution (assembly, observables, recomputing slack and apply for completed phases). The figure is correctly labelled a HYPOTHESIS and the arithmetic checks out, but 'worst case under caps' overstates its coverage.",
+        "evidence": "Reviewer recomputation: 36423×0.667 ms + 80000×3.67 ms + 160000×4.633 ms + 120000×3.67 ms ≈ 1499 s, matching the author's figure. The regen row uses committed n rather than the cap.",
+        "confidence": "medium",
+        "requested_action": "Reword to 'worst case under the sweep caps, given that regeneration reproduces the committed n'. Note the excluded overheads, and that a non-reproducing regeneration (already NOT-CERTIFIED) could need up to about 667 s more of wall time."
+      },
+      {
+        "id": "F7",
+        "severity": "suggestion",
+        "target": "REPORT.md header and §10; runs.json",
+        "finding": "The claim that the seal came before the first equivalence run and the first G_h16 computation rests only on self-recorded timestamps, which cannot be externally authenticated in this snapshot (the same caveat stage 3 records). There is also a small cross-reference error: the header says the end-of-task hash check is in §9, but it is at the end of §10.",
+        "evidence": "runs.json; stage-3 REPORT §8 third bullet; REPORT.md header text.",
+        "confidence": "medium",
+        "requested_action": "Carry the stage-3 caveat about authenticating timestamps into the open questions and fix the section reference."
+      }
+    ],
+    "reproduced": [
+      {
+        "cmd": "shasum -a 256 PREREG.md (stage 4a and stage 3), algb.cpp, e7_two_body_b6d_bc2.cpp; shasum -a 256 -c on the stage-1, stage-3 and stage-4a SHA256SUMS.txt (from repo root)",
+        "matched": true,
+        "notes": "Stage-4a PREREG 725178aa…00e2 OK; stage-3 PREREG 7e68597c…ae49 OK; algb.cpp 74c4f5d1…f04d; solver 6e55f910…72f5. All upstream and stage-4a checksum entries OK, at the start and at the end of the review."
+      },
+      {
+        "cmd": "diff -u algb.cpp algb_ckpt.cpp vs committed algb_ckpt.diff",
+        "matched": true,
+        "notes": "Identical apart from the header timestamps. 249 lines, 6 removed or replaced lines, as reported."
+      },
+      {
+        "cmd": "bash build.sh $LAB_SCRATCH/rev/bin",
+        "matched": true,
+        "notes": "build_id 289a6688c7b916d9, identical to the author's; Apple clang 21.0.0."
+      },
+      {
+        "cmd": "C1 with different deadlines: DEADLINE_S=5, then 25, then 33 per segment (run_seg.sh p1eq), C2 (run_seg.sh p1uni) concurrently; diff against raw_P1_R24.txt",
+        "matched": true,
+        "notes": "8 segments, 7 resumes, with checkpoints in barrier_E, barrier_norm (not covered by the author), adjoint_E ×3, adjoint_F and the MMS barrier. Both C1 and C2 differ from the committed raw only on line 23 (WALL). Every earlier segment stdout is a byte prefix of the final output."
+      },
+      {
+        "cmd": "Scratch variants of algb_ckpt.cpp with regen chunk CH=1432 and CH=859 (stop at local index 0 and 4), ALGB_DEADLINE_S=12",
+        "matched": true,
+        "notes": "The redo branch fired (CKPT_REGEN_REDO,k=17184,local=0 and k=17180,local=4), and the REPRO line is byte-identical to the committed raw_P1_R24.txt line 1. This is the first exercise of a branch the author did not test."
+      },
+      {
+        "cmd": "Discriminating control: CH=1432 variant with the redo branch disabled",
+        "matched": true,
+        "notes": "As expected, REPRO differs: E_tot 4.861171494051769e+01 vs 4.861171495254563e+01. The redo branch is necessary, and the REPRO byte match is sensitive to this error."
+      },
+      {
+        "cmd": "C3 variants: bit flip at byte 5000000, truncation by 1 byte, args R=25, GRADCHECK flag added",
+        "matched": true,
+        "notes": "All four exit 3 with 0 stdout lines and diagnostics (checksum mismatch, truncated checkpoint, and identity mismatch ×2)."
+      },
+      {
+        "cmd": "python3 -I smoke4.py $LAB_SCRATCH/rev/smoke $LAB_SCRATCH/rev/smoke_bounds.csv",
+        "matched": true,
+        "notes": "Byte-identical to the committed smoke_bounds.csv: B_alg 5.873620e-04, B_tot 5.884689e-04, rel diff 1.703e-07, BOUND-BELOW-MARGIN."
+      },
+      {
+        "cmd": "Independent exact-rational recomputation of P1 B_alg (reviewer script $LAB_SCRATCH/rev/py/indep_balg.py)",
+        "matched": true,
+        "notes": "Unwidened 5.873618539e-4 pp; with the stage-3 half-unit widening 5.873619172e-4 pp, which rounds up to 5.873620e-4. 100(X̂−1)=1.9015064519 gives margin 1.5064519e-3. This confirms the author's explanation."
+      },
+      {
+        "cmd": "python3 -I regress4.py $LAB_SCRATCH/rev/regress …",
+        "matched": true,
+        "notes": "28 cases, 0 failures; classes identical to the committed regress4.csv."
+      },
+      {
+        "cmd": "Reviewer extra mutations X1–X5 ($LAB_SCRATCH/rev/py/extra_mut.py)",
+        "matched": false,
+        "notes": "X1 (REPRO tamper in R23), X2 (rho tamper) and X5 (empty GC output) were rejected as expected. X3 (inconsistent T_end) and X4 (non-prefix earlier segment) were accepted (F5; not required by the PREREG)."
+      },
+      {
+        "cmd": "Realistic seg-1 gate STOP via run_seg.sh s1 (empty BINDIR) + combine4.py",
+        "matched": false,
+        "notes": "Gives NOT-CERTIFIED, where the sealed PREREG §3 requires NOT-RUN (operational): finding F1."
+      },
+      {
+        "cmd": "Extra run_seg.sh s1 call after a complete synthetic run + combine4",
+        "matched": false,
+        "notes": "A valid BOUND-BELOW-MARGIN record set becomes NOT-CERTIFIED: finding F2."
+      },
+      {
+        "cmd": "ALGB_THROUGHPUT=2000 algb_ckpt 64 80 0.16 two 24 two (single process) + forbidden-token grep",
+        "matched": true,
+        "notes": "regen 1.070 s, SOR A 6.868 s, SOR Aᵀ 8.774 s, against the author's 1.037/6.631/8.488 s (within about 4%). The grep is empty."
+      },
+      {
+        "cmd": "Repository checks with binaries built in $LAB_SCRATCH/rev/repo2 and PYTHONDONTWRITEBYTECODE=1 stage0 commands",
+        "matched": true,
+        "notes": "verify: SUMMARY: 30 passed, 0 failed. replay-check: 82 passed, 0 failed, boundary self-test 11/11, --self-test-fail exit 1 as required. stage0-verify: VERIFIED OK at both optimization levels, negative corruption control passed."
+      }
+    ],
+    "claim_dispositions": [
+      {
+        "statement": "7-segment segmented run and uninterrupted run of algb_ckpt on P1 R=24 are byte-identical to raw_P1_R24.txt except line 23 (WALL)",
+        "disposition": "supported",
+        "notes": "Reproduced, including with a different deadline schedule (8 segments, 7 resumes) that also checkpoints the norm barrier. Scoped to G_ref and this toolchain, as the author states."
+      },
+      {
+        "statement": "Chunked regeneration with hook-located stop and redo reproduces one uncapped call bit for bit, including stats (DERIVATION)",
+        "disposition": "supported",
+        "notes": "I checked premises P1–P3 against solver lines 292–339: stats->iters = iter+1, the hook is called before the stop test, and per-call constants are recomputed. The redo branch, which the author did not exercise, was exercised by the reviewer's chunk-size variants and reproduces REPRO. Disabling it breaks REPRO."
+      },
+      {
+        "statement": "Barrier/adjoint resume continues the identical operation sequence",
+        "disposition": "supported_with_caveats",
+        "notes": "The code review agrees: the stored state is exactly what the next iteration reads, the deque keeps references stable, and completed phases recompute slack and apply on identical vectors. It is confirmed numerically only on G_ref with this compiler."
+      },
+      {
+        "statement": "Corrupted, truncated and foreign-argument checkpoints are refused with exit 3, diagnostic and no stdout",
+        "disposition": "supported",
+        "notes": "Reproduced, with different corruption offsets and an additional GRADCHECK-flag identity case. Protection is against accidental corruption only: a re-hashed tampered file would be accepted, which is acceptable for this threat model."
+      },
+      {
+        "statement": "Stage-3 s1() reproduces stage-1 P1 B3: B_alg 5.873620e-4 vs 5.873619e-4, rel 1.7e-7 within 1e-4; B_tot 5.884689e-4; P1 BOUND-BELOW-MARGIN under stage-3 rules",
+        "disposition": "supported",
+        "notes": "Byte-identical rerun. I checked the substitution list against ladder.csv lines 3/5/7/9 and verdict.csv line 28. Correctly scoped as a combiner check, not new evidence about P1."
+      },
+      {
+        "statement": "B_alg−B3 difference is half-unit widening plus upward rounding; B_tot−B_alg is the stage-3 evaluation allowances",
+        "disposition": "supported",
+        "notes": "Independently recomputed: unwidened 5.87361854e-4 and widened 5.87361917e-4, which rounds up to 5.873620e-4."
+      },
+      {
+        "statement": "Stage 4b needs ≈1500 s per process worst case, 4 segments, and fits one invocation if segment 1 starts within 10 min (HYPOTHESIS)",
+        "disposition": "supported_with_caveats",
+        "notes": "The timing reproduces within about 4% and the arithmetic is correct. 'Worst case' assumes regeneration reproduces the committed n and leaves out per-chunk and resume overheads (F6). It is properly labelled a HYPOTHESIS."
+      },
+      {
+        "statement": "combine4.py maps segment records to stage-3 S1 status semantics fail-closed; 28/28 regression cases as expected",
+        "disposition": "supported_with_caveats",
+        "notes": "28/28 reproduced and the mapping is fail-closed (it never certifies on bad records). But it does not implement PREREG §3 exactly: a realistic seg-1 gate STOP gives NOT-CERTIFIED instead of NOT-RUN (F1), an extra runner call destroys a valid run (F2), and M25 tests a different rule than described (F4)."
+      },
+      {
+        "statement": "Whether the S1 algebraic-error bound lies below the 0.0263 pp margin (OPEN_QUESTION)",
+        "disposition": "supported",
+        "notes": "Correctly left open. I confirmed that no G_h16 bound, eta, rho or verdict quantity appears in the committed artifacts or in my throughput reproduction."
+      },
+      {
+        "statement": "PREREG sealed before the first equivalence run and the first G_h16 computation; hash unchanged at end",
+        "disposition": "supported_with_caveats",
+        "notes": "The hash is verified now. The ordering rests on self-recorded timestamps that this snapshot cannot authenticate. Two undisclosed departures from the §5 order (F3) do not affect the seal-before-computation property."
+      },
+      {
+        "statement": "Repository checks pass (verify, replay-check, stage0-verify)",
+        "disposition": "supported",
+        "notes": "Re-run independently with build products in scratch; the summary lines match."
+      }
+    ],
+    "independence_note": "I did not write any of this work. From the author's sources I rebuilt algb_ckpt in my own scratch directory (data/lab/scratch/rev) and got the same build id. I regenerated the source diff and confirmed it matches the committed one. I re-ran C1 with a different deadline schedule (8 segments, 7 resumes, including the norm-barrier phase) and C2 concurrently, and diffed both against the committed stage-1 raw. I re-ran C3 with different corruption offsets and an extra identity case. I wrote and ran scratch tool variants with altered regeneration chunk sizes to exercise the untested redo branch, plus a redo-disabled discriminating control. I re-ran smoke4.py and regress4.py. I recomputed B_alg in exact rationals with my own script, with and without widening. I wrote extra mutation scripts (X1–X5, an extra runner call, and a realistic seg-1 gate STOP produced by the real run_seg.sh with an empty binary directory, so nothing was computed). I re-ran a single-process G_h16 throughput measurement (timing only, forbidden-token grep empty) and the three repository checks with binaries in scratch. I read the solver routine to check the regeneration derivation's premises, and I read stage-3 combine.py s1() to check the smoke-test substitutions. No external references are cited, so none needed verification. I wrote nothing outside data/lab/scratch."
+  },
+  "note": "Recorded verbatim by the lab runner from its local invocation log, under owner decision OD-003 (option A). This record is provenance only. It does not change the status of any claim; claims-register updates require a reviewed lab PR.",
+  "revision_note": "This review is of an earlier revision whose patch is not the integrated one; the integrated revision has its own record."
+}

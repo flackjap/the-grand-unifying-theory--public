@@ -1,0 +1,2 @@
+CKPT_RESUME,seg=3,phases=5,last_phase=4,last_kind=adjoint,last_done=0,i0=26000
+CKPT_SAVED,seg=3,phase=6,kind=barrier,i0=21000,i1=42,elapsed=482.10

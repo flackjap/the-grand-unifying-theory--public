@@ -1,0 +1,163 @@
+{
+  "schema": "gutlab-review-record/1",
+  "task_id": "t1225-91c627",
+  "task_title": "B6d algebraic-error closure, stage 3: decide S3 (G_h32 R0=36 X3, origin rows) under a reproduction rule fixed in advance, and certify S1 (G_h16 R0=24 X3, two-centre rows) behind a preregistered runtim",
+  "track": "B",
+  "task_author_provider": "claude",
+  "reviewer_provider": "codex",
+  "reviewer_model": "default",
+  "reviewer_session": "01a2accc-7ab7-7330-a1a3-27efede4db90",
+  "invocation_id": 654,
+  "reviewed_at": "2026-12-25T11:43:31+01:00",
+  "independence": "cross-provider",
+  "revision": 2,
+  "reviewed_patch_sha256": "1d7b36a75a16e2c1abaf372b81ddb2fef0a0258700b8359c483d4292feb9453b",
+  "integrated_revision": false,
+  "commit_sha": null,
+  "pr": null,
+  "verdict": "revise",
+  "review": {
+    "verdict": "revise",
+    "summary": "The committed S3 bound and outward-rounded enclosure reproduce independently. S1 remains operationally undecided. Two major fail-closed defects remain in the combiner, and the documented fresh-run staging procedure conflicts with the revised timestamp validation. All three repository checks passed with the specified Python toolchain. The patch stays within scope and changes no frozen files or acceptance thresholds.",
+    "findings": [
+      {
+        "id": "F1",
+        "severity": "major",
+        "target": "sim/lab/b6d/alg_bound_s3_t1225-91c627/combine.py:155–175, EVAL and PREMISE dimension validation",
+        "finding": "NUMERICAL_OBSERVATION — The combiner accepts inconsistent grid dimensions that reduce the certified evaluation allowance. It compares two reported node counts with each other without checking their product against the reported grid dimensions.",
+        "evidence": "In a scratch copy of h32_two35.txt, replacing both occurrences of 100200 with 10020 leaves REPRO Nr=200,Nz=501. Running python3 -I combine.py on the corrupted directory still gives BOUND-BELOW-MARGIN, with B_eval reduced from 1.377e-06 to 7.576e-07 pp and B_tot reduced to 3.196903e-04 pp. algb2.cpp:29,281–282 explicitly defines N=Nr*Nz. The imported run_algb2.py:280–286 uses N in the rounding allowance.",
+        "confidence": "high",
+        "requested_action": "Require the reported node count to equal Nr*Nz and the preregistered grid dimensions for each applicable file. Apply equivalent checks to S1 and add regression mutations that jointly alter EVAL.N and PREMISE.n."
+      },
+      {
+        "id": "F2",
+        "severity": "major",
+        "target": "sim/lab/b6d/alg_bound_s3_t1225-91c627/combine.py:92–180,228–238,257–342 and negative-control gates",
+        "finding": "NUMERICAL_OBSERVATION — Missing MMS operands and contradictory barrier negative-control evidence can still pass certification. The published corruption suite does not cover these cases.",
+        "evidence": "Deleting `,dE=7.316e-07` from MMS case 0 in h32_two35.txt retained BOUND-BELOW-MARGIN. `_rel_flag` returns False when an operand is missing. Separately, changing NEG_c_half_barrier min_slack from -1.533e-11 to +1.533e-11 retained BOUND-BELOW-MARGIN and produced `S3,h32_two35,(iii-c) half barrier rejected,1.533e-11,PASS`. The tool at algb2.cpp:374 computes rejected=(sl<=0), so the positive slack contradicts the flag. The stage-1 tool has the same predicate at algb.cpp:342.",
+        "confidence": "high",
+        "requested_action": "Validate mandatory keys for each record before evaluating consistency. Recompute NEG_a, NEG_b and NEG_c rejection predicates from their operands in both formats, with appropriate serialization handling. Add deletion and contradictory-operand regression cases."
+      },
+      {
+        "id": "F3",
+        "severity": "minor",
+        "target": "sim/lab/b6d/alg_bound_s3_t1225-91c627/README.md fresh-run instructions and REPORT.md §6 D6, C9",
+        "finding": "NUMERICAL_OBSERVATION — Staging historical S1 evidence alongside a genuinely later S3 run cannot reproduce the complete committed bounds.csv under revision 2's chronology checks.",
+        "evidence": "Keeping the committed S3 timestamps reproduces the staging demonstration. Moving only the S3 stamps to 10:34–10:35 UTC and staging the committed S1 evidence adds `gate evaluated before S3 ended` to the S1 reason. The reported fresh run at 10:09:58–10:11:33 UTC also follows the committed S1 gate at 09:37:40 UTC. combine.py enforces this ordering at lines 449–451.",
+        "confidence": "high",
+        "requested_action": "Document full-file reproduction using the complete original evidence set. Restrict fresh-run comparisons to S3 results and explain that mixing timestamps from different invocations produces a chronology diagnostic. Preserve the gate check."
+      },
+      {
+        "id": "F4",
+        "severity": "minor",
+        "target": "research/track-b/B6d-two-body-solver-control/alg-bound-s3-t1225-91c627/REPORT.md:15,110",
+        "finding": "DERIVATION — The absolute-sum check supplies a lower consistency bound, not proof that no understatement occurred. Two numerical upper bounds in the limitation paragraph are rounded down.",
+        "evidence": "Decimal evaluation of the committed EVAL strings gives maximum E_abs/|E_tot|-1 = 5.617058421951e-15 and F_abs/|F_raw|-1 = 1.80104738247252e-4. These exceed the stated inequalities of 5.6e-15 and 1.8e-4. Section 4 itself acknowledges undetectable understatements.",
+        "confidence": "high",
+        "requested_action": "Use outward-rounded upper bounds or approximation signs, qualify the opening claim consistently with §4, and show the propagation calculation underlying the approximate 2.5e-10 pp sensitivity."
+      }
+    ],
+    "reproduced": [
+      {
+        "cmd": "shasum -a 256 -c PREREG.sha256.txt and SHA256SUMS.txt, using their repository-relative paths",
+        "matched": true,
+        "notes": "PREREG hash and all 19 data entries passed. The timestamp line produces the disclosed format warning. All six preregistered source hash prefixes and suffixes matched."
+      },
+      {
+        "cmd": "python3 -I sim/lab/b6d/alg_bound_s3_t1225-91c627/combine.py data/lab/b6d/alg_bound_s3-t1225-91c627/raw $LAB_SCRATCH/rev/out; cmp all four CSVs",
+        "matched": true,
+        "notes": "All four CSVs byte-identical. No reproduction mismatches or baseline control failures."
+      },
+      {
+        "cmd": "python3 -I sim/lab/b6d/alg_bound_s3_t1225-91c627/regress.py data/lab/b6d/alg_bound_s3-t1225-91c627/raw data/lab/b6d/alg_bound_s3-t1225-91c627/bounds.csv $LAB_SCRATCH/rev/reg",
+        "matched": true,
+        "notes": "66 mutations plus baseline, repro-schema and validator smoke, 0 failures. Regression output byte-identical."
+      },
+      {
+        "cmd": "python3 -IB -c 'load combine.py with runpy and validate the 20 specified stage-1/2/3 files'",
+        "matched": true,
+        "notes": "20 files accepted, including three empty S1 outputs. An initial here-document command was blocked by temporary-file permissions and was rerun successfully with -c."
+      },
+      {
+        "cmd": "python3 -IB -c 'evaluate EVAL ratios with decimal.Decimal and independently propagate all eight S3 corners at 55-digit precision'",
+        "matched": true,
+        "notes": "B_tot=0.00032030888611785219 pp, margin=0.008169331939087954 pp, enclosure [1.89152466720613175,1.89215097694633280] %. The published rounding is conservative."
+      },
+      {
+        "cmd": "Scratch S3-only replay, then stage committed S1 files and rerun combine.py",
+        "matched": true,
+        "notes": "Using original S3 timestamps reproduced the reported S1-only difference before staging and all four files after staging. Later S3 timestamps expose F3."
+      },
+      {
+        "cmd": "Scratch mutations of h32_two35.txt followed individually by python3 -I combine.py",
+        "matched": false,
+        "notes": "Jointly reduced node counts, missing MMS dE, and positive half-barrier slack all incorrectly retained certification. An additional E_abs=0e+03 control was correctly rejected."
+      },
+      {
+        "cmd": "make verify on scratch copy",
+        "matched": true,
+        "notes": "30 passed, 0 failed."
+      },
+      {
+        "cmd": "make replay-check on scratch copy",
+        "matched": true,
+        "notes": "82 passed, 0 failed. Boundary controls 11/11. Deliberate failure exited 1 as required."
+      },
+      {
+        "cmd": "PATH=/opt/homebrew/bin:$PATH PYTHONDONTWRITEBYTECODE=1 make stage0-verify on scratch copy",
+        "matched": true,
+        "notes": "VERIFIED OK at both optimization levels, exit 0. An initial run with the default system Python failed on unsupported type-union syntax. The specified Python 3.14.8 toolchain passed."
+      }
+    ],
+    "claim_dispositions": [
+      {
+        "statement": "S3 is BOUND-BELOW-MARGIN with the published bound and enclosure.",
+        "disposition": "supported_with_caveats",
+        "notes": "NUMERICAL_OBSERVATION over the inherited DERIVATION. Independently reproduced from the committed raw evidence and all eight corners. F1 and F2 concern acceptance of corrupted evidence. They do not demonstrate an incorrect committed S3 value."
+      },
+      {
+        "statement": "S1 is NOT-RUN (operational) after three 1200-second alarms.",
+        "disposition": "supported_with_caveats",
+        "notes": "NUMERICAL_OBSERVATION from stamps, empty outputs and runs.json. The gate arithmetic and three 142 exits are consistent. Historical execution and seal chronology cannot be independently authenticated from this snapshot. No S1 certificate was inferred."
+      },
+      {
+        "statement": "The absolute sums obey the triangle-inequality consistency bound under the stated rounding model.",
+        "disposition": "supported_with_caveats",
+        "notes": "DERIVATION from the tool's nonnegative weights and summands. The check cannot detect every understatement. The inherited external rounding reference was not independently retrieved in this session."
+      },
+      {
+        "statement": "Undetectable absolute-sum understatement changes B_eval by at most about 2.5e-10 pp.",
+        "disposition": "supported_with_caveats",
+        "notes": "The scale is consistent with the committed ratios, but the displayed ratio inequalities require correction and the sensitivity estimate needs explicit propagation."
+      },
+      {
+        "statement": "The revised combiner rejects all 66 published corruptions.",
+        "disposition": "supported",
+        "notes": "NUMERICAL_OBSERVATION independently reproduced. The broader fail-closed requirement remains unmet by F1 and F2."
+      },
+      {
+        "statement": "The validator accepts 20 genuine tool files.",
+        "disposition": "supported",
+        "notes": "NUMERICAL_OBSERVATION independently reproduced, including three empty files whose substantive completeness is handled separately."
+      },
+      {
+        "statement": "Fresh S3 reproduction and staging of S1 evidence support the documented full-file comparison.",
+        "disposition": "supported_with_caveats",
+        "notes": "The original-timestamp stand-in works. The proposed mixed-invocation comparison fails chronology consistency as described in F3. I did not rerun the historical solver jobs."
+      },
+      {
+        "statement": "Only S1 remains undecided among P1 and S1–S4.",
+        "disposition": "supported_with_caveats",
+        "notes": "DERIVATION from the committed stage-1 and stage-2 bounds tables and the reproduced S3 result. Scope is limited to the stated discrete-system algebraic and evaluation errors."
+      },
+      {
+        "statement": "All mandatory repository checks pass.",
+        "disposition": "supported",
+        "notes": "NUMERICAL_OBSERVATION independently reproduced with Apple clang 21.0.0 and Python 3.14.8. The default Python environment initially failed as disclosed above."
+      }
+    ],
+    "independence_note": "I independently inspected the patch paths, preregistration, recorded chronology, solver and tool hash identities, inherited certificate formulas, control predicates and prior bounds tables. I re-derived the affine energy dependence, quadratic force remainder structure, estimator sign, denominator condition and corner propagation, and independently calculated the eight S3 corners using Decimal arithmetic. I reran the combiner, published regressions, validator checks, staging comparison, hashes and repository checks, and introduced additional scratch-only counterexamples. I did not rerun the long solver jobs or independently authenticate historical timestamps. The author supplied no external references directly. I checked the relevant internal sources, while the inherited external rounding reference remains unverified. No changed frozen file, weakened threshold or out-of-scope durable patch path was found. The findings concern certification of these discrete systems only and imply nothing about the foundational hypothesis."
+  },
+  "note": "Recorded verbatim by the lab runner from its local invocation log, under owner decision OD-003 (option A). This record is provenance only. It does not change the status of any claim; claims-register updates require a reviewed lab PR.",
+  "revision_note": "This review is of an earlier revision whose patch is not the integrated one; the integrated revision has its own record."
+}

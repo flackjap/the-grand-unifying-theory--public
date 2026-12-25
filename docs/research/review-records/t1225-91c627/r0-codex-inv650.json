@@ -1,0 +1,178 @@
+{
+  "schema": "gutlab-review-record/1",
+  "task_id": "t1225-91c627",
+  "task_title": "B6d algebraic-error closure, stage 3: decide S3 (G_h32 R0=36 X3, origin rows) under a reproduction rule fixed in advance, and certify S1 (G_h16 R0=24 X3, two-centre rows) behind a preregistered runtim",
+  "track": "B",
+  "task_author_provider": "claude",
+  "reviewer_provider": "codex",
+  "reviewer_model": "default",
+  "reviewer_session": "01a2aca5-ee50-71b3-a691-5a455fc348d4",
+  "invocation_id": 650,
+  "reviewed_at": "2026-12-25T11:01:24+01:00",
+  "independence": "cross-provider",
+  "revision": 0,
+  "reviewed_patch_sha256": "4a3df05b7ffa299dda78ebf9d2d14040f972e661a3d1e70eccc297680be47b29",
+  "integrated_revision": false,
+  "commit_sha": null,
+  "pr": null,
+  "verdict": "revise",
+  "review": {
+    "verdict": "revise",
+    "summary": "The S3 numerical result independently reproduces, and S1 is correctly recorded as operationally undecided. Three fixable problems prevent acceptance: the combiner accepts invalid certificate evidence, ignores recorded process failures, and produces a malformed reproduction table. All mandatory repository checks passed with the documented toolchain. No frozen-file or write-scope violation was found.",
+    "findings": [
+      {
+        "id": "F1",
+        "severity": "major",
+        "target": "sim/lab/b6d/alg_bound_s3_t1225-91c627/combine.py:50-102, 152-319; regress.py",
+        "finding": "NUMERICAL_OBSERVATION — The combiner does not fail closed on invalid numerical evidence or contradictory fields. This affects the integrity of the certificate pipeline even though the original S3 evidence reproduces.",
+        "evidence": "In independent scratch copies, negating rho on the DWR,F_ext record in h32_two36.txt still produced BOUND-BELOW-MARGIN with B_tot=3.203087e-04 pp. Replacing offdiag_positive=0 with offdiag_positive=1,offdiag_positive=0 in h32_two35.txt also retained certification. The imported parser overwrites duplicate keys, and the box construction accepts negative radii. The new S1 parser and box construction have analogous weaknesses.",
+        "confidence": "high",
+        "requested_action": "Add strict raw-record validation in the stage-3 wrapper before invoking the unchanged earlier tools. Reject duplicate keys, invalid or nonfinite numerical values, negative error radii and inconsistent interval endpoints. Add discriminating regression mutations for these cases, then regenerate the evidence and disclose the change."
+      },
+      {
+        "id": "F2",
+        "severity": "major",
+        "target": "sim/lab/b6d/alg_bound_s3_t1225-91c627/combine.py:50-102, 152-164; README.md foreground commands; PREREG.md §6",
+        "finding": "NUMERICAL_OBSERVATION — Process exit status is not enforced by the combiner, contrary to the sealed operational rule.",
+        "evidence": "Changing h32_two35 exit=0 to exit=142 in a scratch copy of raw/stamps_s3.txt retained S3 BOUND-BELOW-MARGIN. Neither combiner branch reads the process stamps. The README commands use an unqualified wait and do not generate the committed individual exit-status records. A failed process leaving complete-looking output can therefore be certified.",
+        "confidence": "high",
+        "requested_action": "Provide a reproducible foreground runner that records individual exit statuses and enforce the preregistered NOT-RUN outcome for failed or timed-out required processes. Validate the correspondence between status records and raw files. Add regression controls covering nonzero exit with otherwise complete evidence and missing or contradictory status evidence."
+      },
+      {
+        "id": "F3",
+        "severity": "major",
+        "target": "sim/lab/b6d/alg_bound_s3_t1225-91c627/combine.py:61,330,338; data/lab/b6d/alg_bound_s3-t1225-91c627/repro.csv",
+        "finding": "NUMERICAL_OBSERVATION — The reproduction table has inconsistent column counts, and its mismatch summary reads the wrong column for the imported rows.",
+        "evidence": "Python csv.reader returned 30 eight-field rows and four seven-field rows including the header. The header has seven fields. The imported rows contain an additional source column, so their match flags are at index 7 while combine.py tests index 6. Running the published E_tot corruption m06 directly produced 'repro mismatches: []'. The margin row also displays 0.0081693319 and 0.008169331939 with match=1 because the underlying comparison uses %.8g but the displayed regenerated value uses %.10g.",
+        "confidence": "high",
+        "requested_action": "Normalize all reproduction rows to one explicit schema containing the source, field, committed string, actual compared string and match flag. Preserve the sealed comparison precision. Make the mismatch summary use the normalized match column and add tests for row widths, literal string equality and detection of an altered tool-REPRO field."
+      },
+      {
+        "id": "F4",
+        "severity": "minor",
+        "target": "research/track-b/B6d-two-body-solver-control/alg-bound-s3-t1225-91c627/REPORT.md §2 and §6",
+        "finding": "DERIVATION — The report ambiguously states that Q_tot does not enter any bound formula and gives an inconsistent chronology for deviation D3.",
+        "evidence": "The imported cell_x implementation uses the committed Q_tot values in EQ and EQF for R=35 and 37. Only the change of reproduction source leaves those inputs unchanged. D3 says 'before any S1 data' while describing a change prompted by the existence of empty S1 output files. The author result describes that change as occurring after the unfinished run produced those files.",
+        "confidence": "high",
+        "requested_action": "Clarify that the reproduction-source change leaves the committed Q_tot inputs unchanged. Correct the D3 chronology and distinguish the initial S3 regression run from the subsequent regression run involving unfinished S1 files."
+      }
+    ],
+    "reproduced": [
+      {
+        "cmd": "shasum -a 256 -c research/track-b/B6d-two-body-solver-control/alg-bound-s3-t1225-91c627/PREREG.sha256.txt",
+        "matched": true,
+        "notes": "NUMERICAL_OBSERVATION — Hash verified from the repository root. The sealed_utc metadata produces the disclosed malformed-line warning. An initial invocation from the preregistration directory failed because the stored path is repository-relative."
+      },
+      {
+        "cmd": "shasum -a 256 -c data/lab/b6d/alg_bound_s3-t1225-91c627/SHA256SUMS.txt",
+        "matched": true,
+        "notes": "NUMERICAL_OBSERVATION — All listed data files verified. The six preregistered solver and tool hashes also matched their recorded prefixes and suffixes."
+      },
+      {
+        "cmd": "README.md g++ -O3 -std=c++17 -Wall builds of algb2, qdiag and algb, with binaries in $LAB_SCRATCH/s3",
+        "matched": true,
+        "notes": "NUMERICAL_OBSERVATION — Apple clang 21.0.0. Builds succeeded despite cache warnings."
+      },
+      {
+        "cmd": "README.md foreground S3 command for algb2 R=35,36,37, both GRADCHECK amplitudes and qdiag R=35,36,37",
+        "matched": true,
+        "notes": "NUMERICAL_OBSERVATION — Fresh certificate outputs matched apart from WALL. Fresh reproduction and premise tables matched byte-for-byte. The regenerated S3 bound and verdict matched."
+      },
+      {
+        "cmd": "ALGB_GRADCHECK=1 perl -e 'alarm 1200; exec @ARGV' $LAB_SCRATCH/s3/algb 64 80 0.16 two 24 two",
+        "matched": true,
+        "notes": "NUMERICAL_OBSERVATION — S1 GRADCHECK output matched byte-for-byte. I did not repeat the three 1200-second S1 certificate jobs or assign a new S1 verdict."
+      },
+      {
+        "cmd": "python3 -I sim/lab/b6d/alg_bound_s3_t1225-91c627/combine.py $D/raw $LAB_SCRATCH/out",
+        "matched": true,
+        "notes": "NUMERICAL_OBSERVATION — All four regenerated CSVs matched the committed files byte-for-byte, including the defective reproduction schema."
+      },
+      {
+        "cmd": "python3 -I sim/lab/b6d/alg_bound_s3_t1225-91c627/regress.py $D/raw $D/bounds.csv $LAB_SCRATCH/regress",
+        "matched": true,
+        "notes": "NUMERICAL_OBSERVATION — SUMMARY,17 mutations + baseline,0 failures. Output matched the committed regression file."
+      },
+      {
+        "cmd": "Independent Python Decimal calculation at precision 60 using committed ladder strings and raw DWR/EVAL records",
+        "matched": true,
+        "notes": "NUMERICAL_OBSERVATION — B_tot=0.0003203088861178522 pp, margin=0.008169331939087953 pp, enclosure endpoints 1.8915246672061317 and 1.8921509769463327 percent. All published outward roundings agree."
+      },
+      {
+        "cmd": "Scratch mutations of DWR rho, duplicate premise key and recorded exit status, followed by combine.py",
+        "matched": false,
+        "notes": "NUMERICAL_OBSERVATION — All three corruptions retained BOUND-BELOW-MARGIN. Findings F1 and F2."
+      },
+      {
+        "cmd": "make verify && make replay-check on a scratch copy of the Makefile and required source files",
+        "matched": true,
+        "notes": "NUMERICAL_OBSERVATION — 30 passed, 0 failed. Replay 82 passed, 0 failed. Boundary controls 11/11 passed. Deliberate corruption exited 1 as required."
+      },
+      {
+        "cmd": "PYTHONDONTWRITEBYTECODE=1 make stage0-verify",
+        "matched": false,
+        "notes": "NUMERICAL_OBSERVATION — Initial run with the environment's default Python 3.9.6 failed on unsupported union-type annotation syntax."
+      },
+      {
+        "cmd": "PATH=/opt/homebrew/bin:$PATH PYTHONDONTWRITEBYTECODE=1 make stage0-verify",
+        "matched": true,
+        "notes": "NUMERICAL_OBSERVATION — Python 3.14.8, VERIFIED OK at both optimization levels, negative controls PASS at both levels."
+      }
+    ],
+    "claim_dispositions": [
+      {
+        "statement": "The preregistration was sealed before evaluation and remained unchanged.",
+        "disposition": "supported_with_caveats",
+        "notes": "NUMERICAL_OBSERVATION — The current hash and recorded timestamps agree. The seal precedes the recorded first evaluation by 11 seconds. The sanitized snapshot cannot independently authenticate historical execution order or exclude an unrecorded earlier run."
+      },
+      {
+        "statement": "All 33 S3 compared strings reproduce byte-for-byte under the sealed rule.",
+        "disposition": "supported_with_caveats",
+        "notes": "NUMERICAL_OBSERVATION — Independent solver reproduction and inspection of the actual comparison expressions support the intended comparisons. The published CSV misaligns 30 records and displays a different precision for the margin. F3 requires correction."
+      },
+      {
+        "statement": "S3 is BOUND-BELOW-MARGIN with B_tot ≤ 3.203089e-04 pp and margin ≥ 8.169331939e-03 pp.",
+        "disposition": "supported",
+        "notes": "DERIVATION and NUMERICAL_OBSERVATION — Given the discrete systems, positive barriers, functional identities and stated rounding model, the independently reconstructed interval and fresh solves support the result. This concerns only the specified finite-grid algebraic and evaluation errors."
+      },
+      {
+        "statement": "The combiner fails closed and rejects all 17 published corruptions.",
+        "disposition": "supported_with_caveats",
+        "notes": "NUMERICAL_OBSERVATION — The specific 17 corruptions were rejected. The broader fail-closed claim is unsupported by the independent counterexamples in F1 and F2."
+      },
+      {
+        "statement": "S1 passed the runtime gate and is NOT-RUN (operational).",
+        "disposition": "supported_with_caveats",
+        "notes": "NUMERICAL_OBSERVATION — The recorded remaining time is 51 minutes 50 seconds. All three stamped main processes have exit 142 after 1200 seconds and empty outputs. The disclosed harness background transition is a procedural deviation. The operational outcome is consistent with the sealed rule and provides no evidence about the S1 finite-grid verdict."
+      },
+      {
+        "statement": "Stages 1–3 leave S1 as the only undecided draft-cited cell.",
+        "disposition": "supported_with_caveats",
+        "notes": "DERIVATION — The prior committed bounds tables support P1, S2 and S4. The independent S3 calculation supports the fourth numerical result. The stage-3 evidence pipeline still requires the corrections specified above."
+      },
+      {
+        "statement": "G_h16 cost exceeded linear scaling because of memory locality or contention.",
+        "disposition": "supported_with_caveats",
+        "notes": "HYPOTHESIS — The recorded 240.52-second G_ref run and the incomplete 1200-second G_h16 runs support a discrepancy from simple node-count scaling under the observed conditions. Neither proposed cause was measured. A timeout at 20 minutes also does not establish that the entire 10–25 minute planning range was too optimistic."
+      },
+      {
+        "statement": "The complete S1 combiner implements the preregistered stage-1 bound and gates.",
+        "disposition": "supported_with_caveats",
+        "notes": "CONDITIONAL_CONSTRUCTION — The principal formulas and record names agree with the cited stage-1 framework and preregistration. Complete G_h16 evidence was unavailable. The validation deficiencies in F1 and F2 apply to this branch too. The 1e-10 force evaluation allowance remains an explicit uncertified model assumption."
+      },
+      {
+        "statement": "All mandatory repository checks pass.",
+        "disposition": "supported",
+        "notes": "NUMERICAL_OBSERVATION — Independently reproduced with Apple clang 21.0.0 and Python 3.14.8. The patch contains 26 files confined to the three authorized directories. No frozen source, acceptance criterion or verification threshold was changed."
+      },
+      {
+        "statement": "The two cited repository reports support the reused derivations and route (a).",
+        "disposition": "supported",
+        "notes": "DERIVATION — Retrieved and inspected stage-1 REPORT.md §3 and stage-2 REPORT.md §§3 and 12. Both support the cited reuse. The earlier reports' external Higham and Berman–Plemmons references were not independently retrieved in this review. The M-matrix argument is self-contained, and the floating-point model is treated as a premise."
+      }
+    ],
+    "independence_note": "I independently checked the patch scope, source hashes, seal and data manifest, inspected both cited repository derivations and the solver's charge expression, re-derived the positive-barrier inverse argument, DWR sign and quadratic remainder, and ratio interval propagation. I rebuilt the unchanged tools, reran all S3 solves and diagnostics, reproduced the S1 gradient check, recomputed S3 with a separate 60-digit decimal calculation, regenerated the tables, ran the published regression suite and introduced three additional discriminating corruptions. I independently ran all mandatory repository checks in the sanctioned environment. I did not repeat the timed-out S1 main solves, authenticate the historical timestamps externally, or change any durable artifact. The review conclusions are confined to the specified discrete certificate and its evidence pipeline."
+  },
+  "note": "Recorded verbatim by the lab runner from its local invocation log, under owner decision OD-003 (option A). This record is provenance only. It does not change the status of any claim; claims-register updates require a reviewed lab PR.",
+  "revision_note": "This review is of an earlier revision whose patch is not the integrated one; the integrated revision has its own record."
+}

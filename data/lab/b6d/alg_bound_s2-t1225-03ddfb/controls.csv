@@ -1,0 +1,174 @@
+solve_or_cell,control,value,result
+r52_single0,"evidence completeness (each mandatory record exactly once, no unexpected record)",complete,PASS
+r52_single0,(iii-d) sign flip F_ext case 0,"NOT DISCRIMINATING (limitation, not a pass)",LIMITATION
+r52_single0,(iii-d) sign flip F_raw case 0,"NOT DISCRIMINATING (limitation, not a pass)",LIMITATION
+r52_single0,(iii-d) sign flip E_tot case 1,"NOT DISCRIMINATING (limitation, not a pass)",LIMITATION
+r52_single0,(iii-d) sign flip F_ext case 1,"NOT DISCRIMINATING (limitation, not a pass)",LIMITATION
+r52_single0,(iii-d) sign flip F_raw case 1,"NOT DISCRIMINATING (limitation, not a pass)",LIMITATION
+r52_single0,(iii-d) sign flip F_ext case 2,"NOT DISCRIMINATING (limitation, not a pass)",LIMITATION
+r52_single0,(iii-d) sign flip F_raw case 2,"NOT DISCRIMINATING (limitation, not a pass)",LIMITATION
+r52_single0,(i) assembly |res_tool-res_solver|<=allow,1.776e-15<=1.252e-13,PASS
+r52_single0,(ii) MMS componentwise+crude case 0,max_e_over_v=0.0368 viol=0,PASS
+r52_single0,(ii) MMS componentwise+crude case 1,max_e_over_v=0.0000 viol=0,PASS
+r52_single0,(ii) MMS componentwise+crude case 2,max_e_over_v=0.0015 viol=0,PASS
+r52_single0,(ii-DWR) E_tot case 0,absdev=2.467e-13 rho=6.131e-09,PASS
+r52_single0,(ii-DWR) F_ext case 0,absdev=3.753e-13 rho=8.527e-07,PASS
+r52_single0,(ii-DWR) F_raw case 0,absdev=3.753e-13 rho=8.527e-07,PASS
+r52_single0,(ii-DWR) E_tot case 1,absdev=3.658e-13 rho=6.529e-09,PASS
+r52_single0,(ii-DWR) F_ext case 1,absdev=7.012e-14 rho=8.595e-04,PASS
+r52_single0,(ii-DWR) F_raw case 1,absdev=7.012e-14 rho=8.595e-04,PASS
+r52_single0,(ii-DWR) E_tot case 2,absdev=4.382e-15 rho=1.184e-08,PASS
+r52_single0,(ii-DWR) F_ext case 2,absdev=3.409e-11 rho=1.658e-01,PASS
+r52_single0,(ii-DWR) F_raw case 2,absdev=3.409e-11 rho=1.658e-01,PASS
+r52_single0,(iii-a) shifted barrier rejected,-9.379e-09,PASS
+r52_single0,(iii-b) understated norm rejected,1.590326e+04,PASS
+r52_single0,(iii-c) half barrier rejected,-1.554e-11,PASS
+r52_single0,(iii-d) sign flip rejected E_tot case 0,discriminating,PASS
+r52_single0,(iii-d) sign flip rejected E_tot case 2,discriminating,PASS
+r52_two36,"evidence completeness (each mandatory record exactly once, no unexpected record)",complete,PASS
+r52_two36,(iii-d) sign flip F_ext case 0,"NOT DISCRIMINATING (limitation, not a pass)",LIMITATION
+r52_two36,(iii-d) sign flip F_raw case 0,"NOT DISCRIMINATING (limitation, not a pass)",LIMITATION
+r52_two36,(iii-d) sign flip E_tot case 1,"NOT DISCRIMINATING (limitation, not a pass)",LIMITATION
+r52_two36,(iii-d) sign flip F_ext case 1,"NOT DISCRIMINATING (limitation, not a pass)",LIMITATION
+r52_two36,(iii-d) sign flip F_raw case 1,"NOT DISCRIMINATING (limitation, not a pass)",LIMITATION
+r52_two36,(iii-d) sign flip E_tot case 2,"NOT DISCRIMINATING (limitation, not a pass)",LIMITATION
+r52_two36,(iii-d) sign flip F_ext case 2,"NOT DISCRIMINATING (limitation, not a pass)",LIMITATION
+r52_two36,(iii-d) sign flip F_raw case 2,"NOT DISCRIMINATING (limitation, not a pass)",LIMITATION
+r52_two36,(i) assembly |res_tool-res_solver|<=allow,1.776e-15<=1.221e-13,PASS
+r52_two36,(ii) MMS componentwise+crude case 0,max_e_over_v=0.0391 viol=0,PASS
+r52_two36,(ii) MMS componentwise+crude case 1,max_e_over_v=0.0000 viol=0,PASS
+r52_two36,(ii) MMS componentwise+crude case 2,max_e_over_v=0.0009 viol=0,PASS
+r52_two36,(ii-DWR) E_tot case 0,absdev=9.687e-13 rho=1.165e-08,PASS
+r52_two36,(ii-DWR) F_ext case 0,absdev=2.129e-13 rho=7.735e-07,PASS
+r52_two36,(ii-DWR) F_raw case 0,absdev=2.129e-13 rho=7.735e-07,PASS
+r52_two36,(ii-DWR) E_tot case 1,absdev=2.462e-13 rho=1.198e-08,PASS
+r52_two36,(ii-DWR) F_ext case 1,absdev=2.107e-15 rho=7.819e-04,PASS
+r52_two36,(ii-DWR) F_raw case 1,absdev=2.107e-15 rho=7.819e-04,PASS
+r52_two36,(ii-DWR) E_tot case 2,absdev=3.730e-15 rho=1.652e-08,PASS
+r52_two36,(ii-DWR) F_ext case 2,absdev=3.299e-11 rho=1.523e-01,PASS
+r52_two36,(ii-DWR) F_raw case 2,absdev=3.299e-11 rho=1.523e-01,PASS
+r52_two36,(iii-a) shifted barrier rejected,-7.882e-09,PASS
+r52_two36,(iii-b) understated norm rejected,1.472782e+04,PASS
+r52_two36,(iii-c) half barrier rejected,-1.526e-11,PASS
+r52_two36,(iii-d) sign flip rejected E_tot case 0,discriminating,PASS
+h32_two35,"evidence completeness (each mandatory record exactly once, no unexpected record)",complete,PASS
+h32_two35,(iii-d) sign flip F_ext case 0,"NOT DISCRIMINATING (limitation, not a pass)",LIMITATION
+h32_two35,(iii-d) sign flip F_raw case 0,"NOT DISCRIMINATING (limitation, not a pass)",LIMITATION
+h32_two35,(iii-d) sign flip E_tot case 1,"NOT DISCRIMINATING (limitation, not a pass)",LIMITATION
+h32_two35,(iii-d) sign flip F_ext case 1,"NOT DISCRIMINATING (limitation, not a pass)",LIMITATION
+h32_two35,(iii-d) sign flip F_raw case 1,"NOT DISCRIMINATING (limitation, not a pass)",LIMITATION
+h32_two35,(iii-d) sign flip E_tot case 2,"NOT DISCRIMINATING (limitation, not a pass)",LIMITATION
+h32_two35,(iii-d) sign flip F_ext case 2,"NOT DISCRIMINATING (limitation, not a pass)",LIMITATION
+h32_two35,(iii-d) sign flip F_raw case 2,"NOT DISCRIMINATING (limitation, not a pass)",LIMITATION
+h32_two35,(i) assembly |res_tool-res_solver|<=allow,1.272e-15<=7.485e-14,PASS
+h32_two35,(ii) MMS componentwise+crude case 0,max_e_over_v=0.0440 viol=0,PASS
+h32_two35,(ii) MMS componentwise+crude case 1,max_e_over_v=0.0000 viol=0,PASS
+h32_two35,(ii) MMS componentwise+crude case 2,max_e_over_v=0.0011 viol=0,PASS
+h32_two35,(ii-DWR) E_tot case 0,absdev=1.137e-13 rho=9.642e-09,PASS
+h32_two35,(ii-DWR) F_ext case 0,absdev=2.231e-13 rho=5.649e-07,PASS
+h32_two35,(ii-DWR) F_raw case 0,absdev=2.231e-13 rho=5.649e-07,PASS
+h32_two35,(ii-DWR) E_tot case 1,absdev=2.279e-13 rho=1.006e-08,PASS
+h32_two35,(ii-DWR) F_ext case 1,absdev=3.273e-15 rho=4.998e-04,PASS
+h32_two35,(ii-DWR) F_raw case 1,absdev=3.273e-15 rho=4.998e-04,PASS
+h32_two35,(ii-DWR) E_tot case 2,absdev=1.357e-15 rho=1.565e-08,PASS
+h32_two35,(ii-DWR) F_ext case 2,absdev=3.299e-11 rho=9.925e-02,PASS
+h32_two35,(ii-DWR) F_raw case 2,absdev=3.299e-11 rho=9.925e-02,PASS
+h32_two35,(iii-a) shifted barrier rejected,-1.034e-08,PASS
+h32_two35,(iii-b) understated norm rejected,1.164607e+04,PASS
+h32_two35,(iii-c) half barrier rejected,-1.533e-11,PASS
+h32_two35,(iii-d) sign flip rejected E_tot case 0,discriminating,PASS
+h32_two36,"evidence completeness (each mandatory record exactly once, no unexpected record)",complete,PASS
+h32_two36,(iii-d) sign flip F_ext case 0,"NOT DISCRIMINATING (limitation, not a pass)",LIMITATION
+h32_two36,(iii-d) sign flip F_raw case 0,"NOT DISCRIMINATING (limitation, not a pass)",LIMITATION
+h32_two36,(iii-d) sign flip E_tot case 1,"NOT DISCRIMINATING (limitation, not a pass)",LIMITATION
+h32_two36,(iii-d) sign flip F_ext case 1,"NOT DISCRIMINATING (limitation, not a pass)",LIMITATION
+h32_two36,(iii-d) sign flip F_raw case 1,"NOT DISCRIMINATING (limitation, not a pass)",LIMITATION
+h32_two36,(iii-d) sign flip E_tot case 2,"NOT DISCRIMINATING (limitation, not a pass)",LIMITATION
+h32_two36,(iii-d) sign flip F_ext case 2,"NOT DISCRIMINATING (limitation, not a pass)",LIMITATION
+h32_two36,(iii-d) sign flip F_raw case 2,"NOT DISCRIMINATING (limitation, not a pass)",LIMITATION
+h32_two36,(i) assembly |res_tool-res_solver|<=allow,1.375e-16<=7.484e-14,PASS
+h32_two36,(ii) MMS componentwise+crude case 0,max_e_over_v=0.0439 viol=0,PASS
+h32_two36,(ii) MMS componentwise+crude case 1,max_e_over_v=0.0000 viol=0,PASS
+h32_two36,(ii) MMS componentwise+crude case 2,max_e_over_v=0.0011 viol=0,PASS
+h32_two36,(ii-DWR) E_tot case 0,absdev=1.139e-12 rho=9.641e-09,PASS
+h32_two36,(ii-DWR) F_ext case 0,absdev=2.369e-13 rho=5.661e-07,PASS
+h32_two36,(ii-DWR) F_raw case 0,absdev=2.369e-13 rho=5.661e-07,PASS
+h32_two36,(ii-DWR) E_tot case 1,absdev=6.735e-13 rho=1.006e-08,PASS
+h32_two36,(ii-DWR) F_ext case 1,absdev=1.643e-15 rho=5.009e-04,PASS
+h32_two36,(ii-DWR) F_raw case 1,absdev=1.643e-15 rho=5.009e-04,PASS
+h32_two36,(ii-DWR) E_tot case 2,absdev=7.361e-15 rho=1.566e-08,PASS
+h32_two36,(ii-DWR) F_ext case 2,absdev=3.299e-11 rho=9.947e-02,PASS
+h32_two36,(ii-DWR) F_raw case 2,absdev=3.299e-11 rho=9.947e-02,PASS
+h32_two36,(iii-a) shifted barrier rejected,-1.039e-08,PASS
+h32_two36,(iii-b) understated norm rejected,1.163187e+04,PASS
+h32_two36,(iii-c) half barrier rejected,-1.534e-11,PASS
+h32_two36,(iii-d) sign flip rejected E_tot case 0,discriminating,PASS
+h32_two37,"evidence completeness (each mandatory record exactly once, no unexpected record)",complete,PASS
+h32_two37,(iii-d) sign flip F_ext case 0,"NOT DISCRIMINATING (limitation, not a pass)",LIMITATION
+h32_two37,(iii-d) sign flip F_raw case 0,"NOT DISCRIMINATING (limitation, not a pass)",LIMITATION
+h32_two37,(iii-d) sign flip E_tot case 1,"NOT DISCRIMINATING (limitation, not a pass)",LIMITATION
+h32_two37,(iii-d) sign flip F_ext case 1,"NOT DISCRIMINATING (limitation, not a pass)",LIMITATION
+h32_two37,(iii-d) sign flip F_raw case 1,"NOT DISCRIMINATING (limitation, not a pass)",LIMITATION
+h32_two37,(iii-d) sign flip E_tot case 2,"NOT DISCRIMINATING (limitation, not a pass)",LIMITATION
+h32_two37,(iii-d) sign flip F_ext case 2,"NOT DISCRIMINATING (limitation, not a pass)",LIMITATION
+h32_two37,(iii-d) sign flip F_raw case 2,"NOT DISCRIMINATING (limitation, not a pass)",LIMITATION
+h32_two37,(i) assembly |res_tool-res_solver|<=allow,2.498e-15<=7.483e-14,PASS
+h32_two37,(ii) MMS componentwise+crude case 0,max_e_over_v=0.0439 viol=0,PASS
+h32_two37,(ii) MMS componentwise+crude case 1,max_e_over_v=0.0000 viol=0,PASS
+h32_two37,(ii) MMS componentwise+crude case 2,max_e_over_v=0.0011 viol=0,PASS
+h32_two37,(ii-DWR) E_tot case 0,absdev=4.102e-13 rho=9.639e-09,PASS
+h32_two37,(ii-DWR) F_ext case 0,absdev=2.427e-13 rho=5.674e-07,PASS
+h32_two37,(ii-DWR) F_raw case 0,absdev=2.427e-13 rho=5.674e-07,PASS
+h32_two37,(ii-DWR) E_tot case 1,absdev=1.199e-12 rho=1.005e-08,PASS
+h32_two37,(ii-DWR) F_ext case 1,absdev=2.301e-15 rho=5.020e-04,PASS
+h32_two37,(ii-DWR) F_raw case 1,absdev=2.301e-15 rho=5.020e-04,PASS
+h32_two37,(ii-DWR) E_tot case 2,absdev=2.177e-15 rho=1.566e-08,PASS
+h32_two37,(ii-DWR) F_ext case 2,absdev=3.299e-11 rho=9.968e-02,PASS
+h32_two37,(ii-DWR) F_raw case 2,absdev=3.299e-11 rho=9.968e-02,PASS
+h32_two37,(iii-a) shifted barrier rejected,-1.042e-08,PASS
+h32_two37,(iii-b) understated norm rejected,1.161731e+04,PASS
+h32_two37,(iii-c) half barrier rejected,-1.533e-11,PASS
+h32_two37,(iii-d) sign flip rejected E_tot case 0,discriminating,PASS
+r52_two36,GRADCHECK evidence completeness,complete,PASS
+r52_two36,GRADCHECK E_tot affine identity amp=1e-04,dev=4.115e-13 allow=1.459e-09,PASS
+r52_two36,GRADCHECK F_ext/F_raw quadratic identity amp=1e-04,devF=1.403e-17 allowF=2.626e-15 devFraw=1.403e-17 allowFraw=2.590e-15 |q|<=qbar=1,PASS
+r52_two36,GRADCHECK negative control: linear-only (q dropped) rejected amp=1e-04,lin_only_rel=7.869e-01,PASS
+r52_two36,GRADCHECK E_tot affine identity amp=1e-06,dev=4.138e-13 allow=1.459e-09,PASS
+r52_two36,GRADCHECK F_ext/F_raw quadratic identity amp=1e-06,devF=4.006e-18 allowF=1.877e-15 devFraw=4.006e-18 allowFraw=1.841e-15 |q|<=qbar=1,PASS
+r52_two36,GRADCHECK negative control: linear-only (q dropped) rejected amp=1e-06,lin_only_rel=2.596e-04,PASS
+r52_single0,GRADCHECK evidence completeness,complete,PASS
+r52_single0,GRADCHECK E_tot affine identity amp=1e-04,dev=1.747e-13 allow=7.509e-10,PASS
+r52_single0,GRADCHECK F_ext/F_raw quadratic identity amp=1e-04,devF=3.646e-17 allowF=1.872e-13 devFraw=3.646e-17 allowFraw=1.872e-13 |q|<=qbar=1,INFO (F not used for single0)
+r52_single0,GRADCHECK negative control: linear-only (q dropped) rejected amp=1e-04,lin_only_rel=2.335e+00,INFO (F not used for single0)
+r52_single0,GRADCHECK E_tot affine identity amp=1e-06,dev=1.186e-13 allow=7.509e-10,PASS
+r52_single0,GRADCHECK F_ext/F_raw quadratic identity amp=1e-06,devF=6.754e-17 allowF=1.847e-13 devFraw=6.754e-17 allowFraw=1.847e-13 |q|<=qbar=1,INFO (F not used for single0)
+r52_single0,GRADCHECK negative control: linear-only (q dropped) rejected amp=1e-06,lin_only_rel=4.121e-04,INFO (F not used for single0)
+h32_two36,GRADCHECK evidence completeness,complete,PASS
+h32_two36,GRADCHECK E_tot affine identity amp=1e-04,dev=1.687e-13 allow=1.097e-09,PASS
+h32_two36,GRADCHECK F_ext/F_raw quadratic identity amp=1e-04,devF=2.170e-17 allowF=2.651e-15 devFraw=2.170e-17 allowFraw=2.626e-15 |q|<=qbar=1,PASS
+h32_two36,GRADCHECK negative control: linear-only (q dropped) rejected amp=1e-04,lin_only_rel=5.203e-01,PASS
+h32_two36,GRADCHECK E_tot affine identity amp=1e-06,dev=1.929e-13 allow=1.097e-09,PASS
+h32_two36,GRADCHECK F_ext/F_raw quadratic identity amp=1e-06,devF=4.033e-17 allowF=1.917e-15 devFraw=4.033e-17 allowFraw=1.892e-15 |q|<=qbar=1,PASS
+h32_two36,GRADCHECK negative control: linear-only (q dropped) rejected amp=1e-06,lin_only_rel=1.096e-02,PASS
+scalar,GRADCHECK F_N: -(E+d)^2+E^2 == -(2E d + d^2) (exact),True,PASS
+S4,GRADCHECK ratio monotonicity: 300 random box points within corner hull,True,PASS
+S4,(iv) proxy consistency (never the bound),B_tot=4.495e-04 < |delta_pp cap5000->conv|=0.013285933: True,CONSISTENT
+S3,GRADCHECK ratio monotonicity: 300 random box points within corner hull,True,PASS
+S3,(iv) proxy consistency (never the bound),B_tot=3.204e-04 < |delta_pp cap5000->conv|=0.030263153: True,CONSISTENT
+S2,GRADCHECK ratio monotonicity: 300 random box points within corner hull,True,PASS
+S2,(iv) proxy consistency (never the bound),B_tot=3.637e-04 < |delta_pp cap5000->conv|=0.0026566598: True,CONSISTENT
+r52_single0,info DWR E_tot,eta=4.20498152942599870e-07 rho=3.447779e-09 qbar=0.000e+00 e_eta=3.442e-09 crude=1.948323e-05 adjoint_sweeps=46000,INFO
+r52_single0,info DWR F_ext,eta=-8.28686217374357652e-08 rho=1.882626e-07 qbar=1.876e-07 e_eta=6.794e-10 crude=4.018616e-06 adjoint_sweeps=40000,INFO
+r52_single0,(iv) info v_max vs solver sigma_err_est,1.456234e-06 vs 3.166676e-08,INFO
+r52_two36,info DWR E_tot,eta=8.49029945862369788e-07 rho=6.549706e-09 qbar=0.000e+00 e_eta=6.544e-09 crude=3.925507e-05 adjoint_sweeps=46000,INFO
+r52_two36,info DWR F_ext,eta=2.88287745004919687e-09 rho=1.732358e-07 qbar=1.732e-07 e_eta=3.084e-11 crude=1.368869e-06 adjoint_sweeps=28000,INFO
+r52_two36,(iv) info v_max vs solver sigma_err_est,1.373750e-06 vs 3.002644e-08,INFO
+h32_two35,info DWR E_tot,eta=7.16892695135481482e-07 rho=5.422525e-09 qbar=0.000e+00 e_eta=5.416e-09 crude=3.305018e-05 adjoint_sweeps=36000,INFO
+h32_two35,info DWR F_ext,eta=1.91351710289289393e-09 rho=1.203397e-07 qbar=1.203e-07 e_eta=2.375e-11 crude=1.187140e-06 adjoint_sweeps=22000,INFO
+h32_two35,(iv) info v_max vs solver sigma_err_est,1.105419e-06 vs 2.416885e-08,INFO
+h32_two36,info DWR E_tot,eta=7.18217203728944167e-07 rho=5.421658e-09 qbar=0.000e+00 e_eta=5.415e-09 crude=3.310870e-05 adjoint_sweeps=36000,INFO
+h32_two36,info DWR F_ext,eta=1.98604671786154337e-09 rho=1.211335e-07 qbar=1.211e-07 e_eta=2.378e-11 crude=1.162818e-06 adjoint_sweeps=22000,INFO
+h32_two36,(iv) info v_max vs solver sigma_err_est,1.106114e-06 vs 2.418336e-08,INFO
+h32_two37,info DWR E_tot,eta=7.18699165889605920e-07 rho=5.420694e-09 qbar=0.000e+00 e_eta=5.414e-09 crude=3.312840e-05 adjoint_sweeps=36000,INFO
+h32_two37,info DWR F_ext,eta=2.04692527790358740e-09 rho=1.216509e-07 qbar=1.216e-07 e_eta=2.378e-11 crude=1.138289e-06 adjoint_sweeps=22000,INFO
+h32_two37,(iv) info v_max vs solver sigma_err_est,1.105498e-06 vs 2.417671e-08,INFO

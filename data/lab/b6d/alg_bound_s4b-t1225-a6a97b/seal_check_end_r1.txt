@@ -1,0 +1,7 @@
+# revision-1 end hash checks 2026-12-25T13:21:50Z
+084828f411cd085d2fac58e0fbcad760c25428da7076c062040aa121de61a0b3  sim/lab/b6d/alg_bound_s3_t1225-91c627/combine.py
+6dab94a2c3deb7e048daecb51a63b7b4a2ade089fdb158cac8b0dd3cc20204d7  sim/lab/b6d/alg_bound_s4a_t1225-e152b2/combine4.py
+6e55f910612c57df760b8f38812a2cd655e3d535ba852d752f883a68392f72f5  sim/lab/b6d/stage2b/e7_two_body_b6d_bc2.cpp
+research/track-b/B6d-two-body-solver-control/alg-bound-s4a-t1225-e152b2/PREREG.md: OK
+research/track-b/B6d-two-body-solver-control/alg-bound-s3-t1225-91c627/PREREG.md: OK
+4a SHA256SUMS.txt: 17 of 17 lines OK

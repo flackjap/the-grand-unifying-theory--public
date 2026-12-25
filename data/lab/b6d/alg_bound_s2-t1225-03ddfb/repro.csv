@@ -1,0 +1,60 @@
+solve_or_cell,source,field,committed,regenerated,match
+r52_single0,data/lab/b6d/stage2/ladder.csv:43,E_tot,2.535915208560349e+01,2.535915208560349e+01,1
+r52_single0,data/lab/b6d/stage2/ladder.csv:43,F_ext,4.198640272938692e-03,4.198640272938692e-03,1
+r52_single0,data/lab/b6d/stage2/ladder.csv:43,F_raw,4.198640272938692e-03,4.198640272938692e-03,1
+r52_single0,data/lab/b6d/stage2/ladder.csv:43,Q_tot,3.009242605594687e+01,3.009242605594687e+01,1
+r52_single0,data/lab/b6d/stage2/ladder.csv:43,n,13202,13202,1
+r52_single0,data/lab/b6d/stage2/ladder.csv:43,max_update,9.999668e-12,9.999668e-12,1
+r52_single0,data/lab/b6d/stage2/ladder.csv:43,res_max,6.394529e-10,6.394529e-10,1
+r52_single0,data/lab/b6d/stage2/ladder.csv:43,Lr,51.7500000000,51.7500000000,1
+r52_single0,data/lab/b6d/stage2/ladder.csv:43,S1_omega,0.66396832057552546,0.66396832057552546,1
+r52_single0,data/lab/b6d/stage2/ladder.csv:43,S1_C_1d,2.0180292287576234,2.0180292287576234,1
+r52_two36,data/lab/b6d/stage2/ladder.csv:59,E_tot,4.928806428808004e+01,4.928806428808004e+01,1
+r52_two36,data/lab/b6d/stage2/ladder.csv:59,F_ext,-4.027934457027100e-02,-4.027934457027100e-02,1
+r52_two36,data/lab/b6d/stage2/ladder.csv:59,F_raw,-3.221585161175233e-02,-3.221585161175233e-02,1
+r52_two36,data/lab/b6d/stage2/ladder.csv:59,Q_tot,6.018199848099460e+01,6.018199848099460e+01,1
+r52_two36,data/lab/b6d/stage2/ladder.csv:59,n,16502,16502,1
+r52_two36,data/lab/b6d/stage2/ladder.csv:59,max_update,9.996781e-12,9.996781e-12,1
+r52_two36,data/lab/b6d/stage2/ladder.csv:59,res_max,6.393606e-10,6.393606e-10,1
+r52_two36,data/lab/b6d/stage2/ladder.csv:59,Lr,51.7500000000,51.7500000000,1
+r52_two36,data/lab/b6d/stage2/ladder.csv:59,S1_omega,0.66396832057552546,0.66396832057552546,1
+r52_two36,data/lab/b6d/stage2/ladder.csv:59,S1_C_1d,2.0180292287576234,2.0180292287576234,1
+h32_two35,data/lab/b6d/stage2/ladder.csv:37,E_tot,4.925355923702718e+01,4.925355923702718e+01,1
+h32_two35,data/lab/b6d/stage2/ladder.csv:37,F_ext,-4.211549995638641e-02,-4.211549995638641e-02,1
+h32_two35,data/lab/b6d/stage2/ladder.csv:37,F_raw,-3.645457007453370e-02,-3.645457007453370e-02,1
+h32_two35,data/lab/b6d/stage2/ladder.csv:37,Q_tot,6.019707675822365e+01,6.019707675822365e+01,1
+h32_two35,data/lab/b6d/stage2/ladder.csv:37,n,12550,12550,1
+h32_two35,data/lab/b6d/stage2/ladder.csv:37,max_update,9.992895e-12,9.992895e-12,1
+h32_two35,data/lab/b6d/stage2/ladder.csv:37,res_max,3.900463e-10,3.900463e-10,1
+h32_two35,data/lab/b6d/stage2/ladder.csv:37,Lr,63.6800000000,63.6800000000,1
+h32_two35,data/lab/b6d/stage2/ladder.csv:37,S1_omega,0.66396832057552546,0.66396832057552546,1
+h32_two35,data/lab/b6d/stage2/ladder.csv:37,S1_C_1d,2.0180292287576234,2.0180292287576234,1
+h32_two36,data/lab/b6d/stage2/ladder.csv:39,E_tot,4.929380616909746e+01,4.929380616909746e+01,1
+h32_two36,data/lab/b6d/stage2/ladder.csv:39,F_ext,-3.985631591802492e-02,-3.985631591802492e-02,1
+h32_two36,data/lab/b6d/stage2/ladder.csv:39,F_raw,-3.422934198407739e-02,-3.422934198407739e-02,1
+h32_two36,data/lab/b6d/stage2/ladder.csv:39,Q_tot,6.019715366662449e+01,6.019715366662449e+01,1
+h32_two36,data/lab/b6d/stage2/ladder.csv:39,n,12591,12591,1
+h32_two36,data/lab/b6d/stage2/ladder.csv:39,max_update,9.999335e-12,9.999335e-12,1
+h32_two36,data/lab/b6d/stage2/ladder.csv:39,res_max,3.903083e-10,3.903083e-10,1
+h32_two36,data/lab/b6d/stage2/ladder.csv:39,Lr,63.6800000000,63.6800000000,1
+h32_two36,data/lab/b6d/stage2/ladder.csv:39,S1_omega,0.66396832057552546,0.66396832057552546,1
+h32_two36,data/lab/b6d/stage2/ladder.csv:39,S1_C_1d,2.0180292287576234,2.0180292287576234,1
+h32_two37,data/lab/b6d/stage2/ladder.csv:41,E_tot,4.933187073809297e+01,4.933187073809297e+01,1
+h32_two37,data/lab/b6d/stage2/ladder.csv:41,F_ext,-3.777840580464311e-02,-3.777840580464311e-02,1
+h32_two37,data/lab/b6d/stage2/ladder.csv:41,F_raw,-3.218596621384425e-02,-3.218596621384425e-02,1
+h32_two37,data/lab/b6d/stage2/ladder.csv:41,Q_tot,6.019726284162908e+01,6.019726284162910e+01,0
+h32_two37,data/lab/b6d/stage2/ladder.csv:41,n,12633,12633,1
+h32_two37,data/lab/b6d/stage2/ladder.csv:41,max_update,9.995005e-12,9.995005e-12,1
+h32_two37,data/lab/b6d/stage2/ladder.csv:41,res_max,3.901234e-10,3.901234e-10,1
+h32_two37,data/lab/b6d/stage2/ladder.csv:41,Lr,63.6800000000,63.6800000000,1
+h32_two37,data/lab/b6d/stage2/ladder.csv:41,S1_omega,0.66396832057552546,0.66396832057552546,1
+h32_two37,data/lab/b6d/stage2/ladder.csv:41,S1_C_1d,2.0180292287576234,2.0180292287576234,1
+S4,signed estimator vs data/lab/b6d/stage2/verdict.csv:72,X1,2.00649,2.00649,1
+S4,estimator vs data/lab/b6d/stage2/verdict.csv:195,X1,2.00649,2.00649,1
+S4,margin vs committed,X1,2.00649-2 (no committed margin column),0.006490025952,1
+S3,signed estimator vs data/lab/b6d/stage2/verdict.csv:29,X3,-1.8918307,-1.8918307,1
+S3,estimator vs data/lab/b6d/stage2/verdict.csv:123,X3,1.8918307,1.8918307,1
+S3,margin vs committed,X3,0.0081693319,0.008169331939,1
+S2,signed estimator vs data/lab/b6d/stage2/verdict.csv:28,X2,1.0891861,1.0891861,1
+S2,estimator vs data/lab/b6d/stage2/verdict.csv:110,X2,1.0891861,1.0891861,1
+S2,margin vs committed,X2,0.010813857,0.01081385679,1

@@ -1,0 +1,39 @@
+id,mutation,expected,got,required_reason_substring,reason,pass
+BASE,uncorrupted P1 smoke baseline,BOUND-BELOW-MARGIN,BOUND-BELOW-MARGIN,,,1
+M01,status file deleted,NOT-CERTIFIED,NOT-CERTIFIED,status file segments_s1.txt missing,status file segments_s1.txt missing,1
+M02,S1_R24 final segment exit=142 (alarm),NOT-RUN (operational),NOT-RUN (operational),S1_R24 seg 2 exit=142,S1_R24 seg 2 exit=142,1
+M03,S1_R24 final segment exit=75 (unfinished),NOT-RUN (operational),NOT-RUN (operational),S1_R24 unfinished after seg 2,S1_R24 unfinished after seg 2 (exit=75),1
+M04,S1_R25 final segment exit=3 (checkpoint refused),NOT-RUN (operational),NOT-RUN (operational),S1_R25 seg 2 exit=3,S1_R25 seg 2 exit=3,1
+M05,GC final segment exit=1,NOT-RUN (operational),NOT-RUN (operational),GC_S1_R24 seg 1 exit=1,GC_S1_R24 seg 1 exit=1,1
+M06,duplicated segment record,NOT-CERTIFIED,NOT-CERTIFIED,"S1_R23 segment numbers [1, 2, 2]","S1_R23 segment numbers [1, 2, 2] are not 1..K in order",1
+M07,segment numbering gap (seg 2 -> 3),NOT-CERTIFIED,NOT-CERTIFIED,"S1_R23 segment numbers [1, 3]","S1_R23 segment numbers [1, 3] are not 1..K in order",1
+M08,non-final segment exit=0,NOT-CERTIFIED,NOT-CERTIFIED,S1_R24 non-final seg 1 exit=0,S1_R24 non-final seg 1 exit=0 (must be 75),1
+M09,segment started before the stage-4a PREREG seal,NOT-CERTIFIED,NOT-CERTIFIED,S1_R23 seg 1 started before the PREREG seal,S1_R23 seg 1 started before the PREREG seal; S1_R23 seg 1 outside the S1 start/end window; S1_R23 seg 1 started before its gate was evaluated,1
+M10,segments of one process overlap (seg1 end after seg2 start),NOT-CERTIFIED,NOT-CERTIFIED,S1_R24 seg 2 overlaps or precedes seg 1,S1_R24 seg 1 outside the S1 start/end window; S1_R24 seg 2 overlaps or precedes seg 1,1
+M11,segment outside the S1 start/end window,NOT-CERTIFIED,NOT-CERTIFIED,S1_R25 seg 2 outside the S1 start/end window,S1_R25 seg 2 outside the S1 start/end window,1
+M12,"first gate STOP, synthetic (process records kept; a layout the runner never writes)",NOT-RUN (operational),NOT-RUN (operational),seg 1 runtime gate failed,seg 1 runtime gate failed; GATE4 seg 1 STOP is followed by a later gate; S1 start line present although the segment-1 gate is STOP; S1_R23 seg 1 recorded althou,1
+M13,first gate START with remaining 45 < 50 (contradiction + failed gate; PREREG s3 -> NOT-RUN wins),NOT-RUN (operational),NOT-RUN (operational),seg 1 runtime gate failed,seg 1 runtime gate failed; seg 1 gate decision contradicts its arithmetic; seg 1 gate remaining_min=45.00 contradicts T_end - t_now = 60.0000 min,1
+M14,first gate required=40 (not the preregistered 50),NOT-CERTIFIED,NOT-CERTIFIED,seg 1 gate required=40 differs,seg 1 gate required=40 differs from the preregistered 50,1
+M15,gate record of seg 2 deleted,NOT-CERTIFIED,NOT-CERTIFIED,GATE4 record missing for seg 2,GATE4 record missing for seg 2,1
+M16,unrecognised status line,NOT-CERTIFIED,NOT-CERTIFIED,unrecognised status line 'S1_R23 finished ok',unrecognised status line 'S1_R23 finished ok',1
+M17,final output differs from last segment stdout,NOT-CERTIFIED,NOT-CERTIFIED,S1_R24 final output differs from its last segment's stdout,"S1_R24 final output differs from its last segment's stdout; S1_R24.txt:24 MMS keys case differ from schema (missing ['barrier_ok', 'bound_E', 'bound_F', 'dE', '",1
+M18,final output lacks WALL (all segment stdouts consistent),NOT-CERTIFIED,NOT-CERTIFIED,S1_R23 exit=0 but no WALL record,S1_R23 exit=0 but no WALL record,1
+M19,CR byte in status file,NOT-CERTIFIED,NOT-CERTIFIED,CR byte in status file,CR byte in status file; unrecognised status line 'S1_R23 seg=1 exit=75 start=2026-12-25T12:08:54Z end=2026-12-25T12:08:54Z\r'; unrecognised status line 'S1_R23 ,1
+M20,invalid calendar timestamp,NOT-CERTIFIED,NOT-CERTIFIED,invalid UTC timestamp '2026-13-45,invalid UTC timestamp '2026-13-45T12:08:54Z',1
+M21,gate remaining_min contradicts its UTC stamps,NOT-CERTIFIED,NOT-CERTIFIED,seg 2 gate remaining_min=90.00 contradicts,seg 2 gate remaining_min=90.00 contradicts T_end - t_now = 60.0000 min,1
+M22,"later gate STOP while processes are still resumable (exit 75 last), synthetic",NOT-RUN (operational),NOT-RUN (operational),seg 2 runtime gate failed,S1_R23 unfinished after seg 1 (exit=75); S1_R24 unfinished after seg 1 (exit=75); S1_R25 unfinished after seg 1 (exit=75); seg 2 runtime gate failed; seg 2 gate,1
+M23,six segments recorded for one process (budget 5),NOT-RUN (operational),NOT-RUN (operational),S1_R23 used 6 segments > 5,S1_R23 used 6 segments > 5; S1_R23 final output differs from its last segment's stdout,1
+M24,unexpected process name,NOT-CERTIFIED,NOT-CERTIFIED,unexpected status record S1_R26,unexpected status record S1_R26,1
+M25,pass-through: R24 REPRO n altered consistently in all R24 outputs; rejected by the stage-3 GRADCHECK-REPRO = R24-REPRO cross-check,NOT-CERTIFIED,NOT-CERTIFIED,GRADCHECK evidence incomplete,GRADCHECK evidence incomplete,1
+M26,S1 end line missing,NOT-CERTIFIED,NOT-CERTIFIED,S1 start/end lines missing,S1 start/end lines missing,1
+M27,process record missing entirely (GC),NOT-CERTIFIED,NOT-CERTIFIED,no segment record for GC_S1_R24,no segment record for GC_S1_R24,1
+R0,"REAL run_seg.sh s1 + stub binary, complete 2-segment run (status records written by the runner)",BOUND-BELOW-MARGIN,BOUND-BELOW-MARGIN,,,1
+M28,"REAL run_seg.sh s1: segment-1 gate STOP (T_end = now+20 min), no process launched; extra call exits 5, writes nothing",NOT-RUN (operational),NOT-RUN (operational),seg 1 runtime gate failed,seg 1 runtime gate failed,1
+M29,"REAL run_seg.sh s1 + stub: segment 1 ran, segment-2 gate STOP (clock shim +50 min)",NOT-RUN (operational),NOT-RUN (operational),seg 2 runtime gate failed,S1_R23 unfinished after seg 1 (exit=75); S1_R24 unfinished after seg 1 (exit=75); S1_R25 unfinished after seg 1 (exit=75); seg 2 runtime gate failed,1
+M30,"REAL run_seg.sh s1 + stub: complete run, then one extra call (exit 5, status file unchanged)",BOUND-BELOW-MARGIN,BOUND-BELOW-MARGIN,,,1
+M31,pass-through: R23 REPRO E_tot altered consistently in all R23 outputs (no GRADCHECK cross-check for R23),NOT-CERTIFIED,NOT-CERTIFIED,repro mismatch R23 E_tot,repro mismatch R23 E_tot,1
+M32,seg-2 gate with a different T_end (+120 min) and consistent remaining_min,NOT-CERTIFIED,NOT-CERTIFIED,GATE4 records disagree on T_end,"GATE4 records disagree on T_end (2026-12-25T13:08:55Z, 2026-12-25T15:08:55Z)",1
+M33,S1_R24 seg-1 stdout not a byte prefix of the final output,NOT-CERTIFIED,NOT-CERTIFIED,S1_R24 seg 1 stdout is not a byte prefix,S1_R24 seg 1 stdout is not a byte prefix of the final output,1
+M34,T_end inflated by 120 min in every gate (remaining_min consistent): violates T_end <= t_now + 60 min,NOT-CERTIFIED,NOT-CERTIFIED,exceeds the 60 min of the T_end definition,seg 1 gate T_end - t_now = 180.0000 min exceeds the 60 min of the T_end definition,1
+M35,S1 start line before the segment-1 gate,NOT-CERTIFIED,NOT-CERTIFIED,S1 start before the segment-1 gate,S1 start before the segment-1 gate was evaluated,1
+M36,seg-1 STOP layout with an extra 'S1 start' line,NOT-RUN (operational),NOT-RUN (operational),seg 1 runtime gate failed,seg 1 runtime gate failed; S1 start line present although the segment-1 gate is STOP; S1 start before the segment-1 gate was evaluated,1

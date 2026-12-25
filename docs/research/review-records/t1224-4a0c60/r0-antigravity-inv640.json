@@ -1,0 +1,166 @@
+{
+  "schema": "gutlab-review-record/1",
+  "task_id": "t1224-4a0c60",
+  "task_title": "B6d algebraic-error closure, stage 1: pre-registered rigorous residual-based bound on the SOR algebraic error of the draft-cited thin-margin cells (derivation + smallest-margin cell + controls; no new",
+  "track": "B",
+  "task_author_provider": "claude",
+  "reviewer_provider": "antigravity",
+  "reviewer_model": "gemini-4-neon-high",
+  "reviewer_session": "b2642198-b967-4658-bd09-22ff3cc8f127",
+  "invocation_id": 640,
+  "reviewed_at": "2026-12-25T08:47:00+01:00",
+  "independence": "cross-provider",
+  "revision": 0,
+  "reviewed_patch_sha256": "02239d1446b864e691bc5c515b332316d4b205d35d05ab9f2165688dea97980b",
+  "integrated_revision": false,
+  "commit_sha": null,
+  "pr": null,
+  "verdict": "revise",
+  "review": {
+    "claim_dispositions": [
+      {
+        "disposition": "supported",
+        "notes": "Verified by line-by-line audit of assemble() against solve_sigma_elliptic() and residual_sigma() in unmodified sim/lab/b6d/stage2b/e7_two_body_b6d_bc2.cpp (SHA-256 6e55f910...72f5) and by bit-for-bit reproduction of PREMISE output for R=23, 24, 25 (164,096 rows, 0 unset, 0 positive off-diagonals, 0 non-positive diagonals).",
+        "statement": "The discrete σ matrix A the committed stage-2b solver implements (G_ref, R=23, 24, 25, two-centre Robin rows, axis row with c_m=0, corners governed by the axial row) has all 164,096 rows assigned, no positive off-diagonal entry and no non-positive diagonal entry."
+      },
+      {
+        "disposition": "supported",
+        "notes": "Independently re-derived Lemma 1 (Z-matrix + v>0, Av>0 => A^{-1}>=0 via B=AV=D-N with ||D^{-1}N||_inf<1 and convergent nonnegative Neumann series) and Corollary 2 (componentwise |e|<=v and norm bound ||A^{-1}||_inf <= max(w)/min(Aw)) without needing irreducibility. Also verified via web search that Berman & Plemmons (1994, Ch. 6, Thm. 2.3) states the cited semipositivity equivalence.",
+        "statement": "Lemma: if A is a Z-matrix and v>0 with Av>0, then A^{-1} ≥ 0. Hence Av ≥ |r| implies |A^{-1}r| ≤ v componentwise, and Aw ≥ c·1 implies ||A^{-1}||_∞ ≤ max(w)/c."
+      },
+      {
+        "disposition": "supported_with_caveats",
+        "notes": "Independently re-derived the DWR identity J(s_hat)-J(s*)=z^T r + s^T e - q(e), exact affine E_tot and quadratic F_ext gradients/qbar, and IEEE-754 gamma_n bounds (also verified Higham 2002 Lemma 3.1 via web search). Confirmed empirically via independent 106-bit double-double residual check (rbar_viol=0), independent DWR MMS + negative controls (dwr_mms_check), and tol=1e-14 solver check (J(1e-11)-J(1e-14) matches eta_E and eta_F to 3 significant digits with exact signs). Caveats: (1) PREREG §3.6 specified -ffp-contract=off, which was omitted without disclosure in REPORT §7 (FMA still preserves gamma_n); (2) algb.cpp's MMS control tested only the crude bound rather than DWR; (3) minor rounding-comment / sb[k] / coef-in-A cleanliness gaps in algb.cpp do not break conservatism.",
+        "statement": "DWR identity with certified remainder: for any approximate adjoint ẑ, J(σ̂)−J(σ*) = ẑᵀr + sᵀe − q(e). This gives |J(σ̂)−J(σ*)−η_J| ≤ ρ_J, which includes residual-rounding, adjoint-mismatch and quadratic terms. E_tot is affine in σ (σ²ψ² + (1−σ)σψ² = σψ²) and F_ext is quadratic."
+      },
+      {
+        "disposition": "supported",
+        "notes": "Reproduced bit-for-bit across R=23, 24, 25 (slack_min = 1.181e-13, 1.194e-13, 1.209e-13 > 0; v in [7.67e-7, 1.804e-6]; ||A^{-1}||_inf in [3.841e4, 5.111e4] at R=24). Independent double-double residual check confirmed 0 violations of rbar across all 164,096 interior nodes (max_dd_err=4.78e-16 vs round_max=7.67e-15).",
+        "statement": "A certified barrier exists at each of R=23, 24, 25. The minimum certified slack of (Av − rounding − r̄) is about +1.2e-13 > 0, with v in [7.7e-7, 1.8e-6]. The norm bound is ||A^{-1}||_∞ ∈ [3.84e4, 5.11e4] (R=24)."
+      },
+      {
+        "disposition": "supported_with_caveats",
+        "notes": "The mathematical bound B3 = 5.873619e-4 pp < 0.0015 pp and verdict BOUND-BELOW-MARGIN at P1 are reproduced bit-for-bit, properly N3-scoped, and corroborated by independent tol=1e-14 solves (X3(1e-14) well inside enclosure). Caveats requiring revision before acceptance: (1) mandatory repository checks (make verify, make replay-check, make stage0-verify) were skipped by the author; (2) SHA256SUMS.txt fails verification on bounds.csv and the other 3 generated CSVs due to CRLF vs LF line endings; (3) omitting -ffp-contract=off from PREREG §3.6 was not disclosed in REPORT §7. Deviation D1 (adaptive adjoint sweeps) is mathematically sound and properly disclosed.",
+        "statement": "At the primary cell G_ref, R0=24, two-centre: B3 = 5.874e-4 pp < margin 0.0015 pp. Preregistered verdict: BOUND-BELOW-MARGIN. The B6D-16 finite-grid verdict at this cell (100|X3−1| = 1.9015% > 1.9%) is robust to the algebraic error of the discrete solve."
+      },
+      {
+        "disposition": "supported",
+        "notes": "Reproduced bit-for-bit via run_algb.py on regenerated raw outputs; exact corner-extremum argument verified on rectangle excluding F=0. Independently confirmed via tol=1e-14 solves that 100*(X3(1e-14)-1) = 1.9015062% lies squarely inside [1.9009191, 1.9020934]%.",
+        "statement": "Certified enclosure: 100(X3(σ*)−1) ∈ [1.9009191, 1.9020934] % for the exact discrete solutions at G_ref, R0=24, bc=two."
+      },
+      {
+        "disposition": "supported",
+        "notes": "Reproduced all 19/19 checks bit-for-bit on Apple clang 21.0.0 arm64 with -O3 -std=c++17 against unmodified solver source (SHA-256 6e55f910...72f5). Independently verified that compiling with -ffp-contract=off alters the SOR trajectory (n=17184 vs 17185, E_tot differs in 12th digit), explaining why default -ffp-contract was needed to reproduce stage-2b strings.",
+        "statement": "The regenerated stopped iterates reproduce the committed stage-2b cap-1e6 rows for R=23, 24, 25 exactly: E_tot, F_ext and F_raw as %.15e strings, n, max_update, res_max, and stage-2c X3_1e-11 = 1.0190150645."
+      },
+      {
+        "disposition": "supported",
+        "notes": "Reproduced crude_maxnorm_B_pp = 6.3386e-02 pp (> 0.0015 pp) bit-for-bit.",
+        "statement": "Without the adjoint, the max-norm/componentwise route (a) alone gives B3 ≈ 0.063 pp, which exceeds the 0.0015 pp margin. The DWR route is necessary for a decisive bound at this cell."
+      },
+      {
+        "disposition": "supported",
+        "notes": "Accurately recorded as NOT-RUN (operational: runtime gate, PREREG §7) rather than a scientific verdict, complying with TASK.json and PREREG §7.",
+        "statement": "Secondary cells (G_h16 R0=24 X3; G_h32 R0=36 X2 and X3 with origin bc; G_r52 R0=36 X1) are not decided with respect to algebraic error by this work. They were NOT-RUN (operational, runtime gate)."
+      }
+    ],
+    "findings": [
+      {
+        "confidence": "high",
+        "evidence": "AUTHOR_RESULT.json notes_for_reviewer (4): 'make verify, make replay-check and make stage0-verify were NOT run in this invocation.' TASK.json success_criteria #6 requires '`make verify`, `make replay-check` and `make stage0-verify` pass, recorded by their summary lines only.' AGENTS.md requires running all three locally before asking for merge and states 'Never weaken, skip, or edit a check to make it pass. A failure is a finding to report.' Independent reviewer execution in scratch passed all three (verify: 30 passed, 0 failed; replay-check: 82 passed, 0 failed + 11/11 boundary controls + self-test-fail exit 1; stage0-verify: VERIFIED OK, both optimization levels + negative corruption control passed).",
+        "finding": "Author skipped all three mandatory repository verification checks (make verify, make replay-check, make stage0-verify) required by TASK.json success_criteria and AGENTS.md.",
+        "id": "F1",
+        "requested_action": "Run make verify, make replay-check, and make stage0-verify locally (cleaning any in-tree binaries or building in scratch so no files are left outside scope_paths) and record their summary lines only (no raw stage0-verify logs or closed benchmark names) in REPORT.md and runs.json.",
+        "severity": "major",
+        "target": "research/track-b/B6d-two-body-solver-control/alg-bound-t1224-4a0c60/REPORT.md; data/lab/b6d/alg_bound-t1224-4a0c60/runs.json"
+      },
+      {
+        "confidence": "high",
+        "evidence": "shasum -a 256 on disk gives LF hashes 4a18e930... (bounds.csv), 5010b98e... (controls.csv), 5dfaa6bd... (premise_checks.csv), 04906195... (repro.csv), whereas SHA256SUMS.txt records 394c9450..., 3f24a8ae..., ba5a6300..., 1592cecc.... Converting the 4 CSV files' LF line endings to CRLF reproduces all 4 hashes in SHA256SUMS.txt exactly. Cause: run_algb.py calls csv.writer(open(..., 'w')) without newline='' and lineterminator='\\n', so Python wrote CRLF while git/patch normalized to LF. All other 10 entries in SHA256SUMS.txt match bit-for-bit.",
+        "finding": "SHA256SUMS.txt fails checksum verification on all 4 generated CSV files (bounds.csv, controls.csv, premise_checks.csv, repro.csv) due to CRLF vs LF line-ending mismatch introduced by run_algb.py.",
+        "id": "F2",
+        "requested_action": "Update sim/lab/b6d/alg_bound_t1224-4a0c60/run_algb.py to open CSV files with newline='' and pass lineterminator='\\n' to csv.writer (and close file handles cleanly via context managers), regenerate the 4 CSV files, and update data/lab/b6d/alg_bound-t1224-4a0c60/SHA256SUMS.txt so shasum -a 256 -c passes on all entries.",
+        "severity": "major",
+        "target": "sim/lab/b6d/alg_bound_t1224-4a0c60/run_algb.py; data/lab/b6d/alg_bound-t1224-4a0c60/SHA256SUMS.txt"
+      },
+      {
+        "confidence": "high",
+        "evidence": "PREREG.md §3.6 states 'my code is compiled with -ffp-contract=off.' However, README.md, runs.json, and AUTHOR_RESULT.json compile with 'g++ -O3 -std=c++17 -Wall' (default -ffp-contract, FMA enabled on arm64), and REPORT.md §7 lists only deviations D1-D3. Reviewer test with -ffp-contract=off on R=24 yielded n=17184 (vs committed 17185) and E_tot=4.861171495219894e+01 (vs committed 4.861171495254563e+01), confirming that omitting -ffp-contract=off on the included solver was necessary for PREREG §5 exact reproduction, while Higham's gamma_n bounds remain valid with FMA.",
+        "finding": "Undisclosed deviation from PREREG.md §3.6: -ffp-contract=off was omitted during compilation without being recorded in REPORT.md §7.",
+        "id": "F3",
+        "requested_action": "Disclose omitting -ffp-contract=off as deviation D4 in REPORT.md §7 (explaining that compiling the included solver with -ffp-contract=off breaks PREREG §5 bit-for-bit reproduction and why gamma_n holds with FMA), or isolate the bound arithmetic with #pragma STDC FP_CONTRACT OFF / a separate translation unit.",
+        "severity": "minor",
+        "target": "research/track-b/B6d-two-body-solver-control/alg-bound-t1224-4a0c60/REPORT.md; sim/lab/b6d/alg_bound_t1224-4a0c60/README.md"
+      },
+      {
+        "confidence": "high",
+        "evidence": "algb.cpp lines 331-332 compute bE = dotabs_bound(gE, vm) + 1e-12 * |o.E_tot| and bF = dotabs_bound(gF, vm) + qbar_F(g, Fd, vm) + 1e-12 * (|o.F_raw| + 1.0), which tests only the crude route-(a) functional bound and adds uncertified 1e-12 fudge terms; it does not test |J(st2)-J(sig)-eta_J| <= rho_J, AT, z, eta, e_eta, rem_s, or the sign convention of eta. Reviewer's independent dwr_mms_check.cpp and tol=1e-14 comparison confirmed the DWR implementation and signs are mathematically correct.",
+        "finding": "Manufactured-solution control (ii) in algb.cpp checks only the crude no-adjoint functional bound (plus an ad-hoc 1e-12 slack), not the DWR functional bound that actually decides BOUND-BELOW-MARGIN.",
+        "id": "F4",
+        "requested_action": "Extend the MMS block in algb.cpp (using the already-computed adjoints zE, zF and gradients) to also verify |dJ - eta_J| <= rho_J directly on manufactured perturbations, or explicitly note in REPORT.md §6 that control (ii) tests the componentwise barrier and crude functional bound while GRADCHECK + derivation verify the DWR terms.",
+        "severity": "minor",
+        "target": "sim/lab/b6d/alg_bound_t1224-4a0c60/algb.cpp; research/track-b/B6d-two-body-solver-control/alg-bound-t1224-4a0c60/REPORT.md"
+      },
+      {
+        "confidence": "high",
+        "evidence": "(1) algb.cpp:76 comment '(1+2u) covers rounding of m itself' understates worst-case rounding of the 6-term nonnegative sum m (up to ~6u), though gam(8) vs gam(6) leaves ~2u*m upward slack so ab[k] remains strictly conservative. (2) algb.cpp:305 sb[k] = |s[k]| + sab[k] + gb[k] omits an explicit (1+4*U) rounding multiplier for the two additions (unlike rbar[k] on line 258), though sab[k]'s gam(8)-gam(6) slack and rho's (1+8*U) factor keep rho conservative. (3) algb.cpp:258 adds coef = 2*U*|d_k*sig_k| to rbar for a hypothetical FMA mismatch in diag between solver and assembled matrix, without adding corresponding perturbation terms to Av or A^T z; since both compile in the same TU with identical flags and expressions, A_solver == A_stored and the certificate is exact for the stored floating-point matrix A.",
+        "finding": "Minor rounding-bound cleanliness and documentation gaps in algb.cpp (comment on rounding of m, missing explicit addition-rounding multiplier on sb[k], and asymmetric coef-perturbation phrasing for A_solver vs A_stored), none of which invalidate conservatism.",
+        "id": "F5",
+        "requested_action": "Add *(1.0 + 4.0 * U) to sb[k] for consistency with rbar[k], correct the line-76 comment to reflect gam(8) covering both apply and m rounding, and clarify in REPORT.md §3.4 that A_solver == A_stored in the same translation unit.",
+        "severity": "minor",
+        "target": "sim/lab/b6d/alg_bound_t1224-4a0c60/algb.cpp; research/track-b/B6d-two-body-solver-control/alg-bound-t1224-4a0c60/REPORT.md"
+      },
+      {
+        "confidence": "high",
+        "evidence": "(1) REPORT.md §5 notes 0 <= sigma_hat <= 1 was not checked; independent check confirmed sigma_hat in [0.36317, 0.96021] across R=23, 24, 25. (2) REPORT.md §9 summarizes geometric facets briefly rather than listing each facet from neutrality standard §2.3 individually. (3) PREREG §2 / bounds.csv list S4 threshold as 'B6D-05' rather than '2' (2.0%), which appears on line 198 of data/lab/b6d/stage2/verdict.csv (already disclosed in D3). (4) Both unverified citations (Berman & Plemmons 1994 Ch. 6 Thm. 2.3; Higham 2002 §2.2 & Lemma 3.1) were verified via web search to exist and match their cited statements.",
+        "finding": "Minor completeness improvements available: record the verified 0 <= sigma_hat <= 1 range, expand geometric facets per neutrality standard §2.3, and note S4 threshold 2.0% for stage 2.",
+        "id": "F6",
+        "requested_action": "Optionally print min/max sigma in algb.cpp (confirming 0 <= sigma_hat <= 1 for the E_tot evaluation-rounding note) and enumerate all geometric facets from neutrality standard §2.3 in REPORT.md §9.",
+        "severity": "suggestion",
+        "target": "research/track-b/B6d-two-body-solver-control/alg-bound-t1224-4a0c60/REPORT.md; sim/lab/b6d/alg_bound_t1224-4a0c60/algb.cpp"
+      }
+    ],
+    "independence_note": "Independently audited every line of the derivation (Lemma 1 Neumann-series proof, Corollary 2, Proposition 3 DWR remainder and quadratic F_ext algebra, Proposition 4 ratio box extrema, and IEEE-754 gamma_n rounding bounds with and without FMA), audited algb.cpp against unmodified sim/lab/b6d/stage2b/e7_two_body_b6d_bc2.cpp, checked patch scope/sizes/checksums, and verified both literature references (Berman & Plemmons 1994 Ch. 6 Thm. 2.3; Higham 2002 §2.2 & Lemma 3.1) via web search. Independently compiled and re-ran algb for R=23, 24, 25, GRADCHECK (both default and -ffp-contract=off), and run_algb.py in $LAB_SCRATCH, reproducing all numerical outputs bit-for-bit. Wrote and ran two independent C++ verification programs in $LAB_SCRATCH: (1) indep_check.cpp checking 0 <= sigma_hat <= 1 (confirmed [0.363, 0.960]), 106-bit double-double residual accuracy against rbar (0 violations across all 164,096 interior rows), and tol=1e-14 SOR solves confirming E(1e-11)-E(1e-14) and F(1e-11)-F(1e-14) agree with DWR eta_E and eta_F to 3 significant digits with exact signs and 100*(X3(1e-14)-1)=1.9015062% lies inside [1.9009191, 1.9020934]%; (2) dwr_mms_check.cpp directly testing the DWR functional bound on smooth and midplane-antisymmetric manufactured perturbations plus discriminating negative controls (flipped eta sign and dropped qbar, both rejected). Independently ran verify, replay-check, and stage0-verify (compiling binaries in $LAB_SCRATCH); all passed.",
+    "reproduced": [
+      {
+        "cmd": "head -1 PREREG.sha256.txt | shasum -a 256 -c (in research/track-b/B6d-two-body-solver-control/alg-bound-t1224-4a0c60)",
+        "matched": true,
+        "notes": "PREREG.md: OK (c113cad348bca87443cfdaba8a4da8b813aa68b70bf3d5d639a57ad10491d7d3)."
+      },
+      {
+        "cmd": "shasum -a 256 on all 14 entries listed in data/lab/b6d/alg_bound-t1224-4a0c60/SHA256SUMS.txt",
+        "matched": false,
+        "notes": "10/14 entries matched bit-for-bit; 4/14 CSV files (bounds.csv, controls.csv, premise_checks.csv, repro.csv) failed due to CRLF (hashed) vs LF (on disk) line endings. Verified LF->CRLF reproduces all 4 recorded hashes exactly."
+      },
+      {
+        "cmd": "g++ -O3 -std=c++17 -Wall -DSOLVER_SRC=\"\\\"$PWD/sim/lab/b6d/stage2b/e7_two_body_b6d_bc2.cpp\\\"\" sim/lab/b6d/alg_bound_t1224-4a0c60/algb.cpp -o $LAB_SCRATCH/review_algb/algb && ALGB_GRADCHECK=1 ./algb 64 80 0.25 two 24 two",
+        "matched": true,
+        "notes": "Compiled cleanly with Apple clang 21.0.0 arm64; ALGB_GRADCHECK=1 output matched committed raw_GRADCHECK_R24.txt bit-for-bit. Also compiled with -ffp-contract=off (PREREG §3.6 flag): gave n=17184 instead of 17185 and E_tot differing in the 12th digit."
+      },
+      {
+        "cmd": "cd $LAB_SCRATCH/review_algb && for R in 23 24 25; do (/usr/bin/time -p ./algb 64 80 0.25 two $R two > P1_R$R.txt 2> P1_R$R.time) & done; wait",
+        "matched": true,
+        "notes": "All 15 diagnostic/certificate lines per file matched committed raw_P1_R{23,24,25}.txt bit-for-bit; only WALL differed (264.36/256.19/243.07 s vs 312.53/303.45/288.29 s)."
+      },
+      {
+        "cmd": "python3 -I wrapper invoking sim/lab/b6d/alg_bound_t1224-4a0c60/run_algb.py with OUT redirected to $LAB_SCRATCH/review_algb/out_csv",
+        "matched": true,
+        "notes": "Output matched author summary exactly: repro_all_match=1 premises_ok=1 controls_ok=1 box_ok=1; B3=5.873619e-04 pp < 0.0015 pp BOUND-BELOW-MARGIN; enclosure [1.9009191, 1.9020934]%; crude max-norm B3=6.3386e-02 pp. All 4 CSVs matched committed CSVs byte-for-byte after normalizing CRLF->LF."
+      },
+      {
+        "cmd": "Independent scratch verification: indep_check (R=23,24,25) + dwr_mms_check",
+        "matched": true,
+        "notes": "Confirmed 0 <= sigma_hat <= 1 ([0.363, 0.960]); 0 violations of rbar in 106-bit double-double residual (max_dd_err=4.78e-16); tol=1e-14 solves gave E(1e-11)-E(1e-14)=1.1429e-6, 1.1427e-6, 1.1441e-6 and F(1e-11)-F(1e-14)=-1.0908e-9, -3.3752e-10, +2.6565e-10 matching author DWR eta to 0.1% with exact signs, and 100*(X3(1e-14)-1)=1.9015062% inside [1.9009191, 1.9020934]%. Independent DWR MMS passed and both negative controls (wrong eta sign, dropped qbar) failed as expected."
+      },
+      {
+        "cmd": "Repository checks (compiled in $LAB_SCRATCH/repo_checks): verify_regressions, replay_f1_h1_i1_fixed_tqli (--check --no-write, --self-test-boundaries, --self-test-fail), and make stage0-verify",
+        "matched": true,
+        "notes": "All three passed (author had skipped them): verify SUMMARY: 30 passed, 0 failed; replay-check: 82 passed, 0 failed + BOUNDARY SELF-TEST SUMMARY 11/11 passed + self-test-fail exit 1; stage0-verify: VERIFIED OK (both optimization levels) + negative corruption control passed."
+      }
+    ],
+    "summary": "The core mathematical derivation and certified algebraic-error computation for the primary cell (G_ref, R0=24, two-centre: B3 = 5.874e-4 pp < 0.0015 pp, verdict BOUND-BELOW-MARGIN, enclosure 100(X3(sigma*)-1) in [1.9009191, 1.9020934]%) are rigorous, properly N3-scoped, and independently verified bit-for-bit, including by independent 106-bit double-double residual checks, DWR manufactured-solution/negative controls, and tol=1e-14 solves. Deviation D1 (adaptive adjoint sweeps) is mathematically sound and honestly disclosed, and secondary cells S1-S4 are properly marked NOT-RUN (operational). However, two fixable major compliance/integrity defects require revision before acceptance: (F1) the author skipped the mandatory repository checks (make verify, make replay-check, make stage0-verify) required by TASK.json and AGENTS.md (all pass when run independently by the reviewer), and (F2) data/lab/b6d/alg_bound-t1224-4a0c60/SHA256SUMS.txt fails checksum verification on all 4 generated CSV files because run_algb.py wrote CRLF while the patched files have LF line endings. Minor findings include an undisclosed deviation from PREREG §3.6 (-ffp-contract=off omitted in compilation), MMS control (ii) testing only the crude bound rather than the decisive DWR bound, and minor rounding-bound documentation/cleanliness items in algb.cpp. Verdict: revise.",
+    "verdict": "revise"
+  },
+  "note": "Recorded verbatim by the lab runner from its local invocation log, under owner decision OD-003 (option A). This record is provenance only. It does not change the status of any claim; claims-register updates require a reviewed lab PR.",
+  "revision_note": "This review is of an earlier revision whose patch is not the integrated one; the integrated revision has its own record."
+}

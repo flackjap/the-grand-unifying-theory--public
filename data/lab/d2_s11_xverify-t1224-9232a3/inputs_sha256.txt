@@ -1,0 +1,12 @@
+# Starting SHA-256 digests recorded pre-seal (2026-12-24T09:46:00Z)
+# Will be re-verified at end of session (must match identically)
+[START]
+a0c90edd13f35ea2695fd23e0d729edaf850b6d89f8dafc4316518bb719268ad  publication/2026-12/TECHNICAL_REPORT.md
+7ad4e89914b70d84af466982fc5b2f427cfb6f8ff2535502f1a5f6257e73dc6b  publication/2026-12/CLAIMS_REGISTER.md
+09ad8f24df67c175520e7e443f7b7fe676502b0a0e4e81e2d6ec3f93fd88deb8  publication/2026-12/REFERENCES.md
+
+[END]
+a0c90edd13f35ea2695fd23e0d729edaf850b6d89f8dafc4316518bb719268ad  publication/2026-12/TECHNICAL_REPORT.md
+7ad4e89914b70d84af466982fc5b2f427cfb6f8ff2535502f1a5f6257e73dc6b  publication/2026-12/CLAIMS_REGISTER.md
+09ad8f24df67c175520e7e443f7b7fe676502b0a0e4e81e2d6ec3f93fd88deb8  publication/2026-12/REFERENCES.md
+INPUT_HASHES_UNCHANGED=PASS

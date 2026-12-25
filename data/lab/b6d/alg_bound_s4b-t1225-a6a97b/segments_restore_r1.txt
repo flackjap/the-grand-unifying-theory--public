@@ -1,0 +1,17 @@
+# revision 1 (2026-12-25T13:20:32Z, re-run 13:20:52Z with committed script): segment stdouts restored without re-running algb_ckpt
+# cmd: python3 -I research/track-b/B6d-two-body-solver-control/alg-bound-s4b-t1225-a6a97b/restore_segment_stdouts.py data/lab/b6d/alg_bound_s4b-t1225-a6a97b   (exit 0)
+# each file = the unique line prefix of the committed final output whose SHA-256 equals the revision-0 digest in segments_rev0_out_digests.txt
+OK GC_S1_R24.seg1.out.txt = first 3/3 lines of GC_S1_R24.txt, sha256 5c6d6754c81c87f7... matches rev-0 digest
+OK S1_R23.seg1.out.txt = first 9/23 lines of S1_R23.txt, sha256 66b058ed4b932c1b... matches rev-0 digest
+OK S1_R23.seg2.out.txt = first 11/23 lines of S1_R23.txt, sha256 386d3ebf0b351932... matches rev-0 digest
+OK S1_R23.seg3.out.txt = first 16/23 lines of S1_R23.txt, sha256 f41fc90377fa7846... matches rev-0 digest
+OK S1_R23.seg4.out.txt = first 23/23 lines of S1_R23.txt, sha256 0b143b15b40c9a7a... matches rev-0 digest
+OK S1_R24.seg1.out.txt = first 9/23 lines of S1_R24.txt, sha256 828ac2f0df77c710... matches rev-0 digest
+OK S1_R24.seg2.out.txt = first 11/23 lines of S1_R24.txt, sha256 b995714a47eaa368... matches rev-0 digest
+OK S1_R24.seg3.out.txt = first 16/23 lines of S1_R24.txt, sha256 2785272ba4698a25... matches rev-0 digest
+OK S1_R24.seg4.out.txt = first 23/23 lines of S1_R24.txt, sha256 bdf88f681a2f91be... matches rev-0 digest
+OK S1_R25.seg1.out.txt = first 9/23 lines of S1_R25.txt, sha256 32f354fd8262be78... matches rev-0 digest
+OK S1_R25.seg2.out.txt = first 11/23 lines of S1_R25.txt, sha256 b2ebc09c256b1af3... matches rev-0 digest
+OK S1_R25.seg3.out.txt = first 16/23 lines of S1_R25.txt, sha256 37efc216a210b40d... matches rev-0 digest
+OK S1_R25.seg4.out.txt = first 23/23 lines of S1_R25.txt, sha256 314456535cc51920... matches rev-0 digest
+13/13 reconstructed and verified

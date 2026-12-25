@@ -1,0 +1,137 @@
+{
+  "schema": "gutlab-review-record/1",
+  "task_id": "t1224-4a0c60",
+  "task_title": "B6d algebraic-error closure, stage 1: pre-registered rigorous residual-based bound on the SOR algebraic error of the draft-cited thin-margin cells (derivation + smallest-margin cell + controls; no new",
+  "track": "B",
+  "task_author_provider": "claude",
+  "reviewer_provider": "antigravity",
+  "reviewer_model": "gemini-4-neon-high",
+  "reviewer_session": "4f8e2788-e725-4ddf-8223-3ddd38cb2727",
+  "invocation_id": 642,
+  "reviewed_at": "2026-12-25T09:12:50+01:00",
+  "independence": "cross-provider",
+  "revision": 1,
+  "reviewed_patch_sha256": "ca9d5770c7cd101518f3a26fea84240a3c7b734e623fed118ba6fc08b28466e4",
+  "integrated_revision": true,
+  "commit_sha": "aeab05165cb6ced517be50b86deca54a8fa08784",
+  "pr": "https://github.com/flackjap/the-grand-unifying-theory/pull/151",
+  "verdict": "accept",
+  "review": {
+    "claim_dispositions": [
+      {
+        "disposition": "supported",
+        "notes": "Independently re-derived Lemma 1, Corollary 2, Propositions 3–4, and every rounding bound; independently re-ran algb (R=23,24,25) and run_algb.py in scratch (byte-identical non-WALL outputs and CSVs), verified residual and barrier inequalities in 106-bit double-double arithmetic (0 violations across 164,096 rows), and checked B3 in 50-digit Decimal arithmetic (5.8736185345e-4 pp, or 5.8736214701e-4 pp even with worst-case +5e-7 print-rounding inflation on rho, well below 0.0015 pp). Properly scoped per N3.",
+        "statement": "At the primary cell (G_ref, R0=24, two-centre Robin rows, stopped SOR iterates at max-update<1e-11 for R=23,24,25), the algebraic error of the discrete σ solves changes 100|X3−1| by at most B3=5.873619e-4 pp. This is below the 0.0015 pp margin, so the preregistered verdict is BOUND-BELOW-MARGIN: the B6D-16 finite-grid verdict at this cell is not altered by the algebraic error of the discrete solve."
+      },
+      {
+        "disposition": "supported_with_caveats",
+        "notes": "Exact 50-digit Decimal box evaluation gives [1.9009190900, 1.9020933626] %, matching bounds.csv [1.9009191, 1.9020934] % to 7 decimals. Minor caveat (F-R1-1): REPORT.md §§0 and 10 round this descriptive enclosure inward to 5 decimals as [1.90092, 1.90209] % instead of outward as [1.90091, 1.90210] %, and minor caveat (F-R1-2): rho is serialized at %.6e before parsing; neither affects the verdict or B3.",
+        "statement": "Certified enclosure: 100(X3(σ*)−1) ∈ [1.9009191, 1.9020934] %, where σ* is the exact solution of the discrete systems."
+      },
+      {
+        "disposition": "supported",
+        "notes": "Independently re-derived Lemma 1 (self-contained Neumann-series proof requiring no irreducibility or diagonal dominance), Corollary 2, and Proposition 3 (DWR identity and componentwise quadratic bound qbar_F). Checked every term of grad_E, grad_F, and qbar_F line-by-line against e7_two_body_b6d_bc2.cpp and verified row degree <= 5 (<= 6 terms including RHS) for both A and A^T. All three cited references (Berman & Plemmons 1994 Ch. 6 Thm. 2.3; Higham 2002 §2.2, §2.6, Lemma 3.1; Sterbenz 1974 Thm. 4.3.1) were web-verified and match what they are cited for.",
+        "statement": "Lemma 1: if A is a Z-matrix and v>0 with Av>0, then A^{-1}≥0. Hence Av≥|r| implies |A^{-1}r|≤v componentwise. The DWR identity J(σ̂)−J(σ*)=ẑᵀr+sᵀe−q(e) then gives |J(σ̂)−J(σ*)−η_J|≤ρ_J for any approximate adjoint ẑ."
+      },
+      {
+        "disposition": "supported",
+        "notes": "Independently reproduced premise checks at R=23, 24, 25 (byte-identical) and independently verified all 164,096 rows at R=24 in 106-bit double-double arithmetic compiled with -ffp-contract=off (viol_ab=0, max |r_dd-r|/ab = 0.1109, viol_rbar=0, viol_bar=0, min_dd_slack = 1.212484e-13 > 0). Negative Z-matrix corruption test (+1e-15 on one off-diagonal) caught as expected (nZfail=1).",
+        "statement": "The assembled matrices at R=23, 24, 25 (164,096 rows each) have no unset rows, no positive off-diagonal entry and no non-positive diagonal entry. A certified barrier has min slack about +1.2e-13 > 0, and ||A^{-1}||_∞ ∈ [3.84e4, 5.11e4] at R=24."
+      },
+      {
+        "disposition": "supported",
+        "notes": "Independently reproduced all 18 MMS_DWR checks and the 3 discriminating E_tot sign-flip rejections byte-for-byte. Verified Sterbenz exactness condition (sigma_hat in [0.363, 0.960], |delta| <= 1e-6), plus-sign convention for +q(e) when linearizing at sigma_m, and errJ rounding bound. Also independently tested F_ext DWR at smaller smooth perturbations (amp=1e-9, 1e-10) in scratch, confirming dJ = -9.404363e-11 vs eta = -9.403839e-11 (dev = 5.244e-15) and honestly confirming the author's stated limitation that qbar/e_eta dominate rho_F in this control setup.",
+        "statement": "Direct DWR manufactured-solution control (revision 1): |J(σ_m+δ)−J(σ_m)−η_J| ≤ ρ_J+err_J holds in all 18 (case, R, functional) tests. The sign-flipped η is rejected in every discriminating case (E_tot, case 0, R=23/24/25). For F_ext the sign-flip and dropped-q̄ controls cannot discriminate, because q̄ dominates ρ_F."
+      },
+      {
+        "disposition": "supported",
+        "notes": "Independently reproduced SIGMA_RANGE lines byte-for-byte for R=23, 24, 25; all values lie strictly in [0.363, 0.961] subset [0, 1], supporting both the nonnegative-summand E_tot evaluation-rounding note and Sterbenz's lemma in MMS_DWR.",
+        "statement": "0 ≤ σ̂ ≤ 1 holds at the regenerated iterates (σ̂ in [0.3632,0.9602], [0.3647,0.9602] and [0.3661,0.9602] for R=23, 24, 25)."
+      },
+      {
+        "disposition": "supported",
+        "notes": "Secondary cells S1–S4 are properly recorded as NOT-RUN (operational: runtime gate, PREREG §7) and classified as OPEN_QUESTION rather than a scientific verdict. Committed values, thresholds (including S4 threshold = 2 from data/lab/b6d/stage2/verdict.csv line 195), and margins were independently verified against committed verdict.csv files.",
+        "statement": "The four secondary cells (S1 G_h16 R0=24; S2/S3 G_h32 R0=36 X2/X3; S4 G_r52 R0=36 X1) are not decided with respect to algebraic error by this work. They were NOT-RUN for operational reasons, which is not a verdict."
+      },
+      {
+        "disposition": "supported",
+        "notes": "Independently built verify_regressions and replay_f1_h1_i1_fixed_tqli in $LAB_SCRATCH/rev_repo_checks with Makefile CXXFLAGS and ran all three checks: verify 30 passed, 0 failed; replay-check 82 passed, 0 failed, boundary self-test 11/11, --self-test-fail exited 1; stage0-verify: VERIFIED OK at both optimization levels, negative corruption control passed at both optimization levels. No in-tree binaries left behind.",
+        "statement": "Repository checks pass. verify: 30 passed, 0 failed. replay-check: 82 passed, 0 failed; boundary self-test 11/11; self-test-fail exit 1. stage0-verify: VERIFIED OK at both optimization levels; negative control passed."
+      }
+    ],
+    "findings": [
+      {
+        "confidence": "high",
+        "evidence": "50-digit Decimal evaluation of box corners from raw_P1_R{23,24,25}.txt and ladder.csv gives 100(X3(σ*)-1) in [1.9009190900, 1.9020933626] % (bounds.csv prints [1.9009191, 1.9020934]). REPORT.md §0 (line 11) and §10 (row 4) print [1.90092, 1.90209] %, which rounds the lower endpoint up (+9.1e-7 pp) and the upper endpoint down (-3.4e-6 pp), narrowing the stated interval. This enclosure is descriptive-only (PREREG §4) and does not affect B3 or the verdict.",
+        "finding": "Descriptive certified enclosure in REPORT.md §§0 and 10 is rounded inward rather than outward when truncated to 5 decimal places.",
+        "id": "F-R1-1",
+        "requested_action": "No blocker for acceptance; when integrating into drafts or Stage 2, round certified interval endpoints outward (e.g., [1.90091, 1.90210] % at 5 decimals, or [1.9009190, 1.9020934] % at 7 decimals).",
+        "severity": "minor",
+        "target": "research/track-b/B6d-two-body-solver-control/alg-bound-t1224-4a0c60/REPORT.md (§0, §10)"
+      },
+      {
+        "confidence": "high",
+        "evidence": "algb.cpp line 303 formats rho with %.6e (rounding error up to ±5e-7 relative) while eta uses %.17e. run_algb.py parses rho from that text and applies only (1 + 4*U) to rhoD and (1 + 1e-12) to B3, which is smaller than a potential downward %.6e rounding of 5e-7 relative. Independent check at R=24 showed unrounded rho_F = 5.05358052902281460e-07 actually rounded UP to 5.053581e-07, and even inflating all parsed rho values by (1 + 5e-7) in 50-digit Decimal arithmetic yields B3 = 5.8736214701e-4 pp (vs 5.873619e-4 pp, delta < 3e-10 pp), leaving the verdict unchanged.",
+        "finding": "DWR remainder rho is serialized at %.6e precision before being parsed by run_algb.py, allowing up to 5e-7 relative serialization rounding that exceeds run_algb.py's 1e-12 safety factor.",
+        "id": "F-R1-2",
+        "requested_action": "No blocker for acceptance; in Stage 2, serialize rho with %.17e (matching eta) or apply outward rounding when formatting certified bounds.",
+        "severity": "minor",
+        "target": "sim/lab/b6d/alg_bound_t1224-4a0c60/algb.cpp:303; sim/lab/b6d/alg_bound_t1224-4a0c60/run_algb.py:127-136"
+      },
+      {
+        "confidence": "high",
+        "evidence": ".lab/PATCH.diff adds 16 files total (106 KB, all within scope_paths, 0 binary files), whereas AUTHOR_RESULT.json files_changed lists the 13 files modified in revision 1 (omitting the 3 unchanged revision-0 files PREREG.md, PREREG.sha256.txt, raw_GRADCHECK_R24.txt), which is transparently noted in notes_for_reviewer.",
+        "finding": "AUTHOR_RESULT.json files_changed lists only revision-1 modified files (13) rather than all 16 files in the cumulative patch.",
+        "id": "F-R1-3",
+        "requested_action": "Informational only; no action required since notes_for_reviewer discloses the 13 vs 16 distinction and all 16 files are within scope_paths.",
+        "severity": "suggestion",
+        "target": ".lab/AUTHOR_RESULT.json (files_changed)"
+      },
+      {
+        "confidence": "high",
+        "evidence": "As disclosed by the author in REPORT.md §6 and notes_for_reviewer, algb.cpp line 339 adds an uncertified 1e-12*|E| / 1e-12*(|F_raw|+1) slack to the legacy crude MMS check (ii), whereas the decisive DWR control (ii-DWR) uses the exact difference with certified errJ (<=1.5e-17).",
+        "finding": "Legacy crude manufactured-solution control (ii) retains an ad hoc 1e-12 slack.",
+        "id": "F-R1-4",
+        "requested_action": "In Stage 2, optionally replace the 1e-12 slack in control (ii) with the exact-difference errJ treatment already used in (ii-DWR).",
+        "severity": "suggestion",
+        "target": "sim/lab/b6d/alg_bound_t1224-4a0c60/algb.cpp:339"
+      }
+    ],
+    "independence_note": "Independently audited all 16 files in .lab/PATCH.diff for scope, frozen-file integrity, LF line endings, and checksums; compared assemble(), setup(), observe(), grad_E(), grad_F(), and qbar_F() line-by-line against the unmodified solver sim/lab/b6d/stage2b/e7_two_body_b6d_bc2.cpp (SHA-256 verified against stage2b/SHA256SUMS.txt); independently re-derived Lemma 1, Corollary 2, Propositions 3–4, and every IEEE-754/FMA rounding bound including row degrees of A and A^T, dotabs_bound, rbar - |r|, and Sterbenz exactness in MMS_DWR; independently compiled and re-ran algb (R=23, 24, 25), ALGB_GRADCHECK=1, and run_algb.py (redirected into $LAB_SCRATCH) and confirmed byte-identical non-WALL outputs and CSVs; independently built and ran verify_regressions, replay_f1_h1_i1_fixed_tqli, and stage0-verify in scratch; wrote and ran an independent 106-bit double-double verification harness (dd_ops.cpp compiled with -ffp-contract=off) verifying 0 violations of ab, rbar, and Av > |r_dd| across all 164,096 rows at R=24, checking unrounded rho_F to 17 digits, testing smaller-amplitude F_ext DWR perturbations (1e-9, 1e-10), and testing a Z-matrix off-diagonal corruption negative control; verified B3, enclosure endpoints, and secondary-cell margins independently in 50-digit Python Decimal arithmetic; and web-verified all three cited references (Berman & Plemmons 1994, Higham 2002, Sterbenz 1974).",
+    "reproduced": [
+      {
+        "cmd": "shasum -a 256 -c data/lab/b6d/alg_bound-t1224-4a0c60/SHA256SUMS.txt && (cd research/track-b/B6d-two-body-solver-control/alg-bound-t1224-4a0c60 && head -1 PREREG.sha256.txt | shasum -a 256 -c)",
+        "matched": true,
+        "notes": "15/15 OK in SHA256SUMS.txt; PREREG.md OK (c113cad3...91d7d3 unchanged); solver SHA-256 6e55f910...72f5 matches data/lab/b6d/stage2b/SHA256SUMS.txt; all 16 patch files LF-clean and within scope_paths."
+      },
+      {
+        "cmd": "g++ -O3 -std=c++17 -Wall -DSOLVER_SRC=\"\\\"$PWD/sim/lab/b6d/stage2b/e7_two_body_b6d_bc2.cpp\\\"\" sim/lab/b6d/alg_bound_t1224-4a0c60/algb.cpp -o $LAB_SCRATCH/rev_algb/algb && cd $LAB_SCRATCH/rev_algb && for R in 23 24 25; do ( /usr/bin/time -p ./algb 64 80 0.25 two $R two > P1_R$R.txt 2> P1_R$R.time ) & done; wait && ALGB_GRADCHECK=1 ./algb 64 80 0.25 two 24 two > GRADCHECK_R24.txt",
+        "matched": true,
+        "notes": "Exited 0 (4m28s wall). All 22 non-WALL lines of P1_R23.txt, P1_R24.txt, P1_R25.txt and all 3 lines of GRADCHECK_R24.txt are byte-identical to committed raw_*.txt."
+      },
+      {
+        "cmd": "python3 -I (run_algb.py redirected to $LAB_SCRATCH/rev_out on $LAB_SCRATCH/rev_algb)",
+        "matched": true,
+        "notes": "repro_all_match=1 premises_ok=1 controls_ok=1 box_ok=1; B3=5.873619e-04 pp < 0.0015 pp BOUND-BELOW-MARGIN; enclosure [1.9009191, 1.9020934]%. All 4 generated CSVs (repro.csv, premise_checks.csv, controls.csv, bounds.csv) are byte-identical to committed files."
+      },
+      {
+        "cmd": "g++ (Makefile CXXFLAGS) sim/verify_regressions.cpp & sim/replay_f1_h1_i1_fixed_tqli.cpp -> $LAB_SCRATCH/rev_repo_checks; run verify, replay-check (--check --no-write, --self-test-boundaries, --self-test-fail), and PYTHONDONTWRITEBYTECODE=1 make stage0-verify",
+        "matched": true,
+        "notes": "verify: SUMMARY: 30 passed, 0 failed; replay-check: 82 passed, 0 failed, BOUNDARY SELF-TEST SUMMARY: 11/11 discriminating controls passed, --self-test-fail exited 1 as required; stage0-verify: VERIFIED OK, both optimization levels, negative corruption control passed at both optimization levels (exit 0). No in-tree binaries produced."
+      },
+      {
+        "cmd": "Independent reviewer control: 106-bit double-double checker ($LAB_SCRATCH/rev_indep/dd_ops.cpp compiled with -ffp-contract=off + indep_check.cpp) at R=24",
+        "matched": true,
+        "notes": "DD_RES: viol_ab=0 (max |r_dd-r|/ab=0.1109), viol_rbar=0 (max |r_dd|/rbar=0.999844); DD_BARRIER: okv=1, viol_bar=0, min_dd_slack=1.212484e-13 > algb_slack=1.193584e-13; UNROUNDED_RHO_F=5.05358052902281460e-07 (rounded UP to 5.053581e-07); INDEP_F_DWR amp=1e-9: ok=1, dJ=-9.404363e-11 vs eta=-9.403839e-11 (dev=5.244e-15); NEG_ZMATRIX_CORRUPT: nZfail=1, rejected=1."
+      },
+      {
+        "cmd": "Independent reviewer control: 50-digit Python Decimal verification of X3, B3, enclosure corners, worst-case %.6e rho rounding inflation, and S1–S4 margins against stage2/stage2b verdict.csv",
+        "matched": true,
+        "notes": "Exact X3(committed)=1.019015064518509; B3=5.8736185345e-4 pp (5.8736214701e-4 pp with +5e-7 print-rounding inflation), lo=1.9009190900 %, hi=1.9020933626 %. All S1–S4 committed values, thresholds (including S4=2 at stage2/verdict.csv line 195), and margins confirmed."
+      }
+    ],
+    "summary": "Accept. Revision 1 cleanly resolves all six prior review findings (F1–F6) with no remaining critical or major issues. The preregistration (SHA-256 c113cad3...91d7d3) is unchanged and all deviations (D1–D5) are honestly disclosed; the mathematical derivation (Lemma 1, Corollary 2, Propositions 3–4) and IEEE-754/FMA rounding analysis are sound; every reported output, CSV, and checksum reproduces byte-for-byte; all three repository checks pass; independent 106-bit double-double and 50-digit Decimal controls confirm 0 violations across all 164,096 rows and exact agreement on B3 = 5.873619e-4 pp < 0.0015 pp (BOUND-BELOW-MARGIN at G_ref, R0=24, two-centre); all three references were independently web-verified; and neutrality/N3 scoping and patch/governance rules are respected. Two minor presentation/serialization nits and two suggestions are logged for Stage 2 without blocking acceptance.",
+    "verdict": "accept"
+  },
+  "note": "Recorded verbatim by the lab runner from its local invocation log, under owner decision OD-003 (option A). This record is provenance only. It does not change the status of any claim; claims-register updates require a reviewed lab PR."
+}

@@ -1,0 +1,15 @@
+db3ac4ed9857ded4256c12e56ef5601ad7dd1ff28d745a868b5e53e3b2b0dc34  data/lab/b6d/alg_bound-t1224-4a0c60/bounds.csv
+c58f1098310a097cb3794bb2171b7764c2b70a20d2bdd0aa2a5d9d43ff168b90  data/lab/b6d/alg_bound-t1224-4a0c60/controls.csv
+5dfaa6bdf98715c8e44eea14810eeb4cb3237913cf94b6cf063cba4164fa4e21  data/lab/b6d/alg_bound-t1224-4a0c60/premise_checks.csv
+04906195313c575f4094a274c64952f6f2d27e7bea287bcdc50ba022050c235a  data/lab/b6d/alg_bound-t1224-4a0c60/repro.csv
+10ebc651410af904a27a5594b76744fc9ad5b9e0908967efe3cb1491f2439582  data/lab/b6d/alg_bound-t1224-4a0c60/runs.json
+72654a9863626dcc0cd91287dca5b82c4296fdd31d52bcd3768c79ad13fea154  data/lab/b6d/alg_bound-t1224-4a0c60/raw_GRADCHECK_R24.txt
+4d5954e3dfdb04c7927adcc3c993ff65601540ba00904b1bde38c53f6631f242  data/lab/b6d/alg_bound-t1224-4a0c60/raw_P1_R23.txt
+18095d1a5a52c4947b87c10cfa976d174cec62f08837e2df497c2cdbab35b259  data/lab/b6d/alg_bound-t1224-4a0c60/raw_P1_R24.txt
+ea9751c5b4e6bec3c0e9a24c077872fe40df939cbc61a5f30228647693c0824c  data/lab/b6d/alg_bound-t1224-4a0c60/raw_P1_R25.txt
+84caab65ce7a09e6087c8fcbb66fd0131ce1e7b750f24bcb03bfeaa5c802cdea  sim/lab/b6d/alg_bound_t1224-4a0c60/README.md
+74c4f5d1287a989d487b2e0081089f25a1879ff0a0034d1851a7762b7cd3f04d  sim/lab/b6d/alg_bound_t1224-4a0c60/algb.cpp
+46ac6aa7d56e9bd521e252121f75987c50fa3b804ea1bec7e9190c964de3deb1  sim/lab/b6d/alg_bound_t1224-4a0c60/run_algb.py
+c113cad348bca87443cfdaba8a4da8b813aa68b70bf3d5d639a57ad10491d7d3  research/track-b/B6d-two-body-solver-control/alg-bound-t1224-4a0c60/PREREG.md
+f11d68f9267502dc3dac7cf688a6dfc7f38606adc324a5d2cc04ba0c16eae620  research/track-b/B6d-two-body-solver-control/alg-bound-t1224-4a0c60/REPORT.md
+6e55f910612c57df760b8f38812a2cd655e3d535ba852d752f883a68392f72f5  sim/lab/b6d/stage2b/e7_two_body_b6d_bc2.cpp

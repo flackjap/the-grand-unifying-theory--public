@@ -1,0 +1,11 @@
+REPRO,Nr=400,Nz=1001,n=36423,max_update=9.997558e-12,conv=1,E_tot=4.853558426581576e+01,F_ext=-9.762580951987790e-02,F_raw=-9.164030094152303e-02,res_max=1.561841e-09
+SIGMA_RANGE,min=3.630601e-01,max=9.602622e-01,in_0_1=1
+PREMISE,n=400400,unset_rows=0,offdiag_positive=0,diag_nonpositive=0,min_rowsum=-4.440892e-16,min_rowsum_interior=-4.440892e-16
+ASSEMBLY,res_max_solver=1.56184093436095850e-09,res_max_tool=1.56184527116964844e-09,absdiff=4.337e-15,allow=2.998e-13,boundary_res_max=1.598e-16,rbar_max=3.999040e-11,round_max=7.675e-15
+BARRIER_E,ok=1,sweeps=28500,slack_min=1.196912e-14,v_min=1.870465e-06,v_max=4.394453e-06
+BARRIER_NORM,ok=1,sweeps=22000,min_Aw=1.024183e+00,w_max=1.269516e+05,normA_inv_UB=1.239540e+05,normA_inv_LB=9.378624e+04,maxnorm_err_bound=4.956971e-06
+NEG_a_shifted_barrier,rejected=1,min_slack=-9.658e-09,v_min=-3.268e-07
+NEG_b_understated_norm,K=4.689312e+04,lower_bound=9.378624e+04,rejected=1
+NEG_c_half_barrier,rejected=1,min_slack=-1.558e-11
+ADJOINT,E_tot,sweeps=80000
+DWR,E_tot,eta=2.73494852407843664e-06,rho=4.596668e-08,e_eta=2.170e-08,rem_s=2.427e-08,qbar=0.000e+00,s_max=1.239e-07,crude_bound=1.305774e-04

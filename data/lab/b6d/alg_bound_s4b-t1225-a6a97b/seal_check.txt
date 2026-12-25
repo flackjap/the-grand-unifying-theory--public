@@ -1,0 +1,32 @@
+# seal checks, run from repository root, 2026-12-25T12:35:25Z
+$ grep -v sealed_utc 4a/PREREG.sha256.txt | shasum -a 256 -c
+research/track-b/B6d-two-body-solver-control/alg-bound-s4a-t1225-e152b2/PREREG.md: OK
+exit=0
+$ grep -v sealed_utc s3/PREREG.sha256.txt | shasum -a 256 -c
+research/track-b/B6d-two-body-solver-control/alg-bound-s3-t1225-91c627/PREREG.md: OK
+exit=0
+$ grep algb_ckpt.cpp 4a SHA256SUMS.txt | shasum -a 256 -c
+sim/lab/b6d/alg_bound_s4a_t1225-e152b2/algb_ckpt.cpp: OK
+exit=0
+$ grep combine4.py 4a SHA256SUMS.txt | shasum -a 256 -c
+sim/lab/b6d/alg_bound_s4a_t1225-e152b2/combine4.py: OK
+exit=0
+$ shasum -a 256 -c 4a SHA256SUMS.txt (full)
+sim/lab/b6d/alg_bound_s4a_t1225-e152b2/README.md: OK
+sim/lab/b6d/alg_bound_s4a_t1225-e152b2/algb_ckpt.cpp: OK
+sim/lab/b6d/alg_bound_s4a_t1225-e152b2/build.sh: OK
+sim/lab/b6d/alg_bound_s4a_t1225-e152b2/combine4.py: OK
+sim/lab/b6d/alg_bound_s4a_t1225-e152b2/regress4.py: OK
+sim/lab/b6d/alg_bound_s4a_t1225-e152b2/run_seg.sh: OK
+sim/lab/b6d/alg_bound_s4a_t1225-e152b2/smoke4.py: OK
+research/track-b/B6d-two-body-solver-control/alg-bound-s4a-t1225-e152b2/PREREG.md: OK
+data/lab/b6d/alg_bound_s4a-t1225-e152b2/algb_ckpt.diff: OK
+data/lab/b6d/alg_bound_s4a-t1225-e152b2/equivalence_diff.txt: OK
+data/lab/b6d/alg_bound_s4a-t1225-e152b2/negative_controls.log: OK
+data/lab/b6d/alg_bound_s4a-t1225-e152b2/regress4.csv: OK
+data/lab/b6d/alg_bound_s4a-t1225-e152b2/runs.json: OK
+data/lab/b6d/alg_bound_s4a-t1225-e152b2/segments_log.txt: OK
+data/lab/b6d/alg_bound_s4a-t1225-e152b2/smoke_bounds.csv: OK
+data/lab/b6d/alg_bound_s4a-t1225-e152b2/throughput.log: OK
+data/lab/b6d/alg_bound_s4a-t1225-e152b2/regress4_discriminating.txt: OK
+exit=0

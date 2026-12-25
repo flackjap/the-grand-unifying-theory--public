@@ -1,0 +1,31 @@
+cell,solve,check,value,ok
+S1,R23,unset_rows==0,0,1
+S1,R23,offdiag_positive==0 (Z-matrix),0,1
+S1,R23,diag_nonpositive==0,0,1
+S1,R23,barrier ok,1,1
+S1,R23,barrier slack_min>0,1.196912e-14,1
+S1,R23,barrier v_min>0,1.870465e-06,1
+S1,R23,norm barrier ok,1,1
+S1,R23,norm barrier min_Aw>0,1.024183e+00,1
+S1,R23,"sigma in [0,1]",3.630601e-01..9.602622e-01,1
+S1,R23,"info v_max; normA_inv in [LB,UB]; min_rowsum","4.394453e-06; 9.378624e+04,1.239540e+05; -4.440892e-16",
+S1,R24,unset_rows==0,0,1
+S1,R24,offdiag_positive==0 (Z-matrix),0,1
+S1,R24,diag_nonpositive==0,0,1
+S1,R24,barrier ok,1,1
+S1,R24,barrier slack_min>0,1.353903e-14,1
+S1,R24,barrier v_min>0,1.880546e-06,1
+S1,R24,norm barrier ok,1,1
+S1,R24,norm barrier min_Aw>0,1.024733e+00,1
+S1,R24,"sigma in [0,1]",3.646445e-01..9.602610e-01,1
+S1,R24,"info v_max; normA_inv in [LB,UB]; min_rowsum","4.393518e-06; 9.369200e+04,1.237430e+05; -4.440892e-16",
+S1,R25,unset_rows==0,0,1
+S1,R25,offdiag_positive==0 (Z-matrix),0,1
+S1,R25,diag_nonpositive==0,0,1
+S1,R25,barrier ok,1,1
+S1,R25,barrier slack_min>0,1.521847e-14,1
+S1,R25,barrier v_min>0,1.889673e-06,1
+S1,R25,norm barrier ok,1,1
+S1,R25,norm barrier min_Aw>0,1.025318e+00,1
+S1,R25,"sigma in [0,1]",3.660905e-01..9.602531e-01,1
+S1,R25,"info v_max; normA_inv in [LB,UB]; min_rowsum","4.392189e-06; 9.359245e+04,1.235199e+05; -4.440892e-16",

@@ -1,0 +1,120 @@
+{
+  "schema": "gutlab-review-record/1",
+  "task_id": "t1225-a6a97b",
+  "task_title": "B6d algebraic-error closure, stage 4b: decide the last undecided draft-cited cell S1 (G_h16, R0=24, two-centre rows, X3) under the sealed stage-3 and stage-4a rules (execution only; no new rules, code",
+  "track": "B",
+  "task_author_provider": "claude",
+  "reviewer_provider": "antigravity",
+  "reviewer_model": "gemini-4-neon-high",
+  "reviewer_session": "7a64a0af-93b2-47db-9b36-6d8629a57e37",
+  "invocation_id": 666,
+  "reviewed_at": "2026-12-25T14:22:53+01:00",
+  "independence": "cross-provider",
+  "revision": 1,
+  "reviewed_patch_sha256": "e12cbb835fd48ea2c3018f45e25c8ac7ad1f2bba441cc973de4289ba571244ef",
+  "integrated_revision": true,
+  "commit_sha": "c958ffc6d326ef73e54ec764bfde9832f4b67224",
+  "pr": "https://github.com/flackjap/the-grand-unifying-theory/pull/155",
+  "verdict": "accept",
+  "review": {
+    "claim_dispositions": [
+      {
+        "disposition": "supported_with_caveats",
+        "notes": "Verified against T_END_UTC.txt and runs.json: 2026-12-25T12:35:09Z rounded down to the minute plus 60 min equals 2026-12-25T13:35:00Z, after the 4a PREREG seal (11:24:31Z). Caveat (already disclosed in REPORT s10 and claim scope): UTC timestamps are self-recorded by the author's shell and not externally authenticated within the workspace snapshot.",
+        "statement": "T_END_UTC = 2026-12-25T13:35:00Z (revision-0 invocation start 12:35:09Z rounded down to the minute, plus 60 min). Revision 1 did not change it."
+      },
+      {
+        "disposition": "supported_with_caveats",
+        "notes": "Verified against segments_s1.txt, runs.json, and all 13 segments/*.seg<k>.err files: 4 segments, all GATE4 records START with exact arithmetic matching (T_end - t_now)/60 within 0.0033 min (<= 0.005 + 2/60 min), GC_S1_R24 exit=0 in seg 1, S1_R23/24/25 exit=75 in segs 1-3 and exit=0 in seg 4, checkpoint phase/sweep indices and elapsed times (480.53-484.85 s) consistent with WALL totals (1583.58, 1573.12, 1558.86 s) and 480 s soft deadline / 540 s alarm. Caveats (both disclosed): timestamps are self-recorded, and seg 3 run_seg.sh exit code was not captured due to piping to tail (deviation 1).",
+        "statement": "S1 ran in 4 segments, all GATE4 records START (remaining_min 59.47/50, 51.37/12, 43.20/12, 35.07/12). GC_S1_R24 exited 0 in segment 1, and S1_R23/24/25 exited 75, 75, 75, then 0 in segment 4. No alarm fired and no checkpoint was refused."
+      },
+      {
+        "disposition": "supported_with_caveats",
+        "notes": "Independently re-ran restore_segment_stdouts.py on a scratch copy with .out.txt deleted: exited 0, 13/13 unique line prefixes matched (3/3 for GC; 9, 11, 16, 23 of 23 for S1_R23/24/25), output log matches segments_restore_r1.txt, and all 13 files are byte-identical to committed segments/*.out.txt. Line counts match exact checkpoint phase boundaries in segments/*.seg<k>.err. Corrupting 1 hex digit of a digest in scratch causes exit 1 (fail closed). Caveat (disclosed in REPORT s9 item 5 and s10): byte-identity to the original run directory and independence of the D4 prefix/final checks rest on the revision-0 digests in segments_rev0_out_digests.txt having been recorded before .gitignore filtering.",
+        "statement": "The 13 segment stdouts dropped by .gitignore were restored byte-exactly. For each, exactly one line prefix of the committed final output has a SHA-256 equal to the revision-0 digest: GC seg1 3/3 lines, and S1_R2x seg1..4 at 9, 11, 16 and 23 of 23 lines."
+      },
+      {
+        "disposition": "supported",
+        "notes": "Independently re-ran combine4.py via the REPORT s11 recipe in scratch: exit 0, verdict BOUND-BELOW-MARGIN, and bounds.csv, controls.csv, premise_checks.csv, repro.csv, and combine4_stdout.txt are byte-identical to committed files. Independently re-derived all bound numbers from scratch in exact rational arithmetic (without importing combine.py) and confirmed every outward-rounded publication value.",
+        "statement": "combine4.py, as committed and run on the committed files (flat layout with the .out.txt files copied to .out names), returns BOUND-BELOW-MARGIN for S1. The values are B_tot <= 8.464364e-03 pp, B_alg <= 8.461828e-03, B_eval <= 2.537e-06, margin >= 2.630142414e-02 pp and enclosure [1.9178370607, 1.9347643117] %. All four CSVs and the stdout are byte-identical to the revision-0 outputs."
+      },
+      {
+        "disposition": "supported",
+        "notes": "Verified by exact rational corner evaluation over the certified boxes under A1-A6: exact B_tot = 8.464363353e-03 pp < exact margin = 2.630142414e-02 pp, and exact enclosure [1.917837060788, 1.934764311650] % lies strictly above 1.9 %. Properly scoped per N3 to the one committed finite-grid discrete sigma system and conditional on A1-A6.",
+        "statement": "Conditional on the inherited assumptions A1–A6 (stage-1 certificate mathematics, the uncertified 1e-10 F allowance, the inferred algb_ckpt equivalence on G_h16, and the committed input strings taken as exact), solver algebraic error plus evaluation error cannot bring the committed G_h16 X3 value of 1.9263 % to or below 1.9 %."
+      },
+      {
+        "disposition": "supported",
+        "notes": "Independently verified both first-order (1.1423e-07 pp contribution; 1.5617e-05 absolute max F allowance) and exact rational arithmetic (F_EVAL = 1.560e-05 gives B_tot = 2.628922e-02 < margin = 2.630142e-02; F_EVAL = 1.562e-05 gives B_tot = 2.631208e-02 > margin). Properly qualified as uncertified sensitivity to A4.",
+        "statement": "To first order, the uncertified F allowance contributes about 1.14e-07 pp to B_eval. The verdict would survive an F allowance up to about 1.56e-05 absolute."
+      },
+      {
+        "disposition": "supported",
+        "notes": "Verified in combine4.py (stamps4), bounds.csv (empty reason field), and controls.csv (status/gate/consistency row PASS). Since D4 checks only append to `bad`, removing them cannot alter a PASS / BOUND-BELOW-MARGIN verdict.",
+        "statement": "No D4 check fired. The verdict is identical under the literal PREREG §3 list and under the stricter revision-1 D4 checks."
+      },
+      {
+        "disposition": "supported",
+        "notes": "Verified in controls.csv: 15 LIMITATION rows total (5 per solve for R23, R24, R25: F_ext cases 0-2 and E_tot cases 1-2); only E_tot case 0 is discriminating and passes/rejects for each R.",
+        "statement": "For each R, 5 of the 6 MMS_DWR sign-flip controls are NOT DISCRIMINATING. They are recorded as limitations, as the sealed rule requires."
+      },
+      {
+        "disposition": "supported",
+        "notes": "Independently ran shasum -a 256 checks: 4a PREREG OK, stage-3 PREREG OK, stage-3 combine.py = 084828f4...a0b3, combine4.py = 6dab94a2...04d7, bc2 solver = 6e55f910...72f5, algb.cpp = 74c4f5d1...f04d, 4a SHA256SUMS 17/17 OK, and stage-4b SHA256SUMS.txt 49/49 OK (covering all 49 other files in scope). build_id = 289a6688c7b916d9 independently recomputed.",
+        "statement": "The revision-1 end seal checks passed: both PREREGs OK; stage-3 combine.py = 084828f4…a0b3; combine4.py = 6dab94a2…04d7, matching the 4a digest; bc2 solver = 6e55f910…72f5; 4a SHA256SUMS 17/17 OK. The revised data-dir SHA256SUMS.txt passes 49/49."
+      },
+      {
+        "disposition": "supported",
+        "notes": "Independently re-ran make verify, make replay-check, and make stage0-verify on an rsync copy of the revision-1 workspace in $LAB_SCRATCH/review_r1/repo: verify 30 passed/0 failed; replay-check 11/11 boundary controls, self-test-fail exited 1 as required (exit 0); stage0-verify VERIFIED OK, both optimization levels, negative control PASS, both optimization levels (exit 0). Author honestly disclosed not re-running them in revision 1.",
+        "statement": "The repository checks passed after the segments ended in revision 0: verify 30 passed/0 failed; replay-check 82 passed/0 failed, 11/11 boundary controls, self-test-fail exited 1 as required; stage0-verify VERIFIED OK, both optimization levels. They were not re-run in revision 1."
+      },
+      {
+        "disposition": "supported",
+        "notes": "Correctly classified as OPEN_QUESTION and scoped per N3; this task addresses only algebraic and floating-point evaluation error of one committed discrete system.",
+        "statement": "Whether the G_h16 X3 exceedance survives discretisation, box and joint-(L,h)-limit error is still undecided."
+      }
+    ],
+    "findings": [
+      {
+        "confidence": "high",
+        "evidence": "REPORT.md §2 command table stops at step #8 (13:20:32) and §7 row C1 cites only `commands #1, #6; seal_check.txt, seal_check_end.txt`, while §11 documents `seal_check_end_r1.txt` (13:21:50Z) and the regenerated 49-entry `SHA256SUMS.txt`. Similarly, the revision-1 restoration claim (AUTHOR_RESULT.json claim 3, NUMERICAL_OBSERVATION) is documented in §2 step #7, §9 item 5, §10, and §11, but has no separate row in the §7 classification ledger table.",
+        "finding": "Minor documentation omission in REPORT.md tables for revision-1 bookkeeping steps.",
+        "id": "R1-S1",
+        "requested_action": "No revision required; optionally add the revision-1 end seal check / SHA256SUMS regeneration to §2 and §7 C1 and a ledger row for the restoration check if the report is edited again.",
+        "severity": "suggestion",
+        "target": "research/track-b/B6d-two-body-solver-control/alg-bound-s4b-t1225-a6a97b/REPORT.md §2, §7"
+      }
+    ],
+    "independence_note": "Independently audited .lab/PATCH.diff (50 files, all inside scope_paths, zero frozen/sealed files modified, zero .gitignore-matched or __pycache__ files), re-verified all SHA-256 seals and manifests (stage-4b 49/49 OK, stage-4a 17/17 OK, both PREREGs OK, combine.py, combine4.py, bc2 solver, algb_ckpt.cpp, algb.cpp, and build_id=289a6688c7b916d9), re-ran restore_segment_stdouts.py on a scratch copy (13/13 byte-identical), cross-checked all 13 .seg<k>.err checkpoint boundaries/elapsed times against .out.txt line counts and WALL totals, re-ran combine4.py per REPORT §11 in scratch (all 4 CSVs + stdout byte-identical), re-derived Xhat, margin, B_alg, B_eval, B_tot, enclosure, D-2 sensitivity (first-order and exact rational), and GATE4 timestamp arithmetic from scratch in exact Python Fraction arithmetic without importing combine.py, executed five discriminating negative controls in scratch (missing seg1.out, 1-byte mutated seg2.out, 1-ulp mutated R23 REPRO E_tot, corrupted gate remaining_min, and corrupted rev-0 digest for restore_segment_stdouts.py — all failed closed), and independently ran make verify, make replay-check, and make stage0-verify on an rsync copy of the workspace in $LAB_SCRATCH. Did not re-run the ~27-minute algb_ckpt computation (per TASK.json rationale).",
+    "reproduced": [
+      {
+        "cmd": "shasum -a 256 -c data/lab/b6d/alg_bound_s4b-t1225-a6a97b/SHA256SUMS.txt; PREREG seals (4a, s3); 4a SHA256SUMS.txt; shasum combine.py, combine4.py, e7_two_body_b6d_bc2.cpp, algb_ckpt.cpp, algb.cpp; build_id recomputation",
+        "matched": true,
+        "notes": "49/49 OK for s4b SHA256SUMS, 17/17 OK for 4a SHA256SUMS, both PREREGs OK, combine.py=084828f4...a0b3, combine4.py=6dab94a2...04d7, solver=6e55f910...72f5, algb.cpp=74c4f5d1...f04d, build_id=289a6688c7b916d9."
+      },
+      {
+        "cmd": "python3 -I research/track-b/B6d-two-body-solver-control/alg-bound-s4b-t1225-a6a97b/restore_segment_stdouts.py $LAB_SCRATCH/review_r1/data_copy (with .out.txt deleted first)",
+        "matched": true,
+        "notes": "Exit 0; 13/13 reconstructed and verified; stdout matches non-comment lines of segments_restore_r1.txt exactly; all 13 restored .out.txt files byte-identical to committed files. Discriminating control with 1-hex-char corrupted digest exited 1 (12/13)."
+      },
+      {
+        "cmd": "REPORT §11 flat-layout copy + python3 -I sim/lab/b6d/alg_bound_s4a_t1225-e152b2/combine4.py $LAB_SCRATCH/review_r1/X $LAB_SCRATCH/review_r1/OUT",
+        "matched": true,
+        "notes": "Exit 0; BOUND-BELOW-MARGIN; bounds.csv, controls.csv, premise_checks.csv, repro.csv, and stdout are byte-identical to committed files. Four discriminating mutation controls (missing seg1.out -> NOT-CERTIFIED; 1-byte mutated seg2.out -> NOT-CERTIFIED; 1-ulp mutated R23 REPRO E_tot -> NOT-CERTIFIED; corrupted gate remaining_min -> NOT-RUN (operational)) all failed closed with expected reasons."
+      },
+      {
+        "cmd": "Independent Python Fraction exact-rational re-derivation of Xhat, margin, B_alg, B_eval, B_tot, enclosure, D-2 sensitivity, and GATE4 timestamp arithmetic (without importing combine.py)",
+        "matched": true,
+        "notes": "Exact values: margin=2.630142414092e-02 (rounds down to 2.630142414e-02), B_alg=8.461827333118e-03 (rounds up to 8.461828e-03), B_eval=2.536020338015e-06 (rounds up to 2.537e-06), B_tot=8.464363353456e-03 (rounds up to 8.464364e-03), enclosure [1.917837060788, 1.934764311650] % (rounds outward to [1.9178370607, 1.9347643117] %). Exact F_EVAL threshold lies between 1.560e-05 and 1.562e-05. All 4 GATE4 records match (T_end - t_now)/60 within 0.0033 min."
+      },
+      {
+        "cmd": "make verify; make replay-check; make stage0-verify (in rsync copy under $LAB_SCRATCH/review_r1/repo; Apple clang 21.0.0, Python 3.14.8)",
+        "matched": true,
+        "notes": "verify: SUMMARY: 30 passed, 0 failed (exit 0); replay-check: BOUNDARY SELF-TEST SUMMARY: 11/11 discriminating controls passed, --self-test-fail exited 1 (1/82 failed) as required (exit 0); stage0-verify: VERIFIED OK, both optimization levels, negative control PASS, both optimization levels (exit 0)."
+      }
+    ],
+    "summary": "Revision 1 cleanly resolves all revision-0 findings (F1-F4) without recomputation, rule changes, or edits to sealed/frozen files. All 50 changed files lie strictly within scope_paths, none match .gitignore patterns, and SHA256SUMS.txt passes 49/49 OK. All 13 previously dropped segment stdouts are restored as segments/<name>.seg<k>.out.txt via unique hash-verified prefixes matching the revision-0 digests (and matching checkpoint phase boundaries in segments/*.seg<k>.err), with the epistemic caveat transparently disclosed. Re-running combine4.py per REPORT §11 reproduces BOUND-BELOW-MARGIN and byte-identical CSVs/stdout; independent exact-rational arithmetic confirms every published bound, enclosure, sensitivity, and gate value; five discriminating negative controls fail closed; and make verify, make replay-check, and make stage0-verify all pass independently in scratch. N3 scoping and neutrality requirements are properly observed. Verdict: accept (one non-blocking suggestion on REPORT §2/§7 table completeness).",
+    "verdict": "accept"
+  },
+  "note": "Recorded verbatim by the lab runner from its local invocation log, under owner decision OD-003 (option A). This record is provenance only. It does not change the status of any claim; claims-register updates require a reviewed lab PR."
+}

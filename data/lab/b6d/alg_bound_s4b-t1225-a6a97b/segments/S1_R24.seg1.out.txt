@@ -1,0 +1,9 @@
+REPRO,Nr=400,Nz=1001,n=35449,max_update=9.999113e-12,conv=1,E_tot=4.861206495972228e+01,F_ext=-8.922649827994379e-02,F_raw=-8.326583521942343e-02,res_max=1.562032e-09
+SIGMA_RANGE,min=3.646445e-01,max=9.602610e-01,in_0_1=1
+PREMISE,n=400400,unset_rows=0,offdiag_positive=0,diag_nonpositive=0,min_rowsum=-4.440892e-16,min_rowsum_interior=-4.440892e-16
+ASSEMBLY,res_max_solver=1.56203175394331595e-09,res_max_tool=1.56202741713462601e-09,absdiff=4.337e-15,allow=2.998e-13,boundary_res_max=1.297e-16,rbar_max=3.999507e-11,round_max=7.675e-15
+BARRIER_E,ok=1,sweeps=28500,slack_min=1.353903e-14,v_min=1.880546e-06,v_max=4.393518e-06
+BARRIER_NORM,ok=1,sweeps=22000,min_Aw=1.024733e+00,w_max=1.268035e+05,normA_inv_UB=1.237430e+05,normA_inv_LB=9.369200e+04,maxnorm_err_bound=4.949111e-06
+NEG_a_shifted_barrier,rejected=1,min_slack=-9.733e-09,v_min=-3.162e-07
+NEG_b_understated_norm,K=4.684600e+04,lower_bound=9.369200e+04,rejected=1
+NEG_c_half_barrier,rejected=1,min_slack=-1.558e-11

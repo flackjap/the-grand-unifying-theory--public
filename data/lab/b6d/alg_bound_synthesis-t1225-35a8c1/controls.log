@@ -1,0 +1,182 @@
+# check.py run 2026-12-25T14:20:30Z (revision 1)
+# cmd: python3 -I -B sim/lab/b6d/alg_bound_synthesis_t1225-35a8c1/check.py . data/lab/b6d/alg_bound_synthesis-t1225-35a8c1
+BASELINE: PASS (0 errors) []
+N1 injected thin uncertified cell: REJECTED (4 errors) first=["coverage row set differs from sealed extraction: extra=[('data/lab/b6d/stage2b/verdict.csv', '999')] missing=[]", "band mismatch at ('data/lab/b6d/stage2b/verdict.csv', '999'): WIDE vs THIN"]
+N2 S1 B_tot >= margin: REJECTED (3 errors) first=['recheck S1 R1=FAIL', 'recheck S1 R1b_indep_margin=FAIL']
+N3 deleted inventory row: REJECTED (1 errors) first=["matched lines missing from inventory: [('TECHNICAL_REPORT.md', '267')]"]
+N4 replacement without UNDECIDED: REJECTED (1 errors) first=["replacement lacks UNDECIDED at ('TECHNICAL_REPORT.md', '267')"]
+N5 G_r80 R0=24 X3 mislabelled CERTIFIED: REJECTED (4 errors) first=["mislabelled CERTIFIED at ('data/lab/b6d/stage2b/verdict.csv', '37')", "status differs from sealed rule at ('data/lab/b6d/stage2b/verdict.csv', '37'): CERTIFIED-BELOW-MARGIN (S1: fake) vs UNCERTIFIED"]
+N6 overgeneralising prose appended: REJECTED (2 errors) first=["forbidden generalisation 'does not affect' at ('TECHNICAL_REPORT.md', '378')", "forbidden generalisation 'any of the cited' at ('TECHNICAL_REPORT.md', '378')"]
+N7 prose claims G_r80 R0=24 certified: REJECTED (2 errors) first=["prose asserts certification of a non-certified key G_r80 R0=24 at ('TECHNICAL_REPORT.md', '378')", "prose asserts certification of a non-certified key G_r80 at ('TECHNICAL_REPORT.md', '378')"]
+N8 NEEDS-QUALIFICATION row reclassified STILL-CORRECT: REJECTED (1 errors) first=["class/proposal form mismatch at ('TECHNICAL_REPORT.md', '378')"]
+OVERALL: PASS
+exit=0
+# extraction log (excluded-by-rule files, rows not selected by sec. 1.3 [revision 1, D7], out-of-context pattern matches):
+locator-unresolved TECHNICAL_REPORT.md:980 data/lab/b6d/reexec_stage2b/cmp_
+locator-unresolved TECHNICAL_REPORT.md:1028 data/lab/b6d/reexec_stage2b/cmp_
+excluded-by-rule (not a stage verdict dir) data/lab/b6d/reexec_stage1_2a-t1221-6e3d9b/verdicts.csv
+excluded-by-rule (not a stage verdict dir) data/lab/b6d/reexec_stage2b/manifest_info.csv
+excluded-by-rule (not a stage verdict dir) data/lab/b6d/reexec_stage2b/verdicts.csv
+excluded-by-rule (not a stage verdict dir) data/lab/b6d/reexec_stage2c-t1220-a8a32f/verdicts.csv
+excluded-by-rule (no threshold column) data/lab/b6d/stage2/diagnostics.csv
+excluded-by-rule (no threshold column) data/lab/b6d/stage2/ladder.csv
+not a threshold cell under sec. 1.3 (aggregate/non-numeric): data/lab/b6d/stage2/verdict.csv:2 cell,G_ref,24,X1-1_pct,0.70163098,0.70230455,-0.00067357052,0,,,binding,
+not a threshold cell under sec. 1.3 (aggregate/non-numeric): data/lab/b6d/stage2/verdict.csv:3 cell,G_ref,24,X2-1_pct,0.75515392,0.75497507,0.00017885002,0,,,binding,
+not a threshold cell under sec. 1.3 (aggregate/non-numeric): data/lab/b6d/stage2/verdict.csv:4 cell,G_ref,24,X3-1_pct,1.4781754,1.5174562,-0.039280728,0,,,binding,
+not a threshold cell under sec. 1.3 (aggregate/non-numeric): data/lab/b6d/stage2/verdict.csv:5 cell,G_ref,24,EQ_int,-2.1325258,-2.1333067,0.00078087583,,,,binding,
+not a threshold cell under sec. 1.3 (aggregate/non-numeric): data/lab/b6d/stage2/verdict.csv:6 cell,G_ref,24,solver,,,,,,,conv=1 iters_max=18610 max_update_max=9.998e-12 rho1_max=0.9995232027 res_max@5000=5.839e-07 res_max@ref=6.395e-10,
+not a threshold cell under sec. 1.3 (aggregate/non-numeric): data/lab/b6d/stage2/verdict.csv:7 cell,G_ref,30,X1-1_pct,0.29622732,0.30090634,-0.0046790251,0,,,binding,
+not a threshold cell under sec. 1.3 (aggregate/non-numeric): data/lab/b6d/stage2/verdict.csv:8 cell,G_ref,30,X2-1_pct,0.3329578,0.33723709,-0.0042792924,0,,,binding,
+not a threshold cell under sec. 1.3 (aggregate/non-numeric): data/lab/b6d/stage2/verdict.csv:9 cell,G_ref,30,X3-1_pct,-0.71528921,-0.78872204,0.073432823,0,,,binding,
+not a threshold cell under sec. 1.3 (aggregate/non-numeric): data/lab/b6d/stage2/verdict.csv:10 cell,G_ref,30,EQ_int,-1.7049091,-1.7057916,0.00088249584,,,,binding,
+not a threshold cell under sec. 1.3 (aggregate/non-numeric): data/lab/b6d/stage2/verdict.csv:11 cell,G_ref,30,solver,,,,,,,conv=1 iters_max=18770 max_update_max=9.997e-12 rho1_max=0.9995232027 res_max@5000=6.307e-07 res_max@ref=6.395e-10,
+not a threshold cell under sec. 1.3 (aggregate/non-numeric): data/lab/b6d/stage2/verdict.csv:12 cell,G_ref,36,X1-1_pct,0.9194825,0.93018232,-0.010699813,0,,,binding,
+not a threshold cell under sec. 1.3 (aggregate/non-numeric): data/lab/b6d/stage2/verdict.csv:13 cell,G_ref,36,X2-1_pct,1.0751177,1.08661,-0.011492236,0,,,binding,
+not a threshold cell under sec. 1.3 (aggregate/non-numeric): data/lab/b6d/stage2/verdict.csv:14 cell,G_ref,36,X3-1_pct,-1.7006841,-1.8365386,0.13585447,0,,,binding,
+not a threshold cell under sec. 1.3 (aggregate/non-numeric): data/lab/b6d/stage2/verdict.csv:15 cell,G_ref,36,EQ_int,-1.4225756,-1.4237342,0.0011586455,,,,binding,
+not a threshold cell under sec. 1.3 (aggregate/non-numeric): data/lab/b6d/stage2/verdict.csv:16 cell,G_ref,36,solver,,,,,,,conv=1 iters_max=19210 max_update_max=9.998e-12 rho1_max=0.9995232027 res_max@5000=7.840e-07 res_max@ref=6.395e-10,
+not a threshold cell under sec. 1.3 (aggregate/non-numeric): data/lab/b6d/stage2/verdict.csv:17 cell,G_h32,24,X1-1_pct,0.69663667,0.6968266,-0.00018993188,0,,,binding,
+not a threshold cell under sec. 1.3 (aggregate/non-numeric): data/lab/b6d/stage2/verdict.csv:18 cell,G_h32,24,X2-1_pct,0.75368684,0.75361808,6.8757989e-05,0,,,binding,
+not a threshold cell under sec. 1.3 (aggregate/non-numeric): data/lab/b6d/stage2/verdict.csv:19 cell,G_h32,24,X3-1_pct,1.4776125,1.4858039,-0.0081914635,0,,,binding,
+not a threshold cell under sec. 1.3 (aggregate/non-numeric): data/lab/b6d/stage2/verdict.csv:20 cell,G_h32,24,EQ_int,-2.1324215,-2.132598,0.00017641803,,,,binding,
+not a threshold cell under sec. 1.3 (aggregate/non-numeric): data/lab/b6d/stage2/verdict.csv:21 cell,G_h32,24,solver,,,,,,,conv=1 iters_max=12282 max_update_max=9.998e-12 rho1_max=0.9992322043 res_max@5000=1.386e-07 res_max@ref=3.903e-10,
+not a threshold cell under sec. 1.3 (aggregate/non-numeric): data/lab/b6d/stage2/verdict.csv:22 cell,G_h32,30,X1-1_pct,0.29645318,0.29759518,-0.0011419992,0,,,binding,
+not a threshold cell under sec. 1.3 (aggregate/non-numeric): data/lab/b6d/stage2/verdict.csv:23 cell,G_h32,30,X2-1_pct,0.3371924,0.33818281,-0.00099040117,0,,,binding,
+not a threshold cell under sec. 1.3 (aggregate/non-numeric): data/lab/b6d/stage2/verdict.csv:24 cell,G_h32,30,X3-1_pct,-0.82201952,-0.83840775,0.016388222,0,,,binding,
+not a threshold cell under sec. 1.3 (aggregate/non-numeric): data/lab/b6d/stage2/verdict.csv:25 cell,G_h32,30,EQ_int,-1.7050641,-1.705264,0.00019994691,,,,binding,
+not a threshold cell under sec. 1.3 (aggregate/non-numeric): data/lab/b6d/stage2/verdict.csv:26 cell,G_h32,30,solver,,,,,,,conv=1 iters_max=12380 max_update_max=9.999e-12 rho1_max=0.9992322043 res_max@5000=1.496e-07 res_max@ref=3.903e-10,
+not a threshold cell under sec. 1.3 (aggregate/non-numeric): data/lab/b6d/stage2/verdict.csv:27 cell,G_h32,36,X1-1_pct,0.92544019,0.92797277,-0.0025325784,0,,,binding,
+not a threshold cell under sec. 1.3 (aggregate/non-numeric): data/lab/b6d/stage2/verdict.csv:28 cell,G_h32,36,X2-1_pct,1.0865295,1.0891861,-0.0026566598,0,,,binding,
+not a threshold cell under sec. 1.3 (aggregate/non-numeric): data/lab/b6d/stage2/verdict.csv:29 cell,G_h32,36,X3-1_pct,-1.8615675,-1.8918307,0.030263153,0,,,binding,
+not a threshold cell under sec. 1.3 (aggregate/non-numeric): data/lab/b6d/stage2/verdict.csv:30 cell,G_h32,36,EQ_int,-1.423092,-1.4233533,0.00026131457,,,,binding,
+not a threshold cell under sec. 1.3 (aggregate/non-numeric): data/lab/b6d/stage2/verdict.csv:31 cell,G_h32,36,solver,,,,,,,conv=1 iters_max=12633 max_update_max=9.999e-12 rho1_max=0.9992322043 res_max@5000=1.831e-07 res_max@ref=3.903e-10,
+not a threshold cell under sec. 1.3 (aggregate/non-numeric): data/lab/b6d/stage2/verdict.csv:32 cell,G_h16,24,X1-1_pct,0.70805353,0.71012258,-0.0020690526,0,,,binding,
+not a threshold cell under sec. 1.3 (aggregate/non-numeric): data/lab/b6d/stage2/verdict.csv:33 cell,G_h16,24,X2-1_pct,0.76032024,0.76028505,3.5188809e-05,0,,,binding,
+not a threshold cell under sec. 1.3 (aggregate/non-numeric): data/lab/b6d/stage2/verdict.csv:34 cell,G_h16,24,X3-1_pct,1.3592822,1.5433091,-0.18402687,0,,,binding,
+not a threshold cell under sec. 1.3 (aggregate/non-numeric): data/lab/b6d/stage2/verdict.csv:35 cell,G_h16,24,EQ_int,-2.1307743,-2.1338057,0.0030313369,,,,binding,
+not a threshold cell under sec. 1.3 (aggregate/non-numeric): data/lab/b6d/stage2/verdict.csv:36 cell,G_h16,24,solver,,,,,,,conv=1 iters_max=39522 max_update_max=1.000e-11 rho1_max=0.9998001855 res_max@5000=2.253e-06 res_max@ref=1.562e-09,
+not a threshold cell under sec. 1.3 (aggregate/non-numeric): data/lab/b6d/stage2/verdict.csv:37 cell,G_h16,30,X1-1_pct,0.28993013,0.3066297,-0.016699565,0,,,binding,
+not a threshold cell under sec. 1.3 (aggregate/non-numeric): data/lab/b6d/stage2/verdict.csv:38 cell,G_h16,30,X2-1_pct,0.32422067,0.34048422,-0.016263555,0,,,binding,
+not a threshold cell under sec. 1.3 (aggregate/non-numeric): data/lab/b6d/stage2/verdict.csv:39 cell,G_h16,30,X3-1_pct,-0.45227386,-0.74578745,0.29351359,0,,,binding,
+not a threshold cell under sec. 1.3 (aggregate/non-numeric): data/lab/b6d/stage2/verdict.csv:40 cell,G_h16,30,EQ_int,-1.7027244,-1.7061204,0.0033960236,,,,binding,
+not a threshold cell under sec. 1.3 (aggregate/non-numeric): data/lab/b6d/stage2/verdict.csv:41 cell,G_h16,30,solver,,,,,,,conv=1 iters_max=39910 max_update_max=9.999e-12 rho1_max=0.9998001855 res_max@5000=2.534e-06 res_max@ref=1.562e-09,
+not a threshold cell under sec. 1.3 (aggregate/non-numeric): data/lab/b6d/stage2/verdict.csv:42 cell,G_h16,36,X1-1_pct,0.89511745,0.93462967,-0.039512226,0,,,binding,
+not a threshold cell under sec. 1.3 (aggregate/non-numeric): data/lab/b6d/stage2/verdict.csv:43 cell,G_h16,36,X2-1_pct,1.0445638,1.0881538,-0.043590001,0,,,binding,
+not a threshold cell under sec. 1.3 (aggregate/non-numeric): data/lab/b6d/stage2/verdict.csv:44 cell,G_h16,36,X3-1_pct,-1.2393939,-1.7879388,0.54854494,0,,,binding,
+not a threshold cell under sec. 1.3 (aggregate/non-numeric): data/lab/b6d/stage2/verdict.csv:45 cell,G_h16,36,EQ_int,-1.4194137,-1.4239253,0.0045115831,,,,binding,
+not a threshold cell under sec. 1.3 (aggregate/non-numeric): data/lab/b6d/stage2/verdict.csv:46 cell,G_h16,36,solver,,,,,,,conv=1 iters_max=41080 max_update_max=9.998e-12 rho1_max=0.9998001855 res_max@5000=3.276e-06 res_max@ref=1.562e-09,
+not a threshold cell under sec. 1.3 (aggregate/non-numeric): data/lab/b6d/stage2/verdict.csv:47 cell,G_r80,24,X1-1_pct,0.56615713,0.56598169,0.00017544054,0,,,binding,
+not a threshold cell under sec. 1.3 (aggregate/non-numeric): data/lab/b6d/stage2/verdict.csv:48 cell,G_r80,24,X2-1_pct,0.59755653,0.59615894,0.0013975833,0,,,binding,
+not a threshold cell under sec. 1.3 (aggregate/non-numeric): data/lab/b6d/stage2/verdict.csv:49 cell,G_r80,24,X3-1_pct,1.5831225,1.7057561,-0.12263361,0,,,binding,
+not a threshold cell under sec. 1.3 (aggregate/non-numeric): data/lab/b6d/stage2/verdict.csv:50 cell,G_r80,24,EQ_int,-2.1317957,-2.1324753,0.00067958061,,,,binding,
+not a threshold cell under sec. 1.3 (aggregate/non-numeric): data/lab/b6d/stage2/verdict.csv:51 cell,G_r80,24,solver,,,,,,,conv=1 iters_max=22586 max_update_max=9.999e-12 rho1_max=0.9996429370 res_max@5000=4.523e-07 res_max@ref=6.397e-10,
+not a threshold cell under sec. 1.3 (aggregate/non-numeric): data/lab/b6d/stage2/verdict.csv:52 cell,G_r80,30,X1-1_pct,-0.015035872,-0.012268519,-0.002767353,0,,,binding,
+not a threshold cell under sec. 1.3 (aggregate/non-numeric): data/lab/b6d/stage2/verdict.csv:53 cell,G_r80,30,X2-1_pct,-0.010541698,-0.0088122968,-0.0017294008,0,,,binding,
+not a threshold cell under sec. 1.3 (aggregate/non-numeric): data/lab/b6d/stage2/verdict.csv:54 cell,G_r80,30,X3-1_pct,-0.30534242,-0.31972015,0.014377726,0,,,binding,
+not a threshold cell under sec. 1.3 (aggregate/non-numeric): data/lab/b6d/stage2/verdict.csv:55 cell,G_r80,30,EQ_int,-1.7040284,-1.7045522,0.00052377955,,,,binding,
+not a threshold cell under sec. 1.3 (aggregate/non-numeric): data/lab/b6d/stage2/verdict.csv:56 cell,G_r80,30,solver,,,,,,,conv=1 iters_max=21829 max_update_max=1.000e-11 rho1_max=0.9996429370 res_max@5000=3.393e-07 res_max@ref=6.397e-10,
+not a threshold cell under sec. 1.3 (aggregate/non-numeric): data/lab/b6d/stage2/verdict.csv:57 cell,G_r80,36,X1-1_pct,0.34531577,0.35132672,-0.0060109416,0,,,binding,
+not a threshold cell under sec. 1.3 (aggregate/non-numeric): data/lab/b6d/stage2/verdict.csv:58 cell,G_r80,36,X2-1_pct,0.3871612,0.39252102,-0.0053598238,0,,,binding,
+not a threshold cell under sec. 1.3 (aggregate/non-numeric): data/lab/b6d/stage2/verdict.csv:59 cell,G_r80,36,X3-1_pct,-0.84872836,-0.89284117,0.044112812,0,,,binding,
+not a threshold cell under sec. 1.3 (aggregate/non-numeric): data/lab/b6d/stage2/verdict.csv:60 cell,G_r80,36,EQ_int,-1.4211763,-1.4217782,0.00060187555,,,,binding,
+not a threshold cell under sec. 1.3 (aggregate/non-numeric): data/lab/b6d/stage2/verdict.csv:61 cell,G_r80,36,solver,,,,,,,conv=1 iters_max=22125 max_update_max=9.999e-12 rho1_max=0.9996429370 res_max@5000=3.773e-07 res_max@ref=6.397e-10,
+not a threshold cell under sec. 1.3 (aggregate/non-numeric): data/lab/b6d/stage2/verdict.csv:62 cell,G_r52,24,X1-1_pct,0.98541656,0.98680945,-0.0013928884,0,,,secondary,
+not a threshold cell under sec. 1.3 (aggregate/non-numeric): data/lab/b6d/stage2/verdict.csv:63 cell,G_r52,24,X2-1_pct,1.0934782,1.094448,-0.0009697834,0,,,secondary,
+not a threshold cell under sec. 1.3 (aggregate/non-numeric): data/lab/b6d/stage2/verdict.csv:64 cell,G_r52,24,X3-1_pct,1.0960894,1.0833351,0.012754245,0,,,secondary,
+not a threshold cell under sec. 1.3 (aggregate/non-numeric): data/lab/b6d/stage2/verdict.csv:65 cell,G_r52,24,EQ_int,-2.1341429,-2.1348967,0.00075378774,,,,secondary,
+not a threshold cell under sec. 1.3 (aggregate/non-numeric): data/lab/b6d/stage2/verdict.csv:66 cell,G_r52,24,solver,,,,,,,conv=1 iters_max=15765 max_update_max=1.000e-11 rho1_max=0.9993846117 res_max@5000=6.907e-07 res_max@ref=6.395e-10,
+not a threshold cell under sec. 1.3 (aggregate/non-numeric): data/lab/b6d/stage2/verdict.csv:67 cell,G_r52,30,X1-1_pct,0.90792731,0.91391064,-0.0059833356,0,,,secondary,
+not a threshold cell under sec. 1.3 (aggregate/non-numeric): data/lab/b6d/stage2/verdict.csv:68 cell,G_r52,30,X2-1_pct,1.0660937,1.0725146,-0.0064208482,0,,,secondary,
+not a threshold cell under sec. 1.3 (aggregate/non-numeric): data/lab/b6d/stage2/verdict.csv:69 cell,G_r52,30,X3-1_pct,-1.7318714,-1.83175,0.099878583,0,,,secondary,
+not a threshold cell under sec. 1.3 (aggregate/non-numeric): data/lab/b6d/stage2/verdict.csv:70 cell,G_r52,30,EQ_int,-1.7075391,-1.7085319,0.00099285896,,,,secondary,
+not a threshold cell under sec. 1.3 (aggregate/non-numeric): data/lab/b6d/stage2/verdict.csv:71 cell,G_r52,30,solver,,,,,,,conv=1 iters_max=16160 max_update_max=1.000e-11 rho1_max=0.9993846117 res_max@5000=8.945e-07 res_max@ref=6.395e-10,
+not a threshold cell under sec. 1.3 (aggregate/non-numeric): data/lab/b6d/stage2/verdict.csv:72 cell,G_r52,36,X1-1_pct,1.9932041,2.00649,-0.013285933,0,,,secondary,
+not a threshold cell under sec. 1.3 (aggregate/non-numeric): data/lab/b6d/stage2/verdict.csv:73 cell,G_r52,36,X2-1_pct,2.5037979,2.5198335,-0.016035581,0,,,secondary,
+not a threshold cell under sec. 1.3 (aggregate/non-numeric): data/lab/b6d/stage2/verdict.csv:74 cell,G_r52,36,X3-1_pct,-3.7164285,-3.8894815,0.17305302,0,,,secondary,
+not a threshold cell under sec. 1.3 (aggregate/non-numeric): data/lab/b6d/stage2/verdict.csv:75 cell,G_r52,36,EQ_int,-1.4270977,-1.4284514,0.0013536804,,,,secondary,
+not a threshold cell under sec. 1.3 (aggregate/non-numeric): data/lab/b6d/stage2/verdict.csv:76 cell,G_r52,36,solver,,,,,,,conv=1 iters_max=16566 max_update_max=1.000e-11 rho1_max=0.9993846117 res_max@5000=1.166e-06 res_max@ref=6.395e-10,
+not a threshold cell under sec. 1.3 (aggregate/non-numeric): data/lab/b6d/stage2/verdict.csv:77 cell,G_z60,24,X1-1_pct,0.72886067,0.72933164,-0.00047097656,0,,,secondary,
+not a threshold cell under sec. 1.3 (aggregate/non-numeric): data/lab/b6d/stage2/verdict.csv:78 cell,G_z60,24,X2-1_pct,0.78301603,0.78287354,0.00014248791,0,,,secondary,
+not a threshold cell under sec. 1.3 (aggregate/non-numeric): data/lab/b6d/stage2/verdict.csv:79 cell,G_z60,24,X3-1_pct,1.3896987,1.4397098,-0.050011131,0,,,secondary,
+not a threshold cell under sec. 1.3 (aggregate/non-numeric): data/lab/b6d/stage2/verdict.csv:80 cell,G_z60,24,EQ_int,-2.1336054,-2.1338455,0.00024012885,,,,secondary,
+not a threshold cell under sec. 1.3 (aggregate/non-numeric): data/lab/b6d/stage2/verdict.csv:81 cell,G_z60,24,solver,,,,,,,conv=1 iters_max=14974 max_update_max=9.999e-12 rho1_max=0.9994185040 res_max@5000=2.938e-07 res_max@ref=6.396e-10,
+not a threshold cell under sec. 1.3 (aggregate/non-numeric): data/lab/b6d/stage2/verdict.csv:82 cell,G_z60,30,X1-1_pct,0.35503332,0.35667235,-0.0016390277,0,,,secondary,
+not a threshold cell under sec. 1.3 (aggregate/non-numeric): data/lab/b6d/stage2/verdict.csv:83 cell,G_z60,30,X2-1_pct,0.3970784,0.39823384,-0.001155447,0,,,secondary,
+not a threshold cell under sec. 1.3 (aggregate/non-numeric): data/lab/b6d/stage2/verdict.csv:84 cell,G_z60,30,X3-1_pct,-1.0142623,-1.0119984,-0.0022638957,0,,,secondary,
+not a threshold cell under sec. 1.3 (aggregate/non-numeric): data/lab/b6d/stage2/verdict.csv:85 cell,G_z60,30,EQ_int,-1.7065857,-1.7067434,0.00015775201,,,,secondary,
+not a threshold cell under sec. 1.3 (aggregate/non-numeric): data/lab/b6d/stage2/verdict.csv:86 cell,G_z60,30,solver,,,,,,,conv=1 iters_max=14422 max_update_max=9.999e-12 rho1_max=0.9994185040 res_max@5000=2.079e-07 res_max@ref=6.396e-10,
+not a threshold cell under sec. 1.3 (aggregate/non-numeric): data/lab/b6d/stage2/verdict.csv:87 cell,G_z60,36,X1-1_pct,1.0249595,1.0277248,-0.0027652872,0,,,secondary,
+not a threshold cell under sec. 1.3 (aggregate/non-numeric): data/lab/b6d/stage2/verdict.csv:88 cell,G_z60,36,X2-1_pct,1.1966336,1.1991513,-0.0025177277,0,,,secondary,
+not a threshold cell under sec. 1.3 (aggregate/non-numeric): data/lab/b6d/stage2/verdict.csv:89 cell,G_z60,36,X3-1_pct,-2.3910512,-2.3902985,-0.00075268846,0,,,secondary,
+not a threshold cell under sec. 1.3 (aggregate/non-numeric): data/lab/b6d/stage2/verdict.csv:90 cell,G_z60,36,EQ_int,-1.4253492,-1.425502,0.00015280467,,,,secondary,
+not a threshold cell under sec. 1.3 (aggregate/non-numeric): data/lab/b6d/stage2/verdict.csv:91 cell,G_z60,36,solver,,,,,,,conv=1 iters_max=14426 max_update_max=9.998e-12 rho1_max=0.9994185040 res_max@5000=2.065e-07 res_max@ref=6.395e-10,
+not a threshold cell under sec. 1.3 (aggregate/non-numeric): data/lab/b6d/stage2/verdict.csv:185 test,binding-run,ALL,a1_aggregate,,,,,,,no-flip (capped=PASS converged=PASS),grids run: ['G_ref', 'G_h32', 'G_h16', 'G_r80']
+not a threshold cell under sec. 1.3 (aggregate/non-numeric): data/lab/b6d/stage2/verdict.csv:186 test,binding-run,ALL,a2_aggregate,,,,,,,no-flip (capped=PASS converged=PASS),grids run: ['G_ref', 'G_h32', 'G_h16', 'G_r80']
+not a threshold cell under sec. 1.3 (aggregate/non-numeric): data/lab/b6d/stage2/verdict.csv:187 test,binding-run,ALL,a3_aggregate,,,,,,,no-flip (capped=PASS converged=PASS),grids run: ['G_ref', 'G_h32', 'G_h16', 'G_r80']
+not a threshold cell under sec. 1.3 (aggregate/non-numeric): data/lab/b6d/stage2/verdict.csv:188 test,binding-run,ALL,b_aggregate,,,,,,,no-flip (capped=PASS converged=PASS),grids run: ['G_ref', 'G_h32', 'G_h16', 'G_r80']
+not a threshold cell under sec. 1.3 (aggregate/non-numeric): data/lab/b6d/stage2/verdict.csv:189 test,binding-run,ALL,c_aggregate,,,,,,,no-flip (capped=PASS converged=PASS),grids run: ['G_ref', 'G_h32', 'G_h16', 'G_r80']
+not a threshold cell under sec. 1.3 (aggregate/non-numeric): data/lab/b6d/stage2/verdict.csv:190 test,binding-run,ALL,a_aggregate(a1&a2&a3),,,,,,,no-flip (capped=PASS converged=PASS),
+not a threshold cell under sec. 1.3 (aggregate/non-numeric): data/lab/b6d/stage2/verdict.csv:191 test,T(R0),24,c_threshold,0.02,0.02,,,,,,s capped=0.001124 converged=0.000329
+not a threshold cell under sec. 1.3 (aggregate/non-numeric): data/lab/b6d/stage2/verdict.csv:192 test,T(R0),30,c_threshold,0.02,0.02,,,,,,s capped=0.002573 converged=0.000494
+not a threshold cell under sec. 1.3 (aggregate/non-numeric): data/lab/b6d/stage2/verdict.csv:193 test,T(R0),36,c_threshold,0.02,0.02,,,,,,s capped=0.004443 converged=0.000545
+not a threshold cell under sec. 1.3 (aggregate/non-numeric): data/lab/b6d/stage2/verdict.csv:194 test,binding-run,36,a_R0_36,,,,,,,capped=PASS converged=PASS,
+not a threshold cell under sec. 1.3 (aggregate/non-numeric): data/lab/b6d/stage2/verdict.csv:223 secondary,full-set,ALL,a1_aggregate,,,,,,,no-flip (capped=PASS converged=PASS),grids: ['G_ref', 'G_h32', 'G_h16', 'G_r80', 'G_r52', 'G_z60']
+not a threshold cell under sec. 1.3 (aggregate/non-numeric): data/lab/b6d/stage2/verdict.csv:224 secondary,full-set,ALL,a2_aggregate,,,,,,,no-flip (capped=PASS converged=PASS),grids: ['G_ref', 'G_h32', 'G_h16', 'G_r80', 'G_r52', 'G_z60']
+not a threshold cell under sec. 1.3 (aggregate/non-numeric): data/lab/b6d/stage2/verdict.csv:225 secondary,full-set,ALL,a3_aggregate,,,,,,,FLIP (capped=PASS converged=FAIL),grids: ['G_ref', 'G_h32', 'G_h16', 'G_r80', 'G_r52', 'G_z60']
+not a threshold cell under sec. 1.3 (aggregate/non-numeric): data/lab/b6d/stage2/verdict.csv:226 secondary,full-set,ALL,b_aggregate,,,,,,,no-flip (capped=FAIL converged=FAIL),grids: ['G_ref', 'G_h32', 'G_h16', 'G_r80', 'G_r52', 'G_z60']
+not a threshold cell under sec. 1.3 (aggregate/non-numeric): data/lab/b6d/stage2/verdict.csv:227 secondary,full-set,ALL,c_aggregate,,,,,,,no-flip (capped=FAIL converged=FAIL),grids: ['G_ref', 'G_h32', 'G_h16', 'G_r80', 'G_r52', 'G_z60']
+not a threshold cell under sec. 1.3 (aggregate/non-numeric): data/lab/b6d/stage2/verdict.csv:228 secondary,full-set,ALL,a_aggregate(a1&a2&a3),,,,,,,FLIP (capped=PASS converged=FAIL),
+not a threshold cell under sec. 1.3 (aggregate/non-numeric): data/lab/b6d/stage2/verdict.csv:229 B6C-07,h-set,ALL,verdict,,,,,,,NOT-SUPPORTED,defined converged p: 9 of 12 converged (quantity,R0) pairs; 12 of 12 pairs have a converged h-set
+not a threshold cell under sec. 1.3 (aggregate/non-numeric): data/lab/b6d/stage2/verdict.csv:230 control,binding,ALL,discriminating,,,,,,,discriminating,[('G_ref', 24, 0.0393), ('G_ref', 30, 0.0734), ('G_ref', 36, 0.1359), ('G_h32', 30, 0.0164), ('G_h32', 3
+excluded-by-rule (no threshold column) data/lab/b6d/stage2b/control.csv
+excluded-by-rule (no threshold column) data/lab/b6d/stage2b/drift.csv
+excluded-by-rule (no threshold column) data/lab/b6d/stage2b/gate.csv
+excluded-by-rule (no threshold column) data/lab/b6d/stage2b/ladder.csv
+excluded-by-rule (no threshold column) data/lab/b6d/stage2b/pilot.csv
+excluded-by-rule (no threshold column) data/lab/b6d/stage2b/timing.csv
+not a threshold cell under sec. 1.3 (aggregate/non-numeric): data/lab/b6d/stage2b/verdict.csv:80 Q2,B3/OQ2,box-ladder,all,REDUCED 12/12 INCREASED 0,>=75% REDUCED & 0 INCREASED,B3 SUPPORTED
+excluded-by-rule (no threshold column) data/lab/b6d/stage2c/ck_rows.csv
+excluded-by-rule (no threshold column) data/lab/b6d/stage2c/control.csv
+excluded-by-rule (no threshold column) data/lab/b6d/stage2c/ladder.csv
+excluded-by-rule (no threshold column) data/lab/b6d/stage2c/manifest_check.csv
+excluded-by-rule (no threshold column) data/lab/b6d/stage2c/pilot.csv
+excluded-by-rule (no threshold column) data/lab/b6d/stage2c/repro.csv
+excluded-by-rule (no threshold column) data/lab/b6d/stage2c/rerun_check.csv
+not a threshold cell under sec. 1.3 (aggregate/non-numeric): data/lab/b6d/stage2c/rescore.csv:98 two,T(R0),s=3.288972e-04,24,,2.000000e-02,
+not a threshold cell under sec. 1.3 (aggregate/non-numeric): data/lab/b6d/stage2c/rescore.csv:99 two,T(R0),s=4.863603e-04,30,,2.000000e-02,
+not a threshold cell under sec. 1.3 (aggregate/non-numeric): data/lab/b6d/stage2c/rescore.csv:100 two,T(R0),s=5.211479e-04,36,,2.000000e-02,
+not a threshold cell under sec. 1.3 (aggregate/non-numeric): data/lab/b6d/stage2c/rescore.csv:197 origin,T(R0),s=3.293072e-04,24,,2.000000e-02,
+not a threshold cell under sec. 1.3 (aggregate/non-numeric): data/lab/b6d/stage2c/rescore.csv:198 origin,T(R0),s=4.939540e-04,30,,2.000000e-02,
+not a threshold cell under sec. 1.3 (aggregate/non-numeric): data/lab/b6d/stage2c/rescore.csv:199 origin,T(R0),s=5.447157e-04,36,,2.000000e-02,
+not a threshold cell under sec. 1.3 (aggregate/non-numeric): data/lab/b6d/stage2c/rescore.csv:200 VERDICT,a1,origin=PASS,,two=PASS,changed=0,
+not a threshold cell under sec. 1.3 (aggregate/non-numeric): data/lab/b6d/stage2c/rescore.csv:201 VERDICT,a2,origin=PASS,,two=PASS,changed=0,
+not a threshold cell under sec. 1.3 (aggregate/non-numeric): data/lab/b6d/stage2c/rescore.csv:202 VERDICT,a3,origin=FAIL,,two=PASS,changed=1,
+not a threshold cell under sec. 1.3 (aggregate/non-numeric): data/lab/b6d/stage2c/rescore.csv:203 VERDICT,a,origin=FAIL,,two=PASS,changed=1,
+not a threshold cell under sec. 1.3 (aggregate/non-numeric): data/lab/b6d/stage2c/rescore.csv:204 VERDICT,b,origin=FAIL,,two=PASS,changed=1,
+not a threshold cell under sec. 1.3 (aggregate/non-numeric): data/lab/b6d/stage2c/rescore.csv:205 VERDICT,c,origin=FAIL,,two=PASS,changed=1,
+not a threshold cell under sec. 1.3 (aggregate/non-numeric): data/lab/b6d/stage2c/rescore.csv:206 VERDICT,c2,origin=FAIL,,two=PASS,changed=1,
+not a threshold cell under sec. 1.3 (aggregate/non-numeric): data/lab/b6d/stage2c/rescore.csv:207 VERDICT,F1,origin=FAIL,,two=PASS,changed=1,
+excluded-by-rule (no threshold column) data/lab/b6d/stage2c/timing.csv
+excluded-by-rule (no threshold column) data/lab/b6d/stage2c/tolerance.csv
+excluded-by-rule (no threshold column) data/lab/b6d/stage2d/ck_rows.csv
+excluded-by-rule (no threshold column) data/lab/b6d/stage2d/control.csv
+excluded-by-rule (no threshold column) data/lab/b6d/stage2d/derivation.csv
+excluded-by-rule (no threshold column) data/lab/b6d/stage2d/derivation_correction.csv
+excluded-by-rule (no threshold column) data/lab/b6d/stage2d/flux_check.csv
+excluded-by-rule (no threshold column) data/lab/b6d/stage2d/fresh_controls.csv
+excluded-by-rule (no threshold column) data/lab/b6d/stage2d/gate.csv
+excluded-by-rule (no threshold column) data/lab/b6d/stage2d/ladder.csv
+excluded-by-rule (no threshold column) data/lab/b6d/stage2d/pilot.csv
+excluded-by-rule (no threshold column) data/lab/b6d/stage2d/timing.csv
+excluded-by-rule (no threshold column) data/lab/b6d/verdict.csv
+excluded-by-rule (not a stage verdict dir) data/lab/b6d/xverify_stage2cd_t1217-ccc35d/verdicts.csv
+pattern-matched, out of B6d context: TECHNICAL_REPORT.md:129 [W4]
+pattern-matched, out of B6d context: CLAIMS_REGISTER.md:631 [W2,W4]
+pattern-matched, out of B6d context: CLAIMS_REGISTER.md:990 [W4]
+pattern-matched, out of B6d context: CLAIMS_REGISTER.md:1388 [W2,W4]
+UNCERTIFIED cells: 356; with margin <= largest certified margin m*=0.02630142414 pp (S1): 5; THIN (margin <= B*=8.464364e-3 pp): 2
+  data/lab/b6d/stage2/verdict.csv:204 G_r52 R0=36 bc=origin a3 value=2.0064900000 t=2.0000000000 margin=0.0064900000 band=THIN same_key_as=S4
+  data/lab/b6d/stage2c/rescore.csv:130 G_r52 R0=36 bc=origin a3 value=2.0064900000 t=2.0000000000 margin=0.0064900000 band=THIN same_key_as=S4
+  data/lab/b6d/stage2/verdict.csv:113 G_h16 R0=36 bc=origin X2 value=1.0881538000 t=1.1000000000 margin=0.0118462000 band=MODERATE same_key_as=
+  data/lab/b6d/stage2/verdict.csv:107 G_ref R0=36 bc=origin X2 value=1.0866100000 t=1.1000000000 margin=0.0133900000 band=MODERATE same_key_as=
+  data/lab/b6d/stage2b/verdict.csv:37 G_r80 R0=24 bc=two X3 value=1.8808000000 t=1.9000000000 margin=0.0192000000 band=MODERATE same_key_as=

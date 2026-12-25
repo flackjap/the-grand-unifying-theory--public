@@ -1,0 +1,14 @@
+solve,ratio,exact_value_rounded_up_4sig
+h32_two35,E_abs/|E_tot|-1,2.741e-15
+h32_two35,F_abs/|F_raw|-1,1.802e-4
+h32_two36,E_abs/|E_tot|-1,0 (exact)
+h32_two36,F_abs/|F_raw|-1,1.035e-4
+h32_two37,E_abs/|E_tot|-1,5.618e-15
+h32_two37,F_abs/|F_raw|-1,5.911e-5
+lowered h32_two35 EVAL: EVAL,E_tot=4.92535592370271758e+01,F_ext=-4.21154999563864083e-02,F_raw=-3.64545700745337042e-02,E_abs=4.92535099835171977e+01,F_abs=3.64545336200000902e-02,Nr=200,N=100200
+lowered h32_two36 EVAL: EVAL,E_tot=4.92938061690974649e+01,F_ext=-3.98563159180249163e-02,F_raw=-3.42293419840773924e-02,E_abs=4.92937568753405913e+01,F_abs=3.42293077547696431e-02,Nr=200,N=100200
+lowered h32_two37 EVAL: EVAL,E_tot=4.93318707380929666e+01,F_ext=-3.77784058046431101e-02,F_raw=-3.21859662138442512e-02,E_abs=4.93318214062715654e+01,F_abs=3.21859340279102291e-02,Nr=200,N=100200
+verdict baseline=BOUND-BELOW-MARGIN lowered=BOUND-BELOW-MARGIN
+B_alg_pp_rounded_up,baseline=3.189328e-04,lowered=3.189328e-04,decrease=0E-10
+B_eval_pp_rounded_up,baseline=1.377e-06,lowered=1.377e-06,decrease=0E-9
+B_tot_pp_rounded_up,baseline=3.203089e-04,lowered=3.203089e-04,decrease=0E-10

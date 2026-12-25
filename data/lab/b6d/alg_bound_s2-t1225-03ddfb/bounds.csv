@@ -1,0 +1,5 @@
+cell,quantity,grid,committed_source,committed_pct,Xhat_pct,margin_pp_rounded_down,B_alg_pp_rounded_up,B_eval_pp_rounded_up,B_tot_pp_rounded_up,enclosure_lo_pct_rounded_down,enclosure_hi_pct_rounded_up,proxy_iv,verdict,reason
+S4,X1,G_r52,data/lab/b6d/stage2/verdict.csv:195,2.00649,2.00649002595,6.490025951e-03,4.494272e-04,3.024e-09,4.494302e-04,2.0060619631,2.0069394562,B_tot=4.495e-04 < |delta_pp cap5000->conv|=0.013285933: True,BOUND-BELOW-MARGIN,
+S3,X3,G_h32,data/lab/b6d/stage2/verdict.csv:123,1.8918307,1.89183066806,8.169331939e-03,3.189328e-04,1.377e-06,3.203089e-04,1.8915246672,1.8921509770,B_tot=3.204e-04 < |delta_pp cap5000->conv|=0.030263153: True,NOT-CERTIFIED,repro mismatch or incomplete evidence in h32_two37
+S3-sens,X3,G_h32,not preregistered; regenerated Q_tot,,1.89183066807,8.169331927e-03,,,3.203089e-04,,,,SENSITIVITY ONLY (no verdict),X3 shift from Q_tot strings = 1.143e-11 pp
+S2,X2,G_h32,data/lab/b6d/stage2/verdict.csv:110,1.0891861,1.08918614321,1.081385678e-02,3.636080e-04,3.517e-12,3.636080e-04,1.0888342660,1.0895497512,B_tot=3.637e-04 < |delta_pp cap5000->conv|=0.0026566598: True,BOUND-BELOW-MARGIN,

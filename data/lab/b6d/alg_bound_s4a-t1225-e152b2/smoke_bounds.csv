@@ -1,0 +1,2 @@
+cell,B_alg_pp_rounded_up,B_eval_pp_rounded_up,B_tot_pp_rounded_up,B3_stage1_pp,rel_diff_Balg_vs_B3,tolerance_rel,C4_pass,diag_B_exact_stage1_radii_pp,diag_widening_share_of_diff,margin_pp_rounded_down,verdict_under_stage3_rules_P1,reason,repro_mismatches,control_FAIL_rows
+P1,5.873620e-04,1.107e-06,5.884689e-04,5.873619e-04,1.703e-07,1e-04,1,5.8736185325e-04,1.4675,1.506451851e-03,BOUND-BELOW-MARGIN,,0,0

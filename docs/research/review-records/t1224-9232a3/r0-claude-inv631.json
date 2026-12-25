@@ -1,0 +1,195 @@
+{
+  "schema": "gutlab-review-record/1",
+  "task_id": "t1224-9232a3",
+  "task_title": "Blind cross-provider faithfulness, stale-open/overstatement and superseding-note audit of technical-report Section 11 'Open problems' (§§11.1–11.9); review only, with no edits to drafts or register an",
+  "track": "D",
+  "task_author_provider": "antigravity",
+  "reviewer_provider": "claude",
+  "reviewer_model": "claude-opus-5-5",
+  "reviewer_session": "f933e366-b8c0-476e-a8ef-f7a96a684ad2",
+  "invocation_id": 631,
+  "reviewed_at": "2026-12-24T11:04:49+01:00",
+  "independence": "cross-provider",
+  "revision": 0,
+  "reviewed_patch_sha256": "f4c6e1837e047662913550146c57a34ce10f326caa5320c24577a7c8793592f7",
+  "integrated_revision": false,
+  "commit_sha": null,
+  "pr": null,
+  "verdict": "revise",
+  "review": {
+    "verdict": "revise",
+    "summary": "The mechanical and governance parts of the audit reproduce exactly and stay within scope. I re-ran the extraction (71 units, 0 unassigned), the tag check, the tally, the two-run comparison, the control-deck rebuild (deck and key byte-identical) and the unblinding (12/12 negatives detected, 4/4 positives FAITHFUL). All outputs match the committed logs byte for byte. All three seals check OK, and the input hashes match the live snapshot. A tag checker I wrote independently confirms 114/114 tags match the register and all 61/61 target-family open questions are covered. Planted corruptions are caught. make verify (30 passed, 0 failed) and make replay-check (82 passed, 0 failed; 11/11 boundary controls; self-test-fail exits 1 as required) both pass in a scratch mirror. Every patched file is inside scope_paths. No frozen file, threshold or acceptance criterion is touched, and no physics or foundational-hypothesis claim is made (N3 respected). The adjudication layer, which is what the later correction-only task will consume, has fixable problems. (1) The headline STALE-OPEN verdict on U035 conflicts with the register's own governing note: r10 W4 says B4K-44 is 'stated without overstatement. No correction.' The proposed replacement wording would put a partial-answer claim into the report that the register does not carry. (2) The owner-decision (OD) dependency rule is applied inconsistently. 13 FAITHFUL units have the same kind of undisclosed OD dependency, recorded in the author's own primary_trace.csv, that is cited as a defect in U032, U034, U044, U048 and U051. U061 is FAITHFUL with the same '(A2)–(A4)' wording faulted in U019. (3) Several 'major' grades look over-calibrated, and U051's 'post-12-14' framing rests on an r5 note dated 2026-12-12. (4) Two tooling defects: the tag checker does not fail closed, and run_compare.py writes a __pycache__ into the sim scope despite the README. None of this is fatal. The closed list needs a stated, uniformly applied OD rule and a re-grade of U035, U019, U020, U031 and U034.",
+    "findings": [
+      {
+        "id": "R1",
+        "severity": "major",
+        "target": "units.csv U035 / VERIFICATION.md §3 F6 (STALE-OPEN, major) and its proposed replacement wording",
+        "finding": "The STALE-OPEN verdict on U035 (B4K-44, OQ5-5) is not supported by the governing register note, and the proposed wording would introduce a claim the register does not carry. The audit's own sealed assumption is that the register governs Kind/Status and that the audit 'adjudicates neither'. Yet it infers from a verifier's sources table that OQ5-5 is partly answered, while the register's dated note on that same verification says B4K-44 needs no correction.",
+        "evidence": "CLAIMS_REGISTER.md:1408 (r10, 2026-12-17), W4: 'B4K-44 is an OPEN_QUESTION stated without overstatement. No correction.' B4K-44 claim cell (:695) still reads 'The functional-analytic facts used (Sobolev embedding, density, Rellich, min–max) were not retrieved in the step-5 session (OQ5-5)'. No later register note narrows OQ5-5. xp-verify-step5/REPORT.md:312 says that every fact 'required by W1–W3' was proved inline by the verifier. That is a statement about the verifier's checks, not about the step-5 session's facts, and 'density' is not named in its list. xp-verify/REPORT.md (Evans retrieval) is dated 2026-12-14, the same day as the drafting, not after it. Section 11 L1095 ('the unretrieved functional-analytic facts') is a faithful abridgement of B4K-44, apart from dropping 'in the step-5 session'.",
+        "confidence": "medium",
+        "requested_action": "Re-grade U035 as MISSING-PREMISE (minor: the dropped 'in the step-5 session' scope, plus the r10 W3 θ∈(0,1] note) or as AMBIGUOUS, or justify STALE-OPEN against r10 W4 explicitly. Remove the 'partially addressed post-12-14 … proved inline all W1–W3 facts' clause from the proposed report wording. If OQ5-5 narrowing is wanted, route it to a register (D1) task first."
+      },
+      {
+        "id": "R2",
+        "severity": "major",
+        "target": "units.csv / primary_trace.csv: OD-dependency (OD-005…OD-015) rule and (A1)-premise rule across all 71 units",
+        "finding": "The 'omitted owner-decision dependency' criterion is applied inconsistently, so the closed list of 11 findings is not reliably complete or exclusive. The author's own trace records undisclosed OD dependencies for 13 units graded FAITHFUL, while the same kind of omission is cited as a defect in five non-FAITHFUL units. The PREREG never defines when a status-level OD dependency (as opposed to a wording dependency, cf. preamble L1048) must be disclosed. The same problem affects the (A1) premise: U019 is faulted for '(A2)–(A4) are assumed', which copies the B4K-25 claim cell verbatim, while U061 ('(A2)–(A4) stay assumed') is FAITHFUL.",
+        "evidence": "I cross-tabulated primary_trace.csv od_dependencies against the unit text. FAITHFUL with undisclosed OD: U005, U012, U028, U030, U040, U053, U061, U062, U063 (OD-010); U045 (OD-006); U049, U050 (OD-007); U052 (OD-013). Non-FAITHFUL with the OD omission cited in the rationale: U032, U034 (OD-010), U044 (OD-007), U048, U051 (OD-006). Direct pairs: U049/U050 (B6D-11/12, stage 2a, OD-007) are FAITHFUL while U044 is faulted for omitting 'stage-2a entries remain UNREVIEWED pending OD-007'. U045 (B6D-18, OD-006) is FAITHFUL while U048 is faulted for omitting OD-006. B4K-25 claim cell (CLAIMS_REGISTER.md:676): '(A2)–(A4) are assumed, not derived'.",
+        "confidence": "high",
+        "requested_action": "Write an explicit operational rule for when an OD dependency or the (A1) premise must be disclosed, as a separately hashed, dated amendment that discloses what was seen. Re-apply it to all 71 units, then regenerate units.csv, the tally and the closed list. Alternatively, drop OD-omission as a stated reason wherever it is not a wording dependency."
+      },
+      {
+        "id": "R3",
+        "severity": "minor",
+        "target": "Severity of U019, U020, U031, U034 (major) and U047",
+        "finding": "Several 'major' grades look over-calibrated against the register. U031 asserts only 'not new as a theorem'. The r7 note says that answer 'stands, now with the corrected normalisation' (:1349), and the bullet never repeats the withdrawn 'factor one'. U020 is explicitly scoped to 𝐗, so the r4 note 'in other spaces the kernel can differ' is context, not a missing premise. U034 closely tracks the S3C-7 dated-status note (:1403), which itself does not mention OD-010. The prior cross-provider verification t1217-ccc35d already judged the U047 and U051 points to be 'minor context note[s]' on a section it called 'Consistent'.",
+        "evidence": "CLAIMS_REGISTER.md:1349, :1021, :1403; research/track-b/B6d-two-body-solver-control/xverify-stage2cd-t1217-ccc35d/VERIFICATION.md:206: 'Consistent … (Minor context note: L1081 cites B6D-36 for F_corr/F_N without noting stage 2d tested R_0=24 only; L1088 omits mentioning the stage-2c tolerance proxy B6D-27.)'",
+        "confidence": "medium",
+        "requested_action": "Re-grade these units under the PREREG §5 minor/major rules with a unit-specific justification. Where an earlier verification graded the same point differently, record that disagreement in VERIFICATION.md."
+      },
+      {
+        "id": "R4",
+        "severity": "minor",
+        "target": "VERIFICATION.md §2 item 2 and AUTHOR_RESULT claim on U051",
+        "finding": "The 'post-12-14' framing is inaccurate for U051. The governing 'Partly answered' note on B6D-20 is D1 r5, dated 2026-12-12, two days before the drafting. The task defines STALE-OPEN by records committed after the 12-14 drafting. PREREG §5 widened this to '(or present in the live snapshot)', but VERIFICATION.md does not flag the widening. The r7 note also says 'The joint-limit question stays open', which agrees with U051's 'stay open' for that sub-item.",
+        "evidence": "CLAIMS_REGISTER.md:1052 ('Per-entry notes, r5: provenance (D1 r5, 2026-12-12)'), :1125 (r5 B6D-20 'Partly answered…'), :1362 (r7 B6D-20 '…The joint-limit question stays open'). PREREG.md:109 vs TASK.json question (2).",
+        "confidence": "high",
+        "requested_action": "Correct the dating. State explicitly that U051 qualifies only under the PREREG's widened definition, or re-grade it as MISSING-PREMISE (an omitted r5 governing-note qualification). Narrow the defect to the omitted partial answers (B6D-27 proxy; stage-2d attempt) rather than 'the others stay open'."
+      },
+      {
+        "id": "R5",
+        "severity": "minor",
+        "target": "sim/lab/d2_s11_xverify-t1224-9232a3/check_tags_locators.py",
+        "finding": "The tag checker is not fail-closed. It reports a mismatch but still exits 0, so a pipeline that relies on its exit status would pass a corrupted report.",
+        "evidence": "Planted control: in a scratch copy of TECHNICAL_REPORT.md I changed the B6D-18 tag status from UNREVIEWED to REVIEWED-CROSS-PROVIDER. The script printed 'reg_tag_mismatches=1' and exited 0. My independent checker flagged the same line (1108).",
+        "confidence": "high",
+        "requested_action": "Return a non-zero exit when reg_tag_mismatches>0, when an OQ is missing, or when unreg_match is False."
+      },
+      {
+        "id": "R6",
+        "severity": "minor",
+        "target": "sim/lab/d2_s11_xverify-t1224-9232a3/run_compare.py and README.md",
+        "finding": "run_compare.py starts its subprocesses with '-I' but without '-B'. When tally_verdicts.py imports extract_units, that writes sim/lab/d2_s11_xverify-t1224-9232a3/__pycache__/ inside the durable scope, despite the README's 'no bytecode caches' claim. The cache is not in the patch, but running the documented commands recreates it.",
+        "evidence": "run_compare.py:42-43 and :58-59 ([sys.executable, '-I', ...]). After my run, __pycache__/extract_units.cpython-314.pyc appeared at 11:08. I removed it after recording it.",
+        "confidence": "high",
+        "requested_action": "Add '-B' to the subprocess argv, or set PYTHONDONTWRITEBYTECODE in the child environment."
+      },
+      {
+        "id": "R7",
+        "severity": "suggestion",
+        "target": "Controls design and FAITHFUL rationales",
+        "finding": "The controls show that blatant planted defects are detected, but they do not test the hard judgement calls behind the actual findings (OD-status omissions, partial staleness). The four positive controls are short single-tag units. All 60 FAITHFUL rows share one boilerplate rationale. Blindness of the grading subagent and the seal chronology are self-attested, which the author discloses.",
+        "evidence": "controls_deck.tsv positives: U002, U014, U056, U067. units.csv: 60/60 FAITHFUL rows have an identical rationale string. VERIFICATION.md §8.1.",
+        "confidence": "high",
+        "requested_action": "In future audits, add harder positive controls (long multi-tag units) and boundary-case negatives, such as a status-level OD omission. Give each FAITHFUL row a short unit-specific note, or a pointer to its primary_trace row."
+      }
+    ],
+    "reproduced": [
+      {
+        "cmd": "shasum -a 256 publication/2026-12/{TECHNICAL_REPORT,CLAIMS_REGISTER,REFERENCES}.md; shasum -a 256 -c PREREG.sha256.txt controls_key.sha256.txt controls_blind_grades.sha256.txt",
+        "matched": true,
+        "notes": "Input digests match inputs_sha256.txt (a0c90edd…, 7ad4e899…, 09ad8f24…). All three seals OK."
+      },
+      {
+        "cmd": "python3 -IB sim/lab/d2_s11_xverify-t1224-9232a3/extract_units.py --report publication/2026-12/TECHNICAL_REPORT.md --out-tsv $LAB_SCRATCH/rev/ext.tsv --coverage-log $LAB_SCRATCH/rev/coverage.log",
+        "matched": true,
+        "notes": "EXTRACTED_UNITS=71. coverage.log is byte-identical to the committed file."
+      },
+      {
+        "cmd": "python3 -IB sim/lab/d2_s11_xverify-t1224-9232a3/check_tags_locators.py ... --out-log $LAB_SCRATCH/rev/locators.log",
+        "matched": true,
+        "notes": "Byte-identical to the committed locators.log: 114 tags, 0 mismatches, 61/61 OQs, unreg_match=True."
+      },
+      {
+        "cmd": "python3 -I $LAB_SCRATCH/rev/bin/mytags.py publication/2026-12/TECHNICAL_REPORT.md publication/2026-12/CLAIMS_REGISTER.md (independent reviewer-written checker)",
+        "matched": true,
+        "notes": "297 main-table rows, 114 tags, 0 mismatches, 61 target-family OQs, 0 missing. Agrees with the author."
+      },
+      {
+        "cmd": "python3 -IB sim/lab/d2_s11_xverify-t1224-9232a3/tally_verdicts.py ... --out-log $LAB_SCRATCH/rev/tally.log",
+        "matched": true,
+        "notes": "Byte-identical to tally_check.log: 60 FAITHFUL, 2 STALE-OPEN, 8 MISSING-PREMISE, 1 LOCATOR-DRIFT; 0 critical / 9 major / 2 minor."
+      },
+      {
+        "cmd": "python3 -IB sim/lab/d2_s11_xverify-t1224-9232a3/run_compare.py ... --out-log $LAB_SCRATCH/rev/run_compare.log",
+        "matched": true,
+        "notes": "Byte-identical to the committed run_compare.log (RUN_COMPARE_RESULT=PASS). Side effect: wrote a __pycache__ into the sim scope (finding R6); removed."
+      },
+      {
+        "cmd": "python3 -IB sim/lab/d2_s11_xverify-t1224-9232a3/build_controls.py --out-dir $LAB_SCRATCH/rev/ctl --seed 20261224; python3 -IB unblind_controls.py --dir $LAB_SCRATCH/rev/unb",
+        "matched": true,
+        "notes": "controls_deck.tsv and controls_key.csv are byte-identical. The key seal is c0b7bd76…. controls.log is byte-identical (12/12 negatives, 4/4 positives, PASS). Blindness of the grader itself cannot be re-verified."
+      },
+      {
+        "cmd": "Discriminating control: tag-status corruption of B6D-18 in a scratch copy, run through check_tags_locators.py and mytags.py",
+        "matched": true,
+        "notes": "Both checkers detect the single mismatch. check_tags_locators.py still exits 0 (finding R5)."
+      },
+      {
+        "cmd": "Discriminating control: tally_verdicts.py on a units.csv copy with U005 verdict set to 'BOGUS'",
+        "matched": true,
+        "notes": "validation_errors=4, TALLY_RESULT=FAIL, exit 1. The tally fails closed."
+      },
+      {
+        "cmd": "(cd $LAB_SCRATCH/rev/mirror && make verify && make replay-check)",
+        "matched": true,
+        "notes": "make verify: SUMMARY: 30 passed, 0 failed (exit 0). make replay-check: REPLAY REGRESSION CHECKS: 82 passed, 0 failed; BOUNDARY SELF-TEST SUMMARY: 11/11; --self-test-fail exited 1 (1/82) as required (exit 0)."
+      }
+    ],
+    "claim_dispositions": [
+      {
+        "statement": "PREREG sealed before any body/register/primary-record read; inputs unchanged start to end",
+        "disposition": "supported_with_caveats",
+        "notes": "The hashes and seals verify, and the inputs match the live snapshot. Seal chronology and the read inventory are self-attested because there is no git metadata (disclosed)."
+      },
+      {
+        "statement": "71 units extracted, 0 unassigned/double-assigned; 114/114 tags match; 61/61 OQs covered; 4 unreg tags match",
+        "disposition": "supported",
+        "notes": "Reproduced byte-identically, and confirmed with an independently written checker. Minor caveat: the double-assignment check uses a dict, so it is structural rather than an explicit check."
+      },
+      {
+        "statement": "60 FAITHFUL / 11 non-FAITHFUL (0 critical, 9 major, 2 minor) with 0 OVERSTATED and 0 TAG-MISMATCH",
+        "disposition": "supported_with_caveats",
+        "notes": "The tally arithmetic is reproduced. 0 TAG-MISMATCH is independently confirmed. The verdict assignments are not uniformly reliable: the OD rule is applied inconsistently (R2), and several major grades look over-calibrated (R3)."
+      },
+      {
+        "statement": "U035 and U051 are STALE-OPEN (major) due to post-12-14 records",
+        "disposition": "unsupported",
+        "notes": "U035 conflicts with r10 W4 'No correction' on B4K-44 (R1). For U051, the main governing note (r5) is dated 2026-12-12, before the drafting (R4), although the omission of the partial answers is real."
+      },
+      {
+        "statement": "8 MISSING-PREMISE findings (U019, U020, U031, U032, U034, U044, U047, U048) and 1 LOCATOR-DRIFT (U060)",
+        "disposition": "supported_with_caveats",
+        "notes": "U032 (the B4K-40 v-channel/continuum-only restriction), U044 (the four-quantity criterion), U047 (R_0=24 only, with X1=F_corr/F_N confirmed via B6D-05/B6D-21), U048 (the r5 citation rule) and U060 (C1N-05…08 added in r9) are well supported. U019, U020, U031 and U034 are contestable or over-graded (R2, R3)."
+      },
+      {
+        "statement": "All §11.8 and §11.9 units FAITHFUL",
+        "disposition": "supported_with_caveats",
+        "notes": "Spot-checked U061–U067. They are consistent with the register and the N3/N4 text. However, U061 (FAITHFUL) and U019 (faulted) use the same (A2)–(A4) wording (R2)."
+      },
+      {
+        "statement": "12/12 negative controls detected with exact class and 4/4 positive controls FAITHFUL, blind",
+        "disposition": "supported_with_caveats",
+        "notes": "The deck, key, seals and scoring are reproduced exactly. The negatives are blatant, the positives are easy, and grader blindness is self-attested (R7)."
+      },
+      {
+        "statement": "make verify and make replay-check pass",
+        "disposition": "supported",
+        "notes": "Independently re-run in a scratch mirror: 30/0 and 82/0, with 11/11 boundary controls."
+      },
+      {
+        "statement": "Zero edits outside scope_paths; no frozen file, threshold or criterion changed",
+        "disposition": "supported",
+        "notes": "All 23 files in PATCH.diff are under the three scope paths. publication/2026-12 hashes are unchanged."
+      },
+      {
+        "statement": "Audit is N3-scoped text/provenance bookkeeping with no physics claim",
+        "disposition": "supported",
+        "notes": "The scope sentence is present and no finding is generalised to a model or to the foundational hypothesis."
+      }
+    ],
+    "independence_note": "I did not write any part of this work. I independently recomputed all digests and seals, re-ran every author script into $LAB_SCRATCH/rev, and byte-compared the outputs. I wrote my own register tag/OQ-coverage checker (data/lab/scratch/rev/bin/mytags.py), which handles pipes inside math in claim cells. I planted discriminating corruptions: a tag-status swap in a report copy, and a bogus verdict in a units.csv copy. I rebuilt the controls deck and key from the seed and replayed the unblinding. I ran make verify and make replay-check in a scratch mirror. I read Section 11 (L1043–1150) in full. I checked the governing register rows and dated notes for B4K-22/25/26/40/44, B6D-07/16/20/36, B6C-07/09/12/19 and C1N-01…08, the r5/r7/r10/r11 note tables, OWNER_DECISIONS.md OD-005…OD-015, and the cited primary records (xp-verify, xp-verify-step5, xp_verify_step3c verdicts.csv, xverify-stage2b, xverify-stage2cd-t1217-ccc35d, REPORT_STAGE2/2D). I cross-tabulated the author's primary_trace OD dependencies against verdicts myself. I did not re-verify the blindness of the grading subagent, which cannot be checked from the workspace, and I did not re-adjudicate every one of the 60 FAITHFUL units; I spot-checked about 15. My only workspace side effect outside scratch was a __pycache__ written by the author's run_compare.py, which I removed. No external literature was needed or fetched."
+  },
+  "note": "Recorded verbatim by the lab runner from its local invocation log, under owner decision OD-003 (option A). This record is provenance only. It does not change the status of any claim; claims-register updates require a reviewed lab PR.",
+  "revision_note": "This review is of an earlier revision whose patch is not the integrated one; the integrated revision has its own record."
+}

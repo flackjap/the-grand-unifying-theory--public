@@ -1,0 +1,6 @@
+# Mandatory repository checks, run 2026-12-25 in an rsync copy of the workspace under data/lab/scratch/t/repo (no build products in the tree)
+# toolchain: Apple clang version 21.0.0 (clang-2100.3.34.2) (g++), Python 3.14.8
+make verify: SUMMARY: 30 passed, 0 failed (exit 0)
+make replay-check: exit 0; tail lines: negative control mutating f1_c_old -> "REPLAY REGRESSION CHECKS: 81 passed, 1 failed" and "[PASS] --self-test-fail exited with status 1 on single-field boundary corruption (1/82 failed) as required." ; second capture run (same scratch copy, exit 0): "REPLAY REGRESSION CHECKS: 82 passed, 0 failed" (baseline)
+make stage0-verify: VERIFIED OK, both optimization levels (exit 0)
+# revision 1 (2026-12-25T14:22:17Z): changes confined to this task's three scope directories; the three repository checks were NOT re-run in revision 1 (see REPORT §8). The lines above are revision 0's run; the reviewer re-ran all three on revision 0 with the same summary lines.

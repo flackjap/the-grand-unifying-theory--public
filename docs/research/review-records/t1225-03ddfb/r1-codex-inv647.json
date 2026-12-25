@@ -1,0 +1,158 @@
+{
+  "schema": "gutlab-review-record/1",
+  "task_id": "t1225-03ddfb",
+  "task_title": "B6d algebraic-error closure, stage 2: pre-registered certified residual/adjoint bounds for the three thinnest-margin stage-2a cells (S4: X1 at G_r52 R0=36; S3/S2: X3 and X2 at G_h32 R0=36; origin-cent",
+  "track": "B",
+  "task_author_provider": "claude",
+  "reviewer_provider": "codex",
+  "reviewer_model": "default",
+  "reviewer_session": "01a2ac7b-dcd3-7792-a91b-b936c9eb19b5",
+  "invocation_id": 647,
+  "reviewed_at": "2026-12-25T10:15:28+01:00",
+  "independence": "cross-provider",
+  "revision": 1,
+  "reviewed_patch_sha256": "697df28f8d326bf6d8ce6965ed6e98b52ff92ad4a0ecea9ca8a05cb00781bf99",
+  "integrated_revision": true,
+  "commit_sha": "5e7a61bb3a2977e60f57846c30f9a6310c317fcb",
+  "pr": "https://github.com/flackjap/the-grand-unifying-theory/pull/152",
+  "verdict": "accept",
+  "review": {
+    "verdict": "accept",
+    "summary": "The revised S4 and S2 certificates reproduce independently, including their outward-rounded bounds and enclosures. S3 correctly remains NOT-CERTIFIED under the preregistered reproduction rule. All repository checks passed. Three minor issues concern malformed evidence handling and presentation of auxiliary bounds. None invalidates the committed certificates.",
+    "findings": [
+      {
+        "id": "R2-1",
+        "severity": "minor",
+        "target": "sim/lab/b6d/alg_bound_s2_t1225-03ddfb/run_algb2.py:270–287",
+        "finding": "NUMERICAL_OBSERVATION — The combiner accepts a negative DWR radius and can publish a certificate with a negative evaluation allowance. This limits the fail-closed guarantee to the tested corruption classes.",
+        "evidence": "In a scratch copy of h32_two36.txt, replacing the F_ext DWR radius with -1.000000e-10 produced S2 BOUND-BELOW-MARGIN, B_tot=6.160700e-06 and B_eval=-2.080e-12. The committed radius is positive and independently reproduced.",
+        "confidence": "high",
+        "requested_action": "Reject negative radii and absolute sums, validate interval ordering and nonnegative reported allowances, and add this mutation to the regression suite."
+      },
+      {
+        "id": "R2-2",
+        "severity": "minor",
+        "target": "sim/lab/b6d/alg_bound_s2_t1225-03ddfb/run_algb2.py:412 and REPORT.md §6",
+        "finding": "NUMERICAL_OBSERVATION — Missing reproduction evidence can abort the entire combiner during the optional S3 sensitivity calculation. This contradicts the stated behavior that other incomplete records produce NOT-CERTIFIED.",
+        "evidence": "Deleting the REPRO line in a scratch copy of h32_two37.txt caused an uncaught KeyError at lines 412, 323 and 112, with exit status 1. The run produced no new CSVs. The failure does prevent a new certificate from being issued.",
+        "confidence": "high",
+        "requested_action": "Skip the optional sensitivity calculation when its required evidence is incomplete. Add a missing-REPRO regression that checks the unaffected cells still receive their verdicts."
+      },
+      {
+        "id": "R2-3",
+        "severity": "minor",
+        "target": "research/track-b/B6d-two-body-solver-control/alg-bound-s2-t1225-03ddfb/REPORT.md §4",
+        "finding": "DERIVATION — The auxiliary inverse-norm intervals use nearest-rounded endpoints under an interval-membership heading. Some endpoints round inward, so the displayed intervals do not follow directly from the computed bounds.",
+        "evidence": "For r52_two36, raw BARRIER_NORM gives LB=2.945564e+04 and UB=3.852052e+04. The report displays [2.95e4, 3.85e4]. For h32_two35 the computed UB is 3.124831e+04 and the report gives 3.12e4. The decisive estimator propagation does not use these displayed intervals.",
+        "confidence": "high",
+        "requested_action": "Round the diagnostic lower endpoints down and upper endpoints up, accounting for serialization, or explicitly label them as approximate summaries."
+      }
+    ],
+    "reproduced": [
+      {
+        "cmd": "shasum -a 256 -c data/lab/b6d/alg_bound_s2-t1225-03ddfb/SHA256SUMS.txt",
+        "matched": true,
+        "notes": "All 24 entries passed. PREREG SHA-256 was 7090c3f397d6e4e2fe978e8c671daa823a49a30c4a4fbd3f58b7d7890c94e4f3 before and after verification. Recorded seal precedes the first evaluation by 17 seconds."
+      },
+      {
+        "cmd": "README foreground build and five algb2 solves followed by all three ALGB_GRADCHECK=1 runs, redirected to $LAB_SCRATCH/review/algb2",
+        "matched": true,
+        "notes": "All five main outputs matched apart from WALL. All three gradient-check outputs matched byte for byte. Apple clang 21.0.0, arm64. Toolchain cache-write diagnostics occurred under sandbox restrictions, but compilation and execution succeeded."
+      },
+      {
+        "cmd": "python3 -I sim/lab/b6d/alg_bound_s2_t1225-03ddfb/run_algb2.py RAWDIR SCRATCH_OUT",
+        "matched": true,
+        "notes": "Both the committed raw files and independently regenerated files reproduced all four CSVs byte for byte. Exactly one reproduction mismatch occurred, Q_tot at h32_two37."
+      },
+      {
+        "cmd": "python3 -I sim/lab/b6d/alg_bound_s2_t1225-03ddfb/regress_combiner.py RAWDIR SCRATCH_WORKDIR",
+        "matched": true,
+        "notes": "SUMMARY,15 mutations + baseline,0 failures. Output matched the committed regression record."
+      },
+      {
+        "cmd": "README qdiag.cpp build and diagnostic loop for R=35,36,37",
+        "matched": true,
+        "notes": "Byte-identical diagnostic output. At R=37 the solver and noncontracted copy produced 6.019726284162908e+01, while the ordinary copy produced 6.019726284162910e+01."
+      },
+      {
+        "cmd": "python3 -I $LAB_SCRATCH/review/ind.py data/lab/b6d/alg_bound_s2-t1225-03ddfb/raw",
+        "matched": true,
+        "notes": "Independent 75-digit decimal propagation gave S4 B=0.00044943018325934 pp and S2 B=0.00036360792318665 pp. Both enclosures agree with the published directed rounding."
+      },
+      {
+        "cmd": "Scratch negative-radius mutation followed by run_algb2.py",
+        "matched": false,
+        "notes": "Invalid negative radius accepted. See R2-1."
+      },
+      {
+        "cmd": "Scratch deletion of h32_two37 REPRO followed by run_algb2.py",
+        "matched": false,
+        "notes": "Exit 1 with uncaught KeyError instead of the documented per-cell classification. See R2-2."
+      },
+      {
+        "cmd": "Makefile-equivalent scratch builds and execution of verify_regressions and replay_f1_h1_i1_fixed_tqli --check --no-write, --self-test-boundaries, --self-test-fail",
+        "matched": true,
+        "notes": "30 passed, 0 failed. Replay 82 passed, 0 failed. Boundary controls 11/11. Intentional single-field corruption exited 1 with exactly one failure as required."
+      },
+      {
+        "cmd": "PYTHONDONTWRITEBYTECODE=1 make stage0-verify",
+        "matched": true,
+        "notes": "VERIFIED OK at both optimization levels. Both corruption controls passed. Python 3.14.8."
+      }
+    ],
+    "claim_dispositions": [
+      {
+        "statement": "S4 has B ≤ 4.494302e-4 pp and enclosure [2.0060619631, 2.0069394562] percent.",
+        "disposition": "supported",
+        "notes": "NUMERICAL_OBSERVATION from DERIVATION under the stated floating-point and discrete-system assumptions. The lower endpoint exceeds 2 percent."
+      },
+      {
+        "statement": "S2 has B ≤ 3.636080e-4 pp and enclosure [1.0888342660, 1.0895497512] percent.",
+        "disposition": "supported",
+        "notes": "NUMERICAL_OBSERVATION from DERIVATION for the named G_h32 system. The upper endpoint is below 1.1 percent."
+      },
+      {
+        "statement": "S3 remains NOT-CERTIFIED because of the R=37 charge mismatch.",
+        "disposition": "supported",
+        "notes": "NUMERICAL_OBSERVATION under PREREG §6. The mismatch and diagnostic reproduce. The contraction explanation remains a supported HYPOTHESIS. The scientific threshold verdict is undecided by this route."
+      },
+      {
+        "statement": "The affine and quadratic functional identities, componentwise barrier, adjoint remainder and ratio propagation apply to the named systems.",
+        "disposition": "supported",
+        "notes": "DERIVATION from the frozen-field model, positive barrier, Z-matrix structure, fixed-sign denominators and stated rounding model. Independent expansion confirms the force signs, axis stencil, cancellation of E1 in D1 and monotonicity of the Newton denominator."
+      },
+      {
+        "statement": "The published estimator bounds and enclosures preserve outward rounding.",
+        "disposition": "supported",
+        "notes": "DERIVATION for the three estimator calculations. Independent decimal propagation confirms the two certified outputs. Auxiliary norm summaries require the qualification in R2-3."
+      },
+      {
+        "statement": "The gradient identities pass the derived allowances and the two-body linear-only controls are rejected.",
+        "disposition": "supported",
+        "notes": "NUMERICAL_OBSERVATION from all three regenerated gradient-check files. The reported energy and two-body force deviations agree with the records."
+      },
+      {
+        "statement": "The combiner rejects the 15 specified evidence corruptions.",
+        "disposition": "supported_with_caveats",
+        "notes": "NUMERICAL_OBSERVATION for the specified mutations. Additional adversarial cases expose the limitations in R2-1 and R2-2."
+      },
+      {
+        "statement": "The revision changed only the gradient-check branch and one comment in the C++ tool.",
+        "disposition": "not_checked",
+        "notes": "The previous revision source was unavailable for a textual comparison. All five current main-path outputs reproduce the committed numerical records."
+      },
+      {
+        "statement": "The cited references support the mathematical route.",
+        "disposition": "supported_with_caveats",
+        "notes": "The local stage-1 Lemma 1, Corollary 2 and Proposition 3 were retrieved and checked. Bibliographic existence was confirmed for [Higham, second edition](https://nhigham.com/accuracy-and-stability-of-numerical-algorithms/), [Berman and Plemmons, chapter 6](https://epubs.siam.org/doi/10.1137/1.9781611971262.ch6) and [Sterbenz, 1974](https://obnb.uk/p7680173-floating-point-computation). The precise Higham and Sterbenz passages were not independently retrieved. The author's verified:false labels are appropriate."
+      },
+      {
+        "statement": "The work remains within authorized scope, leaves frozen material unchanged and leaves S1 and follow-up S3 certification open.",
+        "disposition": "supported",
+        "notes": "The patch contains only additions in the three authorized directories. No frozen solver, acceptance criterion, threshold or verification code was changed. The recorded commands and scratch use show no out-of-scope durable writes. The conclusions remain confined to the named discrete systems."
+      }
+    ],
+    "independence_note": "I independently read the sealed registration and original solver and estimator sources, checked the stage-1 mathematical premises, re-derived the functional expansions and corner propagation, and recalculated S4 and S2 with a separate high-precision decimal implementation. I rebuilt and reran all five solves, three gradient checks, the charge diagnostic, both combiner workflows and all repository verification suites. I also tested two additional evidence corruptions. All review-generated files were confined to scratch. The snapshot cannot independently authenticate historical timestamps or the previous revision's textual delta."
+  },
+  "note": "Recorded verbatim by the lab runner from its local invocation log, under owner decision OD-003 (option A). This record is provenance only. It does not change the status of any claim; claims-register updates require a reviewed lab PR."
+}

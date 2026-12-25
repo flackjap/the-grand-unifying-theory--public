@@ -1,0 +1,18 @@
+# C5 G_h16 R=24 throughput (64 80 0.16 two 24 two), ALGB_THROUGHPUT=2000; started 2026-12-25T11:33:08Z, ended 11:33:43Z
+# single process:
+THROUGHPUT,phase=regen,nodes=400400,sweeps=2000,seconds=1.037
+THROUGHPUT,phase=sor_A_w1.95,nodes=400400,sweeps=2000,seconds=6.631
+THROUGHPUT,phase=sor_AT_w1.9,nodes=400400,sweeps=2000,seconds=8.488
+# four concurrent processes:
+THROUGHPUT,phase=regen,nodes=400400,sweeps=2000,seconds=1.334
+THROUGHPUT,phase=sor_A_w1.95,nodes=400400,sweeps=2000,seconds=7.333
+THROUGHPUT,phase=sor_AT_w1.9,nodes=400400,sweeps=2000,seconds=9.260
+THROUGHPUT,phase=regen,nodes=400400,sweeps=2000,seconds=1.335
+THROUGHPUT,phase=sor_A_w1.95,nodes=400400,sweeps=2000,seconds=7.339
+THROUGHPUT,phase=sor_AT_w1.9,nodes=400400,sweeps=2000,seconds=9.266
+THROUGHPUT,phase=regen,nodes=400400,sweeps=2000,seconds=1.332
+THROUGHPUT,phase=sor_A_w1.95,nodes=400400,sweeps=2000,seconds=7.337
+THROUGHPUT,phase=sor_AT_w1.9,nodes=400400,sweeps=2000,seconds=9.265
+THROUGHPUT,phase=regen,nodes=400400,sweeps=2000,seconds=1.335
+THROUGHPUT,phase=sor_A_w1.95,nodes=400400,sweeps=2000,seconds=7.342
+THROUGHPUT,phase=sor_AT_w1.9,nodes=400400,sweeps=2000,seconds=9.258

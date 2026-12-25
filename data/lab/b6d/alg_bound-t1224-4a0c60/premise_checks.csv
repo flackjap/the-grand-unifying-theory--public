@@ -1,0 +1,28 @@
+R,check,value,requirement,pass
+23,rows_assigned(unset),0,==0,1
+23,Z-matrix: positive off-diagonals,0,==0,1
+23,diagonal <= 0 count,0,==0,1
+23,min computed row sum (informative; not a premise),-4.440892e-16,none,1
+23,barrier v: min slack (Av - round - rbar),1.180615e-13,>0,1
+23,barrier v: min v,7.673728e-07,>0,1
+23,norm barrier w: min(Aw)-round,1.016956e+00,>0,1
+23,||A^-1||_inf upper bound max(w)/min(Aw),5.119625e+04,reported,1
+23,||A^-1||_inf lower bound,3.845416e+04,reported,1
+24,rows_assigned(unset),0,==0,1
+24,Z-matrix: positive off-diagonals,0,==0,1
+24,diagonal <= 0 count,0,==0,1
+24,min computed row sum (informative; not a premise),-4.440892e-16,none,1
+24,barrier v: min slack (Av - round - rbar),1.193584e-13,>0,1
+24,barrier v: min v,7.707883e-07,>0,1
+24,norm barrier w: min(Aw)-round,1.017511e+00,>0,1
+24,||A^-1||_inf upper bound max(w)/min(Aw),5.110859e+04,reported,1
+24,||A^-1||_inf lower bound,3.841392e+04,reported,1
+25,rows_assigned(unset),0,==0,1
+25,Z-matrix: positive off-diagonals,0,==0,1
+25,diagonal <= 0 count,0,==0,1
+25,min computed row sum (informative; not a premise),-4.440892e-16,none,1
+25,barrier v: min slack (Av - round - rbar),1.209008e-13,>0,1
+25,barrier v: min v,7.747865e-07,>0,1
+25,norm barrier w: min(Aw)-round,1.018101e+00,>0,1
+25,||A^-1||_inf upper bound max(w)/min(Aw),5.101609e+04,reported,1
+25,||A^-1||_inf lower bound,3.837158e+04,reported,1

@@ -1,0 +1,181 @@
+{
+  "schema": "gutlab-review-record/1",
+  "task_id": "t1225-35a8c1",
+  "task_title": "B6d algebraic-error closure, synthesis: preregistered coverage audit of every draft-cited B6d threshold verdict against the five certified cells, arithmetic re-check of the five BOUND-BELOW-MARGIN ver",
+  "track": "B",
+  "task_author_provider": "claude",
+  "reviewer_provider": "claude",
+  "reviewer_model": "claude-opus-5-5",
+  "reviewer_session": "b0b3a5c0-11d2-4541-ab45-29c1454602e6",
+  "invocation_id": 669,
+  "reviewed_at": "2026-12-25T14:57:57+01:00",
+  "independence": "same-provider",
+  "revision": 0,
+  "reviewed_patch_sha256": "e8c721d8ef137ee7ca265f5517084e5c96a841f49e56f9b8157285d1fd87ef13",
+  "integrated_revision": false,
+  "commit_sha": null,
+  "pr": null,
+  "verdict": "revise",
+  "review": {
+    "verdict": "revise",
+    "summary": "The arithmetic core of this audit reproduces exactly. synth.py regenerates coverage.csv, recheck.csv, inventory.csv and coverage_summary.txt byte-identically. My own Decimal-based script, which shares no code with the author's, gives the same results: 397 rows (5 certified, 356 uncertified, 27 not-applicable, 9 aggregate), 5 uncertified cells with margin ≤ m*=0.0263 pp, and 2 THIN cells. It confirms the same five cells (two at G_r52 R0=36 a3 = 2.00649 %, then G_h16 and G_ref R0=36 X2, then G_r80 R0=24 X3). From the committed bounds.csv files it also confirms B_tot < margin and that the enclosure lies on the verdict side for P1 and S1–S4. The PREREG hash matches. The patch only adds files, all inside scope_paths. The checker baseline passes and N1–N5 are rejected. make verify, make replay-check and make stage0-verify all pass in my own scratch copy. No frozen file, threshold or verdict was touched.\n\nOne major problem stops acceptance. The wording proposals for TECH 814 and TECH 927 state as fact that the converged test (a) FAIL at G_r52 R0=36 origin is certified by S4. The author's own coverage.csv labels that verdict row (stage2/verdict.csv:204, and stage2c/rescore.csv:130) UNCERTIFIED/THIN, and REPORT L7 classifies the S4 transfer as a HYPOTHESIS. So these two proposals generalise a certificate to a cell the deliverable itself calls uncertified, against the task's success criterion. The lexical checker cannot catch this.\n\nMinor issues:\n- The CLAI 572 addendum puts converged-solve certificates on a capped-solver entry (B6C-12).\n- The test-level and rescore aggregate verdicts (B6D-05 test (a), B6D-06, the rescore VERDICT rows) are excluded silently and never given a coverage status.\n- The checker's wording checks are lexical only. My extra controls show that overgeneralising prose passes it.\n- The \"stage-1/2/3 analogues\" of A3–A6 are not named precisely.\n\nAll of these are fixable, hence revise.",
+    "findings": [
+      {
+        "id": "F1",
+        "severity": "major",
+        "target": "data/lab/b6d/alg_bound_synthesis-t1225-35a8c1/inventory.csv rows TECHNICAL_REPORT.md:814 and :927 (sim/lab/b6d/alg_bound_synthesis_t1225-35a8c1/inventory_spec.py); REPORT.md §4 and L7",
+        "finding": "Two proposed replacements assert that a verdict the deliverable itself labels UNCERTIFIED is certified. TECH 814 is the U7-38 row for B6D-05, stage-2a test (a) FAIL at G_r52 R0=36. Its proposal says the converged FAIL value is certified (S4), 'so the converged finite-grid FAIL is not an algebraic-error artefact'. The TECH 927 addendum says the converged test (a) failure 'is certified against algebraic plus evaluation error (S4)'. Under the sealed rule, though, the test-(a) cell is stage2/verdict.csv:204 (secondary a3, FLIP), with its rescore twin stage2c/rescore.csv:130. coverage.csv marks both UNCERTIFIED/THIN, and REPORT L7 classifies the S4-to-row-204 transfer as a HYPOTHESIS ('identity of the discrete system not checked here'). So these proposals violate the success criterion that replacements must 'not generalise to uncertified cells'. They are also inconsistent with the report's own claim classification. REPORT §4 still lists TECH 814 as SUPERSEDED-FOR-CERTIFIED-CELLS, even though the verdict it concerns is not a certified row.",
+        "evidence": "coverage_summary.txt: 'data/lab/b6d/stage2/verdict.csv:204 G_r52 R0=36 bc=origin a3 value=2.0064900000 t=2.0000000000 margin=0.0064900000 band=THIN same_key_as=S4'. inventory.csv TECH 814 proposed_text: 'The converged FAIL value X1-1 = 2.00649 % is certified (S4: B_tot 4.494302e-4 pp < 6.49e-3 pp), so the converged finite-grid FAIL is not an algebraic-error artefact.' TECH 927: 'the converged test (a) failure at G_r52, R0=36, origin, is certified against algebraic plus evaluation error (S4)'. REPORT L7 is classed HYPOTHESIS. Context: rows 195 (F1, S4 source) and 204 both restate the stage-2 cell row 72 (converged 2.00649). The S4 PREREG cites ':72', and B6D-23 calls test (a3) at G_r52 R0=36 'the F1 cell', so the identity is very plausible and checkable. It has simply not been established in this deliverable.",
+        "confidence": "high",
+        "requested_action": "Make the two proposals consistent with L7. Option (a): reword them as conditional ('if row 204 scores the same committed discrete system as S4 (HYPOTHESIS L7), the converged side ...'), and move TECH 814 to NEEDS-QUALIFICATION. Option (b): establish the identity from committed evidence (common source row stage2/verdict.csv:72, the stage-2 scoring code, and the B6D-21 reproduction of stage-2a data for rescore:130). Then reclassify L7 as a DERIVATION with those premises, keep the sealed UNCERTIFIED status, and add an informational note. Either way, record this as a disclosed deviation and do not change the sealed statuses."
+      },
+      {
+        "id": "F2",
+        "severity": "minor",
+        "target": "inventory.csv row CLAIMS_REGISTER.md:572 (B6C-12)",
+        "finding": "B6C-12 is explicitly conditional on 'the capped solver'. The proposed addendum says 'the two thinnest origin margins (S2, S3 at G_h32, R0=36) are certified'. S2 and S3 certify the converged stage-2 values (stage2/verdict.csv:110 and :123, the B6D-04 values), not the capped B6C-12 values. Placed on a capped-solver entry, the addendum can be read as certifying capped margins. The CLAI 984 addendum is fine because that row is about converged solves (B6D-04).",
+        "evidence": "inventory.csv CLAI 572 excerpt: 'Conditional on L_rho>=64 ... the capped solver ...'. proposed_text: 'Optional addendum: the two thinnest origin margins (S2, S3 at G_h32, R0=36) are certified; ...'. CERT_SRC in synth.py points S2 and S3 at stage2/verdict.csv 'bound' rows, whose verdict uses the converged column.",
+        "confidence": "high",
+        "requested_action": "Reword it as 'the converged-solve (B6D-04) cells with the two thinnest origin margins (S2, S3) are certified; the capped B6C-12 values are not', or move the addendum to the converged-solve entry."
+      },
+      {
+        "id": "F3",
+        "severity": "minor",
+        "target": "synth.py build_coverage; REPORT.md L10 and §3",
+        "finding": "Several draft-cited verdicts in the selected files fall outside the sealed rule, because their threshold field is empty or non-numeric. They are dropped without being listed in the coverage table or the extraction log:\n- the stage-2 test aggregates (stage2/verdict.csv:185–190) and the secondary full-set aggregates (:223–228), including 'a3_aggregate FLIP' and 'a_aggregate FLIP', which carry B6D-05 test (a);\n- the stage2c/rescore.csv VERDICT rows 200–207, including 'a3 origin=FAIL' and 'F1 origin=FAIL' (B6D-22/23);\n- the stage2b Q2 row (B3 SUPPORTED).\nThis does not violate the PREREG, since §1.3 selects numeric-threshold cells only. But L10 discusses only the bound, Q1 and Q3 aggregates. Exactly the verdicts whose single deciding cell is THIN (B6D-05 test (a) converged FAIL and the rescore a3/F1 origin FAIL) therefore get no stated coverage status. The control.csv K2 'threshold 10' (B6D-14) is likewise excluded only implicitly, because the file has no threshold column.",
+        "evidence": "Independent scan: 391 numeric threshold rows plus 6 extrapolation rows = 397. AGGREGATE rows in coverage.csv are only stage2 lines 104/117/130 and stage2b 14/27/40/53/66/79. stage2/verdict.csv:225 'secondary,full-set,ALL,a3_aggregate,...,FLIP (capped=PASS converged=FAIL)'. stage2c/rescore.csv:202 'VERDICT,a3,origin=FAIL,,two=PASS,changed=1'. None of these is in coverage.csv or controls.log.",
+        "confidence": "high",
+        "requested_action": "Log these rows as 'not a threshold cell under §1.3 (aggregate/non-numeric)' in the extraction log. Add to the REPORT (as a disclosed deviation, informational only) their coverage status as implied by their constituents: for example, B6D-05 test (a) converged FAIL is decided by the THIN uncertified row 204, so it is not covered under the sealed rule (see F1)."
+      },
+      {
+        "id": "F4",
+        "severity": "minor",
+        "target": "sim/lab/b6d/alg_bound_synthesis_t1225-35a8c1/check.py (inventory checks)",
+        "finding": "The wording checks are purely lexical: required tokens, a four-phrase forbid list and a certificate-id whitelist. Overgeneralising prose and prose claims that an uncertified cell is certified pass the checker, and so does a reclassification between valid classes. This is how F1 went undetected. The five required controls are met, so this is not a criterion failure. But it means the classifications and proposals are unchecked author judgement. The REPORT says they are author judgement, but not that the checker cannot detect overreach in the prose.",
+        "evidence": "My controls (data/lab/scratch/rev/code/myctl.py), run through check.check(): baseline 0 errors. Appending 'Hence solver algebraic error does not affect any of the cited B6d verdicts.' gives 0 errors. Appending 'The G_r80 R0=24 two-centre cell is also certified (S1).' gives 0 errors. Reclassifying inventory row 1 to STILL-CORRECT gives 0 errors. A mutated S4 enclosure (lo=1.999) is correctly rejected (R2 FAIL).",
+        "confidence": "high",
+        "requested_action": "Disclose the lexical limit in REPORT §7. Optionally add a check that every grid/R0/bc tuple named as 'certified' in proposed_text matches one of the five certified keys, and widen the forbid list (e.g. 'does not affect', 'any of the cited', 'the B6d verdicts')."
+      },
+      {
+        "id": "F5",
+        "severity": "minor",
+        "target": "inventory.csv proposed_text (all 41 rows); REPORT §5",
+        "finding": "Every proposal says 'conditional on A3–A6 of the stage-4b report (stage-1/2/3 analogues for P1, S2, S3, S4)'. A3–A6 are S1-specific. A5 is the G_h16 algb_ckpt equivalence, which does not apply to P1 or S2–S4. The stage-1/2/3 reports do not use A-labels; they state premises P1–P4 of Lemma 1 to Proposition 4. 'P1' is also a cell id, which invites confusion. The cross-reference is vague for the drafting task.",
+        "evidence": "alg-bound-s4b-t1225-a6a97b/REPORT.md:76–79 (A3–A6, with A5 G_h16-specific). alg-bound-t1224-4a0c60/REPORT.md:32, :138 ('DERIVATION (premises P1–P4)'). alg-bound-s2-t1225-03ddfb/REPORT.md:45. No '| A[0-9] |' ledger rows in the stage-1/2/3 reports.",
+        "confidence": "high",
+        "requested_action": "Name the premises per cell (e.g. 'S1: A3–A6 of stage-4b; P1, S2–S4: premises P1–P4 of stage-1 §3 as re-checked in stages 2/3, with A4/A5 not applicable') and disambiguate premise P1 from cell P1."
+      },
+      {
+        "id": "F6",
+        "severity": "suggestion",
+        "target": "PREREG.sha256.txt / controls.log timeline",
+        "finding": "I could not independently verify that the PREREG was sealed before the tables were built. The workspace has no git history and every file mtime is the snapshot time. controls.log shows a full checker pass, with all 41 inventory rows hand-classified, at 13:47:08Z, only about 4.4 minutes after the 13:42:44Z seal. Some sealed patterns ('is not such a bound', 'supplies no ... bound') appear tailored to the draft wording, which suggests the drafts were read before sealing. Reading the drafts to design patterns is not prohibited. My broader independent grep found no in-context B6d line asserting an unbounded or absent algebraic-error bound that the sealed patterns miss. The practical risk is therefore low.",
+        "evidence": "PREREG.sha256.txt 'sealed_utc=2026-12-25T13:42:44Z'; controls.log '# check.py run 2026-12-25T13:47:08Z'; every file stats as 2026-12-25T14:57:57. data/lab/scratch/rev/code/broad.py found no additional matched B6d lines asserting no bound.",
+        "confidence": "medium",
+        "requested_action": "In the PR, cite the commit order or timestamps showing that PREREG.md was committed before the data files. In REPORT §6, state whether the drafts were inspected when the patterns were designed."
+      }
+    ],
+    "reproduced": [
+      {
+        "cmd": "python3 -I -B sim/lab/b6d/alg_bound_synthesis_t1225-35a8c1/synth.py . data/lab/scratch/rev/out; cmp each output with data/lab/b6d/alg_bound_synthesis-t1225-35a8c1/",
+        "matched": true,
+        "notes": "coverage.csv, recheck.csv, inventory.csv and coverage_summary.txt are byte-identical. The thin answer is reproduced verbatim: 356 uncertified, 5 with margin <= m*, 2 THIN."
+      },
+      {
+        "cmd": "python3 -I data/lab/scratch/rev/code/indep.py .  (my own Decimal implementation; no import of synth.py or the stage combiners; margin computed as |(|v|)-t|, or |v| when t=0)",
+        "matched": true,
+        "notes": "391 numeric threshold rows: 9 aggregate, 21 multi-grid NA, 356 uncertified (plus 6 extrapolation rows = 397). 5 rows at or below m*, 2 THIN, 13 MODERATE, 341 WIDE, and the same five lowest-margin cells as the author. P1: B 5.873619e-4 < 0.0015 and lo-t = 9.191e-4 > 0. S1: B/m 0.3218. S2: 0.0336. S3: 0.0392. S4: 0.0692. Enclosure on the verdict side for all five. Enclosures are consistent with Xhat ± B_tot (B_tot equals the larger one-sided deviation, within directed rounding)."
+      },
+      {
+        "cmd": "python3 -I -B sim/lab/b6d/alg_bound_synthesis_t1225-35a8c1/check.py . data/lab/b6d/alg_bound_synthesis-t1225-35a8c1",
+        "matched": true,
+        "notes": "BASELINE PASS; N1–N5 REJECTED; OVERALL PASS. Matches controls.log."
+      },
+      {
+        "cmd": "python3 -I -B data/lab/scratch/rev/code/myctl.py .  (extra discriminating controls on the checker)",
+        "matched": false,
+        "notes": "Overgeneralising prose, a prose claim that G_r80 is certified, and a class swap are NOT rejected (0 errors each). A mutated S4 enclosure crossing 2 % IS rejected. This does not contradict any author claim, but it shows the checker's lexical limit (F4)."
+      },
+      {
+        "cmd": "python3 -I data/lab/scratch/rev/code/broad.py .  (broader wording search over the three drafts, excluding inventoried lines)",
+        "matched": true,
+        "notes": "No missed in-context B6d line asserting that the algebraic error is unbounded or that no bound exists. The extra hits are stopping-rule mentions, B4K/C1A lines and review-record rows."
+      },
+      {
+        "cmd": "shasum -a 256 research/.../PREREG.md; shasum -a 256 publication/2026-12/*; shasum -a 256 -c SHA256SUMS.txt",
+        "matched": true,
+        "notes": "PREREG hash a1116b94…96d6 matches the seal. The publication hashes match drafts_unchanged.txt. 12/12 checksums OK. 428 non-task files present. PATCH.diff adds only new files, all under scope_paths."
+      },
+      {
+        "cmd": "rsync copy to data/lab/scratch/rev/repo; make verify; make replay-check; make stage0-verify",
+        "matched": true,
+        "notes": "verify: SUMMARY: 30 passed, 0 failed. replay-check: exit 0, baseline 82 passed, 0 failed; negative control 81/1 and --self-test-fail PASS as required. stage0-verify: VERIFIED OK, both optimization levels."
+      }
+    ],
+    "claim_dispositions": [
+      {
+        "statement": "All five certificates pass the independent exact-rational re-check (R1–R5); ratios B/m P1 0.392, S1 0.322, S2 0.034, S3 0.039, S4 0.069; no mismatch.",
+        "disposition": "supported",
+        "notes": "I re-derived this with my own Decimal script from the committed bounds.csv files (S3 from stage 3, where the stage-2 file records NOT-CERTIFIED; S1 from stage 4b). This confirms the arithmetic only. The certificate mathematics is inherited, per TASK."
+      },
+      {
+        "statement": "Verbatim thin-margin answer: 'UNCERTIFIED cells: 356; with margin <= largest certified margin m*=0.02630142414 pp (S1): 5; THIN (margin <= B*=8.464364e-3 pp): 2'.",
+        "disposition": "supported",
+        "notes": "Reproduced byte-identically and with independent code. Rounding of the 4-decimal stage-2b values (±5e-5 pp) does not move any cell across the B* or m* boundaries."
+      },
+      {
+        "statement": "The two THIN rows (stage2/verdict.csv:204, stage2c/rescore.csv:130) carry the same value 2.00649 % as the S4 source row; the S4 enclosure contains no decision boundary.",
+        "disposition": "supported",
+        "notes": "Verified. Rows 195 and 204 both restate stage-2 cell row 72."
+      },
+      {
+        "statement": "If those two rows score the same discrete system as S4, the S4 enclosure covers their converged side; the capped side of row 204 is not bounded.",
+        "disposition": "supported_with_caveats",
+        "notes": "The HYPOTHESIS label is defensible, if conservative. The identity is strongly indicated by the common source row 72 and B6D-21/23. However, the inventory proposals for TECH 814 and 927 assert the transfer as fact, which is inconsistent with this classification (F1)."
+      },
+      {
+        "statement": "Three MODERATE uncertified cells have margin below m*: G_h16 R0=36 X2 (0.0118462), G_ref R0=36 X2 (0.01339), G_r80 R0=24 X3 (0.0192); none certified.",
+        "disposition": "supported",
+        "notes": "Independently reproduced."
+      },
+      {
+        "statement": "Stage-2b two-centre X3 BOUND-FAILS aggregate covered; stage-2 origin X2/X3 BOUND-HOLDS aggregates not covered (1/12 certified); X1 and Q3 aggregates have no certified constituent.",
+        "disposition": "supported_with_caveats",
+        "notes": "Correct for the 9 aggregates in the table. The test-level and rescore aggregate verdicts (B6D-05 test (a), B6D-06, the rescore VERDICT rows) are omitted without mention and have no stated status (F3)."
+      },
+      {
+        "statement": "'Algebraic error does not change the verdicts' can be stated only for P1, S1–S4 (plus the stage-2b X3 BOUND-FAILS aggregate), conditional on A3–A6; not for the 356 uncertified cells, the HOLDS aggregates or any joint-limit verdict.",
+        "disposition": "supported_with_caveats",
+        "notes": "The DERIVATION follows from the reproduced premises and is scoped correctly per N3. Two caveats: the 'A3–A6 analogues' for the non-S1 cells need precise naming (F5), and two inventory proposals contradict this conclusion for row 204 (F1)."
+      },
+      {
+        "statement": "Wording inventory: 41 in-context matched lines (11 / 13 / 17); four out-of-context matches logged.",
+        "disposition": "supported_with_caveats",
+        "notes": "The counts and pattern extraction are reproduced, and my broader grep finds no missed in-context lines. The classifications and replacement texts are author judgement. TECH 814/927 (F1) and CLAI 572 (F2) need correction."
+      },
+      {
+        "statement": "Checker baseline passes; N1–N5 rejected.",
+        "disposition": "supported",
+        "notes": "Reproduced. Its wording checks are lexical only (F4)."
+      },
+      {
+        "statement": "Joint-limit input algebraic error not propagated; algebraic error of uncertified MODERATE/THIN cells unknown.",
+        "disposition": "supported",
+        "notes": "Correctly classified as OPEN_QUESTION. The 27 NOT-APPLICABLE rows were verified."
+      },
+      {
+        "statement": "Drafts and earlier B6d records byte-identical; PREREG sealed before tables and unchanged.",
+        "disposition": "supported_with_caveats",
+        "notes": "PATCH.diff contains only new files inside scope, and the current hashes match drafts_unchanged.txt and the PREREG seal. I cannot verify the seal-before-build order without git history (F6)."
+      },
+      {
+        "statement": "make verify 30/0, replay-check 82/0 with negative control rejected, stage0-verify VERIFIED OK at both levels.",
+        "disposition": "supported",
+        "notes": "Re-run independently in my own scratch rsync copy with the same summary lines."
+      }
+    ],
+    "independence_note": "I wrote none of the work under review. I re-ran synth.py and check.py myself in the scratch area and compared the outputs byte-for-byte. I independently wrote data/lab/scratch/rev/code/indep.py (Decimal arithmetic, no imports from the author's code or the stage combiners). It re-extracts every numeric threshold row of stage2/verdict.csv, stage2b/verdict.csv and stage2c/rescore.csv, recomputes the margins, bands, thin counts and five-cell list, and re-checks B_tot < margin, the enclosure side and enclosure consistency against all four committed bounds.csv files. I read the raw verdict CSVs and the stage-1/2/3/4b bounds and report premise tables directly. I wrote extra checker controls (myctl.py) and a broader wording search (broad.py). I verified the PREREG and publication hashes and the SHA256SUMS, and checked that the patch only adds files under scope_paths. I ran make verify, make replay-check and make stage0-verify in my own rsync copy under data/lab/scratch/rev/repo. I did not re-derive the certificate mathematics, which the TASK says to inherit, and ran no solver or certificate tool. No literature references were cited, so none needed verifying. One operational note: an accidental shell command of mine that waited on stdin (a no-op) was moved to the background and killed at its time limit. It wrote nothing and had no effect on any result."
+  },
+  "note": "Recorded verbatim by the lab runner from its local invocation log, under owner decision OD-003 (option A). This record is provenance only. It does not change the status of any claim; claims-register updates require a reviewed lab PR.",
+  "revision_note": "This review is of an earlier revision whose patch is not the integrated one; the integrated revision has its own record."
+}

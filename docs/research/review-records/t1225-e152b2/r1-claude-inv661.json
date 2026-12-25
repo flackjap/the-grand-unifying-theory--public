@@ -1,0 +1,187 @@
+{
+  "schema": "gutlab-review-record/1",
+  "task_id": "t1225-e152b2",
+  "task_title": "B6d algebraic-error closure, stage 4a: preregistration, deterministic checkpoint/resume runner and equivalence controls for the last undecided draft-cited cell S1 (G_h16, R0=24, two-centre rows, X3); ",
+  "track": "B",
+  "task_author_provider": "claude",
+  "reviewer_provider": "claude",
+  "reviewer_model": "claude-opus-5-5",
+  "reviewer_session": "1d2262c4-523b-4e3b-ab97-db647788467c",
+  "invocation_id": 661,
+  "reviewed_at": "2026-12-25T13:12:57+01:00",
+  "independence": "same-provider",
+  "revision": 1,
+  "reviewed_patch_sha256": "8fcb524f814c9d21bdb10359805007cb8a1fe0aef56a8e6f4ae195bae61814e3",
+  "integrated_revision": true,
+  "commit_sha": "772b5d261a702f09bd7b402c203d1c79b2d4cb65",
+  "pr": "https://github.com/flackjap/the-grand-unifying-theory/pull/154",
+  "verdict": "accept",
+  "review": {
+    "verdict": "accept",
+    "summary": "Revision 1 of stage 4a holds up under independent re-execution. I found no critical or major problem.\n\nPatch and freeze state: every changed file is inside `scope_paths`. All 17 SHA256SUMS entries verify. The PREREG hash is 725178aa…00e2 and unchanged. The originals are unchanged: algb.cpp 74c4f5d1…f04d, stage-3 combine.py 084828f4…a0b3, stage-3 PREREG 7e68597c…ae49, solver 6e55f910…72f5. The committed algb_ckpt.diff is byte-identical to a fresh `diff -u` of the two sources. No threshold, allowance, verdict rule or sealed file was changed.\n\nControls I re-ran:\n- C1 and C2, with a different deadline schedule from the author's: 8 segments and 7 resumes, interrupted in barrier E, adjoint E, adjoint F and an MMS barrier. Both final outputs are byte-identical to `raw_P1_R24.txt` except the `WALL` line, and every non-final segment stdout is a byte prefix of the final output.\n- C3, plus two extra corruptions (a GRADCHECK-flag identity mismatch and one trailing byte): all refused with exit 3 and 0 stdout lines.\n- C4: byte-identical.\n- C6: 38 cases, 0 failures; the only CSV differences are run-time timestamps.\n\nMy own discriminating mutant (the F1 gate loop reverted to segments where a process ran) is caught with 4 failures. Eight extra adversarial and real-runner cases all fail closed. These include budget exhaustion through the real runner (exits 0,0,0,0,0,4 → NOT-RUN), a real exit 142 (→ NOT-RUN), a runner killed after a START gate (→ NOT-RUN), an empty status file and a trailing space (→ NOT-CERTIFIED).\n\nThe chunked-regeneration derivation checks out against solver lines 308–337: `iter` is 0-based, the hook is called before the stop test, and `iters = iter+1`. The D4 claim that the extra checks never change a NOT-RUN outcome is confirmed by stage-3 `combine.py` lines 747–748, where `notrun` is returned before `bad` is consulted. The throughput arithmetic reproduces: 1499 s → 3.19 → 4 segments, and 4.56 → 5 segments if regeneration hits its cap. The repository checks, which the author did not re-run in revision 1, pass on this snapshot with build products in scratch.\n\nRemaining issues are minor:\n- (a) After an interrupted segment (a START gate with no job records), a re-run gives NOT-CERTIFIED (duplicate GATE4), not NOT-RUN. This fails closed, but it labels an operational failure as a certification failure.\n- (b) The PREREG §2 tool-hash precondition is not checked mechanically.\n- (c) The revision-0 discriminating control cannot be reproduced from this snapshot.\n- (d) An editorial typo in REPORT §7a D4.",
+    "findings": [
+      {
+        "id": "R1",
+        "severity": "minor",
+        "target": "sim/lab/b6d/alg_bound_s4a_t1225-e152b2/run_seg.sh (lines 30-46) and combine4.py stamps4 duplicate-gate rule",
+        "finding": "The runner cannot tell when the previous segment was interrupted after its gate was written. If a run_seg.sh call dies after writing `GATE4 seg=k ... START` but before any job record, the next call computes the same seg=k. It then appends a second GATE4 seg=k (and, for k=1, a second `S1 start`). If the processes then finish, the wrapper returns NOT-CERTIFIED ('duplicate GATE4 record seg=2') for what was an operational interruption. If only the shell was killed, the perl/algb_ckpt children of the interrupted call may still be running while the re-run starts, so two processes could share one checkpoint file. Without the re-run, the dangling-START layout correctly gives NOT-RUN. The failure is closed (no false certificate), and it is unlikely because the 540 s alarm leaves margin under the 600 s harness limit. Still, operational and certification failures are conflated, which PREREG §2/§3 try to keep apart.",
+        "evidence": "Reviewer case X8 ($LAB_SCRATCH/rev/myreg.py): gate-2 START with no seg-2 job records, then a re-run's records appended → NOT-CERTIFIED, 'duplicate GATE4 record seg=2'. Case X1, the same layout without the re-run → NOT-RUN (operational), 'S1_R23 unfinished after seg 1 (exit=75); … seg 2 gate START but no segment ran'. run_seg.sh line 30 derives seg only from job records, and line 34 tests only for 'S1 end' or no exit=75.",
+        "confidence": "high",
+        "requested_action": "Before stage 4b, either make run_seg.sh refuse with a distinct exit code and write nothing when a GATE4 record already exists for the computed seg, or state in the README/4b plan that no re-run is allowed after an interrupted segment and that this layout is NOT-RUN (operational). Keep it fail-closed and add a regression case."
+      },
+      {
+        "id": "R2",
+        "severity": "minor",
+        "target": "PREREG §2 tool precondition vs run_seg.sh / combine4.py",
+        "finding": "PREREG §2 makes stage-4b use of algb_ckpt conditional on its source SHA-256 equalling the committed value (otherwise NOT-RUN). Neither the runner nor the wrapper checks this. The checkpoint build id covers source identity between segments, not against the committed hash. This is a 4b procedural step, so nothing in 4a is affected.",
+        "evidence": "run_seg.sh and combine4.py contain no hash check of algb_ckpt.cpp. The README stage-4b section states the requirement only as a comment.",
+        "confidence": "high",
+        "requested_action": "Suggest adding a fail-closed hash assertion (algb_ckpt.cpp against SHA256SUMS.txt) in build.sh or in run_seg.sh segment 1, or making it an explicit 4b checklist item."
+      },
+      {
+        "id": "R3",
+        "severity": "suggestion",
+        "target": "data/lab/b6d/alg_bound_s4a-t1225-e152b2/regress4_discriminating.txt; README discriminating-control recipe",
+        "finding": "The revision-0 discriminating control cannot be reproduced from the committed snapshot, because the recipe needs the revision-0 combine4.py and run_seg.sh, which are not present. I substituted an independent mutant (F1 gate loop reverted), which the suite catches with 4 failures, so the suite's sensitivity is confirmed another way.",
+        "evidence": "README: 'replace the function stamps4 by the revision-0 version'. No revision-0 copy exists in the workspace. Reviewer mutant: regress4 on $LAB_SCRATCH/rev/mutcode → '38 cases, 4 failures' (M22, M28 reason, M29 reason, M36 class NOT-CERTIFIED).",
+        "confidence": "high",
+        "requested_action": "Optionally commit the revision-0 stamps4 block or a reverse patch in scope, so that the discriminating control can be reproduced."
+      },
+      {
+        "id": "R4",
+        "severity": "suggestion",
+        "target": "REPORT.md §7a D4",
+        "finding": "Editorial: 'The literal list is the revision-0 `bad` rules plus the F1 gate rule, The D4 checks are listed…' has a comma splice and a stray capital letter. D4 itself (stricter, fail-closed wrapper checks beyond the literal sealed §3 list) is properly disclosed and left to the 4b reviewer. I verified that it cannot change a NOT-RUN outcome or create a certificate.",
+        "evidence": "REPORT.md line 125. combine.py lines 747-748 (notrun returned before st_bad is consulted).",
+        "confidence": "high",
+        "requested_action": "Fix the sentence. The 4b reviewer should decide on D4 explicitly."
+      }
+    ],
+    "reproduced": [
+      {
+        "cmd": "shasum -a 256 -c data/lab/b6d/alg_bound_s4a-t1225-e152b2/SHA256SUMS.txt (repo root); shasum -a 256 PREREG.md, algb.cpp, stage-3 combine.py, stage-3 PREREG.md, e7_two_body_b6d_bc2.cpp",
+        "matched": true,
+        "notes": "All 17 entries OK. PREREG 725178aa…00e2; originals 74c4f5d1…f04d, 084828f4…a0b3, 7e68597c…ae49, 6e55f910…72f5, all as claimed."
+      },
+      {
+        "cmd": "diff -u sim/lab/b6d/alg_bound_t1224-4a0c60/algb.cpp sim/lab/b6d/alg_bound_s4a_t1225-e152b2/algb_ckpt.cpp vs committed algb_ckpt.diff (headers stripped)",
+        "matched": true,
+        "notes": "Byte-identical."
+      },
+      {
+        "cmd": "bash sim/lab/b6d/alg_bound_s4a_t1225-e152b2/build.sh $LAB_SCRATCH/rev/bin",
+        "matched": true,
+        "notes": "build_id 289a6688c7b916d9, the same as the author's. Apple clang 21.0.0, Python 3.14.8."
+      },
+      {
+        "cmd": "python3 -I sim/lab/b6d/alg_bound_s4a_t1225-e152b2/regress4.py $LAB_SCRATCH/rev/regress $LAB_SCRATCH/rev/regress4.csv",
+        "matched": true,
+        "notes": "'regress4: 38 cases, 0 failures'. The CSV differs from the committed one only in embedded run-time UTC stamps (M19, M20, M32)."
+      },
+      {
+        "cmd": "python3 -I sim/lab/b6d/alg_bound_s4a_t1225-e152b2/smoke4.py $LAB_SCRATCH/rev/smoke $LAB_SCRATCH/rev/smoke_bounds.csv; cmp with committed",
+        "matched": true,
+        "notes": "Byte-identical: B_alg 5.873620e-04, B_tot 5.884689e-04, rel. diff 1.703e-7. Checked the substitution targets: verdict.csv line 28 is G_ref X3 1.9015, and ladder.csv lines 3/5/7/9 are the G_ref single0/two rows, matching S1_SINGLE=3 and S1_LINES 5/7/9."
+      },
+      {
+        "cmd": "C2: bash run_seg.sh p1uni $LAB_SCRATCH/rev/bin $LAB_SCRATCH/rev/c2 (concurrent with C1); diff raw_P1_R24.txt c2/P1_R24u.txt",
+        "matched": true,
+        "notes": "Only '23c23 WALL,240.52 → WALL,233.29' differs."
+      },
+      {
+        "cmd": "C1 (discriminating schedule): DEADLINE_S=8 run_seg.sh p1eq, then DEADLINE_S=33 repeated until exit 0; diff raw_P1_R24.txt c1/P1_R24.txt",
+        "matched": true,
+        "notes": "8 segments, 7 resumes. Checkpoints in barrier_E (3000 sweeps), adjoint_E (4000/24000/44000), adjoint_F (2000/22000) and MMS barrier phase 6 (6500), which differ from the author's locations. Only the WALL line differs, and all 7 non-final segment stdouts are byte prefixes of the final output."
+      },
+      {
+        "cmd": "C3 plus extras under bash: final C1 checkpoint with one bit flipped at byte 2000000, truncated by 1 byte, args '…24 one', ALGB_GRADCHECK=1, one trailing byte appended",
+        "matched": true,
+        "notes": "All exit 3 with 0 stdout lines: checksum mismatch, truncated checkpoint, identity mismatch (×2), trailing bytes. The first attempt under zsh exited 2 (usage, no word-splitting), the same slip the author disclosed. It computed nothing."
+      },
+      {
+        "cmd": "python3 -I $LAB_SCRATCH/rev/myreg.py $LAB_SCRATCH/rev/myreg (reviewer adversarial cases X1-X8, real run_seg.sh with reviewer stubs)",
+        "matched": true,
+        "notes": "X1 dangling START → NOT-RUN. X2 real-runner budget exhaustion (rcs 0,0,0,0,0,4) → NOT-RUN. X3 real exit 142 → NOT-RUN. X4a seg-1 STOP → NOT-RUN. X5 +0.03 min within tolerance → baseline. X6 trailing space → NOT-CERTIFIED. X7 empty status file → NOT-CERTIFIED. X8 interrupted segment then re-run → NOT-CERTIFIED (finding R1)."
+      },
+      {
+        "cmd": "python3 -I $LAB_SCRATCH/rev/mutcode/regress4.py … (scratch copy with the combine4 gate loop reverted to `for k in sorted(ran)`)",
+        "matched": true,
+        "notes": "'38 cases, 4 failures' (M22, M28, M29 reason substrings; M36 class). The suite discriminates the F1 fix."
+      },
+      {
+        "cmd": "Projection arithmetic from throughput.log (python)",
+        "matched": true,
+        "notes": "24.3 + 293.6 + 740.8 + 440.4 = 1499 s → 3.19 segments at 470 s. With regeneration at its cap → 4.56 segments. Per-sweep rates 0.667/3.67/4.63 ms reproduce from the 4-process rows. The forbidden-token grep on throughput.log gives 0 lines."
+      },
+      {
+        "cmd": "Repository checks with binaries in $LAB_SCRATCH/rev/repobin (same CXXFLAGS as the Makefile)",
+        "matched": true,
+        "notes": "verify: SUMMARY: 30 passed, 0 failed. replay-check: 82 passed, 0 failed; boundary self-test 11/11; --self-test-fail exit 1 as required. stage0-verify: VERIFIED OK, both optimization levels, negative corruption control passed. Afterwards no files outside scratch were modified."
+      }
+    ],
+    "claim_dispositions": [
+      {
+        "statement": "The revision-0 stamps4 mapped a real run_seg.sh segment-1 gate STOP to NOT-CERTIFIED, contrary to sealed PREREG §3.",
+        "disposition": "supported_with_caveats",
+        "notes": "The revision-0 code is not in the snapshot, so I could not reproduce this directly. It is consistent with the committed discriminating file and with my own F1-revert mutant, which also fails M28's reason check and M36's class."
+      },
+      {
+        "statement": "The revised combine4.py and run_seg.sh give the expected class and the intended reason substring on all 38 published regression cases.",
+        "disposition": "supported",
+        "notes": "Re-run: 38 cases, 0 failures. Eight extra reviewer cases are also correct, but X8 shows one operational-interruption layout yielding NOT-CERTIFIED (finding R1)."
+      },
+      {
+        "statement": "After the F2 fix, a run_seg.sh s1 call with nothing resumable exits 5 and leaves segments_s1.txt byte-unchanged.",
+        "disposition": "supported",
+        "notes": "Confirmed by M28/M30 assertions inside regress4 (passed), and by my X3 run (third call rc=5). It does not cover a dangling START gate without job records (R1)."
+      },
+      {
+        "statement": "The new regression cases discriminate pre-revision from revised code (9 / 8 failures).",
+        "disposition": "supported_with_caveats",
+        "notes": "The exact counts are not reproducible without the revision-0 files. My independent mutant gave 4 failures, which confirms the suite is sensitive."
+      },
+      {
+        "statement": "The C4 smoke result is unchanged and byte-identical (B_alg 5.873620e-4 pp, B_tot 5.884689e-4 pp, rel. diff 1.703e-7 ≤ 1e-4).",
+        "disposition": "supported",
+        "notes": "Re-run; cmp identical. The smoke substitution targets were checked against verdict.csv and ladder.csv."
+      },
+      {
+        "statement": "The D4 checks can only add NOT-CERTIFIED reasons and never change a NOT-RUN outcome (DERIVATION).",
+        "disposition": "supported",
+        "notes": "Checked against combine.py lines 743-756. The D4 checks only append to `bad`, and `notrun` is returned before `bad` is consulted. D4 is still a disclosed departure from the literal sealed §3 list."
+      },
+      {
+        "statement": "Chunked regeneration reproduces one uncapped call bit for bit, including stats (DERIVATION).",
+        "disposition": "supported",
+        "notes": "Premises checked against solver lines 292-339: 0-based iter, hook called before the stop test `max_res<tol && iter>20`, constants recomputed per call. The redo branch is still unexercised by committed runs, as disclosed."
+      },
+      {
+        "statement": "Segmented and uninterrupted algb_ckpt P1 R=24 outputs are byte-identical to the committed stage-1 output except WALL.",
+        "disposition": "supported",
+        "notes": "Independently reproduced with a different deadline schedule, so the checkpoints landed in different phases and iterations. G_ref only, as the report states."
+      },
+      {
+        "statement": "Corrupted, truncated and foreign-argument checkpoints are refused (exit 3).",
+        "disposition": "supported",
+        "notes": "Reproduced, plus two extra corruptions. The tamper limitation (re-hashed forged checkpoints are accepted) is disclosed."
+      },
+      {
+        "statement": "Stage 4b fits one 60-min invocation with four parallel processes: about 1500 s of worst-case sweep work, 4 segments, or 5 if regeneration hits its cap (HYPOTHESIS).",
+        "disposition": "supported_with_caveats",
+        "notes": "The arithmetic reproduces from throughput.log. It is correctly classified as a host-dependent HYPOTHESIS, and per-chunk/per-resume overhead at G_h16 is unmeasured. I did not re-run the G_h16 throughput."
+      },
+      {
+        "statement": "Whether the S1 algebraic-error bound lies below the 0.0263 pp margin is OPEN (stage 4b); no G_h16 certificate quantity was computed in 4a.",
+        "disposition": "supported",
+        "notes": "No such quantity appears in any committed artifact. I ran no G_h16 computation."
+      },
+      {
+        "statement": "Repository checks pass (revision-0 results; not re-run in revision 1).",
+        "disposition": "supported",
+        "notes": "I re-ran all three on this snapshot with build products in scratch: verify 30/0, replay-check 82/0 with 11/11 and self-test-fail exit 1, stage0-verify VERIFIED OK at both optimization levels."
+      }
+    ],
+    "independence_note": "I did not write this work. I ran the following myself:\n- Rebuilt algb_ckpt in my own scratch directory. Re-ran C2 (uninterrupted) and C1 (segmented) with my own deadline schedule (8 s, then 33 s), so the checkpoints fell in different phases and iterations from the author's.\n- Checked the byte identity of both runs against the committed stage-1 raw file, and the stdout prefix property of the C1 segments.\n- Re-ran the C3 refusals, plus two corruptions of my own.\n- Re-ran regress4.py and smoke4.py.\n- Wrote and ran eight adversarial wrapper and runner cases with my own stubs, including runner-produced budget exhaustion, a real exit 142, and an interrupted-segment layout.\n- Built a mutant that reverts the F1 gate loop and confirmed the suite detects it.\n- Re-derived the regeneration chunk-equivalence argument from the solver source, and the NOT-RUN precedence claim from the stage-3 combine.py source.\n- Recomputed the throughput projection arithmetic.\n- Re-ran make verify, replay-check and stage0-verify, with binaries in scratch.\n- Verified every hash and the committed tool diff.\n\nWhat I did not reproduce: the revision-0 discriminating control (the old code is absent from the snapshot), and the G_h16 throughput measurement. I ran no G_h16 computation of any kind. The report cites no literature references, so there was nothing to verify. All my writes went to `data/lab/scratch/rev/`, and a check afterwards found no modified files outside scratch."
+  },
+  "note": "Recorded verbatim by the lab runner from its local invocation log, under owner decision OD-003 (option A). This record is provenance only. It does not change the status of any claim; claims-register updates require a reviewed lab PR."
+}

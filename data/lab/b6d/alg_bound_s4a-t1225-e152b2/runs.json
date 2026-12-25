@@ -1,0 +1,113 @@
+{
+  "task": "t1225-e152b2",
+  "invocation_first_command_utc": "2026-12-25T11:20:58Z",
+  "prereg_sha256": "725178aafc2bd2f3afa4007603b7ebf03f39636af6b1a18be9fbcde482ab00e2",
+  "prereg_sealed_utc": "2026-12-25T11:24:31Z",
+  "first_equivalence_run_utc": "2026-12-25T11:27:49Z",
+  "first_G_h16_computation_utc": "2026-12-25T11:33:08Z",
+  "toolchain": "Apple clang 21.0.0 (clang-2100.3.34.2), arm64-apple-darwin25.6.0, -O3 -std=c++17 -Wall, default -ffp-contract (as stage 1); Python 3.14.8 standard library; 8 logical CPUs",
+  "tool": {
+    "path": "sim/lab/b6d/alg_bound_s4a_t1225-e152b2/algb_ckpt.cpp",
+    "build_id": "289a6688c7b916d9",
+    "original": "sim/lab/b6d/alg_bound_t1224-4a0c60/algb.cpp sha256 74c4f5d1287a989d487b2e0081089f25a1879ff0a0034d1851a7762b7cd3f04d (unchanged)",
+    "solver": "sim/lab/b6d/stage2b/e7_two_body_b6d_bc2.cpp sha256 6e55f910612c57df760b8f38812a2cd655e3d535ba852d752f883a68392f72f5 (unchanged)"
+  },
+  "runs": [
+    {
+      "id": "build",
+      "cmd": "bash sim/lab/b6d/alg_bound_s4a_t1225-e152b2/build.sh $LAB_SCRATCH/s4a/bin",
+      "utc": "2026-12-25T11:27:03Z",
+      "exit_code": 0,
+      "note": "no compiler warnings"
+    },
+    {
+      "id": "C1-seg1",
+      "cmd": "DEADLINE_S=3 bash run_seg.sh p1eq $LAB_SCRATCH/s4a/bin $LAB_SCRATCH/s4a/c1",
+      "start_utc": "2026-12-25T11:27:49Z",
+      "end_utc": "2026-12-25T11:27:52Z",
+      "tool_exit": 75,
+      "note": "checkpoint in phase 0 (regen) at 14000 iterations; checkpoint SHA-256 trailer verified equal to shasum -a 256 of the payload"
+    },
+    {
+      "id": "C1-seg2..7 + C2",
+      "cmd": "one foreground command: C2 (run_seg.sh p1uni) in parallel with C1 segments 2 (DEADLINE_S=15) and 3..7 (DEADLINE_S=45)",
+      "start_utc": "2026-12-25T11:28:39Z",
+      "end_utc": "2026-12-25T11:32:32Z",
+      "exit_code": 0,
+      "summary": "C1: 7 segments, 6 resumes, checkpoints in phases 0 regen, 1 barrier_E, 3 adjoint_E (x2), 4 adjoint_F, 6 MMS case-1 barrier; final exit 0. C2: exit 0. Both outputs differ from raw_P1_R24.txt only on line 23 (WALL)."
+    },
+    {
+      "id": "C3-first-attempt",
+      "cmd": "negative-control loop under zsh",
+      "utc": "2026-12-25T11:32:50Z",
+      "exit_code": 2,
+      "note": "OPERATIONAL argument error before any computation: zsh does not word-split $a, the tool printed its usage and exited 2. Disclosed; re-run under bash (allowed re-run, PREREG s2)."
+    },
+    {
+      "id": "C3",
+      "cmd": "bash -c '<negative-control loop>' (README)",
+      "utc": "2026-12-25T11:32:58Z",
+      "exit_code": 0,
+      "summary": "corrupt (1 bit flipped at byte 4096, inside the phase-0 state vector): exit 3 'checksum mismatch'; truncated (first half): exit 3 'truncated checkpoint'; valid checkpoint with args R=23 instead of 24: exit 3 'identity mismatch'; 0 stdout lines in all three"
+    },
+    {
+      "id": "C5",
+      "cmd": "ALGB_THROUGHPUT=2000 algb_ckpt 64 80 0.16 two 24 two (1 process, then 4 concurrent)",
+      "start_utc": "2026-12-25T11:33:08Z",
+      "end_utc": "2026-12-25T11:33:43Z",
+      "exit_code": 0,
+      "summary": "4-concurrent per-sweep: regen 0.667 ms, SOR A 3.67 ms, SOR A^T 4.63 ms (400400 nodes); forbidden-token grep empty"
+    },
+    {
+      "id": "C4",
+      "cmd": "python3 -I sim/lab/b6d/alg_bound_s4a_t1225-e152b2/smoke4.py $LAB_SCRATCH/s4a/smoke data/lab/b6d/alg_bound_s4a-t1225-e152b2/smoke_bounds.csv",
+      "utc": "2026-12-25T11:35:32Z",
+      "exit_code": 0,
+      "summary": "B_alg=5.873620e-04 pp (rounded up), rel. diff vs B3 1.703e-07 <= 1e-4: PASS; B_tot=5.884689e-04 pp; P1 under stage-3 rules BOUND-BELOW-MARGIN (margin 1.506451851e-03 pp); 0 repro mismatches, 0 control FAIL rows"
+    },
+    {
+      "id": "C6",
+      "cmd": "python3 -I sim/lab/b6d/alg_bound_s4a_t1225-e152b2/regress4.py $LAB_SCRATCH/s4a/regress data/lab/b6d/alg_bound_s4a-t1225-e152b2/regress4.csv",
+      "utc": "2026-12-25T11:36Z",
+      "exit_code": 0,
+      "summary": "regress4: 28 cases, 0 failures (after fixing two mutation helpers that truncated their own input; disclosed in REPORT)"
+    },
+    {
+      "id": "repo-checks",
+      "cmd": "verify_regressions / replay_f1_h1_i1_fixed_tqli built in $LAB_SCRATCH/repo_checks; PYTHONDONTWRITEBYTECODE=1 make stage0-verify",
+      "start_utc": "2026-12-25T11:35:59Z",
+      "end_utc": "2026-12-25T11:40:48Z",
+      "exit_code": 0,
+      "summary": "verify: SUMMARY: 30 passed, 0 failed; replay-check: 82 passed, 0 failed, boundary self-test 11/11, --self-test-fail exit 1 as required; stage0-verify: VERIFIED OK, both optimization levels, negative corruption control passed"
+    }
+  ],
+  "S1": "NOT EVALUATED in stage 4a (by design; no G_h16 bound, eta, rho or verdict computed)",
+  "revision_1": {
+    "first_command_utc": "2026-12-25T12:04:30Z",
+    "note": "Revision 1 (review F1-F7). No G_h16 computation and no build of algb_ckpt in revision 1; algb_ckpt.cpp unchanged. Changed: combine4.py (stamps4), run_seg.sh (exit-5 early return; S1-end test restricted to job records), regress4.py, README.md, REPORT.md; new regress4_discriminating.txt.",
+    "runs": [
+      {
+        "id": "C6-r1",
+        "cmd": "python3 -I sim/lab/b6d/alg_bound_s4a_t1225-e152b2/regress4.py $LAB_SCRATCH/s4a_r1/regress $LAB_SCRATCH/s4a_r1/regress4.csv (copied to data/.../regress4.csv)",
+        "utc": "2026-12-25T12:08:54Z",
+        "exit_code": 0,
+        "summary": "regress4: 38 cases, 0 failures (class and intended-reason substring checked; R0/M28/M29/M30 from the real run_seg.sh s1 with empty BINDIR or non-computing stub)"
+      },
+      {
+        "id": "C6-discriminating",
+        "cmd": "revised regress4.py against scratch copies of the revision-0 stamps4 (and revision-0 run_seg.sh in variant A); README",
+        "utc": "2026-12-25T12:09Z",
+        "exit_code": 1,
+        "summary": "variant A 9 failures, variant B 8 failures (M28: real seg-1 STOP -> NOT-CERTIFIED under old wrapper = review F1); expected non-zero exit"
+      },
+      {
+        "id": "C4-r1",
+        "cmd": "python3 -I sim/lab/b6d/alg_bound_s4a_t1225-e152b2/smoke4.py $LAB_SCRATCH/s4a_r1/smoke $LAB_SCRATCH/s4a_r1/smoke_bounds.csv; cmp with committed smoke_bounds.csv",
+        "utc": "2026-12-25T12:09:22Z",
+        "exit_code": 0,
+        "summary": "byte-identical to the committed smoke_bounds.csv with the revised wrapper"
+      }
+    ],
+    "repository_checks": "not re-run in revision 1: the revision touches only files under the task scope_paths that no repository check reads; the revision-0 results stand and the runner re-runs all three at integration"
+  }
+}

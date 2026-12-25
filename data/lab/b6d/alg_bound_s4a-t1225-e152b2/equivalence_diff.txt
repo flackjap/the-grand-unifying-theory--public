@@ -1,0 +1,11 @@
+# C1 segmented (7 segments, 6 resumes) vs committed stage-1 raw_P1_R24.txt: diff data/lab/b6d/alg_bound-t1224-4a0c60/raw_P1_R24.txt <segmented final output>
+23c23
+< WALL,240.52
+---
+> WALL,232.74
+# C2 uninterrupted copy vs committed: diff data/lab/b6d/alg_bound-t1224-4a0c60/raw_P1_R24.txt <uninterrupted output>
+23c23
+< WALL,240.52
+---
+> WALL,232.26
+# end (only the WALL line differs in both)

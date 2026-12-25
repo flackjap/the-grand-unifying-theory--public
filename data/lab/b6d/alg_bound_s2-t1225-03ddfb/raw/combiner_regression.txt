@@ -1,0 +1,17 @@
+baseline,S4=BOUND-BELOW-MARGIN;S3=NOT-CERTIFIED;S2=BOUND-BELOW-MARGIN,PASS
+m00,delete MMS_DWR J=F_raw records,S2=NOT-CERTIFIED;S3=NOT-CERTIFIED,PASS (rejected)
+m01,delete MMS_DWR J=F_ext case 0,S4=NOT-CERTIFIED,PASS (rejected)
+m02,delete MMS case 2,S4=NOT-CERTIFIED,PASS (rejected)
+m03,delete NEG_c line,S4=NOT-CERTIFIED,PASS (rejected)
+m04,duplicate DWR F_ext with smaller rho,S4=NOT-CERTIFIED,PASS (rejected)
+m05,unexpected record,S2=NOT-CERTIFIED;S3=NOT-CERTIFIED,PASS (rejected)
+m06,MMS_DWR F_raw case 1 pass=0,S2=NOT-CERTIFIED;S3=NOT-CERTIFIED,PASS (rejected)
+m07,GRADCHECK q_le_qbar=0,S4=NOT-CERTIFIED,PASS (rejected)
+m08,GRADCHECK passFraw=0,S2=NOT-CERTIFIED;S3=NOT-CERTIFIED,PASS (rejected)
+m09,GRADCHECK passE=0 (single0),S4=NOT-CERTIFIED,PASS (rejected)
+m10,GRADCHECK amp=1e-06 record deleted,S2=NOT-CERTIFIED;S3=NOT-CERTIFIED,PASS (rejected)
+m11,GRADCHECK file deleted,S4=NOT-RUN (operational),PASS (rejected)
+m12,WALL deleted (crash),S2=NOT-RUN (operational);S3=NOT-RUN (operational),PASS (rejected)
+m13,Z-matrix premise fails,S4=NOT-CERTIFIED,PASS (rejected)
+m14,barrier slack negative,S2=NOT-CERTIFIED;S3=NOT-CERTIFIED,PASS (rejected)
+SUMMARY,15 mutations + baseline,0 failures

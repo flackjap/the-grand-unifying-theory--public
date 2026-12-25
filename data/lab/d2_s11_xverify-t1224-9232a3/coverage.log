@@ -1,0 +1,17 @@
+report=publication/2026-12/TECHNICAL_REPORT.md
+total_units=71
+subsection_breakdown:
+  11.1 (### 11.1 B1: the archived radial solver): body_lines=1051-1056, units=4, excluded_nonblank=0
+  11.2 (### 11.2 B2: branch criteria and asymptotics): body_lines=1058-1069, units=10, excluded_nonblank=0
+  11.3 (### 11.3 B4s: linear spectral problem (finite Dirichlet boxes)): body_lines=1071-1085, units=13, excluded_nonblank=0
+  11.4 (### 11.4 B4k: Hamiltonian–Krein index (finite matrices; conditional continuum count)): body_lines=1087-1096, units=8, excluded_nonblank=0
+  11.5 (### 11.5 B6 and B6c: derived versus imposed, and the capped two-body solver): body_lines=1098-1111, units=12, excluded_nonblank=0
+  11.6 (### 11.6 B6d: solver control, exterior conditions and the joint limit): body_lines=1113-1120, units=6, excluded_nonblank=0
+  11.7 (### 11.7 C1a and C1N: the virial identity and its literature position): body_lines=1122-1130, units=7, excluded_nonblank=0
+  11.8 (### 11.8 Parked items (open, with pointers; none is described here as being worked on)): body_lines=1132-1139, units=6, excluded_nonblank=0
+  11.9 (### 11.9 N3 scope and unregistered statements): body_lines=1141-1149, units=5, excluded_nonblank=2
+section11_preamble_nonblank_lines=3
+  L1046: *Editorial:* Drafted by lab task D2 r12 (author: Claude, research-author role) on 2026-12-14. This section is UNREVIEWED as a whole until a review record of task D2 accepts it, whatever the status of the register entries it cites. It states open questions, not results, and adds no physics claim.
+  L1047: *Editorial:* Format as in Sections 3–10: each statement unit is one bullet line or one table row with one bold classification label. Each open problem carries its register tag `[reg: ID; KIND; STATUS]`, copied from the register, or an `[unreg: U11-n]` tag listed in §11.9. An open entry keeps the kind OPEN_QUESTION in the register even where a later entry answers it; where that is so, the later entry is named. Machine check: `python3 -I sim/lab/d2_report/check_section11.py` (see `sim/lab/d2_report/README_SECTION11.md`).
+  L1048: *Editorial:* Every register OPEN_QUESTION entry of these families is listed below (61 entries; the extraction rule is in `data/lab/d2_report/section11/PREREG.md` P2). A pre-registered consistency audit compared each one with this report and the popular article (`data/lab/d2_report/section11/audit.csv`); its findings are queued as corrections in `docs/lab/D2_R12_REPORT.md` and are not applied outside this section. Owner decisions `OD-005` … `OD-010` are open; where an entry's wording depends on one, it is cited and not resolved here.
+extraction_invariant=PASS (0 unassigned, 0 double-assigned)

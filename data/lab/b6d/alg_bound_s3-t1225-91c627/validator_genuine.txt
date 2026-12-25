@@ -1,0 +1,21 @@
+data/lab/b6d/alg_bound_s3-t1225-91c627/raw/h32_two35.txt,algb2,(200, 501),valid
+data/lab/b6d/alg_bound_s3-t1225-91c627/raw/h32_two36.txt,algb2,(200, 501),valid
+data/lab/b6d/alg_bound_s3-t1225-91c627/raw/h32_two37.txt,algb2,(200, 501),valid
+data/lab/b6d/alg_bound_s3-t1225-91c627/raw/GC_h32_two36.txt,algb2,(200, 501),valid
+data/lab/b6d/alg_bound_s3-t1225-91c627/raw/S1_R23.txt,algb,(400, 1001),valid
+data/lab/b6d/alg_bound_s3-t1225-91c627/raw/S1_R24.txt,algb,(400, 1001),valid
+data/lab/b6d/alg_bound_s3-t1225-91c627/raw/S1_R25.txt,algb,(400, 1001),valid
+data/lab/b6d/alg_bound_s3-t1225-91c627/raw/GC_S1_R24.txt,algb,(400, 1001),valid
+data/lab/b6d/alg_bound_s2-t1225-03ddfb/raw/GC_h32_two36.txt,None,None,valid
+data/lab/b6d/alg_bound_s2-t1225-03ddfb/raw/GC_r52_single0.txt,None,None,valid
+data/lab/b6d/alg_bound_s2-t1225-03ddfb/raw/GC_r52_two36.txt,None,None,valid
+data/lab/b6d/alg_bound_s2-t1225-03ddfb/raw/h32_two35.txt,None,None,valid
+data/lab/b6d/alg_bound_s2-t1225-03ddfb/raw/h32_two36.txt,None,None,valid
+data/lab/b6d/alg_bound_s2-t1225-03ddfb/raw/h32_two37.txt,None,None,valid
+data/lab/b6d/alg_bound_s2-t1225-03ddfb/raw/r52_single0.txt,None,None,valid
+data/lab/b6d/alg_bound_s2-t1225-03ddfb/raw/r52_two36.txt,None,None,valid
+data/lab/b6d/alg_bound-t1224-4a0c60/raw_GRADCHECK_R24.txt,None,None,valid
+data/lab/b6d/alg_bound-t1224-4a0c60/raw_P1_R23.txt,None,None,valid
+data/lab/b6d/alg_bound-t1224-4a0c60/raw_P1_R24.txt,None,None,valid
+data/lab/b6d/alg_bound-t1224-4a0c60/raw_P1_R25.txt,None,None,valid
+genuine files: 20 rejected: 0

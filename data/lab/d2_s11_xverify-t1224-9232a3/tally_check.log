@@ -1,0 +1,39 @@
+extracted_units=71
+units_csv_rows=71
+primary_trace_rows=71
+validation_errors=0
+verdict_totals:
+  FAITHFUL=61
+  OVERSTATED=0
+  STALE-OPEN=0
+  TAG-MISMATCH=0
+  MISSING-PREMISE=9
+  LOCATOR-DRIFT=1
+  AMBIGUOUS=0
+  NON_FAITHFUL_TOTAL=10
+non_faithful_severity_totals:
+  critical=0
+  major=3
+  minor=7
+per_subsection_totals:
+  11.1: total=4 (FAITHFUL:4)
+  11.2: total=10 (FAITHFUL:10)
+  11.3: total=13 (FAITHFUL:11, MISSING-PREMISE:2)
+  11.4: total=8 (FAITHFUL:5, MISSING-PREMISE:3)
+  11.5: total=12 (FAITHFUL:10, MISSING-PREMISE:2)
+  11.6: total=6 (FAITHFUL:4, MISSING-PREMISE:2)
+  11.7: total=7 (FAITHFUL:6, LOCATOR-DRIFT:1)
+  11.8: total=6 (FAITHFUL:6)
+  11.9: total=5 (FAITHFUL:5)
+non_faithful_units:
+  U019 (§11.3, L1076): MISSING-PREMISE [minor] (sec=AMBIGUOUS) | CLAIMS_REGISTER.md:620,673-677,991,1020,1350,1353; research/track-b/B4k-krein-index/xp-verify/REPORT.md:9,12,100-105
+  U020 (§11.3, L1077): MISSING-PREMISE [minor] (sec=NONE) | CLAIMS_REGISTER.md:621,676,1353; research/track-b/B4k-krein-index/xp-verify/REPORT.md:12,103-104
+  U031 (§11.4, L1091): MISSING-PREMISE [minor] (sec=NONE) | CLAIMS_REGISTER.md:659,673,1349-1350,1442; research/track-b/B4k-krein-index/xp-verify/REPORT.md:9,100-101
+  U032 (§11.4, L1092): MISSING-PREMISE [major] (sec=NONE) | CLAIMS_REGISTER.md:690-691,1405-1406; research/track-b/B4k-krein-index/xp-verify-step5/REPORT.md:19-20
+  U035 (§11.4, L1095): MISSING-PREMISE [minor] (sec=NONE) | CLAIMS_REGISTER.md:695,1407-1408; research/track-b/B4k-krein-index/xp-verify-step5/REPORT.md:21-22
+  U044 (§11.5, L1107): MISSING-PREMISE [major] (sec=NONE) | CLAIMS_REGISTER.md:567,667,983; research/track-b/B6d-two-body-solver-control/REPORT_STAGE2.md:294
+  U047 (§11.5, L1110): MISSING-PREMISE [major] (sec=NONE) | CLAIMS_REGISTER.md:569,579,719; research/track-b/B6c-two-body-force-convergence/REPORT.md:267; research/track-b/B6d-two-body-solver-control/xverify-stage2cd-t1217-ccc35d/VERIFICATION.md:206
+  U048 (§11.6, L1114): MISSING-PREMISE [minor] (sec=NONE) | CLAIMS_REGISTER.md:572,699,1121,1123,1358; research/track-b/B6d-two-body-solver-control/xverify-stage2b/VERIFICATION.md:48
+  U051 (§11.6, L1117): MISSING-PREMISE [minor] (sec=NONE) | CLAIMS_REGISTER.md:703,1125,1362,1420,1423; research/track-b/B6d-two-body-solver-control/xverify-stage2cd-t1217-ccc35d/VERIFICATION.md:206
+  U060 (§11.7, L1129): LOCATOR-DRIFT [minor] (sec=NONE) | CLAIMS_REGISTER.md:115,721-728 (D1 r9, 2026-12-15)
+TALLY_RESULT=PASS

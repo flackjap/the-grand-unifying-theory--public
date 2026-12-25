@@ -1,0 +1,26 @@
+# Revision-1 discriminating control (review F1, F2, F4, F5): the revised regress4.py run against PRE-REVISION code
+# (scratch copies; old stamps4 restored verbatim from the revision-0 combine4.py; old run_seg.sh = revision-0 file without the F2 early exit).
+# Columns: id,expected,got,pass (only failing cases listed; all other cases pass under old code too).
+## variant A: old combine4.stamps4 + old run_seg.sh
+M22,NOT-RUN (operational),NOT-RUN (operational),0
+M28,NOT-RUN (operational),HARNESS-EXCEPTION,0
+M29,NOT-RUN (operational),NOT-RUN (operational),0
+M30,BOUND-BELOW-MARGIN,HARNESS-EXCEPTION,0
+M32,NOT-CERTIFIED,BOUND-BELOW-MARGIN,0
+M33,NOT-CERTIFIED,BOUND-BELOW-MARGIN,0
+M34,NOT-CERTIFIED,BOUND-BELOW-MARGIN,0
+M35,NOT-CERTIFIED,BOUND-BELOW-MARGIN,0
+M36,NOT-RUN (operational),HARNESS-EXCEPTION,0
+cases=38 failures=9
+## variant B: old combine4.stamps4 + revised run_seg.sh (isolates F1)
+M22,NOT-RUN (operational),NOT-RUN (operational),0
+M28,NOT-RUN (operational),NOT-CERTIFIED,0
+M29,NOT-RUN (operational),NOT-RUN (operational),0
+M32,NOT-CERTIFIED,BOUND-BELOW-MARGIN,0
+M33,NOT-CERTIFIED,BOUND-BELOW-MARGIN,0
+M34,NOT-CERTIFIED,BOUND-BELOW-MARGIN,0
+M35,NOT-CERTIFIED,BOUND-BELOW-MARGIN,0
+M36,NOT-RUN (operational),NOT-CERTIFIED,0
+cases=38 failures=8
+## revised code (committed regress4.csv): cases=38 failures=0
+# Note: M22 and M29 give the right class under old code but fail the reason-substring check: the old stamps4 never evaluated a gate of a segment in which no process ran, so 'seg 2 runtime gate failed' was absent (NOT-RUN came from the unfinished processes only).

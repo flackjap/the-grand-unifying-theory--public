@@ -1,0 +1,2 @@
+cell,quantity,grid,committed_source,committed_pct,Xhat_pct,margin_pp_rounded_down,B_alg_pp_rounded_up,B_eval_pp_rounded_up,B_tot_pp_rounded_up,enclosure_lo_pct_rounded_down,enclosure_hi_pct_rounded_up,proxy_iv,verdict,reason
+S1,100|X3-1|,G_h16,data/lab/b6d/stage2b/verdict.csv:34,1.9263,1.92630142414,2.630142414e-02,8.461828e-03,2.537e-06,8.464364e-03,1.9178370607,1.9347643117,B_tot>=|dX3 1e-11->1e-13|=1.426e-06: True,BOUND-BELOW-MARGIN,

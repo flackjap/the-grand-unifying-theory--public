@@ -1,0 +1,1 @@
+re-derivation check (scratch copy of committed files, flat layout) 2026-12-25T13:09:24Z: combine4.py exit 0; bounds.csv, controls.csv, premise_checks.csv, repro.csv byte-identical to committed

@@ -1,0 +1,173 @@
+{
+ "task": "t1225-91c627",
+ "prereg_sha256": "7e68597c0af5a52e348848696750d8bbaa21eeea0d136aa4d2a2351d1c70ae49",
+ "prereg_sealed_utc": "2026-12-25T09:33:53Z",
+ "first_bound_evaluation_start_utc": "2026-12-25T09:34:04Z",
+ "invocation_clock": {
+  "T0_utc": "2026-12-25T09:29:30Z",
+  "T_end_utc": "2026-12-25T10:29:30Z",
+  "note": "PREREG s6; conservative T0 before the first command (09:30:10Z)"
+ },
+ "jobs": [
+  {
+   "cell": "S3",
+   "solve": "h32_two35",
+   "args": "algb2 64 80 0.32 two 35",
+   "start": "2026-12-25T09:34:04Z",
+   "end": "2026-12-25T09:35:38Z",
+   "exit": 0,
+   "wall_s": 93.71
+  },
+  {
+   "cell": "S3",
+   "solve": "h32_two36",
+   "args": "algb2 64 80 0.32 two 36",
+   "start": "2026-12-25T09:34:04Z",
+   "end": "2026-12-25T09:35:38Z",
+   "exit": 0,
+   "wall_s": 93.71
+  },
+  {
+   "cell": "S3",
+   "solve": "h32_two37",
+   "args": "algb2 64 80 0.32 two 37",
+   "start": "2026-12-25T09:34:04Z",
+   "end": "2026-12-25T09:35:38Z",
+   "exit": 0,
+   "wall_s": 93.7
+  },
+  {
+   "cell": "S3",
+   "solve": "GC_h32_two36",
+   "args": "ALGB_GRADCHECK=1 algb2 64 80 0.32 two 36",
+   "start": "2026-12-25T09:34:04Z",
+   "end": "2026-12-25T09:34:06Z",
+   "exit": 0
+  },
+  {
+   "cell": "S3",
+   "solve": "qdiag_h32_two35/36/37",
+   "args": "qdiag G_h32 64 80 0.32 R",
+   "start": "2026-12-25T09:34:04Z",
+   "end": "2026-12-25T09:34:04Z",
+   "exit": 0
+  },
+  {
+   "cell": "S1",
+   "solve": "S1_R23",
+   "args": "algb 64 80 0.16 two 23 two",
+   "start": "2026-12-25T09:37:51Z",
+   "end": "2026-12-25T09:57:51Z",
+   "exit": 142,
+   "note": "SIGALRM at the preregistered alarm 1200 s; no output (stdout not flushed)"
+  },
+  {
+   "cell": "S1",
+   "solve": "S1_R24",
+   "args": "algb 64 80 0.16 two 24 two",
+   "start": "2026-12-25T09:37:51Z",
+   "end": "2026-12-25T09:57:51Z",
+   "exit": 142,
+   "note": "SIGALRM at 1200 s; no output"
+  },
+  {
+   "cell": "S1",
+   "solve": "S1_R25",
+   "args": "algb 64 80 0.16 two 25 two",
+   "start": "2026-12-25T09:37:51Z",
+   "end": "2026-12-25T09:57:51Z",
+   "exit": 142,
+   "note": "SIGALRM at 1200 s; no output"
+  },
+  {
+   "cell": "S1",
+   "solve": "GC_S1_R24",
+   "args": "ALGB_GRADCHECK=1 algb 64 80 0.16 two 24 two",
+   "start": "2026-12-25T09:37:51Z",
+   "end": "2026-12-25T09:38:17Z",
+   "exit": 0
+  }
+ ],
+ "s3_combine_utc": "2026-12-25T09:37:04Z",
+ "s3_regression_and_hash_check_done_utc": "2026-12-25T09:37:40Z",
+ "s1_gate": {
+  "t_now_utc": "2026-12-25T09:37:40Z",
+  "remaining_min": 51.83,
+  "required_min": 35,
+  "passed": true
+ },
+ "s1_outcome": "NOT-RUN (operational): all three certificate processes reached the 1200 s alarm (exit 142); the harness also moved the foreground command to the background at its 600 s tool limit (deviation D1); it was not polled",
+ "verdicts": {
+  "S3": "BOUND-BELOW-MARGIN",
+  "S1": "NOT-RUN (operational)"
+ },
+ "revision_1": {
+  "review": ".lab/REVIEW.json findings F1-F4 (codex, cross-provider)",
+  "changes": "combine.py: strict raw-record validation, exit-status/status-record enforcement from raw/stamps_*.txt, normalized 8-column repro.csv with literal-equality re-check; regress.py: 26 new mutations, repro-schema test, validator smoke test on stage-1 raw files; new run.sh foreground runner",
+  "raw_evidence": "unchanged (the committed raw/ files of the sealed run were not re-generated or edited)",
+  "runner_validation": {
+   "cmd": "bash sim/lab/b6d/alg_bound_s3_t1225-91c627/run.sh s3 $LAB_SCRATCH/s3r/bin $LAB_SCRATCH/s3r/raw",
+   "start": "2026-12-25T10:09:58Z",
+   "end": "2026-12-25T10:11:33Z",
+   "runner_exit": 0,
+   "result": "all 7 processes exit=0; h32_two35/36/37 and GC_h32_two36 identical to committed raw apart from WALL; qdiag CK lines identical apart from field 33 (0.0045 vs 0.0015); combine.py on the fresh outputs gives repro.csv, premise_checks.csv, bounds.csv byte-identical to those from committed raw, controls.csv identical apart from WALL rows",
+   "status": "scratch only; not evidence; not a re-run to obtain a verdict (S3 verdict unchanged)"
+  },
+  "gate_refusal_test": "T_END_UTC=2026-12-25T10:00:00Z run.sh s1 -> GATE remaining_min=-17.45 -> S1 NOT-RUN, exit 3, no process started; combine.py on that status file -> S1 NOT-RUN (operational)",
+  "regenerated_utc": "2026-12-25T10:17:37Z",
+  "verdicts_after_revision": {
+   "S3": "BOUND-BELOW-MARGIN",
+   "S1": "NOT-RUN (operational)"
+  }
+ },
+ "revision_2": {
+  "review": ".lab/REVIEW.json round 2, findings F1-F4 (codex, cross-provider); cited as r2-F1..r2-F4",
+  "changes": "combine.py: abs_sum_checks (E_abs>=|E_tot|, F_abs>=|F_raw|, triangle inequality, 1e-6 rel + half-units); control_consistency (MMS/MMS_DWR/GRADCHECK flags re-derived from printed operands by interval arithmetic, both tool formats); stamps: safe UTC parsing, gate recomputed from parsed t_now/T_end (allowance 0.005 min + 2 s), required==35, gate after seal and after S3 end; per-cell try/except in main. regress.py: 23 new mutations (66 total), optional required-diagnostic check, 7 new stage-1-format smoke corruptions. README: S1-staging command. run.sh, solvers and stage-1/2 tools unchanged.",
+  "raw_evidence": "unchanged",
+  "regeneration": {
+   "cmd": "python3 -I sim/lab/b6d/alg_bound_s3_t1225-91c627/combine.py data/lab/b6d/alg_bound_s3-t1225-91c627/raw $LAB_SCRATCH/base; cmp each CSV with the committed file",
+   "result": "repro.csv, premise_checks.csv, controls.csv, bounds.csv byte-identical to the committed files"
+  },
+  "regression": {
+   "cmd": "python3 -I sim/lab/b6d/alg_bound_s3_t1225-91c627/regress.py data/lab/b6d/alg_bound_s3-t1225-91c627/raw data/lab/b6d/alg_bound_s3-t1225-91c627/bounds.csv $LAB_SCRATCH/regress > data/lab/b6d/alg_bound_s3-t1225-91c627/combiner_regression.txt",
+   "exit": 0,
+   "summary": "SUMMARY,66 mutations + baseline + repro-schema + validator smoke,0 failures"
+  },
+  "no_false_rejection_check": {
+   "cmd": "validate_cert on data/lab/b6d/alg_bound-t1224-4a0c60/raw_*.txt (4), the GC_/two3*/single0 files of data/lab/b6d/alg_bound_s2-t1225-03ddfb/raw/ (8), and the non-qdiag non-stamps .txt files of data/lab/b6d/alg_bound_s3-t1225-91c627/raw/ (8)",
+   "result": "all 20 valid (3 of the stage-3 files are the empty S1 outputs)"
+  },
+  "correction_of_revision_1_runner_validation": "r2-F4: the revision-1 statement that bounds.csv was byte-identical after the fresh S3 run holds only after the committed S1 evidence (stamps_s1.txt, S1_R2?.txt, GC_S1_R24.txt) is staged into the fresh raw directory; without it S1 is NOT-CERTIFIED (status file stamps_s1.txt missing) and only the S3 rows match. Re-checked in scratch with the committed S3 raw files standing in for fresh outputs: without staging bounds.csv differs only in the S1 row; with staging all four CSVs are byte-identical.",
+  "regenerated_utc": "2026-12-25T10:36:37Z",
+  "verdicts_after_revision": {
+   "S3": "BOUND-BELOW-MARGIN",
+   "S1": "NOT-RUN (operational)"
+  }
+ },
+ "revision_3": {
+  "review": ".lab/REVIEW.json round 3, findings F1-F4 (codex, cross-provider); cited as r3-F1..r3-F4",
+  "utc_window": "2026-12-25T10:49:42Z (invocation start) - see REPORT section 6 D8 for the end-of-revision checks",
+  "changes": "combine.py validate_cert: per-format record key schema (SCHEMA; missing/extra/renamed keys and unknown tags rejected); _dims_checks (REPRO (Nr,Nz) = preregistered 200x501 for S3 and 400x1001 for S1; EVAL Nr = REPRO Nr; EVAL N = PREMISE n = Nr*Nz); _neg_checks (NEG_a/NEG_c rejected flags recomputed exactly from min_slack/v_min; NEG_b K = 0.5*lower_bound, flag vs K<lower_bound, lower_bound string = BARRIER_NORM normA_inv_LB). s3/s1 pass their format and grid. regress.py: 14 new mutations (MUT3R3, m66-m79; m00-m65 unchanged), 9 new validator-smoke items. New scripts abs_sens.py (r3-F4) and validate_genuine.py. README fresh-run section rewritten (r3-F3). Solvers, stage-1/2 tools, run.sh, PREREG and raw evidence unchanged.",
+  "raw_evidence": "unchanged",
+  "regeneration": {
+   "cmd": "python3 -I sim/lab/b6d/alg_bound_s3_t1225-91c627/combine.py data/lab/b6d/alg_bound_s3-t1225-91c627/raw $LAB_SCRATCH/base3; cmp each CSV with the committed file",
+   "result": "repro.csv, premise_checks.csv, controls.csv, bounds.csv byte-identical to the committed files"
+  },
+  "regression": {
+   "cmd": "python3 -I sim/lab/b6d/alg_bound_s3_t1225-91c627/regress.py data/lab/b6d/alg_bound_s3-t1225-91c627/raw data/lab/b6d/alg_bound_s3-t1225-91c627/bounds.csv $LAB_SCRATCH/regress > data/lab/b6d/alg_bound_s3-t1225-91c627/combiner_regression.txt",
+   "exit": 0,
+   "summary": "SUMMARY,80 mutations + baseline + repro-schema + validator smoke,0 failures"
+  },
+  "no_false_rejection_check": {
+   "cmd": "python3 -I sim/lab/b6d/alg_bound_s3_t1225-91c627/validate_genuine.py > data/lab/b6d/alg_bound_s3-t1225-91c627/validator_genuine.txt",
+   "exit": 0,
+   "summary": "genuine files: 20 rejected: 0"
+  },
+  "abs_sum_sensitivity": {
+   "cmd": "python3 -I sim/lab/b6d/alg_bound_s3_t1225-91c627/abs_sens.py data/lab/b6d/alg_bound_s3-t1225-91c627/raw $LAB_SCRATCH/abssens > data/lab/b6d/alg_bound_s3-t1225-91c627/abs_sens.txt",
+   "exit": 0,
+   "summary": "max ratios (rounded up): E_abs/|E_tot|-1 <= 5.618e-15, F_abs/|F_raw|-1 <= 1.802e-4; with all six absolute sums lowered to the smallest accepted values S3 stays BOUND-BELOW-MARGIN and B_alg, B_eval, B_tot are unchanged at every printed digit"
+  },
+  "s1": "not re-attempted: the preregistered 1200 s alarm and the observed >1200 s per G_h16 certificate are unchanged; a longer alarm would be a post-data rule change"
+ }
+}

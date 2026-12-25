@@ -1,0 +1,6 @@
+cell,quantity,committed_value_pct,threshold_pct,margin_pp,margin_source,B_pp,verdict,eta_D,rho_D,eta_F,rho_F,enclosure_X3m1_pct_lo,enclosure_X3m1_pct_hi,crude_maxnorm_B_pp,controls_all_pass
+P1 G_ref R0=24 bc=two,100|X3-1|,1.9015,1.9,0.0015,"stage2b/verdict.csv Q1-cell,X3,G_ref,24; stage2c/tolerance.csv",5.873619e-04,BOUND-BELOW-MARGIN,-5.482660e-10,8.882443e-09,-3.376262e-10,5.053581e-07,1.9009191,1.9020934,6.3386e-02,1
+S1 G_h16 R0=24 bc=two,100|X3-1|,1.9263,1.9,0.0263,stage2b/verdict.csv,,"NOT-RUN (operational: runtime gate, PREREG sec. 7)",,,,,,,,
+S2 G_h32 R0=36 bc=origin,100(X2-1),1.0891861,1.1,0.0108,stage2/verdict.csv,,"NOT-RUN (operational: runtime gate, PREREG sec. 7)",,,,,,,,
+S3 G_h32 R0=36 bc=origin,100|X3-1|,1.8918307,1.9,0.0082,stage2/verdict.csv,,"NOT-RUN (operational: runtime gate, PREREG sec. 7)",,,,,,,,
+S4 G_r52 R0=36 bc=origin,100(X1-1),2.00649,2,0.0065,stage2/verdict.csv,,"NOT-RUN (operational: runtime gate, PREREG sec. 7)",,,,,,,,

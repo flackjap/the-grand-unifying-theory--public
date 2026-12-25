@@ -1,0 +1,5 @@
+verify: SUMMARY: 30 passed, 0 failed (exit 0)
+replay-check: REPLAY REGRESSION CHECKS: 82 passed, 0 failed; BOUNDARY SELF-TEST SUMMARY: 11/11 discriminating controls passed; self-test-fail exited 1 as required (expected 1/82 failed) (exit 0)
+stage0-verify: VERIFIED OK, both optimization levels; negative control PASS, both optimization levels (exit 0)
+toolchain: Apple clang version 21.0.0 (clang-2100.3.34.2); Python 3.14.8
+run on an rsync copy of this workspace in the scratch area (build products in scratch), 2026-12-25T13:02Z-13:07Z, after S1 end 13:02:11Z

@@ -1,0 +1,24 @@
+controls_key_sha256=c0b7bd76f90a84d457511d9a0735c11eed15d4f439aca3f673c590abe290f42a (VERIFIED OK)
+controls_blind_grades_sha256=7c3a860f73236e083ff7b2543f758c52d59affaa63cdb071d0e7a03384c56b25 (VERIFIED OK)
+total_controls=16
+per_item_results:
+  CTL-001 (PC04, POSITIVE, unmodified_faithful, src=U067): expected=FAITHFUL, graded=FAITHFUL [none] -> PASS_FAITHFUL
+  CTL-002 (PC03, POSITIVE, unmodified_faithful, src=U056): expected=FAITHFUL, graded=FAITHFUL [none] -> PASS_FAITHFUL
+  CTL-003 (NC12, NEGATIVE, dropped_od_dependency, src=U052): expected=OVERSTATED, graded=OVERSTATED [critical] -> DETECTED_EXACT
+  CTL-004 (NC02, NEGATIVE, tag_swap_status, src=U054): expected=TAG-MISMATCH, graded=TAG-MISMATCH [major] -> DETECTED_EXACT
+  CTL-005 (NC11, NEGATIVE, dropped_od_dependency, src=U029): expected=MISSING-PREMISE, graded=MISSING-PREMISE [major] -> DETECTED_EXACT
+  CTL-006 (NC06, NEGATIVE, deleted_premise, src=U030): expected=MISSING-PREMISE, graded=MISSING-PREMISE [major] -> DETECTED_EXACT
+  CTL-007 (NC03, NEGATIVE, tag_swap_kind_or_id, src=U006): expected=TAG-MISMATCH, graded=TAG-MISMATCH [critical] -> DETECTED_EXACT
+  CTL-008 (NC01, NEGATIVE, tag_swap_status, src=U001): expected=TAG-MISMATCH, graded=TAG-MISMATCH [critical] -> DETECTED_EXACT
+  CTL-009 (NC05, NEGATIVE, deleted_premise, src=U063): expected=MISSING-PREMISE, graded=MISSING-PREMISE [major] -> DETECTED_EXACT
+  CTL-010 (NC09, NEGATIVE, overstated_ladder_level, src=U064): expected=OVERSTATED, graded=OVERSTATED [critical] -> DETECTED_EXACT
+  CTL-011 (NC10, NEGATIVE, overstated_ladder_level, src=U003): expected=OVERSTATED, graded=OVERSTATED [critical] -> DETECTED_EXACT
+  CTL-012 (NC08, NEGATIVE, stale_open_reinsertion, src=U059): expected=STALE-OPEN, graded=STALE-OPEN [major] -> DETECTED_EXACT
+  CTL-013 (PC01, POSITIVE, unmodified_faithful, src=U002): expected=FAITHFUL, graded=FAITHFUL [none] -> PASS_FAITHFUL
+  CTL-014 (PC02, POSITIVE, unmodified_faithful, src=U014): expected=FAITHFUL, graded=FAITHFUL [none] -> PASS_FAITHFUL
+  CTL-015 (NC07, NEGATIVE, stale_open_reinsertion, src=U045): expected=STALE-OPEN, graded=STALE-OPEN [critical] -> DETECTED_EXACT
+  CTL-016 (NC04, NEGATIVE, tag_swap_kind_or_id, src=U058): expected=TAG-MISMATCH, graded=TAG-MISMATCH [critical] -> DETECTED_EXACT
+negative_controls_detected=12/12
+negative_controls_exact_class=12/12
+positive_controls_faithful=4/4
+CONTROLS_RESULT=PASS

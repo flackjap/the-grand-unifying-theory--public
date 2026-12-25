@@ -1,0 +1,158 @@
+{
+  "schema": "gutlab-review-record/1",
+  "task_id": "t1225-91c627",
+  "task_title": "B6d algebraic-error closure, stage 3: decide S3 (G_h32 R0=36 X3, origin rows) under a reproduction rule fixed in advance, and certify S1 (G_h16 R0=24 X3, two-centre rows) behind a preregistered runtim",
+  "track": "B",
+  "task_author_provider": "claude",
+  "reviewer_provider": "antigravity",
+  "reviewer_model": "gemini-4-neon-high",
+  "reviewer_session": "ec6130b2-db57-4807-be1c-80180299f5ab",
+  "invocation_id": 656,
+  "reviewed_at": "2026-12-25T12:04:18+01:00",
+  "independence": "cross-provider",
+  "revision": 3,
+  "reviewed_patch_sha256": "31e1d09ae095cebba2650babb9bafdf930b49acee5095ef908e8f28f9e6570d7",
+  "integrated_revision": true,
+  "commit_sha": "80680ee1ece1e6300752af1538cf792f3beb7642",
+  "pr": "https://github.com/flackjap/the-grand-unifying-theory/pull/153",
+  "verdict": "accept",
+  "review": {
+    "claim_dispositions": [
+      {
+        "disposition": "supported",
+        "notes": "Independently reproduced via combine.py on raw/ (all four CSVs byte-identical), via a fresh C++ build of algb2 and qdiag run through run.sh s3 in scratch (raw outputs excluding WALL and all S3 CSV rows byte-identical), and via an independent exact-rational computation from raw files yielding margin=8.169331939087953e-03, B_alg=3.189327191432028e-04, B_eval=1.376166974649332e-06, B_tot=3.203088861178522e-04, enclosure=[1.891524667206132, 1.892150976946333] %. Outward rounding and N3 scope verified.",
+        "statement": "S3 (100|X3-1|, G_h32, R0=36, origin rows) is BOUND-BELOW-MARGIN: B_tot <= 3.203089e-04 pp < margin >= 8.169331939e-03 pp; enclosure [1.8915246672, 1.8921509770] %."
+      },
+      {
+        "disposition": "supported_with_caveats",
+        "notes": "Consistent with raw/stamps_s1.txt, empty raw/S1_R2?.txt, raw/GC_S1_R24.txt, runs.json, and combine.py output. Properly recorded as operational and not a verdict on the cell. Caveat (already disclosed in REPORT section 8 and AUTHOR_RESULT open_questions): historical timestamps and alarm events cannot be externally authenticated from the static snapshot, and the non-alarmed S1 bound arithmetic path in combine.py remains unexercised on real G_h16 certificate data.",
+        "statement": "S1 (G_h16, R0=24, two-centre rows) is NOT-RUN (operational): the gate passed (51.83 min >= 35 min) and the three certificates hit the preregistered 1200 s alarm (exit 142). This is not a verdict on the cell."
+      },
+      {
+        "disposition": "supported",
+        "notes": "Independently re-ran regress.py in scratch; output was byte-identical to committed data/lab/b6d/alg_bound_s3-t1225-91c627/combiner_regression.txt with SUMMARY,80 mutations + baseline + repro-schema + validator smoke,0 failures. Scope caveat (not a proof against every possible corruption) is properly stated.",
+        "statement": "The revision-3 combiner rejects all 80 published corruptions, including the reviewer's round-3 counterexamples (N=n=10020, MMS dE deleted, positive NEG_c slack with rejected=1). The corrupted copies are built in scratch, and the baseline verdicts are reproduced."
+      },
+      {
+        "disposition": "supported",
+        "notes": "Independently re-ran validate_genuine.py; output was byte-identical to committed data/lab/b6d/alg_bound_s3-t1225-91c627/validator_genuine.txt (genuine files: 20 rejected: 0), with the author's explicit caveat that the three alarmed S1_R2?.txt files are empty.",
+        "statement": "The revision-3 validator accepts all 20 genuine stage-1, stage-2 and stage-3 tool files. S3 files are checked under format algb2 and grid 200x501; S1 files under algb and 400x1001."
+      },
+      {
+        "disposition": "supported",
+        "notes": "Verified against algb2.cpp:29,281, run_algb2.py:280-286, and combine.py _dims_checks / DIMS_S3 / DIMS_S1.",
+        "statement": "An understated node count N narrows the stage-2 evaluation radius, so N must be tied to Nr*Nz and the preregistered grid."
+      },
+      {
+        "disposition": "supported",
+        "notes": "Verified against algb2.cpp:371-374, algb.cpp:339-342, and IEEE-754 / C99 %e formatting semantics: any nonzero finite double prints with a nonzero mantissa in [1,10) and its exact sign, while +-0.0 prints with a zero mantissa and satisfies <= 0; non-finite values are already rejected by _num.",
+        "statement": "Recomputing the NEG_a and NEG_c flags from printed operands is exact, because %e preserves the sign of a double and prints ±0 with a zero mantissa."
+      },
+      {
+        "disposition": "supported_with_caveats",
+        "notes": "The consistency-bound framing, the outward-rounded committed ratios (<=5.618e-15 and <=1.802e-4), and the final S3 conclusion (decrease <=2.49e-10 pp; in fact our independent exact-rational computation gives 1.37639e-12 pp, and S3 uses F_ext only at h32_two36 where eps_F=1.04434e-4) all hold. However, the intermediate arithmetic inequality written in REPORT section 4 and AUTHOR_RESULT (eps_F <= 1 - (1-1e-6)/(1+1.802e-4) <= 1.803e-4, giving 1.803e-4 * 1.377e-6 <= 2.49e-10 pp) is arithmetically false: 1 - (1-1e-6)/(1+1.802e-4) = 1.81167e-4 > 1.803e-4 (and exact eps_F on h32_two35 is 1.81072e-4), and 1.81167e-4 * 1.377e-6 = 2.49467e-10 > 2.49e-10 pp (see finding F1).",
+        "statement": "The absolute-sum check is a necessary consistency condition (J_abs >~ |J|), not proof of no understatement. Committed ratios rounded up: E_abs/|E_tot|-1 <= 5.618e-15 and F_abs/|F_raw|-1 <= 1.802e-4. To first order, an undetectable understatement lowers S3's B_eval by at most 1.803e-4 x 1.377e-6 pp <= 2.49e-10 pp."
+      },
+      {
+        "disposition": "supported",
+        "notes": "Independently re-ran abs_sens.py in scratch; output was byte-identical to committed data/lab/b6d/alg_bound_s3-t1225-91c627/abs_sens.txt. Independent full-precision rational computation confirms the exact decrease in B_eval and B_tot is 1.37639e-12 pp, well below the printed resolution.",
+        "statement": "With all six S3 absolute sums lowered to the smallest values abs_sum_checks still accepts, S3 stays BOUND-BELOW-MARGIN and B_alg, B_eval and B_tot are unchanged at every printed digit (printed resolution about 1e-9 pp for B_eval and 1e-10 pp for B_tot)."
+      },
+      {
+        "disposition": "supported",
+        "notes": "Independently reproduced both the shifted-timestamp chronology diagnostic ('gate evaluated before S3 ended') and a fresh run.sh s3 run whose S3 rows match the committed CSVs while S1 reports NOT-CERTIFIED ('status file stamps_s1.txt missing').",
+        "statement": "Staging the committed S1 evidence next to an S3 run with later stamps yields the chronology diagnostic 'gate evaluated before S3 ended'. Fresh-run comparison is therefore restricted to the S3 rows, and full-file reproduction uses the complete original raw/ set."
+      },
+      {
+        "disposition": "supported",
+        "notes": "Verified directly against committed bounds.csv files of stage 1 (P1 BOUND-BELOW-MARGIN), stage 2 (S2 and S4 BOUND-BELOW-MARGIN), and stage 3 (S3 BOUND-BELOW-MARGIN, S1 NOT-RUN).",
+        "statement": "Stages 1-3 together leave one of the five draft-cited cells undecided: S1. P1, S2, S3 and S4 are BOUND-BELOW-MARGIN."
+      },
+      {
+        "disposition": "supported",
+        "notes": "Appropriately tagged as HYPOTHESIS with low confidence and explicit disclosure that causes were not measured.",
+        "statement": "The G_h16 certificate cost exceeds linear scaling from G_ref; the causes are unmeasured."
+      },
+      {
+        "disposition": "supported",
+        "notes": "Independently re-ran all three checks on a clean scratch copy of the revision-3 workspace with PYTHONDONTWRITEBYTECODE=1; all three exited 0 with matching summary lines.",
+        "statement": "make verify, make replay-check and make stage0-verify pass on a scratch copy of the revision-3 tree."
+      }
+    ],
+    "findings": [
+      {
+        "confidence": "high",
+        "evidence": "Exact arithmetic: 1 - (1 - 1e-6)/(1 + 1.802e-4) = 1.812e-4 / 1.0001802 = 1.8116735...e-4 > 1.803e-4 (a 10x place-value slip adding 1e-6 = 0.01e-4 as 0.001e-4). On h32_two35 specifically, exact eps_F = 1.81072125e-4 > 1.803e-4, and 1.8116735e-4 * 1.377e-6 = 2.49467e-10 pp > 2.49e-10 pp. Note that the final S3 conclusion (<= 2.49e-10 pp, negligible vs the 8.169e-3 pp margin) remains true because S3 uses F_ext only from h32_two36 (where exact eps_F = 1.04434e-4, giving <= 1.44e-10 pp) and independent exact-rational evaluation gives an actual B_eval decrease of 1.37639e-12 pp.",
+        "finding": "Arithmetic slip in the written first-order propagation bound for eps_F in REPORT.md section 4 (and AUTHOR_RESULT.json): the inequality eps_F <= 1 - (1-1e-6)/(1+1.802e-4) <= 1.803e-4 and the resulting product 1.803e-4 * 1.377e-6 <= 2.49e-10 pp are arithmetically false (the true upper bounds from 1.802e-4 are <= 1.812e-4 and <= 2.50e-10 pp).",
+        "id": "r3-F1-arith",
+        "requested_action": "Editorial correction before or during integration: replace 1.803e-4 and 2.49e-10 pp with 1.812e-4 and 2.50e-10 pp (or restrict F_abs to h32_two36, where eps_F <= 1.045e-4 gives <= 1.44e-10 pp). No re-computation or verdict change is needed.",
+        "severity": "minor",
+        "target": "research/track-b/B6d-two-body-solver-control/alg-bound-s3-t1225-91c627/REPORT.md §4 (lines 141-142); .lab/AUTHOR_RESULT.json (summary, claims[6], notes_for_reviewer)"
+      },
+      {
+        "confidence": "high",
+        "evidence": "Adversarial scratch mutations on h32_two35.txt passed combine.py with S3=BOUND-BELOW-MARGIN: (a) BARRIER_NORM min_Aw=0.000000e+00 (and 5.000000e-01) with ok=1 (algb2.cpp:360-366 requires min_Aw > 1 for ok=1 and divides by min_Aw in normUB = wmax/minAw*(1+4u)); (b) BARRIER_NORM w_max=9.999999e+09 contradicting normA_inv_UB; (c) MMS_DWR case 0 F_ext q=-1.000e+05 violating |q|<=qbar=5.648e-07; (d) ASSEMBLY res_max_tool=1e+02, absdiff=1e+02, allow=1e+03. None of these fields enter the S3 bound formula (B_alg/B_eval/B_tot), and REPORT.md C4d explicitly scopes the regression suite as non-exhaustive.",
+        "finding": "Residual cross-check gaps in combine.py validate_cert for non-bound auxiliary fields: BARRIER_NORM ok=1 with min_Aw<=1 (including min_Aw=0) or w_max contradicting normA_inv_UB, MMS_DWR |q|>qbar, and inflated ASSEMBLY allow are still accepted for S3.",
+        "id": "r3-F2-validator",
+        "requested_action": "Optional hardening in a future revision or S1 follow-up: check BARRIER_NORM min_Aw > 1 when ok=1 (matching s1()'s min_Aw > 0 premise and algb2.cpp:360), check normA_inv_UB vs w_max/min_Aw, and check |q| <= qbar on MMS_DWR.",
+        "severity": "minor",
+        "target": "sim/lab/b6d/alg_bound_s3_t1225-91c627/combine.py (validate_cert, control_consistency)"
+      },
+      {
+        "confidence": "high",
+        "evidence": "run.sh lines 25-32 exit 3 immediately after writing only the GATE ... -> S1 NOT-RUN line when remaining_min < 35. combine.py stamps() lines 370-390 then append 'S1 start/end lines missing' and 'status record <job> x0' to st_bad, marking the S1 status row in controls.csv as FAIL and appending missing-record messages to the NOT-RUN reason, even though the verdict remains NOT-RUN (operational). Does not affect the committed sealed run where the gate passed.",
+        "finding": "When run.sh s1 refuses via a failed runtime gate (exit 3 with only a GATE line), combine.py stamps() still emits missing S1 start/end and job-record errors into st_bad alongside the expected 'runtime gate failed' notrun reason.",
+        "id": "r3-F3-gate-stamps",
+        "requested_action": "Optional cleanup in a future S1 task: when a valid GATE line decides NOT-RUN with no S1 jobs started, skip requiring S1 start/end and per-job status lines.",
+        "severity": "suggestion",
+        "target": "sim/lab/b6d/alg_bound_s3_t1225-91c627/combine.py (stamps)"
+      }
+    ],
+    "independence_note": "Independently verified the full revision-3 patch from scratch in scratch directories without modifying any repository file: (1) verified PATCH.diff write scope (all 31 files strictly inside scope_paths, zero frozen or out-of-scope edits, zero stray files or pycache), PREREG.md SHA-256, all 6 unmodified solver/tool SHA-256s against PREREG, all 21 SHA256SUMS.txt entries with LF endings, and every cited line number in algb2.cpp, algb.cpp, run_algb2.py, e7_two_body_b6d.cpp, and committed stage2/2b/2c CSVs; (2) re-ran combine.py, regress.py, validate_genuine.py, abs_sens.py, and the shifted-timestamp chronology test, confirming byte-for-byte reproduction of all committed outputs; (3) freshly compiled algb2 and qdiag in scratch and executed run.sh s3 + combine.py end-to-end, confirming byte-identical raw certificate/GRADCHECK outputs (excluding WALL), identical qdiag CK fields except field 33 (wall_s), and identical S3 CSV rows; (4) independently re-derived S3's exact rational margin, B_alg, B_eval, B_tot, outward-rounded enclosure, exact eps_E/eps_F values, and exact full-precision B_eval decrease (1.37639e-12 pp) directly from raw files, catching the minor arithmetic slip in REPORT section 4's eps_F bound; (5) constructed and executed 9 new adversarial scratch mutations against revision-3 combine.py, verifying rejection of NEG_b K=LB=0 and MMS_DWR rho<qbar while identifying minor residual non-bound field checks; (6) independently ran make verify, make replay-check, and make stage0-verify on a clean scratch copy of the workspace.",
+    "reproduced": [
+      {
+        "cmd": "shasum -a 256 -c research/track-b/B6d-two-body-solver-control/alg-bound-s3-t1225-91c627/PREREG.sha256.txt && shasum -a 256 -c data/lab/b6d/alg_bound_s3-t1225-91c627/SHA256SUMS.txt",
+        "matched": true,
+        "notes": "PREREG.md OK (7e68597c...ae49); all 21 data SHA256SUMS.txt entries OK (ASCII LF, repo-relative paths); all 6 preregistered tool/solver SHA-256 prefixes match PREREG sections 3-4."
+      },
+      {
+        "cmd": "python3 -I sim/lab/b6d/alg_bound_s3_t1225-91c627/combine.py data/lab/b6d/alg_bound_s3-t1225-91c627/raw $LAB_SCRATCH/rev3_check/base && cmp repro.csv premise_checks.csv controls.csv bounds.csv",
+        "matched": true,
+        "notes": "All four CSVs byte-identical to committed files; S3=BOUND-BELOW-MARGIN (B_tot<=3.203089e-04 pp, margin>=8.169331939e-03 pp, enclosure [1.8915246672, 1.8921509770] %), S1=NOT-RUN (operational)."
+      },
+      {
+        "cmd": "python3 -I sim/lab/b6d/alg_bound_s3_t1225-91c627/regress.py data/lab/b6d/alg_bound_s3-t1225-91c627/raw data/lab/b6d/alg_bound_s3-t1225-91c627/bounds.csv $LAB_SCRATCH/rev3_check/reg > $LAB_SCRATCH/rev3_check/reg.txt && cmp combiner_regression.txt",
+        "matched": true,
+        "notes": "Byte-identical to committed combiner_regression.txt; SUMMARY,80 mutations + baseline + repro-schema + validator smoke,0 failures."
+      },
+      {
+        "cmd": "python3 -I sim/lab/b6d/alg_bound_s3_t1225-91c627/validate_genuine.py > $LAB_SCRATCH/rev3_check/vg.txt && cmp validator_genuine.txt",
+        "matched": true,
+        "notes": "Byte-identical to committed validator_genuine.txt; genuine files: 20 rejected: 0."
+      },
+      {
+        "cmd": "python3 -I sim/lab/b6d/alg_bound_s3_t1225-91c627/abs_sens.py data/lab/b6d/alg_bound_s3-t1225-91c627/raw $LAB_SCRATCH/rev3_check/abssens > $LAB_SCRATCH/rev3_check/abs.txt && cmp abs_sens.txt",
+        "matched": true,
+        "notes": "Byte-identical to committed abs_sens.txt; baseline and lowered printed B_alg, B_eval, B_tot identical; independent full-precision rational check shows exact B_eval decrease = 1.37639e-12 pp."
+      },
+      {
+        "cmd": "cp -R raw $LAB_SCRATCH/rev3_check/mixed && sed shift stamps_s3 09:34-09:35 -> 10:34-10:35 && python3 -I combine.py $LAB_SCRATCH/rev3_check/mixed $LAB_SCRATCH/rev3_check/mixed_out",
+        "matched": true,
+        "notes": "S3 remains BOUND-BELOW-MARGIN; S1 reason gains 'gate evaluated before S3 ended', matching claim 9."
+      },
+      {
+        "cmd": "Fresh build of algb2 and qdiag + bash sim/lab/b6d/alg_bound_s3_t1225-91c627/run.sh s3 $SCR/bin $SCR/raw + python3 -IB combine.py $SCR/raw $SCR/out",
+        "matched": true,
+        "notes": "All 7 S3 processes exited 0 in ~95 s; raw h32_two35/36/37 and GC_h32_two36 byte-identical to committed raw excluding WALL; qdiag CK lines identical except field 33 (wall_s); repro.csv, premise_checks.csv, and S3 rows of bounds.csv and controls.csv byte-identical; S1 reports NOT-CERTIFIED (stamps_s1.txt missing)."
+      },
+      {
+        "cmd": "rsync to $LAB_SCRATCH/rev3_repo (excluding scratch and .lab); PATH=/opt/homebrew/bin:$PATH PYTHONDONTWRITEBYTECODE=1 make verify && make replay-check && make stage0-verify",
+        "matched": true,
+        "notes": "Apple clang 21.0.0, Python 3.14.8. verify: exit 0, SUMMARY: 30 passed, 0 failed. replay-check: exit 0, REPLAY REGRESSION CHECKS: 82 passed, 0 failed; BOUNDARY SELF-TEST SUMMARY: 11/11 discriminating controls passed; --self-test-fail exited 1 as required. stage0-verify: exit 0, VERIFIED OK at both optimization levels, negative control PASS at both optimization levels."
+      }
+    ],
+    "summary": "Accept. Revision 3 resolves all four round-3 review findings cleanly, preserves strict write scope (31 files inside scope_paths, zero frozen or tool files touched), and passes every independent reproduction check—including a fresh C++ build and run.sh s3 execution in scratch, exact-rational re-derivation of every S3 bound and enclosure digit, byte-identical reproduction of all four CSVs plus combiner_regression.txt (80 mutations, 0 failures), validator_genuine.txt (20/20 valid), and abs_sens.txt, as well as make verify, make replay-check, and make stage0-verify on a clean scratch copy. S3 is soundly certified as BOUND-BELOW-MARGIN (B_tot <= 3.203089e-04 pp vs margin >= 8.169331939e-03 pp, enclosure [1.8915246672, 1.8921509770] %) under the sealed rule and N3 scope, and S1 is honestly recorded as NOT-RUN (operational) without overclaiming. Three minor/suggestion items are noted for record-keeping or future S1 follow-up—most notably a small arithmetic place-value slip in REPORT.md section 4's auxiliary first-order eps_F inequality (1.803e-4 vs 1.812e-4 and 2.49e-10 vs 2.50e-10 pp)—none of which affects any verdict, CSV output, or the validity of the S3 sensitivity conclusion (exact rational B_eval decrease is 1.376e-12 pp).",
+    "verdict": "accept"
+  },
+  "note": "Recorded verbatim by the lab runner from its local invocation log, under owner decision OD-003 (option A). This record is provenance only. It does not change the status of any claim; claims-register updates require a reviewed lab PR."
+}

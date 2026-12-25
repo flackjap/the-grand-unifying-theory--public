@@ -1,0 +1,1 @@
+re-derivation check revision 1 2026-12-25T13:20:32Z: flat dir = segments_s1.txt + S1_R2{3,4,5}.txt + GC_S1_R24.txt + segments/<name>.seg<k>.out.txt copied to <name>.seg<k>.out; combine4.py exit 0; BOUND-BELOW-MARGIN; bounds.csv, controls.csv, premise_checks.csv, repro.csv and stdout (vs combine4_stdout.txt) byte-identical to committed

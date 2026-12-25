@@ -1,0 +1,6 @@
+UNCERTIFIED cells: 356; with margin <= largest certified margin m*=0.02630142414 pp (S1): 5; THIN (margin <= B*=8.464364e-3 pp): 2
+  data/lab/b6d/stage2/verdict.csv:204 G_r52 R0=36 bc=origin a3 value=2.0064900000 t=2.0000000000 margin=0.0064900000 band=THIN same_key_as=S4
+  data/lab/b6d/stage2c/rescore.csv:130 G_r52 R0=36 bc=origin a3 value=2.0064900000 t=2.0000000000 margin=0.0064900000 band=THIN same_key_as=S4
+  data/lab/b6d/stage2/verdict.csv:113 G_h16 R0=36 bc=origin X2 value=1.0881538000 t=1.1000000000 margin=0.0118462000 band=MODERATE same_key_as=
+  data/lab/b6d/stage2/verdict.csv:107 G_ref R0=36 bc=origin X2 value=1.0866100000 t=1.1000000000 margin=0.0133900000 band=MODERATE same_key_as=
+  data/lab/b6d/stage2b/verdict.csv:37 G_r80 R0=24 bc=two X3 value=1.8808000000 t=1.9000000000 margin=0.0192000000 band=MODERATE same_key_as=

@@ -1,0 +1,47 @@
+R,control,detail,pass
+23,(i) assembly,solver res_max=6.39687414150102995e-10 tool=6.39690966863781796e-10 |diff|=3.553e-15 allow=1.228e-13 boundary_res_max=1.613e-16,1
+23,(ii) manufactured case 0,"case=0,barrier_ok=1,viol=0,max_e_over_v=0.0376,dE=8.088e-07,bound_E=8.296e-05,dF=1.236e-08,bound_F=5.174e-06,pass=1",1
+23,(ii-DWR) manufactured case 0 E_tot: |dJ-eta|<=rho+errJ,"case=0,J=E_tot,dJ=8.088053e-07,eta=8.088031e-07,absdev=2.212e-12,rho=1.580e-08,errJ=1.474e-17,q=0.000e+00,qbar=0.000e+00,pass=1,NEG_sign_flip_discriminating=1,NEG_sign_flip_rejected=1,NEG_drop_qbar_rejected=0,dJ_observe=8.088053e-07",1
+23,"(iii-DWR) sign-flipped eta rejected, case 0 E_tot",discriminating=1 rejected=1,1
+23,(ii-DWR) manufactured case 0 F_ext: |dJ-eta|<=rho+errJ,"case=0,J=F_ext,dJ=-1.236112e-08,eta=-1.236083e-08,absdev=2.901e-13,rho=1.257e-06,errJ=1.173e-18,q=-7.631e-14,qbar=1.257e-06,pass=1,NEG_sign_flip_discriminating=0,NEG_sign_flip_rejected=0,NEG_drop_qbar_rejected=0,dJ_observe=-1.236112e-08",1
+23,(ii) manufactured case 1,"case=1,barrier_ok=1,viol=0,max_e_over_v=0.0000,dE=2.343e-10,bound_E=3.497e-03,dF=6.537e-11,bound_F=2.333e-03,pass=1",1
+23,(ii-DWR) manufactured case 1 E_tot: |dJ-eta|<=rho+errJ,"case=1,J=E_tot,dJ=-2.341384e-10,eta=-2.346136e-10,absdev=4.753e-13,rho=1.629e-08,errJ=4.561e-19,q=0.000e+00,qbar=0.000e+00,pass=1,NEG_sign_flip_discriminating=0,NEG_sign_flip_rejected=0,NEG_drop_qbar_rejected=0,dJ_observe=-2.342588e-10",1
+23,(ii-DWR) manufactured case 1 F_ext: |dJ-eta|<=rho+errJ,"case=1,J=F_ext,dJ=6.537369e-11,eta=6.536526e-11,absdev=8.436e-15,rho=2.170e-03,errJ=1.324e-20,q=2.028e-15,qbar=2.170e-03,pass=1,NEG_sign_flip_discriminating=0,NEG_sign_flip_rejected=0,NEG_drop_qbar_rejected=0,dJ_observe=6.537372e-11",1
+23,(ii) manufactured case 2,"case=2,barrier_ok=1,viol=0,max_e_over_v=0.0008,dE=2.634e-09,bound_E=4.884e-02,dF=8.976e-08,bound_F=4.260e-01,pass=1",1
+23,(ii-DWR) manufactured case 2 E_tot: |dJ-eta|<=rho+errJ,"case=2,J=E_tot,dJ=2.633984e-09,eta=2.633983e-09,absdev=6.239e-16,rho=2.283e-08,errJ=4.799e-20,q=0.000e+00,qbar=0.000e+00,pass=1,NEG_sign_flip_discriminating=0,NEG_sign_flip_rejected=0,NEG_drop_qbar_rejected=0,dJ_observe=2.633982e-09",1
+23,(ii-DWR) manufactured case 2 F_ext: |dJ-eta|<=rho+errJ,"case=2,J=F_ext,dJ=8.975815e-08,eta=8.979113e-08,absdev=3.299e-11,rho=4.237e-01,errJ=1.637e-18,q=-3.299e-11,qbar=4.237e-01,pass=1,NEG_sign_flip_discriminating=0,NEG_sign_flip_rejected=0,NEG_drop_qbar_rejected=0,dJ_observe=8.975815e-08",1
+23,sigma_hat range (informative; E_tot evaluation-rounding note),min=3.631655e-01 max=9.602125e-01 in_0_1=1,1
+23,(iii) NEG_a_shifted_barrier,rejected=1;min_slack=-9.671e-09;v_min=-1.345e-07,1
+23,(iii) NEG_b_understated_norm,K=1.922708e+04;lower_bound=3.845416e+04;rejected=1,1
+23,(iii) NEG_c_half_barrier,rejected=1;min_slack=-1.543e-11,1
+24,(i) assembly,solver res_max=6.39261088508646935e-10 tool=6.39264641222325736e-10 |diff|=3.553e-15 allow=1.228e-13 boundary_res_max=1.574e-16,1
+24,(ii) manufactured case 0,"case=0,barrier_ok=1,viol=0,max_e_over_v=0.0376,dE=8.001e-07,bound_E=8.289e-05,dF=9.404e-09,bound_F=5.051e-06,pass=1",1
+24,(ii-DWR) manufactured case 0 E_tot: |dJ-eta|<=rho+errJ,"case=0,J=E_tot,dJ=8.000720e-07,eta=8.000714e-07,absdev=5.789e-13,rho=1.579e-08,errJ=1.458e-17,q=0.000e+00,qbar=0.000e+00,pass=1,NEG_sign_flip_discriminating=1,NEG_sign_flip_rejected=1,NEG_drop_qbar_rejected=0,dJ_observe=8.000718e-07",1
+24,"(iii-DWR) sign-flipped eta rejected, case 0 E_tot",discriminating=1 rejected=1,1
+24,(ii-DWR) manufactured case 0 F_ext: |dJ-eta|<=rho+errJ,"case=0,J=F_ext,dJ=-9.404439e-09,eta=-9.404109e-09,absdev=3.309e-13,rho=1.261e-06,errJ=1.120e-18,q=-7.631e-14,qbar=1.260e-06,pass=1,NEG_sign_flip_discriminating=0,NEG_sign_flip_rejected=0,NEG_drop_qbar_rejected=0,dJ_observe=-9.404440e-09",1
+24,(ii) manufactured case 1,"case=1,barrier_ok=1,viol=0,max_e_over_v=0.0000,dE=1.173e-10,bound_E=3.494e-03,dF=6.274e-11,bound_F=2.333e-03,pass=1",1
+24,(ii-DWR) manufactured case 1 E_tot: |dJ-eta|<=rho+errJ,"case=1,J=E_tot,dJ=-1.171141e-10,eta=-1.170934e-10,absdev=2.071e-14,rho=1.628e-08,errJ=4.542e-19,q=0.000e+00,qbar=0.000e+00,pass=1,NEG_sign_flip_discriminating=0,NEG_sign_flip_rejected=0,NEG_drop_qbar_rejected=0,dJ_observe=-1.173461e-10",1
+24,(ii-DWR) manufactured case 1 F_ext: |dJ-eta|<=rho+errJ,"case=1,J=F_ext,dJ=6.274158e-11,eta=6.274773e-11,absdev=6.145e-15,rho=2.175e-03,errJ=1.266e-20,q=2.028e-15,qbar=2.175e-03,pass=1,NEG_sign_flip_discriminating=0,NEG_sign_flip_rejected=0,NEG_drop_qbar_rejected=0,dJ_observe=6.274146e-11",1
+24,(ii) manufactured case 2,"case=2,barrier_ok=1,viol=0,max_e_over_v=0.0008,dE=1.492e-09,bound_E=4.879e-02,dF=8.082e-08,bound_F=4.271e-01,pass=1",1
+24,(ii-DWR) manufactured case 2 E_tot: |dJ-eta|<=rho+errJ,"case=2,J=E_tot,dJ=1.491779e-09,eta=1.491783e-09,absdev=4.111e-15,rho=2.279e-08,errJ=2.718e-20,q=0.000e+00,qbar=0.000e+00,pass=1,NEG_sign_flip_discriminating=0,NEG_sign_flip_rejected=0,NEG_drop_qbar_rejected=0,dJ_observe=1.491777e-09",1
+24,(ii-DWR) manufactured case 2 F_ext: |dJ-eta|<=rho+errJ,"case=2,J=F_ext,dJ=8.081530e-08,eta=8.084829e-08,absdev=3.299e-11,rho=4.249e-01,errJ=1.474e-18,q=-3.299e-11,qbar=4.249e-01,pass=1,NEG_sign_flip_discriminating=0,NEG_sign_flip_rejected=0,NEG_drop_qbar_rejected=0,dJ_observe=8.081530e-08",1
+24,sigma_hat range (informative; E_tot evaluation-rounding note),min=3.647226e-01 max=9.602112e-01 in_0_1=1,1
+24,(iii) NEG_a_shifted_barrier,rejected=1;min_slack=-9.739e-09;v_min=-1.302e-07,1
+24,(iii) NEG_b_understated_norm,K=1.920696e+04;lower_bound=3.841392e+04;rejected=1,1
+24,(iii) NEG_c_half_barrier,rejected=1;min_slack=-1.542e-11,1
+25,(i) assembly,solver res_max=6.39572266942694728e-10 tool=6.39571950955541979e-10 |diff|=3.160e-16 allow=1.228e-13 boundary_res_max=1.557e-16,1
+25,(ii) manufactured case 0,"case=0,barrier_ok=1,viol=0,max_e_over_v=0.0376,dE=7.921e-07,bound_E=8.282e-05,dF=6.732e-09,bound_F=4.933e-06,pass=1",1
+25,(ii-DWR) manufactured case 0 E_tot: |dJ-eta|<=rho+errJ,"case=0,J=E_tot,dJ=7.920709e-07,eta=7.920707e-07,absdev=2.302e-13,rho=1.578e-08,errJ=1.443e-17,q=0.000e+00,qbar=0.000e+00,pass=1,NEG_sign_flip_discriminating=1,NEG_sign_flip_rejected=1,NEG_drop_qbar_rejected=0,dJ_observe=7.920705e-07",1
+25,"(iii-DWR) sign-flipped eta rejected, case 0 E_tot",discriminating=1 rejected=1,1
+25,(ii-DWR) manufactured case 0 F_ext: |dJ-eta|<=rho+errJ,"case=0,J=F_ext,dJ=-6.731885e-09,eta=-6.732010e-09,absdev=1.247e-13,rho=1.264e-06,errJ=1.071e-18,q=-7.630e-14,qbar=1.264e-06,pass=1,NEG_sign_flip_discriminating=0,NEG_sign_flip_rejected=0,NEG_drop_qbar_rejected=0,dJ_observe=-6.731885e-09",1
+25,(ii) manufactured case 1,"case=1,barrier_ok=1,viol=0,max_e_over_v=0.0000,dE=2.238e-12,bound_E=3.492e-03,dF=6.061e-11,bound_F=2.334e-03,pass=1",1
+25,(ii-DWR) manufactured case 1 E_tot: |dJ-eta|<=rho+errJ,"case=1,J=E_tot,dJ=2.419846e-12,eta=3.185042e-12,absdev=7.652e-13,rho=1.627e-08,errJ=4.525e-19,q=0.000e+00,qbar=0.000e+00,pass=1,NEG_sign_flip_discriminating=0,NEG_sign_flip_rejected=0,NEG_drop_qbar_rejected=0,dJ_observe=2.238210e-12",1
+25,(ii-DWR) manufactured case 1 F_ext: |dJ-eta|<=rho+errJ,"case=1,J=F_ext,dJ=6.061501e-11,eta=6.061787e-11,absdev=2.855e-15,rho=2.181e-03,errJ=1.213e-20,q=2.028e-15,qbar=2.181e-03,pass=1,NEG_sign_flip_discriminating=0,NEG_sign_flip_rejected=0,NEG_drop_qbar_rejected=0,dJ_observe=6.061490e-11",1
+25,(ii) manufactured case 2,"case=2,barrier_ok=1,viol=0,max_e_over_v=0.0007,dE=8.379e-10,bound_E=4.875e-02,dF=7.281e-08,bound_F=4.281e-01,pass=1",1
+25,(ii-DWR) manufactured case 2 E_tot: |dJ-eta|<=rho+errJ,"case=2,J=E_tot,dJ=8.378609e-10,eta=8.378565e-10,absdev=4.367e-15,rho=2.274e-08,errJ=1.527e-20,q=0.000e+00,qbar=0.000e+00,pass=1,NEG_sign_flip_discriminating=0,NEG_sign_flip_rejected=0,NEG_drop_qbar_rejected=0,dJ_observe=8.378578e-10",1
+25,(ii-DWR) manufactured case 2 F_ext: |dJ-eta|<=rho+errJ,"case=2,J=F_ext,dJ=7.280807e-08,eta=7.284106e-08,absdev=3.299e-11,rho=4.260e-01,errJ=1.328e-18,q=-3.299e-11,qbar=4.260e-01,pass=1,NEG_sign_flip_discriminating=0,NEG_sign_flip_rejected=0,NEG_drop_qbar_rejected=0,dJ_observe=7.280807e-08",1
+25,sigma_hat range (informative; E_tot evaluation-rounding note),min=3.661064e-01 max=9.602032e-01 in_0_1=1,1
+25,(iii) NEG_a_shifted_barrier,rejected=1;min_slack=-9.812e-09;v_min=-1.263e-07,1
+25,(iii) NEG_b_understated_norm,K=1.918579e+04;lower_bound=3.837158e+04;rejected=1,1
+25,(iii) NEG_c_half_barrier,rejected=1;min_slack=-1.543e-11,1
+24,(iv) proxy consistency,B3=5.873619e-04 pp >= |dX3| stage2c=2.337e-07 pp,1

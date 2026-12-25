@@ -1,0 +1,4 @@
+cell,quantity,grid,committed_source,committed_pct,Xhat_pct,margin_pp_rounded_down,B_alg_pp_rounded_up,B_eval_pp_rounded_up,B_tot_pp_rounded_up,enclosure_lo_pct_rounded_down,enclosure_hi_pct_rounded_up,proxy_iv,verdict,reason
+S3,X3,G_h32,data/lab/b6d/stage2/verdict.csv:123,1.8918307,1.89183066806,8.169331939e-03,3.189328e-04,1.377e-06,3.203089e-04,1.8915246672,1.8921509770,B_tot=3.204e-04 < |delta_pp cap5000->conv|=0.030263153: True,BOUND-BELOW-MARGIN,
+S3-sens,X3,G_h32,not preregistered; regenerated Q_tot,,1.89183066807,8.169331927e-03,,,3.203089e-04,,,,SENSITIVITY ONLY (no verdict),X3 shift from Q_tot strings = 1.143e-11 pp
+S1,100|X3-1|,G_h16,data/lab/b6d/stage2b/verdict.csv:34,1.9263,,,,,,,,,NOT-RUN (operational),S1_R23 exit=142; S1_R24 exit=142; S1_R25 exit=142

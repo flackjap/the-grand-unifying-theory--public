@@ -1,0 +1,42 @@
+register_rows_parsed=297
+units_scanned=71
+register_open_questions_in_target_families=61
+reg_tags_checked=114
+reg_tag_mismatches=0
+open_questions_covered=61/61
+open_questions_missing=[]
+open_questions_extra=[]
+unreg_tags_in_prose=['U11-1', 'U11-2', 'U11-3', 'U11-4']
+unreg_rows_in_11_9=['U11-1', 'U11-2', 'U11-3', 'U11-4']
+unreg_match=True
+inline_ids_without_reg_tag=6
+  U019 L1076 (§11.3): inline B4K-22 without [reg:] tag -> exists(reg L673, DERIVATION, REVIEWED-SAME-PROVIDER)
+  U034 L1094 (§11.4): inline B4K-31 without [reg:] tag -> exists(reg L682, NUMERICAL_OBSERVATION, REVIEWED-SAME-PROVIDER)
+  U044 L1107 (§11.5): inline B6C-07 without [reg:] tag -> exists(reg L567, HYPOTHESIS, REVIEWED-SAME-PROVIDER)
+  U048 L1114 (§11.6): inline B6C-12 without [reg:] tag -> exists(reg L572, CONDITIONAL_CONSTRUCTION, REVIEWED-SAME-PROVIDER)
+  U060 L1129 (§11.7): inline C1N-01 without [reg:] tag -> exists(reg L721, DERIVATION, UNREVIEWED)
+  U060 L1129 (§11.7): inline C1N-04 without [reg:] tag -> exists(reg L724, DERIVATION, UNREVIEWED)
+path_checks=10
+  OK   U030 L1090: `data/lab/b4k/xp_verify_step3c/verdicts.csv:5` (lines=9)
+  OK   U034 L1094: `data/lab/b4k/xp_verify_step3c/verdicts.csv:8` (lines=9)
+  OK   U068 L1146: `publication/2026-12/CLAIMS_REGISTER.md`
+  OK   U069 L1147: `publication/2026-12/TECHNICAL_REPORT.md`
+  OK   U070 L1148: `docs/lab/D2_R12_REPORT.md`
+  OK   U071 L1149: `docs/standards/MODEL_ASSUMPTIONS_AND_NEUTRALITY.md`
+  OK   PREAMBLE L1047: `sim/lab/d2_report/README_SECTION11.md`
+  OK   PREAMBLE L1048: `data/lab/d2_report/section11/PREREG.md`
+  OK   PREAMBLE L1048: `data/lab/d2_report/section11/audit.csv`
+  OK   PREAMBLE L1048: `docs/lab/D2_R12_REPORT.md`
+xref_checks=4
+  OK   U003 L1054: §11.3
+  OK   U003 L1054: §11.8
+  OK   U044 L1107: §11.6
+  OK   U069 L1147: §7.7
+od_mentions=3
+  U029 L1089 (§11.4): OD-005
+  U031 L1091 (§11.4): OD-010
+  U052 L1118 (§11.6): OD-006
+task_mentions=1
+  U034 L1094 (§11.4): t1215-a78a54
+path_failures=0
+CHECK_RESULT=PASS
