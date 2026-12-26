@@ -1,0 +1,18 @@
+publication/2026-12/CLAIMS_REGISTER.md: 14 hit lines
+publication/2026-12/TECHNICAL_REPORT.md: 1 hit lines
+publication/2026-12/POPULAR_SCIENCE_ARTICLE.md: 0 hit lines
+CLAIMS_REGISTER.md:240 [P2] NOT-TARGET:  | **r5 revision 1 (response to the cross-provider review of r5).** Two checks are added. R15
+CLAIMS_REGISTER.md:1488 [P2] TARGET | Additive notes (D1 r22, 2026-12-26; UNREVIEWED until the cross-provider review of task t12
+CLAIMS_REGISTER.md:1492 [P1+P2+P4+P5+P6] TARGET | | r22/L323 | B6D-09, B6D-11, B6D-05 | `data/lab/b6d/alg_bound-t1224-4a0c60/bounds.csv` (P1
+CLAIMS_REGISTER.md:1493 [P1+P2+P4+P5+P6] TARGET | | r22/B6D-09 | B6D-09 | `data/lab/b6d/alg_bound-t1224-4a0c60/bounds.csv` (P1); `data/lab/b
+CLAIMS_REGISTER.md:1494 [P1+P2+P4+P5+P6] TARGET | | r22/B6D-11 | B6D-11 | `data/lab/b6d/alg_bound-t1224-4a0c60/bounds.csv` (P1); `data/lab/b
+CLAIMS_REGISTER.md:1495 [P1+P2+P4+P5+P6] TARGET | | r22/B6D-16 | B6D-16 | `data/lab/b6d/alg_bound-t1224-4a0c60/bounds.csv` (P1); `data/lab/b
+CLAIMS_REGISTER.md:1496 [P1+P2+P4+P5+P6] TARGET | | r22/B6D-20 | B6D-20 | `data/lab/b6d/alg_bound-t1224-4a0c60/bounds.csv` (P1); `data/lab/b
+CLAIMS_REGISTER.md:1497 [P1+P2+P4+P5+P6] TARGET | | r22/B6D-28 | B6D-28 | `data/lab/b6d/alg_bound-t1224-4a0c60/bounds.csv` (P1); `data/lab/b
+CLAIMS_REGISTER.md:1498 [P1+P2+P4+P5+P6] TARGET | | r22/B6C-15 | B6C-15, B6D-11 | `data/lab/b6d/alg_bound-t1224-4a0c60/bounds.csv` (P1); `da
+CLAIMS_REGISTER.md:1499 [P1+P2+P4+P5+P6] TARGET | | r22/B6C-16 | B6C-16, B6D-11, B6D-12 | `data/lab/b6d/alg_bound-t1224-4a0c60/bounds.csv` (
+CLAIMS_REGISTER.md:1500 [P1+P2+P4+P5+P6] TARGET | | r22/L1088 | B6D-28 | `data/lab/b6d/alg_bound-t1224-4a0c60/bounds.csv` (P1); `data/lab/b6
+CLAIMS_REGISTER.md:1501 [P1+P2+P4+P5+P6] TARGET | | r22/B6D-16-r5 | B6D-16, B6D-27, B6D-28 | `data/lab/b6d/alg_bound-t1224-4a0c60/bounds.csv
+CLAIMS_REGISTER.md:1502 [P1+P2+P4+P5+P6] TARGET | | r22/B6D-20-r5 | B6D-20, B6D-27, B6D-28 | `data/lab/b6d/alg_bound-t1224-4a0c60/bounds.csv
+CLAIMS_REGISTER.md:1506 [P1+P2+P7] TARGET | **What r22 records (correction only; no status change).** The r22 per-entry notes above qu
+TECHNICAL_REPORT.md:378 [P1+P2+P4+P5+P6] TARGET | | Other numerical choices | **[MODEL_ASSUMPTION]** Red-black SOR in double precision with 

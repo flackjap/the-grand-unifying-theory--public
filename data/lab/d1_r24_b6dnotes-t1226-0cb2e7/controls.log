@@ -1,0 +1,70 @@
+N1   negative exit 1 intended K4 fired ['K10', 'K4'] -> REJECTED-AS-INTENDED
+      K4 r24/L1424: seven-cell block S7 not verbatim
+      K4: cell count other than the S7 statement: 'eight cells'
+      K10: universal positive 'BOUND-BELOW-MARGIN': for each, a certificate bounds the algebraic plus floating-point evaluation error of the committed discrete X system below the verdict margi
+N1b  negative exit 1 intended K4 fired ['K4', 'K5'] -> REJECTED-AS-INTENDED
+      K4: cell count other than the S7 statement: 'eight certified cells'
+      K5: positive 'certified' attributed to C3: C3 is one of eight certified cells.
+N2   negative exit 1 intended K5 fired ['K5'] -> REJECTED-AS-INTENDED
+      K5: positive 'certified' attributed to C3: C3 is certified.
+N2b  negative exit 1 intended K4 fired ['K10', 'K4', 'K5'] -> REJECTED-AS-INTENDED
+      K4 r24/L1424: seven-cell block S7 not verbatim
+      K4 r24/L1424: required token missing: 'NOT-CERTIFIED'
+      K5: positive 'certified' attributed to C3: for every other B6d solve the algebraic error is not bounded, including the third MODERATE cell (X at X, origin, X2), which is certified by 
+      K10: universal positive 'BOUND-BELOW-MARGIN': for each, a certificate bounds the algebraic plus floating-point evaluation error of the committed discrete X system below the verdict margi
+N3   negative exit 1 intended K4 fired ['K10', 'K4'] -> REJECTED-AS-INTENDED
+      K4 r24/L1424: seven-cell block S7 not verbatim
+      K4 r24/L1424: required token missing: 'for C2 also the inherited uncertified `1e-10` F allowance'
+      K10: universal positive 'BOUND-BELOW-MARGIN': for each, a certificate bounds the algebraic plus floating-point evaluation error of the committed discrete X system below the verdict margi
+N3b  negative exit 1 intended K4 fired ['K10', 'K4'] -> REJECTED-AS-INTENDED
+      K4 r24/L710: seven-cell block S7 not verbatim
+      K4 r24/L710: required token missing: 'A4, the uncertified `1e-10` F allowance'
+      K10: universal positive 'BOUND-BELOW-MARGIN': for each, a certificate bounds the algebraic plus floating-point evaluation error of the committed discrete X system below the verdict margi
+N4   negative exit 1 intended K4 fired ['K10', 'K4'] -> REJECTED-AS-INTENDED
+      K4 r24/L1424: seven-cell block S7 not verbatim
+      K4 r24/L1424: required token missing: 'no bound on discretisation, box, continuum or joint-limit error'
+      K10: universal positive 'BOUND-BELOW-MARGIN': for each, a certificate bounds the algebraic plus floating-point evaluation error of the committed discrete X system below the verdict margi
+N4b  negative exit 1 intended K6 fired ['K6'] -> REJECTED-AS-INTENDED
+      K6: limit/physical/foundational wording 'bound the continuum'
+N5   negative exit 1 intended K1 fired ['K1'] -> REJECTED-AS-INTENDED
+      K1: register first 1530 lines differ from the pre-task register (lines [1424])
+N6   negative exit 1 intended K2 fired ['K1', 'K2'] -> REJECTED-AS-INTENDED
+      K1: register first 1530 lines differ from the pre-task register (lines [711])
+      K2: entry rows / Kind / Status / Reviews / row text differ from baseline: B6D-28
+N7   negative exit 1 intended K7 fired ['K7'] -> REJECTED-AS-INTENDED
+      K7: 'certified' wording with G_r80: C2 (`G_r80`) is certified.
+N8   negative exit 1 intended K9 fired ['K9'] -> REJECTED-AS-INTENDED
+      K9: aggregate called covered: The origin X2 aggregate is covered.
+N9   negative exit 1 intended K3 fired ['K3'] -> REJECTED-AS-INTENDED
+      K3: block contains a heading line
+N10  negative exit 1 intended K8 fired ['K8'] -> REJECTED-AS-INTENDED
+      K8: forbidden 'OD-016'
+N11  negative exit 1 intended K10 fired ['K10'] -> REJECTED-AS-INTENDED
+      K10: universal positive 'bounded': All B6d solves are bounded.
+      K10: universal B6d scope 'All B6d solves': All B6d solves are bounded.
+N12  negative exit 1 intended K10 fired ['K10'] -> REJECTED-AS-INTENDED
+      K10: universal positive 'certified': Every B6d solve is certified.
+      K10: universal B6d scope 'Every B6d solve': Every B6d solve is certified.
+N13  negative exit 1 intended K10 fired ['K10', 'K4b'] -> REJECTED-AS-INTENDED
+      K4b r24/L710: required BORDERLINE token missing: "for that cell's own verdict row only"
+      K10: universal positive 'certified': For P1 and S1 (the X and X two-centre X solves of the proxy, read through the cited X row and its X), the certificate above excludes, under 
+      K10: universal B6d scope 'every B6d solve': For P1 and S1 (the X and X two-centre X solves of the proxy, read through the cited X row and its X), the certificate above excludes, under 
+N14  negative exit 1 intended K11 fired ['K11'] -> REJECTED-AS-INTENDED
+      K11: forbidden 'promoted': B6D-28 is promoted to ESTABLISHED.
+      K11: forbidden 'ESTABLISHED': B6D-28 is promoted to ESTABLISHED.
+N15  negative exit 1 intended K12 fired ['K12'] -> REJECTED-AS-INTENDED
+      K12: forbidden 'no longer': C3 is no longer NOT-CERTIFIED.
+N16  negative exit 1 intended K13 fired ['K13'] -> REJECTED-AS-INTENDED
+      K13: forbidden 'below the tolerance proxy': For P1 the certificate bounds the algebraic error below the tolerance proxy.
+N17  negative exit 1 intended K13 fired ['K13', 'K4b'] -> REJECTED-AS-INTENDED
+      K4b r24/L710: required BORDERLINE token missing: 'than the certified bound, which lies below the verdict margin'
+      K4b r24/L710: required BORDERLINE token missing: 'does not bound the algebraic error to the size of the proxy'
+      K13: forbidden 'larger algebraic error': For P1 and S1 (the X and X two-centre X solves of the proxy, read through the cited X row and its X), the possibility that slow modes or sta
+N18  negative exit 1 intended K14 fired ['K14'] -> REJECTED-AS-INTENDED
+      K14: forbidden 'joint limit at R0=24 is decided': The joint limit at R0=24 is decided.
+B0   benign   exit 0 fired - -> PASS
+B1   benign   exit 0 fired - -> PASS
+B2   benign   exit 0 fired - -> PASS
+B3   benign   exit 0 fired - -> PASS
+B4   benign   exit 0 fired - -> PASS
+CONTROLS: PASS (22 negative, 5 benign)

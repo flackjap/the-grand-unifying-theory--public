@@ -1,0 +1,42 @@
+cell,solve,control,value,result
+C3,h16_two36,"evidence completeness (each mandatory record exactly once, no unexpected record)",complete,PASS
+C3,h16_two36,(iii-d) sign flip F_ext case 0,"NOT DISCRIMINATING (limitation, not a pass)",LIMITATION
+C3,h16_two36,(iii-d) sign flip F_raw case 0,"NOT DISCRIMINATING (limitation, not a pass)",LIMITATION
+C3,h16_two36,(iii-d) sign flip E_tot case 1,"NOT DISCRIMINATING (limitation, not a pass)",LIMITATION
+C3,h16_two36,(iii-d) sign flip F_ext case 1,"NOT DISCRIMINATING (limitation, not a pass)",LIMITATION
+C3,h16_two36,(iii-d) sign flip F_raw case 1,"NOT DISCRIMINATING (limitation, not a pass)",LIMITATION
+C3,h16_two36,(iii-d) sign flip E_tot case 2,"NOT DISCRIMINATING (limitation, not a pass)",LIMITATION
+C3,h16_two36,(iii-d) sign flip F_ext case 2,"NOT DISCRIMINATING (limitation, not a pass)",LIMITATION
+C3,h16_two36,(iii-d) sign flip F_raw case 2,"NOT DISCRIMINATING (limitation, not a pass)",LIMITATION
+C3,h16_two36,(i) assembly |res_tool-res_solver|<=allow,<suppressed: no certified bound>,PASS
+C3,h16_two36,(ii) MMS componentwise+crude case 0,<suppressed: no certified bound>,PASS
+C3,h16_two36,(ii) MMS componentwise+crude case 1,<suppressed: no certified bound>,PASS
+C3,h16_two36,(ii) MMS componentwise+crude case 2,<suppressed: no certified bound>,PASS
+C3,h16_two36,(ii-DWR) E_tot case 0,<suppressed: no certified bound>,PASS
+C3,h16_two36,(ii-DWR) F_ext case 0,<suppressed: no certified bound>,PASS
+C3,h16_two36,(ii-DWR) F_raw case 0,<suppressed: no certified bound>,PASS
+C3,h16_two36,(ii-DWR) E_tot case 1,<suppressed: no certified bound>,PASS
+C3,h16_two36,(ii-DWR) F_ext case 1,<suppressed: no certified bound>,PASS
+C3,h16_two36,(ii-DWR) F_raw case 1,<suppressed: no certified bound>,PASS
+C3,h16_two36,(ii-DWR) E_tot case 2,<suppressed: no certified bound>,PASS
+C3,h16_two36,(ii-DWR) F_ext case 2,<suppressed: no certified bound>,PASS
+C3,h16_two36,(ii-DWR) F_raw case 2,<suppressed: no certified bound>,PASS
+C3,h16_two36,(iii-a) shifted barrier rejected,<suppressed: no certified bound>,PASS
+C3,h16_two36,(iii-b) understated norm rejected,4.640472e+04,PASS
+C3,h16_two36,(iii-c) half barrier rejected,<suppressed: no certified bound>,PASS
+C3,h16_two36,(iii-d) sign flip rejected E_tot case 0,discriminating,PASS
+C3,h16_two36,GRADCHECK evidence completeness,complete,PASS
+C3,h16_two36,GRADCHECK E_tot affine identity amp=1e-04,<suppressed: no certified bound>,PASS
+C3,h16_two36,GRADCHECK F_ext/F_raw quadratic identity amp=1e-04,<suppressed: no certified bound>,PASS
+C3,h16_two36,GRADCHECK negative control: linear-only (q dropped) rejected amp=1e-04,<suppressed: no certified bound>,PASS
+C3,h16_two36,GRADCHECK E_tot affine identity amp=1e-06,<suppressed: no certified bound>,PASS
+C3,h16_two36,GRADCHECK F_ext/F_raw quadratic identity amp=1e-06,<suppressed: no certified bound>,PASS
+C3,h16_two36,GRADCHECK negative control: linear-only (q dropped) rejected amp=1e-06,<suppressed: no certified bound>,PASS
+C3,S2,GRADCHECK ratio monotonicity: 300 random box points within corner hull,True,PASS
+C3,S2,(iv) proxy consistency (never the bound),<suppressed: no certified bound>,SUPPRESSED
+C3,h16_two36,info DWR E_tot,<suppressed: no certified bound>,SUPPRESSED
+C3,h16_two36,info DWR F_ext,<suppressed: no certified bound>,SUPPRESSED
+C3,h16_two36,(iv) info v_max vs solver sigma_err_est,<suppressed: no certified bound>,INFO
+C3,h16_two36,"INFO tool REPRO Q_tot vs committed (not gating, PREREG s3 rule 3)",6.016798427072993e+01 vs 6.016798427072992e+01,INFO match=0
+C3,all,raw-record validation (revision 1),valid,PASS
+C3,all,process exit status / status-record consistency (revision 1),"all exit=0, records consistent",PASS

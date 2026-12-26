@@ -1,0 +1,23 @@
+RESULT: PASS
+control K1 (wrong C1 ratio): REJECTED; rules fired: R5; intended R5 fired: YES; R5 message: R5: Q23 lacks '0.118259'
+control K2 (wrong C2 ratio): REJECTED; rules fired: R5; intended R5 fired: YES; R5 message: R5: Q23 lacks '0.0956433'
+control K3 (C2 1e-10 condition removed (register)): REJECTED; rules fired: R5; intended R5 fired: YES; R5 message: R5: Q23 lacks '1e-10'
+control K3b (C2 1e-10 condition removed (report line 378)): REJECTED; rules fired: R4,R9; intended R9 fired: YES; R9 message: R9: line 378 lacks 'for C2 also the inherited uncertified `1e-10` F allowance'
+control K4 (C3 described as certified (Q23)): REJECTED; rules fired: R5,R6; intended R6 fired: YES; R6 message: R6 REG:r23: positive 'certified' attributed to C3: The third MODERATE cell, C3 (`G_h16`, R0=36, origin, X2; `data/lab/b6d/stage2/verdict.csv:113`), is certified in record
+control K5 (register Status/Kind cell changed (B6D-11)): REJECTED; rules fired: R1,R3; intended R3 fired: YES; R3 message: R3: entry rows / line / Kind / Status / Reviews cells differ from the pre-edit baseline: B6D-11
+control K6 (aggregate coverage 2/12 -> 3/12): REJECTED; rules fired: R5; intended R5 fired: YES; R5 message: R5: Q23 lacks '2/12'
+control K7 (register prefix line 1488 altered): REJECTED; rules fired: R1; intended R1 fired: YES; R1 message: R1: register first 1506 lines are not byte-identical to the pre-edit register
+control K8 (C3 verdict called confirmed): REJECTED; rules fired: R5,R6; intended R6 fired: YES; R6 message: R6 REG:r23: C3 verdict characterised ('confirmed'): The committed HOLDS verdict of C3 is confirmed by that outcome.
+control K9 (report line 440 altered): REJECTED; rules fired: R4; intended R4 fired: YES; R4 message: R4: report differs from the pre-edit text outside the declared segment of line 378
+control K10 (r23 row for line 1495 removed): REJECTED; rules fired: R7; intended R7 fired: YES; R7 message: R7: target line 1495 named in 0 r23 rows (need 1)
+control K11 (added sentence: C3 is certified): REJECTED; rules fired: R6; intended R6 fired: YES; R6 message: R6 REG:r23: positive 'certified' attributed to C3: C3 is certified as well.
+control K12 (C3 HOLDS verdict called refuted (r23 rows)): REJECTED; rules fired: R6; intended R6 fired: YES; R6 message: R6 REG:r23: C3 verdict characterised ('refuted'): C3 NOT-CERTIFIED, so its HOLDS verdict is refuted.
+control K13 (line 378: C3 called certified): REJECTED; rules fired: R4,R6,R9; intended R6 fired: YES; R6 message: R6 TR:378: positive 'certified' attributed to C3: for every other B6d solve the algebraic error is not bounded, including the third MODERATE cell (`G_h16` at `R0=36`, ori
+control K14 (Q23: C3 'is certified (not NOT-CERTIFIED)', NOT-CERTIFIED token kept): REJECTED; rules fired: R6; intended R6 fired: YES; R6 message: R6 REG:r23: positive 'certified' attributed to C3: The third MODERATE cell, C3 (`G_h16`, R0=36, origin, X2; `data/lab/b6d/stage2/verdict.csv:113`), is certified (not NOT-
+control K15 (Q23: pre-mention 'The certified cell C3'): REJECTED; rules fired: R6; intended R6 fired: YES; R6 message: R6 REG:r23: positive 'certified' attributed to C3: The certified cell C3 has a bound.
+control K16 (Q23: 'C2 is certified and so is C3'): REJECTED; rules fired: R6; intended R6 fired: YES; R6 message: R6 REG:r23: positive 'certified' in a C3 clause with inclusive marker 'so is': C2 is certified and so is C3.
+control K17 (Q23: 'All three MODERATE cells are certified'): REJECTED; rules fired: R6; intended R6 fired: YES; R6 message: R6 REG:r23: positive 'certified' attributed to C3: All three MODERATE cells are certified.
+control K18 (line 378: 'certified' inside the C3 parenthesis): REJECTED; rules fired: R4,R6; intended R6 fired: YES; R6 message: R6 TR:378: positive 'certified' attributed to C3: for every other B6d solve the algebraic error is not bounded, including the third MODERATE cell (`G_h16` at `R0=36`, ori
+benign control B1 (benign: 'C1 and C2 are certified, and C3 is NOT-CERTIFIED'): PASSED (not rejected); rules fired: -
+benign control B2 (benign: 'C3 stays uncertified and not covered'): PASSED (not rejected); rules fired: -
+CONTROLS: 19/19 negative controls rejected; intended rule fired in 19/19; benign controls passed 2/2 -> PASS

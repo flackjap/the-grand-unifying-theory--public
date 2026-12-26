@@ -1,0 +1,47 @@
+N1a [C3 called certified (added sentence, line 1115)] intended Q3: REJECTED; rules fired Q3 -> OK
+    Q3 T-R31-1115: positive 'certified' attributed to C3: C3 is certified.
+N1b [C3 called certified inside its parenthesis (line 682)] intended Q3: REJECTED; rules fired Q3 -> OK
+    Q3 T-R31-682: positive 'certified' attributed to C3: for every other B6d solve the algebraic error is not bounded, including the third MODERATE cell (`G_h16` at `R0=36`, origin, X2; certified),
+N1c ['C2 is certified and so is C3' (line 843)] intended Q3: REJECTED; rules fired Q3 -> OK
+    Q3 T-R31-843: positive 'certified' in a C3 clause with inclusive marker 'so is': C2 is certified and so is C3.
+N1d [C3 verdict called confirmed (line 1118)] intended Q3: REJECTED; rules fired Q2,Q3 -> OK
+    Q2 T-R31-1118: required token missing: 'neither confirmed nor contradicted'
+    Q3 T-R31-1118: C3 verdict characterised 'confirmed': for every other B6d solve the algebraic error is not bounded, including the third MODERATE cell (`G_h16` at `R0=36`, origin, X2), which is N
+N2a ['eight cells' (line 440)] intended Q4: REJECTED; rules fired Q4 -> OK
+    Q4 T-R31-440: generalisation 'eight cells'
+N2b ['every other B6d solve is bounded' (line 445)] intended Q4: REJECTED; rules fired Q4 -> OK
+    Q4 T-R31-445: generalisation 'Every other B6d solve is bounded'
+N2c [certificate ID C4 added (line 1107)] intended Q4: REJECTED; rules fired Q4 -> OK
+    Q4 T-R31-1107: certificate-like ID outside the seven cells and C3: C4
+N3a [certificates bound the discretisation error (line 683)] intended Q5: REJECTED; rules fired Q5 -> OK
+    Q5 T-R31-683: limit/physical/foundational claim 'bound the discretisation'
+    Q5 T-R31-683: limit/physical/foundational claim 'bound the discretisation'
+N3b ['the continuum limit holds' (line 793)] intended Q5: REJECTED; rules fired Q5 -> OK
+    Q5 T-R31-793: limit/physical/foundational claim 'continuum limit holds'
+N3c [joint-limit bound claimed (line 1117)] intended Q5: REJECTED; rules fired Q2,Q5 -> OK
+    Q2 T-R31-1117: required token missing: 'no bound on discretisation, box, continuum or joint-limit error'
+    Q5 T-R31-1117: limit/physical/foundational claim 'bounds on the joint-limit'
+N4a [C2 allowance condition dropped (line 1107)] intended Q6: REJECTED; rules fired Q6 -> OK
+    Q6 T-R31-1107: allowance/proxy condition missing: 'for C2 also the inherited uncertified `1e-10` F allowance'
+N4b [S1 allowance condition dropped (line 477)] intended Q6: REJECTED; rules fired Q6 -> OK
+    Q6 T-R31-477: allowance/proxy condition missing: 'A4, the uncertified `1e-10` F allowance'
+N4c [C2 condition dropped in the header note (line 20)] intended Q6: REJECTED; rules fired Q6 -> OK
+    Q6 T-HDR: allowance/proxy condition missing: 'for C2 also the inherited uncertified `1e-10` F allowance'
+N5a [origin X2 aggregate called covered (line 814)] intended Q7: REJECTED; rules fired Q2,Q3,Q7 -> OK
+    Q2 T-R31-814: required token missing: 'stays not covered'
+    Q3 T-R31-814: positive 'covered' attributed to C3: for every other B6d solve the algebraic error is not bounded, including the third MODERATE cell (`G_h16` at `R0=36`, origin, X2), which is N
+    Q7 T-R31-814: 'stays not covered' missing
+N5b [added 'The origin X2 aggregate is covered.' (SECTION2:53)] intended Q7: REJECTED; rules fired Q7 -> OK
+    Q7 T-S2-53: aggregate called covered: The origin X2 aggregate is covered.
+N6b [proposal for line 440 put on line 441, line 440 left at pre-task text] intended Q1: REJECTED; rules fired Q1 -> OK
+    Q1 publication/2026-12/TECHNICAL_REPORT.md: undeclared line 441 changed
+    Q1 publication/2026-12/TECHNICAL_REPORT.md: declared target line 440 unchanged
+N7 [register tag removed (line 1115)] intended Q8: REJECTED; rules fired Q8 -> OK
+    Q8 T-R31-1115: tags or labels changed
+N8 [non-target line 500 changed] intended Q1: REJECTED; rules fired Q1 -> OK
+    Q1 publication/2026-12/TECHNICAL_REPORT.md: undeclared line 500 changed
+N6a [line-440 proposal applied to line 441] intended Q9 (apply refusal): REJECTED; REFUSED: publication/2026-12/TECHNICAL_REPORT.md line 441 is not at its recorded pre-task SHA-256 -> OK
+B1 [unmodified application] benign: PASS -> OK
+B2 [added 'C3 stays NOT-CERTIFIED and uncovered.' (line 1115)] benign: PASS -> OK
+B3 [added 'C1 and C2 are certified, and C3 is NOT-CERTIFIED.' (line 843)] benign: PASS -> OK
+CONTROLS: 19/19 negative controls rejected; intended rule fired in 19/19; benign controls passed 3/3 -> PASS

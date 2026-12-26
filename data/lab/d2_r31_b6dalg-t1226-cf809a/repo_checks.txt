@@ -1,0 +1,6 @@
+Repository checks (task t1226-cf809a, revision 1). Run 2026-12-26 on an rsync copy of the revision-1 working tree in $LAB_SCRATCH (scratch and .lab excluded). The copy was taken after both drafts were re-applied and the checker was updated, and before the final regeneration of the text evidence files and reports, which no make target reads.
+Toolchain: g++ = Apple clang version 21.0.0 (clang-2100.3.34.2); Python 3.14.8 (stage0-verify run with /opt/homebrew/bin first on PATH). Summary lines only.
+
+make verify: exit 0 — SUMMARY: 30 passed, 0 failed
+make replay-check: exit 0 — REPLAY REGRESSION CHECKS: 82 passed, 0 failed; BOUNDARY SELF-TEST SUMMARY: 11/11 discriminating controls passed; --self-test-fail exited with status 1 as required (negative control rejected)
+make stage0-verify: exit 0 — stage0-verify: VERIFIED OK, both optimization levels; corruption control rejected at both levels

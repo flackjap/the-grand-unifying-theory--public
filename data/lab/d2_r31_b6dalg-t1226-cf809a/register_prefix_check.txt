@@ -1,0 +1,7 @@
+Register prefix check (task t1226-cf809a).
+pre-edit register: 1484 lines, SHA-256 7ad4e89914b70d84af466982fc5b2f427cfb6f8ff2535502f1a5f6257e73dc6b
+after: 1506 lines, SHA-256 43d2afa6d5bedd2ac567444f8294b055fda7389aec61120cbb119a8972090c8b
+first 1484 lines of the after-register: SHA-256 7ad4e89914b70d84af466982fc5b2f427cfb6f8ff2535502f1a5f6257e73dc6b -> BYTE-IDENTICAL
+appended lines: 22; first appended non-empty line: ### Per-entry notes, r22: B6d algebraic-error certificates (qualifications of existing entries)
+r22 note rows: 11; D1 r22 revision note present: True
+REGISTER_PREFIX: PASS

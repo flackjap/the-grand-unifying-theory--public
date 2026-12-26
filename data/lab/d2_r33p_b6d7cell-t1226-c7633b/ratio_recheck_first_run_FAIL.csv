@@ -1,0 +1,9 @@
+cell,bounds_file,B_tot_pp_string,margin_pp_string,ratio_exact,ratio_%.6g,ratio_reference,reference_source,verdict,result
+P1,data/lab/b6d/alg_bound-t1224-4a0c60/bounds.csv,5.873619e-04,0.0015,1957873/5000000,0.391575,0.391575,synthesis recheck.csv,BOUND-BELOW-MARGIN,PASS
+S1,data/lab/b6d/alg_bound_s4b-t1225-a6a97b/bounds.csv,8.464364e-03,2.630142414e-02,423218200/1315071207,0.321822,0.321822,synthesis recheck.csv,BOUND-BELOW-MARGIN,PASS
+S2,data/lab/b6d/alg_bound_s2-t1225-03ddfb/bounds.csv,3.636080e-04,1.081385678e-02,18180400/540692839,0.0336243,0.033624,synthesis recheck.csv,BOUND-BELOW-MARGIN,FAIL
+S3,data/lab/b6d/alg_bound_s3-t1225-91c627/bounds.csv,3.203089e-04,8.169331939e-03,320308900/8169331939,0.0392087,0.039209,synthesis recheck.csv,BOUND-BELOW-MARGIN,FAIL
+S4,data/lab/b6d/alg_bound_s2-t1225-03ddfb/bounds.csv,4.494302e-04,6.490025951e-03,449430200/6490025951,0.0692494,0.069249,synthesis recheck.csv,BOUND-BELOW-MARGIN,FAIL
+C1,data/lab/b6d/alg_bound_s5a-t1226-4862d7/bounds.csv,1.583489e-03,1.339003465e-02,31669780/267800693,0.118259,0.118259,stage-5a REPORT via r32 ratio_recheck.csv,BOUND-BELOW-MARGIN,PASS
+C2,data/lab/b6d/alg_bound_s5a-t1226-4862d7/bounds.csv,1.835231e-03,1.918827833e-02,183523100/1918827833,0.0956433,0.0956433,stage-5a REPORT via r32 ratio_recheck.csv,BOUND-BELOW-MARGIN,PASS
+C3,data/lab/b6d/alg_bound_s5b-t1226-994c1b/bounds.csv,,,,,,,NOT-CERTIFIED,PASS

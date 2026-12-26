@@ -1,0 +1,12 @@
+cell,solve,check,value,ok
+C3,h16_two36,unset_rows==0,0,1
+C3,h16_two36,offdiag_positive==0 (Z-matrix),0,1
+C3,h16_two36,diag_nonpositive==0,0,1
+C3,h16_two36,barrier ok,1,1
+C3,h16_two36,barrier slack_min>0,<suppressed: no certified bound>,1
+C3,h16_two36,barrier v_min>0,<suppressed: no certified bound>,1
+C3,h16_two36,norm barrier ok,1,1
+C3,h16_two36,"sigma in [0,1]",<suppressed: no certified bound>,1
+C3,h16_two36,info v_max,<suppressed: no certified bound>,
+C3,h16_two36,"info normA_inv in [LB,UB]","9.280943e+04,1.232506e+05",
+C3,h16_two36,info min_rowsum,-4.440892e-16,

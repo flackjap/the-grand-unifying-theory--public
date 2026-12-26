@@ -1,0 +1,8 @@
+# SHA-256 of tool and combiner sources after the runs (2026-12-26T08:27:17Z); expected values: PREREG s3 / README table
+de89d8f03651403a650340b39ffd46c043c03fcce70217da6eea89b79f602924  sim/lab/b6d/alg_bound_s2_t1225-03ddfb/algb2.cpp
+ad84d2f7e81472bf9ba49e3d3adde48f4b93c3610d7a8aace97285f93d9c0cfb  sim/lab/b6d/alg_bound_s2_t1225-03ddfb/qdiag.cpp
+74c4f5d1287a989d487b2e0081089f25a1879ff0a0034d1851a7762b7cd3f04d  sim/lab/b6d/alg_bound_t1224-4a0c60/algb.cpp
+2f876b865049b993cee92ae9d850b0e8b1166885ff6dd5d979a71a28b558b4a4  sim/lab/b6d/e7_two_body_b6d.cpp
+6e55f910612c57df760b8f38812a2cd655e3d535ba852d752f883a68392f72f5  sim/lab/b6d/stage2b/e7_two_body_b6d_bc2.cpp
+41872d25855444fdf11acc300c8af607b98b4b40a3c7b44b5cc0de2d740112f0  sim/lab/b6d/alg_bound_s2_t1225-03ddfb/run_algb2.py
+084828f411cd085d2fac58e0fbcad760c25428da7076c062040aa121de61a0b3  sim/lab/b6d/alg_bound_s3_t1225-91c627/combine.py

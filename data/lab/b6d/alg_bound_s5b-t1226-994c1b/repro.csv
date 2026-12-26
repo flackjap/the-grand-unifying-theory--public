@@ -1,0 +1,14 @@
+cell,rule,committed_source,solve,field,committed,compared,match
+C3,"PREREG s3 rule 2 (tool REPRO, stage-2 byte match)",data/lab/b6d/stage2/ladder.csv:19,h16_two36,E_tot,4.929375182285298e+01,4.929375182285297e+01,0
+C3,"PREREG s3 rule 2 (tool REPRO, stage-2 byte match)",data/lab/b6d/stage2/ladder.csv:19,h16_two36,F_ext,-3.985623945528858e-02,-3.985623945528858e-02,1
+C3,"PREREG s3 rule 2 (tool REPRO, stage-2 byte match)",data/lab/b6d/stage2/ladder.csv:19,h16_two36,F_raw,-3.425436320628967e-02,-3.425436320628967e-02,1
+C3,"PREREG s3 rule 2 (tool REPRO, stage-2 byte match)",data/lab/b6d/stage2/ladder.csv:19,h16_two36,n,40892,40892,1
+C3,"PREREG s3 rule 2 (tool REPRO, stage-2 byte match)",data/lab/b6d/stage2/ladder.csv:19,h16_two36,max_update,9.998447e-12,9.998447e-12,1
+C3,"PREREG s3 rule 2 (tool REPRO, stage-2 byte match)",data/lab/b6d/stage2/ladder.csv:19,h16_two36,res_max,1.561774e-09,1.561774e-09,1
+C3,"PREREG s3 rule 2 (tool REPRO, stage-2 byte match)",data/lab/b6d/stage2/ladder.csv:19,h16_two36,Lr,63.8400000000,63.8400000000,1
+C3,"PREREG s3 rule 2 (tool REPRO, stage-2 byte match)",data/lab/b6d/stage2/ladder.csv:19,h16_two36,S1_omega,0.66396832057552546,0.66396832057552546,1
+C3,"PREREG s3 rule 2 (tool REPRO, stage-2 byte match)",data/lab/b6d/stage2/ladder.csv:19,h16_two36,S1_C_1d,2.0180292287576234,2.0180292287576234,1
+C3,"PREREG s3 rule 2 (derived cell string, stage-2 byte match)",signed estimator vs data/lab/b6d/stage2/verdict.csv:43,S2,X2,1.0881538,1.0881538,1
+C3,"PREREG s3 rule 2 (derived cell string, stage-2 byte match)",estimator vs data/lab/b6d/stage2/verdict.csv:113,S2,X2,1.0881538,1.0881538,1
+C3,"PREREG s3 rule 2 (derived cell string, stage-2 byte match)",margin vs committed,S2,X2,0.011846221,0.011846221,1
+C3,"PREREG s3 rule 1 (qdiag CK field 17, solver run_one cap 1)",data/lab/b6d/stage2/ladder.csv:19,h16_two36,Q_tot,6.016798427072992e+01,6.016798427072992e+01,1

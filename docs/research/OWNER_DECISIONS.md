@@ -2,7 +2,7 @@
 
 Maintained by the research lab. Decisions are resolved only by the owner through the lab's authorization mechanism (`labctl decide`, or a policy change approved with `labctl approve-policy`). A pending decision blocks only the work listed under it.
 
-## Open (11)
+## Open (12)
 
 ### OD-005: For publication wording, may the B4k INDEX-ZERO-PROVEN verdicts that depend on the prospectively fixed minK tolerance (half a printed unit plus 1e-8) be reported as proven, provided the step-1 rule (1e-8) result is shown beside them?
 
@@ -123,6 +123,16 @@ The coordinator follows the stricter rule until the owner decides. The parked B4
 - **Can continue meanwhile:** D2 r26 Section-10 correction task (it reports the question as open); All other technical-report and register finishing work; Cross-provider audits of other sections and the popular article
 - **Needs a policy change:** no
 - Opened 2026-12-23
+
+### OD-016: D2 r31 (task t1226-cf809a, merged) applied only one of 13 technical-report changes it found necessary. Twelve report lines (440, 445, 477, 682, 683, 793, 814, 843, 1107, 1115, 1117, 1118) and the r31 header note still contradict, or fail to qualify against, the merged B6d algebraic-error certificates. One example is a general 'algebraic error not bounded' statement next to the certified P1/S1 excesses. They were deferred only because the edits would make the earlier task checker sim/lab/d2_report/foundfix-t1224-90a972/line_diff.py fail ('rebuilt pre-task text does not match the recorded SHA-256'). That checker is not part of `make verify`. May the lab supersede it with a successor check, so that the prepared edits (sim/lab/d2_r31_b6dalg-t1226-cf809a/edits.py) can be applied in a correction-only task before the 12-28 review package?
+
+- **Significance:** Until this is settled, the technical report contains internal inconsistencies about B6d solver error. The register r22 notes are authoritative, but the report text disagrees with them. Reviewers on 12-28 will see sentences that the merged certificates supersede.
+- **Options:** A: Authorise a dated, hashed successor check. It runs the r30 line_diff.py against its historical pre-task and post-task snapshots, which are reconstructed and hash-verified. It adds a new line-diff check for the r31-deferred edits. The original r30 script stays unchanged and is retained.; B: Keep the r30 checker binding on the live report. Leave the twelve lines as they are, and add a review-package erratum stating that the register r22 notes supersede them.; C: Authorise applying the edits without any successor check, with a fresh cross-provider read of the changed lines only.
+- **Recommended:** A (The r30 checker records what that task changed at that time. Applying it to every later revision of the live report freezes those lines permanently, which is not what it was for. Option A keeps the checker's evidential role intact, because it still verifies r30 against its own snapshots, and it adds an equal or stricter check for the new edits. No acceptance criterion is weakened. Option B is safe but leaves known contradictions in the reviewed text. Option C drops the mechanical check entirely.)
+- **Blocks:** Correction-only application of the twelve deferred B6d algebraic-error report lines and the r31 header note; Consistent B6d solver-error wording in technical report §§4.5, 7.2, 7.3, 7.12, 8 and 11.6 for the 12-28 review package
+- **Can continue meanwhile:** B6d algebraic-error stage 5a (planned now) and stage 5b, which edit no draft; The section-2 draft five-cell qualification under the section-2 checkers; Re-execution of the B6c capped grids G_r40, G_r52 and G_z60 (gap G6 exclusion); All other review-finding closures
+- **Needs a policy change:** no
+- Opened 2026-12-26
 
 ## Resolved (4)
 

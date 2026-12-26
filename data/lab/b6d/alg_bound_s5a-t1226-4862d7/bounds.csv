@@ -1,0 +1,4 @@
+cell,quantity,grid,committed_source,committed_pct,Xhat_pct,margin_pp_rounded_down,B_alg_pp_rounded_up,B_eval_pp_rounded_up,B_tot_pp_rounded_up,enclosure_lo_pct_rounded_down,enclosure_hi_pct_rounded_up,proxy_iv,verdict,reason
+C1,X2,G_ref,data/lab/b6d/stage2/verdict.csv:107,1.08661,1.08660996535,1.339003465e-02,1.583489e-03,4.146e-12,1.583489e-03,1.0850459202,1.0881934535,B_tot=1.584e-03 < |delta_pp cap5000->conv|=0.011492236: True,BOUND-BELOW-MARGIN,
+C2,100|X3-1|,G_r80,data/lab/b6d/stage2b/verdict.csv:37,1.8808,1.88081172166,1.918827833e-02,1.833876e-03,1.355e-06,1.835231e-03,1.8789837476,1.8826469521,(iv) NOT AVAILABLE,BOUND-BELOW-MARGIN,
+C3,X2,G_h16,data/lab/b6d/stage2/verdict.csv:113,1.0881538,,,,,,,,,NOT-RUN (operational),"not run in stage 5a by design (PREREG s3, s6); runtime projection only"

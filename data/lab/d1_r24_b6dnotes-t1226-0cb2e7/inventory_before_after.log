@@ -1,0 +1,10 @@
+D1 r24 (t1226-0cb2e7): release inventory sim/lab/release_inventory-t1222-61f333/inventory.py, unmodified, cwd = copy, --out in $LAB_SCRATCH/ec/inv_{B,A}; B = pre-task copy, A = B + r24 block (sha256 a44ea2259f858d953daea0aa6646836acbe0d5a7c37175af4adddb0ef2f948ab)
+release inventory (tag audit)|B|0|a262557fafe315e6
+release inventory (tag audit)|A|0|a262557fafe315e6
+[B] last line: inventory: done, 0 tag findings
+[A] last line: inventory: done, 0 tag findings
+tag_mismatches.csv: IDENTICAL
+partition_totals.csv: IDENTICAL
+cited_ids.csv: IDENTICAL
+od_blocks.csv: IDENTICAL
+tag findings before: 0, after: 0

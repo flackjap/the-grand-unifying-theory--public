@@ -1,0 +1,34 @@
+{
+ "task": "t1226-994c1b",
+ "invocation_start_utc": "2026-12-26T09:11:51Z",
+ "prereg_sha256": "5f384ea03dcc72654952478a27697a7cbf482e39d6fb79c36cee69394c60210d",
+ "prereg_sealed_utc": "2026-12-26T09:14:08Z",
+ "builds_before_seal": "algb2 and qdiag (against sim/lab/b6d/e7_two_body_b6d.cpp) compiled in $LAB_SCRATCH/s5b/bin at about 09:12Z, both exit 0; not executed before the seal",
+ "pre_seal_dry_run": "none. After the seal and during the batch (09:15Z), combine5b.py was run once on an EMPTY scratch directory to test the counted substitutions: all counts matched; result NOT-CERTIFIED (status file missing)",
+ "batch": {
+  "cmd": "T_END_UTC=2026-12-26T10:11:00Z bash sim/lab/b6d/alg_bound_s5b_t1226-994c1b/run_s5b.sh $LAB_SCRATCH/s5b/bin $LAB_SCRATCH/s5b/raw",
+  "launch": "single runner invocation through the harness run-to-completion mode with exit notification (the harness foreground call is capped at 600 s); REPORT deviation D1",
+  "gate": "GATE t_now=2026-12-26T09:14:15Z T_end=2026-12-26T10:11:00Z remaining_min=56.75 required=45 -> S1 START",
+  "start_utc": "2026-12-26T09:14:15Z",
+  "end_utc": "2026-12-26T09:32:25Z",
+  "runner_exit": 0,
+  "per_process_alarm_s": 2400,
+  "processes_in_parallel": 3,
+  "jobs": [
+   {"name": "h16_two36", "args": "algb2 64 80 0.16 two 36", "exit": 0, "tool_WALL_s": 1089.96},
+   {"name": "GC_h16_two36", "args": "ALGB_GRADCHECK=1 algb2 64 80 0.16 two 36", "exit": 0},
+   {"name": "qdiag_h16_two36", "args": "qdiag G_h16 64 80 0.16 36", "exit": 0}
+  ],
+  "host_load_uptime": {"before": "load averages: 4.42 4.48 4.83 (8 logical CPUs; includes other host activity, not controlled by this task)", "after": "load averages: 2.50 3.35 4.00"},
+  "note": "end times in stamps_s1.txt are the times the runner collected each status (wait in job order), i.e. upper bounds"
+ },
+ "repeat_batches": 0,
+ "combiner": {"cmd": "python3 -I sim/lab/b6d/alg_bound_s5b_t1226-994c1b/combine5b.py data/lab/b6d/alg_bound_s5b-t1226-994c1b/raw data/lab/b6d/alg_bound_s5b-t1226-994c1b", "exit": 0,
+              "verdicts": {"C3": "NOT-CERTIFIED"},
+              "reason": "committed-string reproduction failed: E_tot regenerated 4.929375182285297e+01 vs committed 4.929375182285298e+01 (data/lab/b6d/stage2/ladder.csv:19); all other reproduction rows match"},
+ "regression": {"cmd": "python3 -I sim/lab/b6d/alg_bound_s5b_t1226-994c1b/regress5b.py data/lab/b6d/alg_bound_s5b-t1226-994c1b/raw $LAB_SCRATCH/regress5b",
+                "result": "19 mutations + baseline, 0 failures, exit 0 (after D2/D3); first run with the pre-run placeholder baseline BBM: BASELINE FAIL, 1 failure, exit 1"},
+ "meta_controls": {"cmd": "bash sim/lab/b6d/alg_bound_s5b_t1226-994c1b/meta5b.sh", "MC-A": 1, "MC-B": 1, "MC-C": 1, "MC-D": "0 (non-discriminating, as expected)"},
+ "throughput": {"hypothesis_s5a": "1100-1500 s unloaded, about 2157 s under contention", "measured_tool_WALL_s": 1089.96, "batch_wall_s": 1090},
+ "toolchain": "Apple clang 21.0.0 (clang-2100.3.34.2), g++ -O3 -std=c++17 -Wall, default -ffp-contract; Python 3.14.8"
+}

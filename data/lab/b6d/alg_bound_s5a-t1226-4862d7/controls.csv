@@ -1,0 +1,122 @@
+cell,solve,control,value,result
+C1,ref_two36,"evidence completeness (each mandatory record exactly once, no unexpected record)",complete,PASS
+C1,ref_two36,(iii-d) sign flip F_ext case 0,"NOT DISCRIMINATING (limitation, not a pass)",LIMITATION
+C1,ref_two36,(iii-d) sign flip F_raw case 0,"NOT DISCRIMINATING (limitation, not a pass)",LIMITATION
+C1,ref_two36,(iii-d) sign flip E_tot case 1,"NOT DISCRIMINATING (limitation, not a pass)",LIMITATION
+C1,ref_two36,(iii-d) sign flip F_ext case 1,"NOT DISCRIMINATING (limitation, not a pass)",LIMITATION
+C1,ref_two36,(iii-d) sign flip F_raw case 1,"NOT DISCRIMINATING (limitation, not a pass)",LIMITATION
+C1,ref_two36,(iii-d) sign flip E_tot case 2,"NOT DISCRIMINATING (limitation, not a pass)",LIMITATION
+C1,ref_two36,(iii-d) sign flip F_ext case 2,"NOT DISCRIMINATING (limitation, not a pass)",LIMITATION
+C1,ref_two36,(iii-d) sign flip F_raw case 2,"NOT DISCRIMINATING (limitation, not a pass)",LIMITATION
+C1,ref_two36,(i) assembly |res_tool-res_solver|<=allow,1.560e-15<=1.226e-13,PASS
+C1,ref_two36,(ii) MMS componentwise+crude case 0,max_e_over_v=0.0372 viol=0,PASS
+C1,ref_two36,(ii) MMS componentwise+crude case 1,max_e_over_v=0.0000 viol=0,PASS
+C1,ref_two36,(ii) MMS componentwise+crude case 2,max_e_over_v=0.0007 viol=0,PASS
+C1,ref_two36,(ii-DWR) E_tot case 0,absdev=3.444e-13 rho=1.580e-08,PASS
+C1,ref_two36,(ii-DWR) F_ext case 0,absdev=1.215e-13 rho=1.291e-06,PASS
+C1,ref_two36,(ii-DWR) F_raw case 0,absdev=1.215e-13 rho=1.291e-06,PASS
+C1,ref_two36,(ii-DWR) E_tot case 1,absdev=3.870e-13 rho=1.633e-08,PASS
+C1,ref_two36,(ii-DWR) F_ext case 1,absdev=9.247e-15 rho=2.231e-03,PASS
+C1,ref_two36,(ii-DWR) F_raw case 1,absdev=9.247e-15 rho=2.231e-03,PASS
+C1,ref_two36,(ii-DWR) E_tot case 2,absdev=1.844e-15 rho=2.343e-08,PASS
+C1,ref_two36,(ii-DWR) F_ext case 2,absdev=3.299e-11 rho=4.354e-01,PASS
+C1,ref_two36,(ii-DWR) F_raw case 2,absdev=3.299e-11 rho=4.354e-01,PASS
+C1,ref_two36,(iii-a) shifted barrier rejected,-1.039e-08,PASS
+C1,ref_two36,(iii-b) understated norm rejected,1.902913e+04,PASS
+C1,ref_two36,(iii-c) half barrier rejected,-1.546e-11,PASS
+C1,ref_two36,(iii-d) sign flip rejected E_tot case 0,discriminating,PASS
+C1,ref_two36,GRADCHECK evidence completeness,complete,PASS
+C1,ref_two36,GRADCHECK E_tot affine identity amp=1e-04,dev=2.905e-14 allow=1.796e-09,PASS
+C1,ref_two36,GRADCHECK F_ext/F_raw quadratic identity amp=1e-04,devF=3.052e-17 allowF=3.377e-15 devFraw=3.052e-17 allowFraw=3.352e-15 |q|<=qbar=1,PASS
+C1,ref_two36,GRADCHECK negative control: linear-only (q dropped) rejected amp=1e-04,lin_only_rel=7.094e-01,PASS
+C1,ref_two36,GRADCHECK E_tot affine identity amp=1e-06,dev=1.337e-13 allow=1.796e-09,PASS
+C1,ref_two36,GRADCHECK F_ext/F_raw quadratic identity amp=1e-06,devF=1.095e-17 allowF=2.347e-15 devFraw=1.095e-17 allowFraw=2.322e-15 |q|<=qbar=1,PASS
+C1,ref_two36,GRADCHECK negative control: linear-only (q dropped) rejected amp=1e-06,lin_only_rel=1.887e-02,PASS
+C1,S2,GRADCHECK ratio monotonicity: 300 random box points within corner hull,True,PASS
+C1,S2,(iv) proxy consistency (never the bound),B_tot=1.584e-03 < |delta_pp cap5000->conv|=0.011492236: True,CONSISTENT
+C1,ref_two36,info DWR E_tot,eta=1.15901113282503484e-06 rho=8.887722e-09 qbar=0.000e+00 e_eta=8.879e-09 crude=5.421003e-05 adjoint_sweeps=60000,INFO
+C1,ref_two36,info DWR F_ext,eta=3.29281093619632367e-09 rho=5.330589e-07 qbar=5.330e-07 e_eta=3.900e-11 crude=2.238725e-06 adjoint_sweeps=38000,INFO
+C1,ref_two36,(iv) info v_max vs solver sigma_err_est,1.810158e-06 vs 3.893553e-08,INFO
+C1,ref_two36,"INFO tool REPRO Q_tot vs committed (not gating, PREREG s3 rule 3)",6.018199848099460e+01 vs 6.018199848099460e+01,INFO match=1
+C1,all,raw-record validation (revision 1),valid,PASS
+C1,all,process exit status / status-record consistency (revision 1),"all exit=0, records consistent",PASS
+C2,all,process exit status / runtime gate / status-record consistency (revision 1),"all exit=0, gate passed, records consistent",PASS
+C2,all,raw-record validation (revision 1),valid,PASS
+C2,R23,evidence completeness,complete,PASS
+C2,R24,evidence completeness,complete,PASS
+C2,R25,evidence completeness,complete,PASS
+C2,GC_R24,GRADCHECK evidence completeness,complete,PASS
+C2,R23,(iii-DWR) sign flip F_ext case 0,"NOT DISCRIMINATING (limitation, not a pass)",LIMITATION
+C2,R23,(iii-DWR) sign flip E_tot case 1,"NOT DISCRIMINATING (limitation, not a pass)",LIMITATION
+C2,R23,(iii-DWR) sign flip F_ext case 1,"NOT DISCRIMINATING (limitation, not a pass)",LIMITATION
+C2,R23,(iii-DWR) sign flip E_tot case 2,"NOT DISCRIMINATING (limitation, not a pass)",LIMITATION
+C2,R23,(iii-DWR) sign flip F_ext case 2,"NOT DISCRIMINATING (limitation, not a pass)",LIMITATION
+C2,R23,(i) assembly absdiff<=allow,1.776e-15<=1.233e-13,PASS
+C2,R23,(ii) MMS case 0,max_e_over_v=0.0355 viol=0,PASS
+C2,R23,(ii-DWR) E_tot case 0,absdev=2.558e-13 rho=2.183e-08,PASS
+C2,R23,(iii-DWR) sign flip rejected E_tot case 0,discriminating,PASS
+C2,R23,(ii-DWR) F_ext case 0,absdev=2.281e-13 rho=2.201e-06,PASS
+C2,R23,(ii) MMS case 1,max_e_over_v=0.0000 viol=0,PASS
+C2,R23,(ii-DWR) E_tot case 1,absdev=8.211e-13 rho=2.277e-08,PASS
+C2,R23,(ii-DWR) F_ext case 1,absdev=4.596e-15 rho=6.664e-03,PASS
+C2,R23,(ii) MMS case 2,max_e_over_v=0.0006 viol=0,PASS
+C2,R23,(ii-DWR) E_tot case 2,absdev=1.260e-15 rho=3.525e-08,PASS
+C2,R23,(ii-DWR) F_ext case 2,absdev=3.299e-11 rho=1.287e+00,PASS
+C2,R23,(iii) NEG_a_shifted_barrier rejected,rejected=1;min_slack=-1.318e-08;v_min=-1.681e-07,PASS
+C2,R23,(iii) NEG_b_understated_norm rejected,K=2.615045e+04;lower_bound=5.230090e+04;rejected=1,PASS
+C2,R23,(iii) NEG_c_half_barrier rejected,rejected=1;min_slack=-1.547e-11,PASS
+C2,R23,info DWR E_tot,eta=1.56810246185168231e-06 rho=1.228174e-08 qbar=0.000e+00 e_eta=1.227e-08 crude=7.404856e-05 sweeps=80000,INFO
+C2,R23,info DWR F_ext,eta=-3.14541038260340564e-09 rho=1.587540e-06 qbar=1.587e-06 e_eta=6.281e-11 crude=5.122133e-06 sweeps=52000,INFO
+C2,R23,info WALL s,513.04,INFO
+C2,R24,(iii-DWR) sign flip F_ext case 0,"NOT DISCRIMINATING (limitation, not a pass)",LIMITATION
+C2,R24,(iii-DWR) sign flip E_tot case 1,"NOT DISCRIMINATING (limitation, not a pass)",LIMITATION
+C2,R24,(iii-DWR) sign flip F_ext case 1,"NOT DISCRIMINATING (limitation, not a pass)",LIMITATION
+C2,R24,(iii-DWR) sign flip E_tot case 2,"NOT DISCRIMINATING (limitation, not a pass)",LIMITATION
+C2,R24,(iii-DWR) sign flip F_ext case 2,"NOT DISCRIMINATING (limitation, not a pass)",LIMITATION
+C2,R24,(i) assembly absdiff<=allow,1.557e-15<=1.233e-13,PASS
+C2,R24,(ii) MMS case 0,max_e_over_v=0.0355 viol=0,PASS
+C2,R24,(ii-DWR) E_tot case 0,absdev=1.746e-13 rho=2.181e-08,PASS
+C2,R24,(iii-DWR) sign flip rejected E_tot case 0,discriminating,PASS
+C2,R24,(ii-DWR) F_ext case 0,absdev=2.155e-13 rho=2.206e-06,PASS
+C2,R24,(ii) MMS case 1,max_e_over_v=0.0000 viol=0,PASS
+C2,R24,(ii-DWR) E_tot case 1,absdev=2.130e-12 rho=2.276e-08,PASS
+C2,R24,(ii-DWR) F_ext case 1,absdev=1.363e-14 rho=6.676e-03,PASS
+C2,R24,(ii) MMS case 2,max_e_over_v=0.0006 viol=0,PASS
+C2,R24,(ii-DWR) E_tot case 2,absdev=6.069e-15 rho=3.523e-08,PASS
+C2,R24,(ii-DWR) F_ext case 2,absdev=3.299e-11 rho=1.290e+00,PASS
+C2,R24,(iii) NEG_a_shifted_barrier rejected,rejected=1;min_slack=-1.329e-08;v_min=-1.639e-07,PASS
+C2,R24,(iii) NEG_b_understated_norm rejected,K=2.614796e+04;lower_bound=5.229593e+04;rejected=1,PASS
+C2,R24,(iii) NEG_c_half_barrier rejected,rejected=1;min_slack=-1.545e-11,PASS
+C2,R24,info DWR E_tot,eta=1.56713774333300762e-06 rho=1.227448e-08 qbar=0.000e+00 e_eta=1.226e-08 crude=7.400219e-05 sweeps=80000,INFO
+C2,R24,info DWR F_ext,eta=-2.04842437836322661e-09 rho=1.591041e-06 qbar=1.591e-06 e_eta=5.842e-11 crude=5.011827e-06 sweeps=50000,INFO
+C2,R24,info WALL s,508.02,INFO
+C2,R25,(iii-DWR) sign flip F_ext case 0,"NOT DISCRIMINATING (limitation, not a pass)",LIMITATION
+C2,R25,(iii-DWR) sign flip E_tot case 1,"NOT DISCRIMINATING (limitation, not a pass)",LIMITATION
+C2,R25,(iii-DWR) sign flip F_ext case 1,"NOT DISCRIMINATING (limitation, not a pass)",LIMITATION
+C2,R25,(iii-DWR) sign flip E_tot case 2,"NOT DISCRIMINATING (limitation, not a pass)",LIMITATION
+C2,R25,(iii-DWR) sign flip F_ext case 2,"NOT DISCRIMINATING (limitation, not a pass)",LIMITATION
+C2,R25,(i) assembly absdiff<=allow,3.553e-15<=1.233e-13,PASS
+C2,R25,(ii) MMS case 0,max_e_over_v=0.0354 viol=0,PASS
+C2,R25,(ii-DWR) E_tot case 0,absdev=2.418e-13 rho=2.180e-08,PASS
+C2,R25,(iii-DWR) sign flip rejected E_tot case 0,discriminating,PASS
+C2,R25,(ii-DWR) F_ext case 0,absdev=2.647e-13 rho=2.210e-06,PASS
+C2,R25,(ii) MMS case 1,max_e_over_v=0.0000 viol=0,PASS
+C2,R25,(ii-DWR) E_tot case 1,absdev=9.045e-13 rho=2.275e-08,PASS
+C2,R25,(ii-DWR) F_ext case 1,absdev=2.516e-15 rho=6.689e-03,PASS
+C2,R25,(ii) MMS case 2,max_e_over_v=0.0006 viol=0,PASS
+C2,R25,(ii-DWR) E_tot case 2,absdev=2.409e-15 rho=3.522e-08,PASS
+C2,R25,(ii-DWR) F_ext case 2,absdev=3.299e-11 rho=1.292e+00,PASS
+C2,R25,(iii) NEG_a_shifted_barrier rejected,rejected=1;min_slack=-1.339e-08;v_min=-1.606e-07,PASS
+C2,R25,(iii) NEG_b_understated_norm rejected,K=2.614738e+04;lower_bound=5.229475e+04;rejected=1,PASS
+C2,R25,(iii) NEG_c_half_barrier rejected,rejected=1;min_slack=-1.543e-11,PASS
+C2,R25,info DWR E_tot,eta=1.56585929627702536e-06 rho=1.226869e-08 qbar=0.000e+00 e_eta=1.225e-08 crude=7.394081e-05 sweeps=80000,INFO
+C2,R25,info DWR F_ext,eta=-1.15977550848692118e-09 rho=1.593483e-06 qbar=1.593e-06 e_eta=5.533e-11 crude=4.903129e-06 sweeps=46000,INFO
+C2,R25,info WALL s,496.99,INFO
+C2,GC_R24,GRADCHECK E amp=1e-04 |dE-gEd|<=4g(N+24)|E|+1e-6|gEd|,2.867e-13<=4.446e-09,PASS
+C2,GC_R24,GRADCHECK F amp=1e-04 relF<=1e-6 and q_le_qbar,relF=1.083e-12 q_le_qbar=1,PASS
+C2,GC_R24,GRADCHECK negative control linear-only rejected amp=1e-04 (|q|/|dF|>1e-6),7.117e-01,PASS
+C2,GC_R24,GRADCHECK E amp=1e-06 |dE-gEd|<=4g(N+24)|E|+1e-6|gEd|,9.254e-14<=4.429e-09,PASS
+C2,GC_R24,GRADCHECK F amp=1e-06 relF<=1e-6 and q_le_qbar,relF=2.959e-09 q_le_qbar=1,PASS
+C2,GC_R24,GRADCHECK negative control linear-only rejected amp=1e-06 (|q|/|dF|>1e-6),1.721e-02,PASS
+C2,cell,GRADCHECK ratio monotonicity: 300 random box points within corner hull,True,PASS
+C2,cell,(iv) proxy falsification test: no stage2c tolerance row for G_r80 (PREREG s5a s3),B_tot=1.836e-03,NOT AVAILABLE

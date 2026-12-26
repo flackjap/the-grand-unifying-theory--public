@@ -1,0 +1,5 @@
+Repository checks on a scratch copy of the r1 tree (rsync of the workspace without data/lab/scratch and .lab), 2026-12-26, revision r1; summary lines only.
+make verify: exit 0; SUMMARY: 30 passed, 0 failed
+make replay-check: exit 0; REPLAY REGRESSION CHECKS: 82 passed, 0 failed; BOUNDARY SELF-TEST SUMMARY: 11/11 discriminating controls passed; --self-test-fail case 81 passed, 1 failed, exit 1 as required
+make stage0-verify: exit 0; VERIFIED OK, both optimization levels; corruption negative control PASS at both levels
+Toolchain: Python 3.14.8. C++ compiler as recorded in r0: Apple clang version 21.0.0 (clang-2100.3.34.2); in r1, g++ --version could not write its xcrun cache in this sandbox and printed no version.

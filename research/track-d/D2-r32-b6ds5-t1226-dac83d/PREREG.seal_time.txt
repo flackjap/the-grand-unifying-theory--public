@@ -1,0 +1,1 @@
+sealed 2026-12-26T10:15:24Z, before any draft edit; verify: (cd research/track-d/D2-r32-b6ds5-t1226-dac83d && shasum -a 256 -c PREREG.sha256.txt)

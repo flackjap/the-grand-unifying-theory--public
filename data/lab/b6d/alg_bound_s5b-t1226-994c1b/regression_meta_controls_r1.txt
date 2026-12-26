@@ -1,0 +1,126 @@
+# Regression meta-controls, stage 5b, revision 1
+# Part P = PREREG s5 meta-controls as sealed; Part S = supplementary (r1, not preregistered)
+## P-A (PREREG s5 (A)): inflate decisive DWR rho (DWR:F_ext rho -> 1e-2) on a scratch copy of the REAL raw; regression must fail
+BASELINE,PASS,verdicts={'C3': 'NOT-CERTIFIED'},expected={'C3': 'NOT-CERTIFIED'},byte_mismatch=[],independent=[...],leaks=[]
+SUMMARY,19 mutations + baseline,0 failures
+P-A exit=0 (preregistered expectation: exit 1)
+## P-B (PREREG s5 (B)): suppress disabled; baseline is not a bound verdict, so applied to the forced-certificate synthetic case
+BASELINE,PASS,verdicts={'C3': 'BOUND-(category withheld)'},expected={'C3': ['BOUND-(category withheld)', 'BOUND-(category withheld)']},byte_mismatch=[],independent=0 problem(s),leaks=[]
+m01,FAIL,REPRO F_raw last digit,C3=NOT-CERTIFIED,allowed=['NOT-CERTIFIED'],leaks=['bounds.csv:C3', 'stdout:C3']
+m02,FAIL,REPRO E_tot last digit,C3=NOT-CERTIFIED,allowed=['NOT-CERTIFIED'],leaks=['bounds.csv:C3', 'stdout:C3']
+m03,FAIL,REPRO F_ext last digit,C3=NOT-CERTIFIED,allowed=['NOT-CERTIFIED'],leaks=['bounds.csv:C3', 'stdout:C3']
+m04,FAIL,qdiag CK Q_tot (field 17) last digit,C3=NOT-CERTIFIED,allowed=['NOT-CERTIFIED'],leaks=['bounds.csv:C3', 'stdout:C3']
+m05,FAIL,BARRIER_E ok=0,C3=NOT-CERTIFIED,allowed=['NOT-CERTIFIED'],leaks=['bounds.csv:C3', 'stdout:C3']
+m06,FAIL,PREMISE offdiag_positive=1,C3=NOT-CERTIFIED,allowed=['NOT-CERTIFIED'],leaks=['bounds.csv:C3', 'stdout:C3']
+m09,FAIL,GRADCHECK passF=0,C3=NOT-CERTIFIED,allowed=['NOT-CERTIFIED'],leaks=['bounds.csv:C3', 'stdout:C3']
+m10,FAIL,MMS case 0 pass=0,C3=NOT-CERTIFIED,allowed=['NOT-CERTIFIED'],leaks=['bounds.csv:C3', 'stdout:C3']
+m11,FAIL,NEG_a rejected=0,C3=NOT-CERTIFIED,allowed=['NOT-CERTIFIED'],leaks=['bounds.csv:C3', 'stdout:C3']
+m12,FAIL,NEG_c rejected=0,C3=NOT-CERTIFIED,allowed=['NOT-CERTIFIED'],leaks=['bounds.csv:C3', 'stdout:C3']
+m14,FAIL,status: h16_two36 exit=142 (alarm),C3=NOT-RUN (operational),allowed=['NOT-RUN (operational)'],leaks=['bounds.csv:C3', 'stdout:C3']
+m15,FAIL,status: h16_two36 exit=1,C3=NOT-RUN (operational),allowed=['NOT-RUN (operational)'],leaks=['bounds.csv:C3', 'stdout:C3']
+m16,FAIL,status: qdiag_h16_two36 exit=1,C3=NOT-RUN (operational),allowed=['NOT-RUN (operational)'],leaks=['bounds.csv:C3', 'stdout:C3']
+m17,FAIL,status file missing,C3=NOT-CERTIFIED,allowed=['NOT-CERTIFIED'],leaks=['bounds.csv:C3', 'stdout:C3']
+m18,FAIL,gate START -> NOT-RUN with remaining 10.00,C3=NOT-RUN (operational),allowed=['NOT-RUN (operational)'],leaks=['bounds.csv:C3', 'stdout:C3']
+SUMMARY,19 mutations + baseline,15 failures
+P-B exit=1 (preregistered expectation: exit 1)
+## S-0: synthetic forced-certificate case, unmodified scripts; bound path must be reached and regression must pass
+BASELINE,PASS,verdicts={'C3': 'BOUND-(category withheld)'},expected={'C3': ['BOUND-(category withheld)', 'BOUND-(category withheld)']},byte_mismatch=[],independent=0 problem(s),leaks=[]
+SUMMARY,19 mutations + baseline,0 failures
+S-0 exit=0 (expected 0)
+## S-A: DWR:F_ext rho -> 1e-2 on the synthetic case (PREREG (A) on a bound baseline); regression must fail
+BASELINE,FAIL,verdicts={'C3': 'BOUND-(category withheld)'},expected={'C3': ['BOUND-(category withheld)', 'BOUND-(category withheld)']},byte_mismatch=['bounds.csv'],independent=0 problem(s),leaks=[]
+SUMMARY,19 mutations + baseline,1 failures
+S-A exit=1 (expected 1)
+## S-B: all three suppression steps disabled, synthetic case; regression must fail
+BASELINE,PASS,verdicts={'C3': 'BOUND-(category withheld)'},expected={'C3': ['BOUND-(category withheld)', 'BOUND-(category withheld)']},byte_mismatch=[],independent=0 problem(s),leaks=[]
+m01,FAIL,REPRO F_raw last digit,C3=NOT-CERTIFIED,allowed=['NOT-CERTIFIED'],leaks=['bounds.csv:C3', 'stdout:C3', 'controls.csv:value:C3:(i) assembly |res_tool-r', 'controls.csv:value:C3:(ii) MMS compon
+m02,FAIL,REPRO E_tot last digit,C3=NOT-CERTIFIED,allowed=['NOT-CERTIFIED'],leaks=['bounds.csv:C3', 'stdout:C3', 'controls.csv:value:C3:(i) assembly |res_tool-r', 'controls.csv:value:C3:(ii) MMS compon
+m03,FAIL,REPRO F_ext last digit,C3=NOT-CERTIFIED,allowed=['NOT-CERTIFIED'],leaks=['bounds.csv:C3', 'stdout:C3', 'controls.csv:value:C3:(i) assembly |res_tool-r', 'controls.csv:value:C3:(ii) MMS compon
+m04,FAIL,qdiag CK Q_tot (field 17) last digit,C3=NOT-CERTIFIED,allowed=['NOT-CERTIFIED'],leaks=['bounds.csv:C3', 'stdout:C3', 'controls.csv:value:C3:(i) assembly |res_tool-r', 'controls.csv:value:C3:(
+m05,FAIL,BARRIER_E ok=0,C3=NOT-CERTIFIED,allowed=['NOT-CERTIFIED'],leaks=['bounds.csv:C3', 'stdout:C3', 'controls.csv:value:C3:(i) assembly |res_tool-r', 'controls.csv:value:C3:(ii) MMS componentwise+
+m06,FAIL,PREMISE offdiag_positive=1,C3=NOT-CERTIFIED,allowed=['NOT-CERTIFIED'],leaks=['bounds.csv:C3', 'stdout:C3', 'controls.csv:value:C3:(i) assembly |res_tool-r', 'controls.csv:value:C3:(ii) MMS co
+m07,FAIL,WALL record removed,C3=NOT-CERTIFIED,allowed=['NOT-CERTIFIED', 'NOT-RUN (operational)'],leaks=['controls.csv:value:C3:GRADCHECK E_tot affine i', 'controls.csv:value:C3:GRADCHECK F_ext/F_raw q
+m08,FAIL,GRADCHECK file removed,C3=NOT-CERTIFIED,allowed=['NOT-CERTIFIED', 'NOT-RUN (operational)'],leaks=['controls.csv:value:C3:(i) assembly |res_tool-r', 'controls.csv:value:C3:(ii) MMS componentwi
+m09,FAIL,GRADCHECK passF=0,C3=NOT-CERTIFIED,allowed=['NOT-CERTIFIED'],leaks=['bounds.csv:C3', 'stdout:C3', 'controls.csv:value:C3:(i) assembly |res_tool-r', 'controls.csv:value:C3:(ii) MMS componentwi
+m10,FAIL,MMS case 0 pass=0,C3=NOT-CERTIFIED,allowed=['NOT-CERTIFIED'],leaks=['bounds.csv:C3', 'stdout:C3', 'controls.csv:value:C3:(i) assembly |res_tool-r', 'controls.csv:value:C3:(ii) MMS componentwi
+m11,FAIL,NEG_a rejected=0,C3=NOT-CERTIFIED,allowed=['NOT-CERTIFIED'],leaks=['bounds.csv:C3', 'stdout:C3', 'controls.csv:value:C3:(i) assembly |res_tool-r', 'controls.csv:value:C3:(ii) MMS componentwis
+m12,FAIL,NEG_c rejected=0,C3=NOT-CERTIFIED,allowed=['NOT-CERTIFIED'],leaks=['bounds.csv:C3', 'stdout:C3', 'controls.csv:value:C3:(i) assembly |res_tool-r', 'controls.csv:value:C3:(ii) MMS componentwis
+m14,FAIL,status: h16_two36 exit=142 (alarm),C3=NOT-RUN (operational),allowed=['NOT-RUN (operational)'],leaks=['bounds.csv:C3', 'stdout:C3', 'controls.csv:value:C3:(i) assembly |res_tool-r', 'controls.
+m15,FAIL,status: h16_two36 exit=1,C3=NOT-RUN (operational),allowed=['NOT-RUN (operational)'],leaks=['bounds.csv:C3', 'stdout:C3', 'controls.csv:value:C3:(i) assembly |res_tool-r', 'controls.csv:value:
+m16,FAIL,status: qdiag_h16_two36 exit=1,C3=NOT-RUN (operational),allowed=['NOT-RUN (operational)'],leaks=['bounds.csv:C3', 'stdout:C3', 'controls.csv:value:C3:(i) assembly |res_tool-r', 'controls.csv:
+m17,FAIL,status file missing,C3=NOT-CERTIFIED,allowed=['NOT-CERTIFIED'],leaks=['bounds.csv:C3', 'stdout:C3', 'controls.csv:value:C3:(i) assembly |res_tool-r', 'controls.csv:value:C3:(ii) MMS component
+m18,FAIL,gate START -> NOT-RUN with remaining 10.00,C3=NOT-RUN (operational),allowed=['NOT-RUN (operational)'],leaks=['bounds.csv:C3', 'stdout:C3', 'controls.csv:value:C3:(i) assembly |res_tool-r', 'c
+m19,FAIL,main output file removed,C3=NOT-CERTIFIED,allowed=['NOT-CERTIFIED', 'NOT-RUN (operational)'],leaks=['controls.csv:value:C3:GRADCHECK E_tot affine i', 'controls.csv:value:C3:GRADCHECK F_ext/F_
+SUMMARY,19 mutations + baseline,18 failures
+S-B exit=1 (expected 1)
+## S-C: only suppress_iter disabled (r1 addition), REAL raw; regression must fail (R1 leak detector discriminates)
+BASELINE,FAIL,verdicts={'C3': 'NOT-CERTIFIED'},expected={'C3': 'NOT-CERTIFIED'},byte_mismatch=['premise_checks.csv'],independent=[...],leaks=['controls.csv:value:C3:(i) assembly |res_tool-r', 'control
+m01,FAIL,REPRO F_raw last digit,C3=NOT-CERTIFIED,allowed=['NOT-CERTIFIED'],leaks=['controls.csv:value:C3:(i) assembly |res_tool-r', 'controls.csv:value:C3:(ii) MMS componentwise+c', 'controls.csv:valu
+m02,FAIL,REPRO E_tot last digit,C3=NOT-CERTIFIED,allowed=['NOT-CERTIFIED'],leaks=['controls.csv:value:C3:(i) assembly |res_tool-r', 'controls.csv:value:C3:(ii) MMS componentwise+c', 'controls.csv:valu
+m03,FAIL,REPRO F_ext last digit,C3=NOT-CERTIFIED,allowed=['NOT-CERTIFIED'],leaks=['controls.csv:value:C3:(i) assembly |res_tool-r', 'controls.csv:value:C3:(ii) MMS componentwise+c', 'controls.csv:valu
+m04,FAIL,qdiag CK Q_tot (field 17) last digit,C3=NOT-CERTIFIED,allowed=['NOT-CERTIFIED'],leaks=['controls.csv:value:C3:(i) assembly |res_tool-r', 'controls.csv:value:C3:(ii) MMS componentwise+c', 'con
+m05,FAIL,BARRIER_E ok=0,C3=NOT-CERTIFIED,allowed=['NOT-CERTIFIED'],leaks=['controls.csv:value:C3:(i) assembly |res_tool-r', 'controls.csv:value:C3:(ii) MMS componentwise+c', 'controls.csv:value:C3:(ii
+m06,FAIL,PREMISE offdiag_positive=1,C3=NOT-CERTIFIED,allowed=['NOT-CERTIFIED'],leaks=['controls.csv:value:C3:(i) assembly |res_tool-r', 'controls.csv:value:C3:(ii) MMS componentwise+c', 'controls.csv:
+m07,FAIL,WALL record removed,C3=NOT-CERTIFIED,allowed=['NOT-CERTIFIED', 'NOT-RUN (operational)'],leaks=['controls.csv:value:C3:GRADCHECK E_tot affine i', 'controls.csv:value:C3:GRADCHECK F_ext/F_raw q
+m08,FAIL,GRADCHECK file removed,C3=NOT-CERTIFIED,allowed=['NOT-CERTIFIED', 'NOT-RUN (operational)'],leaks=['controls.csv:value:C3:(i) assembly |res_tool-r', 'controls.csv:value:C3:(ii) MMS componentwi
+m09,FAIL,GRADCHECK passF=0,C3=NOT-CERTIFIED,allowed=['NOT-CERTIFIED'],leaks=['controls.csv:value:C3:(i) assembly |res_tool-r', 'controls.csv:value:C3:(ii) MMS componentwise+c', 'controls.csv:value:C3:
+m10,FAIL,MMS case 0 pass=0,C3=NOT-CERTIFIED,allowed=['NOT-CERTIFIED'],leaks=['controls.csv:value:C3:(i) assembly |res_tool-r', 'controls.csv:value:C3:(ii) MMS componentwise+c', 'controls.csv:value:C3:
+m11,FAIL,NEG_a rejected=0,C3=NOT-CERTIFIED,allowed=['NOT-CERTIFIED'],leaks=['controls.csv:value:C3:(i) assembly |res_tool-r', 'controls.csv:value:C3:(ii) MMS componentwise+c', 'controls.csv:value:C3:(
+m12,FAIL,NEG_c rejected=0,C3=NOT-CERTIFIED,allowed=['NOT-CERTIFIED'],leaks=['controls.csv:value:C3:(i) assembly |res_tool-r', 'controls.csv:value:C3:(ii) MMS componentwise+c', 'controls.csv:value:C3:(
+m13,FAIL,DWR:F_ext rho inflated to 1e-2,C3=NOT-CERTIFIED,allowed=['BOUND-EXCEEDS-MARGIN', 'NOT-CERTIFIED'],leaks=['controls.csv:value:C3:(i) assembly |res_tool-r', 'controls.csv:value:C3:(ii) MMS comp
+m14,FAIL,status: h16_two36 exit=142 (alarm),C3=NOT-RUN (operational),allowed=['NOT-RUN (operational)'],leaks=['controls.csv:value:C3:(i) assembly |res_tool-r', 'controls.csv:value:C3:(ii) MMS componen
+m15,FAIL,status: h16_two36 exit=1,C3=NOT-RUN (operational),allowed=['NOT-RUN (operational)'],leaks=['controls.csv:value:C3:(i) assembly |res_tool-r', 'controls.csv:value:C3:(ii) MMS componentwise+c', 
+m16,FAIL,status: qdiag_h16_two36 exit=1,C3=NOT-RUN (operational),allowed=['NOT-RUN (operational)'],leaks=['controls.csv:value:C3:(i) assembly |res_tool-r', 'controls.csv:value:C3:(ii) MMS componentwis
+m17,FAIL,status file missing,C3=NOT-CERTIFIED,allowed=['NOT-CERTIFIED'],leaks=['controls.csv:value:C3:(i) assembly |res_tool-r', 'controls.csv:value:C3:(ii) MMS componentwise+c', 'controls.csv:value:C
+m18,FAIL,gate START -> NOT-RUN with remaining 10.00,C3=NOT-RUN (operational),allowed=['NOT-RUN (operational)'],leaks=['controls.csv:value:C3:(i) assembly |res_tool-r', 'controls.csv:value:C3:(ii) MMS 
+m19,FAIL,main output file removed,C3=NOT-CERTIFIED,allowed=['NOT-CERTIFIED', 'NOT-RUN (operational)'],leaks=['controls.csv:value:C3:GRADCHECK E_tot affine i', 'controls.csv:value:C3:GRADCHECK F_ext/F_
+SUMMARY,19 mutations + baseline,20 failures
+S-C exit=1 (expected 1)
+## S-D: only suppress_iter disabled, synthetic case (mutated cells lose the bound verdict); regression must fail
+BASELINE,PASS,verdicts={'C3': 'BOUND-(category withheld)'},expected={'C3': ['BOUND-(category withheld)', 'BOUND-(category withheld)']},byte_mismatch=[],independent=0 problem(s),leaks=[]
+m01,FAIL,REPRO F_raw last digit,C3=NOT-CERTIFIED,allowed=['NOT-CERTIFIED'],leaks=['controls.csv:value:C3:(i) assembly |res_tool-r', 'controls.csv:value:C3:(ii) MMS componentwise+c', 'controls.csv:valu
+m02,FAIL,REPRO E_tot last digit,C3=NOT-CERTIFIED,allowed=['NOT-CERTIFIED'],leaks=['controls.csv:value:C3:(i) assembly |res_tool-r', 'controls.csv:value:C3:(ii) MMS componentwise+c', 'controls.csv:valu
+m03,FAIL,REPRO F_ext last digit,C3=NOT-CERTIFIED,allowed=['NOT-CERTIFIED'],leaks=['controls.csv:value:C3:(i) assembly |res_tool-r', 'controls.csv:value:C3:(ii) MMS componentwise+c', 'controls.csv:valu
+m04,FAIL,qdiag CK Q_tot (field 17) last digit,C3=NOT-CERTIFIED,allowed=['NOT-CERTIFIED'],leaks=['controls.csv:value:C3:(i) assembly |res_tool-r', 'controls.csv:value:C3:(ii) MMS componentwise+c', 'con
+m05,FAIL,BARRIER_E ok=0,C3=NOT-CERTIFIED,allowed=['NOT-CERTIFIED'],leaks=['controls.csv:value:C3:(i) assembly |res_tool-r', 'controls.csv:value:C3:(ii) MMS componentwise+c', 'controls.csv:value:C3:(ii
+m06,FAIL,PREMISE offdiag_positive=1,C3=NOT-CERTIFIED,allowed=['NOT-CERTIFIED'],leaks=['controls.csv:value:C3:(i) assembly |res_tool-r', 'controls.csv:value:C3:(ii) MMS componentwise+c', 'controls.csv:
+m07,FAIL,WALL record removed,C3=NOT-CERTIFIED,allowed=['NOT-CERTIFIED', 'NOT-RUN (operational)'],leaks=['controls.csv:value:C3:GRADCHECK E_tot affine i', 'controls.csv:value:C3:GRADCHECK F_ext/F_raw q
+m08,FAIL,GRADCHECK file removed,C3=NOT-CERTIFIED,allowed=['NOT-CERTIFIED', 'NOT-RUN (operational)'],leaks=['controls.csv:value:C3:(i) assembly |res_tool-r', 'controls.csv:value:C3:(ii) MMS componentwi
+m09,FAIL,GRADCHECK passF=0,C3=NOT-CERTIFIED,allowed=['NOT-CERTIFIED'],leaks=['controls.csv:value:C3:(i) assembly |res_tool-r', 'controls.csv:value:C3:(ii) MMS componentwise+c', 'controls.csv:value:C3:
+m10,FAIL,MMS case 0 pass=0,C3=NOT-CERTIFIED,allowed=['NOT-CERTIFIED'],leaks=['controls.csv:value:C3:(i) assembly |res_tool-r', 'controls.csv:value:C3:(ii) MMS componentwise+c', 'controls.csv:value:C3:
+m11,FAIL,NEG_a rejected=0,C3=NOT-CERTIFIED,allowed=['NOT-CERTIFIED'],leaks=['controls.csv:value:C3:(i) assembly |res_tool-r', 'controls.csv:value:C3:(ii) MMS componentwise+c', 'controls.csv:value:C3:(
+m12,FAIL,NEG_c rejected=0,C3=NOT-CERTIFIED,allowed=['NOT-CERTIFIED'],leaks=['controls.csv:value:C3:(i) assembly |res_tool-r', 'controls.csv:value:C3:(ii) MMS componentwise+c', 'controls.csv:value:C3:(
+m14,FAIL,status: h16_two36 exit=142 (alarm),C3=NOT-RUN (operational),allowed=['NOT-RUN (operational)'],leaks=['controls.csv:value:C3:(i) assembly |res_tool-r', 'controls.csv:value:C3:(ii) MMS componen
+m15,FAIL,status: h16_two36 exit=1,C3=NOT-RUN (operational),allowed=['NOT-RUN (operational)'],leaks=['controls.csv:value:C3:(i) assembly |res_tool-r', 'controls.csv:value:C3:(ii) MMS componentwise+c', 
+m16,FAIL,status: qdiag_h16_two36 exit=1,C3=NOT-RUN (operational),allowed=['NOT-RUN (operational)'],leaks=['controls.csv:value:C3:(i) assembly |res_tool-r', 'controls.csv:value:C3:(ii) MMS componentwis
+m17,FAIL,status file missing,C3=NOT-CERTIFIED,allowed=['NOT-CERTIFIED'],leaks=['controls.csv:value:C3:(i) assembly |res_tool-r', 'controls.csv:value:C3:(ii) MMS componentwise+c', 'controls.csv:value:C
+m18,FAIL,gate START -> NOT-RUN with remaining 10.00,C3=NOT-RUN (operational),allowed=['NOT-RUN (operational)'],leaks=['controls.csv:value:C3:(i) assembly |res_tool-r', 'controls.csv:value:C3:(ii) MMS 
+m19,FAIL,main output file removed,C3=NOT-CERTIFIED,allowed=['NOT-CERTIFIED', 'NOT-RUN (operational)'],leaks=['controls.csv:value:C3:GRADCHECK E_tot affine i', 'controls.csv:value:C3:GRADCHECK F_ext/F_
+SUMMARY,19 mutations + baseline,18 failures
+S-D exit=1 (expected 1)
+## S-E: only suppress_more disabled, REAL raw (r0 MC-C repeated with r1 scripts); regression must fail
+BASELINE,FAIL,verdicts={'C3': 'NOT-CERTIFIED'},expected={'C3': 'NOT-CERTIFIED'},byte_mismatch=[],independent=[...],leaks=['controls.csv:C3:(iv) proxy consisten', 'controls.csv:C3:info DWR E_tot', 'con
+m01,FAIL,REPRO F_raw last digit,C3=NOT-CERTIFIED,allowed=['NOT-CERTIFIED'],leaks=['controls.csv:C3:(iv) proxy consisten', 'controls.csv:C3:info DWR E_tot', 'controls.csv:C3:info DWR F_ext']
+m02,FAIL,REPRO E_tot last digit,C3=NOT-CERTIFIED,allowed=['NOT-CERTIFIED'],leaks=['controls.csv:C3:(iv) proxy consisten', 'controls.csv:C3:info DWR E_tot', 'controls.csv:C3:info DWR F_ext']
+m03,FAIL,REPRO F_ext last digit,C3=NOT-CERTIFIED,allowed=['NOT-CERTIFIED'],leaks=['controls.csv:C3:(iv) proxy consisten', 'controls.csv:C3:info DWR E_tot', 'controls.csv:C3:info DWR F_ext']
+m04,FAIL,qdiag CK Q_tot (field 17) last digit,C3=NOT-CERTIFIED,allowed=['NOT-CERTIFIED'],leaks=['controls.csv:C3:(iv) proxy consisten', 'controls.csv:C3:info DWR E_tot', 'controls.csv:C3:info DWR F_ex
+m05,FAIL,BARRIER_E ok=0,C3=NOT-CERTIFIED,allowed=['NOT-CERTIFIED'],leaks=['controls.csv:C3:(iv) proxy consisten', 'controls.csv:C3:info DWR E_tot', 'controls.csv:C3:info DWR F_ext']
+m06,FAIL,PREMISE offdiag_positive=1,C3=NOT-CERTIFIED,allowed=['NOT-CERTIFIED'],leaks=['controls.csv:C3:(iv) proxy consisten', 'controls.csv:C3:info DWR E_tot', 'controls.csv:C3:info DWR F_ext']
+m08,FAIL,GRADCHECK file removed,C3=NOT-CERTIFIED,allowed=['NOT-CERTIFIED', 'NOT-RUN (operational)'],leaks=['controls.csv:C3:info DWR E_tot', 'controls.csv:C3:info DWR F_ext']
+m09,FAIL,GRADCHECK passF=0,C3=NOT-CERTIFIED,allowed=['NOT-CERTIFIED'],leaks=['controls.csv:C3:(iv) proxy consisten', 'controls.csv:C3:info DWR E_tot', 'controls.csv:C3:info DWR F_ext']
+m10,FAIL,MMS case 0 pass=0,C3=NOT-CERTIFIED,allowed=['NOT-CERTIFIED'],leaks=['controls.csv:C3:(iv) proxy consisten', 'controls.csv:C3:info DWR E_tot', 'controls.csv:C3:info DWR F_ext']
+m11,FAIL,NEG_a rejected=0,C3=NOT-CERTIFIED,allowed=['NOT-CERTIFIED'],leaks=['controls.csv:C3:(iv) proxy consisten', 'controls.csv:C3:info DWR E_tot', 'controls.csv:C3:info DWR F_ext']
+m12,FAIL,NEG_c rejected=0,C3=NOT-CERTIFIED,allowed=['NOT-CERTIFIED'],leaks=['controls.csv:C3:(iv) proxy consisten', 'controls.csv:C3:info DWR E_tot', 'controls.csv:C3:info DWR F_ext']
+m13,FAIL,DWR:F_ext rho inflated to 1e-2,C3=NOT-CERTIFIED,allowed=['BOUND-EXCEEDS-MARGIN', 'NOT-CERTIFIED'],leaks=['controls.csv:C3:(iv) proxy consisten', 'controls.csv:C3:info DWR E_tot', 'controls.cs
+m14,FAIL,status: h16_two36 exit=142 (alarm),C3=NOT-RUN (operational),allowed=['NOT-RUN (operational)'],leaks=['controls.csv:C3:(iv) proxy consisten', 'controls.csv:C3:info DWR E_tot', 'controls.csv:C3
+m15,FAIL,status: h16_two36 exit=1,C3=NOT-RUN (operational),allowed=['NOT-RUN (operational)'],leaks=['controls.csv:C3:(iv) proxy consisten', 'controls.csv:C3:info DWR E_tot', 'controls.csv:C3:info DWR 
+m16,FAIL,status: qdiag_h16_two36 exit=1,C3=NOT-RUN (operational),allowed=['NOT-RUN (operational)'],leaks=['controls.csv:C3:(iv) proxy consisten', 'controls.csv:C3:info DWR E_tot', 'controls.csv:C3:inf
+m17,FAIL,status file missing,C3=NOT-CERTIFIED,allowed=['NOT-CERTIFIED'],leaks=['controls.csv:C3:(iv) proxy consisten', 'controls.csv:C3:info DWR E_tot', 'controls.csv:C3:info DWR F_ext']
+m18,FAIL,gate START -> NOT-RUN with remaining 10.00,C3=NOT-RUN (operational),allowed=['NOT-RUN (operational)'],leaks=['controls.csv:C3:(iv) proxy consisten', 'controls.csv:C3:info DWR E_tot', 'control
+SUMMARY,19 mutations + baseline,18 failures
+S-E exit=1 (expected 1)
+## S-F: leak-detector allowlist emptied (regress5b.ALLOW_PRE/ALLOW_CTL = empty), REAL raw; regression must fail
+BASELINE,FAIL,verdicts={'C3': 'NOT-CERTIFIED'},expected={'C3': 'NOT-CERTIFIED'},byte_mismatch=[],independent=[...],leaks=['controls.csv:value:C3:(iii-b) understated norm', 'controls.csv:value:C3:INFO 
+m01,FAIL,REPRO F_raw last digit,C3=NOT-CERTIFIED,allowed=['NOT-CERTIFIED'],leaks=['controls.csv:value:C3:(iii-b) understated norm', 'controls.csv:value:C3:INFO tool REPRO Q_tot vs', 'controls.csv:valu
+m02,FAIL,REPRO E_tot last digit,C3=NOT-CERTIFIED,allowed=['NOT-CERTIFIED'],leaks=['controls.csv:value:C3:(iii-b) understated norm', 'controls.csv:value:C3:INFO tool REPRO Q_tot vs', 'controls.csv:valu
+S-F exit=1 (expected 1: shows the allowlisted rows do carry digits, i.e. the allowlist is explicit, not vacuous)

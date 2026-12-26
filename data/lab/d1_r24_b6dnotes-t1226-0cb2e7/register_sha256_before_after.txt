@@ -1,0 +1,4 @@
+in-tree register: ed82b8e32eaa6aa9269484e0df1cce256655b15f3c69f545d165a549f31d7184 1530 lines (pre-task ed82b8e32eaa6aa9269484e0df1cce256655b15f3c69f545d165a549f31d7184, 1530 lines)
+scratch-applied register (r1 block): e9f394ee0902e60aba7173e367fac9047dfaaad32abfba4709fc91dd1556cfa6 1541 lines; first 1530 lines sha256 ed82b8e32eaa6aa9269484e0df1cce256655b15f3c69f545d165a549f31d7184 vs pre-task ed82b8e32eaa6aa9269484e0df1cce256655b15f3c69f545d165a549f31d7184
+line 297 sha256 in-tree fa7cfa15fdbcb955da61f233e66b4b3f5db819ef67e76aa2c98f073e979a0e39, applied fa7cfa15fdbcb955da61f233e66b4b3f5db819ef67e76aa2c98f073e979a0e39
+status baseline: 55de8ac07f82846ef40cb61aaefae196145fc51bc5437e4183c89968a83ac47c  status_baseline.csv (unchanged since r0; K2 PASS on the r1 applied copy)

@@ -1,0 +1,157 @@
+{
+  "schema": "gutlab-review-record/1",
+  "task_id": "t1226-0cb2e7",
+  "task_title": "D1 r24: correction-only, additive register notes for line 1424 (r11/B6D-28) and the borderline line 710 (B6D-27), stating the seven-cell B6d algebraic-error certificate state, with a register-wide re-",
+  "track": "D",
+  "task_author_provider": "claude",
+  "reviewer_provider": "claude",
+  "reviewer_model": "claude-opus-5-5",
+  "reviewer_session": "82d17e1c-b041-47e0-b20c-2553f3bead0f",
+  "invocation_id": 700,
+  "reviewed_at": "2026-12-26T13:52:16+01:00",
+  "independence": "same-provider",
+  "revision": 1,
+  "reviewed_patch_sha256": "f54d42a8f1d2e2aacf3d3f27fb3e71a113c5e8bf8ce1dc0302d8f74d857426ac",
+  "integrated_revision": true,
+  "commit_sha": "495090f7ef5f276a67bb628787c2a3e2f05b8a55",
+  "pr": "https://github.com/flackjap/the-grand-unifying-theory/pull/162",
+  "verdict": "accept",
+  "review": {
+    "verdict": "accept",
+    "summary": "Revision r1 holds up under independent re-execution. I confirmed these directly:\n- PREREG.md (236816fd…) and PREREG_AMENDMENT_1.md (ed823a87…) both re-verify. The amendment is disclosed as written after the outcomes and the review were seen. It leaves the classification rule, the patterns, the §2 decision and the §6 application rule unchanged.\n- The in-tree register is byte-identical to the pre-task file (ed82b8e3…, 1530 lines), and the patch adds only new files inside scope_paths.\n- Patterns F1–F8 and the §1 rule are verbatim copies of the r33-prep originals.\n- S7 is the exact TECHNICAL_REPORT.md:378 segment (b5926f46…) and appears verbatim in both rows.\n- Search, classification and the proposed block are byte-identical across my two runs and match the committed files (74 hits; 1424 CONTRADICTING-UNQUALIFIED, 710 BORDERLINE, 25 QUALIFIED-ALREADY, 47 NOT-CONTRADICTING).\n- check_r24 gives PASS twice with identical logs (a2ebad65…), and exits 1 on the unapplied copy. The 22 negative and 5 benign controls reproduce, and my controls.log is identical to the committed one.\n- existing_checkers.sh, re-run in a full scratch copy, reproduces both committed logs byte-for-byte. check_r33p goes 0→1 on Q10 only, a full-file SHA-256 pin of the drafts, which I confirmed in the source at check_r33p.py:192-202. A one-newline append triggers the same failure. check_r32 and the r32 suite (28/28 SAME) keep their outcomes, and the inventory reports 0→0 tag findings.\n- The three repository checks pass on my scratch copy.\n\nThe r1 line-710 text fixes the r0 overstatement (F1), and its numbers are correct. tolerance.csv shows X3 at 1.0190150645 for G_ref two-centre (excess 0.0015 pp, the P1 margin) and 1.0192630142 for G_h16 two-centre (excess 0.0263 pp, the S1 margin). recheck.csv gives B_tot 5.873619e-4 and 8.464364e-3 pp. Both are far above the 1.70e-6 pp proxy and below their margins.\n\nThe line-1424 note is consistent with the r22 'partly answered' wording for B6D-28 (CLAIMS_REGISTER.md:1497). I read both rows by hand and found no statement beyond S7.\n\nDeferring the notes as DEFERRED-CHECKER-CONFLICT is the outcome that the task text and the pre-sealed §6 rule require. 'Partial' is the honest status, and the false task assumption about prefix pins is reported. I found no critical or major problem.\n\nThe remaining findings are minor:\n- check_r24 is a regression guard for the fixed text. It is not a robust overstatement detector: 10 of my 21 discriminating overstatements pass it, including C3 called certified through its grid descriptor.\n- K7 carries over only the G_r80 part of the frozen r31 POSCERT rule.\n- The REPORT does not mention that r22 row 1502 / r23 row 1527 already carry the same P1/S1 qualification at entry level for B6D-27.",
+    "findings": [
+      {
+        "id": "R1-F1",
+        "severity": "minor",
+        "target": "sim/lab/d1_r24_b6dnotes-t1226-0cb2e7/check_r24.py (K5–K14)",
+        "finding": "The task checker still accepts many direct overstatements in the task's own failure-criteria categories. Examples are C3's verdict confirmed, C3 called certified through its grid descriptor, continuum or joint-limit carry-over, an S1 certificate stated without its premises, discretisation error 'controlled', and the error being 'as small as the proxy'. The specified controls (N1–N18) are all rejected correctly. What the checker cannot do is guarantee that an edited note states nothing beyond S7.",
+        "evidence": "My own mutation script ($LAB_SCRATCH/rev/mut.py, mut2.py) appended single sentences to the scratch-applied block and ran check_r24 --pre $LAB_SCRATCH/before. Each of these passed with exit 0 and no problems: \"C3's committed HOLDS verdict stands.\"; \"The `G_h16` cell at `R0=36` is bounded too.\"; \"The `G_h16` cell at `R0=36` is certified.\"; \"The certificate confirms the HOLDS verdict of the third cell.\"; \"The certified bound carries over to the continuum.\"; \"The certificates also hold in the joint limit.\"; \"S1 needs no allowance condition.\"; \"The S1 certificate is unconditional.\"; \"The algebraic error is as small as the proxy.\"; \"The discretisation error is controlled.\" These were rejected: C3 certified/bounded/confirmed by the name C3 or 'third MODERATE' (K5), G_r80 certified (K7), 12/12 (K4), aggregate covered (K9/K11), prefix and status edits (K1/K2), wrong target (K3), 'closed for every B6d solve' (K10). The author discloses this limit ('A pattern checker cannot exclude every possible overstatement').",
+        "confidence": "high",
+        "requested_action": "No change is needed for this package, because the block text is fixed and I checked it by hand. Before any later application, state in the README/REPORT that check_r24 guards only the fixed, hash-pinned block (a44ea225…). Any change to the note text needs a fresh manual review. Optionally, pin the block SHA-256 inside check_r24, or extend K5 to recognise the C3 descriptor (G_h16 with R0=36) and 'HOLDS', and K6/K14 to recognise 'hold(s) in the … limit' and 'carries over to the continuum'."
+      },
+      {
+        "id": "R1-F2",
+        "severity": "minor",
+        "target": "PREREG §4 K7 / check_r24.py K7",
+        "finding": "K7 is described as 'the sealed r31 POSCERT rule for note rows, kept for r24 rows'. It implements only the G_r80 clause of that rule. The frozen r31 rule also rejects certified wording for G_h32 at R0=24, and for G_h16/G_ref at R0=36 without 'MODERATE'. The task asked for the G_r80 case only, so this is a description mismatch rather than a criterion failure. It is also how the C3-by-descriptor control above slips through.",
+        "evidence": "sim/lab/d2_r31_b6dalg-t1226-cf809a/check_r31.py:73-74, compared with check_r24.py R31POS used only with 'G_r80'. My control 'The `G_h16` cell at `R0=36` is certified.' → check_r24 PASS.",
+        "confidence": "high",
+        "requested_action": "Either describe K7 as 'the G_r80 part of the r31 POSCERT rule', or carry over the full r31 clause condition. Note that applying it literally to G_ref at R0=36 would conflict with C1 now being certified, so S7 stays excluded."
+      },
+      {
+        "id": "R1-F3",
+        "severity": "suggestion",
+        "target": "research/track-d/D1-r24-b6dnotes-t1226-0cb2e7/REPORT.md §2 (line 710)",
+        "finding": "Line 710 is BORDERLINE under the sealed §2(iii) test, which asks whether a note names the line by number. The REPORT does not say that r22 row CLAIMS_REGISTER.md:1502 (r22/B6D-20-r5) already lists B6D-27 in its Entries cell. That row states the same qualification for P1 and S1: 'SOR stagnation or slow modes cannot hide an algebraic error larger than the certified bound at `G_ref` (P1) and `G_h16` (S1)'. It is attached to line 1125, which repeats the 710 clause, and r23/L1502 qualifies it in turn. The r24 L710 note is therefore a line-level duplicate of an entry-level qualification. This does not change the sealed decision, but readers should know it.",
+        "evidence": "CLAIMS_REGISTER.md:1502 (Entries 'B6D-20, B6D-27, B6D-28'); CLAIMS_REGISTER.md:1125; CLAIMS_REGISTER.md:1527. `grep -n '1502\\|1527' REPORT.md` finds only the QUALIFIED-ALREADY list.",
+        "confidence": "high",
+        "requested_action": "Add one sentence to REPORT §2 noting the existing entry-level qualification and that the r24 note adds the line-level pointer only."
+      },
+      {
+        "id": "R1-F4",
+        "severity": "suggestion",
+        "target": "data/lab/d1_r24_b6dnotes-t1226-0cb2e7/repo_checks.txt",
+        "finding": "The r1 toolchain record has no C++ compiler version, because g++ --version failed in the sandbox, and the r0 value is carried forward instead. AGENTS.md asks for the toolchain with the check summaries. This is disclosed and does not affect the pass results, which I reproduced.",
+        "evidence": "repo_checks.txt: 'in r1, g++ --version could not write its xcrun cache in this sandbox and printed no version.'",
+        "confidence": "high",
+        "requested_action": "Record the compiler version when the PR is prepared from a clean checkout."
+      }
+    ],
+    "reproduced": [
+      {
+        "cmd": "shasum -a 256 research/track-d/D1-r24-b6dnotes-t1226-0cb2e7/PREREG.md PREREG_AMENDMENT_1.md; shasum -a 256 publication/2026-12/CLAIMS_REGISTER.md",
+        "matched": true,
+        "notes": "236816fd…dbdfd and ed823a87…7fe9 match their .sha256.txt files. The in-tree register is ed82b8e3…7d184 (1530 lines), equal to the pre-task value."
+      },
+      {
+        "cmd": "python3 -I $LAB_SCRATCH/rev/s7.py <root> (extracts the TR:378 segment from 'Finite-grid algebraic-error certificates exist for seven cells only' to 'stays UNDECIDED (B6D-31).')",
+        "matched": true,
+        "notes": "The segment SHA-256 is b5926f46…f344, as pinned. It occurs exactly twice in r24_block_proposed.md, once per row."
+      },
+      {
+        "cmd": "rsync pre-task copy (task paths, scratch and .lab excluded) to $LAB_SCRATCH/before; for r in r1 r2: search.py --root before --out rev/$r/search_hits.csv; notes.py --pre before --hits ... --emit rev/$r; cmp against each other and against the committed files",
+        "matched": true,
+        "notes": "74 hits; BORDERLINE 1, CONTRADICTING-UNQUALIFIED 1, NOT-CONTRADICTING 47, QUALIFIED-ALREADY 25; targets [710, 1424]; block a44ea225…48ab. All three files are byte-identical across runs and to the committed versions."
+      },
+      {
+        "cmd": "diff of search.py PATTERNS F1–F8 against sim/lab/d2_r33p_b6d7cell-t1226-c7633b/search.py; grep of the r33-prep PREREG rule",
+        "matched": true,
+        "notes": "F1–F8 and the §1 classification rule are verbatim copies."
+      },
+      {
+        "cmd": "notes.py --apply rev/after; check_r24.py --pre before --root rev/after (x2); check_r24.py --pre before --root before; head -1530 applied vs pre-task cmp",
+        "matched": true,
+        "notes": "PASS with 0 problems twice; log SHA-256 a2ebad65…, identical across runs. The unapplied copy fails with 4 K3 problems (exit 1). The 1530-line prefix is byte-identical and the applied register has 1541 lines."
+      },
+      {
+        "cmd": "run_controls.py --pre before --applied rev/after --work rev/ctl --log rev/controls.log; diff with committed controls.log",
+        "matched": true,
+        "notes": "CONTROLS: PASS (22 negative, 5 benign). The log is byte-identical to the committed one."
+      },
+      {
+        "cmd": "(cd $LAB_SCRATCH/rev/repo && sh sim/lab/d1_r24_b6dnotes-t1226-0cb2e7/existing_checkers.sh); cmp both logs with the committed ones",
+        "matched": true,
+        "notes": "existing_checkers_before_after.log and inventory_before_after.log are byte-identical to the committed files. check_r32 0→0 SAME; check_r33p 0→1 on Q10 (in-tree draft differs from its start SHA-256), and the one-newline diagnostic also gives Q10; r32 suite 28/28 SAME with 2 NOT-EXECUTED; inventory 0→0 tag findings with identical CSVs. The trailing nonzero exit in my shell came from my own mistyped relative cmp path, not from the script."
+      },
+      {
+        "cmd": "Reviewer discriminating controls: python3 -I $LAB_SCRATCH/rev/mut.py and mut2.py (21 mutations of the applied block, check_r24 on each)",
+        "matched": false,
+        "notes": "This is not a reproduction of an author claim. It is an independent probe. 9 of the 16 negative mutations were rejected with the expected rule (K5, K7, K4, K9/K11, K1/K2, K3, K10). 7 of the 16 and 3 extra C3 mutations (10 in total) passed although they overstate the state (see R1-F1, R1-F2). Both benign mutations passed."
+      },
+      {
+        "cmd": "make verify; make replay-check; make stage0-verify (scratch copy $LAB_SCRATCH/rev/repo)",
+        "matched": true,
+        "notes": "verify: SUMMARY: 30 passed, 0 failed (exit 0). replay-check: exit 0, REPLAY REGRESSION CHECKS: 82 passed, 0 failed; boundary self-test 11/11; the self-test-fail case gives 81/1 as required. stage0-verify: VERIFIED OK, both optimization levels; negative control PASS."
+      },
+      {
+        "cmd": "Inspection of check_r33p.py:192-202 (rule Q10)",
+        "matched": true,
+        "notes": "Q10 compares the SHA-256 of each in-tree draft file, including CLAIMS_REGISTER.md, with its r33-prep start value. Any register change, additive or not, makes the checker fail, so the deferral is forced by the sealed §6 rule."
+      },
+      {
+        "cmd": "Value checks: data/lab/b6d/stage2c/tolerance.csv, REPORT_STAGE2C.md:18, alg_bound_synthesis recheck.csv rows P1 and S1",
+        "matched": true,
+        "notes": "The proxy solve set is G_ref and G_h16, two-centre and origin, at R0=24. The two-centre X3 values give excesses of 0.0015 pp (P1 margin) and 0.0263 pp (S1 margin). B_tot is 5.873619e-04 and 8.464364e-03 pp. The P1/S1 identification and the F1 correction are correct."
+      }
+    ],
+    "claim_dispositions": [
+      {
+        "statement": "The register-wide search with the sealed patterns F1–F10 finds 74 hit lines: 1424 is the only CONTRADICTING-UNQUALIFIED line, 710 the only BORDERLINE line, 25 QUALIFIED-ALREADY and 47 NOT-CONTRADICTING. Two runs are byte-identical to each other and to r0, which shows determinism only.",
+        "disposition": "supported",
+        "notes": "Reproduced exactly. My own wider pattern search (algebraic, error bound, rigorous, slow mode, stagnat, B6D-27/28, certif, 'remain/stays open') found no further B6d line contradicting under the sealed rule. Lines 984, 1362, 1423 and 1433 are stopping-rule, limit or receipt statements, not algebraic-error-open statements. The author correctly scopes the agreement with r33-prep as coming from the same lineage."
+      },
+      {
+        "statement": "Line 1424 (r11/B6D-28) is CONTRADICTING-UNQUALIFIED.",
+        "disposition": "supported",
+        "notes": "The line text says '... a rigorous algebraic-error bound) are accurately stated and remain open (VER:183)' with no seven-cell exception, and no r22/r23 row names CLAIMS_REGISTER.md:1424. This meets rule (a)."
+      },
+      {
+        "statement": "Line 710 (B6D-27) is BORDERLINE and PREREG §2 requires a note; P1 is in the solve set on the line's text, S1 via REPORT_STAGE2C.md:18 and tolerance.csv.",
+        "disposition": "supported_with_caveats",
+        "notes": "Correct under the sealed rule, and I checked the cell identification numerically. Caveat (R1-F3): r22 row 1502 already gives the same P1/S1 qualification for entry B6D-27 through line 1125. The note is a line-level pointer that duplicates an existing entry-level qualification. That is not stated."
+      },
+      {
+        "statement": "The r0 L710 note text overstated the certificate state; r1 states that the certificate excludes only an error larger than the certified bound and does not bound the error to the proxy size.",
+        "disposition": "supported",
+        "notes": "Checked against recheck.csv and tolerance.csv. The r1 wording matches the merged r22 form at line 1502 and adds the explicit proxy-size disclaimer."
+      },
+      {
+        "statement": "The regenerated r24 block passes check_r24 (K1–K9, K4b, K10–K14) with two byte-identical runs; the unapplied copy exits 1; all 22 negative controls are rejected with their intended rule and all 5 benign controls pass.",
+        "disposition": "supported_with_caveats",
+        "notes": "Reproduced exactly. Caveat (R1-F1, R1-F2): the checker misses 10 of my 21 discriminating overstatements. It works as a guard for the fixed text, not as a general detector of statements beyond S7."
+      },
+      {
+        "statement": "Appending the r1 block flips check_r33p.py from exit 0 to exit 1 (Q10 full-file pin), as does one appended newline; check_r32, the r32 suite (28/28 SAME) and the inventory (0→0) keep their outcomes.",
+        "disposition": "supported",
+        "notes": "Reproduced, with both logs byte-identical. Q10 is confirmed in the source."
+      },
+      {
+        "statement": "Under the unchanged PREREG §6 rule both notes are DEFERRED-CHECKER-CONFLICT; the in-tree register is byte-identical to the pre-task file and no existing line or cell is changed.",
+        "disposition": "supported",
+        "notes": "The register SHA-256 equals ed82b8e3…, and the patch touches no file outside the four task paths. The deferral follows the task's explicit instruction ('left unapplied ... reported, not forced'). PREREG §8 shows the author anticipated it before sealing."
+      }
+    ],
+    "independence_note": "I wrote neither r0 nor r1, and I did not take the author's numbers on trust. I worked only in $LAB_SCRATCH/rev and $LAB_SCRATCH/before (sanctioned by OD-002).\n- I rebuilt the pre-task copy, then re-ran search.py and notes.py twice, check_r24 twice plus once on the unapplied copy, run_controls.py, and existing_checkers.sh. The last one ran in a full scratch repository copy so that the committed logs would not be overwritten. All outputs matched the committed files byte for byte.\n- I verified both seal hashes, the S7 segment hash and its verbatim inclusion in both rows, the register prefix, and the verbatim reuse of the r33-prep patterns and rule.\n- I read rule Q10 of check_r33p.py and the frozen r31 POSCERT rule in their sources.\n- I checked by hand the P1/S1 solve-set identification and the F1 correction against tolerance.csv, REPORT_STAGE2C.md:18 and recheck.csv.\n- I ran my own wider register search and 21 of my own mutation controls against check_r24.\n- I re-ran make verify, make replay-check and make stage0-verify on a scratch copy.\n\nNo references are cited in the work, so there was nothing external to check. I did not inspect the r0 review record; its findings F1–F5 are known to me only from the author's description."
+  },
+  "note": "Recorded verbatim by the lab runner from its local invocation log, under owner decision OD-003 (option A). This record is provenance only. It does not change the status of any claim; claims-register updates require a reviewed lab PR."
+}

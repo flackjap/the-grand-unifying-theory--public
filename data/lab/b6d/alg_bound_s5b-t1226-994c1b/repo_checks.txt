@@ -1,0 +1,4 @@
+# Repository checks on a scratch copy of the tree ($LAB_SCRATCH/tree), run 09:35Z-09:39Z, after the certificate batch ended (09:32:25Z). Summary lines only.
+make verify: exit 0; SUMMARY: 30 passed, 0 failed
+make replay-check: exit 0; REPLAY REGRESSION CHECKS: 82 passed, 0 failed; BOUNDARY SELF-TEST SUMMARY: 11/11 discriminating controls passed; --self-test-fail exited with status 1 as required
+make stage0-verify: exit 0; stage0-verify: VERIFIED OK, both optimization levels; negative corruption control passed at both levels

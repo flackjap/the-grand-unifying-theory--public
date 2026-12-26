@@ -1,0 +1,35 @@
+cell,rule,committed_source,solve,field,committed,compared,match
+C1,"PREREG s3 rule 2 (tool REPRO, stage-2 byte match)",data/lab/b6d/stage2/ladder.csv:99,ref_two36,E_tot,4.929355810358880e+01,4.929355810358880e+01,1
+C1,"PREREG s3 rule 2 (tool REPRO, stage-2 byte match)",data/lab/b6d/stage2/ladder.csv:99,ref_two36,F_ext,-3.985556313806263e-02,-3.985556313806263e-02,1
+C1,"PREREG s3 rule 2 (tool REPRO, stage-2 byte match)",data/lab/b6d/stage2/ladder.csv:99,ref_two36,F_raw,-3.423958926103741e-02,-3.423958926103741e-02,1
+C1,"PREREG s3 rule 2 (tool REPRO, stage-2 byte match)",data/lab/b6d/stage2/ladder.csv:99,ref_two36,n,19138,19138,1
+C1,"PREREG s3 rule 2 (tool REPRO, stage-2 byte match)",data/lab/b6d/stage2/ladder.csv:99,ref_two36,max_update,9.997669e-12,9.997669e-12,1
+C1,"PREREG s3 rule 2 (tool REPRO, stage-2 byte match)",data/lab/b6d/stage2/ladder.csv:99,ref_two36,res_max,6.394993e-10,6.394993e-10,1
+C1,"PREREG s3 rule 2 (tool REPRO, stage-2 byte match)",data/lab/b6d/stage2/ladder.csv:99,ref_two36,Lr,63.7500000000,63.7500000000,1
+C1,"PREREG s3 rule 2 (tool REPRO, stage-2 byte match)",data/lab/b6d/stage2/ladder.csv:99,ref_two36,S1_omega,0.66396832057552546,0.66396832057552546,1
+C1,"PREREG s3 rule 2 (tool REPRO, stage-2 byte match)",data/lab/b6d/stage2/ladder.csv:99,ref_two36,S1_C_1d,2.0180292287576234,2.0180292287576234,1
+C1,"PREREG s3 rule 2 (derived cell string, stage-2 byte match)",signed estimator vs data/lab/b6d/stage2/verdict.csv:13,S2,X2,1.08661,1.08661,1
+C1,"PREREG s3 rule 2 (derived cell string, stage-2 byte match)",estimator vs data/lab/b6d/stage2/verdict.csv:107,S2,X2,1.08661,1.08661,1
+C1,"PREREG s3 rule 2 (derived cell string, stage-2 byte match)",margin vs committed,S2,X2,0.013390035,0.013390035,1
+C1,"PREREG s3 rule 1 (qdiag CK field 17, solver run_one cap 1)",data/lab/b6d/stage2/ladder.csv:99,ref_two36,Q_tot,6.018199848099460e+01,6.018199848099460e+01,1
+C2,"PREREG s4 (tool REPRO, stage-1 byte match)",data/lab/b6d/stage2b/ladder.csv:65,R23,E_tot,4.853627702602572e+01,4.853627702602572e+01,1
+C2,"PREREG s4 (tool REPRO, stage-1 byte match)",data/lab/b6d/stage2b/ladder.csv:65,R23,F_ext,-9.763716638087022e-02,-9.763716638087022e-02,1
+C2,"PREREG s4 (tool REPRO, stage-1 byte match)",data/lab/b6d/stage2b/ladder.csv:65,R23,F_raw,-9.373604616242270e-02,-9.373604616242270e-02,1
+C2,"PREREG s4 (tool REPRO, stage-1 byte match)",data/lab/b6d/stage2b/ladder.csv:65,R23,n,22145,22145,1
+C2,"PREREG s4 (tool REPRO, stage-1 byte match)",data/lab/b6d/stage2b/ladder.csv:65,R23,max_update,9.999890e-12,9.999890e-12,1
+C2,"PREREG s4 (tool REPRO, stage-1 byte match)",data/lab/b6d/stage2b/ladder.csv:65,R23,res_max,6.397443e-10,6.397443e-10,1
+C2,"PREREG s4 (tool REPRO, stage-1 byte match)",data/lab/b6d/stage2b/ladder.csv:67,R24,E_tot,4.861278792512478e+01,4.861278792512478e+01,1
+C2,"PREREG s4 (tool REPRO, stage-1 byte match)",data/lab/b6d/stage2b/ladder.csv:67,R24,F_ext,-8.923609998003798e-02,-8.923609998003798e-02,1
+C2,"PREREG s4 (tool REPRO, stage-1 byte match)",data/lab/b6d/stage2b/ladder.csv:67,R24,F_raw,-8.534550863173292e-02,-8.534550863173292e-02,1
+C2,"PREREG s4 (tool REPRO, stage-1 byte match)",data/lab/b6d/stage2b/ladder.csv:67,R24,n,21690,21690,1
+C2,"PREREG s4 (tool REPRO, stage-1 byte match)",data/lab/b6d/stage2b/ladder.csv:67,R24,max_update,9.999002e-12,9.999002e-12,1
+C2,"PREREG s4 (tool REPRO, stage-1 byte match)",data/lab/b6d/stage2b/ladder.csv:67,R24,res_max,6.397143e-10,6.397143e-10,1
+C2,"PREREG s4 (tool REPRO, stage-1 byte match)",data/lab/b6d/stage2b/ladder.csv:69,R25,E_tot,4.868805341245313e+01,4.868805341245313e+01,1
+C2,"PREREG s4 (tool REPRO, stage-1 byte match)",data/lab/b6d/stage2b/ladder.csv:69,R25,F_ext,-8.197470374974798e-02,-8.197470374974798e-02,1
+C2,"PREREG s4 (tool REPRO, stage-1 byte match)",data/lab/b6d/stage2b/ladder.csv:69,R25,F_raw,-7.809503553781219e-02,-7.809503553781219e-02,1
+C2,"PREREG s4 (tool REPRO, stage-1 byte match)",data/lab/b6d/stage2b/ladder.csv:69,R25,n,21353,21353,1
+C2,"PREREG s4 (tool REPRO, stage-1 byte match)",data/lab/b6d/stage2b/ladder.csv:69,R25,max_update,9.996448e-12,9.996448e-12,1
+C2,"PREREG s4 (tool REPRO, stage-1 byte match)",data/lab/b6d/stage2b/ladder.csv:69,R25,res_max,6.395240e-10,6.395240e-10,1
+C2,PREREG s4 (derived string),data/lab/b6d/stage2b/ladder.csv,R0=24,"X3 %.17g regenerated E,F == committed strings (no stage2c row for G_r80)",1.0188081172166361,1.0188081172166361,1
+C2,PREREG s4 (derived string),data/lab/b6d/stage2b/verdict.csv:37,R0=24,100|X3-1| %.4f (committed strings),1.8808,1.8808,1
+C2,PREREG s5a s3 (|margin-(1.9-1.8808)|<=5e-5),data/lab/b6d/stage2b/verdict.csv:37,R0=24,"margin pp (rounded down, 4 dp); within half unit=1",0.0192,0.0191,1

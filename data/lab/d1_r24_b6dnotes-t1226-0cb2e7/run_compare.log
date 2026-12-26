@@ -1,0 +1,7 @@
+r1 (PREREG_AMENDMENT_1): run 1 = $LAB_SCRATCH/run1, run 2 = $LAB_SCRATCH/run2 (same commands, same pre-task copy); committed files = run 1
+search_hits.csv: IDENTICAL 50175d57f4244092e71e416837f2aa009672897f962814f23ebc40aa75950b3e
+classification.csv: IDENTICAL 77e7ff572dcb7cbc4bf8e3d9176e485d1bd9ff96036d7e5ec9c55d2d3bd9d878
+r24_block_proposed.md: IDENTICAL a44ea2259f858d953daea0aa6646836acbe0d5a7c37175af4adddb0ef2f948ab
+search_hits.csv and classification.csv are byte-identical to r0 (r0 sha256 50175d57f4244092e71e416837f2aa009672897f962814f23ebc40aa75950b3e, 77e7ff572dcb7cbc4bf8e3d9176e485d1bd9ff96036d7e5ec9c55d2d3bd9d878); r24_block_proposed.md changed by amendment A1/A2 (r0 sha256 79ec00fada6f9907495d0eb77702de363adbb96a5ac1b02f6097cc78a26558bd, never applied)
+check_r24 run1/run2: IDENTICAL a2ebad658a66246586d1006609729586bcd7515c972dd1fba09c19ba0c927ed7 (RESULT: PASS (0 problems))
+determinism only: the labels come from a fixed per-line table in notes.py (review F3); byte-identity does not test the robustness of the classification

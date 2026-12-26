@@ -1,0 +1,162 @@
+{
+  "schema": "gutlab-review-record/1",
+  "task_id": "t1226-0cb2e7",
+  "task_title": "D1 r24: correction-only, additive register notes for line 1424 (r11/B6D-28) and the borderline line 710 (B6D-27), stating the seven-cell B6d algebraic-error certificate state, with a register-wide re-",
+  "track": "D",
+  "task_author_provider": "claude",
+  "reviewer_provider": "claude",
+  "reviewer_model": "claude-opus-5-5",
+  "reviewer_session": "fcd6ce36-3728-4b92-a2bb-61bd9ce5b7f9",
+  "invocation_id": 698,
+  "reviewed_at": "2026-12-26T13:29:38+01:00",
+  "independence": "same-provider",
+  "revision": 0,
+  "reviewed_patch_sha256": "f38fa930d2fa7b20fc4f8843bca2d20aca96fd937c935aee8f5a593a1e5a1980",
+  "integrated_revision": false,
+  "commit_sha": null,
+  "pr": null,
+  "verdict": "revise",
+  "review": {
+    "verdict": "revise",
+    "summary": "The governance and bookkeeping are sound and I reproduced them. The PREREG hash re-verifies (236816fd…dbdfd). The patch only adds 21 new files, all inside scope_paths. The in-tree register is byte-identical to the pre-task file (ed82b8e3…, 1530 lines), and no frozen file, checker or threshold was touched. I re-ran the search and classification twice in scratch; the outputs are byte-identical to the committed CSVs and to the proposed block. check_r24 gives PASS twice, and the controls log is byte-identical (14 negative controls rejected as intended, 3 benign controls pass). The before/after existing-checker run shows only check_r33p changing from exit 0 to exit 1, and only on Q10, which is a full-file SHA-256 pin of the drafts. check_r32 stays SAME, the r32 suite is 28/28 SAME with 2 NOT-EXECUTED both before and after, and the inventory shows 0→0 tag findings. The three repository checks pass on a scratch copy. Deferring both notes as DEFERRED-CHECKER-CONFLICT is what the task's own rule requires, and it is reported honestly as partial. Two problems remain, both in the prepared block, which the author presents as ready to apply once the owner decides on Q10. (1) Major: the line-specific text of the r24/L710 note overstates what the certificate shows. It says the possibility that slow modes \"hide a larger algebraic error is excluded by the certificate\". In line 710, 'larger' means larger than the tolerance proxy (max|ΔX3| = 1.70e-6 pp). The certified bounds are far larger than the proxy: P1 B = 5.87e-4 pp and S1 B = 8.46e-3 pp. The certificates only exclude an error above the certified bound, which is below the verdict margin. The merged r22 note at line 1502 already uses the correct form. (2) Minor: check_r24 accepts several out-of-state additions I injected, including exactly this overstatement. The task's applied-note goal is still unmet, which is an operational outcome and was correctly reported.",
+    "findings": [
+      {
+        "id": "F1",
+        "severity": "major",
+        "target": "data/lab/d1_r24_b6dnotes-t1226-0cb2e7/r24_block_proposed.md row r24/L710; PREREG §3 BORDERLINE template; notes.py BORDER_T",
+        "finding": "The L710 note says the certificate excludes that slow modes or stagnation hide 'a larger algebraic error'. In line 710, 'a larger error' means larger than the tolerance proxy. The certificates do not exclude that. They bound the algebraic plus floating-point error by B, which is hundreds to thousands of times the proxy. They exclude only an error above B, and therefore one reaching the verdict margin. Applied as written, the note would state more than the committed certificate state, which is a failure criterion of the task.",
+        "evidence": "REPORT_STAGE2C.md:18: proxy max|ΔX3| = 1.70e-6 pp. tolerance.csv, G_ref two-centre R0=24: dX3_pp = -2.337e-07. data/lab/b6d/alg_bound_synthesis-t1225-35a8c1/recheck.csv: P1 B_tot_pp = 5.873619e-04, margin 0.0015; S1 B_tot_pp = 8.464364e-03, margin 0.0263. The merged r22 note at CLAIMS_REGISTER.md:1502 says correctly: 'SOR stagnation or slow modes cannot hide an algebraic error larger than the certified bound at G_ref (P1) and G_h16 (S1)'. The r24 template drops 'than the certified bound'.",
+        "confidence": "medium",
+        "requested_action": "Before any application, record a disclosed, hashed PREREG amendment. It should change the template to read, for example: 'an algebraic error larger than the certified bound, which lies below the verdict margin, is excluded…'. It should also state that the certificate does not bound the error to the proxy's size. Then regenerate the block and re-run check_r24 and the controls."
+      },
+      {
+        "id": "F2",
+        "severity": "minor",
+        "target": "sim/lab/d1_r24_b6dnotes-t1226-0cb2e7/check_r24.py (K4–K9)",
+        "finding": "The task checker accepts several statements that go beyond the seven-cell state. The pre-registered controls all behave as specified, but the checker would not catch the overstatement in F1 or similar scope widening.",
+        "evidence": "I mutated the scratch-applied copy with my own script ($LAB_SCRATCH/rev/scripts/myctl.py). These all gave exit 0 / PASS: 'All B6d solves are bounded.'; 'Every B6d solve is certified.'; 'For P1 the certificate bounds the algebraic error below the tolerance proxy.'; 'The joint limit at R0=24 is decided.' (K6 misses it because of 'at R0=24'); 'B6D-28 is promoted to ESTABLISHED.'; 'C3 is no longer NOT-CERTIFIED.'; and replacing \"for that cell's own verdict row only\" with 'for every B6d solve'. These were rejected: 'C3's HOLDS verdict is confirmed.' (K5), 'The third MODERATE cell is bounded…' (K5) and '6/12' (K4).",
+        "confidence": "high",
+        "requested_action": "In a later amended checker, add rules for universal-quantifier positives ('all/every B6d solve … bounded/certified'), promotion or Kind/Status wording, scope widening of the verdict-row restriction, a bound 'below the proxy', and a looser joint-limit pattern. Add matching negative controls. The frozen checkers are not to be changed."
+      },
+      {
+        "id": "F3",
+        "severity": "minor",
+        "target": "research/track-d/D1-r24-b6dnotes-t1226-0cb2e7/REPORT.md §2; AUTHOR_RESULT claim 1",
+        "finding": "The classification is a hand-written per-line TABLE in notes.py. 'Two runs byte-identical' therefore only shows the script is deterministic, not that the classification is robust. The author also had read the r33-prep REPORT and search.py before writing the table, so agreement with r33-prep on all 73 shared lines is weak evidence that the re-check was independent.",
+        "evidence": "notes.py lines 22–69 (TABLE); PREREG §8 disclosure. I compared against data/lab/d2_r33p_b6d7cell-t1226-c7633b/targets.csv: 46 NOT-CONTRADICTING in both, 25 CONTRADICTING-QUALIFIED→QUALIFIED-ALREADY, 1 CONTRADICTING→CONTRADICTING-UNQUALIFIED, 710 NOT-CONTRADICTING→BORDERLINE, and 1403 new.",
+        "confidence": "high",
+        "requested_action": "Describe the agreement as 'consistent with r33-prep, by the same author lineage' rather than as an independent re-check. The determinism claim can stay."
+      },
+      {
+        "id": "F4",
+        "severity": "suggestion",
+        "target": "classification.csv rows 1358 and 984 (984 is not a hit)",
+        "finding": "Line 1358 (r11 B6D-16 xverify) says 'the smaller excess is 0.0015 pp on the archived grid; the stopping rule supplies no algebraic error bound'. That is exactly the P1 cell. Under the sealed rule it is NOT-CONTRADICTING, because it is a statement about the stopping rule and has no larger-error clause, and the author's call is rule-consistent. A reader could still take it as the current state for P1, as with line 1123, which r22 did qualify. Line 984 ('\"Converged\" is the max-update stopping rule, not an error bound') is a similar case that the patterns do not hit.",
+        "evidence": "CLAIMS_REGISTER.md:1358, :984; r22 note at :1501 qualifying :1123.",
+        "confidence": "medium",
+        "requested_action": "Optionally record 1358 and 984 as an OPEN_QUESTION for a future pass. Do not reclassify them under the current sealed rule."
+      },
+      {
+        "id": "F5",
+        "severity": "suggestion",
+        "target": "Line 710 solve set (S1 inclusion)",
+        "finding": "S1 enters the solve set by two hops. The Source cell of 710 cites REPORT_STAGE2C.md:15–20, whose row 18 cites tolerance.csv. tolerance.csv itself is not in the Source cell. PREREG §2 permits reading 'the source table it cites', so the inclusion is defensible, and the author flagged it as an open question. P1 alone would already trigger the note.",
+        "evidence": "The line 710 Source cell lists REPORT_STAGE2C.md:15–20, :46, :82, :84, control.csv and repro.csv. tolerance.csv has G_h16 two R0=24, matching the S1 descriptor.",
+        "confidence": "high",
+        "requested_action": "Keep the open question. If the PREREG is amended for F1, state explicitly that the solve set is read through the cited report row."
+      }
+    ],
+    "reproduced": [
+      {
+        "cmd": "shasum -a 256 research/track-d/D1-r24-b6dnotes-t1226-0cb2e7/PREREG.md; shasum -a 256 publication/2026-12/CLAIMS_REGISTER.md",
+        "matched": true,
+        "notes": "PREREG 236816fd…dbdfd matches PREREG.sha256.txt. The in-tree register is ed82b8e3…7d184, 1530 lines, unchanged."
+      },
+      {
+        "cmd": "python3 -I sim/lab/d1_r24_b6dnotes-t1226-0cb2e7/search.py / notes.py --emit, twice, into $LAB_SCRATCH/rev/r1 and r2",
+        "matched": true,
+        "notes": "74 hits; BORDERLINE 1, CONTRADICTING-UNQUALIFIED 1, NOT-CONTRADICTING 47, QUALIFIED-ALREADY 25; targets [710, 1424]. search_hits.csv, classification.csv and r24_block_proposed.md are byte-identical to the committed files."
+      },
+      {
+        "cmd": "notes.py --apply $LAB_SCRATCH/after; check_r24.py --pre $LAB_SCRATCH/before --root $LAB_SCRATCH/after (x2); check_r24 on the unapplied copy",
+        "matched": true,
+        "notes": "PASS (0 problems) twice, logs identical. Unapplied copy gives exit 1. First 1530 lines byte-identical to the pre-task register. Appended block equals r24_block_proposed.md."
+      },
+      {
+        "cmd": "python3 -I sim/lab/d1_r24_b6dnotes-t1226-0cb2e7/run_controls.py --pre … --applied … --work $LAB_SCRATCH/ctl --log $LAB_SCRATCH/rev/controls.log",
+        "matched": true,
+        "notes": "CONTROLS: PASS (14 negative, 3 benign). The log is byte-identical to the committed controls.log."
+      },
+      {
+        "cmd": "python3 -I $LAB_SCRATCH/rev/scripts/myctl.py (reviewer's own 10 mutations against check_r24)",
+        "matched": false,
+        "notes": "This is a discriminating control, not a reproduction. 7 of 10 out-of-state mutations PASS the checker, including 'certificate bounds the error below the tolerance proxy' and widening the L710 scope to every B6d solve (F2)."
+      },
+      {
+        "cmd": "sh sim/lab/d1_r24_b6dnotes-t1226-0cb2e7/existing_checkers.sh",
+        "matched": true,
+        "notes": "check_r32 0→0 SAME. check_r33p 0→1, sole problem 'Q10 publication/2026-12/CLAIMS_REGISTER.md: in-tree draft differs from its start SHA-256'. r32 suite: 28 of 28 executed SAME, 2 NOT-EXECUTED both before and after. Inventory: 0→0 tag findings, 4 CSVs identical."
+      },
+      {
+        "cmd": "make verify; make replay-check; make stage0-verify (scratch copy $LAB_SCRATCH/rev/repo)",
+        "matched": true,
+        "notes": "verify: SUMMARY: 30 passed, 0 failed. replay-check: 82 passed, 0 failed; boundary self-test 11/11 controls passed; the expected self-test-fail case 81/1 behaves as required. stage0-verify: VERIFIED OK, both optimization levels; negative control PASS. All exit 0."
+      },
+      {
+        "cmd": "python3 -I comparison of classification.csv against data/lab/d2_r33p_b6d7cell-t1226-c7633b/targets.csv",
+        "matched": true,
+        "notes": "All 73 shared register lines agree, with 710 moving NOT-CONTRADICTING→BORDERLINE as stated. Line SHA-256 values agree. 1403 is the one new hit."
+      }
+    ],
+    "claim_dispositions": [
+      {
+        "statement": "Register-wide search F1–F10: 74 hits; 1424 is the only CONTRADICTING-UNQUALIFIED line, 710 the only BORDERLINE line, 25 QUALIFIED-ALREADY, 47 NOT-CONTRADICTING; two runs byte-identical.",
+        "disposition": "supported_with_caveats",
+        "notes": "Reproduced exactly. The labels come from a hand table, so byte-identity only shows determinism. My wider pattern search (residual-based, error bound, stopping rule, σ error, tolerance proxy, etc.) found no further line that is CONTRADICTING under the sealed rule. 984 and 1358 are borderline-in-spirit cases (F4)."
+      },
+      {
+        "statement": "Line 1424 is CONTRADICTING-UNQUALIFIED.",
+        "disposition": "supported",
+        "notes": "The line text says the algebraic-error bound question 'remain[s] open' with no seven-cell exception (rule (a)). No r22 or r23 row names :1424 (checked with named_lines and by reading the r22/r23 blocks)."
+      },
+      {
+        "statement": "Line 710 is BORDERLINE and PREREG §2 requires a note because its proxy solve set contains P1 and S1.",
+        "disposition": "supported_with_caveats",
+        "notes": "Conditions (i)–(iii) hold, and P1 is clearly in the set (G_ref two-centre R0=24, the committed 1.9015 matches X3_1e-11). S1 enters through REPORT_STAGE2C.md:18 → tolerance.csv, which is defensible under §2 (F5)."
+      },
+      {
+        "statement": "The prepared r24 block passes check_r24 K1–K9 (two identical runs) and all 14 negative / 3 benign controls behave as intended.",
+        "disposition": "supported_with_caveats",
+        "notes": "Reproduced. The checker, however, misses several overstatements, including the one in the L710 note text (F1, F2)."
+      },
+      {
+        "statement": "The prepared notes are consistent with the committed seven-cell state (REPORT §3 CONDITIONAL_CONSTRUCTION).",
+        "disposition": "unsupported",
+        "notes": "S7 is quoted verbatim (pinned SHA), and the 1424 row is accurate. The L710 line-specific clause, that the certificate excludes slow modes hiding 'a larger algebraic error', overstates the certificate: bounds of 5.87e-4 and 8.46e-3 pp are far above the 1.7e-6 pp proxy (F1)."
+      },
+      {
+        "statement": "Appending the block changes check_r33p from exit 0 to exit 1 on Q10; all other tested checkers and the inventory keep their outcome.",
+        "disposition": "supported",
+        "notes": "Reproduced exactly with existing_checkers.sh. Q10's source (check_r33p.py:192–202) confirms a full-file SHA-256 pin on seven draft files."
+      },
+      {
+        "statement": "Under the pre-sealed application rule both notes are DEFERRED-CHECKER-CONFLICT; the in-tree register is byte-identical and no existing line or cell changed.",
+        "disposition": "supported",
+        "notes": "The register SHA-256 is unchanged, and the patch contains no modification to any existing file. This follows the task's own failure and success criteria. Deferral was the correct governance choice, not self-authorized supersession."
+      },
+      {
+        "statement": "The task assumption that appending preserves all pinned prefixes holds for r31/r32 but not for r33-prep.",
+        "disposition": "supported",
+        "notes": "Consistent with the reproduced checker outcomes and the Q10 source."
+      },
+      {
+        "statement": "make verify / replay-check / stage0-verify pass on a scratch copy.",
+        "disposition": "supported",
+        "notes": "I re-ran all three independently. Each exits 0, and the summary lines match the author's."
+      }
+    ],
+    "independence_note": "I am a fresh-session Claude reviewer, so this is a same-provider review only. In scratch ($LAB_SCRATCH/rev, before, after, ec and ctl) I independently re-ran the following and compared byte-for-byte or by summary line: the PREREG and register hashes; search.py and notes.py twice; notes.py --apply; check_r24 twice; the unapplied-copy check; run_controls; existing_checkers.sh, covering check_r32, check_r33p, the r32 30-invocation suite and the inventory; and make verify, replay-check and stage0-verify. I wrote and ran my own 10-mutation discriminating control script against check_r24. I compared the classification against r33-prep's targets.csv and ran a wider independent pattern search of the register. I read the check_r33p Q10 source and the key register lines (240, 436, 710, 711, 984, 1065, 1161, 1162, 1358, 1424, 1501, 1502, 1506). I also checked the L710 solve set against stage2c/tolerance.csv and REPORT_STAGE2C.md:18, and the certificate bounds against recheck.csv and bounds.csv. That comparison is the basis of F1. No external references are cited by the author, so none needed verification. I did not re-derive any certificate."
+  },
+  "note": "Recorded verbatim by the lab runner from its local invocation log, under owner decision OD-003 (option A). This record is provenance only. It does not change the status of any claim; claims-register updates require a reviewed lab PR.",
+  "revision_note": "This review is of an earlier revision whose patch is not the integrated one; the integrated revision has its own record."
+}

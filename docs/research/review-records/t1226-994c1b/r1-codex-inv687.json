@@ -1,0 +1,120 @@
+{
+  "schema": "gutlab-review-record/1",
+  "task_id": "t1226-994c1b",
+  "task_title": "B6d algebraic-error closure, stage 5b: preregistered certificate decision for the last uncertified MODERATE draft-cited cell C3 (G_h16, R0=36, origin-centred rows, X2), reusing the sealed stage-2/5a r",
+  "track": "B",
+  "task_author_provider": "claude",
+  "reviewer_provider": "codex",
+  "reviewer_model": "default",
+  "reviewer_session": "01a2b1c5-8dc5-7ad0-9a1f-c2b01dde2657",
+  "invocation_id": 687,
+  "reviewed_at": "2026-12-26T10:54:03+01:00",
+  "independence": "cross-provider",
+  "revision": 1,
+  "reviewed_patch_sha256": "849289ffaf04f178e21edd4b3ee088ec40a036a36a883d90bb70813b55878752",
+  "integrated_revision": true,
+  "commit_sha": "e8bdf83e1ef0841f1883c72fc7a932baced24bff",
+  "pr": "https://github.com/flackjap/the-grand-unifying-theory/pull/159",
+  "verdict": "accept",
+  "review": {
+    "verdict": "accept",
+    "summary": "The revised C3 NOT-CERTIFIED decision is supported. The E_tot reproduction mismatch independently reproduces, the coverage consequence follows from the sealed rule, and the revised suppression and regression controls behave as reported. The preregistered meta-control A failed its expectation, as now explicitly disclosed. One minor classification issue remains. No unresolved critical or major findings.",
+    "findings": [
+      {
+        "id": "R1-01",
+        "severity": "minor",
+        "target": "REPORT.md §2, combine5b.py:149–161, AUTHOR_RESULT.json claim 4",
+        "finding": "DERIVATION — The allowlist explanation incorrectly groups the error-barrier success flag with quantities independent of the stopped iterate. Retaining this Boolean as premise evidence is reasonable, but its independence claim is false.",
+        "evidence": "algb2.cpp:336–357 constructs rbar from the stopped-iterate residual and calls make_barrier(A, rbar, ...). Its returned okv becomes BARRIER_E.ok, which run_algb2.py exposes as 'barrier ok'. The norm barrier separately uses an all-ones target.",
+        "confidence": "high",
+        "requested_action": "Describe retained pass/fail flags as a separate evidence category and explicitly acknowledge that the error-barrier flag depends on the iterate. Preserve the existing suppression of numerical barrier values."
+      }
+    ],
+    "reproduced": [
+      {
+        "cmd": "python3 -I -B sim/lab/b6d/alg_bound_s5b_t1226-994c1b/combine5b.py data/lab/b6d/alg_bound_s5b-t1226-994c1b/raw $LAB_SCRATCH/review/out",
+        "matched": true,
+        "notes": "NUMERICAL_OBSERVATION — All four CSVs and stdout matched byte for byte. C3 NOT-CERTIFIED, with E_tot the sole mismatch among 13 reproduction rows."
+      },
+      {
+        "cmd": "python3 -I -B sim/lab/b6d/alg_bound_s5b_t1226-994c1b/regress5b.py data/lab/b6d/alg_bound_s5b-t1226-994c1b/raw $LAB_SCRATCH/review/reg",
+        "matched": true,
+        "notes": "NUMERICAL_OBSERVATION — Baseline plus 19 mutations, zero failures. Log byte-identical."
+      },
+      {
+        "cmd": "bash sim/lab/b6d/alg_bound_s5b_t1226-994c1b/meta5b_r1.sh",
+        "matched": true,
+        "notes": "NUMERICAL_OBSERVATION — Log byte-identical. P-A exited 0, failing the sealed expectation of 1. P-B exited 1. S-0 exited 0 and S-A through S-F exited 1."
+      },
+      {
+        "cmd": "Duplicate the mandatory REPRO record in a scratch copy of meta5b_r1/syn_raw/h16_two36.txt and rerun combine5b.py",
+        "matched": true,
+        "notes": "NUMERICAL_OBSERVATION — Independent discriminating control changed the synthetic bound case to NOT-CERTIFIED."
+      },
+      {
+        "cmd": "shasum -a 256 -c SHA256SUMS.txt; verify PREREG.sha256.txt first entry and five tool-source digests",
+        "matched": true,
+        "notes": "NUMERICAL_OBSERVATION — Data manifest, preregistration digest and all five tool digests verified."
+      },
+      {
+        "cmd": "python3 -B -c 'print([float(s).hex() for s in (\"4.929375182285298e+01\",\"4.929375182285297e+01\",\"6.016798427072992e+01\",\"6.016798427072993e+01\")])'",
+        "matched": true,
+        "notes": "NUMERICAL_OBSERVATION — Both parsed pairs differ by two binary64 spacings. Original unrounded values remain unknown."
+      },
+      {
+        "cmd": "make verify",
+        "matched": true,
+        "notes": "NUMERICAL_OBSERVATION — Scratch copy, exit 0. SUMMARY: 30 passed, 0 failed."
+      },
+      {
+        "cmd": "make replay-check",
+        "matched": true,
+        "notes": "NUMERICAL_OBSERVATION — Scratch copy, exit 0. All 11 boundary controls passed. The deliberate failure produced the required single failed check."
+      },
+      {
+        "cmd": "make stage0-verify",
+        "matched": true,
+        "notes": "NUMERICAL_OBSERVATION — Scratch copy, exit 0. VERIFIED OK at both optimization levels, including successful corruption-control execution."
+      }
+    ],
+    "claim_dispositions": [
+      {
+        "statement": "C3 is NOT-CERTIFIED because E_tot failed exact reproduction.",
+        "disposition": "supported",
+        "notes": "DERIVATION — The mandatory literal-equality rule and the observed last-digit discrepancy suffice. The other twelve required comparisons pass. This establishes no conclusion about the numerical truth of HOLDS."
+      },
+      {
+        "statement": "Revision 1 suppresses iterate-dependent numerical diagnostics and exercises the suppression invariant.",
+        "disposition": "supported_with_caveats",
+        "notes": "NUMERICAL_OBSERVATION — Replayed outputs and negative controls support the correction. The retained error-barrier Boolean is iterate-dependent, contrary to the explanatory wording."
+      },
+      {
+        "statement": "The preregistered DWR inflation meta-control failed, while the supplementary synthetic controls discriminate.",
+        "disposition": "supported",
+        "notes": "NUMERICAL_OBSERVATION — The real baseline already lacks certification. P-A returned success despite the preregistered failure expectation. The supplementary synthetic case exercises the otherwise inaccessible bound path. It supplies no scientific certificate."
+      },
+      {
+        "statement": "The printed discrepancies establish two binary64 spacings between parsed values, with their physical or computational cause unresolved.",
+        "disposition": "supported",
+        "notes": "NUMERICAL_OBSERVATION — Independently reproduced using float.hex(). HYPOTHESIS — Evaluation order or contraction remains untested."
+      },
+      {
+        "statement": "The C3 row remains UNCERTIFIED, MODERATE, and the origin X2 HOLDS aggregate remains uncovered at 2/12.",
+        "disposition": "supported",
+        "notes": "DERIVATION — Verified the stage-5a coverage table, committed verdict rows and synthesis PREREG §3 item 4. A HOLDS aggregate requires every constituent certified."
+      },
+      {
+        "statement": "The batch respected its seal, gate and alarm, with a measured wall of approximately 1090 seconds.",
+        "disposition": "supported_with_caveats",
+        "notes": "NUMERICAL_OBSERVATION — Recorded timestamps, tool output and seal digest are consistent. Historical execution order and host workload cannot be independently established from this snapshot. The observed duration is slightly below the projected interval."
+      },
+      {
+        "statement": "The revision preserved frozen sources, acceptance criteria and write scope.",
+        "disposition": "supported",
+        "notes": "DERIVATION — Patch paths fall within the three permitted directories. The five inherited tool hashes match. No frozen-file edit, weakened scientific threshold or additional certificate batch appears in the supplied evidence."
+      }
+    ],
+    "independence_note": "I independently compared the committed ladder and verdict strings with raw evidence, traced the residual and barrier dependencies through the inherited source, checked the counted specialization and sealed coverage rule, replayed the revision-1 commands, and introduced a duplicate-record counterexample. I verified the cited repository sources in this session and ran all three repository checks in scratch using Apple clang 21.0.0 and Python 3.14.8. The toolchain emitted denied external cache-write warnings, but all three make targets exited 0. I did not launch another certificate batch because the task prohibits a second batch. The sanitized snapshot has no independently verifiable Git head or historical execution audit. The review concerns only this finite-grid certification decision and makes no inference about the foundational hypothesis."
+  },
+  "note": "Recorded verbatim by the lab runner from its local invocation log, under owner decision OD-003 (option A). This record is provenance only. It does not change the status of any claim; claims-register updates require a reviewed lab PR."
+}

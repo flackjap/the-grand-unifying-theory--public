@@ -1,0 +1,17 @@
+# Regression meta-controls, stage 5b (MC-A..MC-C must exit 1; MC-D expected non-discriminating, exit 0)
+## MC-A: expected baseline set to the pre-run placeholder BOUND-BELOW-MARGIN
+BASELINE,FAIL,verdicts={'C3': 'NOT-CERTIFIED'},expected={'C3': 'BOUND-BELOW-MARGIN'},byte_mismatch=[],independent=[],leaks=[]
+SUMMARY,19 mutations + baseline,1 failures
+MC-A exit=1
+## MC-B: both suppression steps disabled (combine5b.suppress and combine5b.suppress_more = identity)
+BASELINE,FAIL,verdicts={'C3': 'NOT-CERTIFIED'},expected={'C3': 'NOT-CERTIFIED'},byte_mismatch=['bounds.csv'],independent=[],leaks=['bounds.csv:C3', 'stdout:C3', 'controls.csv:C3', 'controls.csv:C3:(iv) proxy consisten', 'controls.csv:C3:info DWR E_tot', 'controls.csv:C3:info DWR F_ext']
+SUMMARY,19 mutations + baseline,18 failures
+MC-B exit=1
+## MC-C: only suppress_more disabled (stage-5b addition, REPORT D3)
+BASELINE,FAIL,verdicts={'C3': 'NOT-CERTIFIED'},expected={'C3': 'NOT-CERTIFIED'},byte_mismatch=[],independent=[],leaks=['controls.csv:C3:(iv) proxy consisten', 'controls.csv:C3:info DWR E_tot', 'controls.csv:C3:info DWR F_ext']
+SUMMARY,19 mutations + baseline,18 failures
+MC-C exit=1
+## MC-D: DWR:F_ext rho -> 1e-2 on a scratch copy (stage-5a meta-control A)
+BASELINE,PASS,verdicts={'C3': 'NOT-CERTIFIED'},expected={'C3': 'NOT-CERTIFIED'},byte_mismatch=[],independent=[],leaks=[]
+SUMMARY,19 mutations + baseline,0 failures
+MC-D exit=0

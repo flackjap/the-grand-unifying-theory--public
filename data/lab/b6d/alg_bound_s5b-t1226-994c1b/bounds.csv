@@ -1,0 +1,2 @@
+cell,quantity,grid,committed_source,committed_pct,Xhat_pct,margin_pp_rounded_down,B_alg_pp_rounded_up,B_eval_pp_rounded_up,B_tot_pp_rounded_up,enclosure_lo_pct_rounded_down,enclosure_hi_pct_rounded_up,proxy_iv,verdict,reason
+C3,X2,G_h16,data/lab/b6d/stage2/verdict.csv:113,1.0881538,,,,,,,,,NOT-CERTIFIED,repro mismatch or incomplete evidence in h16_two36; repro mismatch h16_two36 E_tot

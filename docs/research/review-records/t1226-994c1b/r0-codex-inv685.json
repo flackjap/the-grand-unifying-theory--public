@@ -1,0 +1,178 @@
+{
+  "schema": "gutlab-review-record/1",
+  "task_id": "t1226-994c1b",
+  "task_title": "B6d algebraic-error closure, stage 5b: preregistered certificate decision for the last uncertified MODERATE draft-cited cell C3 (G_h16, R0=36, origin-centred rows, X2), reusing the sealed stage-2/5a r",
+  "track": "B",
+  "task_author_provider": "claude",
+  "reviewer_provider": "codex",
+  "reviewer_model": "default",
+  "reviewer_session": "01a2b1b9-3fb2-7c30-b16d-4aac3e9a110b",
+  "invocation_id": 685,
+  "reviewed_at": "2026-12-26T10:40:37+01:00",
+  "independence": "cross-provider",
+  "revision": 0,
+  "reviewed_patch_sha256": "a5a0af89a767a63a7a925402a9fde43a7fd274c0ccf3c79dec5be18230f3c313",
+  "integrated_revision": false,
+  "commit_sha": null,
+  "pr": null,
+  "verdict": "revise",
+  "review": {
+    "verdict": "revise",
+    "summary": "The C3 NOT-CERTIFIED verdict and unchanged coverage are supported. Two major issues remain in the evidence package. The combiner still emits iterate-derived diagnostics, and the regression meta-controls do not implement the sealed protocol for a non-certified baseline. Both can be corrected without changing the scientific verdict or rerunning the certificate batch.",
+    "findings": [
+      {
+        "id": "R1",
+        "severity": "major",
+        "target": "combine5b.py:133–166, regress5b.py:49–67, premise_checks.csv and controls.csv:39",
+        "finding": "DERIVATION. The suppression invariant fails for this non-certified cell. The regression does not inspect premise_checks.csv and checks only selected control rows.",
+        "evidence": "NUMERICAL_OBSERVATION. Replaying combine5b.py reproduces the numeric sigma range, barrier slack, v_min and v_max in premise_checks.csv and the v_max comparison in controls.csv:39. The unchanged algb2.cpp:342–357 constructs the barrier from the stopped-iterate residual. These quantities therefore depend on the iterate. The regression nevertheless reports zero failures.",
+        "confidence": "high",
+        "requested_action": "Retain the required reproduction evidence and premise pass/fail flags, mask iterate-derived numerical diagnostics across all combined outputs, and extend the leak detector and negative controls to cover those fields. Regenerate the derived evidence and correct the suppression claims."
+      },
+      {
+        "id": "R2",
+        "severity": "major",
+        "target": "PREREG.md §5, meta5b.sh:8–24, REPORT.md §4",
+        "finding": "DERIVATION. The executed meta-controls differ materially from the sealed plan. The required DWR-inflation failure was replaced by a wrong-baseline test, and the prescribed forced-certificate suppression control was omitted.",
+        "evidence": "PREREG.md §5 requires DWR inflation to make the regression fail and specifies a forced-certificate scratch case for suppression when the baseline lacks a bound. meta5b.sh uses the original rejected baseline for MC-B and MC-C. MC-D exits 0. I reproduced these outcomes. The report acknowledges non-discrimination but does not identify the missing forced-certificate case as a deviation.",
+        "confidence": "high",
+        "requested_action": "Disclose the precise deviation and failed preregistered expectation. Add an explicitly synthetic scratch control exercising the bound and suppression paths independently of the existing E_tot mismatch. Preserve the original outcome and distinguish supplementary tests from preregistered results."
+      },
+      {
+        "id": "R3",
+        "severity": "minor",
+        "target": "REPORT.md §6 and AUTHOR_RESULT.json floating-point hypothesis",
+        "finding": "NUMERICAL_OBSERVATION. The stated one-ulp Q_tot difference is unsupported by the printed strings.",
+        "evidence": "Python float.hex() on the two reported Q_tot strings gives 0x1.e158082328384p+5 and 0x1.e158082328382p+5, two binary64 spacings apart. The printed E_tot strings likewise parse two spacings apart. Printed decimal strings alone do not establish the original binary values.",
+        "confidence": "high",
+        "requested_action": "Describe these as last-printed-digit discrepancies. Keep the explanation involving contraction or evaluation order explicitly hypothetical."
+      },
+      {
+        "id": "R4",
+        "severity": "minor",
+        "target": "sim/lab/b6d/alg_bound_s5b_t1226-994c1b/README.md, exact commands",
+        "finding": "NUMERICAL_OBSERVATION. The documented checksum command fails from the stated repository root.",
+        "evidence": "shasum -a 256 -c $D/SHA256SUMS.txt failed to open all 14 entries because the manifest uses paths relative to the data directory. Running it inside that directory succeeded.",
+        "confidence": "high",
+        "requested_action": "Use (cd \"$D\" && shasum -a 256 -c SHA256SUMS.txt) in the README."
+      }
+    ],
+    "reproduced": [
+      {
+        "cmd": "g++ -O3 -std=c++17 -Wall with the documented SOLVER_SRC definition for algb2.cpp and qdiag.cpp, outputs in $LAB_SCRATCH/review",
+        "matched": true,
+        "notes": "Both builds exited 0."
+      },
+      {
+        "cmd": "shasum -a 256 -c on the five tool hashes and PREREG.sha256.txt",
+        "matched": true,
+        "notes": "All five tool hashes and the preregistration digest matched. The seal file also produced a formatting warning for its timestamp line."
+      },
+      {
+        "cmd": "T_END_UTC=2026-12-26T10:11:00Z bash sim/lab/b6d/alg_bound_s5b_t1226-994c1b/run_s5b.sh $LAB_SCRATCH/review $LAB_SCRATCH/review/gate",
+        "matched": false,
+        "notes": "Operational NOT-RUN, exit 3. Only 28.88 minutes remained against the sealed 45-minute requirement. No certificate process started. Original numerical execution was not independently reproduced."
+      },
+      {
+        "cmd": "python3 -I -B combine5b.py <committed raw> <scratch output>",
+        "matched": true,
+        "notes": "NOT-CERTIFIED, E_tot mismatch. All four generated CSVs matched the committed files byte for byte."
+      },
+      {
+        "cmd": "python3 -I -B regress5b.py <committed raw> <scratch regression>",
+        "matched": true,
+        "notes": "19 mutations plus baseline, 0 failures. The leak detector is incomplete as described in R1."
+      },
+      {
+        "cmd": "LAB_SCRATCH=<review scratch> bash meta5b.sh",
+        "matched": true,
+        "notes": "Output matched the committed log. MC-A, MC-B and MC-C exited 1. MC-D exited 0."
+      },
+      {
+        "cmd": "Scratch-only synthetic E_tot substitution followed by combine5b.py",
+        "matched": true,
+        "notes": "Changing REPRO alone triggered the EVAL consistency check. Making the synthetic REPRO and EVAL records consistent in both tool files exercised the bound-verdict path. This is a software control only and supplies no scientific certificate."
+      },
+      {
+        "cmd": "shasum -a 256 -c $D/SHA256SUMS.txt",
+        "matched": false,
+        "notes": "Failed from the repository root. All entries verified when run from $D."
+      },
+      {
+        "cmd": "make verify",
+        "matched": true,
+        "notes": "Scratch copy. Exit 0, 30 passed, 0 failed."
+      },
+      {
+        "cmd": "make replay-check",
+        "matched": true,
+        "notes": "Scratch copy. Exit 0, boundary self-test 11/11, intentional failure control behaved as required."
+      },
+      {
+        "cmd": "make stage0-verify",
+        "matched": true,
+        "notes": "Scratch copy. Exit 0, VERIFIED OK at both optimization levels."
+      }
+    ],
+    "claim_dispositions": [
+      {
+        "statement": "C3 receives NOT-CERTIFIED because E_tot fails literal reproduction.",
+        "disposition": "supported",
+        "notes": "NUMERICAL_OBSERVATION from the committed raw evidence and independent combiner replay. No scientific bound follows."
+      },
+      {
+        "statement": "Twelve of thirteen reproduction rows match, including the committed estimator, margin and qdiag Q_tot.",
+        "disposition": "supported",
+        "notes": "NUMERICAL_OBSERVATION. The committed ladder and verdict records agree with the reported comparisons."
+      },
+      {
+        "statement": "The sealed reproduction requirement rejects an E_tot mismatch even though X2 uses F_raw.",
+        "disposition": "supported",
+        "notes": "DERIVATION from the fixed completeness and literal-equality requirements. No rule relaxation is justified by this result."
+      },
+      {
+        "statement": "Matrix premises and gating controls pass, with eight non-discriminating sign-flip cases.",
+        "disposition": "supported_with_caveats",
+        "notes": "NUMERICAL_OBSERVATION from raw records and replay. The fresh solver batch did not pass the time gate. No independent mathematical enclosure is claimed."
+      },
+      {
+        "statement": "Both adjoints reached 80000 sweeps.",
+        "disposition": "supported",
+        "notes": "NUMERICAL_OBSERVATION from both ADJOINT records in the committed raw output."
+      },
+      {
+        "statement": "The regression reports zero failures and establishes the full suppression invariant.",
+        "disposition": "unsupported",
+        "notes": "The reported count reproduces, but R1 demonstrates an undetected violation and R2 identifies incomplete preregistered controls."
+      },
+      {
+        "statement": "The 1089.96-second wall time is consistent with the approximate unloaded projection.",
+        "disposition": "supported_with_caveats",
+        "notes": "NUMERICAL_OBSERVATION from WALL and timestamps. The measurement is slightly below the projected range and host load was uncontrolled. One observation cannot validate unloaded-host throughput generally."
+      },
+      {
+        "statement": "Evaluation order or contraction may explain the mismatch, and the iterate may be identical.",
+        "disposition": "supported_with_caveats",
+        "notes": "HYPOTHESIS only. Matching diagnostics do not prove array identity. The one-ulp characterization requires correction."
+      },
+      {
+        "statement": "The cited cell remains UNCERTIFIED, MODERATE and the origin X2 aggregate remains uncovered at 2/12.",
+        "disposition": "supported",
+        "notes": "DERIVATION from the retrieved synthesis PREREG §3, stage-5a REPORT coverage table and the unchanged C3 outcome. The cited repository references exist and support this bookkeeping."
+      },
+      {
+        "statement": "A separately justified E_tot route might permit a future certificate.",
+        "disposition": "not_checked",
+        "notes": "OPEN_QUESTION. No alternative scientific rule was adopted or evaluated."
+      },
+      {
+        "statement": "The patch respects durable scope and preserves frozen tools and acceptance criteria.",
+        "disposition": "supported_with_caveats",
+        "notes": "The 23 patch paths are within the three authorized directories. Tool hashes match and the patch changes no frozen file or existing threshold. Historical process isolation and every transient author write cannot be independently established from the snapshot."
+      }
+    ],
+    "independence_note": "I independently checked the committed strings, verdict logic, residual dependence of the barrier diagnostics, decimal-to-binary spacing, coverage rule, source hashes and patch scope. I rebuilt both tools and reran the combiner, regression, meta-controls, checksum verification and all three repository checks in scratch. I also exercised the reproduction and bound paths using synthetic scratch evidence. The sealed runtime gate prevented a fresh certificate batch, so the original solver observations remain dependent on the supplied raw records. This review concerns only the specified finite-grid C3 calculation and its reporting controls. It has no implication for the foundational hypothesis."
+  },
+  "note": "Recorded verbatim by the lab runner from its local invocation log, under owner decision OD-003 (option A). This record is provenance only. It does not change the status of any claim; claims-register updates require a reviewed lab PR.",
+  "revision_note": "This review is of an earlier revision whose patch is not the integrated one; the integrated revision has its own record."
+}

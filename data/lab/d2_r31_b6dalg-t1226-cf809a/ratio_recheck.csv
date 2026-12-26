@@ -1,0 +1,6 @@
+cell,bounds_file,verdict_source,verdict_row_status,threshold_pct,row_value_pct,B_tot_pp,margin_cert_pp,margin_row_pp_exact,ratio_B_over_mcert_exact,ratio_B_over_mcert,ratio_B_over_mrow,synthesis_ratio,enc_lo,enc_hi,side,checks_failed,result
+P1,data/lab/b6d/alg_bound-t1224-4a0c60/bounds.csv,stage2b/verdict.csv:28,EXCEEDED,1.9000,1.9015,5.873619e-04,0.0015,3/2000,1957873/5000000,0.391575,0.391575,0.391575,1.9009191,1.9020934,lo>t,none,PASS
+S1,data/lab/b6d/alg_bound_s4b-t1225-a6a97b/bounds.csv,stage2b/verdict.csv:34,EXCEEDED,1.9000,1.9263,8.464364e-03,2.630142414e-02,263/10000,423218200/1315071207,0.321822,0.321839,0.321822,1.9178370607,1.9347643117,lo>t,none,PASS
+S2,data/lab/b6d/alg_bound_s2-t1225-03ddfb/bounds.csv,stage2/verdict.csv:110,HOLDS,1.1000,1.0891861,3.636080e-04,1.081385678e-02,108139/10000000,18180400/540692839,0.033624,0.033624,0.033624,1.0888342660,1.0895497512,hi<t,none,PASS
+S3,data/lab/b6d/alg_bound_s3-t1225-91c627/bounds.csv,stage2/verdict.csv:123,HOLDS,1.9000,1.8918307,3.203089e-04,8.169331939e-03,81693/10000000,320308900/8169331939,0.039209,0.039209,0.039209,1.8915246672,1.8921509770,hi<t,none,PASS
+S4,data/lab/b6d/alg_bound_s2-t1225-03ddfb/bounds.csv,stage2/verdict.csv:195,CONFIRMED,2.0000,2.00649,4.494302e-04,6.490025951e-03,649/100000,449430200/6490025951,0.069249,0.069250,0.069249,2.0060619631,2.0069394562,lo>t,none,PASS

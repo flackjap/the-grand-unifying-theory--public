@@ -1,0 +1,21 @@
+# run 1: python3 -I sim/lab/d2_r33p_b6d7cell-t1226-c7633b/check_r33p.py --pre $LAB_SCRATCH/before --root $LAB_SCRATCH/after --log $LAB_SCRATCH/chk_run1.log
+check_r33p: 14 proposals, rules Q1-Q10 (Q11 informational)
+INFO Q11 T-R31-440: r31 G_r80/R0=36 'certified' constraint: COMPLY
+INFO Q11 T-R31-445: r31 G_r80/R0=36 'certified' constraint: COMPLY
+INFO Q11 T-R31-477: r31 G_r80/R0=36 'certified' constraint: COMPLY
+INFO Q11 T-R31-682: r31 G_r80/R0=36 'certified' constraint: COMPLY
+INFO Q11 T-R31-683: r31 G_r80/R0=36 'certified' constraint: COMPLY
+INFO Q11 T-R31-793: r31 G_r80/R0=36 'certified' constraint: COMPLY
+INFO Q11 T-R31-814: r31 G_r80/R0=36 'certified' constraint: COMPLY
+INFO Q11 T-R31-843: r31 G_r80/R0=36 'certified' constraint: COMPLY
+INFO Q11 T-R31-1107: r31 G_r80/R0=36 'certified' constraint: COMPLY
+INFO Q11 T-R31-1115: r31 G_r80/R0=36 'certified' constraint: COMPLY
+INFO Q11 T-R31-1117: r31 G_r80/R0=36 'certified' constraint: COMPLY
+INFO Q11 T-R31-1118: r31 G_r80/R0=36 'certified' constraint: COMPLY
+INFO Q11 T-S2-53: r31 G_r80/R0=36 'certified' constraint: COMPLY
+INFO Q11 T-HDR: r31 G_r80/R0=36 'certified' constraint: COMPLY
+RESULT: PASS (0 problems)
+# run 2: same command with --log $LAB_SCRATCH/chk_run2.log
+# run1 sha256 ebd064f4d584669bb2479be56aa29fb6c92c0942d16ed90a1d4e21dd80489088
+# run2 sha256 ebd064f4d584669bb2479be56aa29fb6c92c0942d16ed90a1d4e21dd80489088
+# TWO RUNS BYTE-IDENTICAL: yes

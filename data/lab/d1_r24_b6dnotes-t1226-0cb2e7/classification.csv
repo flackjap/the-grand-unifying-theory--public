@@ -1,0 +1,75 @@
+line,patterns,sha256_line,label,r24_action,reason
+240,F1+F4,15debf8928ef9322fe57cca6dc42730abe7373019b8161b68c6342ea1403cac3,NOT-CONTRADICTING,LEAVE,r5 revision note: describes checks and wording of r5 notes; no B6d algebraic-error state claim
+321,F2,1be7face04032a20df7ea528cbd95411c65e9b7e8b0080044d932b5d4cafeac6,NOT-CONTRADICTING,LEAVE,other study (B4k tolerance readings)
+323,F1+F2+F8,b12d7a8cfc254ef71f5f2832dba8d5e5906cb4a3124e434e8d0f21289836ecd0,QUALIFIED-ALREADY,LEAVE,named by appended note rows r22/L323 + r23/L1492
+360,F7,0ef175093bd62809d18587fe100dccacb4682f7071fdcf9e032bbe2a9f159133,NOT-CONTRADICTING,LEAVE,"other study (B4s checker; C3 here is a B4s control, not the B6d cell C3)"
+435,F6,7f844ec37ca1e247b2e5c472907d9669f40d6e7d446a10a236cdd0386c8be7b9,NOT-CONTRADICTING,LEAVE,other study (B4k crosswalk row)
+436,F1,2b766dddebefe6b42cb97c51748ee3f6eecfecbb2055024388470e0df2ef5e77,NOT-CONTRADICTING,LEAVE,"crosswalk routing row (topic index to B6D-10 ... B6D-12, B6D-28); no state claim"
+437,F7,beffc45c199355e5600c088b48112c10e3e820054fb022c5fd6b5a5583884d87,NOT-CONTRADICTING,LEAVE,other study (C1n; C3 lattice)
+603,F7,6cb9cbc28487d58209a44a38b6db872855df5909a91273245e17d660932ba683,NOT-CONTRADICTING,LEAVE,other study (B4s analyzer)
+631,F2,e39d2cc1a9df18d9306d3ba2310563923d2ed059152e08df7fb5e2871f234518,NOT-CONTRADICTING,LEAVE,other study (B4s withdrawn sentence)
+633,F7,9eb2bed515e3a45ec7ac99a08bc9f6672216149bdc414310fcd44412c2dcbbbd,NOT-CONTRADICTING,LEAVE,other study (B4s C3 pipeline control)
+635,F7,219104f7824f74826681b7366949b463bede2448263ebdcf49172218b03074dc,NOT-CONTRADICTING,LEAVE,other study (B4s C3 pipeline control)
+642,F2+F6,a254ad55bbabb265d2c53ca0380ac33f44f759547980a263caaf8b569232e983,NOT-CONTRADICTING,LEAVE,other study (B4k index verdict)
+643,F2+F6,7489f2c78be6d8957d0f4f667d6497a85652c17c56e34345cc56b9c7d146425f,NOT-CONTRADICTING,LEAVE,other study (B4k index verdict)
+645,F2,b40add45fa7ed11f982cf959b14cbb20c41ef9548713354034bd875c99ce9cdf,NOT-CONTRADICTING,LEAVE,other study (B4k index verdict)
+648,F2+F6,d3b58a9db1dfe809573a107cd4c6ea5136f7b121d7d3b3fae51f6afdc83277d9,NOT-CONTRADICTING,LEAVE,other study (B4k index verdict)
+651,F2+F6,3191c648f6a0e84632edb48e836193cfe0ebc428b66218e92bb040b7d677e083,NOT-CONTRADICTING,LEAVE,other study (B4k coverage)
+654,F2,bc4f541afb36971d94ec516bea1997893b5fd917b7832bd68a30aac2057bd82d,NOT-CONTRADICTING,LEAVE,other study (B4k Jordan block)
+669,F1+F2+F5,cdd648289d6faddd3865c57d800600f64a1ba885758eb797542df2faea65cd69,QUALIFIED-ALREADY,LEAVE,named by appended note rows r22/B6D-09 + r23/L1493
+671,F1,daaf8decbea8474b66914c38a4683c63e6632bca0d92161965b359fcfe2058cf,QUALIFIED-ALREADY,LEAVE,named by appended note rows r22/B6D-11 + r23/L1494
+674,F2,cc9a4937a0bd7663fe895573b14a3ed03d7c74fc555fac271bf50fd5b1c143f9,NOT-CONTRADICTING,LEAVE,other study (B4k compactness premise)
+699,F1+F2,4c4799c166946d39761b36ac70751451819e1c1036c62373fab8dd602309c2c6,QUALIFIED-ALREADY,LEAVE,named by appended note rows r22/B6D-16 + r23/L1495
+703,F1,27f45f7abf520ecef6c7183a460776018ca7eaa4df3d0681b2355fae0b002abd,QUALIFIED-ALREADY,LEAVE,named by appended note rows r22/B6D-20 + r23/L1496
+710,F1+F9,aa10d44f93adfb78a20e8d8af2ad5fb4f31f2685c2bbc0beabad1225076f4b53,BORDERLINE,NOTE-r24,"B6D-27: tolerance-proxy statement (i) that says the proxy is not an algebraic-error bound and that SOR stagnation or slow modes could hide a larger error (ii); named by no r22/r23 row (iii). Solve set of the possibility clause: the proxy solves compared with 'the G_ref two-centre excess' (line text; cited REPORT_STAGE2C.md:18, 0.0015 pp = the P1 margin, whose margin_source cites stage2c/tolerance.csv), i.e. G_h16 and G_ref, origin and two-centre, R0=24 (tolerance.csv). Certified cells in it: P1 (G_ref, R0=24, two-centre, |X3-1|) and S1 (G_h16, R0=24, two-centre, |X3-1|). PREREG §2 -> note required"
+711,F1,72414cc4fbb952b3ea55771d2f1083193a5cd3b649fcbd30a481efe1df8332c6,QUALIFIED-ALREADY,LEAVE,named by appended note rows r22/B6D-28 + r23/L1497
+724,F7,3b5d40ad0f374778fc872c54e587be2d3226f45caa18fbe642b93fd55fe29225,NOT-CONTRADICTING,LEAVE,other study (C1n novelty matrix; C3 lattice)
+766,F7,28f2525368d4c9c59d58b93ee58665c95b294318a40da448fce8f6dc4876bdde,NOT-CONTRADICTING,LEAVE,other study (B4s r2 revision list)
+768,F7,456137f438eeedf8a358e1954b0a849771229a8f66bd6eacb7cb931a0c33bf28,NOT-CONTRADICTING,LEAVE,other study (B4s disposition mapping)
+872,F7,b0776930799fb304c72ae75b7b82945520c24018bed1d32507bb683fc07ec268,NOT-CONTRADICTING,LEAVE,other study (B4s crosswalk)
+964,F6,48fcdd107efc7750257d006a3c8238ff4008d57642c1ed9da2813f6d40dbb825,NOT-CONTRADICTING,LEAVE,review-status transition row (B4k)
+966,F6,7dadb863ddbef9789f0b8a129aac11daced64f7c80d847ae31c9ea0e2c00641e,NOT-CONTRADICTING,LEAVE,review-status transition row (B4k)
+985,F1+F2,6e5f91d6bd4a6ebb580ea6bdb2885a3f272b17a041a7168b89d80478b34ac1c2,QUALIFIED-ALREADY,LEAVE,named by appended note rows r22/B6C-15 + r23/L1498
+986,F1,96e1723b7fa0684dc5abc23d2f6d84b4e2ed82818ce8407d63d4e68924ae4105,QUALIFIED-ALREADY,LEAVE,named by appended note rows r22/B6C-16 + r23/L1499
+1035,F6,e64f0360b9a600255a60b2e1cea5e8c33ca166b20f4862bdeaac132264762d07,NOT-CONTRADICTING,LEAVE,review-status transition row (B4k)
+1038,F6,e00834ccc0be1993e7770e140e7f27416d3b45fd6aa5484e4bb49edec5068fdb,NOT-CONTRADICTING,LEAVE,review-status transition row (B4k)
+1088,F1,0acb50f903612c213025ce85f19ce1e7698772beaad21e4511687228459d5705,QUALIFIED-ALREADY,LEAVE,named by appended note rows r22/L1088 + r23/L1500
+1123,F1,15b9223941ad026228c8032d1661dc21a647ea405201299f8fe6e9e2a7e02939,QUALIFIED-ALREADY,LEAVE,named by appended note rows r22/B6D-16-r5 + r23/L1501
+1125,F1+F9+F10,ad2c6f919846c4b24093b8edea1d8a36a58468d048ee55b18a980b691690dce5,QUALIFIED-ALREADY,LEAVE,named by appended note rows r22/B6D-20-r5 + r23/L1502
+1161,F1+F9,f5eb40b04d95c68216ad67ae312eff17ac93dfb2d6cc13feec8205c5e0ed821a,NOT-CONTRADICTING,LEAVE,"review-status transition row (B6D-27) quoting a disposition 'This is a proxy, not a rigorous algebraic-error bound' (true of the proxy); it states no larger-error possibility, so §2 (ii) fails: not BORDERLINE"
+1162,F1,d8b65b6b193cb7928bc57ca8272df766b81440a1ccc7725f793742a938aa1f23,NOT-CONTRADICTING,LEAVE,review-status transition row (B6D-28): says which questions no review disposition poses; no state claim about the algebraic error
+1215,F7,705ed2c0782a6185bb73ab182085e6efe878eac09e313e835d54dead20852bd4,NOT-CONTRADICTING,LEAVE,other study (B4k step-5 locator; C3 lower bound)
+1358,F1+F2,4a257eaaf595dde185f0fd055c16788ea8b6d973b33678e2fbc29d76dbd7ad85,NOT-CONTRADICTING,LEAVE,"historical cross-verification row (B6D-16): 'the stopping rule supplies no algebraic error bound' is true of the stopping rule; not a tolerance-proxy statement and no larger-error possibility, so not BORDERLINE"
+1388,F2,9330ae98f385851b13952115aef9e63d874394372c550f42762fba37c415d456,NOT-CONTRADICTING,LEAVE,other study (B6 Theorem C1 premise)
+1403,F10,a6a93c1c29d02bc60e954144a316008c0cdb3d2232c7d1f61226a1bd3aa4ed66,NOT-CONTRADICTING,LEAVE,other study (B4k step 3c mechanism)
+1424,F1+F10,33653f05c68b33b840d2d54ced7acc034cd6c76ad36b7096895b42048a38d4d0,CONTRADICTING-UNQUALIFIED,NOTE-r24,"r11/B6D-28 cross-verification row: the open questions, including 'a rigorous algebraic-error bound', 'remain open' with no seven-cell exception (rule (a)); named by no r22/r23 row"
+1453,F7,e7212f7b0f164ce462153fe7e3b08fe08cab584f5b6c187e1c19824740ec6d5d,NOT-CONTRADICTING,LEAVE,other study (B4s re-execution)
+1486,F1,cba6ca6f3a0e15933c85db3b0631ddabb46d335c5ff501bd0e4ee8970e05c0b6,QUALIFIED-ALREADY,LEAVE,"r22 block (five-cell text, rule (b)) qualified by the r23 block and Q23"
+1488,F4,b2b79d7e5103028bdabfa48b7ad671b34573986a640a02ac1aeacb42285f13a0,QUALIFIED-ALREADY,LEAVE,"r22 block (five-cell text, rule (b)) qualified by the r23 block and Q23 (row r23/L1488)"
+1492,F1+F2+F3+F4+F6,f4971e989ebebdd880aea458f9dcb54e4fa41cc5d06023c7f6bae35ed42cce15,QUALIFIED-ALREADY,LEAVE,"r22 block (five-cell text, rule (b)) qualified by the r23 block and Q23 (row r23/L1492)"
+1493,F1+F2+F3+F4+F5+F6,6058af2d3a10b2b6c95af4d2a5a6329c25dc8f0e95156f612af38d80230d2801,QUALIFIED-ALREADY,LEAVE,"r22 block (five-cell text, rule (b)) qualified by the r23 block and Q23 (row r23/L1493)"
+1494,F1+F2+F3+F4+F6,d6edd05d7b734afa760197806fdac2c4bf8e60ba6e11fa612c02fbfbcb50f293,QUALIFIED-ALREADY,LEAVE,"r22 block (five-cell text, rule (b)) qualified by the r23 block and Q23 (row r23/L1494)"
+1495,F1+F2+F3+F4+F6,1075ddf852b1415cfd2a398130267a793dfab7a01ad3492d8b218ff1adb10567,QUALIFIED-ALREADY,LEAVE,"r22 block (five-cell text, rule (b)) qualified by the r23 block and Q23 (row r23/L1495)"
+1496,F1+F2+F3+F4+F6,b40ad95e173be5553c5a9a74407f7cd207a7ad59c8e8e27449af1349af946aad,QUALIFIED-ALREADY,LEAVE,"r22 block (five-cell text, rule (b)) qualified by the r23 block and Q23 (row r23/L1496)"
+1497,F1+F2+F3+F4+F6,10e8d849b287d706fa21ac76d499e6806705d4b50e6713f1a0e20a626eb596f2,QUALIFIED-ALREADY,LEAVE,"r22 block (five-cell text, rule (b)) qualified by the r23 block and Q23 (row r23/L1497)"
+1498,F1+F2+F3+F4+F6,b72baadd9350de342fd752dd47deddea211487474c43ac57197ebe1bddc6cf27,QUALIFIED-ALREADY,LEAVE,"r22 block (five-cell text, rule (b)) qualified by the r23 block and Q23 (row r23/L1498)"
+1499,F1+F2+F3+F4+F6,f0eb3fdb52170e54ed67c59fb1732697fa0216c98df158639d748e91d89a541d,QUALIFIED-ALREADY,LEAVE,"r22 block (five-cell text, rule (b)) qualified by the r23 block and Q23 (row r23/L1499)"
+1500,F1+F2+F3+F4+F6,139a3cb526989060ba96d27f4192f4e39be66f419292906fec1464ff865a3a8c,QUALIFIED-ALREADY,LEAVE,"r22 block (five-cell text, rule (b)) qualified by the r23 block and Q23 (row r23/L1500)"
+1501,F1+F2+F3+F4+F6,8c08ffe7da7d8ed5f9e716b709fe952ee085cf1f20d2c8454556de3c94b957e5,QUALIFIED-ALREADY,LEAVE,"r22 block (five-cell text, rule (b)) qualified by the r23 block and Q23 (row r23/L1501)"
+1502,F1+F2+F3+F4+F6+F9,97a97e11f9a57327da5697efbd373e678b8be91dfcfc940dd4f2b0cd49ed36d9,QUALIFIED-ALREADY,LEAVE,"r22 block (five-cell text, rule (b)) qualified by the r23 block and Q23 (row r23/L1502)"
+1506,F1+F3+F4+F6,ab4357a5197d78e0ae2941bd8e7d6d9aed69324de9565900165575d92663129e,QUALIFIED-ALREADY,LEAVE,"r22 block (five-cell text, rule (b)) qualified by the r23 block and Q23 (row r23/L1506)"
+1508,F1,3398403f00e1d4e6bcad9b74ba1ef8fbc5cb3a56719b8b3aae9ba087b722448e,NOT-CONTRADICTING,LEAVE,r23 block: the seven-cell statement Q23 and its notes
+1512,F1+F2+F3+F6+F7,832a681db3f75eee1739e179e07e269623d1639b4f6233e4a1716477ae87727b,NOT-CONTRADICTING,LEAVE,r23 block: the seven-cell statement Q23 and its notes
+1516,F4,424103dde27e7fee9ff81c00548ae8ecd03d5520513694310faa03183d196b0a,NOT-CONTRADICTING,LEAVE,r23 block: the seven-cell statement Q23 and its notes
+1517,F1+F3+F4+F6+F7,3032602ec40ad790bb6307f7913780fedbd89965e9710e5d9ec8f22a06e61684,NOT-CONTRADICTING,LEAVE,r23 block: the seven-cell statement Q23 and its notes
+1518,F1+F3+F4+F6+F7,afd427ba254f91a50c38200b45f564133ee53799d8fd5550026023d4d751dd5a,NOT-CONTRADICTING,LEAVE,r23 block: the seven-cell statement Q23 and its notes
+1519,F1+F3+F4+F6+F7,b0c0f617f4890ea4ee444f833d633aa94577f11e198e4da7bd5ebe9681be136a,NOT-CONTRADICTING,LEAVE,r23 block: the seven-cell statement Q23 and its notes
+1520,F1+F3+F4+F6+F7,dad3311c3969d4a940a04e73d9936c513b343c3902bf2fd65dcbc23ae3943da7,NOT-CONTRADICTING,LEAVE,r23 block: the seven-cell statement Q23 and its notes
+1521,F1+F3+F4+F6+F7,14f5f1b72081eac3032533ec421aae30b8f5b0ccc720773f0a80b5f4dc1c7f2b,NOT-CONTRADICTING,LEAVE,r23 block: the seven-cell statement Q23 and its notes
+1522,F1+F3+F4+F6+F7,539897f359906f3b2314100c688eb8bff5f7829b5f0cb095e806bf1918a9c04c,NOT-CONTRADICTING,LEAVE,r23 block: the seven-cell statement Q23 and its notes
+1523,F1+F3+F4+F6+F7,cdf37aa8325e8979ae569ec938677dc077c7ff985c9a9e579cdc089ccab686a5,NOT-CONTRADICTING,LEAVE,r23 block: the seven-cell statement Q23 and its notes
+1524,F1+F3+F4+F6+F7,1f34ee3b1a032f93c2ccf3fa4c74f9c0cd44419ecbb0ab36e7112fb50bb9f0ec,NOT-CONTRADICTING,LEAVE,r23 block: the seven-cell statement Q23 and its notes
+1525,F1+F3+F4+F6+F7,6223e52a89eaa564ebcc13f49efffeaa5e4303c99da2ab5d1fc32e91bf0805f9,NOT-CONTRADICTING,LEAVE,r23 block: the seven-cell statement Q23 and its notes
+1526,F1+F3+F4+F6+F7,4829382d254e9090d05a2889a1fc8e1654d9d6707add240a7927e7a7ecea12b2,NOT-CONTRADICTING,LEAVE,r23 block: the seven-cell statement Q23 and its notes
+1527,F1+F3+F4+F6+F7,b132db75fec288ac0a46bd4f4494ff29769c84c15933ad36111b68fcd1a5e9e9,NOT-CONTRADICTING,LEAVE,r23 block: the seven-cell statement Q23 and its notes
+1528,F1+F3+F4+F6+F7,66ce0cd2b5ccfecce238269317081fb1655f2d33716d5d55de8353c88b13ce88,NOT-CONTRADICTING,LEAVE,r23 block: the seven-cell statement Q23 and its notes

@@ -1,0 +1,158 @@
+{
+  "schema": "gutlab-review-record/1",
+  "task_id": "t1226-cf809a",
+  "task_title": "D2 r31 + D1 r22: correction-only application of the merged B6d algebraic-error synthesis wording inventory (t1225-35a8c1) to the technical report and claims register, with an independent primary-recor",
+  "track": "D",
+  "task_author_provider": "claude",
+  "reviewer_provider": "codex",
+  "reviewer_model": "default",
+  "reviewer_session": "01a2b15a-22cb-7e91-9415-20fac8df843d",
+  "invocation_id": 677,
+  "reviewed_at": "2026-12-26T08:56:43+01:00",
+  "independence": "cross-provider",
+  "revision": 1,
+  "reviewed_patch_sha256": "1efdc58a7a21331000a741ca56738f50112f278d679c6e460d105122bc6ad172",
+  "integrated_revision": true,
+  "commit_sha": "c1d22ed59dc278f10d04b3092133a6fe8663a248",
+  "pr": "https://github.com/flackjap/the-grand-unifying-theory/pull/157",
+  "verdict": "accept",
+  "review": {
+    "verdict": "accept",
+    "summary": "Accept the partial correction under the task’s explicit checker-conflict exception. Independent verification supports all five finite-grid error comparisons, the 12 applied dispositions and the 12 deferred dispositions. The remaining technical-report wording still requires an owner decision. No critical or major findings remain.",
+    "findings": [
+      {
+        "id": "F1",
+        "severity": "minor",
+        "target": "sim/lab/d2_r31_b6dalg-t1226-cf809a/check_r31.py",
+        "finding": "The lexical checker accepts a numerically false enclosure in the appended register notes.",
+        "evidence": "NUMERICAL_OBSERVATION: On a scratch copy, changing the S4 lower endpoint in CLAIMS_REGISTER.md:1492 from 2.0060619631 to 1.9060619631 left `python3 -I check_r31.py --root <scratch-copy>` at RESULT: PASS. The submitted endpoint is correct.",
+        "confidence": "high",
+        "requested_action": "Add a control for a corrupted enclosure endpoint and compare the printed endpoints against the recorded S4 bounds."
+      },
+      {
+        "id": "F2",
+        "severity": "minor",
+        "target": "docs/lab/D2_R31_REPORT.md:29",
+        "finding": "The report calls six-decimal approximations exact-rational values.",
+        "evidence": "DERIVATION: The committed P1 ratio is 1957873/5000000 = 0.3915746, displayed as 0.391575. The CSV correctly preserves the exact fraction.",
+        "confidence": "high",
+        "requested_action": "Describe the displayed ratios as rounded to six decimal places after exact-rational calculation."
+      },
+      {
+        "id": "F3",
+        "severity": "suggestion",
+        "target": ".lab/AUTHOR_RESULT.json references and preregistration provenance",
+        "finding": "The earlier review and the chronological ordering of the seals cannot be independently authenticated from this snapshot.",
+        "evidence": "NUMERICAL_OBSERVATION: `.lab/REVIEW.json` is absent. Both preregistration SHA-256 digests match their recorded seals. The supplied timestamps alone do not establish edit ordering.",
+        "confidence": "high",
+        "requested_action": "Retain the original review and independent seal timestamps in the owner’s administrative record."
+      }
+    ],
+    "reproduced": [
+      {
+        "cmd": "shasum -a 256 research/track-d/D2-r31-b6dalg-t1226-cf809a/PREREG*.md",
+        "matched": true,
+        "notes": "Both recorded digests matched."
+      },
+      {
+        "cmd": "python3 -I edits.py --root <scratch-copy>; cmp regenerated drafts against submitted drafts",
+        "matched": true,
+        "notes": "Both drafts reproduced byte-for-byte from the reverse-applied publication patch."
+      },
+      {
+        "cmd": "python3 -I ratio_recheck.py --out <scratch>/ratio_recheck.csv; independent fractions.Fraction calculation from primary bounds.csv rows",
+        "matched": true,
+        "notes": "5/5 passed. Independent endpoint clearances in percentage points were 0.0009191, 0.0178370607, 0.0104502488, 0.007849023 and 0.0060619631 for P1 and S1–S4."
+      },
+      {
+        "cmd": "python3 -I check_r31.py; python3 -I check_r31.py --pretask; python3 -I run_controls.py",
+        "matched": true,
+        "notes": "PASS, 24/24 targets reproduced, 15/15 controls rejected."
+      },
+      {
+        "cmd": "python3 -I evidence.py --out <scratch>/out",
+        "matched": true,
+        "notes": "Generated evidence was byte-identical. Only report line 378 changed. Register prefix and 297 status rows were preserved."
+      },
+      {
+        "cmd": "python3 -I existing_checkers.py <before|after>; python3 -I compare_checkers.py ...; python3 -I isolate_edits.py ...",
+        "matched": true,
+        "notes": "25/25 executed checks retained their normalized problems and exit codes. 22/25 raw lists were identical. Comparison and isolation logs matched the submitted files."
+      },
+      {
+        "cmd": "sh historical_checks.sh <before> <after> <trial>",
+        "matched": true,
+        "notes": "The frozen r30 checker passed before and after and rejected the isolated line-440 edit. The r24 and r25 historical bases could not be reconstructed, so those validations remain unavailable."
+      },
+      {
+        "cmd": "python3 -I sim/lab/release_inventory-t1222-61f333/inventory.py --root <before|after> --out <scratch>",
+        "matched": true,
+        "notes": "Zero tag mismatches in both states."
+      },
+      {
+        "cmd": "make verify",
+        "matched": true,
+        "notes": "Exit 0. 30 passed, 0 failed."
+      },
+      {
+        "cmd": "make replay-check",
+        "matched": true,
+        "notes": "Exit 0. 82/82 baseline, 11/11 boundary controls, expected negative control rejected."
+      },
+      {
+        "cmd": "PATH=/opt/homebrew/bin:$PATH make stage0-verify",
+        "matched": true,
+        "notes": "Exit 0. VERIFIED OK at both optimization levels. Both corruption controls rejected."
+      },
+      {
+        "cmd": "Mutate S4 lower endpoint to 1.9060619631 in scratch and run check_r31.py --root <scratch-copy>",
+        "matched": false,
+        "notes": "The independent negative control was accepted. See F1."
+      }
+    ],
+    "claim_dispositions": [
+      {
+        "statement": "All five committed B_tot/margin ratios agree with the synthesis and preserve the specified threshold sides.",
+        "disposition": "supported",
+        "notes": "NUMERICAL_OBSERVATION: Independent exact fractions and enclosure comparisons agree with ratio_recheck.csv. The displayed decimals are rounded."
+      },
+      {
+        "statement": "The P1 and S1 finite-grid excesses survive algebraic and evaluation error under their respective premises.",
+        "disposition": "supported",
+        "notes": "DERIVATION: Both lower endpoints exceed 1.9%. The stage-1 premises and stage-4b A3–A6 are retained, including S1’s uncertified allowance and inferred tool equivalence. The conclusion excludes discretization, box and continuum errors."
+      },
+      {
+        "statement": "S4 covers the converged side of the test (a) row through synthesis L7.",
+        "disposition": "supported",
+        "notes": "DERIVATION: The committed origin solves at ladder.csv:43 and :59 support the same functional identified in synthesis L7. The row remains uncertified and the capped side unbounded."
+      },
+      {
+        "statement": "Twelve report targets and the header note require deferral under the existing frozen checker.",
+        "disposition": "supported",
+        "notes": "NUMERICAL_OBSERVATION: The isolated edits reproduced the checker conflicts. Line 378 is in its allowed set. Deferral is expressly permitted by the task."
+      },
+      {
+        "statement": "Existing checker behavior is preserved.",
+        "disposition": "supported_with_caveats",
+        "notes": "NUMERICAL_OBSERVATION: Three raw diagnostics changed in digest, register length or cited ID list. Their underlying failures remained the same. Two historical checks were unavailable in both states."
+      },
+      {
+        "statement": "The three MODERATE cells remain uncertified and the R0=24 joint limit remains UNDECIDED.",
+        "disposition": "supported",
+        "notes": "OPEN_QUESTION: The three primary verdict rows, synthesis coverage and B6D-31 support retaining these limitations. No broader physical conclusion follows."
+      },
+      {
+        "statement": "The patch preserves register entries, frozen files and existing acceptance criteria.",
+        "disposition": "supported",
+        "notes": "NUMERICAL_OBSERVATION: Patch paths are within scope, the original register is an exact prefix, and no existing verification code or threshold was changed."
+      },
+      {
+        "statement": "The original review findings and preregistration chronology are independently verified.",
+        "disposition": "not_checked",
+        "notes": "The earlier review was unavailable. Both seal contents were verified, but their chronology cannot be authenticated from this snapshot."
+      }
+    ],
+    "independence_note": "I independently reconstructed the pre-edit drafts from the patch, checked the inventory and primary verdict and certificate records, recomputed the five exact fractions and threshold clearances, examined the per-cell premises and L7 argument, reproduced the isolation and historical-checker experiments, and reran the repository checks in scratch. I also tested an additional corrupted-endpoint control. I did not rerun a solver or derive new certificates. Acceptance concerns the submitted partial correction within its finite-grid scope and does not authorize superseding the frozen checker or merging the work."
+  },
+  "note": "Recorded verbatim by the lab runner from its local invocation log, under owner decision OD-003 (option A). This record is provenance only. It does not change the status of any claim; claims-register updates require a reviewed lab PR."
+}

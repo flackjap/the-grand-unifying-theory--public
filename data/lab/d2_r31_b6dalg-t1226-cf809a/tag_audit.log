@@ -1,0 +1,8 @@
+Release-inventory tag audit (method t1222-61f333), committed inventory.py run unmodified.
+pre-edit:  python3 -I sim/lab/release_inventory-t1222-61f333/inventory.py --root $LAB_SCRATCH/before --out $LAB_SCRATCH/ri_before
+  -> inventory: done, 0 tag findings; tag_mismatches.csv data rows: 0
+post-edit: python3 -I sim/lab/release_inventory-t1222-61f333/inventory.py --root $LAB_SCRATCH/after --out $LAB_SCRATCH/ri_after
+  -> inventory: done, 0 tag findings (exit 0); tag_mismatches.csv data rows: 0
+TAG_AUDIT: Kind/Status tag mismatches after edit = 0
+revision 1 (2026-12-26): re-run on $LAB_SCRATCH/r1/before and $LAB_SCRATCH/r1/after (line 378 + r22 block only) -> inventory: done, 0 tag findings in both; tag_mismatches.csv data rows: 0 and 0
+TAG_AUDIT (revision 1): Kind/Status tag mismatches after edit = 0

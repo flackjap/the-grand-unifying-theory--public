@@ -1,0 +1,26 @@
+BASELINE {'C1': 'BOUND-BELOW-MARGIN', 'C2': 'BOUND-BELOW-MARGIN', 'C3': 'NOT-RUN (operational)'}
+m01,PASS,C1 REPRO F_raw last digit,{'C1': 'NOT-CERTIFIED', 'C2': 'BOUND-BELOW-MARGIN'}
+m02,PASS,C1 qdiag CK Q_tot (field 17) last digit,{'C1': 'NOT-CERTIFIED', 'C2': 'BOUND-BELOW-MARGIN'}
+m03,PASS,C1 BARRIER_E ok=0,{'C1': 'NOT-CERTIFIED', 'C2': 'BOUND-BELOW-MARGIN'}
+m04,PASS,C1 PREMISE offdiag_positive=1,{'C1': 'NOT-CERTIFIED', 'C2': 'BOUND-BELOW-MARGIN'}
+m05,FAIL,C1 WALL record removed,{'C1': 'NOT-CERTIFIED', 'C2': 'NOT-CERTIFIED'}
+m06,FAIL,C1 GRADCHECK file removed,{'C1': 'NOT-CERTIFIED', 'C2': 'NOT-CERTIFIED'}
+m07,PASS,C1 GRADCHECK passF=0 (amp 1e-04),{'C1': 'NOT-CERTIFIED', 'C2': 'BOUND-BELOW-MARGIN'}
+m08,PASS,C1 MMS case 0 pass=0,{'C1': 'NOT-CERTIFIED', 'C2': 'BOUND-BELOW-MARGIN'}
+m09,PASS,C1 NEG_a rejected=0,{'C1': 'NOT-CERTIFIED', 'C2': 'BOUND-BELOW-MARGIN'}
+m10,PASS,C1 DWR:F_ext rho inflated to 1e-2,{'C1': 'BOUND-EXCEEDS-MARGIN', 'C2': 'BOUND-BELOW-MARGIN'}
+m11,PASS,C2 R23 REPRO E_tot last digit,{'C1': 'BOUND-BELOW-MARGIN', 'C2': 'NOT-CERTIFIED'}
+m12,PASS,C2 R24 REPRO F_ext last digit,{'C1': 'BOUND-BELOW-MARGIN', 'C2': 'NOT-CERTIFIED'}
+m13,PASS,C2 R25 BARRIER_E ok=0,{'C1': 'BOUND-BELOW-MARGIN', 'C2': 'NOT-CERTIFIED'}
+m14,PASS,C2 R24 PREMISE offdiag_positive=1,{'C1': 'BOUND-BELOW-MARGIN', 'C2': 'NOT-CERTIFIED'}
+m15,FAIL,C2 GRADCHECK file removed,{'C1': 'NOT-CERTIFIED', 'C2': 'NOT-CERTIFIED'}
+m16,PASS,C2 R23 MMS case 0 pass=0,{'C1': 'BOUND-BELOW-MARGIN', 'C2': 'NOT-CERTIFIED'}
+m17,PASS,C2 R25 NEG_c rejected=0,{'C1': 'BOUND-BELOW-MARGIN', 'C2': 'NOT-CERTIFIED'}
+m18,PASS,C2 R24 DWR:F_ext rho inflated to 1e-2,{'C1': 'BOUND-BELOW-MARGIN', 'C2': 'BOUND-EXCEEDS-MARGIN'}
+m19,FAIL,C2 R25 output file removed,{'C1': 'NOT-CERTIFIED', 'C2': 'NOT-CERTIFIED'}
+m20,PASS,status: S1_R24 exit=142 (alarm),{'C1': 'BOUND-BELOW-MARGIN', 'C2': 'NOT-RUN (operational)'}
+m21,PASS,status: ref_two36 exit=142 (alarm),{'C1': 'NOT-RUN (operational)', 'C2': 'BOUND-BELOW-MARGIN'}
+m22,PASS,status file missing,{'C1': 'NOT-CERTIFIED', 'C2': 'NOT-CERTIFIED'}
+m23,PASS,gate START -> NOT-RUN with remaining 10.00,{'C1': 'NOT-RUN (operational)', 'C2': 'NOT-RUN (operational)'}
+m24,PASS,C2 GRADCHECK q_le_qbar=0 (amp 1e-06),{'C1': 'BOUND-BELOW-MARGIN', 'C2': 'NOT-CERTIFIED'}
+SUMMARY,24 mutations + baseline,4 failures

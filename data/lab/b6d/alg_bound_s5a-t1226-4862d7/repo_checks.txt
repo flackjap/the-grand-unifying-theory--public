@@ -1,0 +1,7 @@
+# Repository checks on a scratch copy of this tree (rsync to $LAB_SCRATCH/repo_copy, excluding data/lab/scratch and .lab), 2026-12-26 ~08:28-08:33Z; summary lines only
+toolchain: Apple clang 21.0.0 (arm64-apple-darwin25.6.0); Python 3.14.8 (/opt/homebrew/bin/python3)
+make verify: SUMMARY: 30 passed, 0 failed (exit 0)
+make replay-check: exit 0; REPLAY REGRESSION CHECKS: 82 passed, 0 failed (--check --no-write); BOUNDARY SELF-TEST SUMMARY: 11/11 discriminating controls passed; --self-test-fail exited with status 1 as required
+make stage0-verify: VERIFIED OK, both optimization levels; negative corruption control passed at both levels (exit 0)
+note: the scratch copy was taken before this task's REPORT.md, runs.json, regress5a.py expectation fix (D1) and this file were final; none of these paths is read by the three checks
+revision r1 (2026-12-26): the three checks were NOT re-run. The r1 changes touch only combine5a.py, regress5a.py, README.md, REPORT.md and this task's data files; none of these is read by make verify (sim/verify_regressions), make replay-check (sim/replay_f1_h1_i1_fixed_tqli) or make stage0-verify (benchmarks/j2/generate_fixtures.py). The runner re-runs all three at integration.

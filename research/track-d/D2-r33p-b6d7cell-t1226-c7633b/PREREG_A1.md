@@ -1,0 +1,7 @@
+# PREREG amendment A1 (task t1226-c7633b), 2026-12-26T11:11Z, sealed before any control or existing-checker run
+
+**What changes.** Only PREREG §7, the precision of the ratio comparison. The sealed text said that the exact ratio is compared with `recheck.csv` "(P1, S1–S4, %.6g)". The committed `alg_bound_synthesis-t1225-35a8c1/recheck.csv` column `ratio_B_over_m` is printed with six **decimal places** (0.391575, 0.321822, 0.033624, 0.039209, 0.069249), not six significant figures. The first run therefore reported `RATIO_RECHECK: FAIL` for S2, S3 and S4 (exact ratios 0.0336243, 0.0392087, 0.0692494 at `%.6g`). That output is kept as `data/lab/d2_r33p_b6d7cell-t1226-c7633b/ratio_recheck_first_run_FAIL.csv`.
+
+**Amended rule.** The exact rational ratio is rounded half-even to the number of decimal places of the reference string and compared with the reference as a decimal. This is done for every cell, including C1 and C2 (references 0.118259 and 0.0956433, which have 6 and 7 decimals). The other conditions are unchanged: B_tot < margin, verdict BOUND-BELOW-MARGIN, and the C3 row NOT-CERTIFIED with empty numeric fields.
+
+**Why this is not outcome-driven.** The reference values and the computed ratios are unchanged. Only the comparison format is corrected, to the format in which the reference was committed. No threshold, target, disposition, proposal or successor-check rule changes. The first-run FAIL is disclosed in REPORT.md.

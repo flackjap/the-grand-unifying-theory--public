@@ -1,0 +1,7 @@
+Register prefix check (task t1226-dac83d).
+pre-edit register: 1506 lines, SHA-256 43d2afa6d5bedd2ac567444f8294b055fda7389aec61120cbb119a8972090c8b
+after: 1530 lines, SHA-256 ed82b8e32eaa6aa9269484e0df1cce256655b15f3c69f545d165a549f31d7184
+first 1506 lines of the after-register: SHA-256 43d2afa6d5bedd2ac567444f8294b055fda7389aec61120cbb119a8972090c8b -> BYTE-IDENTICAL
+appended lines: 24; headings appended: ['### Per-entry notes, r23: B6d algebraic-error stage-5a and stage-5b outcomes (qualifications of existing entries)']
+r23 note rows: 13
+REGISTER_PREFIX: PASS

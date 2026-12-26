@@ -1,0 +1,32 @@
+== r30 line_diff.py on before
+LINE_DIFF: PASS
+exit 0
+pre_sha256: 679336d0c230702eb00f433a90c7583fdf003274709087c9e3fb50513fe02e1a
+revised_sha256: a0c90edd13f35ea2695fd23e0d729edaf850b6d89f8dafc4316518bb719268ad
+pre_lines: 1152  revised_lines: 1154  appended: 2
+changed_lines: 45,60,61,79,166,167,195,200,375,376,377,378,379,461,462,463
+LINE_DIFF: PASS
+== r30 line_diff.py on after
+LINE_DIFF: PASS
+exit 0
+pre_sha256: 679336d0c230702eb00f433a90c7583fdf003274709087c9e3fb50513fe02e1a
+revised_sha256: e3f157c9103858f6ab676fb34f3b6664c139f58f792f3a95da936c457f5ebaa6
+pre_lines: 1152  revised_lines: 1154  appended: 2
+changed_lines: 45,60,61,79,166,167,195,200,375,376,377,378,379,461,462,463
+LINE_DIFF: PASS
+== r30 line_diff.py on trial (only deferred line 440 edited)
+LINE_DIFF: FAIL
+exit 1
+ERROR: rebuilt pre-task text does not match the recorded SHA-256
+LINE_DIFF: FAIL
+== historical bases for check_r24 / check_r25 on before
+no match
+recon_base_register exit 0
+edited register does not contain the U-RN/U-PE units of edits_r25.py
+recon_bases_r25 exit 1
+== historical bases for check_r24 / check_r25 on after
+no match
+recon_base_register exit 0
+edited register does not contain the U-RN/U-PE units of edits_r25.py
+recon_bases_r25 exit 1
+Conclusion rule: a checker whose required base cannot be rebuilt is NOT-EXECUTED in both states (no validation performed).

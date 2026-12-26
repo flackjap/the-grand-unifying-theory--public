@@ -1,0 +1,42 @@
+cell,solve,check,value,ok
+C1,ref_two36,unset_rows==0,0,1
+C1,ref_two36,offdiag_positive==0 (Z-matrix),0,1
+C1,ref_two36,diag_nonpositive==0,0,1
+C1,ref_two36,barrier ok,1,1
+C1,ref_two36,barrier slack_min>0,8.115558e-14,1
+C1,ref_two36,barrier v_min>0,8.048800e-07,1
+C1,ref_two36,norm barrier ok,1,1
+C1,ref_two36,"sigma in [0,1]",3.759243e-01..9.589413e-01,1
+C1,ref_two36,info v_max,1.810158e-06,
+C1,ref_two36,"info normA_inv in [LB,UB]","3.805826e+04,5.092962e+04",
+C1,ref_two36,info min_rowsum,-4.440892e-16,
+C2,R23,unset_rows==0,0,1
+C2,R23,offdiag_positive==0 (Z-matrix),0,1
+C2,R23,diag_nonpositive==0,0,1
+C2,R23,barrier ok,1,1
+C2,R23,barrier slack_min>0,4.840001e-14,1
+C2,R23,barrier v_min>0,1.060490e-06,1
+C2,R23,norm barrier ok,1,1
+C2,R23,norm barrier min_Aw>0,1.045967e+00,1
+C2,R23,"sigma in [0,1]",3.631809e-01..9.640804e-01,1
+C2,R23,"info v_max; normA_inv in [LB,UB]; min_rowsum","2.457129e-06; 5.230090e+04,6.720772e+04; -4.440892e-16",
+C2,R24,unset_rows==0,0,1
+C2,R24,offdiag_positive==0 (Z-matrix),0,1
+C2,R24,diag_nonpositive==0,0,1
+C2,R24,barrier ok,1,1
+C2,R24,barrier slack_min>0,4.902366e-14,1
+C2,R24,barrier v_min>0,1.064751e-06,1
+C2,R24,norm barrier ok,1,1
+C2,R24,norm barrier min_Aw>0,1.046167e+00,1
+C2,R24,"sigma in [0,1]",3.647380e-01..9.640876e-01,1
+C2,R24,"info v_max; normA_inv in [LB,UB]; min_rowsum","2.457319e-06; 5.229593e+04,6.718478e+04; -4.440892e-16",
+C2,R25,unset_rows==0,0,1
+C2,R25,offdiag_positive==0 (Z-matrix),0,1
+C2,R25,diag_nonpositive==0,0,1
+C2,R25,barrier ok,1,1
+C2,R25,barrier slack_min>0,4.978396e-14,1
+C2,R25,barrier v_min>0,1.068188e-06,1
+C2,R25,norm barrier ok,1,1
+C2,R25,norm barrier min_Aw>0,1.046389e+00,1
+C2,R25,"sigma in [0,1]",3.661219e-01..9.640891e-01,1
+C2,R25,"info v_max; normA_inv in [LB,UB]; min_rowsum","2.457637e-06; 5.229475e+04,6.716490e+04; -4.440892e-16",

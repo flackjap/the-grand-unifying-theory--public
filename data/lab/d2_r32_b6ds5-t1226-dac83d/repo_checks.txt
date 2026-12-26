@@ -1,0 +1,12 @@
+Repository checks (task t1226-dac83d, round 0). Run 2026-12-26 on an rsync copy of the working tree in $LAB_SCRATCH/repo (scratch and .lab excluded), taken after both drafts were edited and after the task checker passed.
+Toolchain: g++ = Apple clang version 21.0.0 (clang-2100.3.34.2); Python 3.14.8. Summary lines only.
+
+make verify: exit 0 — SUMMARY: 30 passed, 0 failed
+make replay-check: exit 0 — REPLAY REGRESSION CHECKS: 82 passed, 0 failed; BOUNDARY SELF-TEST SUMMARY: 11/11 discriminating controls passed; --self-test-fail exited with status 1 as required (negative control rejected)
+make stage0-verify: exit 0 — stage0-verify: VERIFIED OK, both optimization levels; corruption control rejected at both levels
+
+Revision r1 re-run (2026-12-26). A fresh rsync copy was taken in $LAB_SCRATCH/r1/repo after the check_r32.py repair, the regenerated checker.log and the report updates. Same toolchain. Summary lines only.
+make verify: exit 0 — SUMMARY: 30 passed, 0 failed
+make replay-check: exit 0 — REPLAY REGRESSION CHECKS: 82 passed, 0 failed; BOUNDARY SELF-TEST SUMMARY: 11/11 discriminating controls passed; --self-test-fail exited with status 1 as required
+make stage0-verify: exit 0 — stage0-verify: VERIFIED OK, both optimization levels; corruption control rejected at both levels
+release-inventory tag audit (inventory.py, unmodified) on the same copy: 0 tag findings

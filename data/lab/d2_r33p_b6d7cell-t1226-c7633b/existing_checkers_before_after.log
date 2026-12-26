@@ -1,0 +1,162 @@
+SUMMARY (exit codes and normalised output, before = unmodified copy, after = scratch-applied copy)
+r30 line_diff              before exit 0, after exit 1: CHANGED
+r31 check_r31              before exit 0, after exit 1: CHANGED
+r31 check_r31 --pretask    before exit 0, after exit 0: SAME
+r32 check_r32              before exit 0, after exit 1: CHANGED
+
+=== r30 line_diff [BEFORE] exit 0, 6 output lines, sha256 7b614fc5d2ce7e90
+  LINE_DIFF: PASS
+  [log] pre_sha256: 679336d0c230702eb00f433a90c7583fdf003274709087c9e3fb50513fe02e1a
+  [log] revised_sha256: 2ae5bb61cb4373e117b9a3b21bbf1cb996e5230bd0e01bd553d12044edc1d6e1
+  [log] pre_lines: 1152  revised_lines: 1154  appended: 2
+  [log] changed_lines: 45,60,61,79,166,167,195,200,375,376,377,378,379,461,462,463
+  [log] LINE_DIFF: PASS
+=== r30 line_diff [AFTER] exit 1, 3 output lines, sha256 b6f8163138f7fcb4
+  LINE_DIFF: FAIL
+  [log] ERROR: rebuilt pre-task text does not match the recorded SHA-256
+  [log] LINE_DIFF: FAIL
+=== r31 check_r31 [BEFORE] exit 0, 1 output lines, sha256 cec33c9b2a7ce976
+  targets checked: 12; RESULT: PASS
+=== r31 check_r31 [AFTER] exit 1, 15 output lines, sha256 a3e7eb124bd4d73d
+  FAIL C8': header line 20 changed although the r31 header note is DEFERRED-CHECKER-CONFLICT
+  FAIL C1: deferred line 440 changed (DEFERRED-CHECKER-CONFLICT lines must stay byte-identical)
+  FAIL C1: deferred line 445 changed (DEFERRED-CHECKER-CONFLICT lines must stay byte-identical)
+  FAIL C1: deferred line 477 changed (DEFERRED-CHECKER-CONFLICT lines must stay byte-identical)
+  FAIL C1: deferred line 682 changed (DEFERRED-CHECKER-CONFLICT lines must stay byte-identical)
+  FAIL C1: deferred line 683 changed (DEFERRED-CHECKER-CONFLICT lines must stay byte-identical)
+  FAIL C1: deferred line 793 changed (DEFERRED-CHECKER-CONFLICT lines must stay byte-identical)
+  FAIL C1: deferred line 814 changed (DEFERRED-CHECKER-CONFLICT lines must stay byte-identical)
+  FAIL C1: deferred line 843 changed (DEFERRED-CHECKER-CONFLICT lines must stay byte-identical)
+  FAIL C1: deferred line 1107 changed (DEFERRED-CHECKER-CONFLICT lines must stay byte-identical)
+  FAIL C1: deferred line 1115 changed (DEFERRED-CHECKER-CONFLICT lines must stay byte-identical)
+  FAIL C1: deferred line 1117 changed (DEFERRED-CHECKER-CONFLICT lines must stay byte-identical)
+  FAIL C1: deferred line 1118 changed (DEFERRED-CHECKER-CONFLICT lines must stay byte-identical)
+  FAIL C4: research/track-d/D2-section2-t1222-d60bf4/SECTION2_DRAFT.md changed
+  targets checked: 12; RESULT: FAIL (14)
+=== r31 check_r31 --pretask [BEFORE] exit 0, 27 output lines, sha256 a25deca170ff3896
+  pretask report sha256 a0c90edd13f35ea2695fd23e0d729edaf850b6d89f8dafc4316518bb719268ad
+  pretask register sha256 7ad4e89914b70d84af466982fc5b2f427cfb6f8ff2535502f1a5f6257e73dc6b
+  target TECHNICAL_REPORT.md:378: REPRODUCED
+  target TECHNICAL_REPORT.md:440: REPRODUCED
+  target TECHNICAL_REPORT.md:445: REPRODUCED
+  target TECHNICAL_REPORT.md:477: REPRODUCED
+  target TECHNICAL_REPORT.md:682: REPRODUCED
+  target TECHNICAL_REPORT.md:683: REPRODUCED
+  target TECHNICAL_REPORT.md:793: REPRODUCED
+  target TECHNICAL_REPORT.md:814: REPRODUCED
+  target TECHNICAL_REPORT.md:843: REPRODUCED
+  target TECHNICAL_REPORT.md:1107: REPRODUCED
+  target TECHNICAL_REPORT.md:1115: REPRODUCED
+  target TECHNICAL_REPORT.md:1117: REPRODUCED
+  target TECHNICAL_REPORT.md:1118: REPRODUCED
+  target CLAIMS_REGISTER.md:323: REPRODUCED
+  target CLAIMS_REGISTER.md:669: REPRODUCED
+  target CLAIMS_REGISTER.md:671: REPRODUCED
+  target CLAIMS_REGISTER.md:699: REPRODUCED
+  target CLAIMS_REGISTER.md:703: REPRODUCED
+  target CLAIMS_REGISTER.md:711: REPRODUCED
+  target CLAIMS_REGISTER.md:985: REPRODUCED
+  target CLAIMS_REGISTER.md:986: REPRODUCED
+  target CLAIMS_REGISTER.md:1088: REPRODUCED
+  target CLAIMS_REGISTER.md:1123: REPRODUCED
+  target CLAIMS_REGISTER.md:1125: REPRODUCED
+  PRETASK_REPRODUCTION: PASS (24/24 targets)
+=== r31 check_r31 --pretask [AFTER] exit 0, 27 output lines, sha256 a25deca170ff3896
+  pretask report sha256 a0c90edd13f35ea2695fd23e0d729edaf850b6d89f8dafc4316518bb719268ad
+  pretask register sha256 7ad4e89914b70d84af466982fc5b2f427cfb6f8ff2535502f1a5f6257e73dc6b
+  target TECHNICAL_REPORT.md:378: REPRODUCED
+  target TECHNICAL_REPORT.md:440: REPRODUCED
+  target TECHNICAL_REPORT.md:445: REPRODUCED
+  target TECHNICAL_REPORT.md:477: REPRODUCED
+  target TECHNICAL_REPORT.md:682: REPRODUCED
+  target TECHNICAL_REPORT.md:683: REPRODUCED
+  target TECHNICAL_REPORT.md:793: REPRODUCED
+  target TECHNICAL_REPORT.md:814: REPRODUCED
+  target TECHNICAL_REPORT.md:843: REPRODUCED
+  target TECHNICAL_REPORT.md:1107: REPRODUCED
+  target TECHNICAL_REPORT.md:1115: REPRODUCED
+  target TECHNICAL_REPORT.md:1117: REPRODUCED
+  target TECHNICAL_REPORT.md:1118: REPRODUCED
+  target CLAIMS_REGISTER.md:323: REPRODUCED
+  target CLAIMS_REGISTER.md:669: REPRODUCED
+  target CLAIMS_REGISTER.md:671: REPRODUCED
+  target CLAIMS_REGISTER.md:699: REPRODUCED
+  target CLAIMS_REGISTER.md:703: REPRODUCED
+  target CLAIMS_REGISTER.md:711: REPRODUCED
+  target CLAIMS_REGISTER.md:985: REPRODUCED
+  target CLAIMS_REGISTER.md:986: REPRODUCED
+  target CLAIMS_REGISTER.md:1088: REPRODUCED
+  target CLAIMS_REGISTER.md:1123: REPRODUCED
+  target CLAIMS_REGISTER.md:1125: REPRODUCED
+  PRETASK_REPRODUCTION: PASS (24/24 targets)
+=== r32 check_r32 [BEFORE] exit 0, 1 output lines, sha256 174b6e8766d43382
+  RESULT: PASS
+=== r32 check_r32 [AFTER] exit 1, 3 output lines, sha256 599c6111f1183080
+  FAIL R4: report differs from the pre-edit text outside the declared segment of line 378
+  FAIL R8: research/track-d/D2-section2-t1222-d60bf4/SECTION2_DRAFT.md changed
+  RESULT: FAIL (2)
+
+=== INFORMATIONAL (PREREG §6): r32 30-invocation runner sim/lab/d2_r32_b6ds5-t1226-dac83d/existing_checkers.py, unmodified, on full copies $LAB_SCRATCH/b32 (before) and $LAB_SCRATCH/a32 (after), compared by sim/lab/d2_r32_b6ds5-t1226-dac83d/compare_checkers.py (its own normalisation)
+existing checkers before/after (task t1226-dac83d). Each committed checker was run unmodified (script SHA-256 prefix
+identical before and after) on a full pre-edit and a full post-edit copy of the workspace in LAB_SCRATCH.
+Format: checker | script | exit before -> after | normalised problems before -> after | SAME/CHANGED | last summary line after
+
+sim/lab/d1_register/check_register.py | script 5cf89e2daa208ac0 | exit 1 -> exit 1 | normalised 19 sha a828dbb71fa2e00a -> normalised 19 sha a828dbb71fa2e00a | SAME | raw IDENTICAL | RESULT: FAIL (18 problems)
+sim/lab/d2_report/check_section10.py | script 30e1f312cf3c1644 | exit 1 -> exit 1 | normalised 3 sha 21848ca439e24fe6 -> normalised 3 sha 21848ca439e24fe6 | SAME | raw IDENTICAL | check_section10: 59 units, 3 failures -> FAIL
+sim/lab/d2_report/check_section11.py | script 6218ac6004816c78 | exit 1 -> exit 1 | normalised 4 sha 12a7dc8de5e55892 -> normalised 4 sha 12a7dc8de5e55892 | SAME | raw IDENTICAL | check_section11: 70 units, 61 in-scope open entries, 61 audit rows (CONSISTENT 52, NOT-CITED 6, STALE-OPEN 3), 4 failure
+sim/lab/d2_report/check_section3.py | script 36cafbfea5cfe76c | exit 1 -> exit 1 | normalised 15 sha a7e8e1e5ff0bc27f -> normalised 15 sha a7e8e1e5ff0bc27f | SAME | raw DIFFERS | RESULT: FAIL (15 failures; rules R1,R2,S0)
+sim/lab/d2_report/check_section3_b4k.py | script c9f0541104be4ec7 | exit 1 -> exit 1 | normalised 16 sha 9cacd232f92940f7 -> normalised 16 sha 9cacd232f92940f7 | SAME | raw DIFFERS | RESULT FAIL (19 failing checks; rules: N,S)
+sim/lab/d2_report/check_section4_c1a.py | script cd934288e457607a | exit 1 -> exit 1 | normalised 3 sha b3832d6dfd13daf8 -> normalised 3 sha b3832d6dfd13daf8 | SAME | raw IDENTICAL | RESULT: FAIL (3 failures; rules S0,U1)
+sim/lab/d2_report/check_section4_force.py | script ddc616a93b456e74 | exit 1 -> exit 1 | normalised 65 sha 4addcc940eb3f79f -> normalised 65 sha 4addcc940eb3f79f | SAME | raw IDENTICAL | RESULT: FAIL (68 failures; rules N1,N2,S0,U2,V1)
+sim/lab/d2_report/check_section4_force_r6.py | script caffd6c8788b667d | exit 1 -> exit 1 | normalised 54 sha 4708ae3b6c187d00 -> normalised 54 sha 4708ae3b6c187d00 | SAME | raw IDENTICAL | RESULT: FAIL (66 failures; rules INNER-A1,INNER-A2,INNER-N1,INNER-U1,INNER-V1,NT6,S0R6)
+sim/lab/d2_report/check_section7.py | script 3bd0e5ca5f74280a | exit 1 -> exit 1 | normalised 21 sha 9d4685d36d3e0d39 -> normalised 21 sha 9d4685d36d3e0d39 | SAME | raw IDENTICAL | RESULT: FAIL (21 failures; rules A1,A2,N1,S0,U1)
+sim/lab/d2_report/check_section8.py | script 082dce2021a17104 | exit 1 -> exit 1 | normalised 4 sha 2a89b8a0f186e287 -> normalised 4 sha 2a89b8a0f186e287 | SAME | raw IDENTICAL | check_section8: 89 units, 4 failures -> FAIL
+sim/lab/d2_report/r18_s3b4k/check_r18.py | script de4a86032426ee5a | exit 1 -> exit 1 | normalised 2 sha 782923fd534d6d47 -> normalised 2 sha 782923fd534d6d47 | SAME | raw IDENTICAL | RESULT FAIL (2)
+sim/lab/d2_report/r19_b4s_s4/check_r19.py | script 96c296e58025eec6 | exit 1 -> exit 1 | normalised 5 sha 0f256bdb6d9fe4e0 -> normalised 5 sha 0f256bdb6d9fe4e0 | SAME | raw IDENTICAL | RESULT FAIL (6)
+sim/lab/d2_report/r20_c1a_s4/check_r20.py | script dde7a86832c0e7d1 | exit 1 -> exit 1 | normalised 81 sha d7d80a1a6a84a7b4 -> normalised 81 sha d7d80a1a6a84a7b4 | SAME | raw IDENTICAL | RESULT FAIL (81)
+sim/lab/d2_report/r21_s8/check_r21.py | script d394c337620952f2 | exit 1 -> exit 1 | normalised 18 sha f60b5879d7a9b812 -> normalised 18 sha f60b5879d7a9b812 | SAME | raw IDENTICAL | check_r21: 13 edits, 22 register citations checked, 18 failures -> FAIL
+sim/lab/d2_report/r22_s10/check_r22.py | script 558656df1f69d68e | exit 1 -> exit 1 | normalised 7 sha cf3ca6fc4e397e5f -> normalised 7 sha cf3ca6fc4e397e5f | SAME | raw IDENTICAL | check_r22: 7 failures -> FAIL
+sim/lab/d2_report/r23_s7/check_r23.py | script 8fb58f472ec62947 | exit 1 -> exit 1 | normalised 37 sha a6cca6666b184583 -> normalised 37 sha a6cca6666b184583 | SAME | raw IDENTICAL | RESULT: FAIL (37 failures; rules C1-ARTICLE-HASH,C1-REGISTER-HASH,C2-PREFIX,C2-SUFFIX,C9-LOCATOR)
+sim/lab/d2_report/r24_s6_s10-t1222-d23a88/check_r24.py | script 96a7fcf4ceb8cf09 | exit 2 -> exit 2 | normalised 0 sha e3b0c44298fc1c14 -> normalised 0 sha e3b0c44298fc1c14 | NOT-EXECUTED (argument error, no validation performed) | raw IDENTICAL | check_r24.py: error: the following arguments are required: --base-report, --base-register
+sim/lab/d2_report/r25_s10-t1222-1f7457/check_r25.py | script 0dc9375e151afbad | exit 2 -> exit 2 | normalised 0 sha e3b0c44298fc1c14 -> normalised 0 sha e3b0c44298fc1c14 | NOT-EXECUTED (argument error, no validation performed) | raw IDENTICAL | check_r25.py: error: the following arguments are required: --base-report, --base-register
+sim/lab/d2_report/r26_s10fix-t1223-e49518/check_r26.py | script 5f4b3a8b811e9db3 | exit 1 -> exit 1 | normalised 31 sha 2bfcdfacaebc7c19 -> normalised 31 sha 2bfcdfacaebc7c19 | SAME | raw IDENTICAL | check_r26: 31 failures -> FAIL
+sim/lab/d2_report/section1-t1222-d40302/check_section1.py | script 9b043b4a63cf5ae1 | exit 1 -> exit 1 | normalised 6 sha b7dc6438a3d93aa7 -> normalised 6 sha b7dc6438a3d93aa7 | SAME | raw IDENTICAL | RESULT: FAIL (6)
+sim/lab/d2_report/section2-t1222-d60bf4/check_section2.py | script 117384771547a5e1 | exit 1 -> exit 1 | normalised 437 sha 5e4ecaa9b70447d2 -> normalised 437 sha 5e4ecaa9b70447d2 | SAME | raw IDENTICAL | RESULT: FAIL (437 failures; rules C,H,Q)
+sim/lab/d2_report/section9-t1218-fb2b1d/check_section9.py | script 3d025de44b2b8423 | exit 0 -> exit 0 | normalised 0 sha e3b0c44298fc1c14 -> normalised 0 sha e3b0c44298fc1c14 | SAME | raw IDENTICAL | RESULT: PASS (0 failures)
+sim/lab/d3_article/check_article.py | script c44bc59391ec9349 | exit 0 -> exit 0 | normalised 0 sha e3b0c44298fc1c14 -> normalised 0 sha e3b0c44298fc1c14 | SAME | raw IDENTICAL | RESULT: PASS (0 failures)
+sim/lab/d2_report/s1s2fix-t1224-14e4f8/check_s1s2_current.py | script 89f92f995d396340 | exit 1 -> exit 1 | normalised 2 sha d0872cd5dcddb2f5 -> normalised 2 sha d0872cd5dcddb2f5 | SAME | raw IDENTICAL | RESULT: FAIL (2; rules Q1,Q2)
+sim/lab/d2_report/s1s2fix-t1224-14e4f8/line_diff.py | script 7d1cdb38022e9ddd | exit 0 -> exit 1 | normalised 0 sha e3b0c44298fc1c14 -> normalised 2 sha 75c2a2a329a92e39 | CHANGED | raw DIFFERS | RESULT: FAIL (2; rules D1,D4)
+sim/lab/d2_report/foundfix-t1224-90a972/check_foundation_current.py | script 12e63a328dd31828 | exit 0 -> exit 0 | normalised 0 sha e3b0c44298fc1c14 -> normalised 0 sha e3b0c44298fc1c14 | SAME | raw IDENTICAL | RESULT: PASS
+sim/lab/d2_report/foundfix-t1224-90a972/line_diff.py | script 1434bd3caa2bccd4 | exit 0 -> exit 1 | normalised 0 sha e3b0c44298fc1c14 -> normalised 0 sha e3b0c44298fc1c14 | CHANGED | raw IDENTICAL | LINE_DIFF: FAIL
+sim/lab/d2_r31_b6dalg-t1226-cf809a/check_r31.py | script 38904e66d54cf279 | exit 0 -> exit 1 | normalised 0 sha e3b0c44298fc1c14 -> normalised 14 sha d4f83b92af1a79ec | CHANGED | raw DIFFERS | targets checked: 12; RESULT: FAIL (14)
+sim/lab/d2_r31_b6dalg-t1226-cf809a/check_r31.py --pretask | script 38904e66d54cf279 | exit 0 -> exit 0 | normalised 0 sha e3b0c44298fc1c14 -> normalised 0 sha e3b0c44298fc1c14 | SAME | raw IDENTICAL | PRETASK_REPRODUCTION: PASS (24/24 targets)
+sim/lab/d2_r31_b6dalg-t1226-cf809a/evidence.py --out data/lab/scratch/r32_evidence_out | script 77b377a10921619d | exit 0 -> exit 0 | normalised 0 sha e3b0c44298fc1c14 -> normalised 0 sha e3b0c44298fc1c14 | SAME | raw IDENTICAL | dispositions written
+
+RAW DIFF sim/lab/d2_report/check_section3.py:
+  - FAIL S0: text outside Section 3 differs from the pre-task outline (sha 86e2a0d2fa6f4fa99cf2a9000d09c5459282a5a5dec3446db22a34179fce9cf7)
+  + FAIL S0: text outside Section 3 differs from the pre-task outline (sha 70e09cdb75cc6d369011df68ca93ff45b56570c86a33c1db0c569b4b711d1121)
+RAW DIFF sim/lab/d2_report/check_section3_b4k.py:
+  - FAIL S reconstructed pre-task sha256 8ef9bbcb72bab2529d1e3bc028ce7d26cf0c32e85c0ae7caa111319f4c0cdc43 != 5b0c7848b0ebb9fddbd403c167030b714f2b5757aa5178c311dc7081e806fa77 (edit outside the allowed regions?)
+  + FAIL S reconstructed pre-task sha256 3532b05adbad7374c5158ee242f6af1c29abc1de4ccec7d96c2b4400304ab593 != 5b0c7848b0ebb9fddbd403c167030b714f2b5757aa5178c311dc7081e806fa77 (edit outside the allowed regions?)
+RAW DIFF sim/lab/d2_report/s1s2fix-t1224-14e4f8/line_diff.py:
+  + FAIL [D1] S2:53 changed but is neither a finding line nor a lockstep dependant
+  + FAIL [D4] S2:53 changed cells [1], expected []
+  + RESULT: FAIL (2; rules D1,D4)
+RAW DIFF sim/lab/d2_r31_b6dalg-t1226-cf809a/check_r31.py:
+  + FAIL C1: deferred line 1107 changed (DEFERRED-CHECKER-CONFLICT lines must stay byte-identical)
+  + FAIL C1: deferred line 1115 changed (DEFERRED-CHECKER-CONFLICT lines must stay byte-identical)
+  + FAIL C1: deferred line 1117 changed (DEFERRED-CHECKER-CONFLICT lines must stay byte-identical)
+  + FAIL C1: deferred line 1118 changed (DEFERRED-CHECKER-CONFLICT lines must stay byte-identical)
+  + FAIL C1: deferred line 440 changed (DEFERRED-CHECKER-CONFLICT lines must stay byte-identical)
+  + FAIL C1: deferred line 445 changed (DEFERRED-CHECKER-CONFLICT lines must stay byte-identical)
+  + FAIL C1: deferred line 477 changed (DEFERRED-CHECKER-CONFLICT lines must stay byte-identical)
+  + FAIL C1: deferred line 682 changed (DEFERRED-CHECKER-CONFLICT lines must stay byte-identical)
+  + FAIL C1: deferred line 683 changed (DEFERRED-CHECKER-CONFLICT lines must stay byte-identical)
+  + FAIL C1: deferred line 793 changed (DEFERRED-CHECKER-CONFLICT lines must stay byte-identical)
+  + FAIL C1: deferred line 814 changed (DEFERRED-CHECKER-CONFLICT lines must stay byte-identical)
+  + FAIL C1: deferred line 843 changed (DEFERRED-CHECKER-CONFLICT lines must stay byte-identical)
+  + FAIL C4: research/track-d/D2-section2-t1222-d60bf4/SECTION2_DRAFT.md changed
+  + FAIL C8': header line 20 changed although the r31 header note is DEFERRED-CHECKER-CONFLICT
+  + targets checked: 12; RESULT: FAIL (14)
+
+SUMMARY: 25 of 28 executed checkers SAME (normalised); 24 of 28 with byte-identical raw problem lists; 2 invocations NOT-EXECUTED

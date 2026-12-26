@@ -1,0 +1,43 @@
+{
+ "task": "t1226-4862d7",
+ "prereg_sha256": "7f4df77cab35b43cf020e233710cd8bb3706e4adb03ca860dfb0a5bc3cff6cac",
+ "prereg_sealed_utc": "2026-12-26T08:17:33Z",
+ "builds_before_seal": "algb2, qdiag (against sim/lab/b6d/e7_two_body_b6d.cpp) and algb (against sim/lab/b6d/stage2b/e7_two_body_b6d_bc2.cpp) compiled in $LAB_SCRATCH/s5a/bin at about 08:15Z; not executed before the seal",
+ "pre_seal_dry_run": "none of the tools; combine5a.py was run once on an EMPTY scratch directory at ~08:19Z (after the seal, before any tool output existed) to test the counted substitutions; result NOT-CERTIFIED for both cells (status file missing)",
+ "batch": {
+  "cmd": "T_END_UTC=2026-12-26T09:10:00Z bash sim/lab/b6d/alg_bound_s5a_t1226-4862d7/run_s5a.sh $LAB_SCRATCH/s5a/bin $LAB_SCRATCH/s5a/raw",
+  "gate": "GATE t_now=2026-12-26T08:17:37Z T_end=2026-12-26T09:10:00Z remaining_min=52.38 required=35 -> S1 START",
+  "start_utc": "2026-12-26T08:17:37Z",
+  "end_utc": "2026-12-26T08:26:11Z",
+  "runner_exit": 0,
+  "per_process_alarm_s": 1200,
+  "processes_in_parallel": 7,
+  "jobs": [
+   {"name": "ref_two36", "args": "algb2 64 80 0.25 two 36", "exit": 0, "tool_WALL_s": 285.34},
+   {"name": "GC_ref_two36", "args": "ALGB_GRADCHECK=1 algb2 64 80 0.25 two 36", "exit": 0},
+   {"name": "qdiag_ref_two36", "args": "qdiag G_ref 64 80 0.25 36", "exit": 0},
+   {"name": "S1_R23", "args": "algb 80 80 0.25 two 23 two", "exit": 0, "tool_WALL_s": 513.04},
+   {"name": "S1_R24", "args": "algb 80 80 0.25 two 24 two", "exit": 0, "tool_WALL_s": 508.02},
+   {"name": "S1_R25", "args": "algb 80 80 0.25 two 25 two", "exit": 0, "tool_WALL_s": 496.99},
+   {"name": "GC_S1_R24", "args": "ALGB_GRADCHECK=1 algb 80 80 0.25 two 24 two", "exit": 0}
+  ],
+  "note": "end times in stamps_s1.txt are the times the runner collected each status (wait in job order), i.e. upper bounds"
+ },
+ "total_certificate_compute_wall_s": 514,
+ "combiner": {"cmd": "python3 -I sim/lab/b6d/alg_bound_s5a_t1226-4862d7/combine5a.py data/lab/b6d/alg_bound_s5a-t1226-4862d7/raw data/lab/b6d/alg_bound_s5a-t1226-4862d7", "exit": 0,
+              "verdicts": {"C1": "BOUND-BELOW-MARGIN", "C2": "BOUND-BELOW-MARGIN", "C3": "NOT-RUN (operational)"}},
+ "regression": {
+  "first_run": "24 mutations + baseline, 4 failures (m05, m06, m15, m19): targeted cell correctly not certified, but the untouched cell also lost its certificate (status-evidence errors are attributed to both cells by design); see REPORT deviation D1; combiner_regression_first_run.txt",
+  "second_run": "after removing the non-preregistered untouched-cell expectation for those four mutations only: 24 mutations + baseline, 0 failures; combiner_regression_r0.txt (superseded: baseline check was not independent of the observed baseline, review F2)",
+  "r1_run": "revision r1 (REPORT deviation D2): fixed expected baseline + byte comparison of bounds/repro/premise CSVs, suppression invariant on every case, m25-m30 added, exact categories for m10/m18/m23: 30 mutations + baseline, 0 failures, exit 0; combiner_regression.txt",
+  "r1_meta_controls": "A: both decisive DWR:F_ext rho set to 1e-2 -> BASELINE FAIL, 25 failures, exit 1. B: combine5a.suppress disabled -> 19 leak failures, exit 1; regression_meta_controls.txt"
+ },
+ "c3_projection_hypothesis": {
+  "method": "wall(G_h16) = k * N * n with k measured per (node x solver iteration) on earlier algb2 runs on this host",
+  "k_measured": {"G_ref s5a (7 parallel)": 9.086e-08, "G_r52 stage2 (2 parallel)": 6.969e-08, "G_h32 stage2 (3 parallel)": 7.406e-08},
+  "N_h16": 400400, "n_h16": 40892,
+  "projected_wall_s": {"from G_ref s5a": 1488, "from G_r52": 1141, "from G_h32": 1213},
+  "load_caveat_r1": "review F5: the reviewer's re-run under concurrent repository checks measured C1 WALL 413.63 s, which projects to 413.63*400400*40892/(164096*19138) = 2156.5 s > 1800 s criterion (arithmetic re-done by author; measurement not repeated). No-port conclusion is conditional on an unloaded host; stage 5b should avoid concurrent jobs or preregister the checkpoint port."
+ },
+ "toolchain": "Apple clang 21.0.0 (arm64-apple-darwin25.6.0), g++ -O3 -std=c++17 -Wall, default -ffp-contract; Python 3.14.8 (/opt/homebrew/bin/python3)"
+}

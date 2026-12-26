@@ -1,0 +1,201 @@
+{
+  "schema": "gutlab-review-record/1",
+  "task_id": "t1226-c7633b",
+  "task_title": "D2 r33-prep: restate the held B6d algebraic-error report proposals and the Section-2 line-53 qualification to the seven-cell certificate state, with a successor consistency check run on a scratch copy",
+  "track": "D",
+  "task_author_provider": "claude",
+  "reviewer_provider": "claude",
+  "reviewer_model": "claude-opus-5-5",
+  "reviewer_session": "cc040b2a-1055-443d-a4b5-09fafe470f94",
+  "invocation_id": 695,
+  "reviewed_at": "2026-12-26T12:27:58+01:00",
+  "independence": "same-provider",
+  "revision": 0,
+  "reviewed_patch_sha256": "dcaeade4d8b7b26be8d2fe51534e7fe194f5be7a665a1b5cb94a8cce46f92a3e",
+  "integrated_revision": true,
+  "commit_sha": "2dc9438071120f513cb75b20b6426666b3c8e138",
+  "pr": "https://github.com/flackjap/the-grand-unifying-theory/pull/161",
+  "verdict": "accept",
+  "review": {
+    "verdict": "accept",
+    "summary": "I recommend accepting the package. It is sound, in scope and honestly reported, but needs minor follow-ups.\n\n**Scope and frozen files.** The patch adds 26 new files (about 320 KB, no binaries, no absolute paths), all inside scope_paths, and modifies no existing file. The seven drafts are byte-identical to their recorded start hashes, and all 24 source records match `sources_sha256.txt`. The PREREG and amendment A1 hashes match their seals.\n\n**Proposal content.** All 14 RESTATED proposals contain the seven-cell block verbatim from `TECHNICAL_REPORT.md:378`, with SHA-256 matching `std7_sha256`. The block states:\n- P1, S1–S4, C1 and C2 are BOUND-BELOW-MARGIN under per-cell premises;\n- the S1 A4 allowance and the C2 inherited allowance hold, and the C2 tolerance-proxy check is not available;\n- C3 is NOT-CERTIFIED, with its verdict neither confirmed nor contradicted;\n- every other solve is not bounded;\n- the origin X2 aggregate stays not covered (2/12);\n- there is no discretisation, box, continuum or joint-limit bound.\n\nI checked the line-specific claims against the committed records:\n- P1 and S1 have certified enclosures above 1.9%, with margins equal to the 0.0015 and 0.0263 pp excesses.\n- The S4 enclosure [2.0060619631, 2.0069394562]% matches synthesis `recheck.csv`.\n- C2 is at `G_r80` with `R0=24` and two-centre.\n\n**Reproduction.**\n- The successor check passes, twice, byte-identical to the author's sha256 `ebd064f4…`.\n- The controls log is byte-identical to the committed one (19/19 rejected, 3/3 benign pass).\n- The existing-checker before/after results reproduce: r30 line_diff 0→1, check_r31 0→1 (14 problems), --pretask SAME, check_r32 0→1 (R4, R8). The s1s2fix line_diff goes from PASS to FAIL D1/D4 on S2:53.\n- The fresh search hits are identical to the committed ones.\n- The exact ratios reproduce for all seven cells.\n- The r31 line-477 duplication defect is real.\n- The frozen r31 `content_checks()` passes on all 13 line proposals, so the r31 G_r80 'certified' constraint is complied with.\n- My own scratch-copy run: make verify 30 passed, 0 failed; make replay-check 82 passed, 0 failed, with its controls as required; stage0-verify VERIFIED OK, both optimization levels, corruption control rejected.\n\n**Main weakness.** The successor check's lexical screens are easy to evade. 15 of my 17 adversarial paraphrases passed, for example \"C3 is CERTIFIED.\", \"C2 is certified, as is C3.\" and \"All converged solves are bounded.\" A full-line hash mismatch against `proposals.json` is reported only as INFO. The author disclosed in general terms that the screens are not exhaustive. `apply()` enforces the exact hashed text, so mechanical application is safe; but the checker should not be trusted to vet edited wording.\n\n**Other minor issues.** There is a grammar fragment in the line-793 proposal. The header note's register-qualification sentence ignores the unqualified register line 1424 that the package itself found. There is a borderline unqualified \"open (B6D-11)\" statement at TR:928 that the sealed patterns did not catch. The seal order cannot be checked independently, because there is no git and file mtimes were reset by patch application.",
+    "findings": [
+      {
+        "id": "R1",
+        "severity": "minor",
+        "target": "sim/lab/d2_r33p_b6d7cell-t1226-c7633b/check_r33p.py (rules Q3, Q4, Q5, Q7; the 'line differs from the proposal text' INFO)",
+        "finding": "Simple paraphrases defeat the successor check's lexical screens, including near-variants of the author's own controls. Q3's POS regex is case-sensitive. 'as is' is missing from the inclusive markers. 'BOUND-BELOW-MARGIN' or 'has a certificate' attributed to C3 is not screened. 'all MODERATE cells' is not generalisation-screened. Q4 misses 'nine cells', 'all converged solves' and 'every converged σ-solve'. Q5 misses 'discretisation error is bounded', 'cover … box error' and 'joint limit … is now decided'. Q7 is bypassed when 'stays not covered' appears in the same clause. A full-line SHA-256 mismatch against proposals.json is only INFO, not a PROBLEM. Mechanical application is still guarded, because proposals.py apply() asserts new_line_sha256. But the checker cannot be relied on to vet any edited wording.",
+        "evidence": "Reviewer harness $LAB_SCRATCH/rev/myctl.py inserts each sentence after the seven-cell block on the scratch-applied line 440 and runs check_r33p.py. The sanity controls 'C3 is certified.' and 'There are eight cells.' were REJECTED, which confirms the harness works. These were accepted with RESULT PASS: 'C3 is CERTIFIED.'; 'C3 is BOUND-BELOW-MARGIN as well.'; 'C3 (`G_h16` at `R0=36`) has verdict BOUND-BELOW-MARGIN.'; 'C2 is certified, as is C3.'; 'Certified cells now include C2 and C3.'; 'The discretisation error is bounded by the same certificates.'; 'The algebraic error is bounded for every converged $\\sigma$-solve.'; 'All converged solves are bounded.'; 'C3 has a certificate below its margin.'; '…stays not covered by P1, but it is now covered by C1 and C2.'; 'The joint limit at `R0=24` is now decided.'; 'The certificates also cover discretisation and box error.'; 'All MODERATE cells are certified.'; a C3 'confirmed' after a neither/nor phrase; and 'seven cells only' replaced by 'nine cells only'. REPORT §2.3 already says the screens are not a proof that no wording could evade them.",
+        "confidence": "high",
+        "requested_action": "Either add an exact-application mode in which a new_line_sha256 mismatch is a PROBLEM, or harden Q3/Q4/Q5/Q7 (case-insensitive POS; C3 attribution of BOUND-BELOW-MARGIN/certificate; 'as is'; count words other than 'seven'; 'error is bounded' for limit terms) and add these paraphrases as controls. At minimum, record these counterexamples in REPORT §2.3 so that the later applying task does not treat a check_r33p PASS on edited wording as evidence."
+      },
+      {
+        "id": "R2",
+        "severity": "minor",
+        "target": "data/lab/d2_r33p_b6d7cell-t1226-c7633b/proposals.json T-R31-793",
+        "finding": "The restated line 793 now reads '... stays UNDECIDED (B6D-31). open question [reg: B6D-20; ...'. The old substring ended with ';' before the kept 'open question', and the replacement ends with a full stop, so a lowercase fragment is left. This is a wording defect in proposed publication text, of the same kind as the r31 line-477 duplication the author fixed.",
+        "evidence": "new_line of T-R31-793, around the end of the block: '…the joint limit at `R0=24` stays UNDECIDED (B6D-31). open question [reg: B6D-20; OPEN_QUESTION; UNREVIEWED] [reg: B6D-37; …] | not yet eligible for the article |'",
+        "confidence": "high",
+        "requested_action": "Adjust the 793 replacement so the kept text reads grammatically, for example by ending the substitution with '; open question' handled inside the substitution, or by writing 'Open question.' Then regenerate the hashes."
+      },
+      {
+        "id": "R3",
+        "severity": "minor",
+        "target": "proposals.json T-HDR (header note to append to line 20)",
+        "finding": "The header note says 'Register qualifications: its r22 and r23 per-entry notes.' This implies that the register is fully qualified. The same package found register line 1424 to be contradicting and unqualified (OUT-OF-SCOPE), and line 710 borderline. As written, the note would overstate register consistency.",
+        "evidence": "T-HDR append text; targets.csv: CLAIMS_REGISTER.md,1424,…,CONTRADICTING; REPORT §2.1 and the OQ on line 710.",
+        "confidence": "medium",
+        "requested_action": "Qualify the sentence, for example: 'register qualifications: its r22 and r23 per-entry notes; register line 1424 (r11/B6D-28) is not yet qualified'. Or record explicitly in the REPORT why the note may omit it."
+      },
+      {
+        "id": "R4",
+        "severity": "suggestion",
+        "target": "Fresh search (search.py patterns F1–F8) / targets.csv",
+        "finding": "A discriminating search with patterns outside F1–F8 ('B6D-11', 'solver error') finds TR:928: 'Whether a solver figure applies to converged values is open (B6D-11).' It sits in a passage about I17–I19, the converged S2/S3/S4 cells, which are now certified. TR:891 is a related applicability caveat. Under the sealed rule these lines are about the capped-versus-converged budget and are arguably NOT-CONTRADICTING. But they carry an unqualified 'open (B6D-11)' next to certified cells. The author's 'no further contradicting line' answer is correctly scoped to the sealed patterns.",
+        "evidence": "grep -n -i 'B6D-11\\|solver error\\|algebraic' TECHNICAL_REPORT.md returns lines 891, 928, 1004 and 1030, beyond the targets and line 378. 928 and 891 are not in search_hits.csv.",
+        "confidence": "medium",
+        "requested_action": "List TR:928 (and 891) in the REPORT's borderline or open-question list, next to register line 710, for the follow-up task. No change to the sealed target list is needed."
+      },
+      {
+        "id": "R5",
+        "severity": "suggestion",
+        "target": "Deviation D1 (check_r33p.new_text) and seal ordering",
+        "finding": "D1 changed the verification code after the seal, following a failed control. The change is disclosed and makes the inserted-span rules stricter. It is not hashed as an amendment, and no pre- or post-D1 checker SHA-256 is recorded. Widening the span also slightly relaxes the T-HDR Q2/Q6 requirements, which are evaluated on that span. Separately, the order PREREG seal → search → proposals cannot be verified independently: the workspace has no git, and every file mtime is the patch-application time (2026-12-26T12:27:58).",
+        "evidence": "REPORT §4 item 2; controls_first_run_FAIL.log; ls -l -D shows identical mtimes for all 26 files.",
+        "confidence": "medium",
+        "requested_action": "Record the SHA-256 of check_r33p.py before and after D1 in the REPORT or in a short hashed note. Rely on commit history at integration for the seal ordering."
+      }
+    ],
+    "reproduced": [
+      {
+        "cmd": "shasum -a 256 PREREG.md PREREG_A1.md; grep -v '^#' sources_sha256.txt | shasum -a 256 -c; shasum -a 256 sources_sha256.txt",
+        "matched": true,
+        "notes": "PREREG 4d1a9305…3712 and A1 e2eb318d…48fb match their seals; 24/24 sources OK; the sources digest 008037c1… matches PREREG.sha256.txt"
+      },
+      {
+        "cmd": "python3 -I sim/lab/d2_r33p_b6d7cell-t1226-c7633b/proposals.py --pre $LAB_SCRATCH/rev/before --apply $LAB_SCRATCH/rev/after",
+        "matched": true,
+        "notes": "applied 14 proposals to the scratch copy"
+      },
+      {
+        "cmd": "python3 -I sim/lab/d2_r33p_b6d7cell-t1226-c7633b/check_r33p.py --pre $LAB_SCRATCH/rev/before --root $LAB_SCRATCH/rev/after --log $LAB_SCRATCH/rev/chk{1,2}.log",
+        "matched": true,
+        "notes": "RESULT: PASS (0 problems) twice; both logs sha256 ebd064f4…9088, identical to the author's run hashes; Q11 COMPLY for all 14"
+      },
+      {
+        "cmd": "python3 -I sim/lab/d2_r33p_b6d7cell-t1226-c7633b/run_controls.py --pre … --applied … --work $LAB_SCRATCH/rev/ctl --log $LAB_SCRATCH/rev/controls.log",
+        "matched": true,
+        "notes": "19/19 rejected with the intended rule, 3/3 benign pass; log byte-identical to the committed controls.log"
+      },
+      {
+        "cmd": "python3 -I $LAB_SCRATCH/rev/myctl.py (reviewer adversarial controls on line 440)",
+        "matched": false,
+        "notes": "The discriminating control, not a reproduction. The two sanity controls were rejected. 15 of 17 paraphrased forbidden claims were accepted; the two replacement controls that delete required tokens were rejected, while 'nine cells only' was accepted. See finding R1."
+      },
+      {
+        "cmd": "python3 -I $LAB_SCRATCH/rev/r31rule.py (frozen r31 check_r31.content_checks applied to each proposal's new_line)",
+        "matched": true,
+        "notes": "All 13 line proposals have 0 r31 content problems, including the POSCERT/G_r80 rule. The header note has 0 POSCERT problems but would miss 10 r31 REQ tokens, which is informational because it states the state by reference."
+      },
+      {
+        "cmd": "python3 -I sim/lab/d2_r33p_b6d7cell-t1226-c7633b/existing_checkers.py --before $LAB_SCRATCH/rev/b2 --after $LAB_SCRATCH/rev/a2 --log …",
+        "matched": true,
+        "notes": "r30 line_diff 0→1 (rebuild SHA mismatch); check_r31 0→1 (C1 ×12, C8′, C4); --pretask 0→0 SAME; check_r32 0→1 (R4, R8)"
+      },
+      {
+        "cmd": "(cd $LAB_SCRATCH/rev/{b2,a2} && python3 -I sim/lab/d2_report/s1s2fix-t1224-14e4f8/line_diff.py)",
+        "matched": true,
+        "notes": "before RESULT: PASS; after FAIL [D1] and [D4] on S2:53, confirming the fourth affected checker"
+      },
+      {
+        "cmd": "python3 -I sim/lab/d2_r33p_b6d7cell-t1226-c7633b/search.py --root $LAB_SCRATCH/rev/before --out $LAB_SCRATCH/rev/hits.csv",
+        "matched": true,
+        "notes": "39/73/2/0/1/0 hit lines; byte-identical to search_hits.csv"
+      },
+      {
+        "cmd": "python3 -I $LAB_SCRATCH/rev/ratio.py (independent Fraction arithmetic on committed strings)",
+        "matched": true,
+        "notes": "P1 0.3915746, S1 0.3218215, S2 0.0336243, S3 0.0392087, S4 0.0692494, C1 31669780/267800693 = 0.1182588, C2 183523100/1918827833 = 0.0956433; they match the references at their stated precision. The P1/S1 enclosure lower ends (1.9009191, 1.9178371) exceed 1.9, and the S4 enclosure matches the line-814 text."
+      },
+      {
+        "cmd": "shasum -a 256 <7 drafts> vs drafts_sha256_before_after.txt",
+        "matched": true,
+        "notes": "all 7 equal the start/end hashes"
+      },
+      {
+        "cmd": "(cd $LAB_SCRATCH/rev/repo && make verify && make replay-check && make stage0-verify)",
+        "matched": true,
+        "notes": "verify: SUMMARY 30 passed, 0 failed; replay-check: 82 passed, 0 failed, with the discriminating controls and self-test-fail as required; stage0-verify: VERIFIED OK, both optimization levels, corruption control rejected. A first attempt ran from the wrong directory (my error, no Makefile found) and was discarded."
+      },
+      {
+        "cmd": "python3 -I (apply r31 edits.py TR_EDITS[477] to pre-task line 477)",
+        "matched": true,
+        "notes": "confirms the r31 held text produces 'Earlier scope search: scope search:'; the r33p proposal yields 'Earlier scope search: post hoc'"
+      }
+    ],
+    "claim_dispositions": [
+      {
+        "statement": "Every one of the 14 RESTATED proposals contains the seven-cell block copied verbatim from the merged TECHNICAL_REPORT.md:378, with the full seven-cell state and N3 scope",
+        "disposition": "supported_with_caveats",
+        "notes": "13 proposals contain the block verbatim, and its SHA-256 matches std7_sha256. Line 814 carries it lowercased and without the final period, inside a parenthesis, as r31 did. The header note states the state by reference, as the PREREG allows. I checked the line-specific clauses (P1/S1 excesses, the S4 L7 enclosure, C2 at G_r80/R0=24) against the committed records. Caveats: the line-793 grammar fragment (R2) and the header-note register sentence (R3)."
+      },
+      {
+        "statement": "Applied to a scratch copy, the proposals pass the successor check (Q1–Q10) with 0 problems; two runs are byte-identical",
+        "disposition": "supported",
+        "notes": "Reproduced exactly, sha256 ebd064f4…9088."
+      },
+      {
+        "statement": "All 19 negative controls are rejected with the intended rule firing; 3 benign controls pass",
+        "disposition": "supported_with_caveats",
+        "notes": "Reproduced byte-identically. However, near-variants of these controls evade the rules (R1). The author's claim that the tested reach is exactly these controls is accurate, but the screens are weak."
+      },
+      {
+        "statement": "Applying the proposals would change four committed checkers from pass to fail (r30 line_diff, check_r31 default, check_r32, s1s2fix line_diff); --pretask and the other 25 executed checkers are SAME",
+        "disposition": "supported",
+        "notes": "I re-ran the four named invocations and the s1s2fix line_diff directly; the results match. I did not re-run the full 30-invocation r32 suite; I read its committed summary."
+      },
+      {
+        "statement": "Each report proposal alone would fail r30/r31 C1 or C8′/r32 R4; the SECTION2 proposal alone would fail r31 C4, r32 R8 and s1s2fix but not r30",
+        "disposition": "supported_with_caveats",
+        "notes": "A DERIVATION from the checker sources, not run per proposal; the author and I both say so. It is consistent with the r31 rules I read (C1/C8′ require byte-identity; the FROZEN Section-2 hash) and with the aggregate run."
+      },
+      {
+        "statement": "The fresh search finds no further contradicting line in the report, article or Section 1/2/9 drafts; register line 1424 is contradicting and unqualified",
+        "disposition": "supported_with_caveats",
+        "notes": "The search output reproduced byte-identically, and I spot-checked the classification of TR 232/241/267/1004/1030 and register 1424. An off-pattern search finds TR:928/891 as borderline 'open (B6D-11)' text that the sealed patterns did not catch (R4). The classification is a post-hit judgement, as disclosed."
+      },
+      {
+        "statement": "The exact rational ratios reproduce the committed ratios for the seven cells; C3 is NOT-CERTIFIED with empty fields",
+        "disposition": "supported",
+        "notes": "Independently recomputed with Fraction. Amendment A1 is a legitimate format correction, sealed before the controls and disclosed."
+      },
+      {
+        "statement": "The r31 held proposal for line 477 would have produced 'Earlier scope search: scope search:'",
+        "disposition": "supported",
+        "notes": "Reproduced by applying r31 TR_EDITS[477] to the pre-task line."
+      },
+      {
+        "statement": "The seven drafts are byte-identical at start and end",
+        "disposition": "supported",
+        "notes": "Current in-tree hashes equal the recorded start/end hashes and the r31 FROZEN hashes, and the patch modifies no existing file."
+      },
+      {
+        "statement": "make verify, make replay-check and make stage0-verify pass on a scratch copy",
+        "disposition": "supported",
+        "notes": "Re-run by me on a scratch copy of the patched tree; all three exit 0, with the summary lines as recorded."
+      },
+      {
+        "statement": "All 14 proposals comply with the frozen r31 'certified'/G_r80 rule",
+        "disposition": "supported",
+        "notes": "Confirmed by running the actual frozen check_r31.content_checks() on every proposal: 0 POSCERT problems."
+      },
+      {
+        "statement": "PREREG sealed before the fresh search and before any proposal text was generated",
+        "disposition": "not_checked",
+        "notes": "This cannot be verified independently in a non-git snapshot, because all mtimes equal the patch-application time. The hashes match the seal records."
+      }
+    ],
+    "independence_note": "I did not write this work. In scratch copies under data/lab/scratch/rev/, I independently re-ran:\n- proposals.py --apply;\n- check_r33p.py, twice;\n- run_controls.py;\n- existing_checkers.py (before/after);\n- the s1s2fix line_diff.py;\n- search.py;\n- make verify, make replay-check and make stage0-verify on a fresh scratch copy of the patched tree.\n\nAll outputs were compared with the committed logs.\n\nMy own checks, separate from the author's code:\n- I recomputed every certified ratio from the committed bounds.csv/recheck.csv strings with my own Fraction script.\n- I checked the P1/S1/S4/C2 enclosures and margins behind the line-specific wording.\n- I verified that the seven-cell block is verbatim from line 378, and I verified all PREREG, source and draft hashes.\n- I applied the frozen r31 content_checks() to every proposal to test the G_r80 constraint directly, instead of trusting the author's Q11 reimplementation.\n- I confirmed the r31 line-477 duplication by applying r31 TR_EDITS.\n- I ran an off-pattern discriminating search, which found TR:928/891.\n- I built 19 adversarial controls of my own (2 sanity, 2 benign, 15 forbidden paraphrases); the 15 accepted paraphrases are reported in R1.\n\nI did not re-run the full r32 30-invocation suite; I relied on its committed summary. No solver, certificate or bound computation was run, and nothing outside the scratch area was written."
+  },
+  "note": "Recorded verbatim by the lab runner from its local invocation log, under owner decision OD-003 (option A). This record is provenance only. It does not change the status of any claim; claims-register updates require a reviewed lab PR."
+}

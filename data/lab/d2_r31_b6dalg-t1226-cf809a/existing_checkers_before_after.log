@@ -1,0 +1,43 @@
+existing checkers before/after (task t1226-cf809a). Each committed checker was run unmodified (script SHA-256 prefix
+identical before and after) on a full pre-edit and a full post-edit copy of the workspace in LAB_SCRATCH.
+Format: checker | script | exit before -> after | normalised problems before -> after | SAME/CHANGED | last summary line after
+
+sim/lab/d1_register/check_register.py | script 5cf89e2daa208ac0 | exit 1 -> exit 1 | normalised 19 sha a828dbb71fa2e00a -> normalised 19 sha a828dbb71fa2e00a | SAME | raw IDENTICAL | RESULT: FAIL (18 problems)
+sim/lab/d2_report/check_section10.py | script 30e1f312cf3c1644 | exit 1 -> exit 1 | normalised 3 sha 21848ca439e24fe6 -> normalised 3 sha 21848ca439e24fe6 | SAME | raw IDENTICAL | check_section10: 59 units, 3 failures -> FAIL
+sim/lab/d2_report/check_section11.py | script 6218ac6004816c78 | exit 1 -> exit 1 | normalised 4 sha 12a7dc8de5e55892 -> normalised 4 sha 12a7dc8de5e55892 | SAME | raw IDENTICAL | check_section11: 70 units, 61 in-scope open entries, 61 audit rows (CONSISTENT 52, NOT-CITED 6, STALE-OPEN 3), 4 failure
+sim/lab/d2_report/check_section3.py | script 36cafbfea5cfe76c | exit 1 -> exit 1 | normalised 15 sha a7e8e1e5ff0bc27f -> normalised 15 sha a7e8e1e5ff0bc27f | SAME | raw IDENTICAL | RESULT: FAIL (15 failures; rules R1,R2,S0)
+sim/lab/d2_report/check_section3_b4k.py | script c9f0541104be4ec7 | exit 1 -> exit 1 | normalised 16 sha 9cacd232f92940f7 -> normalised 16 sha 9cacd232f92940f7 | SAME | raw DIFFERS | RESULT FAIL (19 failing checks; rules: N,S)
+sim/lab/d2_report/check_section4_c1a.py | script cd934288e457607a | exit 1 -> exit 1 | normalised 3 sha b3832d6dfd13daf8 -> normalised 3 sha b3832d6dfd13daf8 | SAME | raw IDENTICAL | RESULT: FAIL (3 failures; rules S0,U1)
+sim/lab/d2_report/check_section4_force.py | script ddc616a93b456e74 | exit 1 -> exit 1 | normalised 65 sha 4addcc940eb3f79f -> normalised 65 sha 4addcc940eb3f79f | SAME | raw IDENTICAL | RESULT: FAIL (68 failures; rules N1,N2,S0,U2,V1)
+sim/lab/d2_report/check_section4_force_r6.py | script caffd6c8788b667d | exit 1 -> exit 1 | normalised 54 sha 4708ae3b6c187d00 -> normalised 54 sha 4708ae3b6c187d00 | SAME | raw DIFFERS | RESULT: FAIL (66 failures; rules INNER-A1,INNER-A2,INNER-N1,INNER-U1,INNER-V1,NT6,S0R6)
+sim/lab/d2_report/check_section7.py | script 3bd0e5ca5f74280a | exit 1 -> exit 1 | normalised 21 sha 9d4685d36d3e0d39 -> normalised 21 sha 9d4685d36d3e0d39 | SAME | raw IDENTICAL | RESULT: FAIL (21 failures; rules A1,A2,N1,S0,U1)
+sim/lab/d2_report/check_section8.py | script 082dce2021a17104 | exit 1 -> exit 1 | normalised 4 sha 2a89b8a0f186e287 -> normalised 4 sha 2a89b8a0f186e287 | SAME | raw IDENTICAL | check_section8: 89 units, 4 failures -> FAIL
+sim/lab/d2_report/r18_s3b4k/check_r18.py | script de4a86032426ee5a | exit 1 -> exit 1 | normalised 2 sha 782923fd534d6d47 -> normalised 2 sha 782923fd534d6d47 | SAME | raw IDENTICAL | RESULT FAIL (2)
+sim/lab/d2_report/r19_b4s_s4/check_r19.py | script 96c296e58025eec6 | exit 1 -> exit 1 | normalised 5 sha 0f256bdb6d9fe4e0 -> normalised 5 sha 0f256bdb6d9fe4e0 | SAME | raw DIFFERS | RESULT FAIL (6)
+sim/lab/d2_report/r20_c1a_s4/check_r20.py | script dde7a86832c0e7d1 | exit 1 -> exit 1 | normalised 81 sha d7d80a1a6a84a7b4 -> normalised 81 sha d7d80a1a6a84a7b4 | SAME | raw IDENTICAL | RESULT FAIL (81)
+sim/lab/d2_report/r21_s8/check_r21.py | script d394c337620952f2 | exit 1 -> exit 1 | normalised 18 sha f60b5879d7a9b812 -> normalised 18 sha f60b5879d7a9b812 | SAME | raw IDENTICAL | check_r21: 13 edits, 22 register citations checked, 18 failures -> FAIL
+sim/lab/d2_report/r22_s10/check_r22.py | script 558656df1f69d68e | exit 1 -> exit 1 | normalised 7 sha cf3ca6fc4e397e5f -> normalised 7 sha cf3ca6fc4e397e5f | SAME | raw IDENTICAL | check_r22: 7 failures -> FAIL
+sim/lab/d2_report/r23_s7/check_r23.py | script 8fb58f472ec62947 | exit 1 -> exit 1 | normalised 37 sha a6cca6666b184583 -> normalised 37 sha a6cca6666b184583 | SAME | raw IDENTICAL | RESULT: FAIL (37 failures; rules C1-ARTICLE-HASH,C1-REGISTER-HASH,C2-PREFIX,C2-SUFFIX,C9-LOCATOR)
+sim/lab/d2_report/r24_s6_s10-t1222-d23a88/check_r24.py | script 96a7fcf4ceb8cf09 | exit 2 -> exit 2 | normalised 0 sha e3b0c44298fc1c14 -> normalised 0 sha e3b0c44298fc1c14 | NOT-EXECUTED (argument error, no validation performed) | raw IDENTICAL | check_r24.py: error: the following arguments are required: --base-report, --base-register
+sim/lab/d2_report/r25_s10-t1222-1f7457/check_r25.py | script 0dc9375e151afbad | exit 2 -> exit 2 | normalised 0 sha e3b0c44298fc1c14 -> normalised 0 sha e3b0c44298fc1c14 | NOT-EXECUTED (argument error, no validation performed) | raw IDENTICAL | check_r25.py: error: the following arguments are required: --base-report, --base-register
+sim/lab/d2_report/r26_s10fix-t1223-e49518/check_r26.py | script 5f4b3a8b811e9db3 | exit 1 -> exit 1 | normalised 31 sha 2bfcdfacaebc7c19 -> normalised 31 sha 2bfcdfacaebc7c19 | SAME | raw IDENTICAL | check_r26: 31 failures -> FAIL
+sim/lab/d2_report/section1-t1222-d40302/check_section1.py | script 9b043b4a63cf5ae1 | exit 1 -> exit 1 | normalised 6 sha b7dc6438a3d93aa7 -> normalised 6 sha b7dc6438a3d93aa7 | SAME | raw IDENTICAL | RESULT: FAIL (6)
+sim/lab/d2_report/section2-t1222-d60bf4/check_section2.py | script 117384771547a5e1 | exit 1 -> exit 1 | normalised 437 sha 5e4ecaa9b70447d2 -> normalised 437 sha 5e4ecaa9b70447d2 | SAME | raw IDENTICAL | RESULT: FAIL (437 failures; rules C,H,Q)
+sim/lab/d2_report/section9-t1218-fb2b1d/check_section9.py | script 3d025de44b2b8423 | exit 0 -> exit 0 | normalised 0 sha e3b0c44298fc1c14 -> normalised 0 sha e3b0c44298fc1c14 | SAME | raw IDENTICAL | RESULT: PASS (0 failures)
+sim/lab/d3_article/check_article.py | script c44bc59391ec9349 | exit 0 -> exit 0 | normalised 0 sha e3b0c44298fc1c14 -> normalised 0 sha e3b0c44298fc1c14 | SAME | raw IDENTICAL | RESULT: PASS (0 failures)
+sim/lab/d2_report/s1s2fix-t1224-14e4f8/check_s1s2_current.py | script 89f92f995d396340 | exit 1 -> exit 1 | normalised 2 sha d0872cd5dcddb2f5 -> normalised 2 sha d0872cd5dcddb2f5 | SAME | raw IDENTICAL | RESULT: FAIL (2; rules Q1,Q2)
+sim/lab/d2_report/s1s2fix-t1224-14e4f8/line_diff.py | script 7d1cdb38022e9ddd | exit 0 -> exit 0 | normalised 0 sha e3b0c44298fc1c14 -> normalised 0 sha e3b0c44298fc1c14 | SAME | raw IDENTICAL | RESULT: PASS
+sim/lab/d2_report/foundfix-t1224-90a972/check_foundation_current.py | script 12e63a328dd31828 | exit 0 -> exit 0 | normalised 0 sha e3b0c44298fc1c14 -> normalised 0 sha e3b0c44298fc1c14 | SAME | raw IDENTICAL | RESULT: PASS
+sim/lab/d2_report/foundfix-t1224-90a972/line_diff.py | script 1434bd3caa2bccd4 | exit 0 -> exit 0 | normalised 0 sha e3b0c44298fc1c14 -> normalised 0 sha e3b0c44298fc1c14 | SAME | raw IDENTICAL | LINE_DIFF: PASS
+
+RAW DIFF sim/lab/d2_report/check_section3_b4k.py:
+  - FAIL S reconstructed pre-task sha256 4384dd74c226d668ebd80867736176c6ab4e3d69a44677fdcaeb45a1e12a94fe != 5b0c7848b0ebb9fddbd403c167030b714f2b5757aa5178c311dc7081e806fa77 (edit outside the allowed regions?)
+  + FAIL S reconstructed pre-task sha256 40173185cf54de175933c5768b21162f688e359b8854e20406214eae9ea2407e != 5b0c7848b0ebb9fddbd403c167030b714f2b5757aa5178c311dc7081e806fa77 (edit outside the allowed regions?)
+RAW DIFF sim/lab/d2_report/check_section4_force_r6.py:
+  - FAIL NT6: force line 40: number 10 is neither a literal of a register entry named in the unit (B6C-05,B6D-09,B6D-27) nor a checked data-file capture
+  + FAIL NT6: force line 40: number 10 is neither a literal of a register entry named in the unit (B6C-05,B6D-09,B6D-27,B6D-31) nor a checked data-file capture
+RAW DIFF sim/lab/d2_report/r19_b4s_s4/check_r19.py:
+  - FAIL register: reversed text differs from the pinned lines (first differing pinned lines [34, 36, 37, 38, 40], 1479 vs 1389 lines): an undeclared change
+  + FAIL register: reversed text differs from the pinned lines (first differing pinned lines [34, 36, 37, 38, 40], 1501 vs 1389 lines): an undeclared change
+
+SUMMARY: 25 of 25 executed checkers SAME (normalised); 22 of 25 with byte-identical raw problem lists; 2 invocations NOT-EXECUTED

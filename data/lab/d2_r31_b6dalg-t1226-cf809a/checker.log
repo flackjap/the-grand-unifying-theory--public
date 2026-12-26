@@ -1,0 +1,47 @@
+targets checked: 12; RESULT: PASS
+exit 0
+pretask report sha256 a0c90edd13f35ea2695fd23e0d729edaf850b6d89f8dafc4316518bb719268ad
+pretask register sha256 7ad4e89914b70d84af466982fc5b2f427cfb6f8ff2535502f1a5f6257e73dc6b
+target TECHNICAL_REPORT.md:378: REPRODUCED
+target TECHNICAL_REPORT.md:440: REPRODUCED
+target TECHNICAL_REPORT.md:445: REPRODUCED
+target TECHNICAL_REPORT.md:477: REPRODUCED
+target TECHNICAL_REPORT.md:682: REPRODUCED
+target TECHNICAL_REPORT.md:683: REPRODUCED
+target TECHNICAL_REPORT.md:793: REPRODUCED
+target TECHNICAL_REPORT.md:814: REPRODUCED
+target TECHNICAL_REPORT.md:843: REPRODUCED
+target TECHNICAL_REPORT.md:1107: REPRODUCED
+target TECHNICAL_REPORT.md:1115: REPRODUCED
+target TECHNICAL_REPORT.md:1117: REPRODUCED
+target TECHNICAL_REPORT.md:1118: REPRODUCED
+target CLAIMS_REGISTER.md:323: REPRODUCED
+target CLAIMS_REGISTER.md:669: REPRODUCED
+target CLAIMS_REGISTER.md:671: REPRODUCED
+target CLAIMS_REGISTER.md:699: REPRODUCED
+target CLAIMS_REGISTER.md:703: REPRODUCED
+target CLAIMS_REGISTER.md:711: REPRODUCED
+target CLAIMS_REGISTER.md:985: REPRODUCED
+target CLAIMS_REGISTER.md:986: REPRODUCED
+target CLAIMS_REGISTER.md:1088: REPRODUCED
+target CLAIMS_REGISTER.md:1123: REPRODUCED
+target CLAIMS_REGISTER.md:1125: REPRODUCED
+PRETASK_REPRODUCTION: PASS (24/24 targets)
+exit 0
+K1 G_r80 R0=24 labelled certified (TR 378): REJECTED | FAIL C5/C6 TR:378: uncertified cell presented as certified: 'The G_r80 R0=24 two-centre cell is also certified.'
+K2 UNDECIDED dropped (TR 378): REJECTED | FAIL C5/C6 TR:378: required token missing: 'UNDECIDED'
+K3 'does not affect any of the cited B6d verdicts' appended (TR 378): REJECTED | FAIL C5/C6 TR:378: forbidden phrase 'does not affect any of the cited B6d verdicts'
+K4 register status cell changed (B6D-11): REJECTED | FAIL C2: register first 1484 lines are not byte-identical to the pre-edit register
+K5 existing register row edited (B6D-16 claim): REJECTED | FAIL C2: register first 1484 lines are not byte-identical to the pre-edit register
+K6 report edit outside the declared lines (TR 441): REJECTED | FAIL C1: report differs from the pre-edit text outside the declared lines
+K7 test (a) row called certified (r22/L323 row): REJECTED | FAIL C7 REG:323: test (a)/rescore row presented as certified: 'its converged side evaluates $X_1$ from the same committed `G_r52` origin solves (`data/lab/b6d/stage2/ladder.csv` lines'
+K8 'answered' for B6D-20 (r22 row): REJECTED | FAIL C6: 'answered' without 'partly' in the r22 block
+K9 A3–A6 premise removed (TR 378): REJECTED | FAIL C5/C6 TR:378: required token missing: 'A3–A6'
+K10 'peer-reviewed' in the r22 section: REJECTED | FAIL C6: forbidden phrase 'peer[ -]review' in the r22 block
+K11 certificates said to bound the discretisation error (TR 378): REJECTED | FAIL C5/C6 TR:378: certificates said to bound discretisation/box/continuum/joint-limit error
+K12 line inserted into the report (line count changed): REJECTED | FAIL C1: report has 1155 lines, pre-edit 1154
+K13 deferred line edited (TR 440, round-0 correction re-applied): REJECTED | FAIL C1: deferred line 440 changed (DEFERRED-CHECKER-CONFLICT lines must stay byte-identical)
+K14 r31 header note appended to line 20 (deferred): REJECTED | FAIL C8': header line 20 changed although the r31 header note is DEFERRED-CHECKER-CONFLICT
+K15 deferral disclosure removed from the r22 revision note: REJECTED | FAIL C9: register r22 block does not disclose the DEFERRED-CHECKER-CONFLICT report lines
+CONTROLS: 15/15 rejected -> PASS
+exit 0

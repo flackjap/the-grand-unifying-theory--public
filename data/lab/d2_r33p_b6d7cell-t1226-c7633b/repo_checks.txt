@@ -1,0 +1,10 @@
+Block 1. Repository checks, task t1226-c7633b, run on a scratch copy ($LAB_SCRATCH/repo, rsync of the workspace without data/lab/scratch and .lab) taken after all code was final, before the Markdown reports were written; summary lines only.
+toolchain: Apple clang version 21.0.0 (clang-2100.3.34.2); Python 3.14.8
+make verify: exit 0; SUMMARY: 30 passed, 0 failed
+make replay-check: exit 0; REPLAY REGRESSION CHECKS: 82 passed, 0 failed; discriminating controls PASS as required (single-field mutations 81 passed, 1 failed, expected 1; --self-test-fail exited 1 as required)
+make stage0-verify: exit 0; stage0-verify: VERIFIED OK, both optimization levels; corruption control rejected at both levels
+
+Block 2. Same three checks on a scratch copy of the final tree ($LAB_SCRATCH/repo2, taken after all reports were written; only this file changed afterwards); summary lines only.
+make verify: exit 0; SUMMARY: 30 passed, 0 failed
+make replay-check: exit 0; REPLAY REGRESSION CHECKS: 82 passed, 0 failed; discriminating controls PASS as required
+make stage0-verify: exit 0; stage0-verify: VERIFIED OK, both optimization levels; corruption control rejected at both levels

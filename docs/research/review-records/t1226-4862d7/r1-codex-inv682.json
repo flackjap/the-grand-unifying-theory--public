@@ -1,0 +1,164 @@
+{
+  "schema": "gutlab-review-record/1",
+  "task_id": "t1226-4862d7",
+  "task_title": "B6d algebraic-error closure, stage 5a: preregistration for the three MODERATE uncertified draft-cited cells, certificate decisions for G_ref R0=36 origin-centred X2 and G_r80 R0=24 two-centre X3 with ",
+  "track": "B",
+  "task_author_provider": "claude",
+  "reviewer_provider": "codex",
+  "reviewer_model": "default",
+  "reviewer_session": "01a2b192-bd48-7cc0-a042-142f032ef610",
+  "invocation_id": 682,
+  "reviewed_at": "2026-12-26T09:58:33+01:00",
+  "independence": "cross-provider",
+  "revision": 1,
+  "reviewed_patch_sha256": "c40da8a94989263edf78428458c66fef06407059462c643e05262b4f6c152016",
+  "integrated_revision": true,
+  "commit_sha": "d26bad3e548dd625adc519ab251cfd032a1f5951",
+  "pr": "https://github.com/flackjap/the-grand-unifying-theory/pull/158",
+  "verdict": "accept",
+  "review": {
+    "verdict": "accept",
+    "summary": "The revised certificates reproduce from the committed raw evidence. C1 and C2 are below their respective margins, with C2 conditional on the inherited uncertified force-evaluation allowance. C3 remains NOT-RUN. All three repository checks passed using the documented Python version. Two minor regression-coverage gaps remain, with no demonstrated effect on the committed verdicts.",
+    "findings": [
+      {
+        "id": "R1",
+        "severity": "minor",
+        "target": "sim/lab/b6d/alg_bound_s5a_t1226-4862d7/regress5a.py: main(), mutations m05, m06, m15 and m19",
+        "finding": "NUMERICAL_OBSERVATION. The missing-evidence regression accepts BOUND-EXCEEDS-MARGIN because these mutations require only a verdict different from BOUND-BELOW-MARGIN. Both bound verdicts require sufficient evidence.",
+        "evidence": "An independent scratch meta-control substituted BOUND-EXCEEDS-MARGIN for the returned C2 verdict in m19. The regression reported m19 PASS and SUMMARY,30 mutations + baseline,0 failures. The unmodified combiner correctly returned NOT-CERTIFIED for m19.",
+        "confidence": "high",
+        "requested_action": "Require the affected verdict to belong to {NOT-CERTIFIED, NOT-RUN (operational)} for these four mutations. Preserve the disclosed flexibility for the unaffected cell."
+      },
+      {
+        "id": "R2",
+        "severity": "minor",
+        "target": "sim/lab/b6d/alg_bound_s5a_t1226-4862d7/combine5a.py: suppress() and README.md",
+        "finding": "NUMERICAL_OBSERVATION. The independent suppression check detects an empty reproduction list or a failed row, but does not detect a partially missing list. The README's missing-row claim is broader than this check implements.",
+        "evidence": "Calling suppress() with each committed bound row and only its first successful reproduction row retained BOUND-BELOW-MARGIN for both cells. Removing the actual R25 REPRO record upstream correctly produced NOT-CERTIFIED with blank bounds, so this is a defense-in-depth gap.",
+        "confidence": "high",
+        "requested_action": "Validate the expected reproduction keys for each cell, or narrow the README statement to describe the existing nonempty-list check and inherited upstream completeness validation."
+      }
+    ],
+    "reproduced": [
+      {
+        "cmd": "python3 -I -B combine5a.py <committed raw> <scratch output>; cmp all four CSVs and stdout",
+        "matched": true,
+        "notes": "NUMERICAL_OBSERVATION. All five outputs were byte-identical. No reproduction mismatches or control failures."
+      },
+      {
+        "cmd": "python3 -I -B regress5a.py <committed raw> <scratch regression>",
+        "matched": true,
+        "notes": "NUMERICAL_OBSERVATION. Baseline plus 30 mutations, zero failures. Repeated successfully with Python 3.14.8."
+      },
+      {
+        "cmd": "README meta-control A, inflated decisive DWR rho values",
+        "matched": true,
+        "notes": "NUMERICAL_OBSERVATION. Expected exit 1 and 25 failures."
+      },
+      {
+        "cmd": "README meta-control B, suppression disabled",
+        "matched": true,
+        "notes": "NUMERICAL_OBSERVATION. Expected exit 1 and 19 failures."
+      },
+      {
+        "cmd": "shasum -a 256 -c <manifest>; check preregistration seal and tool_hashes.txt",
+        "matched": true,
+        "notes": "NUMERICAL_OBSERVATION. All 27 manifest entries, the preregistration hash and seven source hashes verified."
+      },
+      {
+        "cmd": "grep -Ec 'alg_bound_s5a|data/lab|sim/lab' <three verification sources>",
+        "matched": true,
+        "notes": "NUMERICAL_OBSERVATION. Zero matches in each source."
+      },
+      {
+        "cmd": "Scratch control deleting S1_R25.txt REPRO record; rerun combine5a.py",
+        "matched": true,
+        "notes": "NUMERICAL_OBSERVATION. C2 returned NOT-CERTIFIED with blank numerical bound fields."
+      },
+      {
+        "cmd": "Scratch regression meta-control injecting BOUND-EXCEEDS-MARGIN into m19",
+        "matched": false,
+        "notes": "NUMERICAL_OBSERVATION. The regression accepted the injected verdict. See R1."
+      },
+      {
+        "cmd": "Scratch direct suppress() test with one successful reproduction row per cell",
+        "matched": false,
+        "notes": "NUMERICAL_OBSERVATION. Both bound verdicts survived partial row deletion. See R2."
+      },
+      {
+        "cmd": "make verify on scratch copy",
+        "matched": true,
+        "notes": "NUMERICAL_OBSERVATION. 30 passed, 0 failed. Exit 0."
+      },
+      {
+        "cmd": "make replay-check on scratch copy",
+        "matched": true,
+        "notes": "NUMERICAL_OBSERVATION. 82 passed, 0 failed. Boundary controls 11/11 passed. Expected failure control returned 1. Target exit 0."
+      },
+      {
+        "cmd": "make stage0-verify on scratch copy with default Python 3.9.6",
+        "matched": false,
+        "notes": "NUMERICAL_OBSERVATION. Exit 2 from unsupported union-type syntax. Retried with the documented interpreter."
+      },
+      {
+        "cmd": "PATH=/opt/homebrew/bin:$PATH make stage0-verify on scratch copy",
+        "matched": true,
+        "notes": "NUMERICAL_OBSERVATION. Python 3.14.8. VERIFIED OK at both optimization levels. Corruption controls completed successfully. Exit 0."
+      }
+    ],
+    "claim_dispositions": [
+      {
+        "statement": "C1 is BOUND-BELOW-MARGIN.",
+        "disposition": "supported",
+        "notes": "NUMERICAL_OBSERVATION. Reproduced 0.001583489 pp against 0.01339003465 pp, ratio 0.118258768. The upper enclosure endpoint 1.0881934535% is below 1.1%. Scope is the specified discrete system with frozen ψ."
+      },
+      {
+        "statement": "C2 is BOUND-BELOW-MARGIN.",
+        "disposition": "supported_with_caveats",
+        "notes": "CONDITIONAL_CONSTRUCTION. Reproduced 0.001835231 pp against 0.01918827833 pp, ratio 0.095643339. The upper endpoint 1.8826469521% is below 1.9%. The 1e-10 force-evaluation allowance remains a MODEL_ASSUMPTION. Stage-3 PREREG §4 and combine.py lines 902–905 confirm the unavailable proxy was gating there. The stage-5a preregistration disclosed its absence."
+      },
+      {
+        "statement": "Suppression prevents numerical bound output for uncertified cells and forces refusal on missing or mismatched reproduction rows.",
+        "disposition": "supported_with_caveats",
+        "notes": "NUMERICAL_OBSERVATION. The tested end-to-end failures suppress bounds. Direct partial-list deletion exposes the narrower check described in R2. DERIVATION from the control flow shows suppress() can demote a bound verdict and cannot promote a non-bound verdict."
+      },
+      {
+        "statement": "The revised regression passes 30 mutations plus baseline.",
+        "disposition": "supported_with_caveats",
+        "notes": "NUMERICAL_OBSERVATION. Reproduced exactly. R1 identifies an additional mutation outcome that the regression would incorrectly accept."
+      },
+      {
+        "statement": "The two regression meta-controls discriminate.",
+        "disposition": "supported",
+        "notes": "NUMERICAL_OBSERVATION. Reproduced 25 and 19 failures respectively, both with exit 1."
+      },
+      {
+        "statement": "There are 34 matching reproduction checks, including 33 literal comparisons and one margin tolerance check.",
+        "disposition": "supported",
+        "notes": "NUMERICAL_OBSERVATION. Independent CSV count gives 13 C1 and 21 C2 rows, all match=1. Only the final margin comparison has unequal displayed strings."
+      },
+      {
+        "statement": "Concurrent load can put the C3 projection above the checkpoint criterion.",
+        "disposition": "supported_with_caveats",
+        "notes": "HYPOTHESIS. DERIVATION from the supplied 413.63 s measurement gives 2156.5022 s under the sealed scaling, above 1800 s. The original 285.34 s measurement projects approximately 1488 s. I did not independently remeasure the prior reviewer's timing."
+      },
+      {
+        "statement": "The origin X2 HOLDS aggregate remains uncovered at 2 of 12 certified cells.",
+        "disposition": "supported",
+        "notes": "DERIVATION from the synthesis PREREG §3.4 all-constituents rule, the earlier S2 certificate, C1 and stage2/verdict.csv:117. C2 does not change the already covered two-centre FAILS aggregate."
+      },
+      {
+        "statement": "C3 algebraic-error certification remains unresolved.",
+        "disposition": "supported",
+        "notes": "OPEN_QUESTION. The sealed stage excludes execution of C3. Runtime scaling provides no algebraic-error bound."
+      },
+      {
+        "statement": "Preregistration preceded evaluation, and the patch respects governance and scope.",
+        "disposition": "supported_with_caveats",
+        "notes": "NUMERICAL_OBSERVATION. The seal verifies and precedes the recorded batch start by four seconds. The patch contains 28 files confined to the three authorized directories, with no frozen-file or verification-code edits. Historical execution order and transient writes cannot be independently reconstructed from the snapshot. The author disclosed a removed Python cache. The revised repository checks were independently completed on a scratch copy."
+      }
+    ],
+    "independence_note": "I independently inspected the applied patch, sealed specifications, cited local mathematical results, inherited combiners and committed verdict rows. I checked the barrier comparison argument, DWR sign and remainder structure, C1 force-ratio construction, C2 centered energy difference, denominator exclusion, corner extrema, margin orientation, coverage logic and runtime arithmetic. I reran the revision's combination, regression, meta-controls, hashes and repository checks and added missing-evidence and partial-reproduction controls. I did not rerun the original seven-process solver batch or independently certify the inherited floating-point implementation. The conclusions concern only algebraic and evaluation error for the two stated finite-grid systems. They establish no continuum result or conclusion about the foundational hypothesis."
+  },
+  "note": "Recorded verbatim by the lab runner from its local invocation log, under owner decision OD-003 (option A). This record is provenance only. It does not change the status of any claim; claims-register updates require a reviewed lab PR."
+}
