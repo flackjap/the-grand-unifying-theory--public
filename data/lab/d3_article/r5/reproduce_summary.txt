@@ -1,0 +1,35 @@
+post_article  75f13d76ca51a6338398b196cfe4ac1070d0bb8d998dbc3c8e14c25dfb79691b OK
+post_refs     cee14ffcf5baf58eb49ecc8b9abc433ad76934793432ab7e72de2b097973af6a OK
+pre_article   13eb381e710cce1925d745a73c73c1cd02bbb6ae8a1d2257d68ca6303fe3f210 OK
+pre_refs      09ad8f24df67c175520e7e443f7b7fe676502b0a0e4e81e2d6ec3f93fd88deb8 OK
+r0_article    589cd26f37f718d4436a4dcf4922bb5a1339bdb9bc951278e12b29f93210b3d7 OK
+r0_refs       5102ca6e4530fb9a9a4edbed68d9b46fbd1c50eadf686a1f3bf9a2462a3495a2 OK
+r1_refs       37e21fba5dd7d53f0184ee1e9fcacbdceef68972a4da78e6012a4f9514895a6d OK
+pre checker exit 0: body word count: 4999 (range 3000-5000)
+pre controls exit 1
+pre: 51 rejected; not discriminating: C33
+r0 checker exit 0: body word count: 4990 (range 3000-5000)
+r0 controls exit 1
+r0: 51 rejected; not discriminating: C33
+post checker exit 0: body word count: 4992 (range 3000-5000)
+post controls exit 1
+post: 51 rejected; not discriminating: C33
+verdict lines pre == post
+verdict lines r0 == post
+post REFERENCES.md differs from r1 (revision 2: BJK2012 row only)
+controls whose word-count FAIL count differs (control pre post):
+C11 1 0
+C15 1 0
+C25 1 0
+C26 1 0
+C30 1 0
+C31 1 0
+C32 1 0
+C38 1 0
+C41 1 0
+C42 1 0
+C44 1 0
+C46 1 0
+C47 1 0
+C52 word-count FAIL (pre r0 post): 1 0 1
+sentence_diff.txt reproduced

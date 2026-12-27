@@ -1,0 +1,172 @@
+{
+  "schema": "gutlab-review-record/1",
+  "task_id": "t1226-724016",
+  "task_title": "Pre-review release inventory r2: re-run the preregistered draft-versus-register tag audit and cited-ID partition at the current snapshot, with a per-ID delta against the 12-22 inventory (read-only boo",
+  "track": "D",
+  "task_author_provider": "claude",
+  "reviewer_provider": "claude",
+  "reviewer_model": "claude-opus-5-5",
+  "reviewer_session": "d1975b31-3c71-405d-80e4-15accef4f1a7",
+  "invocation_id": 708,
+  "reviewed_at": "2026-12-27T08:15:27+01:00",
+  "independence": "same-provider",
+  "revision": 2,
+  "reviewed_patch_sha256": "c557c968eaa8029d99f66c5a835445579caa8a15a8f019fa83e9bcbc3646180e",
+  "integrated_revision": true,
+  "commit_sha": "53e61ec3dedc0df0801e8880d62acb8ca6b1533e",
+  "pr": "https://github.com/flackjap/the-grand-unifying-theory/pull/163",
+  "verdict": "accept",
+  "review": {
+    "verdict": "accept",
+    "summary": "Revision 2 of this read-only release-inventory task stands up to independent re-execution and independent re-derivation. The sealed PREREG re-verifies (5b304cb2…). The t1222 PREREG seal (bb1414db…) also matches. The grammar regexes are byte-identical to the t1222 tools; the only added regex is OD_SET_RE, which PREREG §6 declares. I re-ran inventory.py into scratch and all seven CSVs are byte-identical to the committed outputs. The 213 input hashes are unchanged, the tally gives AGREE with an identical log, controls give 20/20 with an identical controls.log, and oog_od_count.py output is identical. My own scanner shares no code with the tooling: it parses the register by trailing cells and uses a looser, case-insensitive tag regex. It confirms 0 Kind/Status disagreements in TR (840 tags plus the template line), S1 (20) and S2 (25), and in the S9 status_total and fam tags. It also confirms article reg/unrev/withdrawn eligibility, and 12 open and 4 resolved owner decisions. My direct diff of the baseline and current cited_ids.csv gives 0 changes in partition, presence, status, kind or ID-named blocking, and exactly 81 OD_AMBIGUOUS changes (44 B4K, 37 B6D), matching delta_vs_1222.csv. D16 equals check_r31.py TR_LINES minus APPLIED_TR. The OD-016 heading names the same 12 lines. Three decisions were opened since 12-22 (OD-014 12-22, OD-015 12-23, OD-016 12-26), so the author is right to correct the task's 'four'. S9:92 is quoted accurately. Its open=8 matches the cited t1218 CSV and differs from the live value of 12. Two discriminating controls of my own were detected. make verify, replay-check and stage0-verify all pass on my scratch copy. Every patched file is inside scope_paths, and no frozen file, threshold or acceptance criterion was touched. The remaining issues are minor: stale cross-references in the README, an inter-revision base-change claim whose prior-state evidence was not kept, and loose use of the MODEL_ASSUMPTION label for process disclosures. None of them affects the results.",
+    "findings": [
+      {
+        "id": "R2-F1",
+        "severity": "minor",
+        "target": "sim/lab/release_inventory_r2-t1226-724016/README.md",
+        "finding": "The README has stale cross-references. The Amendment A-R1 section says 'See REPORT §7', but the amendment now sits after §6 and is unnumbered (R1-F4). The revision-2 paragraph says make verify ran on '$LAB_SCRATCH/verify_tree', but repo_checks.txt shows revision 2 used verify_tree_r2.",
+        "evidence": "README.md, A-R1 paragraph: '... It does not modify inventory.py or any sealed rule. See REPORT §7.' REPORT.md:119 heading '## Amendment A-R1 (...)' follows §6. README last line: '`make verify` was run on a scratch copy of the tree (`$LAB_SCRATCH/verify_tree`)'. repo_checks.txt revision 2 line: '$LAB_SCRATCH/verify_tree_r2'.",
+        "confidence": "high",
+        "requested_action": "Change the README to say 'REPORT, Amendment A-R1 (after §6)', and say verify_tree_r2 (or list the scratch tree used in each revision). This is a documentation-only fix."
+      },
+      {
+        "id": "R2-F2",
+        "severity": "minor",
+        "target": "research/track-d/release-inventory-r2-t1226-724016/REPORT.md §0 bullet 1; AUTHOR_RESULT claim 8",
+        "finding": "The claim about what changed between revision 1 and revision 2 (ODM and ODJ changed, 11 review records added, nothing else) is a NUMERICAL_OBSERVATION whose evidence was not kept. The revision-1 start block was overwritten. The comparison used a scratch copy and a scratch script, and the REPORT itself says the scratch area is not evidence. The committed inputs_sha256.txt shows only the revision-2 state. The in-run immutability claim (213 start = 213 end) is fully supported and I reproduced it. The claim about what changed between revisions cannot be checked from durable artifacts.",
+        "evidence": "REPORT.md:9: 'The revision-1 file was copied to $LAB_SCRATCH/r2prev/ ... That scratch copy is not evidence'. AUTHOR_RESULT command 'python3 -I data/lab/scratch/hashdiff.py <rev1 inputs_sha256 copy> ...'.",
+        "confidence": "high",
+        "requested_action": "Either commit the 13-entry diff (old and new hashes for each path) under data/lab/release_inventory_r2-t1226-724016/, or scope the statement as an author-attested observation without durable evidence."
+      },
+      {
+        "id": "R2-F3",
+        "severity": "minor",
+        "target": "REPORT.md §4 items 1, 3, 8 and §0 bullet 2",
+        "finding": "The claim categories are used loosely. Several process disclosures and events are labelled 'MODEL_ASSUMPTION, procedural', for example that the first seal hash file was overwritten, that no code was changed after the first run, and that the base changed after the seal. These are attested facts about the work process, not assumptions. Labelling them as assumptions blurs what is assumed and what is observed or attested.",
+        "evidence": "REPORT.md:86 '[MODEL_ASSUMPTION, procedural] Pre-run seal re-hash. A first PREREG.sha256.txt (a786647…) was written ...'. REPORT.md:88 '[MODEL_ASSUMPTION, procedural] No code, rule or control ... was changed after the first run'.",
+        "confidence": "medium",
+        "requested_action": "Use a disclosure or author-attestation label, or NUMERICAL_OBSERVATION with the command where one exists. Keep MODEL_ASSUMPTION for real procedural assumptions such as re-using the grammars."
+      },
+      {
+        "id": "R2-F4",
+        "severity": "suggestion",
+        "target": "od_blocks.csv row OD-014[1]; REPORT §2.4",
+        "finding": "OD-014 item 1 mentions 'the B6b redo'. Under the reused FAM_TOKEN rule, 'B6b' maps to no register family. B6 is a cited family with 21 IDs, but the rule does not map 'B6b' to it. Only B6D is mapped. This is correct under the sealed rule. The REPORT does not say that this token went unmapped, and a reader might assume every family-like token was considered.",
+        "evidence": "Live ODJ: OD-014 blocks[1] = 'Planning of a new B6d X3 joint-limit stage and the B6b redo before 12-31'. od_blocks.csv:19 shows 'FAMILY-AMBIGUOUS,B6D' only. cited_ids.csv has 21 B6-* IDs.",
+        "confidence": "medium",
+        "requested_action": "Optionally add one sentence to the REPORT saying that 'B6b' is not a register family token and is left unmapped. No rule change."
+      }
+    ],
+    "reproduced": [
+      {
+        "cmd": "cd research/track-d/release-inventory-r2-t1226-724016 && shasum -a 256 -c PREREG.sha256.txt",
+        "matched": true,
+        "notes": "PREREG.md: OK (5b304cb2…). The t1222 PREREG also re-hashes to the sealed bb1414db…."
+      },
+      {
+        "cmd": "python3 -I sim/lab/release_inventory_r2-t1226-724016/inventory.py --out data/lab/scratch/rev_r2/run",
+        "matched": true,
+        "notes": "'inventory: done, 0 tag findings', exit 0. cmp shows all 7 CSVs SAME as the committed outputs."
+      },
+      {
+        "cmd": "python3 -I sim/lab/release_inventory_r2-t1226-724016/inventory.py --verify-hashes data/lab/release_inventory_r2-t1226-724016/inputs_sha256.txt",
+        "matched": true,
+        "notes": "'hash check: 213 files, 0 changed'"
+      },
+      {
+        "cmd": "python3 -I sim/lab/release_inventory_r2-t1226-724016/tally_check.py --data data/lab/scratch/rev_r2/run --log data/lab/scratch/rev_r2/tally.log",
+        "matched": true,
+        "notes": "TALLY CHECK: AGREE. The log is byte-identical to the committed tally_check.log."
+      },
+      {
+        "cmd": "python3 -I sim/lab/release_inventory_r2-t1226-724016/run_controls.py (committed controls.log backed up to scratch and restored afterwards)",
+        "matched": true,
+        "notes": "CONTROLS: 20/20 detected, 0 baseline findings. The regenerated controls.log is byte-identical to the committed one."
+      },
+      {
+        "cmd": "python3 -I sim/lab/release_inventory_r2-t1226-724016/oog_od_count.py --out data/lab/scratch/rev_r2/oog.csv",
+        "matched": true,
+        "notes": "'oog: 2 out-of-grammar R tags, 1 not agreeing with live ODJ (live open=12, resolved=4; 12-22 open=9)'. Byte-identical to out_of_grammar_tags.csv. S9:92 text and tally CSV rows (open 8, resolved 4) confirmed by grep/sed."
+      },
+      {
+        "cmd": "python3 -I data/lab/scratch/rev_r2/mycheck.py (reviewer-written scanner, no shared code)",
+        "matched": true,
+        "notes": "297 register rows. Status totals match the S9 status_total tags. 0 Kind/Status mismatches over TR 841 report-form tags (840 plus the template line 1047), S1 20, S2 25. Article: 98 reg tags all eligible, reg-unrev all UNREVIEWED, 3 withdrawn all RETRACTED. S9 fam-all consistent. ODJ open = 12."
+      },
+      {
+        "cmd": "python3 -I inline diff of data/lab/release_inventory-t1222-61f333/cited_ids.csv vs data/lab/release_inventory_r2-t1226-724016/cited_ids.csv",
+        "matched": true,
+        "notes": "278 vs 278 IDs, no presence change. 0 changes in partition, status, kind or od_blocked. 81 od_ambiguous changes (44 B4K: +OD-014; 37 B6D: OD-008 → OD-008 OD-014 OD-015 OD-016). Matches delta_vs_1222.csv exactly."
+      },
+      {
+        "cmd": "Own control: scratch copy, register B1-01 Status UNREVIEWED → REVIEWED-CROSS-PROVIDER, then inventory.py --root <copy> and tally_check.py --root <copy>",
+        "matched": true,
+        "notes": "Detected: 9 findings (5 TR T3-STATUS with REG:442 and od016_deferred=no, 1 S1 T3-STATUS, 2 S9 S-TOTAL, 1 S9 S-FAM-ALL), plus a delta row B1-01 'PARTITION STATUS'. The tally AGREEs with the inventory on the corrupted copy, as expected because both read the same register."
+      },
+      {
+        "cmd": "Own control: corrupt ALL,UNREVIEWED 174→175 in a copy of partition_totals.csv, then tally_check.py --data <copy>",
+        "matched": true,
+        "notes": "TALLY CHECK: DISAGREE, so the tally discriminates."
+      },
+      {
+        "cmd": "check_r31.py lines 17-20 plus sha256 of TR lines 440 and 1118",
+        "matched": true,
+        "notes": "DEFERRED_TR = TR_LINES {378,440,...,1118} minus APPLIED_TR {378}, giving the 12 D16 lines. The line hashes match od016_lines.csv."
+      },
+      {
+        "cmd": "rsync to data/lab/scratch/rev_r2/vt; make verify; make stage0-verify; make replay-check",
+        "matched": true,
+        "notes": "make verify: SUMMARY: 30 passed, 0 failed. stage0-verify: VERIFIED OK, both optimization levels, exit 0. replay-check: REPLAY REGRESSION CHECKS: 82 passed, 0 failed; BOUNDARY SELF-TEST SUMMARY: 11/11 discriminating controls passed. The 81/1 line is the expected --self-test-fail negative control. Scratch copy, not a Git head commit."
+      }
+    ],
+    "claim_dispositions": [
+      {
+        "statement": "Within the sealed t1222-derived grammars, tag_mismatches.csv has 0 rows at the revision-2 base (840 TR, 20 S1, 25 S2 report tags; 11 fam; 8 R tags matched / 7 compared; article 98/45/3).",
+        "disposition": "supported",
+        "notes": "Reproduced byte-identically. My independent scanner with a looser regex also finds 0 mismatches. My corruption control is detected, so the rules are not inert."
+      },
+      {
+        "statement": "OD-016 exists: OPEN, opened 2026-12-26, names TR lines 440…1118 and the r31 header note; 12 open, 4 resolved; O-SET passes.",
+        "disposition": "supported",
+        "notes": "Checked directly in owner-decisions.json and in OWNER_DECISIONS.md (heading '## Open (12)', :127)."
+      },
+      {
+        "statement": "The twelve TR lines named in OD-016 are exactly D16 (DEFERRED_TR); line 20 stays outside D16 and has no finding.",
+        "disposition": "supported",
+        "notes": "check_r31.py:17-20 and the OD-016 heading agree. The 12/12 line hashes match r33p. A line-identity claim only."
+      },
+      {
+        "statement": "Three owner decisions were opened since the 12-22 inventory (OD-014, OD-015, OD-016); the task text says four.",
+        "disposition": "supported",
+        "notes": "Opened dates are 12-22, 12-23 and 12-26. The t1222 REPORT §2.2 heading gives the 12-22 open set as OD-005…OD-013."
+      },
+      {
+        "statement": "No cited ID changed partition, presence, Status, Kind or ID-named OD blocking; 81 IDs changed only family-level AMBIGUOUS mapping.",
+        "disposition": "supported",
+        "notes": "Confirmed by my own CSV diff. The family-level label is over-inclusive, and the author says so correctly. The tally does not independently check the OD columns; the author discloses this."
+      },
+      {
+        "statement": "S9:92 open=8 differs from live (12), agrees with its cited t1218 CSV (8), was already stale at 12-22 (9); resolved=4 agrees; outside the R_TAG grammar.",
+        "disposition": "supported",
+        "notes": "Text, the CSV rows and the live count verified. This is correctly kept out of tag_mismatches.csv, because that table's sealed definition covers register Kind/Status only."
+      },
+      {
+        "statement": "S9:92 open=8 is a stale tally-derived count presented as current state; a candidate correction target.",
+        "disposition": "supported",
+        "notes": "The premises are quoted and hold. The choice of correction is left to the owner. No release or review-status claim is made."
+      },
+      {
+        "statement": "Between revision 1 and revision 2 the base changed (ODM, ODJ, 11 review records); during the revision-2 re-run all 213 inputs were unchanged and the PREREG re-verifies.",
+        "disposition": "supported_with_caveats",
+        "notes": "I reproduced the in-run immutability and the PREREG seal. The claim about what changed between revisions rests on a scratch copy that was not kept (R2-F2)."
+      },
+      {
+        "statement": "On a scratch copy, make verify 30/0, replay-check 82/0 with 11/11 boundary controls, stage0-verify VERIFIED OK at both optimization levels.",
+        "disposition": "supported",
+        "notes": "All three reproduced on my own scratch copy. Not a head commit; the runner must still run them on the head commit, as the author notes."
+      }
+    ],
+    "independence_note": "I did not write this work. Independently, I re-verified the PREREG and t1222 seals. I re-ran inventory.py, tally_check.py, run_controls.py and oog_od_count.py into scratch and compared them byte for byte with the committed outputs; I backed up the committed controls.log and restored it after the run. I re-checked the input hashes. I wrote a separate scanner in scratch that shares no code with the tooling: it parses the register by trailing cells and uses a looser tag regex. With it I re-derived the Kind/Status agreement for TR, S1, S2, S9 and the article, the S9 status totals and the open-decision count. I diffed the baseline and current cited_ids.csv myself to confirm the 81-row delta. I confirmed D16 from check_r31.py and the line hashes. I checked the owner-decision opened dates for the three-versus-four count, and compared the grammar regexes with the t1222 originals. I ran two discriminating controls of my own: a register status corruption, detected in TR, S1, S9 and the delta, and an output-total corruption, for which the tally returned DISAGREE. I ran make verify, make replay-check and make stage0-verify on my own scratch copy of the tree. All my writes went to data/lab/scratch/rev_r2. The only references are repository-internal files, and I opened each one in this session."
+  },
+  "note": "Recorded verbatim by the lab runner from its local invocation log, under owner decision OD-003 (option A). This record is provenance only. It does not change the status of any claim; claims-register updates require a reviewed lab PR."
+}

@@ -1,0 +1,12 @@
+i-flag  --drop-record t1226-dac83d (as preregistered): exit 0, expected text absent, RESULT: PASS (all numeric tokens mapped and matched) -> NOT DISCRIMINATING
+i-map   r13 copy without other_records[t1226-dac83d]: exit 1, expected text present, RESULT: FAIL (1 problems) -> DISCRIMINATES
+ii      r13 copy with an artifact mapping: exit 1, expected text present, RESULT: FAIL (2 problems) -> DISCRIMINATES
+ii-b    r13 copy with an entry mapping: exit 1, expected text present, RESULT: FAIL (3 problems) -> DISCRIMINATES
+iii     r13 copy redefining r12 other_record t1222-d40302: exit 1, expected text present, RESULT: FAIL (1 problems) -> DISCRIMINATES
+iii-b   r13 copy with a different status-rule hash: exit 1, expected text present, RESULT: FAIL (1 problems) -> DISCRIMINATES
+iv-a    deferred PC-08 applied to a scratch register: exit 1, expected text present, RESULT: FAIL (5 problems) -> DISCRIMINATES
+iv-b1   PC-06 reverted in a scratch register (post-condition check): exit 1, expected text present, RESULT: FAIL (1 problems) -> DISCRIMINATES
+iv-b2   PC-04c reverted in a scratch article (post-condition check): exit 1, expected text present, RESULT: FAIL (1 problems) -> DISCRIMINATES
+iv-b3   one byte of a scratch technical report altered (post-condition check): exit 1, expected text present, RESULT: FAIL (1 problems) -> DISCRIMINATES
+diag    PC-06 reverted in a scratch register (register checker; observation only): exit 0, RESULT: PASS (all numeric tokens mapped and matched) (observation)
+CONTROLS: 9 of 10 discriminate

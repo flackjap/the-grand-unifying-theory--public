@@ -1,0 +1,5 @@
+tasks: 24; record files: 43 (records.csv rows: 43)
+provider relation over record files: {'cross-provider': 35, 'same-provider': 8}
+category tally (tasks): DRAFT-OR-AUDIT-REVIEW-NO-ENTRY=24
+artifact-owning task IDs among the 24: 0; open-decision Blocks lines read: 12
+TALLY: AGREE (0 problems)

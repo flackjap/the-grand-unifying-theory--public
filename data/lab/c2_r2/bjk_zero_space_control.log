@@ -1,0 +1,9 @@
+PASS Z1: K=K^T, G=-G^T, K Phi=0, rank K=1, K X1=-G Phi=[0, -2]
+PASS Z2: S=-3, <Phi,G Phi>=0, D=-3/1=S/|Phi|^2
+PASS Z3: det P(lam) = det(lam I - M) = lam^2 (lam^2+3) at 7 points (degree 4)
+PASS Z4: M z0 = 0, M z1 = z0 with z0=(Phi,0), z1=(X1,Phi); dim E_0 = 2 = alg. mult.
+PASS Z5: Gram(L on E_0) = [[0, 0], [0, -3]] => n^-(L|E_0) = 1; energy of (X1,Phi) = -3
+PASS Z6: K + 3I = [[3, 0], [0, 2]] positive definite => energy > 0 at +-i sqrt3, k_i^- = 0 there
+PASS Z7: -lam P'(lam) at lam = 0 is the zero matrix => contributes 0
+PASS Z8: n(K)+n(C)-n(D) = 0; energy-form sum over nonzero imaginary roots = 0 (agrees); including lam = 0 = 1 (disagrees)
+RESULT: PASS (8/8 checks)

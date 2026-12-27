@@ -1,0 +1,34 @@
+# D1 r25 checker summary lines (full logs in scratch, not evidence). Commands in REPORT.md section 9.
+## before (task base; python3 -I sim/lab/d1_register/check_register.py)
+R14: 248 of 248 r4 rows unchanged in Claim, Kind, Scope and Source
+R17: 265 of 265 r5 rows unchanged in Claim, Kind, Scope and Source
+R19: 283 of 283 r6 rows unchanged in Claim, Kind, Scope and Source
+R23: 283 of 283 r7 rows unchanged in Claim, Kind, Scope and Source
+R32: 297 of 297 statuses and 297 of 297 Claim/Kind/Scope/Source cell hashes equal the r10 baseline; 297 register rows
+RESULT: FAIL (24 problems)
+FAIL lines: 24 (all 'review records of task ... are not accounted for': 24)
+## after (final tree; --brief)
+R14: 248 of 248 r4 rows unchanged in Claim, Kind, Scope and Source
+R17: 265 of 265 r5 rows unchanged in Claim, Kind, Scope and Source
+R19: 283 of 283 r6 rows unchanged in Claim, Kind, Scope and Source
+R23: 283 of 283 r7 rows unchanged in Claim, Kind, Scope and Source
+R32: 297 of 297 statuses and 297 of 297 Claim/Kind/Scope/Source cell hashes equal the r10 baseline; 297 register rows
+RESULT: PASS (all numeric tokens mapped and matched)
+FAIL lines: 0
+## article checker (python3 -I sim/lab/d3_article/check_article.py)
+before: body word count: 4992 (range 3000-5000) | RESULT: PASS (0 failures)
+after:  body word count: 4998 (range 3000-5000) | RESULT: PASS (0 failures)
+## article controls (run_controls.py on scratch copies of base and final tree)
+before: 51 of 52 rejected; non-discriminating: C33 NOT DISCRIMINATING
+after:  51 of 52 rejected; non-discriminating: C33 NOT DISCRIMINATING
+## line_diff.py (t1224-90a972)
+before: LINE_DIFF: PASS
+after:  LINE_DIFF: PASS
+## technical report SHA-256
+pre-task: 2ae5bb61cb4373e117b9a3b21bbf1cb996e5230bd0e01bd553d12044edc1d6e1
+final:    2ae5bb61cb4373e117b9a3b21bbf1cb996e5230bd0e01bd553d12044edc1d6e1
+## publication files SHA-256 after
+e17a90bc9ed280d7f1bd67b9255d669be4c48abf39032df4d705fb79336a314e  publication/2026-12/CLAIMS_REGISTER.md
+fd8d95649bbe50566fe619b6dbe893200ff8743153161d358d964ef291a372e0  publication/2026-12/POPULAR_SCIENCE_ARTICLE.md
+b2861fba341e48fa073b68e915fdee541810519f79570b0e317e693a4b5e7577  sim/lab/d1_register/check_register.py
+5e946a5e4c1e62add74a2dfd1f586d73521f1f2323a446726069f390827e0157  sim/lab/d1_register/review_mapping_r13.json

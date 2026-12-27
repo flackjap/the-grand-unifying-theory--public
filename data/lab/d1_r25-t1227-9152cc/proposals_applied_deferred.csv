@@ -1,0 +1,18 @@
+id,file,line,disposition,reason,old_count_now,new_count_now,counterparts
+PC-01a,CLAIMS_REGISTER.md,673,DEFERRED-CHECKER,register checker fails: R14/R17/R19/R23 row snapshots and R32 r10 baseline (Claim cell is frozen by existing checks and snapshot files outside scope),1,0,PC-01b
+PC-01b,TECHNICAL_REPORT.md,229,DEFERRED-REPORT-OD016,technical-report edit makes sim/lab/d2_report/foundfix-t1224-90a972/line_diff.py fail (OD-016),1,0,PC-01a
+PC-02a,CLAIMS_REGISTER.md,1350,APPLIED,verbatim; old string x1 before application,0,1,-
+PC-02b,CLAIMS_REGISTER.md,1350,APPLIED,verbatim; old string x1 before application,0,1,PC-02c
+PC-02c,TECHNICAL_REPORT.md,230,DEFERRED-REPORT-OD016,technical-report edit makes sim/lab/d2_report/foundfix-t1224-90a972/line_diff.py fail (OD-016),1,0,PC-02b
+PC-03a,CLAIMS_REGISTER.md,1350,APPLIED,verbatim; old string x1 before application,0,1,PC-03b
+PC-03b,TECHNICAL_REPORT.md,230,DEFERRED-REPORT-OD016,technical-report edit makes sim/lab/d2_report/foundfix-t1224-90a972/line_diff.py fail (OD-016),1,0,PC-03a
+PC-04a,CLAIMS_REGISTER.md,675,DEFERRED-CHECKER,register checker fails: R14/R17/R19/R23 row snapshots and R32 r10 baseline (Claim cell is frozen by existing checks and snapshot files outside scope),1,0,"PC-04b, PC-04d"
+PC-04b,TECHNICAL_REPORT.md,268,DEFERRED-REPORT-OD016,technical-report edit makes sim/lab/d2_report/foundfix-t1224-90a972/line_diff.py fail (OD-016),1,0,"PC-04a, PC-04c"
+PC-04c,POPULAR_SCIENCE_ARTICLE.md,81,APPLIED,verbatim; old string x1 before application,0,1,"PC-04a, PC-04b, PC-04d"
+PC-04d,TECHNICAL_REPORT.md,1059,DEFERRED-REPORT-OD016,technical-report edit makes sim/lab/d2_report/foundfix-t1224-90a972/line_diff.py fail (OD-016),1,0,"PC-04a, PC-04c"
+PC-05a,CLAIMS_REGISTER.md,679,DEFERRED-CHECKER,register checker fails: R14/R17/R19/R23 row snapshots and R32 r10 baseline (Claim cell is frozen by existing checks and snapshot files outside scope); also R1 unmapped token 2.2,1,0,"PC-05b, PC-05c"
+PC-05b,TECHNICAL_REPORT.md,292,DEFERRED-REPORT-OD016,technical-report edit makes sim/lab/d2_report/foundfix-t1224-90a972/line_diff.py fail (OD-016),1,0,PC-05a
+PC-05c,TECHNICAL_REPORT.md,1093,DEFERRED-REPORT-OD016,technical-report edit makes sim/lab/d2_report/foundfix-t1224-90a972/line_diff.py fail (OD-016),1,0,PC-05a
+PC-06,CLAIMS_REGISTER.md,1353,APPLIED,verbatim; old string x1 before application,0,1,-
+PC-07a,TECHNICAL_REPORT.md,269,DEFERRED-REPORT-OD016,technical-report edit makes sim/lab/d2_report/foundfix-t1224-90a972/line_diff.py fail (OD-016),1,0,PC-08
+PC-08,CLAIMS_REGISTER.md,676,DEFERRED-CHECKER,register checker fails: R14/R17/R19/R23 row snapshots and R32 r10 baseline (Claim cell is frozen by existing checks and snapshot files outside scope),1,0,PC-07a

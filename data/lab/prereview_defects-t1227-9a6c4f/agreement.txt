@@ -1,0 +1,3 @@
+rows compared: 50
+columns compared: source_anchor_verified, check_string_sha256, count_file, count_at_recorded_line, found_line, new_count, persistence
+RESULT: AGREE (every row, every compared column)

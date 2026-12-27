@@ -1,0 +1,19 @@
+baseline check_register exit 0
+baseline line_diff_foundfix exit 0
+baseline line_diff_s1s2fix exit 0
+baseline check_r31 exit 1
+baseline check_section1 exit 1
+baseline check_section2 exit 1
+baseline check_section9 exit 0
+baseline check_foundation_current exit 0
+baseline check_r32 exit 1
+baseline check_applied_d1r25 exit 0
+baseline Q10_logic publication/2026-12/CLAIMS_REGISTER.md DIFFERS
+baseline Q10_logic publication/2026-12/POPULAR_SCIENCE_ARTICLE.md DIFFERS
+baseline Q10_logic publication/2026-12/REFERENCES.md DIFFERS
+baseline Q10_logic publication/2026-12/TECHNICAL_REPORT.md OK
+baseline Q10_logic research/track-d/D2-section1-t1222-d40302/SECTION1_DRAFT.md OK
+baseline Q10_logic research/track-d/D2-section2-t1222-d60bf4/SECTION2_DRAFT.md OK
+baseline Q10_logic research/track-d/D2-section9-t1218-fb2b1d/SECTION9_DRAFT.md OK
+live OPEN owner decisions: 12
+rows probed: 41

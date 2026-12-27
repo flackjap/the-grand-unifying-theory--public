@@ -1,0 +1,11 @@
+PC-02a  applied   new x1 old x0
+PC-02b  applied   new x1 old x0
+PC-03a  applied   new x1 old x0
+PC-06   applied   new x1 old x0
+PC-04c  applied   new x1 old x0
+PC-01a  deferred  old x1 new x0
+PC-04a  deferred  old x1 new x0
+PC-05a  deferred  old x1 new x0
+PC-08   deferred  old x1 new x0
+technical report sha256 2ae5bb61cb4373e117b9a3b21bbf1cb996e5230bd0e01bd553d12044edc1d6e1 (pre-task 2ae5bb61cb4373e117b9a3b21bbf1cb996e5230bd0e01bd553d12044edc1d6e1)
+RESULT: PASS

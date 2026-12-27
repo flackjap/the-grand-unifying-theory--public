@@ -1,0 +1,181 @@
+{
+  "schema": "gutlab-review-record/1",
+  "task_id": "t1227-9a6c4f",
+  "task_title": "Pre-review known-defects ledger: preregistered, read-only inventory of every unresolved defect, divergence and deferred correction recorded by merged records since 2026-12-21, with a persistence check",
+  "track": "D",
+  "task_author_provider": "claude",
+  "reviewer_provider": "claude",
+  "reviewer_model": "claude-opus-5-5",
+  "reviewer_session": "6445f468-045a-40b3-a1bd-d9c936768333",
+  "invocation_id": 735,
+  "reviewed_at": "2026-12-27T13:28:24+01:00",
+  "independence": "same-provider",
+  "revision": 1,
+  "reviewed_patch_sha256": "c3c223d60ab8b51fa964fa80d60e76d4e1b584ecc6d030706befdc30334a40ac",
+  "integrated_revision": true,
+  "commit_sha": "7bea42470bdd6b37c89fd61a8c3e2ae680bc6d40",
+  "pr": "https://github.com/flackjap/the-grand-unifying-theory/pull/167",
+  "verdict": "accept",
+  "review": {
+    "verdict": "accept",
+    "summary": "Revision 1 holds up under independent re-execution. All three mandatory checks pass on a scratch copy, and every patched file lies inside scope_paths.\n- **Reproduced byte-identically.** collect.py, verify_independent.py (AGREE on 50 rows), run_controls.py (5/5) and probe_checkers.py all match the committed outputs. A second run is deterministic, and the input hashes match the seal and are the same at start and end.\n- **Verified by hand.** I checked the key persistence verdicts (PC-08, S9-OPEN8, R24-L1424 ×3, the OD-016 lines) and the source locators. A third independent count of the OD-016 old/new strings agrees.\n- **Q10.** The re-implementation matches check_r33p.py lines 193-203. The register's Q10 start pin (ed82b8e3…) differs from the current register (e17a90bc…), so the pin is stale for the register, as claimed.\n- **R24 conditional class.** The author's headline is that no live defect is applicable unconditionally, and that R24-L1424/L710 are applicable only under conditions. A discriminating test supports this more strongly than the author's own one-newline proxy. I appended the real D1 r24 prepared block to a scratch copy of the current register:\n  - all 11 tested checks keep their baseline outcome (the 10 probed checks plus check_article.py);\n  - D1 r24's own check_r24.py passes K2–K14, including K4's verbatim TR:378 segment;\n  - it fails only K1, a hash identity pin on the pre-task register;\n  - notes.py --apply refuses for the same pin.\n- **Remaining issues.** All minor or suggestions:\n  - the OD-016 rows omit the new strings that edits.py records, and the probe mislabels them;\n  - R24 condition (i) was testable but left open;\n  - an ABSENT row keeps an OD-BLOCKED class;\n  - \"D1 r25 REPORT\" is used as an ambiguous shorthand;\n  - the S1 rating for S9-OPEN8 and the OD013-G7 classification are debatable.\n\nNone changes a persistence verdict or an applicability outcome. No frozen file, threshold or acceptance criterion was touched. The amendments are dated and disclosed as written after collection, and the PREREG seal re-verifies.",
+    "findings": [
+      {
+        "id": "R1",
+        "severity": "minor",
+        "target": "items.json OD016-L* / OD016-HDR rows; ledger.csv new_string/new_count; checker_probe.csv probe_edit",
+        "finding": "For the 12 OD-016 TR lines and the header note, edits.py records new strings (TR_EDITS[n] = (old, new), HEADER_NOTE). The ledger nevertheless leaves new_string and new_count blank, and the probe labels these edits 'marker edit (no recorded new string)'. This deviates from PREREG P6 ('Where a new string is recorded, its whole-file count is reported') and from Amendment 2 B1 ('The probe edit is the recorded new string where one exists'). It may be deliberate, because the edits.py texts are the stale five-cell versions (OD016-RESTATE), but no row discloses that reason.",
+        "evidence": "items.json OD016-L440: \"new\": null. edits.py:63 TR_EDITS = {...}, :113 HEADER_NOTE. My script ($LAB_SCRATCH/rv/newcount.py) imports edits.py and counts: for each of 440…1118, old_file 1, old_line 1, new_file 0; HDR new_file 0. Verdicts are unaffected, and every TR edit is a LIVE-BLOCK whatever its content, because of the whole-file pins.",
+        "confidence": "high",
+        "requested_action": "Report new_count for these rows, or add a per-row note that the recorded new strings are deliberately not used because they predate the seven-cell certificates. Correct the probe_edit label so it does not say 'no recorded new string'."
+      },
+      {
+        "id": "R2",
+        "severity": "minor",
+        "target": "REPORT §3.4 / summary 'What could be applied' / AUTHOR_RESULT claim 6 condition (i)",
+        "finding": "Condition (i) ('D1 r24's own checker was not re-run') is left open although it could be tested: check_r24.py only needs --pre and --root tree paths. When tested, it resolves in the author's favour. The real prepared block on the current register passes K2–K14 and fails only K1's hash identity pin to the pre-r24 register. Condition (ii) (TR:378 still matches) also holds. The test also shows something the report does not say: D1 r24's notes.py --apply refuses on the current register, so a correction task would need a re-targeted apply step and an updated K1 pin.",
+        "evidence": "Scratch copy: current register + r24_block_proposed.md (1541 lines). `check_r24.py --pre <current tree> --root <applied>` gives 'PROBLEM K1: PRE register is not the pre-task register' and 'RESULT: FAIL (1 problems)'. Baseline without the block gives 5 problems (K1 + K3). notes.py --apply gives 'PRE register is not the pre-task register'. All 11 checks (the probe's 10 plus check_article.py) keep their baseline outcome with the real block: check_register PASS→PASS, check_applied PASS→PASS, check_section9 PASS→PASS, etc.",
+        "confidence": "high",
+        "requested_action": "Replace condition (i) with the tested result (K2–K14 pass; K1 pin and notes.py --apply hash refusal remain). Record the real-block test in place of, or alongside, the one-newline proxy."
+      },
+      {
+        "id": "R3",
+        "severity": "suggestion",
+        "target": "ledger.csv R17-LOC106; totals 'OD-BLOCKED 28'",
+        "finding": "R17-LOC106 is ABSENT (already corrected by D2 r30) but carries applicability OD-BLOCKED / OD-016, and it is counted in the all-rows OD-BLOCKED total. An already-corrected item has no blocker. The 'live' columns and the 'moot' note mitigate this.",
+        "evidence": "items.json R17-LOC106: app OD-BLOCKED, od OD-016, blocker 'moot: defect ABSENT'. collect stdout: applicability OD-BLOCKED 28, live 27.",
+        "confidence": "high",
+        "requested_action": "Use a MOOT/not-applicable class for ABSENT rows, or state explicitly in the totals table that the all-rows OD-BLOCKED count includes one corrected item."
+      },
+      {
+        "id": "R4",
+        "severity": "suggestion",
+        "target": "REPORT §3.1/3.2 and docs/lab/PREREVIEW_DEFECTS_LEDGER_2026-12-27.md source shorthand",
+        "finding": "'D1 r25 REPORT:88/133/138/142' refers to research/track-d/D1-r25-records-c2r3-t1227-9152cc/REPORT.md. However, docs/lab/D1_R25_REPORT.md also exists, and those lines in it are blank or unrelated. A reviewer following the summary could land on the wrong file. ledger.csv gives the full paths correctly.",
+        "evidence": "sed -n 88p docs/lab/D1_R25_REPORT.md → empty; line 88 of the task-dir REPORT.md holds the PC-08 'literal defect' row.",
+        "confidence": "high",
+        "requested_action": "Use full paths, or the task-dir name, in the summary page."
+      },
+      {
+        "id": "R5",
+        "severity": "suggestion",
+        "target": "S9-OPEN8 severity S1; OD013-G7 classification",
+        "finding": "Two judgement calls are debatable, though both are disclosed as author judgement.\n- S9:92 attributes the count to 'the tally's mechanical reading' of a cited dated tally that it matches, so calling it a literal factual error (S1) is arguable. The source wording is 'stale', and the task suggested S4 for stale bookkeeping. The sealed P4 S1 clause does allow it, and the direction is conservative.\n- OD013-G7's source line (D1 r21 REPORT:53) has no P3 label word and sits under the heading 'Open-decision links that are not OD-BLOCKED', but the ledger classes it OD-BLOCKED. That is defensible under this task's P5, and TASK assumption 2 requires the item.",
+        "evidence": "SECTION9_DRAFT.md:92 text. RELEASE_INVENTORY_2026-12-26.md:8 says 'open=8 matches the cited t1218 tally CSV but is a…'. research/track-d/D1-r21-records-t1223-f3de27/REPORT.md:50-53.",
+        "confidence": "medium",
+        "requested_action": "Optionally note the rival readings next to these two rows. No change required."
+      }
+    ],
+    "reproduced": [
+      {
+        "cmd": "python3 -I sim/lab/prereview_defects-t1227-9a6c4f/collect.py --root . --out $LAB_SCRATCH/rev/r1",
+        "matched": true,
+        "notes": "RESULT: OK. Totals and stdout are identical to collect_stdout.txt. ledger.csv, label_hits.csv and input_hashes_start.txt are byte-identical to the committed files."
+      },
+      {
+        "cmd": "python3 -I sim/lab/prereview_defects-t1227-9a6c4f/verify_independent.py --root . --out $LAB_SCRATCH/rev/r1",
+        "matched": true,
+        "notes": "RESULT: AGREE on 50 rows. ledger_independent.csv and agreement.txt are byte-identical."
+      },
+      {
+        "cmd": "python3 -I sim/lab/prereview_defects-t1227-9a6c4f/run_controls.py --root . --scratch $LAB_SCRATCH/rev/controls --out $LAB_SCRATCH/rev/r1",
+        "matched": true,
+        "notes": "CONTROLS: 5 of 5 as expected. controls.csv is byte-identical."
+      },
+      {
+        "cmd": "rsync tree to $LAB_SCRATCH/rev/probe/tree; python3 -I sim/lab/prereview_defects-t1227-9a6c4f/probe_checkers.py --tree ... --out $LAB_SCRATCH/rev/probe_out",
+        "matched": true,
+        "notes": "About 68 s. checker_probe.csv, checker_probe_baseline.txt and r30_propagation_search.csv are byte-identical. Live OPEN = 12. Baseline Q10: CR/ART/REFERENCES differ, the rest OK."
+      },
+      {
+        "cmd": "collect.py + verify_independent.py second run into $LAB_SCRATCH/rev/r2; cmp",
+        "matched": true,
+        "notes": "Byte-identical, and stdout is identical to the committed collect_stdout.txt. cmp input_hashes_start.txt input_hashes_end.txt: identical."
+      },
+      {
+        "cmd": "Discriminating control: tamper PC-08 persistence to ABSENT in a scratch ledger.csv; verify_independent.py --out <tamper dir>",
+        "matched": true,
+        "notes": "Reports 'DISAGREE: PC-08: persistence independent='PRESENT' collector='ABSENT''. The verifier catches the tampered row."
+      },
+      {
+        "cmd": "Discriminating control: append data/lab/d1_r24_b6dnotes-t1226-0cb2e7/r24_block_proposed.md to a scratch copy of the current register; run check_r24.py --pre/--root, notes.py --apply, and 11 frozen checks ($LAB_SCRATCH/rv/realblock.py)",
+        "matched": true,
+        "notes": "No check changes outcome versus baseline. check_r24: only K1 (pre-task hash identity) fails. notes.py --apply refuses on the hash pin. This supports the author's conditional APPLICABLE class and goes further than the one-newline proxy (finding R2)."
+      },
+      {
+        "cmd": "Independent OD-016 count via importlib of edits.py ($LAB_SCRATCH/rv/newcount.py)",
+        "matched": true,
+        "notes": "All 12 old strings ×1 at their recorded lines (PRESENT). New strings and header note ×0. Agrees with the ledger verdicts and exposes the omitted new_count (R1)."
+      },
+      {
+        "cmd": "make verify / make replay-check / make stage0-verify on scratch copy $LAB_SCRATCH/rev/final",
+        "matched": true,
+        "notes": "SUMMARY: 30 passed, 0 failed. REPLAY REGRESSION CHECKS: 82 passed, 0 failed; BOUNDARY SELF-TEST SUMMARY: 11/11; self-test-fail exits 1 as required. stage0-verify: VERIFIED OK, both optimization levels. All exit 0."
+      },
+      {
+        "cmd": "shasum -a 256 research/track-d/prereview-defects-t1227-9a6c4f/PREREG.md",
+        "matched": true,
+        "notes": "ba1b3ab5…8d18c, equal to PREREG.sha256.txt."
+      }
+    ],
+    "claim_dispositions": [
+      {
+        "statement": "The register B4K-25 Claim cell still lacks 'nonzero': the PC-08 old string occurs once at CLAIMS_REGISTER.md:676 and the new string 0 times.",
+        "disposition": "supported",
+        "notes": "Checked by hand: CR:676 has 'no purely imaginary eigenvalue with nonpositive Krein signature' (×1 in file), and TR:269 has 'no nonzero purely imaginary…'. Both implementations agree."
+      },
+      {
+        "statement": "Changing SECTION9_DRAFT.md:92 open=8→open=12 flips check_section9.py from PASS to FAIL (rule S3) and fails the Q10 S9 pin; S9-OPEN8 is CHECKER-BLOCKED-NO-OD.",
+        "disposition": "supported",
+        "notes": "Reproduced in the probe: 'FAIL S3 line 92: bound number … does not match tally ('8')' and Q10 LIVE-BLOCK. owner-decisions.json has 12 OPEN and 4 RESOLVED. No OD mentions check_section9 (grep count 0)."
+      },
+      {
+        "statement": "The check_r33p Q10 start-hash pin already differs for CR, ART and REFERENCES and matches for TR, S1, S2, S9.",
+        "disposition": "supported",
+        "notes": "Re-implementation compared with check_r33p.py:193-203 (same logic). Start hash for CR is ed82b8e3…; the current CR is e17a90bc…."
+      },
+      {
+        "statement": "Every probed TR edit fails foundfix line_diff.py, D1 r25 check_applied.py and the Q10 TR pin; every probed register Claim-cell edit fails check_register.py, PC rows also check_applied.py.",
+        "disposition": "supported_with_caveats",
+        "notes": "Confirmed for all 23 TR rows and the 8 Claim-cell rows in checker_probe.csv. Caveat: the OD-016 rows used marker edits although edits.py records new strings (R1). The outcome is the same, because the TR pins are whole-file."
+      },
+      {
+        "statement": "Neither a marker edit at CR:1424 nor an EOF append makes any tested check newly fail.",
+        "disposition": "supported",
+        "notes": "Reproduced. A stronger test with the real prepared r24 block also leaves all 11 checks unchanged."
+      },
+      {
+        "statement": "No live defect is unconditionally correction-only applicable; R24-L1424 and R24-L710 are APPLICABLE-CORRECTION-ONLY only on conditions.",
+        "disposition": "supported_with_caveats",
+        "notes": "The derivation follows from P5 + A1 + B1 and the probe evidence. Condition (i) was testable: K2–K14 pass and only the K1 hash pin fails, but notes.py --apply refuses on the same pin. Condition (ii) holds (R2). The conclusion stands, and the conditions can be stated more precisely."
+      },
+      {
+        "statement": "OD-016 names only the twelve r31 TR lines and the header note; its option A as worded may not unblock the other 11 rows; check_applied.py also pins the whole TR.",
+        "disposition": "supported",
+        "notes": "OD-016 question/options read in owner-decisions.json. Option A refers to 'the r31-deferred edits'. check_applied prints 'technical report differs from its pre-task state' on any TR edit."
+      },
+      {
+        "statement": "R30-PROPAGATION search finds [unreg: U-1] at SECTION2_DRAFT.md:68 and 'non-symmetric eigensolver' at CR:602 and :989; CLAIMS_REGISTER.md:106 occurs in no draft.",
+        "disposition": "supported",
+        "notes": "r30_propagation_search.csv reproduced byte-identically. Correctly reported as candidates, not ledger items."
+      },
+      {
+        "statement": "Of 50 rows, 49 are live; 38 live string-checked rows sit at 33 distinct locations; DIV-1/3/4/5/6 duplicate PC-row locations.",
+        "disposition": "supported",
+        "notes": "Collector stdout reproduced. From the ledger listing, the DIV rows share found_line with PC-02c, PC-04a, PC-08, PC-01a and PC-05a."
+      },
+      {
+        "statement": "Independent implementation agrees on all 50 rows; 5/5 controls; two runs byte-identical; input hashes same start/end.",
+        "disposition": "supported",
+        "notes": "All reproduced. The tamper control shows the verifier detects a disagreement. The new classification columns are not independently recomputed, as the author discloses."
+      },
+      {
+        "statement": "Severity, the S2/S3 split, label-hit dispositions and candidate judgements are author judgement under the sealed rubric (MODEL_ASSUMPTION).",
+        "disposition": "supported",
+        "notes": "Correctly categorised as judgement. Two debatable calls are noted in R5."
+      }
+    ],
+    "independence_note": "This is a fresh-session review. I did not write the work. Everything I ran used the scratch area ($LAB_SCRATCH/rev, $LAB_SCRATCH/rv).\n\n**Re-ran the author's pipeline.** I re-ran collect.py, verify_independent.py, run_controls.py and probe_checkers.py on a fresh rsync'd scratch tree. I compared every output byte-for-byte with the committed files and did a second determinism run. I also re-verified the PREREG seal and confirmed the start and end input hashes are identical.\n\n**Independent checks I built.**\n- I wrote a third counter that imports edits.py and counts the OD-016 old and new strings in TR.\n- I checked by hand the PC-08, S9:92 and R24-L1424 strings and the source-locator lines in the corpus records.\n- I compared the probe's Q10 re-implementation with check_r33p.py:193-203.\n- I read the OD-016 and OD-011 entries, and grepped the OD register for the blocking checkers.\n\n**Discriminating controls I added.**\n- A tampered-ledger control, which the verifier detected.\n- A real-content test of the R24 conditional class. I appended the actual D1 r24 prepared block to a scratch copy of the current register, then ran check_r24.py, notes.py --apply, the probe's 10 checks and check_article.py.\n\n**Repository checks.** I ran make verify, make replay-check and make stage0-verify myself on a scratch copy of the patched tree. All passed.\n\n**Scope.** I checked write scope from the patch file list (all 25 files fall inside scope_paths). The workspace is not a git repository, so I could not independently audit writes made outside the patch. No references are cited by the work, so there were none to verify."
+  },
+  "note": "Recorded verbatim by the lab runner from its local invocation log, under owner decision OD-003 (option A). This record is provenance only. It does not change the status of any claim; claims-register updates require a reviewed lab PR."
+}

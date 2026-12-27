@@ -1,0 +1,149 @@
+{
+  "schema": "gutlab-review-record/1",
+  "task_id": "t1227-f299fd",
+  "task_title": "C2 r2 + D3 r5 (continuation): fix the review findings on the article's ESTABLISHED-placeholder resolutions, the stale Laue sentence and the Bronski–Johnson–Kapitula ledger entry",
+  "track": "D",
+  "task_author_provider": "claude",
+  "reviewer_provider": "codex",
+  "reviewer_model": "default",
+  "reviewer_session": "01a2b6bb-873b-7641-96a1-8d89872c6f25",
+  "invocation_id": 718,
+  "reviewed_at": "2026-12-27T10:01:12+01:00",
+  "independence": "cross-provider",
+  "revision": 2,
+  "reviewed_patch_sha256": "4667bb895db2555c0cd113493779e1ac4ea239ea5b0043b9a627955a2f2ea9fa",
+  "integrated_revision": true,
+  "commit_sha": "4d093dbf181636e7147c70493094ffa19e1fb449",
+  "pr": "https://github.com/flackjap/the-grand-unifying-theory/pull/164",
+  "verdict": "accept",
+  "review": {
+    "verdict": "accept",
+    "summary": "The revision resolves the substantive BJK findings. The retrieved primary sources support the four article edits, and independent reproduction confirms the reported checker results and all three mandatory checks. No critical or major finding remains. The historical write-scope incidents remain disclosed for owner disposition. This review bears neither for nor against the foundational hypothesis.",
+    "findings": [
+      {
+        "id": "R1",
+        "severity": "minor",
+        "target": "data/lab/d3_article/r5/reproduce.sh:6–9",
+        "finding": "The reproduction script assumes LAB_SCRATCH is populated before recursively removing its working directory. An unset or empty variable would resolve the removal target to /r5repro, outside the sanctioned scratch area.",
+        "evidence": "DERIVATION from the shell assignments S=$LAB_SCRATCH/r5repro and rm -rf $S. The supplied environment populated LAB_SCRATCH correctly, and the independent reproduction completed in scratch.",
+        "confidence": "high",
+        "requested_action": "Require a nonempty LAB_SCRATCH before constructing the directory and quote the removal target."
+      },
+      {
+        "id": "R2",
+        "severity": "minor",
+        "target": "docs/lab/D3_R5_REPORT.md §6",
+        "finding": "The previously disclosed revision-1 transient bytecode write remains an execution-time scope violation. The current patch contains no corresponding out-of-scope artifact.",
+        "evidence": "The author records creation and removal of sim/lab/d3_article/__pycache__/check_article.cpython-314.pyc. All 16 paths in the supplied patch are within scope. The current reproduction uses bytecode suppression or scratch copies.",
+        "confidence": "high",
+        "requested_action": "Retain the disclosure and leave disposition of the historical incident to the owner. Continue using bytecode suppression for repository imports."
+      }
+    ],
+    "reproduced": [
+      {
+        "cmd": "curl -fsSL https://arxiv.org/e-print/<versioned-id> for retrieval entries R2-01 through R2-06, followed by SHA-256 comparison and source inspection",
+        "matched": true,
+        "notes": "NUMERICAL_OBSERVATION. All six hashes matched. Independently inspected the four relied-upon papers and confirmed the BJK, Giulini, Deser and Loiko–Perapechka–Shnir bibliographic records through Crossref. Two single-file gzip sources required direct decompression instead of tar extraction."
+      },
+      {
+        "cmd": "python3 -I -B research/track-c/C2-reference-verification/r2/bjk_zero_space_control.py",
+        "matched": true,
+        "notes": "NUMERICAL_OBSERVATION. 8/8 PASS. Output byte-identical to the submitted log."
+      },
+      {
+        "cmd": "python3 -I -B sim/lab/d1_register/bjk38_jordan_control.py",
+        "matched": true,
+        "notes": "NUMERICAL_OBSERVATION. 7/7 PASS. Energy-form count 2 and printed pencil-form count 0 in the defective imaginary-root example."
+      },
+      {
+        "cmd": "Independent exact rational control using python3 -I -B -c with K=diag(0,-4) and G=[[0,-g],[g,0]] for g=1,3",
+        "matched": true,
+        "notes": "DERIVATION and NUMERICAL_OBSERVATION. The constraint S=1-g²/4 takes values 3/4 and −5/4. The nonzero roots satisfy λ²=4−g². The resulting instability counts are respectively 1 and 0, agreeing with 1−[S<0]."
+      },
+      {
+        "cmd": "zsh data/lab/d3_article/r5/reproduce.sh",
+        "matched": true,
+        "notes": "NUMERICAL_OBSERVATION. Exit 0. All seven hashes matched. Article checker passed at 4999, 4990 and 4992 words. Each control run exited 1 with the specified baseline of 51/52 rejected and only C33 non-discriminating. The summary, post-checker output, control output and sentence diff reproduced."
+      },
+      {
+        "cmd": "Independent reversal of publication-file hunks from .lab/PATCH.diff and comparison with reconstructed pre-edit files",
+        "matched": true,
+        "notes": "NUMERICAL_OBSERVATION. Both original files matched. Four of 244 article sentences changed, with all register tags preserved."
+      },
+      {
+        "cmd": "awk -F'|' '/^\\|/{print NF}' publication/2026-12/REFERENCES.md | sort -u",
+        "matched": true,
+        "notes": "NUMERICAL_OBSERVATION. The only field count was 8."
+      },
+      {
+        "cmd": "python3 -I -B sim/lab/d1_register/check_register.py in isolated pre, r0, r1 and post copies",
+        "matched": true,
+        "notes": "NUMERICAL_OBSERVATION. The checker remains failing with exit 1 and 29 FAIL-containing lines. Revision 1 and post outputs differ only in the ledger hash. This is a reproduced pre-existing failure outside the task's mandatory acceptance checks."
+      },
+      {
+        "cmd": "make verify",
+        "matched": true,
+        "notes": "NUMERICAL_OBSERVATION. Exit 0. SUMMARY: 30 passed, 0 failed."
+      },
+      {
+        "cmd": "make replay-check",
+        "matched": true,
+        "notes": "NUMERICAL_OBSERVATION. Exit 0. 82 passed, 0 failed. Boundary self-test 11/11. Designed corruption control failed as required."
+      },
+      {
+        "cmd": "make stage0-verify",
+        "matched": true,
+        "notes": "NUMERICAL_OBSERVATION. Exit 0. VERIFIED OK at both optimization levels."
+      }
+    ],
+    "claim_dispositions": [
+      {
+        "statement": "BJK's reduced problem counts nonzero eigenvalues, and the constraint inertia accounts for the generalized zero space.",
+        "disposition": "supported",
+        "notes": "ESTABLISHED source verified this session. Bronski, Johnson and Kapitula, An Instability Index Theory for Quadratic Pencils and Applications, Commun. Math. Phys. 327, 521–550 (2014), arXiv:1207.3764v1, §3, equations (3.7) and (3.9)–(3.11), TeX lines 1279–1288 and 1350–1377."
+      },
+      {
+        "statement": "The finite real premises of Theorem T meet the listed BJK hypotheses, with constraint compression S/||Φ||².",
+        "disposition": "supported",
+        "notes": "DERIVATION from the finite-dimensional premises and the retrieved BJK §1, §2 notation, Lemma 2.1 and Theorem 3.1. Finite dimensionality supplies compactness and density, C=I supplies invertibility, and skew symmetry gives the vanishing kernel compression. The positive normalization factor preserves inertia. No continuum claim follows."
+      },
+      {
+        "statement": "The operative energy-form count excludes zero and cannot generally be replaced by the printed pencil form on imaginary Jordan chains.",
+        "disposition": "supported",
+        "notes": "DERIVATION from BJK §3, the register's r7/r12 qualifications, and the reproduced exact controls. The distinction between the printed convention and the finite-dimensional energy-form count is now explicit."
+      },
+      {
+        "statement": "The submitted zero-space example has S=−3, determinant λ²(λ²+3), positive energy at the nonzero roots and one negative direction on the generalized zero space.",
+        "disposition": "supported",
+        "notes": "DERIVATION from the displayed matrices, independently checked algebraically and by the exact control. Including zero in the energy sum incorrectly changes the count from 0 to 1."
+      },
+      {
+        "statement": "The article's P07, P08, Laue-status and P12 edits are supported at their stated strength.",
+        "disposition": "supported_with_caveats",
+        "notes": "ESTABLISHED source passages verified this session. Loiko, Perapechka and Shnir, Q-balls without a potential, arXiv:1805.11929v2, lines 145–152. Giulini, Laue’s theorem revisited, arXiv:1808.09320v1, classical theorem lines 953–983. Deser, Self-interaction and gauge invariance, arXiv:gr-qc/0411023v3, lines 64–66 and 101–113. P08 retains its placeholder for the documented control-anchor reason. Nine further placeholders remain explicitly unresolved, as permitted by the task."
+      },
+      {
+        "statement": "The final patch preserves the checker, thresholds, register statuses and frozen files.",
+        "disposition": "supported",
+        "notes": "NUMERICAL_OBSERVATION from inspection of .lab/PATCH.diff and independent reconstruction. All 16 patch paths are authorized. Historical execution-time incidents are separately disclosed."
+      },
+      {
+        "statement": "The reported reproduction outcomes and mandatory checks match the final revision.",
+        "disposition": "supported",
+        "notes": "NUMERICAL_OBSERVATION from the independent commands above. The specified control baseline and existing register-checker failure were reproduced without weakening checks."
+      },
+      {
+        "statement": "The work bears neither for nor against the foundational Dynamic-Space Hypothesis.",
+        "disposition": "supported",
+        "notes": "DERIVATION under N3. The reviewed work concerns citation integrity, finite-dimensional index bookkeeping and document verification. It supplies no new physical or empirical result."
+      },
+      {
+        "statement": "Disposition of earlier out-of-scope writes belongs to the owner.",
+        "disposition": "supported_with_caveats",
+        "notes": "OPEN_QUESTION for the owner. The supplied patch establishes current durable write scope. Historical transient writes cannot be independently reconstructed from that patch alone."
+      }
+    ],
+    "independence_note": "I independently retrieved and inspected the primary sources, checked the BJK equation numbering and hypotheses against the TeX, rederived the normalized constraint and zero-space sign, and tested an additional two-parameter discriminating example. I independently reversed the publication hunks, reproduced the article and control results, compared register failures, and ran all three mandatory checks in scratch using Python 3.14.8. I inspected no protected submissions and made no durable repository edits. The historical execution record is assessed from the supplied disclosures, not from an independent filesystem audit of prior sessions."
+  },
+  "note": "Recorded verbatim by the lab runner from its local invocation log, under owner decision OD-003 (option A). This record is provenance only. It does not change the status of any claim; claims-register updates require a reviewed lab PR."
+}

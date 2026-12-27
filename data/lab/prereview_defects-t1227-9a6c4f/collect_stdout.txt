@@ -1,0 +1,34 @@
+items: 50
+applicability APPLICABLE-CORRECTION-ONLY 2
+applicability CHECKER-BLOCKED-NO-OD 17
+applicability NOT-APPLICABLE-NO-CORRECTION 1
+applicability NOT-APPLICABLE-OPEN-QUESTION 2
+applicability OD-BLOCKED 28
+persistence ABSENT 1
+persistence AMBIGUOUS 2
+persistence MOVED 1
+persistence NOT-STRING-CHECKABLE 11
+persistence PRESENT 35
+severity S1 3
+severity S2 10
+severity S3 25
+severity S4 12
+live items (persistence != ABSENT): 49
+live applicability APPLICABLE-CORRECTION-ONLY 2
+live applicability CHECKER-BLOCKED-NO-OD 17
+live applicability NOT-APPLICABLE-NO-CORRECTION 1
+live applicability NOT-APPLICABLE-OPEN-QUESTION 2
+live applicability OD-BLOCKED 27
+live blocking_od OD-011 1
+live blocking_od OD-013 1
+live blocking_od OD-015 1
+live blocking_od OD-016 24
+live blocking_od none 22
+live severity S1 2
+live severity S2 10
+live severity S3 25
+live severity S4 12
+distinct string-checked text locations among live items: 33 (plus 11 description-only items)
+label hits: 182 (NOT-ADJUDICATED 0)
+PREREG seal: OK
+RESULT: OK

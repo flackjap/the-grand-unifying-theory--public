@@ -1,0 +1,19 @@
+# sentence diff (checker split_sentences, zero-based indices), pre=244 post=244 sentences
+--- sentence 45
+- Objects of this kind are called Q-balls, and they are held together by a conserved charge [ESTABLISHED: ref needed].
++ Objects of this kind are called Q-balls, and they carry a conserved charge [ESTABLISHED: LPS2018].
+  reg tags equal: True
+--- sentence 65
+- In plain terms, Laue's theorem says that for a stationary system in flat spacetime whose energy-momentum is conserved and falls off fast enough far away, the spatial stresses integrate to zero; these conditions are sufficient for that conclusion [ESTABLISHED: ref needed].
++ In plain terms, Laue's theorem says that for a stationary system in flat spacetime whose symmetric energy-momentum tensor is conserved and falls off fast enough far away, the spatial stresses integrate to zero; these conditions are sufficient for that conclusion [ESTABLISHED: ref needed].
+  reg tags equal: True
+--- sentence 66
+- The project's reference ledger lists a modern restatement of the theorem, but its content has not yet been checked at the level the ledger requires for article use, so the reference stays a placeholder here [PROVENANCE: publication/2026-12/REFERENCES.md].
++ The project's reference ledger lists a content-checked modern restatement with these hypotheses, but the citation is not yet attached in this draft, so the reference stays a placeholder here [PROVENANCE: publication/2026-12/REFERENCES.md].
+  reg tags equal: True
+--- sentence 131
+- A classic argument in the literature, which the register attributes to Deser (1970), starts from a free massless spin-2 field and requires it to couple consistently to its own energy and momentum; that requirement leads to the nonlinear structure of Einstein's theory [reg-unrev: B6-21] [UNREVIEWED – not eligible for release text] [ESTABLISHED: ref needed].
++ A classic argument in the literature, which the register attributes to Deser (1970), starts from a free massless spin-2 field and requires it to couple consistently to its own energy and momentum; that requirement leads to the nonlinear structure of Einstein's theory [reg-unrev: B6-21] [UNREVIEWED – not eligible for release text] [ESTABLISHED: Deser1970].
+  reg tags equal: True
+changed sentences: 4
+all reg tags equal: True

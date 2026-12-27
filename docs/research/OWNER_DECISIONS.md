@@ -2,7 +2,7 @@
 
 Maintained by the research lab. Decisions are resolved only by the owner through the lab's authorization mechanism (`labctl decide`, or a policy change approved with `labctl approve-policy`). A pending decision blocks only the work listed under it.
 
-## Open (12)
+## Open (13)
 
 ### OD-005: For publication wording, may the B4k INDEX-ZERO-PROVEN verdicts that depend on the prospectively fixed minK tolerance (half a printed unit plus 1e-8) be reported as proven, provided the step-1 rule (1e-8) result is shown beside them?
 
@@ -133,6 +133,16 @@ The coordinator follows the stricter rule until the owner decides. The parked B4
 - **Can continue meanwhile:** B6d algebraic-error stage 5a (planned now) and stage 5b, which edit no draft; The section-2 draft five-cell qualification under the section-2 checkers; Re-execution of the B6c capped grids G_r40, G_r52 and G_z60 (gap G6 exclusion); All other review-finding closures
 - **Needs a policy change:** no
 - Opened 2026-12-26
+
+### OD-017: The register checker's row-snapshot checks (R14, R17, R19, R23, R32 in sim/lab/d1_register/check_register.py, comparing against r4–r7 row hashes and the r10 baseline) freeze every existing Claim/Kind/Scope/Source cell. Because of that, the D1 r25 task (t1227-9152cc) had to defer four register corrections from the C2 r3 source check: PC-01a (B4K-22 version pin), PC-04a (B4K-24 second sketch disclosure), PC-05a (B4K-28 open-question wording) and PC-08 (B4K-25). PC-08 fixes a literal defect: the register says 'no purely imaginary eigenvalue with nonpositive Krein signature' without 'nonzero', so the statement wrongly takes in λ=0, while the technical report, the article and the step-4 record all say 'nonzero'. May the lab add a successor check that records the approved cells with old and new hashes, plus a value-map entry for PC-05a's '2.2', so that these four corrections can be applied in a correction-only task? Or must the frozen cells stay as they are?
+
+- **Significance:** A draft-cited register entry (B4K-25) contains a known literal mathematical misstatement and contradicts the report and the article. Under the current checker, no task can correct any frozen register cell. The same freeze blocks every future Claim-cell correction on rows present in the r4–r10 snapshots. This is separate from OD-016, which concerns only the technical-report line checker line_diff.py.
+- **Options:** A: Authorize an additive successor snapshot check: new hashes for exactly the four approved cells, with old and new hashes recorded and the existing snapshot files left unchanged, then a correction-only task applying PC-01a, 04a, 05a and 08, reviewed cross-provider.; B: Authorize only PC-08 (the literal defect) through the same additive mechanism. Keep the other three as disclosed divergences.; C: Keep the freeze. Disclose all four as known defects in the 12-28 review package and the provisional release.
+- **Recommended:** A (The original snapshot checks exist to stop silent rewording of reviewed claims. An additive successor that names exact cells and records old and new hashes keeps that protection, because every change becomes explicit and auditable, and it lets a recorded literal error be fixed. B fixes the only literal error but leaves three known divergences between register and report. C keeps a known misstatement in a draft-cited cell. Option A does not weaken any check: the existing snapshot files and rules stay. It needs owner approval because it changes verification code. Whatever is chosen, the 12-28 package should disclose the defect, and today's planned ledger task does that.)
+- **Blocks:** Correction of register cells B4K-22, B4K-24, B4K-25 and B4K-28 (C2 r3 proposals PC-01a, PC-04a, PC-05a and PC-08); Removal of D1 r25 divergence items 3 and 4 (article line 81 and the report versus register B4K-24 and B4K-25); Any future correction-only edit to a register Claim cell frozen by the r4–r10 snapshots
+- **Can continue meanwhile:** Today's read-only pre-review known-defects ledger; Cross-provider review of the authored Section 9 r3 task once a reviewer is available; All work under other open owner decisions, unchanged
+- **Needs a policy change:** no
+- Opened 2026-12-27
 
 ## Resolved (4)
 

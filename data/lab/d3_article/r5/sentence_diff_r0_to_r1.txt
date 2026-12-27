@@ -1,0 +1,11 @@
+# sentence diff (checker split_sentences, zero-based indices), pre=244 post=244 sentences
+--- sentence 65
+- In plain terms, Laue's theorem says that for a stationary system in flat spacetime whose energy-momentum is conserved and falls off fast enough far away, the spatial stresses integrate to zero; these conditions are sufficient for that conclusion [ESTABLISHED: ref needed].
++ In plain terms, Laue's theorem says that for a stationary system in flat spacetime whose symmetric energy-momentum tensor is conserved and falls off fast enough far away, the spatial stresses integrate to zero; these conditions are sufficient for that conclusion [ESTABLISHED: ref needed].
+  reg tags equal: True
+--- sentence 66
+- The project's reference ledger lists a content-checked modern restatement, but it also requires a symmetric energy-momentum tensor, which the summary above omits, so the reference stays a placeholder here [PROVENANCE: publication/2026-12/REFERENCES.md].
++ The project's reference ledger lists a content-checked modern restatement with these hypotheses, but the citation is not yet attached in this draft, so the reference stays a placeholder here [PROVENANCE: publication/2026-12/REFERENCES.md].
+  reg tags equal: True
+changed sentences: 2
+all reg tags equal: True

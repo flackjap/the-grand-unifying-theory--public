@@ -1,0 +1,6 @@
+control,item,expected,collector,independent,outcome,detail
+baseline,PC-08,PRESENT,PRESENT,PRESENT,AS-EXPECTED,collector=PRESENT independent=PRESENT collector_exit=0
+a_replace_old,PC-08,ABSENT,ABSENT,ABSENT,AS-EXPECTED,collector=ABSENT independent=ABSENT collector_exit=0
+b_shift_line,OD016-L440,MOVED,MOVED,MOVED,AS-EXPECTED,collector=MOVED independent=MOVED collector_exit=0
+c_duplicate_old,S9-OPEN8,AMBIGUOUS,AMBIGUOUS,AMBIGUOUS,AS-EXPECTED,collector=AMBIGUOUS independent=AMBIGUOUS collector_exit=0
+d_remove_record,OD016-L440,missing-item report,exit=2; 27 MISSING-ITEM lines,n/a,AS-EXPECTED,exit=2; 27 MISSING-ITEM lines; names OD016-L440

@@ -1,0 +1,159 @@
+{
+  "schema": "gutlab-review-record/1",
+  "task_id": "t1227-f299fd",
+  "task_title": "C2 r2 + D3 r5 (continuation): fix the review findings on the article's ESTABLISHED-placeholder resolutions, the stale Laue sentence and the Bronski–Johnson–Kapitula ledger entry",
+  "track": "D",
+  "task_author_provider": "claude",
+  "reviewer_provider": "codex",
+  "reviewer_model": "default",
+  "reviewer_session": "01a2b6ab-7b9c-7cd0-8efc-b745f24b5977",
+  "invocation_id": 716,
+  "reviewed_at": "2026-12-27T09:43:40+01:00",
+  "independence": "cross-provider",
+  "revision": 1,
+  "reviewed_patch_sha256": "65a624c4abaa14c0a0fdbeeb852cf688daebbec130971bdea7d71c1927a7d2a4",
+  "integrated_revision": false,
+  "commit_sha": null,
+  "pr": null,
+  "verdict": "revise",
+  "review": {
+    "verdict": "revise",
+    "summary": "The article edits, source retrievals, finite-dimensional hypothesis checks and mandatory repository checks are supported. One major mathematical qualification remains missing from the BJK ledger entry. The operative energy-form count must exclude the generalized zero eigenspace because its inertia is already accounted for by the constraint correction. Two additional issues concern ledger rendering and write-scope compliance. These findings bear neither for nor against the foundational hypothesis.",
+    "findings": [
+      {
+        "id": "R1",
+        "severity": "major",
+        "target": "publication/2026-12/REFERENCES.md:15, BJK2012 Counts clause",
+        "finding": "DERIVATION — The row combines the first-order energy-form definition with a sum over the entire imaginary axis, including zero. For Theorem T this can double-count a negative direction. The register already explicitly excludes zero from the imaginary-root sum.",
+        "evidence": "Retrieved arXiv:1207.3764v1, QuadraticPencil13.tex lines 1280–1290 define (3.7) for nonzero eigenvalues. CLAIMS_REGISTER.md:1350 and :1442 explicitly distinguish the reduced count and the zero-space correction. Counterexample under T's premises: K=diag(0,-1), G=[[0,-2],[2,0]], C=I, Phi=(1,0), X1=(0,2). The constraint is S=-3. The pencil determinant is lambda^2(lambda^2+3), and the generalized zero vector (X1,Phi) has energy -3. Including zero gives at least one negative direction in the energy sum, while n(K)-n(S)=1-1=0. The printed pencil expression vanishes at zero, so copying its unrestricted summation range into the operative energy convention is unsafe.",
+        "confidence": "high",
+        "requested_action": "Distinguish the printed BJK summation convention from Theorem T's operative energy-form sum over nonzero imaginary roots. State that the constraint inertia accounts for the generalized zero space, citing the existing r7/r12 register qualification. Add the negative-S example as a discriminating check or equivalent derivation."
+      },
+      {
+        "id": "R2",
+        "severity": "minor",
+        "target": "publication/2026-12/REFERENCES.md:15",
+        "finding": "NUMERICAL_OBSERVATION — Unescaped vertical bars in the mathematical restrictions split the BJK Markdown table row into excess cells. This interferes with presentation of the theorem and its verification provenance.",
+        "evidence": "awk -F'|' on REFERENCES.md reports NF=8 for the header and Giulini2018 row and NF=14 for BJK2012. The six extra delimiters occur in restriction notation, including B|_{ker A} and L|_{E_lambda}.",
+        "confidence": "high",
+        "requested_action": "Use Markdown-safe mathematical restriction notation such as LaTeX \\vert throughout the BJK row and confirm that it has the same column count as the header."
+      },
+      {
+        "id": "R3",
+        "severity": "minor",
+        "target": "docs/lab/D3_R5_REPORT.md §§2b,6 and author execution record",
+        "finding": "NUMERICAL_OBSERVATION — The author reports a transient write outside scope when importing the article checker. The file was removed and the current script prevents recurrence. The historical incident remains relevant under the explicit write-scope rule.",
+        "evidence": "AUTHOR_RESULT.json and report §6 identify sim/lab/d3_article/__pycache__/check_article.cpython-314.pyc. That path is outside scope_paths and the sanctioned scratch area. The applied patch contains only the 14 authorized files. The current sentence_diff.py disables bytecode generation before import.",
+        "confidence": "high",
+        "requested_action": "Retain the incident disclosure, distinguish the clean final patch from execution-time compliance and leave disposition of the historical write to the owner. Continue disabling bytecode or run imports entirely in scratch."
+      }
+    ],
+    "reproduced": [
+      {
+        "cmd": "curl -fsSL https://arxiv.org/e-print/<versioned-id> and shasum -a 256 for all six retrieval-log entries",
+        "matched": true,
+        "notes": "All six SHA-256 values matched. Independently read the relevant BJK, Giulini, Deser and Loiko–Perapechka–Shnir passages. The arXiv metadata and BJK Crossref record support the bibliographic details."
+      },
+      {
+        "cmd": "python3 -I sim/lab/d1_register/bjk38_jordan_control.py",
+        "matched": true,
+        "notes": "7/7 PASS. Energy-form count 2 and printed pencil-form count 0."
+      },
+      {
+        "cmd": "zsh data/lab/d3_article/r5/reproduce.sh with isolated LAB_SCRATCH",
+        "matched": true,
+        "notes": "Six hashes matched. Article counts 4999, 4990 and 4992. All three control runs exited 1 with identical 51/52 verdicts and C33 non-discriminating. The 13 word-count diagnostic differences and C52 pattern 1/0/1 reproduced. Sentence diff reproduced byte-for-byte. System Python emitted cache-permission warnings without changing these results."
+      },
+      {
+        "cmd": "python3 -I data/lab/d3_article/r5/sentence_diff.py PRE POST",
+        "matched": true,
+        "notes": "Reproduced through reproduce.sh. Four of 244 sentences changed, with all register tags preserved."
+      },
+      {
+        "cmd": "python3 -I sim/lab/d1_register/check_register.py in reconstructed pre, r0 and post scratch copies",
+        "matched": true,
+        "notes": "All three exited 1 with 29 FAIL-containing lines. The r0 and post FAIL lines matched. Reference-key counts were 9, 10 and 10. Complete outputs differ in the expected article and ledger hashes."
+      },
+      {
+        "cmd": "Replace the P08 placeholder with Giulini2018 in a scratch copy and run python3 -I sim/lab/d3_article/run_controls.py",
+        "matched": true,
+        "notes": "The suite stopped with the expected missing-anchor error. This independently confirms the revised procedural reason for retaining P08."
+      },
+      {
+        "cmd": "grep -ciE for Derrick and the logged charge-slope patterns on the two relevant retrieved TeX files",
+        "matched": true,
+        "notes": "Zero matches in both files. This establishes only the literal-search result."
+      },
+      {
+        "cmd": "make verify",
+        "matched": true,
+        "notes": "Exit 0. SUMMARY: 30 passed, 0 failed."
+      },
+      {
+        "cmd": "make replay-check",
+        "matched": true,
+        "notes": "Exit 0. 82 passed, 0 failed. Boundary self-test 11/11. The designed corruption control failed as required."
+      },
+      {
+        "cmd": "make stage0-verify",
+        "matched": true,
+        "notes": "Exit 0. VERIFIED OK at both optimization levels."
+      }
+    ],
+    "claim_dispositions": [
+      {
+        "statement": "The BJK source defines the first-order and printed pencil indices as described, with multiplicity.",
+        "disposition": "supported",
+        "notes": "ESTABLISHED — Retrieved arXiv:1207.3764v1, TeX lines 803–805, 1129–1132 and 1294–1336 support the source description."
+      },
+      {
+        "statement": "The finite real Theorem T assumptions satisfy the listed BJK operator, compactness, density, invertibility and compression hypotheses.",
+        "disposition": "supported",
+        "notes": "DERIVATION — Finite dimensionality, real symmetry and skew-symmetry, C=I, the complementary inverse of K and the nonzero normalized constraint establish the stated checks. No continuum inference follows."
+      },
+      {
+        "statement": "The first-order energy form is the operative count for Theorem T, with no equivalence asserted on imaginary Jordan chains.",
+        "disposition": "supported_with_caveats",
+        "notes": "DERIVATION — The Jordan-chain correction is supported. The ledger still needs the nonzero-root restriction identified in R1."
+      },
+      {
+        "statement": "Giulini's classical Laue theorem supports the reworded P08.",
+        "disposition": "supported",
+        "notes": "ESTABLISHED — Retrieved arXiv:1808.09320v1, theorem thm:LauesTheoremClassic, TeX lines 953–983. The article uses the sufficient fall-off case."
+      },
+      {
+        "statement": "P07 and P12 have appropriate literature support at their stated strength.",
+        "disposition": "supported",
+        "notes": "ESTABLISHED — Retrieved arXiv:1805.11929v2, lines 145–152, supports conserved charge. Retrieved arXiv:gr-qc/0411023v3, introduction and Metric Field discussion, supports the historical self-coupling argument within its stated construction."
+      },
+      {
+        "statement": "P08 retains its placeholder because citation substitution breaks C33's anchor.",
+        "disposition": "supported",
+        "notes": "NUMERICAL_OBSERVATION — Independently reproduced the missing-anchor failure in a scratch copy. The symmetry wording itself preserves the baseline."
+      },
+      {
+        "statement": "The article passes at 4992 words, with unchanged control verdicts and four dispositioned sentence changes.",
+        "disposition": "supported",
+        "notes": "NUMERICAL_OBSERVATION — The reproduction script and independent output comparisons confirm these results. Ten placeholder occurrences remain, including P08."
+      },
+      {
+        "statement": "All three mandatory checks pass.",
+        "disposition": "supported",
+        "notes": "NUMERICAL_OBSERVATION — Independently reproduced all three successful exits in scratch with Python 3.14.8."
+      },
+      {
+        "statement": "The final patch respects write scope and leaves frozen files, thresholds and checker inputs unchanged.",
+        "disposition": "supported_with_caveats",
+        "notes": "NUMERICAL_OBSERVATION — All 14 patch paths are authorized. The admitted transient bytecode write remains a separate execution-time exception."
+      },
+      {
+        "statement": "The task bears neither for nor against the foundational Dynamic-Space Hypothesis.",
+        "disposition": "supported",
+        "notes": "DERIVATION — The reviewed work concerns citation fidelity, article bookkeeping and a finite-dimensional counting convention. It supplies no broader physical evidence."
+      }
+    ],
+    "independence_note": "I independently retrieved and hash-checked the six logged source objects, read the four cited primary-source passages, checked the BJK theorem premises and normalized compression, and derived a negative-constraint counterexample to the unrestricted energy-form sum. I reran the article reproduction, Jordan-chain control, register checker and all three mandatory repository checks in scratch. I also independently tested the C33 citation substitution. I inspected the applied patch for scope and frozen-file changes. I did not reproduce the author's historical filesystem activity or inspect protected submissions."
+  },
+  "note": "Recorded verbatim by the lab runner from its local invocation log, under owner decision OD-003 (option A). This record is provenance only. It does not change the status of any claim; claims-register updates require a reviewed lab PR.",
+  "revision_note": "This review is of an earlier revision whose patch is not the integrated one; the integrated revision has its own record."
+}

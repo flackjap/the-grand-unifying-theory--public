@@ -1,0 +1,11 @@
+## repository checks, task t1226-724016 (summary lines only)
+make verify: SUMMARY: 30 passed, 0 failed (exit 0); run on a scratch copy of the tree ($LAB_SCRATCH/verify_tree, rsync excluding data/lab/scratch and .lab) taken after all code and data outputs were final, before the Markdown documents were written; not run in-tree, so no build product lands outside scope
+make replay-check: not run in this invocation (the change adds only Python bookkeeping scripts, CSV/log outputs and Markdown; it touches no C++ source, replay fixture or Makefile target); left to the runner's integration checks
+stage0-verify: not run in this invocation (same reason); left to the runner's integration checks
+toolchain: Apple clang version 21.0.0 (clang-2100.3.34.2); Python 3.14.8
+revision 1 (after review): make verify re-run on a fresh scratch copy ($LAB_SCRATCH/verify_tree_r1) after the amendment files were written: SUMMARY: 30 passed, 0 failed (exit 0); replay-check and stage0-verify still not run in this invocation and must be run by the integrating runner on the head commit (review F5)
+revision 2 (2026-12-27, after review R1; full re-run at the moved base): all three checks run on a fresh scratch copy ($LAB_SCRATCH/verify_tree_r2, rsync excluding data/lab/scratch and .lab) taken after the revision-2 data outputs were final and before the revision-2 Markdown edits; not in-tree, and not on a Git head commit (the workspace has no Git history), so the integrating runner must still run all three on the head commit
+  make verify: SUMMARY: 30 passed, 0 failed (exit 0)
+  make replay-check: REPLAY REGRESSION CHECKS: 82 passed, 0 failed; BOUNDARY SELF-TEST SUMMARY: 11/11 discriminating controls passed; --self-test-fail control exited 1 as required (exit 0 overall)
+  stage0-verify: VERIFIED OK, both optimization levels; negative control PASS at both optimization levels (exit 0)
+  toolchain: Python 3.14.8 (compiler version not re-queried: xcrun could not write its cache in this sandbox)

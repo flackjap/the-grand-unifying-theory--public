@@ -1,0 +1,2 @@
+ba1b3ab55e88819d18b9c8ef35165ab266636d39220e4277eb6fa7fb82f8d18c  PREREG.md
+sealed 2026-12-27T11:31:39Z, before collect.py/verify_independent.py/run_controls.py existed

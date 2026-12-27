@@ -1,0 +1,19 @@
+search_string,draft,count,lines
+[unreg: U-1],publication/2026-12/CLAIMS_REGISTER.md,0,
+[unreg: U-1],publication/2026-12/POPULAR_SCIENCE_ARTICLE.md,0,
+[unreg: U-1],publication/2026-12/TECHNICAL_REPORT.md,0,
+[unreg: U-1],research/track-d/D2-section1-t1222-d40302/SECTION1_DRAFT.md,0,
+[unreg: U-1],research/track-d/D2-section2-t1222-d60bf4/SECTION2_DRAFT.md,1,68
+[unreg: U-1],research/track-d/D2-section9-t1218-fb2b1d/SECTION9_DRAFT.md,0,
+CLAIMS_REGISTER.md:106,publication/2026-12/CLAIMS_REGISTER.md,0,
+CLAIMS_REGISTER.md:106,publication/2026-12/POPULAR_SCIENCE_ARTICLE.md,0,
+CLAIMS_REGISTER.md:106,publication/2026-12/TECHNICAL_REPORT.md,0,
+CLAIMS_REGISTER.md:106,research/track-d/D2-section1-t1222-d40302/SECTION1_DRAFT.md,0,
+CLAIMS_REGISTER.md:106,research/track-d/D2-section2-t1222-d60bf4/SECTION2_DRAFT.md,0,
+CLAIMS_REGISTER.md:106,research/track-d/D2-section9-t1218-fb2b1d/SECTION9_DRAFT.md,0,
+non-symmetric eigensolver,publication/2026-12/CLAIMS_REGISTER.md,2,602;989
+non-symmetric eigensolver,publication/2026-12/POPULAR_SCIENCE_ARTICLE.md,0,
+non-symmetric eigensolver,publication/2026-12/TECHNICAL_REPORT.md,2,79;131
+non-symmetric eigensolver,research/track-d/D2-section1-t1222-d40302/SECTION1_DRAFT.md,0,
+non-symmetric eigensolver,research/track-d/D2-section2-t1222-d60bf4/SECTION2_DRAFT.md,0,
+non-symmetric eigensolver,research/track-d/D2-section9-t1218-fb2b1d/SECTION9_DRAFT.md,0,

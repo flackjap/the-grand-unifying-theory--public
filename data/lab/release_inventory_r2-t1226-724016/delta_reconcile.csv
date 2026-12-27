@@ -1,0 +1,47 @@
+check,key,value,result
+matrix,CROSS-PROVIDER->CROSS-PROVIDER,44,
+matrix,SAME-PROVIDER-ONLY->SAME-PROVIDER-ONLY,36,
+matrix,UNREVIEWED->UNREVIEWED,174,
+matrix,CONTESTED-OR-RETRACTED->CONTESTED-OR-RETRACTED,24,
+forward,CROSS-PROVIDER,44-0+0=44 vs now 44,OK
+backward,CROSS-PROVIDER,44+0-0=44 vs 1222 44,OK
+rowsum,CROSS-PROVIDER,44 vs 44,OK
+colsum,CROSS-PROVIDER,44 vs 44,OK
+cited_vs_totals_1222,CROSS-PROVIDER,44 vs 44,OK
+cited_vs_totals_now,CROSS-PROVIDER,44 vs 44,OK
+forward,SAME-PROVIDER-ONLY,36-0+0=36 vs now 36,OK
+backward,SAME-PROVIDER-ONLY,36+0-0=36 vs 1222 36,OK
+rowsum,SAME-PROVIDER-ONLY,36 vs 36,OK
+colsum,SAME-PROVIDER-ONLY,36 vs 36,OK
+cited_vs_totals_1222,SAME-PROVIDER-ONLY,36 vs 36,OK
+cited_vs_totals_now,SAME-PROVIDER-ONLY,36 vs 36,OK
+forward,UNREVIEWED,174-0+0=174 vs now 174,OK
+backward,UNREVIEWED,174+0-0=174 vs 1222 174,OK
+rowsum,UNREVIEWED,174 vs 174,OK
+colsum,UNREVIEWED,174 vs 174,OK
+cited_vs_totals_1222,UNREVIEWED,174 vs 174,OK
+cited_vs_totals_now,UNREVIEWED,174 vs 174,OK
+forward,CONTESTED-OR-RETRACTED,24-0+0=24 vs now 24,OK
+backward,CONTESTED-OR-RETRACTED,24+0-0=24 vs 1222 24,OK
+rowsum,CONTESTED-OR-RETRACTED,24 vs 24,OK
+colsum,CONTESTED-OR-RETRACTED,24 vs 24,OK
+cited_vs_totals_1222,CONTESTED-OR-RETRACTED,24 vs 24,OK
+cited_vs_totals_now,CONTESTED-OR-RETRACTED,24 vs 24,OK
+forward,NOT-IN-REGISTER,0-0+0=0 vs now 0,OK
+backward,NOT-IN-REGISTER,0+0-0=0 vs 1222 0,OK
+rowsum,NOT-IN-REGISTER,0 vs 0,OK
+colsum,NOT-IN-REGISTER,0 vs 0,OK
+cited_vs_totals_1222,NOT-IN-REGISTER,0 vs 0,OK
+cited_vs_totals_now,NOT-IN-REGISTER,0 vs 0,OK
+forward,TOTAL,"278-0+0=278 vs now 278 (rows 1222 278, now 278)",OK
+offdiag_vs_rows,PRESENCE|PARTITION,0 vs 0,OK
+od_nonempty,od_blocked,34-0+0=34 vs now 34,OK
+od_nonempty,od_ambiguous,81-0+0=81 vs now 81,OK
+flag_count,PRESENCE,0,
+flag_count,PARTITION,0,
+flag_count,STATUS,0,
+flag_count,KIND,0,
+flag_count,OD_BLOCKED,0,
+flag_count,OD_AMBIGUOUS,81,
+rows,delta_vs_1222.csv,81,
+info,ids_cited_both_with_total_changed,23,

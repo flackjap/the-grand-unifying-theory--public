@@ -1,0 +1,215 @@
+{
+  "schema": "gutlab-review-record/1",
+  "task_id": "t1227-9152cc",
+  "task_title": "D1 r25: account for the 24 unmapped review records (additive mapping, no promotion) and apply the register- and article-side C2 r3 Lin–Zeng corrections (PC-01a, 02a, 02b, 03a, 04a, 04c, 05a, 06, 08), ",
+  "track": "D",
+  "task_author_provider": "claude",
+  "reviewer_provider": "claude",
+  "reviewer_model": "claude-opus-5-5",
+  "reviewer_session": "70751fce-645e-487f-a44a-eb34fe868a05",
+  "invocation_id": 730,
+  "reviewed_at": "2026-12-27T12:10:07+01:00",
+  "independence": "same-provider",
+  "revision": 0,
+  "reviewed_patch_sha256": "cc80c5465632b61fe76f23798f518d2780c83dd7bdec7c7d6b763333e58de3ed",
+  "integrated_revision": true,
+  "commit_sha": "baeeaaf5adc995e0bcdbad761f0e349f0e364115",
+  "pr": "https://github.com/flackjap/the-grand-unifying-theory/pull/166",
+  "verdict": "accept",
+  "review": {
+    "verdict": "accept",
+    "summary": "I found no critical or major problems, so the verdict is accept. I reproduced the work end to end on scratch copies.\n\n**Register (part a).**\n- At the base (patch reversed in scratch), the register checker prints RESULT: FAIL (24 problems), all \"not accounted\" and exactly for the 24 listed tasks.\n- On the final tree it prints RESULT: PASS.\n- The r13 loader is a line-for-line mirror of the r12 block.\n- r13 has empty artifacts and entries. It has exactly the 24 task keys, the r2 status-rule hash, and every line ends 'r25 applies no promotion.'\n- All 297 rows are identical in every compared cell.\n- My own tally of the 43 record files agrees with the author's, and every records.csv verdict, provider and integrated flag matches the raw JSON:\n  - each task has an integrated accept;\n  - none owns an artifact in r2–r12;\n  - the provider split is 35 cross-provider and 8 same-provider.\n- Some records mention entries blocked by OD-010 (B6D-30/31/33, B4K-22/25). In context these are audits of draft text, not per-claim verifications of earlier artifacts. The single r12 OD-BLOCKED precedent (t1217-ccc35d) was a per-claim verification, so DRAFT-OR-AUDIT-REVIEW-NO-ENTRY is defensible for all 24.\n\n**Proposals (part b).**\n- I re-parsed PROPOSED_CORRECTIONS.md myself and applied PC-02a, 02b, 03a, 06 and 04c to the base files, each with a count of 1. This reproduces the final register and article SHA-256 exactly, so the applied text is verbatim.\n- I applied each of PC-01a, 04a, 05a and 08 alone to scratch copies. Each makes the register checker fail on R14/R17/R19/R23/R32, and PC-05a also fails R1 on the token '2.2'.\n- The checker code has no exemption mechanism for these, so deferral under task assumption 4 is correct.\n- I applied PC-07a to a scratch copy of the technical report, and line_diff.py prints FAIL. This confirms the premise for deferring the report proposals.\n- The technical report is byte-identical (2ae5bb61…), and line_diff.py prints PASS.\n- The article checker passes at 4998 words. Article controls are 51/52 on both the base and final copies, with identical per-control verdicts (C33 only).\n\n**Controls.** I re-ran the author's runner and got the same result: 9 of 10 discriminate. My own extra controls all behave as expected:\n- an r13 copy that redefines an r10 key fails;\n- an r13 copy with a different key dropped fails;\n- removing r13 makes the checker fail;\n- an r13 copy with a phantom key passes, a pre-existing gap.\n\n**Mandatory checks** (scratch copy of the final tree): make verify 30 passed, 0 failed; make replay-check 82 passed, 0 failed with 11/11 boundary controls; stage0-verify VERIFIED OK, both optimization levels.\n\n**Remaining issues (minor, all disclosed by the author).**\n- Control (i) as written in the task (--drop-record) cannot discriminate by construction. The author handled it with a dated amendment and did not claim 'all controls discriminate'. The literal failure criterion is met for that one control, but no author fix is possible, and the amended variant satisfies the intent.\n- PC-04c makes the article state more than the register cell it cites (B4K-24).\n- The B4K-25 'nonzero' defect stays in the register.\n- The r7-note corrections are guarded only by a non-mandatory task script.\n- The seal timing is self-attested, because the snapshot's file mtimes are reset.\n\nWrite scope is clean: all 28 changed files are within scope_paths, no frozen file was edited, no threshold or check was weakened, and only summary lines from the mandatory checks were committed.",
+    "findings": [
+      {
+        "id": "F1",
+        "severity": "minor",
+        "target": "PREREG.md P4 control (i) / PREREG_AMENDMENT_1.md / task failure criterion 'any negative control that fails to discriminate'",
+        "finding": "The preregistered control (i), `--drop-record t1226-dac83d` (worded as in TASK.json), does not discriminate. This is structural: dropping the records of a task listed under other_records leaves nothing unaccounted. The author added a dated amendment (i-map: remove the key from an r13 copy), which discriminates. 'All controls discriminate' is not claimed, and status is reported as 'partial'. This literally meets one failure criterion, but no author action can fix it. The amended control realises the intent of 'drop one r13 record'. The author's pre-seal dry runs could have caught this before sealing.",
+        "evidence": "Re-ran run_controls.py into $LAB_SCRATCH/rv/ctl: 'i-flag … exit 0 … NOT DISCRIMINATING', 'i-map … exit 1 … DISCRIMINATES', 'CONTROLS: 9 of 10 discriminate'. check_register.py:805-822 (load_records drops the task's records) and :895-901 (artifact_states flags only tasks that have records but are unmapped) confirm the DERIVATION. My own variant that drops the first r13 key (t1222-1f7457) also fails, as it should.",
+        "confidence": "high",
+        "requested_action": "Owner or integrator should explicitly accept i-map as satisfying control (i). Future task specs should word control (i) as a mapping-line drop, not as the --drop-record flag."
+      },
+      {
+        "id": "F2",
+        "severity": "minor",
+        "target": "publication/2026-12/POPULAR_SCIENCE_ARTICLE.md:81 (PC-04c) vs CLAIMS_REGISTER.md:675 (B4K-24)",
+        "finding": "The applied PC-04c tags a new disclosure, 'one check on an operator's domain written only as sketches', with [reg: B4K-24]. The cited register cell does not contain it, because PC-04a is deferred. An external reviewer could read this as a statement not supported by its cited entry. The direction is more cautious, the content rests on REPORT_STEP4.md:166 (verified: 'DERIVED-HOLDS (sketch; … the domain bookkeeping is standard but written briefly)'), and the task mandated PC-04c. The author disclosed this as divergence item 3 and OQ-r25-3.",
+        "evidence": "PATCH.diff article hunk. The B4K-24 cell is unchanged (status_cells 0 diffs). sed -n 166p research/track-b/B4k-krein-index/REPORT_STEP4.md.",
+        "confidence": "high",
+        "requested_action": "Owner should decide OQ-r25-3 before the 12-28 package: keep the asymmetry (disclosed), or apply PC-04a once a snapshot successor exists."
+      },
+      {
+        "id": "F3",
+        "severity": "minor",
+        "target": "CLAIMS_REGISTER.md:676 (B4K-25) — PC-08 deferred",
+        "finding": "The literal defect this task was largely motivated by is still in the register: 'no purely imaginary eigenvalue with nonpositive Krein signature', without 'nonzero'. Deferral is correct under task assumption 4, because the R14/R17/R19/R23/R32 snapshots freeze Claim cells and have no exemption mechanism. It remains an unresolved accuracy defect in the review package.",
+        "evidence": "My scratch control 'PC-08 applied alone' gives RESULT: FAIL (5 problems): R14, R17, R19, R23 and R32 for B4K-25. check_register.py lines 3070-3130 and 2374-2412 hash cells[1:5] with no exemption list (apart from r9_new_ids for new rows).",
+        "confidence": "high",
+        "requested_action": "Escalate OQ-r25-1 to the owner (successor snapshot or dated correction mechanism) before 12-28, if possible."
+      },
+      {
+        "id": "F4",
+        "severity": "minor",
+        "target": "sim/lab/d1_register/check_register.py (r7 notes table) / check_applied.py",
+        "finding": "The register checker does not detect a revert of the applied r7-note corrections (PC-02a/02b/03a/06). Only the task-local check_applied.py does, and it is not part of any mandatory check. The author disclosed this as a diagnostic and as OQ-r25-2.",
+        "evidence": "run_controls.py 'diag PC-06 reverted … register checker … exit 0, RESULT: PASS'.",
+        "confidence": "high",
+        "requested_action": "Optional follow-up: add a register-checker rule for the r7-note lines (owner decision)."
+      },
+      {
+        "id": "F5",
+        "severity": "suggestion",
+        "target": "check_register.py artifact_states / review_mapping_r13.json",
+        "finding": "Pre-existing gap, not caused by r25: an other_records key that has no committed records (a typo or phantom task ID) is accepted silently. r13 itself is clean: its key set equals the 24 task IDs exactly.",
+        "evidence": "My scratch control 'r13 with phantom key t1299-000000' gives exit 0, RESULT: PASS. The python check shows set(r13.other_records) == 24 task IDs: True.",
+        "confidence": "high",
+        "requested_action": "A future additive check could require every other_records key to have at least one record file."
+      },
+      {
+        "id": "F6",
+        "severity": "suggestion",
+        "target": "REPORT.md §10 operational incident; PREREG seal timing",
+        "finding": "After the seal, an unmodified apply script wrote all nine proposals into the workspace register and article. The author restored both files and verified them against the pre-task hashes. I confirmed the base article hash 75f13d76… and that the final files equal the base plus exactly five replacements. The seal-before-edit ordering (10:56:09Z seal, 10:59Z amendment) is self-attested, because file mtimes in the snapshot are reset by patch application.",
+        "evidence": "myapply.py: applying the 5 proposals to the reconstructed base gives the final hashes, register e17a90bc… MATCH and article fd8d9564… MATCH. ls -D shows that all mtimes equal the patch-application time.",
+        "confidence": "medium",
+        "requested_action": "None required. Future tasks could record seal ordering in a log that can be checked independently."
+      }
+    ],
+    "reproduced": [
+      {
+        "cmd": "patch -R -p1 < .lab/PATCH.diff (scratch copy $LAB_SCRATCH/rv/base); python3 -I sim/lab/d1_register/check_register.py --brief",
+        "matched": true,
+        "notes": "RESULT: FAIL (24 problems), all 'not accounted', exactly the 24 TASK.json IDs."
+      },
+      {
+        "cmd": "python3 -I sim/lab/d1_register/check_register.py --brief (final tree)",
+        "matched": true,
+        "notes": "RESULT: PASS (all numeric tokens mapped and matched)."
+      },
+      {
+        "cmd": "python3 -I sim/lab/d1_r21_records-t1223-f3de27/status_cells.py <base register> publication/2026-12/CLAIMS_REGISTER.md $LAB_SCRATCH/rv/cells.csv",
+        "matched": true,
+        "notes": "297 rows before and after, 0 rows differ."
+      },
+      {
+        "cmd": "python3 -I data/lab/scratch/rv/mytally.py . (own script)",
+        "matched": true,
+        "notes": "24 tasks, 43 record files; every task has an integrated accept; none owns an artifact in r2–r12; 0 mismatches against records.csv for verdict, provider relation and integrated flag (35 cross, 8 same)."
+      },
+      {
+        "cmd": "python3 -I data/lab/scratch/rv/entryscan.py / ctx.py (own scan for OD-010/006/007-blocked entry IDs in the 43 records)",
+        "matched": true,
+        "notes": "The mentions are draft-audit context (e.g. t1224-7274e3 grading report row U094 against B6D-30/31/33), not per-claim verification of earlier artifacts. This is consistent with no OD-BLOCKED."
+      },
+      {
+        "cmd": "python3 -I data/lab/scratch/rv/myapply.py <base> . (independent re-parse and application of PC-02a,02b,03a,06,04c)",
+        "matched": true,
+        "notes": "Every old string has count 1 in base. Resulting register and article SHA-256 equal the final files (e17a90bc…, fd8d9564…). All 17 proposals' old strings occur once in their target file."
+      },
+      {
+        "cmd": "python3 -I sim/lab/d1_r25-t1227-9152cc/run_controls.py --scratch $LAB_SCRATCH/rv/ctl --log $LAB_SCRATCH/rv/ctl.log",
+        "matched": true,
+        "notes": "CONTROLS: 9 of 10 discriminate (i-flag not). Diagnostic: a PC-06 revert passes the register checker. Identical to the author's report."
+      },
+      {
+        "cmd": "python3 -I data/lab/scratch/rv/myctl.py (own controls on scratch copies of the final tree)",
+        "matched": true,
+        "notes": "PC-01a/04a/08 alone: FAIL (5) R14/R17/R19/R23/R32. PC-05a alone: FAIL (6), adding R1 '2.2'. r13 redefining r10 key t1215-092a33: FAIL. r13 without its first key: FAIL. r13 removed: checker fails. Phantom key: PASS (pre-existing gap)."
+      },
+      {
+        "cmd": "Apply PC-07a to a scratch TECHNICAL_REPORT.md; python3 -I sim/lab/d2_report/foundfix-t1224-90a972/line_diff.py",
+        "matched": true,
+        "notes": "LINE_DIFF: FAIL. Confirms the premise for deferring the report proposals."
+      },
+      {
+        "cmd": "python3 -I sim/lab/d3_article/check_article.py; line_diff.py; check_applied.py --root .; tally_check.py (final tree)",
+        "matched": true,
+        "notes": "Article PASS, body word count 4998; LINE_DIFF: PASS; check_applied RESULT: PASS with TR sha 2ae5bb61… equal to pre-task; TALLY: AGREE."
+      },
+      {
+        "cmd": "LAB_SCRATCH=… python3 -I <copy>/sim/lab/d3_article/run_controls.py on scratch copies of base and final",
+        "matched": true,
+        "notes": "Both 51 REJECTED, 1 NOT DISCRIMINATING (C33). Per-control verdict lists byte-identical."
+      },
+      {
+        "cmd": "make verify; make replay-check; make stage0-verify (scratch copy of final tree $LAB_SCRATCH/rv/final)",
+        "matched": true,
+        "notes": "make verify: SUMMARY: 30 passed, 0 failed. make replay-check: 82 passed, 0 failed; 11/11 boundary controls; self-test-fail exited 1 as required. stage0-verify: VERIFIED OK, both optimization levels. All exit 0."
+      },
+      {
+        "cmd": "shasum -a 256 research/track-d/D1-r25-records-c2r3-t1227-9152cc/PREREG.md",
+        "matched": true,
+        "notes": "902c2aa1…15f5, equal to PREREG.sha256.txt."
+      }
+    ],
+    "claim_dispositions": [
+      {
+        "statement": "At the task base the register checker printed RESULT: FAIL (24 problems), all 'not accounted' for exactly the 24 listed task IDs; no further unaccounted tasks.",
+        "disposition": "supported",
+        "notes": "Reproduced on a reconstructed base (patch reversed in scratch)."
+      },
+      {
+        "statement": "All 24 tasks (43 record files) classify as DRAFT-OR-AUDIT-REVIEW-NO-ENTRY; PROMOTION-CANDIDATE=0, OD-BLOCKED=0, NOT-ACCEPTING=0.",
+        "disposition": "supported_with_caveats",
+        "notes": "The mechanical tests (integrated accept; no artifact ownership) are independently confirmed. OD-BLOCKED=0 is a judgment (a hand-coded empty dict in classify_records.py). My scan found blocked-entry mentions only in draft-audit context, consistent with the r12 precedent."
+      },
+      {
+        "statement": "After the additive r13 mapping and single mirrored loader block, the register checker prints RESULT: PASS, and all 297 rows are unchanged.",
+        "disposition": "supported",
+        "notes": "Reproduced. The loader diff is a line-for-line mirror of r12."
+      },
+      {
+        "statement": "PC-02a, 02b, 03a, 06 and 04c applied verbatim with count 1; applying exactly these five to the pre-task files reproduces the final hashes.",
+        "disposition": "supported",
+        "notes": "Independently re-parsed and re-applied; hashes match."
+      },
+      {
+        "statement": "Applying PC-01a, 04a, 05a or 08 makes the register checker fail (R14/R17/R19/R23/R32; plus R1 '2.2' for PC-05a); hence deferred.",
+        "disposition": "supported",
+        "notes": "Each reproduced individually in scratch copies."
+      },
+      {
+        "statement": "These four proposals cannot be applied without editing existing checks or snapshot files (DERIVATION).",
+        "disposition": "supported",
+        "notes": "Checker code reviewed: no exemption mechanism for existing rows' Claim cells."
+      },
+      {
+        "statement": "The --drop-record flag cannot make the checker fail for an other_records task (DERIVATION).",
+        "disposition": "supported",
+        "notes": "Verified against check_register.py:805-822 and :895-901 and by re-running."
+      },
+      {
+        "statement": "Negative controls: 9 of 10 discriminate; the register checker does not detect a revert of PC-06.",
+        "disposition": "supported",
+        "notes": "Reproduced exactly."
+      },
+      {
+        "statement": "TR byte-identical; line_diff.py PASS; article checker PASS at 4998 words; article controls 51/52 before and after, C33 only.",
+        "disposition": "supported",
+        "notes": "Reproduced, including per-control verdict identity."
+      },
+      {
+        "statement": "Wording divergences listed (register note 1350 vs TR:230 new; article line 81 vs B4K-24 new; B4K-25 lacks 'nonzero', pre-existing).",
+        "disposition": "supported",
+        "notes": "Consistent with the uniqueness counts from my re-application script and the patch content."
+      },
+      {
+        "statement": "Mandatory checks on a scratch copy of the final tree all pass.",
+        "disposition": "supported",
+        "notes": "Independently re-run: 30/0, 82/0 with 11/11, VERIFIED OK at both optimization levels."
+      },
+      {
+        "statement": "Lin & Zeng, arXiv:1703.04016v4, 'Instability, index theorem, and exponential trichotomy for Linear Hamiltonian PDEs'.",
+        "disposition": "supported_with_caveats",
+        "notes": "Title, authors and v4 (28 Jun 2021) confirmed on the arXiv abstract page this session. The abstract page says 'To appear in Memoirs AMS' but gives no volume or number, so I could not check 'Mem. Amer. Math. Soc. 275, no. 1347'. The equation locators (2.11)–(2.13), Remark 2.15 and Theorem 2.2 could not be checked, because the PDF fetch returned unreadable binary. They rest on C2 r3's retrieval. The author correctly marked verified=false."
+      },
+      {
+        "statement": "PREREG sealed before the first publication/checker edit.",
+        "disposition": "supported_with_caveats",
+        "notes": "The hash matches the sealed value. The ordering is self-attested, because snapshot mtimes are not informative."
+      }
+    ],
+    "independence_note": "I wrote none of the work under review, and I did not rely on the author's scripts for my key conclusions. Independently, I did the following:\n- Reconstructed the pre-task tree by reverse-applying PATCH.diff in scratch and re-ran the register checker on the base (FAIL 24) and the final tree (PASS).\n- Wrote my own tally script (mytally.py) and record-to-entry scan (entryscan.py, ctx.py) from the raw review-record JSON and the mapping files, and compared them against records.csv.\n- Wrote my own proposal parser and applier (myapply.py), which reproduced the final register and article hashes from the base.\n- Wrote my own register controls (myctl.py): each deferred proposal applied alone, redefinition of an r10 key, a different dropped key, a phantom key, and r13 removed.\n- Tested the report-deferral premise by applying PC-07a to a scratch report copy (line_diff FAIL).\n- Re-ran the author's controls runner, the article checker and its controls on base and final copies, line_diff, check_applied, the tally, status_cells, and all three mandatory make targets on a scratch copy of the final tree.\n- Read the check_register.py snapshot logic (R14/R17/R19/R23/R32) and the r12 loader directly, and confirmed the REPORT_STEP4.md:90 and :166 citations.\n- Checked the Lin–Zeng arXiv metadata online. The equation locators could not be checked (the PDF was unreadable).\n\nAll my files are under data/lab/scratch/rv."
+  },
+  "note": "Recorded verbatim by the lab runner from its local invocation log, under owner decision OD-003 (option A). This record is provenance only. It does not change the status of any claim; claims-register updates require a reviewed lab PR."
+}

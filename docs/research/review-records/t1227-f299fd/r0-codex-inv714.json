@@ -1,0 +1,169 @@
+{
+  "schema": "gutlab-review-record/1",
+  "task_id": "t1227-f299fd",
+  "task_title": "C2 r2 + D3 r5 (continuation): fix the review findings on the article's ESTABLISHED-placeholder resolutions, the stale Laue sentence and the Bronski–Johnson–Kapitula ledger entry",
+  "track": "D",
+  "task_author_provider": "claude",
+  "reviewer_provider": "codex",
+  "reviewer_model": "default",
+  "reviewer_session": "01a2b698-de23-7680-a3d1-c1af3e69b910",
+  "invocation_id": 714,
+  "reviewed_at": "2026-12-27T09:23:21+01:00",
+  "independence": "cross-provider",
+  "revision": 0,
+  "reviewed_patch_sha256": "ebadfd181a36126b49bfe456ef907023d59e95c80ec458b8124c4a338be79e05",
+  "integrated_revision": false,
+  "commit_sha": null,
+  "pr": null,
+  "verdict": "revise",
+  "review": {
+    "verdict": "revise",
+    "summary": "The mandatory checks pass, the source hashes reproduce, and the finite-dimensional hypothesis check is sound. Two claims require correction. The BJK ledger presents inequivalent Krein-index formulas as interchangeable, and the stated obstacle to correcting P08 is disproved by a scratch control. No frozen-file or write-scope violation was found in this patch. These findings concern reference integrity only and bear neither for nor against the foundational hypothesis.",
+    "findings": [
+      {
+        "id": "R1",
+        "severity": "major",
+        "target": "publication/2026-12/REFERENCES.md:15, BJK2012, Krein-index definition",
+        "finding": "DERIVATION. The ledger describes the first-order energy index as being rewritten in pencil form (3.8). That equivalence fails for some imaginary Jordan chains satisfying the stated finite-dimensional hypotheses. The final pointer to the register qualification does not correct the affirmative equivalence in the row.",
+        "evidence": "Bronski, Johnson and Kapitula, arXiv:1207.3764v1, §3, TeX lines 1293–1327, derives the substitution using an eigenvector equation. The register's B4K-22 r7 note expressly distinguishes generalized eigenspaces. Independently running python3 -I sim/lab/d1_register/bjk38_jordan_control.py gave 7/7 PASS, with energy-form count 2 and printed pencil-form count 0 for the same example.",
+        "confidence": "high",
+        "requested_action": "Identify the first-order energy form as the operative count for Theorem T. Describe (3.8) as the printed pencil definition and explicitly qualify its equivalence on imaginary Jordan chains using the existing register qualification. State that counts include multiplicity."
+      },
+      {
+        "id": "R2",
+        "severity": "minor",
+        "target": "research/track-c/C2-reference-verification/r2/RETRIEVAL_LOG.md, P08; docs/lab/D3_R5_REPORT.md §6; AUTHOR_RESULT negative results",
+        "finding": "NUMERICAL_OBSERVATION. Adding the missing symmetry hypothesis does not require changing C33's anchor. Replacing the placeholder with a citation would change the anchor, but correcting the preceding wording preserves it.",
+        "evidence": "sim/lab/d3_article/run_controls.py:120–123 matches only the suffix beginning 'these conditions are sufficient'. In scratch, replacing 'whose energy-momentum is' with 'whose symmetric energy-momentum tensor is' retained exactly one anchor and passed check_article.py at 4992 words. With the adjacent ledger explanation adjusted, run_controls.py still rejected 51/52 controls, with only C33 non-discriminating.",
+        "confidence": "high",
+        "requested_action": "Correct the recorded reason to distinguish the wording edit from the citation substitution. Add symmetry to P08 and adjust the adjacent explanation, or accurately record why the placeholder is retained. Regenerate the affected evidence without editing the checker."
+      },
+      {
+        "id": "R3",
+        "severity": "minor",
+        "target": "docs/lab/D3_R5_REPORT.md §§2, 4, 6",
+        "finding": "DERIVATION. The report does not consistently apply the required classification labels to substantive verification and disposition statements.",
+        "evidence": "The mandatory-check results and checker-input hash assertion in §4 are unlabelled. Section 6 also presents the experimentally testable C33 limitation as an OPEN_QUESTION and states a Python-version limitation based on a previous review.",
+        "confidence": "high",
+        "requested_action": "Label numerical observations with their commands and scope, separate historical reports from independently reproduced results, and reserve OPEN_QUESTION for the unresolved owner decision."
+      }
+    ],
+    "reproduced": [
+      {
+        "cmd": "curl -fsSL https://arxiv.org/e-print/{1207.3764v1,1808.09320v1,gr-qc/0411023v3,1805.11929v2,1010.0030v1,1703.04016v4}",
+        "matched": true,
+        "notes": "All six SHA-256 values matched. Independently inspected the cited BJK, Giulini, Deser and LPS passages."
+      },
+      {
+        "cmd": "curl -fsSL https://api.crossref.org/works/10.1007/s00220-014-1949-5; curl -fsSL https://arxiv.org/abs/1207.3764v1",
+        "matched": true,
+        "notes": "Both hashes and the BJK bibliographic metadata matched."
+      },
+      {
+        "cmd": "grep -ci derrick and the logged case-insensitive slope expression on both retrieved Q-ball TeX files",
+        "matched": true,
+        "notes": "Zero matches for each expression in each file. These are literal search results only."
+      },
+      {
+        "cmd": "python3 -I sim/lab/d3_article/check_article.py; python3 -I sim/lab/d3_article/run_controls.py",
+        "matched": true,
+        "notes": "Scratch pre/post copies passed at 4999/4990 words. Both control suites exited 1 as expected for the existing C33 baseline. The saved control outputs matched."
+      },
+      {
+        "cmd": "python3 -I sim/lab/d3_article/check_article.py --article test.md on C32 pre/post mutations",
+        "matched": true,
+        "notes": "5004 and 4995 words respectively. The additional word-count failure occurred only before the edit."
+      },
+      {
+        "cmd": "check_article.split_sentences on reconstructed pre-edit and post-edit articles, with register-tag comparison",
+        "matched": true,
+        "notes": "244 sentences each, exactly three changed, register tags identical. The recorded sentence indices are zero-based."
+      },
+      {
+        "cmd": "python3 -I sim/lab/d1_register/check_register.py",
+        "matched": true,
+        "notes": "After supplying the required public inputs in scratch, both runs produced 24 identical FAIL lines. Reference keys increased from 9 to 10. Initial incomplete scratch copies failed on missing inputs and were corrected."
+      },
+      {
+        "cmd": "python3 -I sim/lab/d1_register/bjk38_jordan_control.py",
+        "matched": true,
+        "notes": "7/7 PASS. The counterexample distinguishes the energy index from the printed pencil index."
+      },
+      {
+        "cmd": "python3 -I sim/lab/d3_article/run_controls.py on scratch P08 symmetry correction and adjusted adjacent explanation",
+        "matched": false,
+        "notes": "Disproves the claimed unavoidable anchor break. The suite completed with 51/52 rejected and only C33 non-discriminating."
+      },
+      {
+        "cmd": "make verify",
+        "matched": true,
+        "notes": "30 passed, 0 failed."
+      },
+      {
+        "cmd": "make replay-check",
+        "matched": true,
+        "notes": "Exit 0. Boundary self-test 11/11 and intended negative control reproduced. The output filter retained only the final summary lines, so the initial 82-pass line was not independently captured."
+      },
+      {
+        "cmd": "make stage0-verify",
+        "matched": true,
+        "notes": "VERIFIED OK at both optimization levels. Both corruption controls passed."
+      }
+    ],
+    "claim_dispositions": [
+      {
+        "statement": "BJK Theorem 3.1 hypotheses and instability-index formula are correctly identified as printed.",
+        "disposition": "supported_with_caveats",
+        "notes": "ESTABLISHED. Verified against arXiv:1207.3764v1, §1, Lemma 2.1 and Theorem 3.1. The generalized-eigenspace interpretation needs R1."
+      },
+      {
+        "statement": "The inferred BJK equation, lemma and theorem numbering is correct.",
+        "disposition": "supported",
+        "notes": "DERIVATION. Independently counted the active TeX environments and checked the section numbering and labels."
+      },
+      {
+        "statement": "Theorem T's finite real setting meets the listed BJK hypotheses.",
+        "disposition": "supported",
+        "notes": "DERIVATION. Finite-dimensional compactness, the reduced inverse on the kernel complement, identity leading operator, vanishing skew compression and the normalized constraint S/‖Φ‖² give the stated checks. No continuum conclusion follows."
+      },
+      {
+        "statement": "Giulini's classical Laue theorem assumes symmetry, omitted in P08.",
+        "disposition": "supported",
+        "notes": "ESTABLISHED. Retrieved arXiv:1808.09320v1, classical theorem, TeX lines 953–983."
+      },
+      {
+        "statement": "P08 cannot add symmetry without breaking C33.",
+        "disposition": "unsupported",
+        "notes": "NUMERICAL_OBSERVATION. The independent scratch mutation preserved the anchor and baseline verdicts."
+      },
+      {
+        "statement": "LPS2018 supports the revised conserved-charge wording.",
+        "disposition": "supported",
+        "notes": "ESTABLISHED. Retrieved arXiv:1805.11929v2, Introduction, TeX lines 145–152."
+      },
+      {
+        "statement": "Deser1970 supports P12's self-coupling argument.",
+        "disposition": "supported",
+        "notes": "ESTABLISHED. Retrieved arXiv:gr-qc/0411023v3, Introduction and Metric Field discussion. The sentence describes an argument without claiming uniqueness."
+      },
+      {
+        "statement": "The checker, sentence diff, register tags and control verdicts reproduce.",
+        "disposition": "supported",
+        "notes": "NUMERICAL_OBSERVATION. The pre/post runs and C32 mutation reproduced the reported outcomes."
+      },
+      {
+        "statement": "The current patch respects write scope and preserves frozen checks.",
+        "disposition": "supported_with_caveats",
+        "notes": "DERIVATION. All nine patch paths are authorized. The reported scratch execution is consistent with the evidence. Historical transient filesystem writes cannot be independently reconstructed from the patch."
+      },
+      {
+        "statement": "The work bears neither for nor against the foundational hypothesis.",
+        "disposition": "supported",
+        "notes": "DERIVATION. This review concerns citation fidelity, finite-dimensional mathematical interpretation and article verification only."
+      }
+    ],
+    "independence_note": "I independently retrieved and hashed the six source objects, checked the BJK metadata and cited passages, reconstructed the pre-edit publication files, reran the article, control, register and mandatory checks in scratch, and re-derived the finite-dimensional compression and hypothesis checks. I tested the Jordan-chain counterexample and a separate P08 mutation. I did not inspect protected submissions or change durable repository files."
+  },
+  "note": "Recorded verbatim by the lab runner from its local invocation log, under owner decision OD-003 (option A). This record is provenance only. It does not change the status of any claim; claims-register updates require a reviewed lab PR.",
+  "revision_note": "This review is of an earlier revision whose patch is not the integrated one; the integrated revision has its own record."
+}
