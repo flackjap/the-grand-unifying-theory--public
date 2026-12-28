@@ -1,0 +1,6 @@
+claim,verdict,evidence,command,qualification
+B2-01,CONFIRMED-WITH-QUALIFICATION,source_rows.csv and rounding.csv,sh sim/lab/b2b1_xverify-t1228-a581a6/reproduce.sh,2026-12-28 post-hoc. Three Q E ratio excesses at fixed printed frequency only. All compatible with ±5e-6 frequency rounding and decimal re-rounding including 0.98205 to 0.9821
+B2-12,CONFIRMED,local_slopes.csv,sh sim/lab/b2b1_xverify-t1228-a581a6/reproduce.sh,See also sim/e7_radial.cpp lines 474–477
+B2-13,CONFIRMED-WITH-QUALIFICATION,lowfreq.csv and controls.log,sh sim/lab/b2b1_xverify-t1228-a581a6/reproduce.sh,Independent to .036 only. Archive extrema checked by reading rows
+B2-18,CONFIRMED,controls.log,sh sim/lab/b2b1_xverify-t1228-a581a6/reproduce.sh,Scope comparison with B2 D5 and sections 6–8
+B1-05,CONFIRMED-WITH-QUALIFICATION,b1_excursion.csv,sh sim/lab/b2b1_xverify-t1228-a581a6/reproduce.sh,Endpoint exclusivity contradicted

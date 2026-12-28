@@ -1,0 +1,11 @@
+  ok  B6D-16   verdict '**FAILS** (BOUND-FAILS)' = BOUND-FAILS
+  ok  B6D-21   verdict '(FAIL against' = origin=FAIL
+  ok  B6D-29   verdict 'BOUND-FAILS-IN-LIMIT' = BOUND-FAILS-IN-LIMIT
+artifact B6d-s2b task t1210-829561 cited r0 | accepting t1210-829561/r0-claude-inv192.json | NOT VALID (B6d-s2b: gate.csv differs from data/lab/b6d/stage2b/SHA256SUMS.txt:1-9; B6d-s2b: control.csv differs from data/lab/b6d/stage2b/SHA256SUMS.txt:1-9; B6d-s2b: pilot.csv differs from data/lab/b6d/stage2b/SHA256SUMS.txt:1-9; B6d-s2b: ladder.csv differs from data/lab/b6d/stage2b/SHA256SUMS.txt:1-9; B6d-s2b: verdict.csv differs from data/lab/b6d/stage2b/SHA256SUMS.txt:1-9; B6d-s2b: drift.csv differs from data/lab/b6d/stage2b/SHA256SUMS.txt:1-9; B6d-s2b: timing.csv differs from data/lab/b6d/stage2b/SHA256SUMS.txt:1-9) | merge: PR #69 @ 9a2072c26051 matches record (docs/research/daily-reports/2026-12-10-lab-20261210-1500-3482.md:217) | unchanged since review: FAILED (9 files vs data/lab/b6d/stage2b/SHA256SUMS.txt:1-9); artifact prose unverified
+FAIL: review records of task t1226-724016 are not accounted for in the mapping file
+FAIL: review records of task t1227-31ebee are not accounted for in the mapping file
+FAIL: review records of task t1227-9152cc are not accounted for in the mapping file
+FAIL: review records of task t1227-9a6c4f are not accounted for in the mapping file
+FAIL: review records of task t1227-f299fd are not accounted for in the mapping file
+RESULT: FAIL (5 problems)
+exit 1

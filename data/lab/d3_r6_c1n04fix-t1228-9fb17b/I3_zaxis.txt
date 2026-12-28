@@ -1,0 +1,23 @@
+I3: D_spec on the z-axis, kt=(0,0,kz), entries as polynomials in kz (s = kz^2):
+  [4, -1*kz^2 + 4, 4, 0, 0, 0]
+  [-1*kz^2 + 4, 4, 4, 0, 0, 0]
+  [4, 4, 10*kz^2 + 4, 0, 0, 0]
+  [0, 0, 0, 1*kz^2, 0, 0]
+  [0, 0, 0, 0, 5*kz^2, 0]
+  [0, 0, 0, 0, 0, 5*kz^2]
+I3: det(mu - D_spec) == (mu-s)^2 (mu-5s)^2 (mu^2-(12+9s)mu+s(76-10s)) identically: True
+I3: D_spec [1, -1, 0, 0, 0, 0] = 1*kz^2 * TT+ (xx-yy) : True
+I3: D_spec [0, 0, 0, 1, 0, 0] = 1*kz^2 * TTx (xy) : True
+I3: D_spec [0, 0, 0, 0, 1, 0] = 5*kz^2 * yz : True
+I3: D_spec [0, 0, 0, 0, 0, 1] = 5*kz^2 * zx : True
+I3: mixed mode omega^2(s) series = (0) s^0 + (19/3) s^1 + (-121/54) s^2 + (-1331/1944) s^3 + (14641/69984) s^4
+I3: mixed-mode slope = 19/3 ; gapped mode limit at s->0 = 12 + 9*0 - 0 = 12
+I3: D_pkt (symbol of ported compute_acc):
+  [4, -1*kz^2 + 4, 4, 0, 0, 0]
+  [-1*kz^2 + 4, 4, 4, 0, 0, 0]
+  [4, 4, 10*kz^2 + 4, 0, 0, 0]
+  [0, 0, 0, 1*kz^2, 0, 0]
+  [0, 0, 0, 0, 10*kz^2, 0]
+  [0, 0, 0, 0, 0, 10*kz^2]
+I3: D_pkt yz,zx diagonal = 10 s : True ; D_pkt - D_spec == diag(0,0,0,0,5s,5s): True
+I3 RESULT: AGREE

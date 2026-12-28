@@ -32,12 +32,12 @@ secondary_reserve_fraction = 0.25   # keep this share of codex/agy weekly budget
 # Weekly self-imposed caps for secondary providers (estimated invocations; providers do not
 # expose reliable remaining-quota values to scripts). Owner can tune these.
 [weekly_caps]
-# Owner decision 2026-12-14 (OD-008 option C, milestone-period capacity): Codex 64 and Antigravity 32 a
-# week, raised from 24 (owner approval 2026-12-06). These are maximums, not targets. The approved policy's
-# daily ceilings still apply (6 each until a v0.7 policy is approved). The restoration date after
-# 2026-12-31 awaits the owner's confirmation; until then these values are not permanent.
-codex = 64
-antigravity = 32
+# Restored on 2026-12-28 to the values of the owner approval of 2026-12-06. The milestone-period raise to
+# Codex 64 and Antigravity 32 (OD-008 option C, applied 2026-12-17) was a temporary window that has
+# expired, and the owner's handoff of 2026-12-26 asks that expired authority not be extended silently.
+# With the daily ceilings of 6, at most 24 a week can be used before 2026-12-31 anyway.
+codex = 24
+antigravity = 24
 
 [providers.claude]
 binary = "~/.local/bin/claude"

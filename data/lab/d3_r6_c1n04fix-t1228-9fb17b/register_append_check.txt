@@ -1,0 +1,4 @@
+pre register bytes   501847, lines     1530; post bytes   504571, lines     1532
+post register starts with the full pre register byte-for-byte: yes
+headings ('#' lines) added to the register: 0
+appended non-empty lines: 1

@@ -1,0 +1,10 @@
+sentences pre=244 post=244
+changed sentence indices (zero-based): [137, 138]
+--- [137] PRE : A related difficulty appeared in a different family studied by the project [reg-unrev: C1N-04] [UNREVIEWED – not eligible for release text].
++++ [137] POST: A related difficulty appeared in one construction from another family the project studied [reg-unrev: C1N-04] [UNREVIEWED – not eligible for release text].
+--- [138] PRE : In a cubic lattice of tensor links, penalty terms intended to remove unwanted extra modes did not keep the simulated evolution on the required constraint surface, so those modes were not removed in that implementation [reg-unrev: C1N-04] [UNREVIEWED – not eligible for release text].
++++ [138] POST: In that cubic lattice of tensor links, the penalised update rule does not keep every state on the constraint surface; the simulation actually run stayed on it because it started in a subspace the rule preserves [reg-unrev: C1N-04] [UNREVIEWED – not eligible for release text].
+per-sentence tag lists identical: True
+total tags pre=191 post=191
+changed file lines (1-based): [71] ; line counts pre=128 post=128
+post article mentions "tachy": False

@@ -1,0 +1,179 @@
+{
+  "schema": "gutlab-review-record/1",
+  "task_id": "t1228-9656a5",
+  "task_title": "C1N-04 independent cross-provider verification: does C3's penalised lattice evolution leave the constraint surface in the simulation actually run, and are the three article sentences that cite C1N-04 ",
+  "track": "C",
+  "task_author_provider": "antigravity",
+  "reviewer_provider": "claude",
+  "reviewer_model": "claude-opus-5-5",
+  "reviewer_session": "1e207b4a-8384-4edf-994f-ec153b2f7b39",
+  "invocation_id": 742,
+  "reviewed_at": "2026-12-28T08:48:04+01:00",
+  "independence": "cross-provider",
+  "revision": 0,
+  "reviewed_patch_sha256": "9ed3d95d6d8c9b2ef8e2a542aa79d96fb5346378dbc3effca22a3c23b93405c2",
+  "integrated_revision": true,
+  "commit_sha": "dedad2428779954b8fdb138909d950178a844559",
+  "pr": "https://github.com/flackjap/the-grand-unifying-theory/pull/168",
+  "verdict": "accept",
+  "review": {
+    "verdict": "accept",
+    "summary": "The author's technical results hold up under independent re-derivation and re-execution, and I found no critical or major problems. I checked by hand from sim/c3_emergent_spin2.cpp the spectral symbol for k along z (zz = 4+10s, yz/zx = 5s, xx/yy cross term = 4−s, xy = s) and the packet symbol (yz/zx = 10s). The §12.3 counterexample checks out (stiffness +8, acceleration −8), as does the 2×2 non-TT block with Tr = 12+9s and det = s(76−10s), so ω₄² < 0 for 38/5 < s ≤ 12. The general positivity threshold λ_tr(2λ_G−1) > 12λ_G (λ_tr > 120/19 at λ_G = 10) is correct. So are the one-step Velocity-Verlet value −1579/4000 and the TT-subspace invariance argument, including IEEE sign-symmetry. reproduce.sh reproduces every committed data file byte-for-byte. The historical binary, which I compiled and ran myself, reproduces stdout SHA-256 4e5fb21d…, and its leakage fields are 0.0e+00 as in the C3 document. My own harness, built on C3's own operator and Jacobi solver, gives ω₄²(π,π,π) = −4.249514 and 0 sign mismatches over 20,000 random BZ points against the s > 38/5 criterion. Repository checks pass on a scratch copy. The patch is 15 new text files, all inside scope_paths. It edits no existing, frozen or draft file, and cites no references. The V5 verdicts are defensible under the sealed precedence order. Remaining issues are minor: (1) the s² coefficient of ω₄² in the REPORT text is wrong (−235/108 instead of −121/54); (2) one of control C2's three indicators is uninformative by construction, and its 'E(0)=0' description is inaccurate; (3) the MISSING-PREMISE basis for the C1N-04 register cell mixes in items that are corrections rather than truth-flipping premises, and its 'minimal' wording is not minimal; (4) the ERROR-FOUND verdict on ART-S2 depends on one reading of 'the simulated evolution', and the alternative reading is not addressed; (5) the seal order cannot be checked from this snapshot. Suggested strengthening: the bare Einstein stencil satisfies k_i(Dh)_ij ≡ 0, so the penalties themselves cause the departure from the surface. I confirmed this exactly and with a penalty-toggle control.",
+    "findings": [
+      {
+        "id": "F1",
+        "severity": "minor",
+        "target": "research/track-c/C1N04-xverify-t1228-9656a5/REPORT.md §5.1 (mode-table row 4 and the paragraph after it)",
+        "finding": "The second-order IR coefficient of ω₄²(s) is wrong. The REPORT gives ω₄² = (19/3)s − (235/108)s² + O(s³). The correct coefficient is −121/54 = −242/108. The explanation that the 'finite-s curvature term −(235/108)s ≈ −0.1573' accounts for 6.33333 → 6.16780 inherits the error (the correct value is ≈ −0.1620, and higher orders account for the rest). The error is in hand-written REPORT text only. No script output, data file or headline claim depends on it.",
+        "evidence": "Substitute μ = a1 s + a2 s² into μ² − (12+9s)μ + s(76−10s) = 0. Order s gives a1 = 19/3. Order s² gives a1² − 12a2 − 9a1 − 10 = 0, so a2 = −121/54. Checked in exact Fractions in $LAB_SCRATCH/rev_own (a2 = −121/54 = −2.2407). The string '235/108' appears in no script or data file.",
+        "confidence": "high",
+        "requested_action": "Correct the coefficient to −121/54 and the numeric illustration to ≈ −0.162·… (or drop the second-order term)."
+      },
+      {
+        "id": "F2",
+        "severity": "minor",
+        "target": "Control C2 (sim/lab/c1n04_xverify-t1228-9656a5/run_controls.py run_control_c2; controls.csv; REPORT §7; PREREG §4)",
+        "finding": "Of the three C2 indicators, max|Tr h| does not show that the measure detects departure from the surface. The injected bump h_xx = h_yy = 1e-3·env already carries trace 2e-3·env at t = 0, so a nonzero final trace is there by construction. All three diagnostics are also read only at the final time (code :238–248 runs after the loop). In addition, the description '(E(0)=0)' is inaccurate. E(0) is the nonzero TT packet velocity, and only the added perturbation has zero momentum. Δ_iE_ij(0) = 0 still holds because E(0) is TT. The control passes on the two genuinely dynamical indicators (max|long| from generated h_zz, and |Δ_z E_zz|), which meets the task's 'trace or longitudinal' requirement.",
+        "evidence": "run_controls.py:58–66 adds the bump to h[n][0], h[n][1] only and leaves ht as the TT packet. Reviewer re-run of the same bump: max|Tr h| = 1.5e-03 at every k0 with λ_tr = 4. With λ_tr = λ_G = 0 the trace grows without bound, while h_zz and E_zz stay exactly 0. So Tr h is not a constraint-departure indicator.",
+        "confidence": "high",
+        "requested_action": "Say that max|long| and |Δ_zE_zz| are the discriminating indicators and that max|Tr h| is nonzero by construction. Correct the 'E(0)=0' wording to 'zero added momentum (E(0) is TT)'."
+      },
+      {
+        "id": "F3",
+        "severity": "minor",
+        "target": "REPORT §8.1 / verdicts.csv C1N-04-CELL basis and proposed wording",
+        "finding": "The MISSING-PREMISE verdict is correctly supported by omission (i): general initial data versus the TT-initialised run. But the basis also lists (ii) the gapless/gapped/tachyonic spectral classification and (iii) the factor-of-2 packet/spectral mismatch as premises 'whose omission makes the cell false or misleading'. Neither flips the truth value of the cell's claim. Under PREREG rule 4 they are precision corrections. The proposed 'minimal' replacement is several times longer than the original sentence. It adds new, unreviewed findings, the 3D-BZ tachyonic region and the factor of two, into a register Claim cell, which goes beyond minimal correction.",
+        "evidence": "PREREG §3 rule 3 vs rule 4 definitions; REPORT §8.1 Basis items (ii), (iii); proposed wording in REPORT:235.",
+        "confidence": "medium",
+        "requested_action": "State that the verdict rests on (i). Move (ii) and (iii) to non-binding notes. Give a genuinely minimal replacement (e.g. insert 'for general initial data on that surface; C3's TT-initialised packet run stayed on it by TT-subspace invariance'), with the extra findings proposed separately if wanted."
+      },
+      {
+        "id": "F4",
+        "severity": "minor",
+        "target": "REPORT §8.3 / verdicts.csv ART-S2",
+        "finding": "The ERROR-FOUND verdict depends on reading 'the simulated evolution' as 'the evolution C3 actually executed'. On that reading the sentence is false: the only time evolution C3 ran (TEST C3-2) stayed on Δ_iE_ij = 0, and TEST C3-1 is a diagonalisation, not an evolution. An admissible alternative reading is 'the evolution rule implemented in the simulation code'. On that reading the sentence is true but under-qualified, which would be MISSING-PREMISE. The task asks for verdicts under each admissible reading, and the report does not discuss this alternative. The ERROR-FOUND choice remains defensible: the PREREG rule-2 example anticipates exactly this case and the literal reading is the natural one for lay readers.",
+        "evidence": "POPULAR_SCIENCE_ARTICLE.md:71 sentence 2; PREREG §3 rule 2 example; TASK.json assumption 2 ('gives verdicts under each reading').",
+        "confidence": "medium",
+        "requested_action": "Add one paragraph recording the alternative reading, the verdict under it (MISSING-PREMISE), and why the first-applicable rule selects ERROR-FOUND."
+      },
+      {
+        "id": "F5",
+        "severity": "suggestion",
+        "target": "REPORT §3 / §8 (V2 and the wording proposals)",
+        "finding": "The report does not say that the bare discrete Einstein stencil preserves the constraint for all data: it satisfies the linearised Bianchi-type identity k̃_i M_ij(h) ≡ 0, so Δ_iE_ij = 0 is preserved for arbitrary h. Departure from the surface is therefore caused by the penalties themselves. In the 1D packet with transverse-trace data, it is caused specifically by the 2λ_tr Tr⊥–L_zz coupling. This supports the register/article phrasing that attributes the failure to 'the penalties', and sharpens it from 'do not keep' to 'drive the evolution off'.",
+        "evidence": "Reviewer exact check ($LAB_SCRATCH/rev_own/gauss.py, 200 random exact (k̃,h)): bare → k_i(Dh)_ij ≡ 0; trace-only, gauss-only and C3 penalties → nonzero. Packet re-run with the bump: λ_tr = 0 (with or without λ_G) gives max|long| = 0 and E_zz = 0; λ_tr = 4 gives nonzero E_zz and h_zz.",
+        "confidence": "high",
+        "requested_action": "Optionally add this as a DERIVATION (premise :63–92) and use it in the proposed wording."
+      },
+      {
+        "id": "F6",
+        "severity": "minor",
+        "target": "PREREG.md seal ordering",
+        "finding": "I verified the integrity of the PREREG hash (b82729e6… matches). Whether it was sealed before any script existed cannot be checked from this snapshot: there is no git history, and every file carries the same mtime. The claim rests on the author's command log.",
+        "evidence": "shasum matches PREREG.sha256.txt; stat shows identical 08:48:04 mtimes for all patch files.",
+        "confidence": "high",
+        "requested_action": "At integration, confirm commit ordering (PREREG and seal committed before the scripts), or record that the ordering rests on the author's log."
+      },
+      {
+        "id": "F7",
+        "severity": "suggestion",
+        "target": "REPORT §1(b), §4, §6 CC-4",
+        "finding": "V3 compares final-time, h-only diagnostics (max over sites of |Tr h| and |h_zz|, |h_yz|, |h_zx| at T = 180). On its own it shows neither all-times confinement nor Δ_iE_ij = 0. Those follow from the V2(b) derivation, which the report does state. CC-4 also lists 'Zero leakage (<1e-15)' as a comment/code conflict, but the code does produce zero leakage. The problem is the implied attribution, not a factual mismatch.",
+        "evidence": "sim/c3_emergent_spin2.cpp:237–248 (measurement after the loop, h only).",
+        "confidence": "high",
+        "requested_action": "Add a sentence to the V3 row saying the all-steps and E-sector statements rest on V2(b), and rephrase CC-4 as an attribution issue."
+      }
+    ],
+    "reproduced": [
+      {
+        "cmd": "bash sim/lab/c1n04_xverify-t1228-9656a5/reproduce.sh (run in scratch copy $LAB_SCRATCH/rev_repo)",
+        "matched": true,
+        "notes": "Exit 0 in about 3 s. PREREG seal OK. All 7 data files (symbol_exact.txt, invariance.txt, historical_run_meta.txt, comparison.csv, bz_sign.csv, controls.csv, verdicts.csv) are byte-identical to the committed ones (verdicts.csv is hand-written and not regenerated). Controls 4/4 PASS."
+      },
+      {
+        "cmd": "g++ -O3 -std=c++17 sim/c3_emergent_spin2.cpp -o $LAB_SCRATCH/rev_own/c3hist && ./c3hist > out.txt && shasum -a 256 out.txt",
+        "matched": true,
+        "notes": "Independent of the author's script. SHA-256 4e5fb21dc909da75c3b6b3bbe00a0960c2bf89f9adc4bca0a0ba8103b8c446a9. All TEST C3-2 rows show max|Tr h| = 0.0e+00 and max|long| = 0.0e+00, matching docs/Faza_C3…:152–155. Mode table 5.00000 / 6.16780 / 168.77 reproduced. Apple clang 21.0.0."
+      },
+      {
+        "cmd": "$LAB_SCRATCH/rev_own/harness (C3's own build_lattice_dyn_matrix + jacobi_eigen6 at BZ points and a 20,000-point random scan)",
+        "matched": true,
+        "notes": "Discriminating control for V4. ω₄² = −4.249514 at (π,π,π) and −0.379240 at (π,π,0), positive at X, at Z and on the 1D slice. The sign changes between λ_tr = 6.3 (−0.028) and 6.4 (+0.151), consistent with 120/19 ≈ 6.316. Random scan: 5374 negative points, 5374 predicted by s > 38/5, 0 mismatches."
+      },
+      {
+        "cmd": "python3 -I -B $LAB_SCRATCH/rev_own/gauss.py",
+        "matched": true,
+        "notes": "Reviewer counter-check in exact Fractions. k̃_i(Dh)_ij ≡ 0 for the bare stencil; nonzero for the trace-only, Gauss-only and full C3 penalties. Supports the author's attribution to the penalties (see F5)."
+      },
+      {
+        "cmd": "scratch copies of C3 with the 1e-3 transverse-trace bump and (λ_tr, λ_G) ∈ {(4,10), (0,0), (4,0), (0,10)}",
+        "matched": true,
+        "notes": "With λ_tr = 4, E_zz and h_zz are excited (the author's C2 result is confirmed). With λ_tr = 0, h_zz and E_zz stay exactly 0 while the trace mode grows, which shows the max|Tr h| indicator is not discriminating (F2)."
+      },
+      {
+        "cmd": "Hand derivation from sim/c3_emergent_spin2.cpp:63–92, 212–235",
+        "matched": true,
+        "notes": "Confirmed: D_spec and D_pkt for k̃ ∥ z, the factor 2 on yz/zx, the counterexample +8/−8, the 2×2 block det s(76−10s) and Tr 12+9s, the one-step E_zz = −1579/4000 (s=1, dt=1/20), the 1D packet maximum eigenvalue 24+12√3, and the positivity threshold λ_tr(2λ_G−1) > 12λ_G. One mismatch: the series coefficient −235/108 should be −121/54 (F1)."
+      },
+      {
+        "cmd": "make verify; make replay-check; make stage0-verify (rsync scratch copy $LAB_SCRATCH/rev_check, excluding scratch and .lab)",
+        "matched": true,
+        "notes": "make verify: SUMMARY: 30 passed, 0 failed. make replay-check: REPLAY REGRESSION CHECKS: 82 passed, 0 failed; BOUNDARY SELF-TEST SUMMARY: 11/11 discriminating controls passed; --self-test-fail exited 1 as required. stage0-verify: VERIFIED OK, both optimization levels. All exit 0."
+      },
+      {
+        "cmd": "Patch scope audit (grep diff headers in .lab/PATCH.diff against scope_paths; binary, deletion and modified-file check)",
+        "matched": true,
+        "notes": "15 added files, all inside the three scope_paths. No binaries, deletions or modifications of existing files. 147,511-byte diff. sim/c3_emergent_spin2.cpp SHA unchanged."
+      }
+    ],
+    "claim_dispositions": [
+      {
+        "statement": "Exact V1: §12.3 counterexample gives zz stiffness +8 and acceleration −8 for D_spec and D_pkt; TT controls give 0; D_pkt − D_spec = diag(0,0,0,0,5s,5s)",
+        "disposition": "supported",
+        "notes": "Re-derived by hand from :63–92 and :212–222 and reproduced via the script. The factor-of-2 origin (missing ½ on yz/zx in compute_acc) is correctly described."
+      },
+      {
+        "statement": "V2(a): unprojected update rule does not preserve Δ_iE_ij=0 for general initial data (Fourier step value −1579/4000; real-space −3131/8000; R2 statements)",
+        "disposition": "supported",
+        "notes": "Fourier one-step value recomputed by hand, and the real-space values are consistent. Reviewer addition: the bare stencil does preserve the constraint, so it is the penalties that break it (F5)."
+      },
+      {
+        "statement": "V2(b): V_TT is an exact invariant subspace of D_pkt, D_spec and C3's Velocity-Verlet loop; C3's initializer lies in V_TT; the executed run stays on Tr h=0, h_long=0, Δ_iE_ij=0 for all steps by invariance, not by penalty enforcement",
+        "disposition": "supported",
+        "notes": "Induction checked against :187–235, including the IEEE sign-symmetry of the ±c_p/√2 initialisation and the lap operations. The empirical 0.0e+00 output is consistent with it. The all-steps and E-sector statements rest on the derivation, not on V3's final-time h diagnostics (F7)."
+      },
+      {
+        "statement": "V3: unmodified historical program reproduces stdout SHA-256 4e5fb21d…; 8/8 primary leakage fields IDENTICAL; 12/12 secondary fields identical at document precision",
+        "disposition": "supported",
+        "notes": "Reproduced independently with the same toolchain (Apple clang 21.0.0). Not tested under GCC/x86_64, which the author discloses."
+      },
+      {
+        "statement": "V4: non-TT eigenvalues 5s (×2), (12+9s ∓ √(144−88s+121s²))/2; 3 gapless longitudinal modes, 1 gapped; certified SO(3)-equivariance proof that ω₄² < 0 for 38/5 < s ≤ 12 (min 60−4√258); positivity requires λ_tr > 120/19",
+        "disposition": "supported_with_caveats",
+        "notes": "Closed forms, the sign result, the threshold and the matches to the C3 table are all confirmed, and an independent C3-solver BZ scan agrees. The SO(3) argument is sound (the operator is built from ε, δ and k̃ only). Caveat: the REPORT's O(s²) coefficient is wrong (F1). The tachyonic region applies to the 3D spectral operator, not to anything C3 evolved; the author scopes this correctly."
+      },
+      {
+        "statement": "All 4 preregistered controls pass (C1 sign flip, C2 non-TT leakage, C3A/C3B corrupted output DIFFERS)",
+        "disposition": "supported_with_caveats",
+        "notes": "All reproduced. C2's max|Tr h| indicator is non-discriminating by construction, and its 'E(0)=0' description is inaccurate. The control still passes on max|long| and |Δ_zE_zz| (F2)."
+      },
+      {
+        "statement": "V5 verdicts: C1N-04-CELL MISSING-PREMISE; ART-S1 CONFIRMED-WITH-CORRECTION; ART-S2 ERROR-FOUND; ART-S3 CONFIRMED",
+        "disposition": "supported_with_caveats",
+        "notes": "Defensible under the sealed precedence order. The CELL basis over-includes non-premise items, and its proposed wording is not minimal (F3). ART-S2 needs the alternative reading recorded (F4). ART-S1 could equally be CONFIRMED, since S3 already supplies the N3 scope; this does not affect acceptance."
+      },
+      {
+        "statement": "make verify / replay-check / stage0-verify all pass on a clean scratch copy",
+        "disposition": "supported",
+        "notes": "Re-run independently with the same summary lines. The exact head-SHA run remains an integration obligation (no git metadata)."
+      },
+      {
+        "statement": "MODEL_ASSUMPTION: executable code defines C3; constraint surface read as Δ_iE_ij=0 with E = ḣ under readings R1/R2; N3 scope restricted to C3's construction with λ_tr=4, λ_G=10",
+        "disposition": "supported",
+        "notes": "Scope statements are consistently restricted and nothing is generalised to lattices or the foundational hypothesis. No references or novelty claims."
+      }
+    ],
+    "independence_note": "Steps I took independently of the author's scripts. (1) Re-derived from sim/c3_emergent_spin2.cpp, by hand: the k̃∥z symbols of both operators, the counterexample values, the 2×2 non-TT block (trace, determinant, general λ positivity threshold), the one-step Velocity-Verlet E_zz value, the packet maximum eigenvalue and the ω₄² IR series. The series check found error F1. (2) Compiled and ran the unmodified historical program myself and matched the stdout SHA and leakage fields. (3) Wrote a C++ harness that calls C3's own build_lattice_dyn_matrix and jacobi_eigen6 to check the BZ sign result at high-symmetry points, across λ_tr ∈ {4, 6, 6.3, 6.4}, and on a 20,000-point random scan. (4) Wrote an exact-Fraction check that the bare stencil satisfies k̃_i(Dh)_ij ≡ 0 while each penalty violates it. (5) Ran scratch C3 variants with the penalties toggled, as a discriminating control on C2. (6) Ran make verify, make replay-check and make stage0-verify on my own scratch copy. (7) Audited the patch for scope, binaries and edits to frozen files, and checked the PREREG hash. I also ran the author's reproduce.sh on a scratch copy and confirmed byte-identical outputs. I did not run on GCC/x86_64. Seal-before-script ordering is not verifiable in this snapshot. All my files are under data/lab/scratch/ (rev_repo, rev_own, rev_check)."
+  },
+  "note": "Recorded verbatim by the lab runner from its local invocation log, under owner decision OD-003 (option A). This record is provenance only. It does not change the status of any claim; claims-register updates require a reviewed lab PR."
+}

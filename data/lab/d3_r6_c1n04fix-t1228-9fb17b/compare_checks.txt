@@ -1,0 +1,5 @@
+check_article post: ['RESULT: PASS (0 failures)'] | ['body word count: 5000 (range 3000-5000)']
+check_article pre : ['RESULT: PASS (0 failures)'] | ['body word count: 4998 (range 3000-5000)']
+controls: pre 51/52 rejected, post 51/52 rejected; verdicts identical: True; non-discriminating pre ['C33'] post ['C33']
+check_register FAIL lines: pre 10 post 10; new 0, gone 0, of which not hash-only 0
+COMPARE RESULT: OK

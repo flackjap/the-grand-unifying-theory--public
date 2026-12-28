@@ -1,0 +1,2 @@
+72b34fdaf5fb8b002b12cfdf8ef5339352e5574de77f2e24ed20c5f56e0f6c85  research/track-b/B6c-two-body-force-convergence/reexec-g6gap-t1228-0df755/PREREG.md
+# hashed at 2026-12-28T13:25:18Z (UTC), before any build or sweep of this task

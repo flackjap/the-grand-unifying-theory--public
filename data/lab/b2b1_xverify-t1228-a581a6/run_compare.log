@@ -1,0 +1,6 @@
+source_rows.csv byte-identical
+rounding.csv byte-identical
+local_slopes.csv byte-identical
+lowfreq.csv byte-identical
+b1_excursion.csv byte-identical
+controls.log byte-identical

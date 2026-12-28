@@ -1,0 +1,14 @@
+line,ordinal,topic,verdict,replacement
+47,1,B2-01,HOLDS-AS-WORDED,
+47,2,B2-15 and B2-43,HOLDS-AS-WORDED,
+47,3,B2-16,HOLDS-AS-WORDED,
+49,1,stability question,HOLDS-AS-WORDED,
+49,2,B2-18,HOLDS-AS-WORDED,
+57,1,B1-05 correction,HOLDS-AS-WORDED,
+57,2,B1-05 exclusivity,ERROR-FOUND,The core charge changed by less than 0.003% at the final time but the largest sampled excursion exceeded that bound.
+91,1,corrections,HOLDS-AS-WORDED,
+91,2,B2-12,HOLDS-AS-WORDED,
+91,3,B2-13 and ambiguous H 200 versus H 56,NEEDS-REWORDING,The earlier table sampled frequencies down to about 0.22. Later calculations found solutions at much lower frequencies.
+91,4,C1A-08 record only,HOLDS-AS-WORDED,
+91,5,B6C-05 and B6C-12 record only,HOLDS-AS-WORDED,
+91,6,B6D-16 and B6D-17 and B6D-31 record only,HOLDS-AS-WORDED,

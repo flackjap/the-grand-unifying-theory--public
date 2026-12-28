@@ -1,0 +1,185 @@
+{
+  "schema": "gutlab-review-record/1",
+  "task_id": "t1228-a581a6",
+  "task_title": "B2/B1 independent cross-provider recomputation of the article-cited UNREVIEWED radial-branch claims (B2-01, B2-12, B2-13, B2-18, B1-05) and verdicts on the article sentences that cite them (size-bound",
+  "track": "B",
+  "task_author_provider": "codex",
+  "reviewer_provider": "claude",
+  "reviewer_model": "claude-opus-5-5",
+  "reviewer_session": "b2fcdd04-47b5-44cf-bae3-d298a8bb991b",
+  "invocation_id": 758,
+  "reviewed_at": "2026-12-28T12:12:24+01:00",
+  "independence": "cross-provider",
+  "revision": 0,
+  "reviewed_patch_sha256": "353b55a7d9771084755207d34d580f8405d205813d019c33a7de103a1006ac52",
+  "integrated_revision": false,
+  "commit_sha": null,
+  "pr": null,
+  "verdict": "revise",
+  "review": {
+    "verdict": "revise",
+    "summary": "The science mostly holds up, but two things need fixing before acceptance.\n\nI checked the new radial solver term by term: field equations, Newton Jacobian and residual, Numerov stencil, boundary rows, Simpson weights, exterior tail, extrapolation of the central fields, and the Q/E definitions against H:100–131. It is correct and structurally independent of the B2 and historical shooting codes.\n\nWhat reproduced:\n- `reproduce.sh` regenerates every table byte for byte.\n- The solver agrees with the B2 archive to better than 1e-6 at the six historical rows. It also agrees to about 1e-10 at archived low-frequency rows the author never solved (0.036627, 0.054565 and 0.018960).\n- I independently confirmed the B2-12 secant reading (sim/e7_radial.cpp:476), the 53.158% maximum and the B1-05 maxima (0.00517345% and 0.00513897% at t=46.25).\n- The patch stays inside its scope paths: 16 text files, no binaries, no frozen file touched, input hashes unchanged.\n\nProblems that need revision:\n1. **Major, B2-01.** The author's error budget leaves out a term they named but never quantified. The historical code outputs ω̃=1/s_inf and prints it with %.5f, so each source row's true ω̃ is only known to ±5e-6. Across that interval every flagged excess disappears:\n   - At ω̃≈0.2185265, all archived row-1 values are reproduced at once.\n   - The row-6 E/Q excess is a double-rounding artifact: 0.982049 → archived 0.98205 → printed 0.9821.\n\n   So the REPORT's statement that the excess margin \"exceeds the estimated error by over three orders of magnitude\" is misleading. The preregistered count of three still holds under the rule as sealed, but it needs this disclosed qualification, which also bears on the register's \"cause is not identified\".\n2. **Major, mandatory checks.** The author did not run the three mandatory repository checks and reported the task as partial. That is a literal failure criterion. I ran them in a scratch copy and all three exit 0, but the author's REPORT must record the summary lines.\n\nMinor points:\n- The historical wording \"kroz ceo opseg\" (\"throughout the whole range\") is weaker evidence against an endpoint reading than the REPORT suggests.\n- The 0.5% tolerance for the central fields was ill-posed at σ(0)=0.0022. This was disclosed honestly.\n- The negative control covered only a grossly under-resolved solve. I added an iteration-capped solve and a short-domain solve; both were correctly flagged invalid.\n- The seal's timing cannot be verified because there is no Git metadata.",
+    "findings": [
+      {
+        "id": "F1",
+        "severity": "major",
+        "target": "REPORT.md §Claim decisions B2-01; claim_verdicts.csv B2-01; source_rows.csv excess flags",
+        "finding": "The B2-01 over-rounding analysis leaves out the rounding of the historical output frequency, and that term is larger than every excess margin. The historical solver fixes sigma_c, computes omega_hat=1/s_inf as an output (sim/e7_radial.cpp:110-113, 266) and prints it with %8.5f (:449). The true historical ω̃ is therefore known only to ±5e-6. Within that interval every flagged excess vanishes, including the two extra σ(0) excesses. Separately, the E/Q excess at 0.94858 is a double-rounding artifact: true 0.9820490 → archived 0.98205 (data/lab/b1/original.txt:18) → printed 0.9821. The REPORT's sentence that the last ratio's 'excess margin exceeds the estimated error by over three orders of magnitude' is technically true for solver error only, and misleading. It also bears on the register's 'cause is not identified' and on B2's untested RK4 hypothesis.",
+        "evidence": "Reviewer run of the author's binary at ω±5e-6 (h=0.02, b=48):\n- 0.218525 gives Q=324.37968 and E=121.36738, both inside the printed half-unit intervals of 324.38 and 121.37.\n- Interpolating to ω≈0.2185265 gives Q≈324.375, E≈121.3664, E/Q≈0.374154, σ0≈0.002185 and f0≈0.600698. That matches every archived row-1 value in original.txt:9 (324.375, 121.366, 0.37415, 0.0022, 0.6007).\n- Row 6: E/Q spans 0.9820472–0.9820508 over ±5e-6. The archived 0.98205 is consistent. The doc's 0.9821 is a second rounding of it.\n- Row 5: ω≈0.829824 reproduces archived σ0 0.6805, Q 15.967, E 14.904 and E/Q 0.93343.",
+        "confidence": "high",
+        "requested_action": "Keep the preregistered count (three excesses at fixed printed ω), but add a dated post-hoc note to the REPORT and to the B2-01 qualification:\n- Under ±5e-6 output-frequency rounding, none of the excesses is distinguishable from rounding.\n- The 0.94858 E/Q excess is explained by double rounding from the archived 5-digit value.\n\nRemove or qualify the 'three orders of magnitude' sentence. Optionally add a table of ω-interval enclosures."
+      },
+      {
+        "id": "F2",
+        "severity": "major",
+        "target": "REPORT.md §Verification (OPEN_QUESTION operational completion); AUTHOR_RESULT status partial",
+        "finding": "The author did not run make verify, make replay-check or make stage0-verify. The task lists 'Any of the three mandatory checks fails or is not run' as a failure criterion and requires their summary lines in REPORT.md. The author's rationale ('reserved for integration per invocation instructions') does not appear in TASK.json. I re-ran all three in a scratch copy of the patched tree and they pass, so this is fixable.",
+        "evidence": "Reviewer runs in data/lab/scratch/rev/tree:\n- make verify: SUMMARY 30 passed, 0 failed (rc 0).\n- make replay-check: replay 82 passed, 0 failed; boundary self-test 11/11 controls passed; self-test-fail exited 1 as required (rc 0).\n- make stage0-verify: VERIFIED OK at both optimization levels, plus the corruption self-test (rc 0).",
+        "confidence": "high",
+        "requested_action": "Run the three checks on the final tree, outside the scoped directories or in scratch so that no build products are left behind. Record their summary lines in REPORT.md, and change the operational OPEN_QUESTION to a recorded result."
+      },
+      {
+        "id": "F3",
+        "severity": "minor",
+        "target": "REPORT.md article decision 91.3; sentence_verdicts.csv line 91 ordinal 3",
+        "finding": "The historical wording check understates how ambiguous the source is. H:200 says the solutions span 'ceo opseg unutrašnjih frekvencija ω̃∈[0.22,0.95]' ('throughout the whole range of internal frequencies'). That can reasonably be read as presenting [0.22,0.95] as the range, which implies endpoints. H:56 meanwhile claims (0,1). The source is internally inconsistent rather than plainly 'a sampled range'. NEEDS-REWORDING is still defensible, and the proposed replacement is acceptable.",
+        "evidence": "docs/Faza_A_B_Mikrodinamicki_Model_MFLS_E7.md:200 and :56",
+        "confidence": "medium",
+        "requested_action": "Quote the 'ceo opseg' phrase in the REPORT and state that it is ambiguous, and that H:56 contradicts an endpoint reading. Keep the verdict."
+      },
+      {
+        "id": "F4",
+        "severity": "minor",
+        "target": "PREREG.md tolerance on central fields; REPORT auxiliary five-field test",
+        "finding": "The preregistered 0.5% relative tolerance on σ(0) cannot be met at a value printed with two significant figures. 0.0022 has a half-unit of 2.3% relative, so the failure at 0.657% is an artifact of the criterion, not of the solver. The author disclosed it honestly as NOT-CONFIRMED and did not loosen the rule. Readers should be told why.",
+        "evidence": "source_rows.csv row 0.21853: sigma0_rel=0.00657, sigma0_round=inside",
+        "confidence": "high",
+        "requested_action": "Add one sentence explaining that the printed precision makes this relative tolerance unattainable for σ(0)=0.0022. Do not change the verdict."
+      },
+      {
+        "id": "F5",
+        "severity": "minor",
+        "target": "controls (tabulate.py coarse-solve control)",
+        "finding": "The negative control uses only h=1, which is grossly under-resolved. The task also asks for a loosely converged solve. I checked that case: an iteration-capped (2 Newton steps) solve and a short-domain solve (b=8) are both flagged invalid. A moderately coarse h=0.3 solve passes the 1e-5 validity thresholds, so the thresholds are fairly permissive. That does not affect the production results at h=0.02.",
+        "evidence": "Reviewer scratch runs:\n- it<2 build: valid=0 at 0.47403, 0.21853 and 0.94858, with virial defects up to 1.6e-3.\n- 0.47403 at h=0.02, b=8: valid=0.\n- 0.47403 at h=0.3: valid=1, gradient defect 9.3e-6.",
+        "confidence": "high",
+        "requested_action": "Add a loosely converged control (iteration cap or tolerance) to controls.log."
+      },
+      {
+        "id": "F6",
+        "severity": "suggestion",
+        "target": "tabulate.py assertions",
+        "finding": "The preregistered tolerances are enforced as Python asserts, for example max_archive_rel<1e-4 and the slope agreement checks. A failure would abort the run instead of producing a NOT-CONFIRMED row with diagnostics, which is the outcome the task asks for. Nothing was loosened.",
+        "evidence": "tabulate.py: assert r['max_archive_rel']<1e-4; assert abs(x/y-1)<.01 and abs(y/target-1)<.01",
+        "confidence": "high",
+        "requested_action": "Optionally record pass/fail per row instead of asserting."
+      },
+      {
+        "id": "F7",
+        "severity": "suggestion",
+        "target": "PREREG seal provenance",
+        "finding": "The reviewer cannot verify that the seal came before any scripts. The workspace has no Git metadata and every file shares the same mtime. The seal hash itself verifies, and the failed empty-file seal is disclosed.",
+        "evidence": "shasum -a 256 PREREG.md = d819c65c… matches PREREG.sha256.txt; ls -la shows identical timestamps",
+        "confidence": "medium",
+        "requested_action": "At integration, confirm the ordering from commit history or the session log."
+      }
+    ],
+    "reproduced": [
+      {
+        "cmd": "sh sim/lab/b2b1_xverify-t1228-a581a6/reproduce.sh (LAB_SCRATCH set; default c++/python3)",
+        "matched": true,
+        "notes": "Seal OK. All ten data files were byte-identical to the author's copies (compared against a scratch backup). The duplicate runs were byte-identical. The input hashes were unchanged. Runtime was about 1.6 s."
+      },
+      {
+        "cmd": "printf at 0.036626580414/0.054564555601/0.018960487483 | rad (author's binary, h=0.02 and 0.01, b=48)",
+        "matched": true,
+        "notes": "Discriminating control at archived B2 low-frequency rows the author did not target:\n- 0.036627: Q=13352.38490 against archive 13352.38490; E=929.97051 against 929.97051.\n- 0.054565: Q=5884.05868 against 5884.05869.\n- 0.018960: Q=51236.1763 against 51236.1761.\n\nAll valid. dE/dω=ω dQ/dω also checks at 0.0366."
+      },
+      {
+        "cmd": "rad at each historical ω ± 5e-6",
+        "matched": false,
+        "notes": "This is a counter-check, not a reproduction. With the output-frequency rounding of ±5e-6 included, all three B2-01 excesses and the two σ0 excesses fall inside their half-unit intervals (see F1)."
+      },
+      {
+        "cmd": "sed 's/it<40/it<2/' radial.cpp → loose build; rad with b=8 and h=0.3",
+        "matched": true,
+        "notes": "The loosely converged and short-domain solves are flagged invalid. h=0.3 passes, with an E/Q deviation of about 4e-6 relative."
+      },
+      {
+        "cmd": "python3 -I data/lab/scratch/rev/b1.py (independent B1-05 computation)",
+        "matched": true,
+        "notes": "Nine archived samples: maximum 0.005173% at t=60; t=0 and t=20 at 0%; t=160 at 0.00273%. Dense baseline: maximum 0.00513897% at t=46.25. 183 of 641 dense times fall below 0.003%."
+      },
+      {
+        "cmd": "sed -n 474,477p sim/e7_radial.cpp; grep omega_hat sim/e7_radial.cpp",
+        "matched": true,
+        "notes": "Backward secant between consecutive family members confirmed. Also confirmed that ω is an output (1/s_inf) printed at %.5f."
+      },
+      {
+        "cmd": "make verify (scratch copy of patched tree)",
+        "matched": true,
+        "notes": "SUMMARY: 30 passed, 0 failed; rc 0."
+      },
+      {
+        "cmd": "make replay-check (scratch copy)",
+        "matched": true,
+        "notes": "82 passed, 0 failed; boundary self-test 11/11; self-test-fail exited 1 as required; rc 0."
+      },
+      {
+        "cmd": "make stage0-verify (scratch copy)",
+        "matched": true,
+        "notes": "stage0-verify: VERIFIED OK at both optimization levels, plus the corruption self-test; rc 0."
+      },
+      {
+        "cmd": "shasum -a 256 -c data/lab/b2b1_xverify-t1228-a581a6/input_hashes_end.txt; patch file list",
+        "matched": true,
+        "notes": "All inputs OK. 16 files, all under scope_paths, no binaries, no frozen file touched."
+      }
+    ],
+    "claim_dispositions": [
+      {
+        "statement": "B2-01 CONFIRMED-WITH-QUALIFICATION: six Q, E and E/Q triples reproduce within 0.5% (maximum 4.0058e-4); exactly three excesses survive the solver error estimate.",
+        "disposition": "supported_with_caveats",
+        "notes": "The numbers reproduce and the count is correct under the preregistered rule. However, the solver-error-only budget leaves out the ±5e-6 rounding of the historical output frequency, which removes every excess, and the 0.94858 E/Q excess is a double-rounding artifact (F1)."
+      },
+      {
+        "statement": "B2-12 CONFIRMED: the historical slopes are backward secants; maximum deviation from the local derivative is 53.158%; all signs agree.",
+        "disposition": "supported",
+        "notes": "Code reading confirmed at e7_radial.cpp:476. The local slopes are consistent under step halving and with B2. 53.158 lies within 53.2±0.5."
+      },
+      {
+        "statement": "B2-13 CONFIRMED-WITH-QUALIFICATION: valid nodeless solutions exist at 0.036, 0.05, 0.10, 0.15 and 0.20.",
+        "disposition": "supported",
+        "notes": "I extended this independently to 0.018960, which matches the archive to about 1e-8 relative in Q. This is a finite sample only. The ω→0 limit and connectivity between samples remain open."
+      },
+      {
+        "statement": "B2-18 CONFIRMED as a scope statement (880 valid archived rows satisfy E/Q<1 and a negative slope).",
+        "disposition": "supported_with_caveats",
+        "notes": "Checked from archived values only, not recomputed, apart from the author's 11 independent points. The formal ω→1 statement is conditional on B2 D5, which is correctly labelled."
+      },
+      {
+        "statement": "B1-05 CONFIRMED-WITH-QUALIFICATION: maximum 0.00517345% at t=60 over nine samples; dense maximum 0.00513897% at t=46.25; endpoint exclusivity contradicted.",
+        "disposition": "supported",
+        "notes": "Independently recomputed."
+      },
+      {
+        "statement": "Article lines 47 and 49 hold; 57.2 ERROR-FOUND; 91.3 NEEDS-REWORDING; 91.4–6 hold at register level only.",
+        "disposition": "supported_with_caveats",
+        "notes": "57.2 is literally contradicted at t=20, and in 183 of 641 dense samples. The 91.3 verdict is defensible, but the 'ceo opseg' wording is ambiguous (F3). The 91.4–6 verdicts rest only on reading the register."
+      },
+      {
+        "statement": "Solver independence from B2 and the historical code; no tuning toward targets.",
+        "disposition": "supported",
+        "notes": "Numerov finite-difference boundary-value problem with block Newton, versus RK4 and adaptive shooting in the historical and B2 codes. Only the trial initialization changed, and that was disclosed. The target values are used solely for comparison."
+      },
+      {
+        "statement": "The three mandatory repository checks are pending.",
+        "disposition": "unsupported",
+        "notes": "The task requires them to be run and recorded. I ran them and all pass, but the author's REPORT lacks the summary lines (F2)."
+      }
+    ],
+    "independence_note": "I reviewed this in a fresh session and did not write any of the work. Here is what I did independently:\n- **Solver derivation.** I re-derived the stationary equations, energy, charge sign convention and the three virial identities from H:100–145. I then checked the Newton Jacobian and residual, Numerov block system, boundary rows, Simpson weights, exterior term and centre extrapolation in radial.cpp line by line.\n- **Reproduction.** I re-ran `reproduce.sh` and diffed every output.\n- **Extra controls.** I ran the author's binary at archived B2 low-frequency points the author did not target, plus negative controls: an iteration-capped solve, a short-domain solve and an h=0.3 solve.\n- **Frequency rounding.** I found the issue in F1 by running the binary at ω±5e-6 and by reading how sim/e7_radial.cpp computes and prints ω̃.\n- **B1-05.** I recomputed the excursions with my own script.\n- **Repository checks.** I ran all three mandatory checks in a scratch copy of the tree.\n- **Reference.** I retrieved arXiv:1010.0030 and confirmed the title, authors and Mod. Phys. Lett. A 26:409–413 (2011). Its Eqs. 7–10 were not checked, consistent with the author's verified:false.\n\nAll my files are in data/lab/scratch/rev."
+  },
+  "note": "Recorded verbatim by the lab runner from its local invocation log, under owner decision OD-003 (option A). This record is provenance only. It does not change the status of any claim; claims-register updates require a reviewed lab PR.",
+  "revision_note": "This review is of an earlier revision whose patch is not the integrated one; the integrated revision has its own record."
+}

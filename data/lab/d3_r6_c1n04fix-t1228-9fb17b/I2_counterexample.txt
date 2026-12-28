@@ -1,0 +1,8 @@
+I2: h=diag(f,f,0) i.e. v=(f,f,0,0,0,0), E=0, f_n = n^2/3 - n/2 (non-constant), N=12, dt=1/20, one step
+I2: E_zz after one step (sites 0..11): ['0', '97/1500', '-803/6000', '-597/1000', '-7949/6000', '-869/375', '-7149/2000', '-15289/3000', '-41297/6000', '-4467/500', '-44651/4000', '0']
+I2: Delta_z(fwd) E_zz at interior sites 1..10: ['-397/2000', '-2779/6000', '-4367/6000', '-397/400', '-7543/6000', '-9131/6000', '-3573/2000', '-12307/6000', '-1783/800', '44651/4000']
+I2: Delta_z(bwd) E_zz at interior sites 1..10: ['97/1500', '-397/2000', '-2779/6000', '-4367/6000', '-397/400', '-7543/6000', '-9131/6000', '-3573/2000', '-12307/6000', '-1783/800']
+I2: Delta_z(cen) E_zz at interior sites 1..10: ['-803/12000', '-397/1200', '-1191/2000', '-5161/6000', '-6749/6000', '-2779/2000', '-397/240', '-11513/6000', '-51359/24000', '4467/1000']
+I2: verdict uses deep-interior sites 3..N-4 only (stencils not touching sites 0,1,N-2,N-1, which the frozen boundary affects in one step)
+I2 RESULT: Delta_z E_zz != 0 at some interior site for all three stencils: True
+I2 side observation (constant f=5/7): (stencil, Delta_z E_zz at site 1, at site 10): [('fwd', '-1/560', '789/2800'), ('bwd', '-789/2800', '1/560'), ('cen', '-397/2800', '397/2800')]

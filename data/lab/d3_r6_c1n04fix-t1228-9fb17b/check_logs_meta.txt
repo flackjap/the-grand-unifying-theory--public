@@ -1,0 +1,6 @@
+ca pre: total lines       23, filtered-out lines 0
+rc pre: total lines      112, filtered-out lines 1
+cr pre: total lines     1045, filtered-out lines 21
+ca post: total lines       23, filtered-out lines 0
+rc post: total lines      112, filtered-out lines 1
+cr post: total lines     1045, filtered-out lines 21

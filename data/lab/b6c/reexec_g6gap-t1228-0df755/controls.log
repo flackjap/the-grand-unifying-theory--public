@@ -1,0 +1,10 @@
+control 1: unaltered copy of regenerated G_r52 raw vs committed -> REPRODUCED-WITHIN-TOLERANCE; expected REPRODUCED-WITHIN-TOLERANCE; OK
+control 2: F_raw at G_r52 R=36 altered -3.221081258776268e-02 -> -3.221081258776269e-02 -> NOT-REPRODUCED; expected NOT-REPRODUCED; OK
+  byte_identical=False lines_ref=25 lines_obs=25 differing_lines=1 differing_fields=F_raw binding_mismatches=1 | G_r52.txt: line 21: field F_raw: reference '-3.221081258776268e-02' observed '-3.221081258776269e-02'
+control 3: wall_s at G_r52 R=36 altered 7.9236 -> 8.9236 -> REPRODUCED-WITHIN-TOLERANCE; expected REPRODUCED-WITHIN-TOLERANCE; OK
+  byte_identical=False lines_ref=25 lines_obs=25 differing_lines=1 differing_fields=wall_s binding_mismatches=0
+control 4: committed G_r52 raw vs itself -> REPRODUCED-BYTE-IDENTICAL; expected REPRODUCED-BYTE-IDENTICAL; OK
+control 5: verdict.csv c,G_r52,36 value -0.0371643 -> -0.0371644 -> NOT-REPRODUCED; expected NOT-REPRODUCED; OK
+  verdict.csv: byte_identical=False lines_ref=69 lines_obs=69 differing_lines=1 differing_fields=value binding_mismatches=1 | verdict.csv: line 34: field value: reference '-0.0371643' observed '-0.0371644'
+control 6: committed force_table/verdict/convergence_h vs themselves -> REPRODUCED-BYTE-IDENTICAL; expected REPRODUCED-BYTE-IDENTICAL; OK
+RESULT: 6/6 controls behaved as pre-registered; comparator discriminating

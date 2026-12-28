@@ -1,0 +1,22 @@
+# d1_r24 check_r24.py --pre . --root . (SUBSTITUTE inputs: current copy for both), problem lines; revision 1
+## pre copy
+PROBLEM K1: PRE register is not the pre-task register
+PROBLEM K3: block does not start with empty line, title, intro and table header
+PROBLEM K3: 0 r24 rows, need 2
+PROBLEM K3: target line 710 not named by exactly one r24 row
+PROBLEM K3: target line 1424 not named by exactly one r24 row
+RESULT: FAIL (5 problems)
+## post copy
+PROBLEM K1: PRE register is not the pre-task register
+PROBLEM K3: block does not start with empty line, title, intro and table header
+PROBLEM K3: 0 r24 rows, need 2
+PROBLEM K3: target line 710 not named by exactly one r24 row
+PROBLEM K3: target line 1424 not named by exactly one r24 row
+PROBLEM K11: forbidden 'UNREVIEWED': UNREVIEWED until this task's cross-provider review).** Additive;
+PROBLEM K11: forbidden 'DERIVATION': (I1) **[DERIVATION]** (premises: X executed as written): the transverse-traceless subspace along X (X, X for X and X) is exactly invariant u
+PROBLEM K11: forbidden 'DERIVATION': (I2) **[DERIVATION]** (same premises): the update rule does not preserve the surface for general data on it: for the exact profile X on X si
+PROBLEM K11: forbidden 'DERIVATION': (I3) **[DERIVATION]** (premise: X): on the X-axis, X has eigenvalues X (twice, TT), X (twice, X, X), a mixed mode X and a mode tending to X,
+PROBLEM K11: forbidden 'DERIVATION': (I4) **[DERIVATION]**, scoped to C3's unprojected penalised operator X with X, X (premise: its terms are SO(3)-equivariant in X, checked fro
+PROBLEM K6: limit/physical/foundational wording 'hypothesis'
+PROBLEM K6: limit/physical/foundational wording 'foundational'
+RESULT: FAIL (12 problems)

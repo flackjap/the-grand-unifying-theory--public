@@ -22,6 +22,10 @@ Write scopes must not collide. A new task may not write into an artifact area (a
 
 Assign reviewers who have capacity left today. STATE.md shows each provider's invocations today against its daily limit. Cross-provider review needs Codex or Antigravity, and the two together allow few reviews a day, so do not plan more tasks that need cross-provider review than they can review. Use a fresh-session Claude reviewer only where policy does not require cross-provider review.
 
+Finish work in flight before starting more. STATE.md shows the Claude invocations left today. Do not plan a new task when that remainder cannot also cover the review, revision and integration of the tasks already in progress; a deferred, half-finished task costs more than a task never started.
+
+Keep evidence free of references to restricted areas. An artifact that names a directory holding never-disclosed paths (even in a redaction note such as "path under <dir>/ redacted"), or that lists hashes of whole-repository files, is withheld from the advisor, and so is every artifact that cites it. Hash and list only the files your task reads or writes, write a redaction note without naming the directory, and keep administrative or verification references out of the scientific findings.
+
 To refer to the repository's mandatory verification, name the commands (`make verify`, `make replay-check`, `make stage0-verify`). Never name the repository's agent-instruction files in task text: the closed-gate screen rejects any task that does.
 
 Keep operational failures separate from scientific results. A timeout, rate limit, provider or tool failure, scope rejection or oversized task is an operational failure. Diagnose it and re-plan, and never cite it as evidence for or against a claim. A negative scientific finding needs a completed computation or derivation judged against its preregistered criteria.

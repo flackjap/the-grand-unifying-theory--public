@@ -1,0 +1,2 @@
+sim/lab/d3_article/run_controls.py: FAIL-type lines new 6, gone 6 (exit 1 -> 1)
+checkers with a changed FAIL-type line set: 1 of 112

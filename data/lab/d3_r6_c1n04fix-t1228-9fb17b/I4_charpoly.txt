@@ -1,0 +1,19 @@
+I4(i): quaternion (1, 2, 3, 4): D(R kt) == Q(R) D(kt) Q(R)^T symbolically in kt: curl=True, tr=True, div=True, curl+tr+div=True
+I4(i): quaternion (2, 1, 1, 1): D(R kt) == Q(R) D(kt) Q(R)^T symbolically in kt: curl=True, tr=True, div=True, curl+tr+div=True
+I4(i): quaternion (3, 1, 0, 2): D(R kt) == Q(R) D(kt) Q(R)^T symbolically in kt: curl=True, tr=True, div=True, curl+tr+div=True
+I4(i): quaternion (1, 1, 0, 0): D(R kt) == Q(R) D(kt) Q(R)^T symbolically in kt: curl=True, tr=True, div=True, curl+tr+div=True
+I4(ii): full symbolic det(mu - D(kt)) == expected polynomial with s = kx^2+ky^2+kz^2: True (charpoly has 140 monomials)
+I4(iii): kt=('1/2', '1/3', '1/5') s=361/900 : exact charpoly matches: True ; mixed-mode sign +1
+I4(iii): kt=('7/4', '3/2', '1') s=101/16 : exact charpoly matches: True ; mixed-mode sign +1
+I4(iii): kt=('2', '2', '1') s=9 : exact charpoly matches: True ; mixed-mode sign -1
+I4(iii): kt=('-1/3', '5/4', '2/7') s=12385/7056 : exact charpoly matches: True ; mixed-mode sign +1
+I4(iii): kt=('6/5', '8/5', '2') s=8 : exact charpoly matches: True ; mixed-mode sign -1
+I4(iii): kt=('1', '-2', '2') s=9 : exact charpoly matches: True ; mixed-mode sign -1
+I4(iii): kt=('2', '2', '2') s=12 : exact charpoly matches: True ; mixed-mode sign -1
+I4(iii): kt=('-3/2', '1/7', '-9/8') s=11089/3136 : exact charpoly matches: True ; mixed-mode sign +1
+I4(iv): product of quadratic roots = s(76-10s), sum = 12+9s > 0 for s >= 0; roots real (D symmetric).
+I4(iv): => smaller root > 0 for 0<s<38/5, = 0 at s=38/5, < 0 for 38/5<s<=12 (DERIVATION).
+I4(iv): exact sign check on s = k/10, k=1..120, and s=38/5: consistent with threshold 38/5: True
+I4(iv): 1D z-slice range s in [0,4] lies inside the positive region (4 < 38/5).
+I4(iv): s=12 attained at kt=(2,2,2) (k=(pi,pi,pi)); sign there -1
+I4 RESULT: AGREE

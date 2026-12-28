@@ -1,0 +1,5 @@
+control_id,description,baseline_value,perturbed_value,detection_criterion,detected
+C1_SIGN_FLIP_TRACE_PENALTY,"Flip lam_tr from +4 to -4 in exact V1 symbol copy; evaluate counterexample h=diag(1,1,0)","stiffness=8, acc=-8","stiffness=-8, acc=8",zz stiffness shifts +8 -> -8 and acc shifts -8 -> +8,PASS
+C2_NON_TT_PACKET_LEAKAGE,Scratch-only copy of C3 packet run with eps=1e-3 transverse-trace bump (E(0)=0),"max|Tr h|=0.0e+00, max|long|=0.0e+00, max|dEzz|=0.0e+00 (all 4 k0)","min across 4 k0: max|Tr h|=1.5e-03, max|long|=5.1e-04, max|dEzz|=4.0e-05",all three leakage measures > 1e-6 across all 4 wavevectors,PASS
+C3A_CORRUPT_V3_TR_H,Corrupt V3 stdout copy: single max|Tr h| changed 0.0e+00 -> 1.0e-15,"exit=0, DIFFERS=0 (8/8 IDENTICAL)","exit=1, COMPARE_FILE=corrupt_tr.txt PRIMARY_IDENTICAL=False DIFFERS=1 NOT_DETERMINED=0",comparator exits 1 and reports DIFFERS=1,PASS
+C3B_CORRUPT_V3_LONG,Corrupt V3 stdout copy: single max|long| changed 0.0e+00 -> 1.0e-06,"exit=0, DIFFERS=0 (8/8 IDENTICAL)","exit=1, COMPARE_FILE=corrupt_long.txt PRIMARY_IDENTICAL=False DIFFERS=1 NOT_DETERMINED=0",comparator exits 1 and reports DIFFERS=1,PASS

@@ -1,0 +1,181 @@
+{
+  "schema": "gutlab-review-record/1",
+  "task_id": "t1228-0df755",
+  "task_title": "B6c small-box reproduction gap: pre-registered re-execution of G_r40, G_r52, G_z60 (and a full seven-grid regeneration) behind the B6C-12 failure clause",
+  "track": "B",
+  "task_author_provider": "claude",
+  "reviewer_provider": "claude",
+  "reviewer_model": "claude-opus-5-5",
+  "reviewer_session": "dccbd3cf-6d28-4d69-9cc7-f87bc4f4ce99",
+  "invocation_id": 769,
+  "reviewed_at": "2026-12-28T14:40:45+01:00",
+  "independence": "same-provider",
+  "revision": 0,
+  "reviewed_patch_sha256": "14aef6dea27dd45584c6b56d680b2e1f28945615771a41656ed1a6ee8e9d9776",
+  "integrated_revision": true,
+  "commit_sha": "90044273fecfdf83b867980dce846e846b00584b",
+  "pr": "https://github.com/flackjap/the-grand-unifying-theory/pull/173",
+  "verdict": "accept",
+  "review": {
+    "verdict": "accept",
+    "summary": "I independently re-executed all seven B6c grids with my own build and a shell driver (not the author's run.py), in the scratch area. In every regenerated raw file, every binding field is string-identical to the committed file; only `wall_s` differs (20 of 20 ROW lines for PM 0 grids, 39 of 39 for PM 1 grids). This holds under both my own comparator and the author's `compare_raw`. I then ran the committed analyze.py on a fresh scratch copy from which all seven committed raw stdout files and all analyze outputs had been deleted. It reproduced force_table.csv, verdict.csv, convergence_h.csv and posthoc_box_extrapolation.csv byte for byte, and its stdout matched analyze_stdout.txt. The four B6C-12 failure-clause cells (−0.0371643, −0.0239105, 0.025038, 0.019932) and their pass flags match at full printed precision, and the a3 maximum is at G_r52, R0=36. My own discriminating controls behaved correctly. A genuine numerical change (rebuild with -ffp-contract=off) gives NOT-REPRODUCED with 284 binding mismatches. Truncated, partial (in-progress G_h16), solver_res-altered and S1-altered files all give NOT-REPRODUCED. A 0.1% F_raw change fed through analyze.py changes force_table.csv and verdict.csv, so the FT-ALL identity result has real discriminating power. The PREREG hash matches. Input hashes match hashes.txt. The integrity manifest of data/lab/b6c and sim/lab/b6c matches the author's manifest_after. All 22 entries in SHA256SUMS verify. The patch adds 23 new files (about 80 KB, no binaries), all within scope_paths, and modifies no existing file. I re-ran the three mandatory checks on a scratch copy of the final tree, and all pass. Scope statements follow N3 throughout. The remaining findings are minor wording and bookkeeping issues that do not affect any verdict.",
+    "findings": [
+      {
+        "id": "R1",
+        "severity": "minor",
+        "target": "REPORT.md §1 V1/V2/V3 and §1 table ('20 of 25', '30 lines', '69 lines', '35 lines', '131 lines')",
+        "finding": "The line counts are inflated by one. They come from str.split('\\n'), which counts an empty element after the final newline. The files actually have 24 (PM 0) or 43 (PM 1) lines; force_table.csv has 29, verdict.csv 68, convergence_h.csv 34 and analyze_stdout.txt 130. The counts are the same for reference and observed, so no verdict changes. The prose is still literally inaccurate.",
+        "evidence": "`wc -l data/lab/b6c/{analyze_stdout.txt,force_table.csv,verdict.csv,convergence_h.csv}` gives 130/29/68/34. `grep -c . data/lab/b6c/raw/G_r52.txt` gives 24. compare.py `lines()` uses `data.decode().split('\\n')`.",
+        "confidence": "high",
+        "requested_action": "State that the counts include the trailing empty element, or report newline-terminated line counts (24/43 etc.)."
+      },
+      {
+        "id": "R2",
+        "severity": "minor",
+        "target": "REPORT.md §5 D2 label",
+        "finding": "D2 is labelled [MA], but it combines a derivation with a numerical observation. The observation is that every regenerated solve has solver_iters=5000 and solver_conv=0, which I confirmed for all 197 ROW lines. The derivation is that reproduction is not evidence of accuracy. The content is correct; only the claim class is wrong.",
+        "evidence": "awk over the regenerated raws: all ROW lines have `5000 0` in (solver_iters, solver_conv).",
+        "confidence": "high",
+        "requested_action": "Relabel D2 as DERIVATION (premises: V1 and the B6c REPORT §6.4 cap statement) plus NUMERICAL_OBSERVATION for the cap fields."
+      },
+      {
+        "id": "R3",
+        "severity": "suggestion",
+        "target": "data/lab/b6c/reexec_g6gap-t1228-0df755/failure_clause.csv (a3-max rows)",
+        "finding": "The two a3-max rows leave string_identical blank. The REPORT table says 'yes' for location identity, but the CSV carries no mechanical flag for it. A reader can derive identity from the two rows, which agree (G_r52, 36, 0.019932).",
+        "evidence": "failure_clause.csv last two rows end with ',,'.",
+        "confidence": "high",
+        "requested_action": "Emit a single a3-max row with committed and regenerated (grid, R0, value) and a computed identity flag."
+      },
+      {
+        "id": "R4",
+        "severity": "suggestion",
+        "target": "compare.py lines() and PREREG P3/P4",
+        "finding": "The comparator strips '\\r', so a CRLF-only difference yields REPRODUCED-WITHIN-TOLERANCE. PREREG P3 says only 'string identity' and does not pre-register this normalization. It follows the G6 convention and did not fire here, since all regenerated files are LF.",
+        "evidence": "Reviewer control: committed G_r52 converted to CRLF → compare_raw gives REPRODUCED-WITHIN-TOLERANCE with differing_lines=0.",
+        "confidence": "high",
+        "requested_action": "In future PREREGs, state the line-ending normalization explicitly."
+      },
+      {
+        "id": "R5",
+        "severity": "suggestion",
+        "target": "REPORT.md header and PREREG.sha256.txt (timing claims)",
+        "finding": "The claim that PREREG was hashed (13:25:18Z) before the build (13:26:26Z) rests only on self-recorded timestamps in PREREG.sha256.txt and runs.json. File mtimes in the review snapshot were reset when the patch was applied (all 13:40:45Z), and there is no git history, so I could not corroborate the ordering independently. run.py's hardcoded PREREG_SHA check is consistent with the claimed order but does not prove it.",
+        "evidence": "`ls -l -D` shows a uniform 13:40:45Z mtime on all 23 files.",
+        "confidence": "medium",
+        "requested_action": "None required for this record. If possible, commit PREREG separately before the data commit so the ordering is auditable from history."
+      }
+    ],
+    "reproduced": [
+      {
+        "cmd": "shasum -a 256 PREREG.md; shasum -a 256 sim/lab/b6c/e7_two_body_param.cpp sim/lab/b6c/analyze.py",
+        "matched": true,
+        "notes": "PREREG 72b34fda…6c85 matches PREREG.sha256.txt. Inputs cc94f457…a868 and aa2e95b9…78fc match data/lab/b6c/raw/hashes.txt."
+      },
+      {
+        "cmd": "sh sim/lab/b6c/reexec_g6gap_t1228-0df755/manifest.sh > $LAB_SCRATCH/rev/manifest_pre.txt; diff against manifest_after.txt",
+        "matched": true,
+        "notes": "Identical. No committed file under data/lab/b6c or sim/lab/b6c was altered."
+      },
+      {
+        "cmd": "g++ -O3 -std=c++17 -Wall sim/lab/b6c/e7_two_body_param.cpp -o $LAB_SCRATCH/rev/build/e7; e7 sweep <ID> … for all 7 grids (own shell driver, B6c §10 C2b parameters, G_r80 reordered R list)",
+        "matched": true,
+        "notes": "All exit 0. Own comparator and author compare_raw both give binding_mismatch 0 and only wall_s differing for G_r40, G_r52, G_z60, G_h32, G_r80, G_ref and G_h16. My wall times were longer (host load) but are excluded. The binary hash differs from the author's (different output filename, likely the ad-hoc signature); it is not binding."
+      },
+      {
+        "cmd": "fresh scratch copy of sim/lab/b6c + data/lab/b6c, delete analyze outputs and the 7 committed G_*.txt, insert reviewer raws, python3 -I sim/lab/b6c/analyze.py",
+        "matched": true,
+        "notes": "force_table.csv, verdict.csv, convergence_h.csv and posthoc_box_extrapolation.csv are byte-identical to the committed files. Stdout is identical to analyze_stdout.txt. Failure-clause rows: c G_r52 36 −0.0371643 False; c G_z60 36 −0.0239105 False; b G_r52 36 0.025038 False; a3 G_r52 36 0.019932 True."
+      },
+      {
+        "cmd": "Control: rebuild with -O3 -ffp-contract=off, rerun G_r52, compare_raw vs committed",
+        "matched": true,
+        "notes": "NOT-REPRODUCED, 284 binding mismatches (S1 line and all physics fields). The comparator detects a genuine toolchain-induced numerical change. analyze.py also rejects this raw (S1 assertion)."
+      },
+      {
+        "cmd": "Controls via author compare_raw: truncated file (DONE removed), solver_res last digit, S1 17th digit, partial in-progress G_h16, CRLF",
+        "matched": true,
+        "notes": "The first four give NOT-REPRODUCED as expected. CRLF gives WITHIN-TOLERANCE (normalization, see R4)."
+      },
+      {
+        "cmd": "Control: regenerated G_r52 with F_raw at R=36 scaled by 1.001, then analyze.py",
+        "matched": true,
+        "notes": "force_table.csv and verdict.csv differ (b G_r52 36: 0.025038 → 0.026063), so FT-ALL identity depends on the regenerated raw content."
+      },
+      {
+        "cmd": "python3 -I controls.py-equivalent check: inspection of controls.log against PREREG P6",
+        "matched": true,
+        "notes": "All 6 logged controls match the P6 expectations. Control 1 is close to tautological, but it was pre-registered as specified by the task."
+      },
+      {
+        "cmd": "shasum -a 256 -c data/lab/b6c/reexec_g6gap-t1228-0df755/SHA256SUMS.txt (from repo root)",
+        "matched": true,
+        "notes": "22/22 OK."
+      },
+      {
+        "cmd": "make verify / make replay-check / make stage0-verify in $LAB_SCRATCH/revtree (copy of the final tree including the patch)",
+        "matched": true,
+        "notes": "SUMMARY: 30 passed, 0 failed. REPLAY REGRESSION CHECKS: 82 passed, 0 failed; 11/11 discriminating controls passed (the '81 passed, 1 failed' line is the designed negative control). stage0-verify: VERIFIED OK, both optimization levels. All exit 0."
+      }
+    ],
+    "claim_dispositions": [
+      {
+        "statement": "G_r40, G_r52 and G_z60 raws are regenerated with every binding field identical; only wall_s differs, on 20 of 20 ROW lines; verdict REPRODUCED-WITHIN-TOLERANCE.",
+        "disposition": "supported",
+        "notes": "Independently reproduced with my own build and driver. The '20 of 25 lines' count includes the trailing empty split element (R1)."
+      },
+      {
+        "statement": "With all seven grids regenerated and no committed raw stdout used, analyze.py reproduces force_table.csv, verdict.csv and convergence_h.csv byte-identically (FT-ALL REPRODUCED-BYTE-IDENTICAL).",
+        "disposition": "supported",
+        "notes": "Independently reproduced from my own regenerated raws. My F_raw perturbation control confirms the identity is discriminating."
+      },
+      {
+        "statement": "Secondary items G_h32, G_r80, G_ref and G_h16 are REPRODUCED-WITHIN-TOLERANCE; posthoc and timing are byte-identical; analyze stdout is identical.",
+        "disposition": "supported",
+        "notes": "Reproduced. The timing.csv and stdout identity is uninformative because both are built from the committed .time files, as the author discloses."
+      },
+      {
+        "statement": "The four failure-clause values are string-identical at full printed precision, with their pass flags and the a3 maximum location.",
+        "disposition": "supported",
+        "notes": "Reproduced: −0.0371643, −0.0239105, 0.025038, 0.019932. a3 max at G_r52, 36 over the 21 a3 rows, both signed and |·|. The CSV lacks a mechanical location flag (R3)."
+      },
+      {
+        "statement": "Rounding gives the B6c REPORT figures −3.72%, −2.39%, +2.504%, 1.993%.",
+        "disposition": "supported",
+        "notes": "Arithmetic checked. The figures match B6c REPORT lines 17, 232, 235 and 236."
+      },
+      {
+        "statement": "The comparator is discriminating; 6/6 controls behaved as pre-registered.",
+        "disposition": "supported",
+        "notes": "controls.log is consistent with P6. My additional controls (no-FMA build, truncation, solver_res, S1, partial file) strengthen this conclusion."
+      },
+      {
+        "statement": "No committed file under data/lab/b6c or sim/lab/b6c was modified; the manifests are identical; input hashes match.",
+        "disposition": "supported",
+        "notes": "My manifest matches manifest_after.txt. The patch contains only new files within scope."
+      },
+      {
+        "statement": "The G6 reproduction gap (t1220-930aba REPORT.md:149) is closed for this host and toolchain only; reproduction is not evidence of accuracy.",
+        "disposition": "supported",
+        "notes": "G6 REPORT:149 and :28 confirm that the committed raws of the three grids had been used as inputs. My no-FMA control shows outputs are flag-sensitive, which supports restricting the claim to this toolchain. D2 should carry the DERIVATION label (R2)."
+      },
+      {
+        "statement": "PREREG was hashed before any build or sweep.",
+        "disposition": "supported_with_caveats",
+        "notes": "Consistent with runs.json and PREREG.sha256.txt, but only self-recorded. Not independently corroborable in this snapshot (R5)."
+      },
+      {
+        "statement": "Mandatory repository checks pass.",
+        "disposition": "supported",
+        "notes": "I re-ran all three on a scratch copy of the final tree; summary lines match."
+      },
+      {
+        "statement": "Converged-solver accuracy, other BCs, continuum limits and cross-host reproducibility remain open.",
+        "disposition": "supported",
+        "notes": "Correctly scoped as OPEN_QUESTION. All regenerated solves have solver_iters=5000 and solver_conv=0."
+      }
+    ],
+    "independence_note": "I did not use the author's run.py, and I did not use their scratch outputs, which were not present in my workspace. I built e7_two_body_param.cpp myself under $LAB_SCRATCH/rev and ran all seven C2b sweeps with my own shell driver, using the parameters as cross-checked against B6c REPORT §10 line 275. I compared the outputs with my own comparator (rcmp.py) and, as a second check, with the author's compare_raw function imported read-only. I ran analyze.py on my own fresh copy with all seven committed raws removed. I designed and ran controls beyond the pre-registered ones: a no-FMA rebuild, truncation, solver_res and S1 edits, a partial file, CRLF, and an analyze.py sensitivity test with a 0.1% F_raw change. I checked the PREREG, input, manifest and SHA256SUMS hashes. I verified the G6 gap statement (G6 REPORT:28, :149) and the B6c failure-clause figures in the source report. I re-ran make verify, make replay-check and make stage0-verify on a scratch copy of the final tree. All my writes went to data/lab/scratch/ (rev, revtools, revtree). I share a provider with the author: this is a same-provider review, and any use in the drafts still needs a cross-provider read."
+  },
+  "note": "Recorded verbatim by the lab runner from its local invocation log, under owner decision OD-003 (option A). This record is provenance only. It does not change the status of any claim; claims-register updates require a reviewed lab PR."
+}

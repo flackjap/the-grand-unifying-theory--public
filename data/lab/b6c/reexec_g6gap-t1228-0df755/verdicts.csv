@@ -1,0 +1,9 @@
+item,class,reference,verdict,differing_lines,comparison_log,wall_s
+G_r40,governing,data/lab/b6c/raw/G_r40.txt,REPRODUCED-WITHIN-TOLERANCE,20,cmp_G_r40.txt,13.94
+G_r52,governing,data/lab/b6c/raw/G_r52.txt,REPRODUCED-WITHIN-TOLERANCE,20,cmp_G_r52.txt,17.47
+G_z60,governing,data/lab/b6c/raw/G_z60.txt,REPRODUCED-WITHIN-TOLERANCE,20,cmp_G_z60.txt,16.15
+G_h32,secondary,data/lab/b6c/raw/G_h32.txt,REPRODUCED-WITHIN-TOLERANCE,39,cmp_G_h32.txt,25.63
+G_r80,secondary,data/lab/b6c/raw/G_r80.txt,REPRODUCED-WITHIN-TOLERANCE,20,cmp_G_r80.txt,26.82
+G_ref,secondary,data/lab/b6c/raw/G_ref.txt,REPRODUCED-WITHIN-TOLERANCE,39,cmp_G_ref.txt,42.12
+G_h16,secondary,data/lab/b6c/raw/G_h16.txt,REPRODUCED-WITHIN-TOLERANCE,39,cmp_G_h16.txt,120.63
+FT-ALL,governing,"data/lab/b6c/{force_table,verdict,convergence_h}.csv (all rows)",REPRODUCED-BYTE-IDENTICAL,,cmp_FT_ALL.txt,0.05

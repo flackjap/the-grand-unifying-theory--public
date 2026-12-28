@@ -1,0 +1,4 @@
+  k0*a = 0.15 | v_g(meas) = 0.996264 | v_g(exact cos(ka/2)) = 0.997189 | dv_g/c_g = -0.00374 | max|Tr h|=0.0e+00 | max|long|=0.0e+00
+  k0*a = 0.40 | v_g(meas) = 0.979191 | v_g(exact cos(ka/2)) = 0.980067 | dv_g/c_g = -0.02081 | max|Tr h|=0.0e+00 | max|long|=0.0e+00
+  k0*a = 0.80 | v_g(meas) = 0.920408 | v_g(exact cos(ka/2)) = 0.921061 | dv_g/c_g = -0.07959 | max|Tr h|=0.0e+00 | max|long|=0.0e+00
+  k0*a = 1.20 | v_g(meas) = 0.824991 | v_g(exact cos(ka/2)) = 0.825336 | dv_g/c_g = -0.17501 | max|Tr h|=0.0e+00 | max|long|=0.0e+00

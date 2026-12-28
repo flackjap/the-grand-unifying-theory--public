@@ -1,0 +1,161 @@
+[
+ {
+  "item": "inputs",
+  "step": "sha256_check",
+  "sim": false,
+  "wall_s": 0.0,
+  "exit": 0,
+  "timeout": false,
+  "start_utc": "2026-12-28T13:26:26Z",
+  "result": {
+   "sim/lab/b6c/e7_two_body_param.cpp": {
+    "observed": "cc94f4578372706b1a5c175c1dc47dba076a242f6ac0bc3d4dbed08d3a30a868",
+    "expected": "cc94f4578372706b1a5c175c1dc47dba076a242f6ac0bc3d4dbed08d3a30a868",
+    "match": true
+   },
+   "sim/lab/b6c/analyze.py": {
+    "observed": "aa2e95b9e10cebbca2443c62124b3b37d9cdbb2dda9d2663ef55190e40a478fc",
+    "expected": "aa2e95b9e10cebbca2443c62124b3b37d9cdbb2dda9d2663ef55190e40a478fc",
+    "match": true
+   }
+  }
+ },
+ {
+  "cmd": "g++ -O3 -std=c++17 -Wall sim/lab/b6c/e7_two_body_param.cpp -o $LAB_SCRATCH/g6gap/build/e7_two_body_param",
+  "start_utc": "2026-12-28T13:26:26Z",
+  "wall_s": 1.13,
+  "exit": 0,
+  "timeout": false,
+  "stderr_tail": "xcrun: error: couldn't create cache file '/var/folders/5m/_50245r93m9g0ws02tslzxdr0000gn/T/xcrun_db-gRoLpERT' (errno=Operation not permitted)\nxcrun: error: couldn't create cache file '/var/folders/5m/_50245r93m9g0ws02tslzxdr0000gn/T/xcrun_db-UWOQ6wIh' (errno=Operation not permitted)\n",
+  "item": "B6c",
+  "step": "build",
+  "sim": false,
+  "binary_sha256": "ae991bb27768230f4ed2690ecf1f20d2ea832d1fbd939db9488634e760e6c1d7"
+ },
+ {
+  "cmd": "$LAB_SCRATCH/g6gap/build/e7_two_body_param sweep G_r40 40 80 0.25 18,19,20,21,22,23,24,25,26,28,29,30,31,32,34,35,36,37,38 0",
+  "start_utc": "2026-12-28T13:26:31Z",
+  "wall_s": 13.94,
+  "exit": 0,
+  "timeout": false,
+  "stderr_tail": "",
+  "item": "G_r40",
+  "step": "sweep",
+  "sim": true,
+  "archived_real_s": 113.9,
+  "projected_s": null,
+  "sim_sum_before_s": 0,
+  "out_sha256": "21fc28c25de461e96c4b23c26cc5164ee3c7fd09a1474b93a33c4d7973919dac"
+ },
+ {
+  "cmd": "$LAB_SCRATCH/g6gap/build/e7_two_body_param sweep G_r52 52 80 0.25 18,19,20,21,22,23,24,25,26,28,29,30,31,32,34,35,36,37,38 0",
+  "start_utc": "2026-12-28T13:26:45Z",
+  "wall_s": 17.47,
+  "exit": 0,
+  "timeout": false,
+  "stderr_tail": "",
+  "item": "G_r52",
+  "step": "sweep",
+  "sim": true,
+  "archived_real_s": 163.5,
+  "projected_s": 20.01,
+  "sim_sum_before_s": 13.94,
+  "out_sha256": "eeb8f6994facd1a4b34fcb093a70d933b926b9a5e4737ca7c5aaa9a64597eb42"
+ },
+ {
+  "cmd": "$LAB_SCRATCH/g6gap/build/e7_two_body_param sweep G_z60 64 60 0.25 18,19,20,21,22,23,24,25,26,28,29,30,31,32,34,35,36,37,38 0",
+  "start_utc": "2026-12-28T13:27:03Z",
+  "wall_s": 16.15,
+  "exit": 0,
+  "timeout": false,
+  "stderr_tail": "",
+  "item": "G_z60",
+  "step": "sweep",
+  "sim": true,
+  "archived_real_s": 142.9,
+  "projected_s": 17.49,
+  "sim_sum_before_s": 31.41,
+  "out_sha256": "db811c6dab131c2a8c0850134a5ff8379de495007881eda2410e4e5d003e19c8"
+ },
+ {
+  "cmd": "$LAB_SCRATCH/g6gap/build/e7_two_body_param sweep G_h32 64 80 0.32 18,19,20,21,22,23,24,25,26,28,29,30,31,32,34,35,36,37,38 1",
+  "start_utc": "2026-12-28T13:27:24Z",
+  "wall_s": 25.63,
+  "exit": 0,
+  "timeout": false,
+  "stderr_tail": "",
+  "item": "G_h32",
+  "step": "sweep",
+  "sim": true,
+  "archived_real_s": 230.0,
+  "projected_s": 28.15,
+  "sim_sum_before_s": 47.56,
+  "out_sha256": "4908f0c6e6940c90bdbb78876fbccd30bc91899d276e849a692fc72818bd2d29"
+ },
+ {
+  "cmd": "$LAB_SCRATCH/g6gap/build/e7_two_body_param sweep G_r80 80 80 0.25 22,23,24,25,26,28,29,30,31,32,34,35,36,37,38,18,19,20,21 0",
+  "start_utc": "2026-12-28T13:27:50Z",
+  "wall_s": 26.82,
+  "exit": 0,
+  "timeout": false,
+  "stderr_tail": "",
+  "item": "G_r80",
+  "step": "sweep",
+  "sim": true,
+  "archived_real_s": 212.0,
+  "projected_s": 25.95,
+  "sim_sum_before_s": 73.19,
+  "out_sha256": "a30bc1dfaa61ab582e1ceeff9337ec6345f7583ed7bbc645ac5acd89c731f2d5"
+ },
+ {
+  "cmd": "$LAB_SCRATCH/g6gap/build/e7_two_body_param sweep G_ref 64 80 0.25 18,19,20,21,22,23,24,25,26,28,29,30,31,32,34,35,36,37,38 1",
+  "start_utc": "2026-12-28T13:28:17Z",
+  "wall_s": 42.12,
+  "exit": 0,
+  "timeout": false,
+  "stderr_tail": "",
+  "item": "G_ref",
+  "step": "sweep",
+  "sim": true,
+  "archived_real_s": 351.6,
+  "projected_s": 43.03,
+  "sim_sum_before_s": 100.01,
+  "out_sha256": "bce2f1dacf5a6782591a1a7638c15fb0c70385ff384cfbb411920d11ce324f46"
+ },
+ {
+  "cmd": "$LAB_SCRATCH/g6gap/build/e7_two_body_param sweep G_h16 64 80 0.16 18,19,20,21,22,23,24,25,26,28,29,30,31,32,34,35,36,37,38 1",
+  "start_utc": "2026-12-28T13:28:59Z",
+  "wall_s": 120.63,
+  "exit": 0,
+  "timeout": false,
+  "stderr_tail": "",
+  "item": "G_h16",
+  "step": "sweep",
+  "sim": true,
+  "archived_real_s": 823.0,
+  "projected_s": 100.73,
+  "sim_sum_before_s": 142.13,
+  "out_sha256": "ee5bf119cda9642d4e11ca28e42937090d5a6da3e1e1cd018e8a201cd46fbaaa"
+ },
+ {
+  "cmd": "python3 -I sim/lab/b6c/analyze.py",
+  "start_utc": "2026-12-28T13:31:00Z",
+  "wall_s": 0.05,
+  "exit": 0,
+  "timeout": false,
+  "stderr_tail": "",
+  "item": "FT-ALL",
+  "step": "analyze.py",
+  "sim": false,
+  "raw_sources": {
+   "G_r40": "regenerated",
+   "G_r52": "regenerated",
+   "G_z60": "regenerated",
+   "G_h32": "regenerated",
+   "G_r80": "regenerated",
+   "G_ref": "regenerated",
+   "G_h16": "regenerated"
+  },
+  "analyze_sha256_in_copy": "aa2e95b9e10cebbca2443c62124b3b37d9cdbb2dda9d2663ef55190e40a478fc"
+ }
+]

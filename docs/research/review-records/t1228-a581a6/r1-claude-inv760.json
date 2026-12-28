@@ -1,0 +1,156 @@
+{
+  "schema": "gutlab-review-record/1",
+  "task_id": "t1228-a581a6",
+  "task_title": "B2/B1 independent cross-provider recomputation of the article-cited UNREVIEWED radial-branch claims (B2-01, B2-12, B2-13, B2-18, B1-05) and verdicts on the article sentences that cite them (size-bound",
+  "track": "B",
+  "task_author_provider": "codex",
+  "reviewer_provider": "claude",
+  "reviewer_model": "claude-opus-5-5",
+  "reviewer_session": "57bdb40c-65fb-40e4-9f4f-cb325941e321",
+  "invocation_id": 760,
+  "reviewed_at": "2026-12-28T12:27:33+01:00",
+  "independence": "cross-provider",
+  "revision": 1,
+  "reviewed_patch_sha256": "6a39085c6147174729240c2f5f826d604a64361a299e1213631ae0d6ffdb22c5",
+  "integrated_revision": true,
+  "commit_sha": "916d9ab4bf1f658a7eed1a825a5fdb10ea3922a5",
+  "pr": "https://github.com/flackjap/the-grand-unifying-theory/pull/171",
+  "verdict": "accept",
+  "review": {
+    "verdict": "accept",
+    "summary": "The independent recomputation holds up. I re-ran reproduce.sh and it regenerated every committed table and log byte-for-byte. The PREREG seal verifies. Start and end input hashes match. All 17 patched files lie inside scope_paths, and no frozen file, draft, register, checker or threshold is touched.\n\nI also wrote a second solver of my own in scratch. It uses a different method: scale-reduced RK4 shooting with bisection on f(0) and a secant search on σ(0)/ω, instead of the author's Numerov block-Newton BVP. It reproduces Q, E, E/Q, σ(0) and f(0) at all six historical frequencies, the local slope at 0.37612, and the low-frequency points 0.036, 0.05 and 0.10. Agreement is about 1e-9 relative or better.\n\nSo the three fixed-frequency over-rounding entries are real at the printed frequencies:\n- Q and E at 0.21853;\n- E/Q at 0.94858, which exceeds the half-unit by 9.9e-7, about four orders of magnitude above any solver error.\n\nThe post-hoc explanation is disclosed and correctly limited to \"compatible with\". The historical frequency is an output 1/σ∞ printed to five decimals, and the table values were re-rounded from the archive (0.98205 → 0.9821). The sampled witness rows in rounding.csv check out.\n\nOther confirmations:\n- B2-12: the backward secant is confirmed at sim/e7_radial.cpp:474–477. The 53.158% maximum reproduces.\n- B1-05: the maxima reproduce from both archives (0.00517345% at t=60; 0.00513897% at t=46.25 in the dense series). The dense series is also below 0.003% for t<32 and for t>146.25, which supports ERROR-FOUND on \"holds only at the final time\".\n- Line 91.3: NEEDS-REWORDING is defensible. H line 56 claims solutions for all ω̃∈(0,1), and H line 200 states only a sampled range.\n- B2-18: the formal ω→1 slope derivation matches B2 S8/D5.\n- The virial derivation (T=G+V, 4πC=2S+2V, S=2G, E=4πC) re-derives correctly.\n\nThe author did not run the three mandatory checks on the final tree. I ran them on a scratch copy of this exact tree and all three exit 0, which resolves the author's blocker. The remaining issues are documentation-level only.",
+    "findings": [
+      {
+        "id": "R1",
+        "severity": "minor",
+        "target": "research/track-b/B2B1-xverify-t1228-a581a6/REPORT.md, Verification section ('reviewer runs only (.lab/REVIEW.json F2, scratch copy before revision)')",
+        "finding": "The required final-tree results for make verify, make replay-check and make stage0-verify are missing from REPORT.md. Instead it cites a prior reviewer's runs on the pre-revision tree, and the source it names is .lab/REVIEW.json, which is not part of the repository tree. The success criterion asks for summary lines from runs on the final tree.",
+        "evidence": "AUTHOR_RESULT notes that the three checks were not rerun on the revised tree. I ran them on a scratch rsync copy of this exact tree (excluding data/lab/scratch and .lab). All exited 0:\n- verify: 'SUMMARY: 30 passed, 0 failed'.\n- replay-check: 'REPLAY REGRESSION CHECKS: 82 passed, 0 failed'; 'BOUNDARY SELF-TEST SUMMARY: 11/11'; the self-test-fail run exited 1 as required.\n- stage0-verify: VERIFIED OK at both optimization levels; the corruption control passed.",
+        "confidence": "high",
+        "requested_action": "At integration, replace the Verification paragraph with final-tree summary lines and the toolchain. The lines above can be used, attributed to this review. Drop the reference to .lab/REVIEW.json."
+      },
+      {
+        "id": "R2",
+        "severity": "minor",
+        "target": "data/lab/b2b1_xverify-t1228-a581a6/sentence_verdicts.csv rows 91.4–91.6",
+        "finding": "These rows carry the verdict HOLDS-AS-WORDED. Their basis is only that the sentence matches the register entries C1A-08, B6C-05/12 and B6D-16/17/31. No recomputation or source check was done. The REPORT says this, but in the CSV the qualifier sits only in the free-text topic column ('record only'). A reader of the verdict column could take it as an independent confirmation.",
+        "evidence": "REPORT.md: 'HOLDS-AS-WORDED at register level only … include no separate recomputation of those models.' In the CSV, the verdict column alone reads HOLDS-AS-WORDED.",
+        "confidence": "high",
+        "requested_action": "Add an explicit basis column, such as 'register-concordance only, not independently checked', or annotate the verdict string. Do not let these rows count as independent support."
+      },
+      {
+        "id": "R3",
+        "severity": "minor",
+        "target": "PREREG.md chronology",
+        "finding": "This snapshot has no Git history or session log, so I cannot check that the substantive seal predates every script and data read. The amendment that sealed the empty heredoc file is dated and disclosed, and the current seal verifies. Ordering remains an integration-time check.",
+        "evidence": "'shasum -a 256 -c PREREG.sha256.txt' reports PREREG.md: OK. The PREREG says 'Dated amendment before any script or data access.' No .git directory exists.",
+        "confidence": "medium",
+        "requested_action": "At integration, check the PREREG seal time against the author session log."
+      },
+      {
+        "id": "R4",
+        "severity": "suggestion",
+        "target": "sim/lab/b2b1_xverify-t1228-a581a6/radial.cpp convergence criterion",
+        "finding": "The fixed absolute update threshold (1e-10) appears to be limited by round-off at fine meshes. At h=0.005 and ω=0.94858 the solve is flagged invalid even though its observables agree with the h=0.02 and h=0.01 solves to about 2e-9 relative. This does not affect production runs, which use h=0.04 and 0.02.",
+        "evidence": "I ran the author binary on '0.94858 .005 48': Q=7.493000370, E/Q=0.98204900858, valid=0. At h=.02 it gives Q=7.493000353, E/Q=0.98204900865, valid=1.",
+        "confidence": "high",
+        "requested_action": "Note in the limitations that the validity flag is round-off-limited at very fine h. Optionally, scale the tolerance with n or with machine epsilon in future work."
+      },
+      {
+        "id": "R5",
+        "severity": "suggestion",
+        "target": "REPORT.md 91.3 verdict and B2-01 post-hoc qualification",
+        "finding": "Both judgments are defensible, but each rests on an interpretive premise that could be stated more sharply.\n- 91.3: H line 56 explicitly claims solutions for all ω̃∈(0,1), so the claim that a lower end 'was reported' arguably meets the PREREG's ERROR-FOUND rule (literal contradiction), not only NEEDS-REWORDING.\n- B2-01 post-hoc: the rounding explanation assumes the decimal half-up two-stage editing convention, which is a MODEL_ASSUMPTION about how the table was produced.",
+        "evidence": "H:56: 'nastaju stabilni solitoni za sve ω̃∈(0,1)' ('stable solitons arise for all ω̃∈(0,1)'). H:200: 'kroz ceo opseg … ω̃∈[0.22,0.95]' ('through the whole range … ω̃∈[0.22,0.95]'). rounding.csv joint_match requires archive→table half-up rounding.",
+        "confidence": "medium",
+        "requested_action": "Optionally label the two-stage half-up convention explicitly as a MODEL_ASSUMPTION. Note that 91.3 could also be read as ERROR-FOUND. The replacement wording is suitable either way."
+      }
+    ],
+    "reproduced": [
+      {
+        "cmd": "cd research/track-b/B2B1-xverify-t1228-a581a6 && shasum -a 256 -c PREREG.sha256.txt",
+        "matched": true,
+        "notes": "PREREG.md: OK (d819c65c…)."
+      },
+      {
+        "cmd": "CXX=/Library/Developer/CommandLineTools/usr/bin/clang++ PYTHON=/opt/homebrew/bin/python3 sh sim/lab/b2b1_xverify-t1228-a581a6/reproduce.sh (after backing up outputs to $LAB_SCRATCH/rev/orig_data)",
+        "matched": true,
+        "notes": "Exit 0 in about 1.5 s wall time. diff -r against the committed data directory shows it identical. Six byte-identical tables. Input hashes unchanged."
+      },
+      {
+        "cmd": "$LAB_SCRATCH/rev/rad (author solver) at h=.01, .005 and b=80 for ω=0.21853, 0.82982, 0.94858",
+        "matched": true,
+        "notes": "Observables stable to about 1e-9 relative under refinement and domain extension. E/Q(0.94858)=0.982049009 throughout. One h=.005 run was flagged invalid by the round-off-limited stopping rule (R4)."
+      },
+      {
+        "cmd": "$LAB_SCRATCH/rev/my/shoot <ω> 0.002 600 <p> (reviewer-written scale-reduced RK4 shooting solver) at the six historical ω",
+        "matched": true,
+        "notes": "Results:\n- 0.21853: Q=324.363971965, E=121.363941735.\n- 0.37612: Q=102.782735853.\n- 0.47403: Q=63.115198974.\n- 0.66397: Q=30.078874807.\n- 0.82982: Q=15.967772222, σ0=0.680447834.\n- 0.94858: Q=7.493000350, E/Q=0.9820490087.\nAll agree with source_rows.csv to ≤1e-9 relative. The virial value printed by my tool was mis-normalized: the correct identity in shooting units is 4πC′S∞=E′, and it is satisfied."
+      },
+      {
+        "cmd": "shoot at ω=0.37612±1e-4; shoot2 at 0.036, 0.05; shoot at 0.10",
+        "matched": true,
+        "notes": "Central slope -576.2669 against the author's -576.26687. The 53.158% secant error reproduces. Low-frequency Q values 13833.1354, 7044.4908 and 1676.5219 match lowfreq.csv."
+      },
+      {
+        "cmd": "python3 -I recomputation of B1 excursions from data/lab/b1/original.txt TEST 2 and data/lab/b1/timeseries.csv baseline",
+        "matched": true,
+        "notes": "Results:\n- Archived samples: maximum 0.0051734% at t=60. Values at t=0, 20 and 160 are ≤0.003%.\n- Dense series: maximum 0.00513897% at t=46.25. First exceedance at t=32, last at t=146.25.\n'Holds only at the final time' is literally false."
+      },
+      {
+        "cmd": "rsync tree to $LAB_SCRATCH/rev/tree; make verify; make replay-check; make stage0-verify",
+        "matched": true,
+        "notes": "All exit 0:\n- verify: 30 passed, 0 failed.\n- replay-check: 82 passed, 0 failed; 11/11 boundary controls; the expected-failure run exited 1.\n- stage0-verify: VERIFIED OK at both optimization levels; corruption control passed.\nBuild products stayed in scratch."
+      },
+      {
+        "cmd": "WebFetch https://arxiv.org/abs/1010.0030",
+        "matched": true,
+        "notes": "'Q-balls with scalar charges', Rubakov & Levin, Mod. Phys. Lett. A 26:409–413 (2011). This matches the citation. The equation numbers (7–10) were not checked by me. The author cites them via REFERENCES.md only and says so."
+      }
+    ],
+    "claim_dispositions": [
+      {
+        "statement": "B2-01 CONFIRMED-WITH-QUALIFICATION. All six Q, E and E/Q triples reproduce within 0.5%, and exactly three excesses survive the solver error estimate at fixed frequency.",
+        "disposition": "supported",
+        "notes": "Independently confirmed with a different solver. The maximum relative deviation from print is 4.0058e-4. The excesses are Q (|Δ|=0.01603) and E (0.00606) at 0.21853, and E/Q (5.099e-5 against 5e-5) at 0.94858. Solver error is about 1e-9 or less. The count of three holds only within the Q, E and E/Q columns; σ(0) adds two more, as the report discloses."
+      },
+      {
+        "statement": "All five fixed-frequency excesses are compatible with frequency rounding and decimal re-rounding (joint witnesses at 0.2185265, 0.829824, 0.948576).",
+        "disposition": "supported_with_caveats",
+        "notes": "Disclosed as post-hoc. The witness rows check out against the archive's five-decimal values and half-up re-rounding. sim/e7_radial.cpp confirms ω is the output 1/σ∞, printed with %8.5f. Caveats: this shows compatibility only, and it assumes the half-up two-stage editing convention (R5)."
+      },
+      {
+        "statement": "B2-12 CONFIRMED: the historical derivatives are backward secants; the maximum discrepancy is 53.1582%.",
+        "disposition": "supported",
+        "notes": "Code lines 474–477 read (Q_i − Q_{i−1})/(ω_i − ω_{i−1}). I independently computed the central slope at 0.37612: −576.267. All signs agree."
+      },
+      {
+        "statement": "B2-13 CONFIRMED-WITH-QUALIFICATION: valid nodeless solutions exist at 0.036, 0.05, 0.10, 0.15 and 0.20.",
+        "disposition": "supported",
+        "notes": "Independently reproduced at 0.036, 0.05 and 0.10. The archived lowp rows are strictly increasing in ω and strictly decreasing in Q. The limit ω→0 and connectivity between samples are correctly left open."
+      },
+      {
+        "statement": "B2-18 CONFIRMED as an archival scope statement.",
+        "disposition": "supported",
+        "notes": "145+600+31+18+86=880 valid rows, all with E/Q<1 and negative slope. This matches B2 A2/A4/A9. The ω→1 formal slope −2Nω/ε follows from B2 D5 premise 3 (termwise differentiability). It is a restatement, not new evidence."
+      },
+      {
+        "statement": "B1-05 CONFIRMED-WITH-QUALIFICATION: the archive peaks at 0.00517345% at t=60 and the dense series at 0.00513897% at t=46.25.",
+        "disposition": "supported",
+        "notes": "Reproduced from both archives. The endpoint-exclusivity clause is contradicted by t=0 and t=20, and by dense t<32."
+      },
+      {
+        "statement": "Article lines 47 and 49 hold within their cited premises; line 57 contains a literal exclusivity error; line 91 needs qualification.",
+        "disposition": "supported_with_caveats",
+        "notes": "The following are supported:\n- 47.2: the 2.5067% gap reproduces from lowp, and the box minimization C=R=√(Q/2) re-derives.\n- 57.2 ERROR-FOUND.\n- 91.2 and 91.3 (NEEDS-REWORDING, with suitable replacement wording).\nCaveat: 91.4–91.6 are register-concordance only (R2)."
+      },
+      {
+        "statement": "The auxiliary five-field 0.5% test is NOT-CONFIRMED at σ(0)=0.0022, because the printed half-unit is 2.27% relative.",
+        "disposition": "supported",
+        "notes": "σ(0)=0.0021855 against 0.0022, a 0.657% difference. This is correctly attributed to printed precision, not to a scientific failure."
+      }
+    ],
+    "independence_note": "I re-ran everything myself. I wrote my own radial solver in scratch (data/lab/scratch/rev/my/shoot.cpp). It uses scale-reduced RK4 shooting with σ(0)=p and ω′=1 in solver units, bisection on f(0) for the nodeless decaying solution, and a secant search on p to hit the target ω. It shares no code with the author's Numerov/Newton BVP or with the B2/historical solvers. With it I reproduced the six historical rows, the 0.37612 central slope, and the 0.036, 0.05 and 0.10 low-frequency points.\n\nI also:\n- re-ran reproduce.sh and checked it byte-for-byte against the committed outputs;\n- ran the author solver at finer resolution and on larger domains;\n- recomputed the B1 excursion maxima and the dense-series threshold crossings;\n- read sim/e7_radial.cpp lines 105–113, 260–268 and 445–478, and the historical report lines 45–60, 110–135 and 192–215;\n- re-derived the charge sign, the virial identities and the box minimization;\n- checked the B2 D5/S8 expansions and the register entries;\n- confirmed the arXiv:1010.0030 record;\n- ran make verify, make replay-check and make stage0-verify on a scratch copy of the final tree.\n\nI did not see the earlier reviewer's .lab/REVIEW.json; it is not in my workspace. I did not verify PREREG chronology, because there is no Git history. All my files are under data/lab/scratch. The only in-scope write was reproduce.sh overwriting the data directory with byte-identical content."
+  },
+  "note": "Recorded verbatim by the lab runner from its local invocation log, under owner decision OD-003 (option A). This record is provenance only. It does not change the status of any claim; claims-register updates require a reviewed lab PR."
+}

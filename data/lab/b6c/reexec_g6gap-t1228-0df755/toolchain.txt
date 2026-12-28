@@ -1,0 +1,9 @@
+recorded 2026-12-28T13:32:19Z
+Darwin 25.6.0 Darwin Kernel Version 25.6.0: Fri Jul 31 19:18:43 PDT 2026; root:xnu-12377.161.14~5/RELEASE_ARM64_T8112 arm64
+Apple clang version 21.0.0 (clang-2100.3.34.2)
+Target: arm64-apple-darwin25.6.0
+flags: -O3 -std=c++17 -Wall
+Python 3.14.8
+cores: 8
+load: 14:32  up 4 days, 17:47, 1 user, load averages: 5.09 5.18 7.03
+B6c original toolchain (data/lab/b6c/raw/hashes.txt): Apple clang 21.0.0 (clang-2100.3.34.2), -O3 -std=c++17, Python 3.14.8, Darwin arm64

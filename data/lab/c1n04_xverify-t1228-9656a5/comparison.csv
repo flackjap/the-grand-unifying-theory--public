@@ -1,0 +1,21 @@
+k0a,field,role,stdout_raw,doc_raw,status,note
+0.15,max_tr_h,PRIMARY_LEAKAGE,0.0e+00,**$0.0\times 10^0$**,IDENTICAL,exact numeric (0.0) and normalized mantissa/exp (0.0e+00) match
+0.15,max_long,PRIMARY_LEAKAGE,0.0e+00,**$0.0\times 10^0$**,IDENTICAL,exact numeric (0.0) and normalized mantissa/exp (0.0e+00) match
+0.15,vg_meas,SECONDARY_DIAGNOSTIC,0.996264,0.99626,IDENTICAL,matches at doc 5-decimal precision (0.99626)
+0.15,vg_exact,SECONDARY_DIAGNOSTIC,0.997189,0.99719,IDENTICAL,matches at doc 5-decimal precision (0.99719)
+0.15,dvg_over_cg,SECONDARY_DIAGNOSTIC,-0.00374,-0.00374,IDENTICAL,matches at doc 5-decimal precision (-0.00374)
+0.40,max_tr_h,PRIMARY_LEAKAGE,0.0e+00,**$0.0\times 10^0$**,IDENTICAL,exact numeric (0.0) and normalized mantissa/exp (0.0e+00) match
+0.40,max_long,PRIMARY_LEAKAGE,0.0e+00,**$0.0\times 10^0$**,IDENTICAL,exact numeric (0.0) and normalized mantissa/exp (0.0e+00) match
+0.40,vg_meas,SECONDARY_DIAGNOSTIC,0.979191,0.97919,IDENTICAL,matches at doc 5-decimal precision (0.97919)
+0.40,vg_exact,SECONDARY_DIAGNOSTIC,0.980067,0.98007,IDENTICAL,matches at doc 5-decimal precision (0.98007)
+0.40,dvg_over_cg,SECONDARY_DIAGNOSTIC,-0.02081,-0.02081,IDENTICAL,matches at doc 5-decimal precision (-0.02081)
+0.80,max_tr_h,PRIMARY_LEAKAGE,0.0e+00,**$0.0\times 10^0$**,IDENTICAL,exact numeric (0.0) and normalized mantissa/exp (0.0e+00) match
+0.80,max_long,PRIMARY_LEAKAGE,0.0e+00,**$0.0\times 10^0$**,IDENTICAL,exact numeric (0.0) and normalized mantissa/exp (0.0e+00) match
+0.80,vg_meas,SECONDARY_DIAGNOSTIC,0.920408,0.92041,IDENTICAL,matches at doc 5-decimal precision (0.92041)
+0.80,vg_exact,SECONDARY_DIAGNOSTIC,0.921061,0.92106,IDENTICAL,matches at doc 5-decimal precision (0.92106)
+0.80,dvg_over_cg,SECONDARY_DIAGNOSTIC,-0.07959,-0.07959,IDENTICAL,matches at doc 5-decimal precision (-0.07959)
+1.20,max_tr_h,PRIMARY_LEAKAGE,0.0e+00,**$0.0\times 10^0$**,IDENTICAL,exact numeric (0.0) and normalized mantissa/exp (0.0e+00) match
+1.20,max_long,PRIMARY_LEAKAGE,0.0e+00,**$0.0\times 10^0$**,IDENTICAL,exact numeric (0.0) and normalized mantissa/exp (0.0e+00) match
+1.20,vg_meas,SECONDARY_DIAGNOSTIC,0.824991,0.82499,IDENTICAL,matches at doc 5-decimal precision (0.82499)
+1.20,vg_exact,SECONDARY_DIAGNOSTIC,0.825336,0.82534,IDENTICAL,matches at doc 5-decimal precision (0.82534)
+1.20,dvg_over_cg,SECONDARY_DIAGNOSTIC,-0.17501,-0.17501,IDENTICAL,matches at doc 5-decimal precision (-0.17501)

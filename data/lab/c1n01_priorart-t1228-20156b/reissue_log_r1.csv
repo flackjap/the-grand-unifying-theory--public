@@ -1,0 +1,25 @@
+utc,req_id,endpoint,query,http_status,hit_count,response_sha256
+2026-12-28T10:40:35Z,F1r,https://inspirehep.net/api/literature,"refersto:recid:871602&size=250",200,17,58389d5577d5c7731c2c03c5326643cbd464aa7ea63d819931096b90b5d2cb7b
+2026-12-28T10:40:37Z,F2r,https://inspirehep.net/api/literature,"refersto:recid:1675687&size=250",200,35,3aed0dd3148841657765a09dd99f622292697014f91fddf26125b2ea7086c59c
+2026-12-28T10:40:37Z,K1,https://export.arxiv.org/api/query,"abs:""Q-ball"" AND abs:""scalar charge""",200,1,7ac9ed8328d964cd2a29e9faee408503c1511f9d3a2f7f7f2fa221970c47d131
+2026-12-28T10:40:40Z,K2,https://export.arxiv.org/api/query,"abs:""Q-balls"" AND abs:""without a potential""",200,0,23bcd46e3cc031e7cbcc365fbd9a2851580dd0c95739c0e698cfba52e8f8088c
+2026-12-28T10:40:43Z,K3,https://export.arxiv.org/api/query,"abs:""Friedberg"" AND abs:""Lee"" AND abs:""Sirlin"" AND abs:""massless""",200,4,c00110dc538903e2dd019754364e3be64250b88a63277f3e2326a2f0bdf337c4
+2026-12-28T10:40:47Z,K4,https://export.arxiv.org/api/query,"abs:""Q-ball"" AND abs:""virial""",200,3,d5a557e793b5144645fd4b0bbf2ba84bb4153969a9cc783c3ec1b330d76d1249
+2026-12-28T10:40:50Z,K5,https://export.arxiv.org/api/query,"abs:""Laue"" AND abs:""energy-momentum"" AND abs:""trace""",200,2,b8f41df61c22b18f42cd8d5e65fbf867248a7a2812a25cfbc50703c2a6f53958
+2026-12-28T10:40:53Z,K6,https://export.arxiv.org/api/query,"abs:""soliton"" AND abs:""dilatation"" AND abs:""virial""",200,1,a1d360dd3d22d55f8d94eaf2aec5424165859aef492d5de68c28172201c3aaec
+2026-12-28T10:40:54Z,K7,https://inspirehep.net/api/literature,"t ""scalar charge"" and t soliton&size=100",200,0,1faa9e4b435594aa9fe5962fc8f14552ffd2c14a72f77926c37c91337c4d3a0b
+2026-12-28T10:40:54Z,K8,https://inspirehep.net/api/literature,"t ""non-topological soliton"" and t massless&size=100",200,1,a74fd9739ccc45696132cd648c5342f545d9e3cd273cdff7aa2071f1a9a49fbd
+2026-12-28T10:40:58Z,K9,https://export.arxiv.org/api/query,"abs:""scale invariant"" AND abs:""soliton"" AND abs:""surface term""",200,0,7df755ab75f5aa8bd4eb456251294b623e003743299ccf39ec378670f473e91d
+2026-12-28T10:40:58Z,K10,https://inspirehep.net/api/literature,"t ""virial theorem"" and t ""field theory"" and t soliton&size=100",200,0,ce0b51f44f2a034e6b24af2531ecfdf23d3c43da07dd7b95ca1b488b3a7e4ee7
+2026-12-28T10:40:58Z,T1,https://arxiv.org/e-print,"1010.0030",200,NA,b724018c60b2156308e6eb1c51b035c09884de0aa52b8d23af54a727ae489952
+2026-12-28T10:41:01Z,T2,https://arxiv.org/e-print,"1805.11929",200,NA,905df2b6bac1a57e0a978fa546c015603a9b4a9da54175550dba882016e16f74
+2026-12-28T10:41:03Z,T3,https://arxiv.org/e-print,"2207.02646",200,NA,3123d4ae2597801694da461b0c995567880a6f6a0dfa33e86bfd5257d3e41512
+2026-12-28T10:41:05Z,T4,https://arxiv.org/e-print,"2303.16562",200,NA,85ca8ed12bacc03c2d810990caaedfcf10df1c9f63729840c89f118c3524e111
+2026-12-28T10:41:08Z,T5,https://arxiv.org/e-print,"2307.00282",200,NA,9af09ac05174a1df6dcd6b74917a4c4b78569799624f3de80395c76025e4540b
+2026-12-28T10:41:10Z,T6,https://arxiv.org/e-print,"2407.21463",200,NA,84a18d708561ac0346a95f04ab65001e04bd3889dbb8478174d83ce115e02cb1
+2026-12-28T10:41:12Z,T7,https://arxiv.org/e-print,"2511.19206",200,NA,2a8dd94098901b8f9aeec0e18188c05eb5aa2b901f03a85d750235467b65bb92
+2026-12-28T10:41:15Z,T8,https://arxiv.org/e-print,"1906.08049",200,NA,ed89a41f188c9abff0e3864bf009b0626b972de1b7a8330eb0111def87afd2b3
+2026-12-28T10:41:17Z,T9,https://arxiv.org/e-print,"1011.0530",200,NA,a9b7621b078d6ea335c0f1d568d2a60025de185decdfb9943f14517306877e0e
+2026-12-28T10:41:19Z,T10,https://arxiv.org/e-print,"2206.02813",200,NA,f75f22a15fcad7ec7722b9fbfababac84b868936b622046b8d4eb850c6ae90d3
+2026-12-28T10:41:21Z,T11,https://arxiv.org/e-print,"hep-th/0207236",200,NA,07e091c8abd8c844bddc53f78517fc8217f1afb8127de56ab486633dbab2aef7
+2026-12-28T10:41:24Z,T12,https://arxiv.org/e-print,"hep-th/0505251",200,NA,2f1ef55abf99bfa9447948b91230582d040e83686323599f99168355ab8892a4

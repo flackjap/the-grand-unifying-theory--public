@@ -1,0 +1,55 @@
+# V1: Exact-Arithmetic 6x6 Symbols along z (k = (0, 0, k_z), s = kt_z^2 = 4*sin^2(k_z/2))
+# Parameters: lam_tr = 4, lam_G = 10, a = 1, c_g = 1
+# Basis: [h_xx, h_yy, h_zz, sqrt(2)*h_xy, sqrt(2)*h_yz, sqrt(2)*h_zx]
+# Exact arithmetic: Python fractions.Fraction polynomials in s over Q(sqrt(2));
+# all sqrt(2) parts verified to cancel identically to 0.
+
+## 1. Spectral operator D_spec(0, 0, k_z) [sim/c3_emergent_spin2.cpp:60-97]
+             h_xx   h_yy      h_zz  s2*h_xy  s2*h_yz  s2*h_zx
+      h_xx:     4  4 - s         4        0        0        0
+      h_yy: 4 - s      4         4        0        0        0
+      h_zz:     4      4  4 + 10*s        0        0        0
+   s2*h_xy:     0      0         0        s        0        0
+   s2*h_yz:     0      0         0        0      5*s        0
+   s2*h_zx:     0      0         0        0        0      5*s
+
+## 2. Real-space packet operator D_pkt(0, 0, k_z) [sim/c3_emergent_spin2.cpp:202-224]
+             h_xx   h_yy      h_zz  s2*h_xy  s2*h_yz  s2*h_zx
+      h_xx:     4  4 - s         4        0        0        0
+      h_yy: 4 - s      4         4        0        0        0
+      h_zz:     4      4  4 + 10*s        0        0        0
+   s2*h_xy:     0      0         0        s        0        0
+   s2*h_yz:     0      0         0        0     10*s        0
+   s2*h_zx:     0      0         0        0        0     10*s
+
+## 3. Exact entrywise difference D_pkt - D_spec
+            h_xx  h_yy  h_zz  s2*h_xy  s2*h_yz  s2*h_zx
+      h_xx:    0     0     0        0        0        0
+      h_yy:    0     0     0        0        0        0
+      h_zz:    0     0     0        0        0        0
+   s2*h_xy:    0     0     0        0        0        0
+   s2*h_yz:    0     0     0        0      5*s        0
+   s2*h_zx:    0     0     0        0        0      5*s
+
+Nonzero entries of D_pkt - D_spec (factor-of-2 divergence-penalty mismatch):
+  (s2*h_yz, s2*h_yz): D_spec = 5*s, D_pkt = 10*s, ratio D_pkt/D_spec = 2, diff = 5*s
+  (s2*h_zx, s2*h_zx): D_spec = 5*s, D_pkt = 10*s, ratio D_pkt/D_spec = 2, diff = 5*s
+  (h_zz, h_zz): D_spec = 4 + 10*s, D_pkt = 4 + 10*s, diff = 0 (AGREE)
+
+## 4. NOVELTY_MATRIX §12.3 Counterexample: h = diag(1, 1, 0), E = 0
+  v = [1, 1, 0, 0, 0, 0]
+  D_spec * v   = [8 - s, 8 - s, 8, 0, 0, 0]
+  -D_spec * v  = [-8 + s, -8 + s, -8, 0, 0, 0]
+  D_pkt * v    = [8 - s, 8 - s, 8, 0, 0, 0]
+  -D_pkt * v   = [-8 + s, -8 + s, -8, 0, 0, 0]
+  zz stiffness (M*h)_zz = 8  (independent of s)
+  zz acceleration acc_zz = -8 (independent of s)
+  VERDICT_COUNTEREXAMPLE: CONFIRMED (stiffness = +8, acceleration = -8; exact, independent of s)
+
+## 5. TT Controls: h_+ = diag(1, -1, 0) and h_x = (e_x e_y + e_y e_x)/sqrt(2)
+  D_spec * v_+ = [s, -s, 0, 0, 0, 0]
+  D_pkt  * v_+ = [s, -s, 0, 0, 0, 0]
+  zz acceleration for v_+ = 0
+  D_spec * v_x = [0, 0, 0, s, 0, 0]
+  D_pkt  * v_x = [0, 0, 0, s, 0, 0]
+  zz acceleration for v_x = 0

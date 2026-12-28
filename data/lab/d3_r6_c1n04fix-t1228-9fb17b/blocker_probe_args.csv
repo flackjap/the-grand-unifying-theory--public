@@ -1,0 +1,21 @@
+checker,arg_class,pre_exit,post_exit,output_identical,blocker,pre_seconds,post_seconds
+sim/lab/d1_r24_b6dnotes-t1226-0cb2e7/check_r24.py,SUBSTITUTE(--pre=current copy),1,1,False,no,0.1,0.2
+sim/lab/d1_r24_b6dnotes-t1226-0cb2e7/existing_checkers.sh,SUBSTITUTE($LAB_SCRATCH/before=current copy),2,2,True,no,15.0,15.2
+sim/lab/d1_r24_b6dnotes-t1226-0cb2e7/notes.py,SUBSTITUTE(--pre=current copy)+committed hits,1,1,True,no,0.2,0.1
+sim/lab/d1_r24_b6dnotes-t1226-0cb2e7/run_controls.py,SUBSTITUTE(--pre=--applied=current copy),1,1,True,no,0.1,0.2
+sim/lab/d1_r24_b6dnotes-t1226-0cb2e7/search.py,DOCUMENTED,0,0,False,no,0.6,0.5
+sim/lab/d1_r25-t1227-9152cc/apply_corrections.py,DOCUMENTED(--dry-run),1,1,True,no,0.3,0.2
+sim/lab/d1_r25-t1227-9152cc/run_controls.py,DOCUMENTED,1,1,True,no,61.0,61.4
+sim/lab/d2_foundation_xverify-t1224-7274e3/check_coverage.py,DOCUMENTED+committed inputs,1,1,True,no,0.2,0.3
+sim/lab/d2_foundation_xverify-t1224-7274e3/check_locators.py,DOCUMENTED+committed inputs,0,0,True,no,0.2,0.1
+sim/lab/d2_r31_b6dalg-t1226-cf809a/evidence.py,DOCUMENTED(--out redirected to scratch),0,0,True,no,0.2,0.3
+sim/lab/d2_r32_b6ds5-t1226-dac83d/edits.py,DOCUMENTED(edit script; on clone),1,1,True,no,0.1,0.1
+sim/lab/d2_r32_b6ds5-t1226-dac83d/evidence.py,DOCUMENTED(--out redirected to scratch),0,0,True,no,0.2,0.2
+sim/lab/d2_r33p_b6d7cell-t1226-c7633b/proposals.py,SUBSTITUTE(--pre=current copy),0,0,True,no,0.2,0.2
+sim/lab/d2_report/foundfix-t1224-90a972/run_controls.py,DOCUMENTED,0,0,True,no,2.7,2.9
+sim/lab/d2_report/r20_c1a_s4/isolated_verify.sh,DOCUMENTED(no arguments),3,3,True,no,12.5,12.5
+sim/lab/d2_report/r24_s6_s10-t1222-d23a88/check_r24.py,DOCUMENTED+committed base reconstruction,97,97,True,no,0.1,0.1
+sim/lab/d2_report/r25_s10-t1222-1f7457/check_r25.py,DOCUMENTED+committed base reconstruction,1,1,True,no,0.1,0.1
+sim/lab/d2_s11_xverify-t1224-9232a3/check_tags_locators.py,DOCUMENTED,0,0,True,no,0.2,0.2
+sim/lab/prereview_defects-t1227-9a6c4f/probe_checkers.py,DOCUMENTED+committed ledger,0,0,True,no,141.6,141.0
+sim/lab/prereview_defects-t1227-9a6c4f/run_controls.py,DOCUMENTED,0,0,True,no,4.1,4.2

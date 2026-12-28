@@ -1,0 +1,23 @@
+D3 article check: publication/2026-12/POPULAR_SCIENCE_ARTICLE.md
+register publication/2026-12/CLAIMS_REGISTER.md sha256 602c821b49537f62d34b6d32cff70240246e8f9a378ba46c081ae1b16a88ac68 (297 entries)
+phrases sha256 58fa02b13d46be2f0cc83f08176bb0aae3133d8f33c308f12cab4679412a90d0 (41 plain, 2 @od005)
+article sha256 409aa61ac79daa5fe374360601d1918ba044e07171992c91e8d8930cb308250e
+headline zones: 2
+body word count: 5000 (range 3000-5000)
+citations ESTABLISHED Deser1970                    1
+citations ESTABLISHED LPS2018                      2
+citations ESTABLISHED ref needed                   10
+citations HYPOTHESIS                              3
+citations OPEN_QUESTION                              4
+citations PLACEHOLDER                              3
+citations PROVENANCE                              33
+citations reg        REVIEWED-CROSS-PROVIDER      72
+citations reg        REVIEWED-SAME-PROVIDER       47
+citations reg-unrev  UNREVIEWED                   56
+citations withdrawn  RETRACTED                    3
+distinct register IDs cited in reg/reg-unrev tags (withdrawn mentions excluded): 79
+distinct register IDs mentioned in withdrawn tags: 3
+approved headings: sim/lab/d3_article/approved_headings.txt, 12 entries, sha256 24257928f334e4390ff5e272643f77eeb95ddedbb552166ecd0fd5d5308d0dfa
+untagged body sentences: 39 (allowlist sim/lab/d3_article/untagged_allowlist.txt, 39 entries, sha256 6a2ce5a05c4d269c799d5f3cec52537c67b10b5b0a7eac70d3f01abd81eb814c)
+RESULT: PASS (0 failures)
+exit 0

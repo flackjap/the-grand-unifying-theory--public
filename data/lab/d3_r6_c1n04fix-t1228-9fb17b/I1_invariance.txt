@@ -1,0 +1,8 @@
+I1: exact port of compute_acc + velocity-Verlet (cpp:202-235), N=12, dt=1/20, 12 steps, lam_tr=4, lam_G=10
+I1: profile h=(a,-a,0,b,0,0), E=(c,-c,0,d,0,0), a=(n^2-3n+1)/(7+n), b=(-1)^n(2n+1)/5, c=(3n-4)/11, d=n^2/13-1/3
+I1: per-step violation counts (step, count): [(0, 0), (1, 0), (2, 0), (3, 0), (4, 0), (5, 0), (6, 0), (7, 0), (8, 0), (9, 0), (10, 0), (11, 0), (12, 0)]
+I1: entries changed over the run (non-trivial evolution): 30
+I1: frozen boundary sites unchanged: True
+I1: final h[6] = [Fraction(22990724182887672145742597457355972027, 10277923848192000000000000000000000000), Fraction(-22990724182887672145742597457355972027, 10277923848192000000000000000000000000), Fraction(0, 1), Fraction(3938881961781803797723312663911197, 1635778560000000000000000000000000), Fraction(0, 1), Fraction(0, 1)]
+I1: final E[6] = [Fraction(7191310684691795137569739761076849862147, 5481559385702400000000000000000000000000), Fraction(-7191310684691795137569739761076849862147, 5481559385702400000000000000000000000000), Fraction(0, 1), Fraction(-38897061857904733848915054354166199, 16357785600000000000000000000000000), Fraction(0, 1), Fraction(0, 1)]
+I1 RESULT: TT subspace exactly invariant at every step incl. frozen sites: True

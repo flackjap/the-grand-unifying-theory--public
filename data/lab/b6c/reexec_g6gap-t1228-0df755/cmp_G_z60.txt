@@ -1,0 +1,2 @@
+item G_z60 verdict REPRODUCED-WITHIN-TOLERANCE
+byte_identical=False lines_ref=25 lines_obs=25 differing_lines=20 differing_fields=wall_s binding_mismatches=0

@@ -1,0 +1,6 @@
+control_id,perturbation,expected_detection,detected
+I3-C1,flip sign of lam_tr (-4),z-axis charpoly check fails,True
+I3-C2,packet yz/zx factor lam_G -> lam_G/2,diag(0,0,0,0,5s,5s) mismatch check fails,True
+I4-C1,corrupt coefficient 76 -> 77 in expected polynomial,3D identity check fails,True
+I4-C2,add non-covariant diag(kx^2,ky^2,kz^2) term,equivariance check fails,True
+I4-C3,corrupt coefficient 76 -> 77 at point kt=(7/4,3/2,1),point check fails,True

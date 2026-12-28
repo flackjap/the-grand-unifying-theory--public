@@ -1,0 +1,15 @@
+test,grid,R0,metric,report_figure,source,committed,regenerated,string_identical
+c,G_r52,36,D1/Fcorr-1,-3.72%,verdict.csv:value,-0.0371643,-0.0371643,True
+c,G_r52,36,D1/Fcorr-1,-3.72%,verdict.csv:pass_,False,False,True
+c,G_r52,36,D1/Fcorr-1,-3.72%,force_table.csv:D1_Q_over_Fcorr,0.962835715,0.962835715,True
+c,G_z60,36,D1/Fcorr-1,-2.39%,verdict.csv:value,-0.0239105,-0.0239105,True
+c,G_z60,36,D1/Fcorr-1,-2.39%,verdict.csv:pass_,False,False,True
+c,G_z60,36,D1/Fcorr-1,-2.39%,force_table.csv:D1_Q_over_Fcorr,0.9760894884,0.9760894884,True
+b,G_r52,36,Fraw/Fmono-1,+2.504%,verdict.csv:value,0.025038,0.025038,True
+b,G_r52,36,Fraw/Fmono-1,+2.504%,verdict.csv:pass_,False,False,True
+b,G_r52,36,Fraw/Fmono-1,+2.504%,force_table.csv:Fraw_over_Fmono,1.025037979,1.025037979,True
+a3,G_r52,36,Fcorr/FN-1,1.993%,verdict.csv:value,0.019932,0.019932,True
+a3,G_r52,36,Fcorr/FN-1,1.993%,verdict.csv:pass_,True,True,True
+a3,G_r52,36,Fcorr/FN-1,1.993%,force_table.csv:Fcorr_over_FN,1.019932041,1.019932041,True
+a3-max,G_r52,36,max |Fcorr/FN-1| over a3 rows,1.993% at G_r52 R0=36,verdict.csv (committed),0.019932,,
+a3-max,G_r52,36,max |Fcorr/FN-1| over a3 rows,1.993% at G_r52 R0=36,verdict.csv (regenerated),,0.019932,

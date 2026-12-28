@@ -1,0 +1,24 @@
+d369d476f2cc3eb310c11cb37ae14a258ce3e211e3c967480aaf079d0c28402e  sim/c3_emergent_spin2.cpp
+fd8d95649bbe50566fe619b6dbe893200ff8743153161d358d964ef291a372e0  publication/2026-12/POPULAR_SCIENCE_ARTICLE.md
+e17a90bc9ed280d7f1bd67b9255d669be4c48abf39032df4d705fb79336a314e  publication/2026-12/CLAIMS_REGISTER.md
+c44bc59391ec934940a2a59518dbf7e2d18eb97d74b53c805992e9eda7f93dbd  sim/lab/d3_article/check_article.py
+fe07dcd441f23fc02d5f103930ee95115c2c7c8bb6c32d1c09ec47fed5bc08a0  sim/lab/d3_article/run_controls.py
+b2861fba341e48fa073b68e915fdee541810519f79570b0e317e693a4b5e7577  sim/lab/d1_register/check_register.py
+9cd0032f98450b09588b668a3f8a8f170f70e677ba9e41171632934c01fbd9ba  research/track-c/C1N04-xverify-t1228-9656a5/REPORT.md
+3f0758aa2aa03226927d522bd4aa085c53ce88a14c861880f5fafb05d7fb07d1  data/lab/c1n04_xverify-t1228-9656a5/verdicts.csv
+# independent outputs, hashed 2026-12-28T08:15:08Z before any t1228-9656a5 script was opened (none was opened, run, imported or copied in this task)
+a9c7dd7fae8af732a706a54b606dd0fbd8ff7337a7b1c5f67b2f6f8140493b15  data/lab/d3_r6_c1n04fix-t1228-9fb17b/I1_invariance.txt
+5c0adb7ed75ff0e08b4919a240e7e3e3c3a53364721dbf5c01a32c7e6ad6406e  data/lab/d3_r6_c1n04fix-t1228-9fb17b/I2_counterexample.txt
+b95af10bb3c1bf270871e9e7f76b87894617c64916cde03184b74e5eace2f518  data/lab/d3_r6_c1n04fix-t1228-9fb17b/I3_zaxis.txt
+4c896afa11cc686cbf50ab94fb33980a9fa5cdd8acbefef9b9976553b5e3a435  data/lab/d3_r6_c1n04fix-t1228-9fb17b/I4_charpoly.txt
+35fff472b4825e59a892c8a15c7f74dfbe00422662c05248059bcd5dbe46158c  data/lab/d3_r6_c1n04fix-t1228-9fb17b/controls_i1_i2.csv
+e74275de8dec0840d20893171accf260e7355df2f4389f8dd40677ed5517e20f  data/lab/d3_r6_c1n04fix-t1228-9fb17b/controls_i3_i4.csv
+464a55cfe938e58b4773b4ff87e551cc4127e6ebcdf838f56da5ef6247db3831  sim/lab/d3_r6_c1n04fix-t1228-9fb17b/exactlib.py
+4b4b6eac453d5f30a58d8aaf94afafb0e03ddaf9fddf32c18e06418c9691c895  sim/lab/d3_r6_c1n04fix-t1228-9fb17b/i1_i2_dynamics.py
+b897e0d7ee88368708016359127f0bebb1fbeb26ba5e6c1ae25800ab87416e39  sim/lab/d3_r6_c1n04fix-t1228-9fb17b/i3_i4_spectrum.py
+# the article and register hashes above are the PRE-edit state; post-edit (applied) state, 2026-12-28T08:33:13Z:
+# post 409aa61ac79daa5fe374360601d1918ba044e07171992c91e8d8930cb308250e  publication/2026-12/POPULAR_SCIENCE_ARTICLE.md
+# post 73165af83de4a7aa859ba62bfd49d1686080de6e4a590e4ee6ea799cb03a1495  publication/2026-12/CLAIMS_REGISTER.md
+# revision 1 (review R1), 2026-12-28T09:01:53Z: register note I2 wording made existential; new post-edit register hash (article unchanged):
+# post-r1 602c821b49537f62d34b6d32cff70240246e8f9a378ba46c081ae1b16a88ac68  publication/2026-12/CLAIMS_REGISTER.md
+# post-r1 409aa61ac79daa5fe374360601d1918ba044e07171992c91e8d8930cb308250e  publication/2026-12/POPULAR_SCIENCE_ARTICLE.md

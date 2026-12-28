@@ -17,6 +17,31 @@ The owner approved this revised timeline on the scientific advisor's recommendat
 
 The extra time is for scientific quality, not for a wider scope. It authorizes no new direction. Track Q and Track L stay post-milestone.
 
+## Publication finish, 2026-12-28 to 2026-12-31 (owner handoff of 2026-12-26)
+
+This section takes precedence over every section below until the release. Authority still comes only from the approved policy and from decisions **recorded** in the decision register with `labctl decide`. The owner's handoff states which options the owner approved for OD-005 to OD-016. Plan work that depends on one of those decisions only after STATE.md shows it RESOLVED, and only within the conditions written in its resolution note. OD-017 to OD-020 have no owner answer: treat them as open.
+
+**P0 (blocks the 12-28 review package and the 12-31 release)**
+1. **OD-016 successor check (high priority).** Leave the r30 `line_diff.py` unchanged. Reconstruct and hash-verify its historical pre-task and post-task snapshots, and show the historical checker still passes on them. Add a successor line-diff check that covers exactly the newly authorized edits. Then, in a correction-only task, apply the twelve deferred report-line corrections of D2 r31 and its header qualification, worded consistently with the merged B6d algebraic-error certificates and the register. Cross-provider review.
+2. **OD-011 C33 repair.** Add a synthetic below-content-checked reference row to the control's scratch copy of REFERENCES.md, show before and after runs, leave the checker rule and earlier outcomes unchanged, and date the repair.
+3. **Required qualifications.** OD-012: label the §§3.13–3.23 and §7.4 audit "non-blind (F1, timing self-attested)", keep the audit and its limits, verify that each applied correction was checked against primary evidence, and if that cannot be shown, leave the status qualified and report it. OD-015: label the B6d stage 1/2a evidence "Owner-accepted despite recorded governance failure 6e-R1", keep finding 6e-R1 and never call it cured. OD-013: keep the governing NOT-REPRODUCED verdict for stage 2c with the scoped diagnosis beside it, replacing the "pending OD-013" wording only.
+4. **Earlier decisions, once recorded.** OD-006: an additive line-ending-normalised manifest beside the untouched stage-2b original, after verifying that every discrepancy is line-ending only. OD-007: release the t1210-ec4131 review text only with verified exact-revision provenance and disclosure eligibility, otherwise a fresh cross-provider review. OD-005: proven-under-strict-rule results separate from prospective-rule results, with counts taken from the register at the time of writing, never hardcoded. OD-009: cross-provider reads for Sections 3, 4 and 7, same-provider labels elsewhere.
+5. **Reconcile** the technical report, the article and the register after these changes.
+
+**P1:** finish outstanding independent reviews of headline sections; check citation accuracy and evidence provenance; check that every mathematical, numerical and empirical claim carries its qualification; produce one publication-readiness matrix for both manuscripts; list every remaining release-blocking inconsistency. If the requirements cannot be met, narrow the scope or recommend postponement to the owner. Never lower a standard to meet the date.
+
+**P2:** the B4k OQ5-1 derivation with its size-bounded stage-1 preregistration (OD-014 C), only when it takes no independent-review capacity from P0 and P1, and with its results excluded from the 12-31 release. The other parked B4k threads, the new B6d stage and the B6b redo stay parked until after the release.
+
+## Standing task-selection principles (owner, 2026-12-22 and 2026-12-26; apply after the release too)
+
+1. **Preserve before cleaning.** Original numerical artifacts, review records, failed results and negative controls are kept. A correction is a dated successor next to the original, never a rewrite of it. Workspace cleanup happens only after the bytes a committed checksum list names are preserved.
+2. **A successor check, not a weaker check.** When a frozen checker blocks an authorized correction, keep the original checker and its result, and add a hashed successor that covers exactly the authorized change.
+3. **Scope before calendar.** If a milestone cannot be met at the existing standard, narrow the scope or postpone. A date never changes a classification or a threshold.
+4. **Spend independent review where it changes the headline.** Cross-provider capacity goes first to claims the drafts headline, then to the rest.
+5. **Finish what is in flight before starting more.** Do not plan a new task when the Claude invocations left today cannot also cover the review and integration of tasks already in progress.
+6. **Owner decisions come only from the register.** An advisor or handoff message is advisory until the owner records the decision with `labctl decide`.
+7. **Prefer a test that could expose our own error.** Before a large new computation, try to fool the diagnostic it relies on (22 December assessment).
+
 ## Finishing focus, 2026-12-13 to 2026-12-21 (owner decision 2026-12-12)
 
 Until the evidence cutoff, plan finishing work only. In order, that is cross-provider review of what the drafts cite, technical report sections, the claims register and then the article. New computation is allowed only to resolve a review finding or a reproduction gap in a claim the drafts already make. The B4k continuum transfer, the B6d X3 limit, the B6b redo and the untested directions are parked until 12-22. `docs/lab/FOCUS_2026-12-13_TO_12-21.md` has the ordered list and the parking notes, with each thread's state and next step. This section takes precedence over the priorities below until 12-21.
@@ -95,6 +120,16 @@ Sources: `docs/Faza_A_B_*.md`, `sim/e7_radial.cpp`, `sim/e7_two_body.cpp`, `docs
 | D7 | P2 | Research explorer English localization (`repo-dak.2`, blocked on D5). | claude | — |
 
 ## Long-term roadmap (after the 2026-12-31 provisional release; not schedulable before it)
+
+### Mandatory post-release follow-ups (tracked; schedulable from 2027-01-01)
+
+| ID | P | Task | Source |
+|---|---|---|---|
+| R1 | P0 (post-release) | **B6d stage 1/2a fresh re-execution.** A new preregistration and a full re-execution from an isolated scratch working copy, meeting every scope, integrity and reproducibility requirement on its own. It does not cure 6e-R1 retroactively. | OD-015 C |
+| R2 | P1 (post-release) | **Blind re-audit of §§3.13–3.23 and §7.4**, if the owner wants the non-blind label removed. | OD-012 |
+| R3 | P1 (post-release) | **The parked threads:** remaining B4k continuum threads (OQ5-2…5), the B6d X3 limit stage, the B6b redo. `docs/lab/FOCUS_2026-12-13_TO_12-21.md` has their state. | OD-014 C |
+| R4 | P1 (post-release) | **Families with no re-execution record** in the G6 inventory of the technical report §10. | reproduction gap |
+| R5 | P2 (post-release) | **Linux portability of the historical replay** (17 failures with g++ 14.2 on x86_64; reference Mac passes). Investigate only; no threshold changes. | PR #130 |
 
 ### Track Q — Quantum foundations: deterministic dynamics and emergent quantum statistics
 

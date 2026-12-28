@@ -1,0 +1,31 @@
+# V3: Unmodified Historical sim/c3_emergent_spin2.cpp Compilation, Execution, and Comparison
+source_file: sim/c3_emergent_spin2.cpp
+source_sha256: d369d476f2cc3eb310c11cb37ae14a258ce3e211e3c967480aaf079d0c28402e
+compiler_summary: Apple clang version 21.0.0 (clang-2100.3.34.2)
+python_version: 3.14.8 (main, Sep 30 2026, 17:55:09) [Clang 21.0.0 (clang-2100.3.34.2)]
+historical_flags: g++ -O3 -std=c++17
+historical_exit_code: 0
+historical_stdout_bytes: 3354
+historical_stdout_sha256: 4e5fb21dc909da75c3b6b3bbe00a0960c2bf89f9adc4bca0a0ba8103b8c446a9
+makefile_flags_cross_check_sha256: 4e5fb21dc909da75c3b6b3bbe00a0960c2bf89f9adc4bca0a0ba8103b8c446a9
+historical_vs_makefile_byte_identical: True
+scratch_stdout_path: $LAB_SCRATCH/c1n04_v3/c3_hist_stdout.txt
+document_compared: docs/Faza_C3_Weinberg_Witten_i_Emergentni_Spin2.md:149-156
+primary_leakage_fields_checked: 8
+primary_leakage_all_identical: True
+
+## Printed TEST C3-2 lines (exact stdout excerpt):
+  k0*a = 0.15 | v_g(meas) = 0.996264 | v_g(exact cos(ka/2)) = 0.997189 | dv_g/c_g = -0.00374 | max|Tr h|=0.0e+00 | max|long|=0.0e+00
+  k0*a = 0.40 | v_g(meas) = 0.979191 | v_g(exact cos(ka/2)) = 0.980067 | dv_g/c_g = -0.02081 | max|Tr h|=0.0e+00 | max|long|=0.0e+00
+  k0*a = 0.80 | v_g(meas) = 0.920408 | v_g(exact cos(ka/2)) = 0.921061 | dv_g/c_g = -0.07959 | max|Tr h|=0.0e+00 | max|long|=0.0e+00
+  k0*a = 1.20 | v_g(meas) = 0.824991 | v_g(exact cos(ka/2)) = 0.825336 | dv_g/c_g = -0.17501 | max|Tr h|=0.0e+00 | max|long|=0.0e+00
+
+## Printed TEST C3-1A mode lines (exact stdout excerpt, for V4 cross-check):
+    evals = [-0.072316, -0.000000, -0.000000, +0.000000, +0.072316, +0.072316]
+    -> 1 NEGATIVE conformal mode (-kt^2), 3 ZERO diffeomorphism modes, 2 POSITIVE spin-2 TT modes (+kt^2)!
+    mode 0: omega^2 =   0.072316 (omega^2/kt^2 =  1.00000) | |Tr h| = 1.11e-16 | |k_hat.h| = 6.97e-16  <-- PURE MASSLESS SPIN-2 TT (+ / x)!
+    mode 1: omega^2 =   0.072316 (omega^2/kt^2 =  1.00000) | |Tr h| = 5.55e-17 | |k_hat.h| = 2.92e-16  <-- PURE MASSLESS SPIN-2 TT (+ / x)!
+    mode 2: omega^2 =   0.361582 (omega^2/kt^2 =  5.00000) | |Tr h| = 1.11e-16 | |k_hat.h| = 7.07e-01  (heavy/gapped non-TT mode)
+    mode 3: omega^2 =   0.361582 (omega^2/kt^2 =  5.00000) | |Tr h| = 3.33e-16 | |k_hat.h| = 7.07e-01  (heavy/gapped non-TT mode)
+    mode 4: omega^2 =   0.446033 (omega^2/kt^2 =  6.16780) | |Tr h| = 5.53e-02 | |k_hat.h| = 7.98e-01  (heavy/gapped non-TT mode)
+    mode 5: omega^2 =  12.204814 (omega^2/kt^2 = 168.76976) | |Tr h| = 1.73e+00 | |k_hat.h| = 6.03e-01  (heavy/gapped non-TT mode)

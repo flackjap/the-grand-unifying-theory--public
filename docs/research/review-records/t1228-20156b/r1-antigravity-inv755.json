@@ -1,0 +1,124 @@
+{
+  "schema": "gutlab-review-record/1",
+  "task_id": "t1228-20156b",
+  "task_title": "C1N-01 prior-art verification (re-plan of the stalled attempt, size-bounded): is the exact M-FLS identity 4πCσ∞=E, or a general theorem it is a direct special case of, already published, and do the dr",
+  "track": "C",
+  "task_author_provider": "claude",
+  "reviewer_provider": "antigravity",
+  "reviewer_model": "gemini-4-neon-high",
+  "reviewer_session": "908b2de3-9144-42bb-a5be-bf8a4c153502",
+  "invocation_id": 755,
+  "reviewed_at": "2026-12-28T11:51:08+01:00",
+  "independence": "cross-provider",
+  "revision": 1,
+  "reviewed_patch_sha256": "4f8c73f037d91475fed0744abafc858d285d7eddca3b0c1694ebb6fa92210e1f",
+  "integrated_revision": true,
+  "commit_sha": "3cdf7be8ff2911a8c29ed891115213118bebb363",
+  "pr": "https://github.com/flackjap/the-grand-unifying-theory/pull/170",
+  "verdict": "accept",
+  "review": {
+    "claim_dispositions": [
+      {
+        "disposition": "supported",
+        "notes": "Independently reproduced via reproduce.sh --reissue and direct screen_and_tabulate.py tabulate; all 12 shortlisted TeX sources checked, no EXACT-ALL-Q or GENERAL-THEOREM-COVERS row exists, Levin-Rubakov is verified LARGE-Q-ONLY, and PREREG §7 rule 4 yields LARGE-Q-ONLY-CONFIRMED. Scope (N3) properly bounded and no novelty claimed.",
+        "statement": "Row verdict for R1 under PREREG §7 (as amended): LARGE-Q-ONLY-CONFIRMED. No verified retrieved work states 4πCσ∞=E exactly for all Q, and none states a general theorem that passes the direct-special-case test. Levin–Rubakov is a verified large-Q-only statement. The exact identity remains unknown whether novel."
+      },
+      {
+        "disposition": "supported",
+        "notes": "Independently retrieved T1 (sha256 b724018c60b2156308e6eb1c51b035c09884de0aa52b8d23af54a727ae489952) and verified TeX file text-aug19final.tex: unnumbered Lagrangian (L83-87), labels 4+/11/12 correspond to Eqs. (8)-(10) by numbered-environment count, and L218 reads '\\eqref{4+}, \\eqref{11}, \\eqref{12} are exact in the large-$Q$ limit.' Bibliographic metadata confirmed via arXiv API id_list.",
+        "statement": "Levin–Rubakov, Mod. Phys. Lett. A 26, 409 (2011), arXiv:1010.0030v1, with V≡0 and coupling hφ²|χ|², give Eqs. (8)–(10) (TeX labels 4+, 11, 12): R=√Q/(√2φ₁), E=2√2πφ₁√Q, C=φ₁R=√(Q/2). They state these are 'exact in the large-Q limit' (TeX line 218)."
+      },
+      {
+        "disposition": "supported",
+        "notes": "Verified algebraically: (2√2 π φ₁ √Q) / √(Q/2) = 4π φ₁, so E = 4π φ₁ C in the large-Q limit only. Kinetic normalization of Levin-Rubakov L = (1/2)(∂φ)² + |∂χ|² - h φ²|χ|² matches M-FLS (h drops out). The r0 'multiplying' error is corrected across REPORT.md, readings.json, candidates.csv, and sentence_verdicts.csv.",
+        "statement": "Eliminating √Q between LR (9) and (10), i.e. dividing (9) by (10), gives E/C=4πφ₁, so E=4πφ₁C. This is R1 with σ∞→φ₁, in the large-Q limit only. The r0 wording 'multiplying' was wrong: multiplying gives EC=2πφ₁Q."
+      },
+      {
+        "disposition": "supported",
+        "notes": "Independently retrieved T10 (sha256 f75f22a15fcad7ec7722b9fbfababac84b868936b622046b8d4eb850c6ae90d3) and verified Virial_paper_-_part_2_-_June_2022-final.tex: label Deser (L107), Deser2 (L411), virial-flat (L872), and the mass-from-trace sentence at L898-899. DOI 10.1103/PhysRevD.106.024054 confirmed directly in K6.resp and arXiv id_list XML.",
+        "statement": "Herdeiro–Oliveira–Pombo–Radu, Phys. Rev. D 106, 024054 (2022), doi:10.1103/PhysRevD.106.024054, arXiv:2206.02813v1, give the flat-space identities Deser (∫T_i^i=0), Deser2 (∫r²(T_t^t−T_μ^μ)dr=0, TeX line 411) and virial-flat (∫d³x(T_t^t−T_μ^μ)=0, TeX line 872). They also state that the total mass-energy of a 3+1 soliton is determined by the trace of the energy-momentum tensor (TeX lines 898–899)."
+      },
+      {
+        "disposition": "supported",
+        "notes": "Independently checked T10 sign convention (L378 confirms mostly-plus signature with T_t^t = -ρ <= 0), so virial-flat implies E = -∫T^μ_μ d³x. Confirming that the M-FLS on-shell trace equals -(1/2)□σ² - □|ψ|² and integrating its flux on σ = σ∞ - C/r is absent from T10, so PREREG §6 classifies it as a new derivation step and RELATED-NOT-PRIOR-ART.",
+        "statement": "The Herdeiro et al. paper yields E=−∫T^μ_μ d³x but fails the direct-special-case test. Getting from there to E=4πCσ∞ needs the M-FLS-specific on-shell trace-as-divergence step and its flux on the tail σ=σ∞−C/r (AUDIT §2.6(a),(c)). The paper does not give that step, so per PREREG §6 it is a new derivation step. Verdict: RELATED-NOT-PRIOR-ART."
+      },
+      {
+        "disposition": "supported",
+        "notes": "Independently retrieved T2 (sha256 905df2b6bac1a57e0a978fa546c015603a9b4a9da54175550dba882016e16f74) and verified paper1.tex: lag-fls (L204), Q-eng (L254), Q-charge (L258), massless-asymp Eq. (10) (L311-312), and the quote 'the relation C=sqrt(Q/2) ... holds only for large Q-balls' at L389-391. Confirmed no E-C relation is stated.",
+        "statement": "Loiko–Perapechka–Shnir, Phys. Rev. D 98, 045018 (2018), arXiv:1805.11929v2, give the massless tail X~1−C/r (Eq. (10)). They say C=√(Q/2) holds only for large Q-balls, and they state no E–C relation."
+      },
+      {
+        "disposition": "supported",
+        "notes": "Independently verified all four verbatim line SHA-256 hashes against TECHNICAL_REPORT.md lines 532, 719, 1125 and POPULAR_SCIENCE_ARTICLE.md line 39, read each sentence in context, and confirmed all four verdicts and proposed/optional wordings are consistent with LARGE-Q-ONLY-CONFIRMED. No draft was edited.",
+        "statement": "Sentence verdicts: TR 1125 NEEDS-REWORDING ('explicit' should be 'exact (all-Q)'). TR 532, TR 719 and the C1N-01 sentence of article line 39 HOLD-AS-WORDED. Optional wording is supplied for TR 532, TR 719 and the neighbouring C1A-21 article sentence."
+      },
+      {
+        "disposition": "supported",
+        "notes": "Independently reproduced via reproduce.sh --reissue: F1r returned 17 records (5 INCLUDE-M, 0 INCLUDE-G), F2r returned 35 records (5 INCLUDE-M, 0 INCLUDE-G), and citing_screen.csv / query_counts.csv regenerated byte-identical to committed files. Also verified 0 API-dependent screening discrepancies and 0 empty abstracts.",
+        "statement": "Forward citations in INSPIRE on 2026-12-28: 17 records cite arXiv:1010.0030 and 35 cite arXiv:1805.11929. Five of each pass INCLUDE-M; none passes INCLUDE-G. The r1 re-issue returned the same counts."
+      },
+      {
+        "disposition": "supported",
+        "notes": "Independently reproduced controls.log byte-identical via reproduce.sh --reissue and direct screen_and_tabulate.py runs, and passed 9 additional reviewer discriminating controls (directory dot as retrieved_file, unverified EXACT-ALL-Q, partial-premise EXACT-ALL-Q, missing locators, unverified LARGE-Q-ONLY, invalid verdict string, LARGE-Q-ONLY with type none, missing C1N01_RAW exit 5, and fetch.sh 60-request cap refusal exit 3).",
+        "statement": "The validator rejects all six negative controls: NC1 (empty hash), NC1b (mismatched hash), NC2 (large-Q labelled EXACT-ALL-Q), NC3 (type 'none' labelled EXACT-ALL-Q), NC4 (large-Q labelled GENERAL-THEOREM-COVERS) and NC5 (empty retrieved_file). It also rejects NC6 (readings keys reversed against the shortlist). None can produce a PRIOR-ART verdict. A genuine row is accepted. Tables and controls.log are byte-identical across two runs."
+      },
+      {
+        "disposition": "supported",
+        "notes": "Accurately reflects the bounded-search limits explicitly documented in REPORT.md §§7-8 and maintains N3 scope without claiming novelty.",
+        "statement": "Whether a published general theorem supplies the trace-as-boundary-flux half for the M-FLS class, and whether the exact identity appears outside the INSPIRE citation graph of the seeds, is unresolved."
+      }
+    ],
+    "findings": [
+      {
+        "confidence": "high",
+        "evidence": "sim/lab/c1n01_priorart-t1228-20156b/fetch.sh lines 23-24 and 41-44: idlist queries export.arxiv.org/api/query?id_list=... which returns an Atom feed containing <opensearch:totalResults>, but line 41 checks only `elif api=='arxiv':`, so running fetch.sh in idlist mode logged `hits=NA` instead of `12` in our scratch test (`M1 200 hits=NA`).",
+        "finding": "The new r1 `idlist` mode in fetch.sh logs hit_count as `NA` rather than parsing opensearch:totalResults from the arXiv Atom response.",
+        "id": "R1-S1",
+        "requested_action": "No change required for merge (idlist was not invoked in r1 and PREREG §3 permits `NA`); if reused later, change `elif api=='arxiv':` to `elif api in ('arxiv','idlist'):` in fetch.sh.",
+        "severity": "suggestion",
+        "target": "sim/lab/c1n01_priorart-t1228-20156b/fetch.sh:41-44"
+      },
+      {
+        "confidence": "high",
+        "evidence": "REPORT.md lines 46-47: bullet 4 ('Gravitating and gauged FLS papers') and bullet 5 ('Loginov') carry only `[EST]` at the start even though their closing sentences give rule-based classifications ('direct-special-case test fails', 'Verdicts RELATED-NOT-PRIOR-ART'), whereas bullet 6 (line 48) was updated to `[EST]/[DER]`.",
+        "finding": "Two §3 summary bullets in REPORT.md mix [EST] source content and [DER] per-work verdict conclusions under a single [EST] tag.",
+        "id": "R1-S2",
+        "requested_action": "Optional cosmetic polish only: tag bullets 4 and 5 as `[EST]/[DER]` to match bullet 6; §4 already labels the verdict synthesis as `[DER]`.",
+        "severity": "suggestion",
+        "target": "research/track-c/C1N01-priorart-t1228-20156b/REPORT.md:46-47"
+      }
+    ],
+    "independence_note": "Independently verified the entire r1 deliverable from first principles and fresh executions in $LAB_SCRATCH: (1) cryptographically verified pre-amendment PREREG.md prefixes against both earlier SHA-256 seals in PREREG.sha256.txt, proving §§1-10 were unaltered post-seal; (2) re-issued all 24 logged INSPIRE/arXiv/e-print requests via reproduce.sh --reissue into $LAB_SCRATCH, confirmed all 12 TeX SHA-256 hashes match r0/r1 bit-for-bit, and regenerated all 6 CSV/verdict tables and controls.log byte-identically across two runs and against committed outputs; (3) independently extracted and read the TeX sources of all 12 shortlisted works (T1-T12) at equation/line level, verified numbered equation counts in T1 and T2, re-derived the LR division E/C = 4πφ₁ and confirmed kinetic normalization equivalence, verified T10's mostly-plus signature (T_t^t = -ρ), Deser/Deser2/virial-flat/mass-from-trace locators, and .bbl Forger:2003ut entry, and cross-checked all 12 works' bibliographic metadata and DOIs via a fresh arXiv id_list call through fetch.sh; (4) audited multi-API screening consistency (0 diffs, 0 empty abstracts) and ran 9 additional discriminating controls on screen_and_tabulate.py, reproduce.sh, and fetch.sh (including 60-request cap refusal and empty C1N01_RAW); (5) verified all 4 verbatim sentence line SHA-256s in TECHNICAL_REPORT.md and POPULAR_SCIENCE_ARTICLE.md, patch scope (18 files, ~100 KB, all within scope_paths, no frozen/draft files edited, no closed-benchmark names in patch files), and independently ran make verify, make replay-check, make stage0-verify, and make clean.",
+    "reproduced": [
+      {
+        "cmd": "sh sim/lab/c1n01_priorart-t1228-20156b/reproduce.sh --reissue",
+        "matched": true,
+        "notes": "Exited 0 in 52s. All 24 requests HTTP 200; hit counts identical (F1r=17, F2r=35, K1-K10 identical); all 12 TeX SHA-256 hashes identical to r0/r1; all 6 tables identical across run1/run2 and vs committed files; controls.log byte-identical with CONTROLS: PASS."
+      },
+      {
+        "cmd": "python3 -I sim/lab/c1n01_priorart-t1228-20156b/screen_and_tabulate.py tabulate/controls (twice into $LAB_SCRATCH) + cmp vs committed",
+        "matched": true,
+        "notes": "Exited 0. All 7 outputs (citing_screen.csv, keyword_screen.csv, shortlist.csv, query_counts.csv, candidates.csv, row_verdict.txt, controls.log) byte-identical across runs and vs committed files."
+      },
+      {
+        "cmd": "shasum -a 256 -c data/lab/c1n01_priorart-t1228-20156b/SHA256SUMS.txt; PREREG.md forensic prefix hash check; sentence line SHA-256 check",
+        "matched": true,
+        "notes": "10/10 SHA256SUMS OK; PREREG.md full hash and both pre-amendment prefixes match PREREG.sha256.txt bit-for-bit; all 4 draft sentence SHA-256 hashes match sentence_verdicts.csv."
+      },
+      {
+        "cmd": "Independent discriminating controls: 7 extra validate()/row_verdict() injections + empty C1N01_RAW + fetch.sh 60-request cap + fetch.sh idlist test",
+        "matched": true,
+        "notes": "All 7 extra invalid/edge-case candidate rows properly rejected or blocked from PRIOR-ART/LARGE-Q-ONLY-CONFIRMED verdicts; empty C1N01_RAW exited 5 with clear error; fetch.sh refused request 61 with exit 3; fetch.sh idlist fetched valid XML for all 12 shortlisted works (logged hits=NA, noted in R1-S1)."
+      },
+      {
+        "cmd": "make verify && make replay-check && make stage0-verify && make clean",
+        "matched": true,
+        "notes": "All exited 0. make verify: SUMMARY: 30 passed, 0 failed. make replay-check: REPLAY REGRESSION CHECKS: 82 passed, 0 failed; BOUNDARY SELF-TEST SUMMARY: 11/11 discriminating controls passed; --self-test-fail exited 1 on single-field boundary corruption (1/82 failed). make stage0-verify: VERIFIED OK, both optimization levels; both corruption negative controls passed. Toolchain: Apple clang 21.0.0, Python 3.14.8."
+      }
+    ],
+    "summary": "Revision r1 of the C1N-01 prior-art verification task (t1228-20156b) resolves all six r0 review findings (F1-F6) cleanly and passes every governance, scope, reproducibility, citation, and mandatory repository check. No unresolved critical, major, or minor findings remain; only two non-blocking suggestions are noted. Verdict: accept.",
+    "verdict": "accept"
+  },
+  "note": "Recorded verbatim by the lab runner from its local invocation log, under owner decision OD-003 (option A). This record is provenance only. It does not change the status of any claim; claims-register updates require a reviewed lab PR."
+}

@@ -1,0 +1,8 @@
+I2-scope: one step, N=12, dt=1/20, lam_tr=4, lam_G=10, h=diag(f,f,0), E=0
+(A) reviewer profile f = ['1570', '1', '0', '-1', '1570/9', '-2464819/81', '3869638660/729', '-6075133045861/6561', '9537645441270310/59049', '-14973611257017671959/531441', '23507797124237002080520/4782969', '36906028622540274834987721/4782969']
+(A) distinct values in f: 12; E_zz after one step = ['0', '0', '0', '0', '0', '0', '0', '0', '0', '0', '0', '0']
+(A) RESULT non-constant f with E_zz == 0 at all sites (universal reading false): True
+(B) control f0=1571: E_zz after one step = ['0', '1/4000', '0', '0', '0', '0', '0', '0', '0', '0', '0', '0']
+(B) RESULT perturbation detected (E_zz != 0 somewhere): True
+(T) tested profile f_n=n^2/3-n/2: Delta_z E_zz != 0 at deep-interior sites for all stencils: True
+CONCLUSION: I2 holds as an existential statement for the tested profile; it is not a property of every non-constant f.

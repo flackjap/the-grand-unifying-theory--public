@@ -1,0 +1,13 @@
+queries,arxiv,doi,inspire_recid,title,screen_decision,C_flag
+K1,1010.0030,,,Q-balls with scalar charges,INCLUDE-M,C
+K4,1011.0530,,,The virial relation for compact Q-balls in the complex signum-Gordon model,INCLUDE-G,C
+F1r;K3,1805.11929,10.1103/PhysRevD.98.045018,1675687,Q-balls without a potential,INCLUDE-M,
+K8,1906.08049,10.1007/s40995-019-00704-6,1740557,The role of the massless phantom term in the stability of a non-topological soliton solution,INCLUDE-M,
+K6,2206.02813,,,Deconstructing scaling virial identities in General Relativity: spherical symmetry and beyond,INCLUDE-G,C
+F1r;F2r;K3,2303.16562,10.1103/PhysRevD.107.104062,2646963,Charged hairy black holes in the gauged Einstein-Friedberg-Lee-Sirlin model,INCLUDE-M,
+K5,2406.04335,,,Particles and their fluids in nontrivial matter extensions to general relativity,EXCLUDE,C
+F1r;F2r;K3,2407.21463,10.1103/PhysRevD.110.125020,2813591,Hairy dyonic Reissner-Nordström black holes in an Einstein-Maxwell-Friedberg-Lee-Sirlin type model,INCLUDE-M,
+K5,2502.10427,,,Deviations from the von Laue condition: Implications for the on-shell Lagrangian of particles and fluids,EXCLUDE,C
+F2r;K3,2511.19206,10.1103/hs1t-8plf,3086004,Spherical Einstein-Friedberg-Lee-Sirlin boson stars: Self-interacting solutions and their astrophysical appearance,INCLUDE-M,
+K4,hep-th/0207236,,,Quantization of Noncommutative Scalar Solitons at finite $θ$,INCLUDE-G,C
+K4,hep-th/0505251,,,Energy Landscape of d-Dimensional Q-balls,INCLUDE-G,C

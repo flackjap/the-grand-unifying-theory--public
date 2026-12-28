@@ -1,0 +1,8 @@
+item FT-ALL verdict REPRODUCED-BYTE-IDENTICAL
+force_table.csv: byte_identical=True lines_ref=30 lines_obs=30 differing_lines=0 differing_fields=none binding_mismatches=0
+verdict.csv: byte_identical=True lines_ref=69 lines_obs=69 differing_lines=0 differing_fields=none binding_mismatches=0
+convergence_h.csv: byte_identical=True lines_ref=35 lines_obs=35 differing_lines=0 differing_fields=none binding_mismatches=0
+info configs.csv (binding except wall_s): differing_lines=133 differing_fields=wall_s binding_mismatches=0
+info posthoc_box_extrapolation.csv: byte_identical=True
+info timing.csv: byte_identical=True (excluded)
+info analyze stdout vs data/lab/b6c/analyze_stdout.txt: lines_ref=131 lines_obs=131 differing_line_numbers=[]

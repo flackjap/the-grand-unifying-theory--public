@@ -1,0 +1,10 @@
+control_id,perturbation,expected_detection,detected
+I1-C1,seed v2=1/9 at site 5 (non-TT),violation detected,True
+I1-C2,mutate compute_acc: out[2] += lap(v0),violation detected,True
+I2-C1,constant f=5/7,Delta_z E_zz = 0 at deep-interior sites 3..8 (counterexample vanishes),True
+I2-C2,lam_tr=0,E_zz = 0 everywhere (trace penalty is the source),True
+I3-C1,flip sign of lam_tr (-4),z-axis charpoly check fails,True
+I3-C2,packet yz/zx factor lam_G -> lam_G/2,diag(0,0,0,0,5s,5s) mismatch check fails,True
+I4-C1,corrupt coefficient 76 -> 77 in expected polynomial,3D identity check fails,True
+I4-C2,add non-covariant diag(kx^2,ky^2,kz^2) term,equivariance check fails,True
+I4-C3,corrupt coefficient 76 -> 77 at point kt=(7/4,3/2,1),point check fails,True

@@ -1,0 +1,8 @@
+78c6ca0ae56d98f19b1ce3416143c9101a494959ce80e29e72c2b23181d67335  PREREG.md
+sealed_utc: 2026-12-28T10:22:28Z (before any search request)
+amendment_A1: 78c6ca0ae56d98f19b1ce3416143c9101a494959ce80e29e72c2b23181d67335  PREREG.md
+sealed_utc: 2026-12-28T10:23:09Z (before requests F1L, F2L, F1r, F2r)
+amendment_A1_corrected: d2998e1da68975e7cc298745dcbfe6f6594aff06e8a93aa24e55b034388df7ec  PREREG.md
+sealed_utc: 2026-12-28T10:23:31Z (the amendment_A1 line above hashed the unamended file; see A1 ordering disclosure; before requests F1r, F2r)
+amendment_A2: a626e3f6de4b36086f376753ffb4c96b1450f7303cfad687b9e053a705e7b8dd  PREREG.md
+sealed_utc: 2026-12-28T10:27:19Z (before request M1)

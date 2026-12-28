@@ -1,0 +1,71 @@
+# V2: Exact-Arithmetic Constraint-Surface Preservation and TT-Subspace Invariance
+# Parameters: lam_tr = 4, lam_G = 10, dt = 1/20 (= 0.05)
+# Premises: sim/c3_emergent_spin2.cpp:187-199 (TT init), :202-224 (compute_acc), :228-235 (VV loop)
+
+## 1. Exact Orthogonal Block Decomposition of D_pkt(s) (P^T D_pkt P)
+# Basis columns of P: TT_+=(1,-1,0,0,0,0), TT_x=(0,0,0,1,0,0),
+#   Tr_perp=(1,1,0,0,0,0), L_zz=(0,0,1,0,0,0), L_yz=(0,0,0,0,1,0), L_zx=(0,0,0,0,0,1)
+            TT_+  TT_x   Tr_perp      L_zz  L_yz  L_zx
+      TT_+:  2*s     0         0         0     0     0
+      TT_x:    0     s         0         0     0     0
+   Tr_perp:    0     0  16 - 2*s         8     0     0
+      L_zz:    0     0         8  4 + 10*s     0     0
+      L_yz:    0     0         0         0  10*s     0
+      L_zx:    0     0         0         0     0  10*s
+
+Block coupling verification (TT {TT_+, TT_x} <-> non-TT {Tr_perp, L_zz, L_yz, L_zx}):
+  All 8 off-diagonal coupling entries in P^T D_pkt P = 0 identically in Q[s].
+  All 8 off-diagonal coupling entries in P^T D_spec P = 0 identically in Q[s].
+  Internal non-TT coupling (Tr_perp <-> L_zz): (P^T D_pkt P)[Tr_perp, L_zz] = 8 != 0.
+
+## 2. V2(a): General Initial Data on Constraint Surface Delta_i E_ij = 0
+### Reading R1 (Fourier mode kt_z = 1, s = 1; h^(0) = diag(1,1,0), E^(0) = 0, dt = 1/20):
+  At t = 0:      kt_z * E_zz^(0) = 0  (on constraint surface Delta_i E_ij = 0)
+  At t = 0:      acc^(0) = -D_pkt(1)*h^(0) = [-7, -7, -8, 0, 0, 0]
+  Instantaneous: d/dt (kt_z * E_zz)|_(t=0) = kt_z * acc_zz^(0) = -8 != 0
+  After 1 VV step (dt=1/20):
+    h^(1) = [793/800, 793/800, -1/100, 0, 0, 0]
+    E^(1) = [-11119/32000, -11119/32000, -1579/4000, 0, 0, 0]
+    h_zz^(1) = -1/100 (-1.00000000e-02)
+    E_zz^(1) = -1579/4000 (-3.94750000e-01)
+    kt_z * E_zz^(1) = -1579/4000 != 0  => LEAVES CONSTRAINT SURFACE Delta_i E_ij = 0
+
+### Reading R1 (Real-space finite lattice N=12, non-constant bump h_xx=h_yy at n=5 (1), n=6 (1/2), E^(0)=0, dt=1/20):
+  At t = 0:      max|Delta_z E_zz^(0)| = 0 (exact)
+  At t = 0:      acc_zz^(0)[5] = -8, acc_zz^(0)[6] = -4
+  After 1 VV step (dt=1/20):
+    E_zz^(1)[4] = -9/4000, E_zz^(1)[5] = -3149/8000, E_zz^(1)[6] = -397/2000, E_zz^(1)[7] = -9/8000
+    Delta_z E_zz^(1)[4] = E_zz(5)-E_zz(4) = -3131/8000 (-3.91375000e-01)
+    Delta_z E_zz^(1)[5] = E_zz(6)-E_zz(5) = 1561/8000 (1.95125000e-01)
+    Delta_z E_zz^(1)[6] = E_zz(7)-E_zz(6) = 1579/8000 (1.97375000e-01)
+    max|Delta_z E_zz^(1)| = 3131/8000 (3.91375000e-01) != 0 => LEAVES CONSTRAINT SURFACE
+
+### Reading R2 (Spatially uniform h = diag(1,1,0), E^(0) = 0, dt = 1/20):
+  On periodic lattice (k_z = 0): interior E_zz^(1) = -397/1000 != 0 (fails pointwise E_zj = 0),
+    while Delta_z E_zz^(1) = 0 (trivially zero only because k_z = 0).
+  On C3's fixed-boundary lattice (n=0, N-1 frozen): boundary interface Delta_z E_zz^(1)[0] = -789/2000 != 0.
+
+  VERDICT_V2A: NOT_PRESERVED (unprojected update rule fails to preserve Delta_i E_ij = 0 for general initial data).
+
+## 3. V2(b): Exact Invariance of TT Subspace V_TT Spanned by C3's Initial Packet
+  Definition: V_TT = {(h, E) : h_xx + h_yy = 0, h_zz = h_yz = h_zx = 0, E_xx + E_yy = 0, E_zz = E_yz = E_zx = 0 at all n}.
+  Initialization check (sim/c3_emergent_spin2.cpp:187-199):
+    h[n][0] = +c_p/sqrt(2), h[n][1] = -c_p/sqrt(2), h[n][3] = 0.5*s_p, h[n][2]=h[n][4]=h[n][5]=0;
+    ht[n][0] = +ct_p/sqrt(2), ht[n][1] = -ct_p/sqrt(2), ht[n][3] = 0.5*st_p, ht[n][2]=ht[n][4]=ht[n][5]=0.
+    => Initial state (including boundary sites n=0 and n=N-1) lies strictly in V_TT.
+    Note on IEEE-754 floating point: unary negation '-c_p / sqrt(2.0)' flips only the sign bit,
+    so h[n][0] + h[n][1] == 0.0 and ht[n][0] + ht[n][1] == 0.0 identically (exact zero, no rounding error).
+  Induction step (compute_acc :214-222 and VV update :229-235):
+    If (h, E) in V_TT at step k, then at every interior n = 1..N-2:
+      tr = h[n][0] + h[n][1] + h[n][2] = 0
+      lap(1) = -lap(0), lap(2) = lap(4) = lap(5) = 0
+      acc[n][0] = -lap(1) = +lap(0), acc[n][1] = -lap(0) = -acc[n][0]
+      acc[n][2] = acc[n][4] = acc[n][5] = 0, acc[n][3] = +lap(3).
+    Hence h^(k+1) and E^(k+1) remain strictly in V_TT at every step k >= 0.
+  Exact rational VV verification (N=16, 20 steps, dt=1/20, arbitrary rational TT profile):
+    max|Tr h| = 0, max|long h| = 0, max|Tr E| = 0, max|long E| = 0, max|Delta_z E_zj| = 0 at ALL 20 steps (exact 0).
+    (TT sector evolved nontrivially; e.g. h_xx[8] changed from 11/13 to -590987499928802518057704122614640728806539543654457569/250138895319040000000000000000000000000000000000000000.)
+
+  VERDICT_V2B: INVARIANT (V_TT is an exact invariant subspace of D_pkt and of C3's unprojected VV integrator;
+    C3's TT-initialised run stays identically on Tr h = 0, h_long = 0, and Delta_i E_ij = 0 by subspace invariance,
+    not because the penalties enforce the constraint).

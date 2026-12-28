@@ -1,0 +1,16 @@
+FABRICATED-NC1: REJECTED ['verified:true without retrieved-text hash']
+FABRICATED-NC1 row verdict if injected alone: NOT-FOUND-IN-BOUNDED-SEARCH
+FABRICATED-NC1b: REJECTED ['verified:true but hash does not match a stored retrieved text']
+FABRICATED-NC1b row verdict if injected alone: NOT-FOUND-IN-BOUNDED-SEARCH
+MISLABEL-NC2: REJECTED ['large-Q statement labelled EXACT-ALL-Q', "EXACT-ALL-Q verdict requires statement_type 'exact'"]
+MISLABEL-NC2 row verdict if injected alone: NOT-FOUND-IN-BOUNDED-SEARCH
+MISLABEL-NC3: REJECTED ["EXACT-ALL-Q verdict requires statement_type 'exact'"]
+MISLABEL-NC3 row verdict if injected alone: NOT-FOUND-IN-BOUNDED-SEARCH
+MISLABEL-NC4: REJECTED ["GENERAL-THEOREM-COVERS verdict requires statement_type 'general'"]
+MISLABEL-NC4 row verdict if injected alone: NOT-FOUND-IN-BOUNDED-SEARCH
+FABRICATED-NC5: REJECTED ['verified:true without retrieved-text file']
+FABRICATED-NC5 row verdict if injected alone: NOT-FOUND-IN-BOUNDED-SEARCH
+SWAPPED-KEYS-NC6 (readings keys reversed vs shortlist): REJECTED
+committed readings vs shortlist: MATCH
+positive control (genuine seed row 1010.0030): ACCEPTED
+CONTROLS: PASS
