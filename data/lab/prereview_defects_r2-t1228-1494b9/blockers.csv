@@ -1,0 +1,183 @@
+path,line,family,verdict,check,baseline_exit,after_exit,outcome,governing_od,first_added_line
+publication/2026-12/TECHNICAL_REPORT.md,92,F-B1,ERROR-FOUND,check_register,1,1,NOT-TRIGGERED,,
+publication/2026-12/TECHNICAL_REPORT.md,92,F-B1,ERROR-FOUND,check_applied_d1r25,0,1,LIVE-BLOCK,OD-017,FAIL: technical report differs from its pre-task state
+publication/2026-12/TECHNICAL_REPORT.md,92,F-B1,ERROR-FOUND,line_diff_foundfix,0,1,LIVE-BLOCK,OD-016,LINE_DIFF: FAIL
+publication/2026-12/TECHNICAL_REPORT.md,92,F-B1,ERROR-FOUND,line_diff_s1s2fix,0,0,NOT-TRIGGERED,,
+publication/2026-12/TECHNICAL_REPORT.md,92,F-B1,ERROR-FOUND,check_foundation_current,0,0,NOT-TRIGGERED,,
+publication/2026-12/TECHNICAL_REPORT.md,92,F-B1,ERROR-FOUND,check_section1,1,1,NOT-TRIGGERED,,
+publication/2026-12/TECHNICAL_REPORT.md,92,F-B1,ERROR-FOUND,check_section2,1,1,NOT-TRIGGERED,,
+publication/2026-12/TECHNICAL_REPORT.md,92,F-B1,ERROR-FOUND,check_section9,0,0,NOT-TRIGGERED,,
+publication/2026-12/TECHNICAL_REPORT.md,92,F-B1,ERROR-FOUND,check_r31,1,1,ADDS-FAILURE,none (no governing open OD),FAIL C1: report differs from the pre-edit text outside the declared lines
+publication/2026-12/TECHNICAL_REPORT.md,92,F-B1,ERROR-FOUND,check_r32,1,1,ADDS-FAILURE,none (no governing open OD),FAIL R4: report differs from the pre-edit text outside the declared segment of line 378
+publication/2026-12/TECHNICAL_REPORT.md,92,F-B1,ERROR-FOUND,check_article,0,0,NOT-TRIGGERED,,
+publication/2026-12/TECHNICAL_REPORT.md,92,F-B1,ERROR-FOUND,article_run_controls,1,1,NOT-TRIGGERED,,
+publication/2026-12/TECHNICAL_REPORT.md,92,F-B1,ERROR-FOUND,b2b1_pin_stage,0,0,NOT-TRIGGERED,,
+publication/2026-12/TECHNICAL_REPORT.md,92,F-B1,ERROR-FOUND,d3r6_prehash_pin_stage,0,0,NOT-TRIGGERED,,
+publication/2026-12/TECHNICAL_REPORT.md,110,F-RANGE,NEEDS-REWORDING,check_register,1,1,NOT-TRIGGERED,,
+publication/2026-12/TECHNICAL_REPORT.md,110,F-RANGE,NEEDS-REWORDING,check_applied_d1r25,0,1,LIVE-BLOCK,OD-017,FAIL: technical report differs from its pre-task state
+publication/2026-12/TECHNICAL_REPORT.md,110,F-RANGE,NEEDS-REWORDING,line_diff_foundfix,0,1,LIVE-BLOCK,OD-016,LINE_DIFF: FAIL
+publication/2026-12/TECHNICAL_REPORT.md,110,F-RANGE,NEEDS-REWORDING,line_diff_s1s2fix,0,0,NOT-TRIGGERED,,
+publication/2026-12/TECHNICAL_REPORT.md,110,F-RANGE,NEEDS-REWORDING,check_foundation_current,0,0,NOT-TRIGGERED,,
+publication/2026-12/TECHNICAL_REPORT.md,110,F-RANGE,NEEDS-REWORDING,check_section1,1,1,NOT-TRIGGERED,,
+publication/2026-12/TECHNICAL_REPORT.md,110,F-RANGE,NEEDS-REWORDING,check_section2,1,1,NOT-TRIGGERED,,
+publication/2026-12/TECHNICAL_REPORT.md,110,F-RANGE,NEEDS-REWORDING,check_section9,0,0,NOT-TRIGGERED,,
+publication/2026-12/TECHNICAL_REPORT.md,110,F-RANGE,NEEDS-REWORDING,check_r31,1,1,ADDS-FAILURE,none (no governing open OD),FAIL C1: report differs from the pre-edit text outside the declared lines
+publication/2026-12/TECHNICAL_REPORT.md,110,F-RANGE,NEEDS-REWORDING,check_r32,1,1,ADDS-FAILURE,none (no governing open OD),FAIL R4: report differs from the pre-edit text outside the declared segment of line 378
+publication/2026-12/TECHNICAL_REPORT.md,110,F-RANGE,NEEDS-REWORDING,check_article,0,0,NOT-TRIGGERED,,
+publication/2026-12/TECHNICAL_REPORT.md,110,F-RANGE,NEEDS-REWORDING,article_run_controls,1,1,NOT-TRIGGERED,,
+publication/2026-12/TECHNICAL_REPORT.md,110,F-RANGE,NEEDS-REWORDING,b2b1_pin_stage,0,0,NOT-TRIGGERED,,
+publication/2026-12/TECHNICAL_REPORT.md,110,F-RANGE,NEEDS-REWORDING,d3r6_prehash_pin_stage,0,0,NOT-TRIGGERED,,
+publication/2026-12/TECHNICAL_REPORT.md,499,F-EXPL,NEEDS-REWORDING,check_register,1,1,NOT-TRIGGERED,,
+publication/2026-12/TECHNICAL_REPORT.md,499,F-EXPL,NEEDS-REWORDING,check_applied_d1r25,0,1,LIVE-BLOCK,OD-017,FAIL: technical report differs from its pre-task state
+publication/2026-12/TECHNICAL_REPORT.md,499,F-EXPL,NEEDS-REWORDING,line_diff_foundfix,0,1,LIVE-BLOCK,OD-016,LINE_DIFF: FAIL
+publication/2026-12/TECHNICAL_REPORT.md,499,F-EXPL,NEEDS-REWORDING,line_diff_s1s2fix,0,0,NOT-TRIGGERED,,
+publication/2026-12/TECHNICAL_REPORT.md,499,F-EXPL,NEEDS-REWORDING,check_foundation_current,0,0,NOT-TRIGGERED,,
+publication/2026-12/TECHNICAL_REPORT.md,499,F-EXPL,NEEDS-REWORDING,check_section1,1,1,NOT-TRIGGERED,,
+publication/2026-12/TECHNICAL_REPORT.md,499,F-EXPL,NEEDS-REWORDING,check_section2,1,1,NOT-TRIGGERED,,
+publication/2026-12/TECHNICAL_REPORT.md,499,F-EXPL,NEEDS-REWORDING,check_section9,0,0,NOT-TRIGGERED,,
+publication/2026-12/TECHNICAL_REPORT.md,499,F-EXPL,NEEDS-REWORDING,check_r31,1,1,ADDS-FAILURE,none (no governing open OD),FAIL C1: report differs from the pre-edit text outside the declared lines
+publication/2026-12/TECHNICAL_REPORT.md,499,F-EXPL,NEEDS-REWORDING,check_r32,1,1,ADDS-FAILURE,none (no governing open OD),FAIL R4: report differs from the pre-edit text outside the declared segment of line 378
+publication/2026-12/TECHNICAL_REPORT.md,499,F-EXPL,NEEDS-REWORDING,check_article,0,0,NOT-TRIGGERED,,
+publication/2026-12/TECHNICAL_REPORT.md,499,F-EXPL,NEEDS-REWORDING,article_run_controls,1,1,NOT-TRIGGERED,,
+publication/2026-12/TECHNICAL_REPORT.md,499,F-EXPL,NEEDS-REWORDING,b2b1_pin_stage,0,0,NOT-TRIGGERED,,
+publication/2026-12/TECHNICAL_REPORT.md,499,F-EXPL,NEEDS-REWORDING,d3r6_prehash_pin_stage,0,0,NOT-TRIGGERED,,
+publication/2026-12/TECHNICAL_REPORT.md,534,F-EXPL,NEEDS-REWORDING,check_register,1,1,NOT-TRIGGERED,,
+publication/2026-12/TECHNICAL_REPORT.md,534,F-EXPL,NEEDS-REWORDING,check_applied_d1r25,0,1,LIVE-BLOCK,OD-017,FAIL: technical report differs from its pre-task state
+publication/2026-12/TECHNICAL_REPORT.md,534,F-EXPL,NEEDS-REWORDING,line_diff_foundfix,0,1,LIVE-BLOCK,OD-016,LINE_DIFF: FAIL
+publication/2026-12/TECHNICAL_REPORT.md,534,F-EXPL,NEEDS-REWORDING,line_diff_s1s2fix,0,0,NOT-TRIGGERED,,
+publication/2026-12/TECHNICAL_REPORT.md,534,F-EXPL,NEEDS-REWORDING,check_foundation_current,0,0,NOT-TRIGGERED,,
+publication/2026-12/TECHNICAL_REPORT.md,534,F-EXPL,NEEDS-REWORDING,check_section1,1,1,NOT-TRIGGERED,,
+publication/2026-12/TECHNICAL_REPORT.md,534,F-EXPL,NEEDS-REWORDING,check_section2,1,1,NOT-TRIGGERED,,
+publication/2026-12/TECHNICAL_REPORT.md,534,F-EXPL,NEEDS-REWORDING,check_section9,0,0,NOT-TRIGGERED,,
+publication/2026-12/TECHNICAL_REPORT.md,534,F-EXPL,NEEDS-REWORDING,check_r31,1,1,ADDS-FAILURE,none (no governing open OD),FAIL C1: report differs from the pre-edit text outside the declared lines
+publication/2026-12/TECHNICAL_REPORT.md,534,F-EXPL,NEEDS-REWORDING,check_r32,1,1,ADDS-FAILURE,none (no governing open OD),FAIL R4: report differs from the pre-edit text outside the declared segment of line 378
+publication/2026-12/TECHNICAL_REPORT.md,534,F-EXPL,NEEDS-REWORDING,check_article,0,0,NOT-TRIGGERED,,
+publication/2026-12/TECHNICAL_REPORT.md,534,F-EXPL,NEEDS-REWORDING,article_run_controls,1,1,NOT-TRIGGERED,,
+publication/2026-12/TECHNICAL_REPORT.md,534,F-EXPL,NEEDS-REWORDING,b2b1_pin_stage,0,0,NOT-TRIGGERED,,
+publication/2026-12/TECHNICAL_REPORT.md,534,F-EXPL,NEEDS-REWORDING,d3r6_prehash_pin_stage,0,0,NOT-TRIGGERED,,
+publication/2026-12/TECHNICAL_REPORT.md,743,F-B1,ERROR-FOUND,check_register,1,1,NOT-TRIGGERED,,
+publication/2026-12/TECHNICAL_REPORT.md,743,F-B1,ERROR-FOUND,check_applied_d1r25,0,1,LIVE-BLOCK,OD-017,FAIL: technical report differs from its pre-task state
+publication/2026-12/TECHNICAL_REPORT.md,743,F-B1,ERROR-FOUND,line_diff_foundfix,0,1,LIVE-BLOCK,OD-016,LINE_DIFF: FAIL
+publication/2026-12/TECHNICAL_REPORT.md,743,F-B1,ERROR-FOUND,line_diff_s1s2fix,0,0,NOT-TRIGGERED,,
+publication/2026-12/TECHNICAL_REPORT.md,743,F-B1,ERROR-FOUND,check_foundation_current,0,0,NOT-TRIGGERED,,
+publication/2026-12/TECHNICAL_REPORT.md,743,F-B1,ERROR-FOUND,check_section1,1,1,NOT-TRIGGERED,,
+publication/2026-12/TECHNICAL_REPORT.md,743,F-B1,ERROR-FOUND,check_section2,1,1,NOT-TRIGGERED,,
+publication/2026-12/TECHNICAL_REPORT.md,743,F-B1,ERROR-FOUND,check_section9,0,0,NOT-TRIGGERED,,
+publication/2026-12/TECHNICAL_REPORT.md,743,F-B1,ERROR-FOUND,check_r31,1,1,ADDS-FAILURE,none (no governing open OD),FAIL C1: report differs from the pre-edit text outside the declared lines
+publication/2026-12/TECHNICAL_REPORT.md,743,F-B1,ERROR-FOUND,check_r32,1,1,ADDS-FAILURE,none (no governing open OD),FAIL R4: report differs from the pre-edit text outside the declared segment of line 378
+publication/2026-12/TECHNICAL_REPORT.md,743,F-B1,ERROR-FOUND,check_article,0,0,NOT-TRIGGERED,,
+publication/2026-12/TECHNICAL_REPORT.md,743,F-B1,ERROR-FOUND,article_run_controls,1,1,NOT-TRIGGERED,,
+publication/2026-12/TECHNICAL_REPORT.md,743,F-B1,ERROR-FOUND,b2b1_pin_stage,0,0,NOT-TRIGGERED,,
+publication/2026-12/TECHNICAL_REPORT.md,743,F-B1,ERROR-FOUND,d3r6_prehash_pin_stage,0,0,NOT-TRIGGERED,,
+publication/2026-12/TECHNICAL_REPORT.md,809,F-RANGE,NEEDS-REWORDING,check_register,1,1,NOT-TRIGGERED,,
+publication/2026-12/TECHNICAL_REPORT.md,809,F-RANGE,NEEDS-REWORDING,check_applied_d1r25,0,1,LIVE-BLOCK,OD-017,FAIL: technical report differs from its pre-task state
+publication/2026-12/TECHNICAL_REPORT.md,809,F-RANGE,NEEDS-REWORDING,line_diff_foundfix,0,1,LIVE-BLOCK,OD-016,LINE_DIFF: FAIL
+publication/2026-12/TECHNICAL_REPORT.md,809,F-RANGE,NEEDS-REWORDING,line_diff_s1s2fix,0,0,NOT-TRIGGERED,,
+publication/2026-12/TECHNICAL_REPORT.md,809,F-RANGE,NEEDS-REWORDING,check_foundation_current,0,0,NOT-TRIGGERED,,
+publication/2026-12/TECHNICAL_REPORT.md,809,F-RANGE,NEEDS-REWORDING,check_section1,1,1,NOT-TRIGGERED,,
+publication/2026-12/TECHNICAL_REPORT.md,809,F-RANGE,NEEDS-REWORDING,check_section2,1,1,NOT-TRIGGERED,,
+publication/2026-12/TECHNICAL_REPORT.md,809,F-RANGE,NEEDS-REWORDING,check_section9,0,0,NOT-TRIGGERED,,
+publication/2026-12/TECHNICAL_REPORT.md,809,F-RANGE,NEEDS-REWORDING,check_r31,1,1,ADDS-FAILURE,none (no governing open OD),FAIL C1: report differs from the pre-edit text outside the declared lines
+publication/2026-12/TECHNICAL_REPORT.md,809,F-RANGE,NEEDS-REWORDING,check_r32,1,1,ADDS-FAILURE,none (no governing open OD),FAIL R4: report differs from the pre-edit text outside the declared segment of line 378
+publication/2026-12/TECHNICAL_REPORT.md,809,F-RANGE,NEEDS-REWORDING,check_article,0,0,NOT-TRIGGERED,,
+publication/2026-12/TECHNICAL_REPORT.md,809,F-RANGE,NEEDS-REWORDING,article_run_controls,1,1,NOT-TRIGGERED,,
+publication/2026-12/TECHNICAL_REPORT.md,809,F-RANGE,NEEDS-REWORDING,b2b1_pin_stage,0,0,NOT-TRIGGERED,,
+publication/2026-12/TECHNICAL_REPORT.md,809,F-RANGE,NEEDS-REWORDING,d3r6_prehash_pin_stage,0,0,NOT-TRIGGERED,,
+publication/2026-12/TECHNICAL_REPORT.md,1125,F-EXPL,NEEDS-REWORDING,check_register,1,1,NOT-TRIGGERED,,
+publication/2026-12/TECHNICAL_REPORT.md,1125,F-EXPL,NEEDS-REWORDING,check_applied_d1r25,0,1,LIVE-BLOCK,OD-017,FAIL: technical report differs from its pre-task state
+publication/2026-12/TECHNICAL_REPORT.md,1125,F-EXPL,NEEDS-REWORDING,line_diff_foundfix,0,1,LIVE-BLOCK,OD-016,LINE_DIFF: FAIL
+publication/2026-12/TECHNICAL_REPORT.md,1125,F-EXPL,NEEDS-REWORDING,line_diff_s1s2fix,0,0,NOT-TRIGGERED,,
+publication/2026-12/TECHNICAL_REPORT.md,1125,F-EXPL,NEEDS-REWORDING,check_foundation_current,0,0,NOT-TRIGGERED,,
+publication/2026-12/TECHNICAL_REPORT.md,1125,F-EXPL,NEEDS-REWORDING,check_section1,1,1,NOT-TRIGGERED,,
+publication/2026-12/TECHNICAL_REPORT.md,1125,F-EXPL,NEEDS-REWORDING,check_section2,1,1,NOT-TRIGGERED,,
+publication/2026-12/TECHNICAL_REPORT.md,1125,F-EXPL,NEEDS-REWORDING,check_section9,0,0,NOT-TRIGGERED,,
+publication/2026-12/TECHNICAL_REPORT.md,1125,F-EXPL,NEEDS-REWORDING,check_r31,1,1,ADDS-FAILURE,none (no governing open OD),FAIL C1: report differs from the pre-edit text outside the declared lines
+publication/2026-12/TECHNICAL_REPORT.md,1125,F-EXPL,NEEDS-REWORDING,check_r32,1,1,ADDS-FAILURE,none (no governing open OD),FAIL R4: report differs from the pre-edit text outside the declared segment of line 378
+publication/2026-12/TECHNICAL_REPORT.md,1125,F-EXPL,NEEDS-REWORDING,check_article,0,0,NOT-TRIGGERED,,
+publication/2026-12/TECHNICAL_REPORT.md,1125,F-EXPL,NEEDS-REWORDING,article_run_controls,1,1,NOT-TRIGGERED,,
+publication/2026-12/TECHNICAL_REPORT.md,1125,F-EXPL,NEEDS-REWORDING,b2b1_pin_stage,0,0,NOT-TRIGGERED,,
+publication/2026-12/TECHNICAL_REPORT.md,1125,F-EXPL,NEEDS-REWORDING,d3r6_prehash_pin_stage,0,0,NOT-TRIGGERED,,
+publication/2026-12/CLAIMS_REGISTER.md,446,F-B1,ERROR-FOUND,check_register,1,1,ADDS-FAILURE,OD-017,FAIL: B1-05: Claim/Kind/Scope/Source differ from the r4 snapshot (R14)
+publication/2026-12/CLAIMS_REGISTER.md,446,F-B1,ERROR-FOUND,check_applied_d1r25,0,0,NOT-TRIGGERED,,
+publication/2026-12/CLAIMS_REGISTER.md,446,F-B1,ERROR-FOUND,line_diff_foundfix,0,0,NOT-TRIGGERED,,
+publication/2026-12/CLAIMS_REGISTER.md,446,F-B1,ERROR-FOUND,line_diff_s1s2fix,0,0,NOT-TRIGGERED,,
+publication/2026-12/CLAIMS_REGISTER.md,446,F-B1,ERROR-FOUND,check_foundation_current,0,0,NOT-TRIGGERED,,
+publication/2026-12/CLAIMS_REGISTER.md,446,F-B1,ERROR-FOUND,check_section1,1,1,NOT-TRIGGERED,,
+publication/2026-12/CLAIMS_REGISTER.md,446,F-B1,ERROR-FOUND,check_section2,1,1,NOT-TRIGGERED,,
+publication/2026-12/CLAIMS_REGISTER.md,446,F-B1,ERROR-FOUND,check_section9,0,0,NOT-TRIGGERED,,
+publication/2026-12/CLAIMS_REGISTER.md,446,F-B1,ERROR-FOUND,check_r31,1,1,NOT-TRIGGERED,,
+publication/2026-12/CLAIMS_REGISTER.md,446,F-B1,ERROR-FOUND,check_r32,1,1,NOT-TRIGGERED,,
+publication/2026-12/CLAIMS_REGISTER.md,446,F-B1,ERROR-FOUND,check_article,0,0,NOT-TRIGGERED,,
+publication/2026-12/CLAIMS_REGISTER.md,446,F-B1,ERROR-FOUND,article_run_controls,1,1,NOT-TRIGGERED,,
+publication/2026-12/CLAIMS_REGISTER.md,446,F-B1,ERROR-FOUND,b2b1_pin_stage,0,1,LIVE-BLOCK,none (no governing open OD),"<mktemp>/start data/lab/b2b1_xverify-t1228-a581a6/input_hashes_start.txt differ: char 1771, line 20"
+publication/2026-12/CLAIMS_REGISTER.md,446,F-B1,ERROR-FOUND,d3r6_prehash_pin_stage,0,4,LIVE-BLOCK,none (no governing open OD),pre register hash mismatch
+publication/2026-12/CLAIMS_REGISTER.md,505,F-EXPL,NEEDS-REWORDING,check_register,1,1,ADDS-FAILURE,OD-017,FAIL: C1A-02: Claim/Kind/Scope/Source differ from the r4 snapshot (R14)
+publication/2026-12/CLAIMS_REGISTER.md,505,F-EXPL,NEEDS-REWORDING,check_applied_d1r25,0,0,NOT-TRIGGERED,,
+publication/2026-12/CLAIMS_REGISTER.md,505,F-EXPL,NEEDS-REWORDING,line_diff_foundfix,0,0,NOT-TRIGGERED,,
+publication/2026-12/CLAIMS_REGISTER.md,505,F-EXPL,NEEDS-REWORDING,line_diff_s1s2fix,0,0,NOT-TRIGGERED,,
+publication/2026-12/CLAIMS_REGISTER.md,505,F-EXPL,NEEDS-REWORDING,check_foundation_current,0,0,NOT-TRIGGERED,,
+publication/2026-12/CLAIMS_REGISTER.md,505,F-EXPL,NEEDS-REWORDING,check_section1,1,1,NOT-TRIGGERED,,
+publication/2026-12/CLAIMS_REGISTER.md,505,F-EXPL,NEEDS-REWORDING,check_section2,1,1,NOT-TRIGGERED,,
+publication/2026-12/CLAIMS_REGISTER.md,505,F-EXPL,NEEDS-REWORDING,check_section9,0,0,NOT-TRIGGERED,,
+publication/2026-12/CLAIMS_REGISTER.md,505,F-EXPL,NEEDS-REWORDING,check_r31,1,1,NOT-TRIGGERED,,
+publication/2026-12/CLAIMS_REGISTER.md,505,F-EXPL,NEEDS-REWORDING,check_r32,1,1,NOT-TRIGGERED,,
+publication/2026-12/CLAIMS_REGISTER.md,505,F-EXPL,NEEDS-REWORDING,check_article,0,0,NOT-TRIGGERED,,
+publication/2026-12/CLAIMS_REGISTER.md,505,F-EXPL,NEEDS-REWORDING,article_run_controls,1,1,NOT-TRIGGERED,,
+publication/2026-12/CLAIMS_REGISTER.md,505,F-EXPL,NEEDS-REWORDING,b2b1_pin_stage,0,1,LIVE-BLOCK,none (no governing open OD),"<mktemp>/start data/lab/b2b1_xverify-t1228-a581a6/input_hashes_start.txt differ: char 1771, line 20"
+publication/2026-12/CLAIMS_REGISTER.md,505,F-EXPL,NEEDS-REWORDING,d3r6_prehash_pin_stage,0,4,LIVE-BLOCK,none (no governing open OD),pre register hash mismatch
+publication/2026-12/CLAIMS_REGISTER.md,524,F-EXPL,NEEDS-REWORDING,check_register,1,1,ADDS-FAILURE,OD-017,FAIL: C1A-21: Claim/Kind/Scope/Source differ from the r4 snapshot (R14)
+publication/2026-12/CLAIMS_REGISTER.md,524,F-EXPL,NEEDS-REWORDING,check_applied_d1r25,0,0,NOT-TRIGGERED,,
+publication/2026-12/CLAIMS_REGISTER.md,524,F-EXPL,NEEDS-REWORDING,line_diff_foundfix,0,0,NOT-TRIGGERED,,
+publication/2026-12/CLAIMS_REGISTER.md,524,F-EXPL,NEEDS-REWORDING,line_diff_s1s2fix,0,0,NOT-TRIGGERED,,
+publication/2026-12/CLAIMS_REGISTER.md,524,F-EXPL,NEEDS-REWORDING,check_foundation_current,0,0,NOT-TRIGGERED,,
+publication/2026-12/CLAIMS_REGISTER.md,524,F-EXPL,NEEDS-REWORDING,check_section1,1,1,NOT-TRIGGERED,,
+publication/2026-12/CLAIMS_REGISTER.md,524,F-EXPL,NEEDS-REWORDING,check_section2,1,1,NOT-TRIGGERED,,
+publication/2026-12/CLAIMS_REGISTER.md,524,F-EXPL,NEEDS-REWORDING,check_section9,0,0,NOT-TRIGGERED,,
+publication/2026-12/CLAIMS_REGISTER.md,524,F-EXPL,NEEDS-REWORDING,check_r31,1,1,NOT-TRIGGERED,,
+publication/2026-12/CLAIMS_REGISTER.md,524,F-EXPL,NEEDS-REWORDING,check_r32,1,1,NOT-TRIGGERED,,
+publication/2026-12/CLAIMS_REGISTER.md,524,F-EXPL,NEEDS-REWORDING,check_article,0,0,NOT-TRIGGERED,,
+publication/2026-12/CLAIMS_REGISTER.md,524,F-EXPL,NEEDS-REWORDING,article_run_controls,1,1,NOT-TRIGGERED,,
+publication/2026-12/CLAIMS_REGISTER.md,524,F-EXPL,NEEDS-REWORDING,b2b1_pin_stage,0,1,LIVE-BLOCK,none (no governing open OD),"<mktemp>/start data/lab/b2b1_xverify-t1228-a581a6/input_hashes_start.txt differ: char 1771, line 20"
+publication/2026-12/CLAIMS_REGISTER.md,524,F-EXPL,NEEDS-REWORDING,d3r6_prehash_pin_stage,0,4,LIVE-BLOCK,none (no governing open OD),pre register hash mismatch
+publication/2026-12/POPULAR_SCIENCE_ARTICLE.md,39,F-EXPL,NEEDS-REWORDING,check_register,1,1,NOT-TRIGGERED,,
+publication/2026-12/POPULAR_SCIENCE_ARTICLE.md,39,F-EXPL,NEEDS-REWORDING,check_applied_d1r25,0,0,NOT-TRIGGERED,,
+publication/2026-12/POPULAR_SCIENCE_ARTICLE.md,39,F-EXPL,NEEDS-REWORDING,line_diff_foundfix,0,0,NOT-TRIGGERED,,
+publication/2026-12/POPULAR_SCIENCE_ARTICLE.md,39,F-EXPL,NEEDS-REWORDING,line_diff_s1s2fix,0,0,NOT-TRIGGERED,,
+publication/2026-12/POPULAR_SCIENCE_ARTICLE.md,39,F-EXPL,NEEDS-REWORDING,check_foundation_current,0,0,NOT-TRIGGERED,,
+publication/2026-12/POPULAR_SCIENCE_ARTICLE.md,39,F-EXPL,NEEDS-REWORDING,check_section1,1,1,NOT-TRIGGERED,,
+publication/2026-12/POPULAR_SCIENCE_ARTICLE.md,39,F-EXPL,NEEDS-REWORDING,check_section2,1,1,NOT-TRIGGERED,,
+publication/2026-12/POPULAR_SCIENCE_ARTICLE.md,39,F-EXPL,NEEDS-REWORDING,check_section9,0,0,NOT-TRIGGERED,,
+publication/2026-12/POPULAR_SCIENCE_ARTICLE.md,39,F-EXPL,NEEDS-REWORDING,check_r31,1,1,NOT-TRIGGERED,,
+publication/2026-12/POPULAR_SCIENCE_ARTICLE.md,39,F-EXPL,NEEDS-REWORDING,check_r32,1,1,NOT-TRIGGERED,,
+publication/2026-12/POPULAR_SCIENCE_ARTICLE.md,39,F-EXPL,NEEDS-REWORDING,check_article,0,0,NOT-TRIGGERED,,
+publication/2026-12/POPULAR_SCIENCE_ARTICLE.md,39,F-EXPL,NEEDS-REWORDING,article_run_controls,1,1,ADDS-FAILURE,OD-011,"    FAIL: word count 8576 outside [3000, 5000]"
+publication/2026-12/POPULAR_SCIENCE_ARTICLE.md,39,F-EXPL,NEEDS-REWORDING,b2b1_pin_stage,0,1,LIVE-BLOCK,none (no governing open OD),"<mktemp>/start data/lab/b2b1_xverify-t1228-a581a6/input_hashes_start.txt differ: char 1876, line 21"
+publication/2026-12/POPULAR_SCIENCE_ARTICLE.md,39,F-EXPL,NEEDS-REWORDING,d3r6_prehash_pin_stage,0,4,LIVE-BLOCK,none (no governing open OD),pre article hash mismatch
+publication/2026-12/POPULAR_SCIENCE_ARTICLE.md,57,F-B1,ERROR-FOUND,check_register,1,1,NOT-TRIGGERED,,
+publication/2026-12/POPULAR_SCIENCE_ARTICLE.md,57,F-B1,ERROR-FOUND,check_applied_d1r25,0,0,NOT-TRIGGERED,,
+publication/2026-12/POPULAR_SCIENCE_ARTICLE.md,57,F-B1,ERROR-FOUND,line_diff_foundfix,0,0,NOT-TRIGGERED,,
+publication/2026-12/POPULAR_SCIENCE_ARTICLE.md,57,F-B1,ERROR-FOUND,line_diff_s1s2fix,0,0,NOT-TRIGGERED,,
+publication/2026-12/POPULAR_SCIENCE_ARTICLE.md,57,F-B1,ERROR-FOUND,check_foundation_current,0,0,NOT-TRIGGERED,,
+publication/2026-12/POPULAR_SCIENCE_ARTICLE.md,57,F-B1,ERROR-FOUND,check_section1,1,1,NOT-TRIGGERED,,
+publication/2026-12/POPULAR_SCIENCE_ARTICLE.md,57,F-B1,ERROR-FOUND,check_section2,1,1,NOT-TRIGGERED,,
+publication/2026-12/POPULAR_SCIENCE_ARTICLE.md,57,F-B1,ERROR-FOUND,check_section9,0,0,NOT-TRIGGERED,,
+publication/2026-12/POPULAR_SCIENCE_ARTICLE.md,57,F-B1,ERROR-FOUND,check_r31,1,1,NOT-TRIGGERED,,
+publication/2026-12/POPULAR_SCIENCE_ARTICLE.md,57,F-B1,ERROR-FOUND,check_r32,1,1,NOT-TRIGGERED,,
+publication/2026-12/POPULAR_SCIENCE_ARTICLE.md,57,F-B1,ERROR-FOUND,check_article,0,0,NOT-TRIGGERED,,
+publication/2026-12/POPULAR_SCIENCE_ARTICLE.md,57,F-B1,ERROR-FOUND,article_run_controls,1,1,ADDS-FAILURE,OD-011,"    FAIL: word count 8576 outside [3000, 5000]"
+publication/2026-12/POPULAR_SCIENCE_ARTICLE.md,57,F-B1,ERROR-FOUND,b2b1_pin_stage,0,1,LIVE-BLOCK,none (no governing open OD),"<mktemp>/start data/lab/b2b1_xverify-t1228-a581a6/input_hashes_start.txt differ: char 1876, line 21"
+publication/2026-12/POPULAR_SCIENCE_ARTICLE.md,57,F-B1,ERROR-FOUND,d3r6_prehash_pin_stage,0,4,LIVE-BLOCK,none (no governing open OD),pre article hash mismatch
+publication/2026-12/POPULAR_SCIENCE_ARTICLE.md,91,F-RANGE,NEEDS-REWORDING,check_register,1,1,NOT-TRIGGERED,,
+publication/2026-12/POPULAR_SCIENCE_ARTICLE.md,91,F-RANGE,NEEDS-REWORDING,check_applied_d1r25,0,0,NOT-TRIGGERED,,
+publication/2026-12/POPULAR_SCIENCE_ARTICLE.md,91,F-RANGE,NEEDS-REWORDING,line_diff_foundfix,0,0,NOT-TRIGGERED,,
+publication/2026-12/POPULAR_SCIENCE_ARTICLE.md,91,F-RANGE,NEEDS-REWORDING,line_diff_s1s2fix,0,0,NOT-TRIGGERED,,
+publication/2026-12/POPULAR_SCIENCE_ARTICLE.md,91,F-RANGE,NEEDS-REWORDING,check_foundation_current,0,0,NOT-TRIGGERED,,
+publication/2026-12/POPULAR_SCIENCE_ARTICLE.md,91,F-RANGE,NEEDS-REWORDING,check_section1,1,1,NOT-TRIGGERED,,
+publication/2026-12/POPULAR_SCIENCE_ARTICLE.md,91,F-RANGE,NEEDS-REWORDING,check_section2,1,1,NOT-TRIGGERED,,
+publication/2026-12/POPULAR_SCIENCE_ARTICLE.md,91,F-RANGE,NEEDS-REWORDING,check_section9,0,0,NOT-TRIGGERED,,
+publication/2026-12/POPULAR_SCIENCE_ARTICLE.md,91,F-RANGE,NEEDS-REWORDING,check_r31,1,1,NOT-TRIGGERED,,
+publication/2026-12/POPULAR_SCIENCE_ARTICLE.md,91,F-RANGE,NEEDS-REWORDING,check_r32,1,1,NOT-TRIGGERED,,
+publication/2026-12/POPULAR_SCIENCE_ARTICLE.md,91,F-RANGE,NEEDS-REWORDING,check_article,0,0,NOT-TRIGGERED,,
+publication/2026-12/POPULAR_SCIENCE_ARTICLE.md,91,F-RANGE,NEEDS-REWORDING,article_run_controls,1,1,ADDS-FAILURE,OD-011,"    FAIL: word count 8568 outside [3000, 5000]"
+publication/2026-12/POPULAR_SCIENCE_ARTICLE.md,91,F-RANGE,NEEDS-REWORDING,b2b1_pin_stage,0,1,LIVE-BLOCK,none (no governing open OD),"<mktemp>/start data/lab/b2b1_xverify-t1228-a581a6/input_hashes_start.txt differ: char 1876, line 21"
+publication/2026-12/POPULAR_SCIENCE_ARTICLE.md,91,F-RANGE,NEEDS-REWORDING,d3r6_prehash_pin_stage,0,4,LIVE-BLOCK,none (no governing open OD),pre article hash mismatch

@@ -1,0 +1,145 @@
+{
+  "schema": "gutlab-review-record/1",
+  "task_id": "t1229-1943fd",
+  "task_title": "Read-only cross-provider persistence and faithfulness check of the unresolved TR foundation-audit findings, the unverdicted article line-71 replacement and the C1A-08 wording propagation (pre-register",
+  "track": "D",
+  "task_author_provider": "antigravity",
+  "reviewer_provider": "claude",
+  "reviewer_model": "claude-opus-5-5",
+  "reviewer_session": "40844d4a-1e55-4ceb-918c-a8ae894d5dfd",
+  "invocation_id": 790,
+  "reviewed_at": "2026-12-29T10:41:32+01:00",
+  "independence": "cross-provider",
+  "revision": 1,
+  "reviewed_patch_sha256": "55792830624944b364bea1e6299ffb1e87de4334928d8f693eecd6d0ec88bf59",
+  "integrated_revision": true,
+  "commit_sha": "c4edd42f73f6e44bbe3ba8894f2dfdaa9e074677",
+  "pr": "https://github.com/flackjap/the-grand-unifying-theory/pull/177",
+  "verdict": "accept",
+  "review": {
+    "verdict": "accept",
+    "summary": "Revision 1 of the read-only persistence/faithfulness audit is sound. I re-ran the full pipeline (exit 0; 43/43 input hashes unchanged, 19/19 quotes byte-verified, two runs byte-identical, 9/9 controls rejected, 57/57 SHA256SUMS OK) and five extra negative controls of my own design, which were all rejected. I re-derived the C1A-08 scaling map by hand (A=B=1, s=sqrt(1-alpha_b); raw I_{f^2}, J, J_1 ~ s^-3; I_grad f, I_grad sigma, kappa*J, 4*pi*C ~ s^-1; E-4*pi*C=2*alpha_b*I_{f^2}; M_g/M_i=1/(1+2*alpha_b*Ihat/((1-alpha_b)*Ehat))). I confirmed it discriminatingly against an independent prior direct alpha_b=0.01 solve that never used the map: raw J/Jhat=1.015190 matches s^-3, not s^-1=1.005038. A grep over all five publication files confirms that CLAIMS_REGISTER.md:511 is the only place the defective wording occurs. I re-implemented the C3 1D update rule and confirmed both clauses of the article line-71 replacement. Spot checks of Group A units, the OD-017 blocker and the register snapshot pins support the author's verdicts. All writes are inside scope_paths and nothing frozen was touched. The remaining issues are minor: Step 2 misdescribes the historical code error; the BLOCKED-BY-OWNER-DECISION class for §§4.14/4.20/7.5 is conditional on choosing a Claim-cell edit rather than an additive note; and some procedural ordering is self-attested (disclosed).",
+    "findings": [
+      {
+        "id": "R1",
+        "severity": "minor",
+        "target": "research/track-d/persistence-xverify-t1229-1943fd/REPORT.md:74 (Step 2, last sentence)",
+        "finding": "The report says the scaling map 'directly exposes the error in the historical code comment, which attempted to rescale the field amplitudes by sqrt(1-alpha_b) without preserving sigma(inf)=1'. This mislocates the error. The code's map (sigma_bar=s*sigma, f_bar=s*f, mu^2=omega^2-alpha_b, then omega_tilde=mu/s) is a valid map to an undeformed solution with sigma_bar(inf)=s. Combined with the undeformed model's scale symmetry, it is identical to the author's map f=fhat(sx), sigma=sigmahat(sx). The actual error is the integral bookkeeping in the comment (I_f2 = I_f2_tilde/(1-alpha_b), and likewise for the others), as Step 4 and AUDIT.md:427-429 correctly state.",
+        "evidence": "sim/e7_radial.cpp:456-463 (comment: sigma_bar = sqrt(1-alpha_b)*sigma, f_bar = sqrt(1-alpha_b)*f, omega_tilde = mu/sqrt(1-alpha_b), then I_f2 = I_f2_tilde/(1-alpha_b)); research/track-c/C1-virial-identity/AUDIT.md:427-429. Hand check: sigma_bar(x)=s*sigmahat(sx) gives sigma(x)=sigmahat(sx), and likewise for f.",
+        "confidence": "high",
+        "requested_action": "Reword the Step 2 sentence: the amplitude rescaling in the code comment is equivalent to the exact map; the error lies in the stated integral scalings (I_{f^2} by (1-alpha_b)^{-1} instead of (1-alpha_b)^{-3/2}, etc.). No verdict changes."
+      },
+      {
+        "id": "R2",
+        "severity": "minor",
+        "target": "REPORT.md §5 rows TR:516:4.14, TR:574:4.20, TR:711:7.5; AUTHOR_RESULT claim 6",
+        "finding": "The 'single governing class BLOCKED-BY-OWNER-DECISION (OD-017)' assumes the remedy is an edit to the C1A-08 Claim cell. The report itself (§6 note, OQ-P1) acknowledges that an additive per-entry qualification note, which does not touch line 511, is not blocked by OD-017. The readiness matrix's precedent for the C1N-04 cell (item 8) records no blocker because such a note exists. So the implied class is conditional on the remedy choice, yet it is stated as determined.",
+        "evidence": "research/track-d/readiness-matrix-t1229-1678d3/REPORT.md blockers table item 8 (C1N-04-CELL: 'none recorded; additive note at REG:1532'); REPORT.md:189 note; docs/research/owner-decisions.json OD-017 'blocks' list (Claim-cell edits only).",
+        "confidence": "medium",
+        "requested_action": "State the class as conditional: BLOCKED-BY-OWNER-DECISION (OD-017) if the fix is a Claim-cell edit; otherwise a live NEEDS-REWORDING with no recorded blocker, remediable by an additive note. Or explicitly justify why the Claim-cell route governs."
+      },
+      {
+        "id": "R3",
+        "severity": "minor",
+        "target": "PREREG.md seal time; REPORT.md:9,51 (derivation before reading t1229-41a940)",
+        "finding": "Two independence/ordering claims are self-attested and cannot be verified from the snapshot: the preregistration was sealed before reading target text, and the C1A-08 derivation was completed before reading research/track-c/C1A-B1-B4K15-xverify-t1229-41a940/REPORT.md (which is in the hashed inputs, so it was read). Both are disclosed. My independent re-derivation and numerical check reduce the risk for the C1A-08 verdicts.",
+        "evidence": "REPORT.md:6 (F4 attestation note); inputs_sha256_start.txt lists research/track-c/C1A-B1-B4K15-xverify-t1229-41a940/REPORT.md.",
+        "confidence": "high",
+        "requested_action": "None required beyond the existing disclosure; the integrator may want external timestamps (commit times) recorded in future tasks."
+      },
+      {
+        "id": "R4",
+        "severity": "suggestion",
+        "target": "REPORT.md:157 (ART-L71-S2 audit note)",
+        "finding": "The phrase '(existential counterexample, e.g. f_n=n^2/3-n/2) leaves Delta_z E_zz=0 on step 1' reads as if the constraint is preserved, which is the opposite of the intended meaning. The counterexample itself is valid: I confirmed by re-implementation that h=diag(f,f,0), E=0 develops max|Div E| = 0.0795 after one step, while a TT-subspace start stays at exactly 0 after 400 steps.",
+        "evidence": "data/lab/scratch/review_r1/c3check.py output: 'counterexample: initial max|Div E| = 0.0 after 1 step = 0.0795'; 'TT start after 400 steps: max|Div E| = 0.0 max|tr| = 0.0'.",
+        "confidence": "high",
+        "requested_action": "Reword to 'departs from Delta_z E_zz = 0 after one step (E_zz acquires a non-constant -lam_tr*tr contribution)'."
+      },
+      {
+        "id": "R5",
+        "severity": "suggestion",
+        "target": "data/lab/persistence_xverify-t1229-1943fd/inputs_sha256_start.txt",
+        "finding": "The 'start' manifest was rewritten in Revision 1 to add 36 files whose hashes were first recorded at R1, not at task start. This is disclosed in REPORT.md:8, but the file name implies a start-of-task snapshot for all 43 entries.",
+        "evidence": "REPORT.md:8 ('7 core ... hashed at Revision 0 start plus 36 ... added in Revision 1').",
+        "confidence": "high",
+        "requested_action": "Keep the R0 start hashes and the R1 additions in separate files, or label each entry with its recording revision."
+      },
+      {
+        "id": "R6",
+        "severity": "suggestion",
+        "target": "REPORT.md:57 (Step 1)",
+        "finding": "'or |f| for general complex stationary psi_hat' is imprecise: for complex psi_hat the gradient energy is not |grad |psi_hat||^2. The scaling argument holds anyway, because the map is linear in the field, so this has no effect on the results.",
+        "evidence": "REPORT.md:57.",
+        "confidence": "high",
+        "requested_action": "Replace with 'complex psi_hat(x) works identically since the map psi(x)=psi_hat(sx) is linear'."
+      }
+    ],
+    "reproduced": [
+      {
+        "cmd": "LAB_SCRATCH=$PWD/data/lab/scratch/review_r1 sh sim/lab/persistence_xverify-t1229-1943fd/run_all.sh",
+        "matched": true,
+        "notes": "Exit 0 in 1.6 s. C1A-08 script PASS with the same values as REPORT Step 5 (max scaling err <=9.05e-13; non-commensurate grid 6.91e-6, 7.55e-6, 1.37e-5; convergence 1.397e-5 -> 5.119e-6 -> 2.092e-6). verdicts.csv rebuild byte-identical (sha 2f289998...). 43/43 inputs unchanged. Checker PASS 19/19. Two runs identical. Controls 9/9 rejected and identical to the committed controls.log. 57/57 SHA256SUMS OK."
+      },
+      {
+        "cmd": "python3 -I -B data/lab/scratch/review_r1/jcheck.py data/lab/c1_virial/alpha_b_control.csv",
+        "matched": true,
+        "notes": "Reviewer-designed discriminating check on independent prior direct alpha_b=0.01 solves (7 omega_hat values, h=0.01). Raw J recovered via the exact virial identities: J/Jhat=1.0151895-1.0151897 vs s^-3=1.0151897 and s^-1=1.0050378. kappa*J/Jhat and I_grad f ratio = 1.005038 (s^-1). I/I0 = s^-3. Energy-identity residual <=6e-11. M_g/M_i matches the corrected formula to ~1e-10 and differs from the historical one by 1e-4 to 6e-4. Confirms the C1A-08 NEEDS-REWORDING diagnosis."
+      },
+      {
+        "cmd": "python3 -I -B data/lab/scratch/review_r1/c3check.py",
+        "matched": true,
+        "notes": "Reviewer re-implementation of the 1D update rule at sim/c3_emergent_spin2.cpp:202-233 (lam_tr=4, lam_G=10). On-surface non-TT start h=diag(f,f,0), E=0: max|Div E| goes from 0 to 0.0795 after one step. TT start (v0=-v1, v2=v4=v5=0): Div E = 0 and tr = 0 exactly after 400 steps. Confirms both clauses of ART-L71-S2."
+      },
+      {
+        "cmd": "LAB_SCRATCH=$PWD/data/lab/scratch/review_r1 python3 -I -B data/lab/scratch/review_r1/extra_controls.py",
+        "matched": true,
+        "notes": "Five reviewer-designed negative controls on scratch copies of verdicts.csv, all rejected with exit 1: shifted locator L511->L512, evidence line out of range, unhashed evidence file, non-FAITHFUL row without proposed wording, duplicate row. The unmutated baseline copy passed (exit 0)."
+      },
+      {
+        "cmd": "grep -n -i -E 'interaction integral|-1/2\\}' publication/2026-12/*.md",
+        "matched": true,
+        "notes": "Only CLAIMS_REGISTER.md:511 matches across all five publication files, confirming the author's propagation scan (which covered three files)."
+      }
+    ],
+    "claim_dispositions": [
+      {
+        "statement": "Model premises (M-FLS equations, bare-mass deformation, stationary ansatz, M_g/M_i identification, C3 penalised update rule) are imposed MODEL_ASSUMPTIONs; no generalization to the foundational hypothesis.",
+        "disposition": "supported",
+        "notes": "Correctly categorized and scoped per N3 in the REPORT §2 register and scope sentence."
+      },
+      {
+        "statement": "Exact scaling map with s=sqrt(1-alpha_b): raw I_{f^2}, J, J_1 ~ s^-3; gradient integrals, kappa*J and 4*pi*C ~ s^-1; E=s^-1 Ehat + 2 alpha_b s^-3 Ihat; M_g/M_i = 1/(1+2 alpha_b Ihat/((1-alpha_b) Ehat)).",
+        "disposition": "supported",
+        "notes": "Independently re-derived by hand (field equations, ansatz substitution, Jacobian, virial and Gauss identities) and confirmed against an independent prior direct solve. Minor misdescription of the code error in Step 2 (finding R1) does not affect the result."
+      },
+      {
+        "statement": "Radial BVP numerics confirm every scaling exponent (<=9.05e-13 discrete covariance; <=1.37e-5 on non-commensurate grids; monotone convergence).",
+        "disposition": "supported",
+        "notes": "Re-ran and obtained identical output; the author correctly labels the scaled-grid check as discrete covariance."
+      },
+      {
+        "statement": "All 12 Group A units are DEFECT-ADDRESSED and FAITHFUL, clearing the TR:378/379 blockers and implying READY-WITH-DISCLOSED-LIMITATION for §§3.11 and 4.8.",
+        "disposition": "supported_with_caveats",
+        "notes": "Spot-checked U055, U081-U085, U090-U092 and U091's reasoning against the B6c/B6d sources and the certificate CSVs; consistent. Not every cell of the long U084 certificate list was re-verified. Implied classes match the readiness matrix's earlier revision."
+      },
+      {
+        "statement": "ART-L71-S2 is DEFECT-ADDRESSED and FAITHFUL.",
+        "disposition": "supported",
+        "notes": "Confirmed by reviewer re-implementation of the C3 update rule (on-surface counterexample leaves the surface; TT start preserved exactly)."
+      },
+      {
+        "statement": "Only CLAIMS_REGISTER.md:511 carries the defective wording (DEFECT-PERSISTS, NEEDS-REWORDING); the five downstream passages are TEXT-ABSENT (under the Addendum 1 redefinition) and FAITHFUL; implied class BLOCKED-BY-OWNER-DECISION (OD-017) for §§4.14, 4.20, 7.5.",
+        "disposition": "supported_with_caveats",
+        "notes": "The wording location and the verdicts are confirmed. The post-inspection TEXT-ABSENT redefinition is dated and disclosed. The OD-017 class is conditional on choosing a Claim-cell edit over an additive note (finding R2)."
+      },
+      {
+        "statement": "The pipeline (run_all.sh) is deterministic, read-only, rejects 9/9 negative controls and passes 57/57 manifest checks.",
+        "disposition": "supported",
+        "notes": "Reproduced exactly; five extra reviewer controls were also rejected."
+      }
+    ],
+    "independence_note": "I re-ran sh sim/lab/persistence_xverify-t1229-1943fd/run_all.sh with LAB_SCRATCH set to data/lab/scratch/review_r1 and compared every output to the committed logs. I re-derived the C1A-08 map by hand: deformed Euler-Lagrange equations, substitution of the rescaling ansatz (giving A=B=1, s^2=1-alpha_b, omega^2=alpha_b+(1-alpha_b)omega_hat^2), the integral powers, the energy and virial/Gauss identities, and M_g/M_i. I verified this against data/lab/c1_virial/alpha_b_control.csv, an independent direct alpha_b=0.01 solve that does not use the map: I recovered the raw J through exact identities and showed it scales as s^-3 rather than s^-1, a discriminating difference of about 1%. I wrote my own re-implementation of the C3 1D update rule to test both clauses of article line 71, with an on-surface counterexample and a TT-subspace start. I designed five additional checker negative controls. I grepped all publication files for the defective wording. I read the primary sources directly (Faza_A_B:105-151,210-216; e7_radial.cpp:440-470; AUDIT.md:380-460; c3_emergent_spin2.cpp:180-240; B6c/B6d registers; the certificate CSVs; owner-decisions OD-017; the d1_register snapshot pins; the readiness matrix rubric). All reviewer scripts and outputs are in data/lab/scratch/review_r1 (sanctioned scratch area, OD-002). I did not run in-tree repository builds or checks. Earlier review findings (REVIEW.json for R0) were not available to me."
+  },
+  "note": "Recorded verbatim by the lab runner from its local invocation log, under owner decision OD-003 (option A). This record is provenance only. It does not change the status of any claim; claims-register updates require a reviewed lab PR."
+}

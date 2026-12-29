@@ -1,0 +1,12 @@
+lr_tex_sha256 7cd16d1209af839ecb2d8b9417efd2472d1e107b4d8594d05886a9a36e7fe744
+label 3 -> equation (4)
+label 4X -> equation (5)
+label 4+ -> equation (8)
+label 11 -> equation (9)
+label 12 -> equation (10)
+pattern 4+ found True
+pattern 11 found True
+pattern 12 found True
+sentence 'are exact in the large-$Q$ limit' found True
+(E/C)^2/(pi phi1)^2 = 16 -> E/C = 4 pi phi1
+R-EXPL CONFIRMED: large-Q formulas imply E = 4 pi phi1 C; source restricts them to the large-Q limit

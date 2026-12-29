@@ -1,0 +1,5 @@
+# Determinism and input-integrity comparison (task t1229-7a8fb1)
+verdicts.csv: IDENTICAL | sha256_a=82ee19cb8595175b388ee9319f5ddefd2236bddfa6308da86ce19fa605cec8db | sha256_b=82ee19cb8595175b388ee9319f5ddefd2236bddfa6308da86ce19fa605cec8db
+check_stdout: IDENTICAL | sha256_a=88159f028bdbb9c24ea3cd6ac612835af5ca334e78912ab7049b2d53786a8101 | sha256_b=88159f028bdbb9c24ea3cd6ac612835af5ca334e78912ab7049b2d53786a8101
+inputs_start_vs_end: IDENTICAL | sha256_a=76e4c0a1791f628713d984b298d3d6e1a61e550c3d4a362cbd2ffb835fe54eb6 | sha256_b=76e4c0a1791f628713d984b298d3d6e1a61e550c3d4a362cbd2ffb835fe54eb6
+RUN_COMPARE_RESULT: ALL-IDENTICAL

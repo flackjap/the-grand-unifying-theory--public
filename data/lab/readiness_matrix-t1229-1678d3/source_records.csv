@@ -1,0 +1,10 @@
+task,record,verdict
+t1227-9a6c4f,t1227-9a6c4f/r0-claude-inv733.json,revise
+t1227-9a6c4f,t1227-9a6c4f/r1-claude-inv735.json,accept
+t1228-1494b9,no committed review record,
+t1228-9656a5,t1228-9656a5/r0-claude-inv742.json,accept
+t1228-20156b,t1228-20156b/r0-antigravity-inv753.json,revise
+t1228-20156b,t1228-20156b/r1-antigravity-inv755.json,accept
+t1228-a581a6,t1228-a581a6/r0-claude-inv758.json,revise
+t1228-a581a6,t1228-a581a6/r1-claude-inv760.json,accept
+t1229-41a940,no committed review record,

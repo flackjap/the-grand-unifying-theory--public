@@ -1,0 +1,11 @@
+NEGATIVE CONTROLS (expected: every control rejected with exit_code != 0)
+  NC1_corrupted_quote: REJECTED-AS-REQUIRED (exit=1) | Mutate quoted_text by +X | ERROR: N4-U023: quoted_text does not match verbatim bytes at publication/2026-12/TECHNICAL_REPORT.md:L79
+  NC2_corrupted_qhash: REJECTED-AS-REQUIRED (exit=1) | Flip 1 hex char in quoted_text_sha256 | ERROR: N4-U023: quoted_text_sha256 mismatch (csv 0ee9a575bdc7db69b159842840a9b7c21b50a5262342e8d4fed8392d285cee29 != actual 8ee9a575bdc7db69b159842840a9b7c21b50a5262342e8d4fed8392d285cee29)
+  NC3_missing_target: REJECTED-AS-REQUIRED (exit=1) | Drop N4-U023 (18/19 rows) | ERROR: verdicts: missing target_ids: ['N4-U023']
+  NC4_changed_input_hash: REJECTED-AS-REQUIRED (exit=1) | Flip 1 hex char in inputs_sha256_end.txt | ERROR: inputs: inputs_sha256_start.txt and inputs_sha256_end.txt differ
+  NC5_undeterminable_no_reason: REJECTED-AS-REQUIRED (exit=1) | Set N4-U084 UNDETERMINABLE with empty reason | ERROR: N4-U084: UNDETERMINABLE requires non-empty undeterminable_reason
+  NC6_invalid_verdict_vocab: REJECTED-AS-REQUIRED (exit=1) | Use non-sealed token CONFIRMED on ART-L71-S2 | ERROR: ART-L71-S2: invalid faithfulness_verdict 'CONFIRMED'
+  NC7_corrupted_prereg_sha: REJECTED-AS-REQUIRED (exit=1) | Flip 1 hex char in PREREG.sha256.txt | ERROR: PREREG: SHA-256 mismatch (recorded 1d8f725feb5e614dab562caf06e622865e6427f8ab547291478c115fc4377996, actual 0d8f725feb5e614dab562caf06e622865e6427f8ab547291478c115fc4377996)
+  NC8_flipped_verdict_vs_report: REJECTED-AS-REQUIRED (exit=1) | Flip C1A08-REG faithfulness to FAITHFUL (disagrees with REPORT.md §4) | ERROR: C1A08-REG: REPORT.md faithfulness_verdict 'NEEDS-REWORDING' != verdicts.csv 'FAITHFUL'
+  NC9_crlf_verdicts_csv: REJECTED-AS-REQUIRED (exit=1) | Write verdicts.csv with CRLF line endings | ERROR: verdicts: CR (\r) byte found in verdicts.csv; pure LF line endings are required
+CONTROLS SUMMARY: 9/9 rejected

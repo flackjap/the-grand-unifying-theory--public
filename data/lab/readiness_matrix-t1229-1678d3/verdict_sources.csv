@@ -1,0 +1,10 @@
+source,task,file,final_record,disposition,n_items,raw_verdict/persistence counts
+N1,t1221-0513dd,data/lab/d2_s7rest_xverify_t1221-0513dd/verdicts.csv,t1221-0513dd/r1-claude-inv532.json,included,53,FAITHFUL/MOVED=37;KIND-MISMATCH/ABSENT=3;MISSING-PREMISE/ABSENT=2;NEEDS-QUALIFICATION/ABSENT=3;SOURCE-MISMATCH/ABSENT=8
+N2,t1223-96f0ef,data/lab/d2_s10_xverify_t1223-96f0ef/verdicts.csv,t1223-96f0ef/r1-claude-inv594.json,included,59,FACTUAL-MISMATCH/ABSENT=2;FAITHFUL/MOVED=53;OVERCLAIM/ABSENT=2;PRIMARY-MISMATCH/ABSENT=2
+N3,t1223-e46c1c,data/lab/d3_article_n3audit-t1223-e46c1c/verdicts.csv,t1223-e46c1c/r0-claude-inv600.json,included,233,AMBIGUOUS/ABSENT=3;OK/ABSENT=8;OK/PRESENT=222
+N4,t1224-7274e3,data/lab/d2_foundation_xverify-t1224-7274e3/units.csv,t1224-7274e3/r1-claude-inv624.json,included,98,FAITHFUL/UNRESOLVED-PERSISTENCE=82;LOCATOR-OR-QUOTE-DEFECT/CORRECTION-APPLIED=1;MISSING-PREMISE/UNRESOLVED-PERSISTENCE=2;STALE-OR-SUPERSEDED/CORRECTION-APPLIED=3;STALE-OR-SUPERSEDED/UNRESOLVED-PERSISTENCE=10
+N5,t1224-9232a3,data/lab/d2_s11_xverify-t1224-9232a3/units.csv,t1224-9232a3/r1-claude-inv639.json,included,71,FAITHFUL/PRESENT=61;LOCATOR-DRIFT/PRESENT=1;MISSING-PREMISE/PRESENT=9
+N6,t1224-887bd5,data/lab/d2_s1s2_xverify_t1224-887bd5/units.csv,t1224-887bd5/r0-claude-inv615.json,included,114,AMBIGUOUS/UNRESOLVED-PERSISTENCE=4;FAITHFUL/PRESENT=91;FAITHFUL/UNRESOLVED-PERSISTENCE=2;LOCATOR-OR-QUOTE-DEFECT/UNRESOLVED-PERSISTENCE=16;ROLE-MISCLASSIFIED/UNRESOLVED-PERSISTENCE=1
+NC,t1222-755f26,data/lab/e2_xverify_t1222-755f26/findings.csv,t1222-755f26/r0-claude-inv543.json,included (numerical corroboration; no rubric effect),8,
+-,t1227-31ebee,-,t1227-31ebee/r0-claude-inv727.json,excluded: final record independence = same-provider [premise independence=same-provider validated at docs/research/review-records/t1227-31ebee/r0-claude-inv727.json:11],0,
+-,t1228-9fb17b,-,t1228-9fb17b/r1-codex-inv747.json,"excluded: fact checks of a correction, not manuscript verdicts; listed in corrections.csv (C3) [premise independence=cross-provider,verdict=accept validated at docs/research/review-records/t1228-9fb17b/r1-codex-inv747.json:11]",0,

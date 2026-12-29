@@ -1,0 +1,8 @@
+entry,verdict,verification_kind,rationale,evidence
+B1-13,CONFIRMED,DERIVATION,Substitution doubles both magnitudes and preserves the tail,LPS 1805.11929v2 (6)-(8) and (10)
+B1-14,CONFIRMED,DERIVATION,Stationary spherical seed and one radial perturbation type with finite follow-up,B1-e7-reproduction/REPORT.md:28 and 69
+C1A-03,CONFIRMED,NUMERICAL_OBSERVATION,Identity independently supported to about 1e-9 after extrapolation. Bounds below 5e-12 transcription-checked only,radial_family.csv rows solution and extrapolated dev V1 V2 and snapshot.log:1-3
+C1A-05,CONFIRMED,DERIVATION,Frequency tuned to impose 4πC=E while residuals jointly distinguish tested trials,AUDIT.md:532 and nonsolution_ratio.csv all dev V1 V2 and snapshot.log:4-8
+C1A-08,NEEDS-REWORDING,DERIVATION,Raw interaction integral scales as s^-3 and only its coupled contribution as s^-1. Corrected mass ratio passes C1A-09 spot check,AUDIT.md:81 and 409-411 and alpha_b_direct.csv h=0 delta_corrected delta_historical and snapshot.log:9-12
+B4K-15,CONFIRMED,DERIVATION,Third vector obstructed by S and second produces secular term,jordan_control.csv k=1 and -1 null1 through null4
+C1N-02,CONFIRMED,DERIVATION,Step 0 classification and novelty disclaimer survive corrected compression,NOVELTY_MATRIX.md:47/384/471/534 and CLAIMS_REGISTER.md:1350

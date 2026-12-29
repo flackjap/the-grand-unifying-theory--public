@@ -1,0 +1,8 @@
+item,source_record_line,tr_line,token,token_present,item_result,od_dependencies_recorded
+N4-U084,data/lab/d2_foundation_xverify-t1224-7274e3/units.csv:85,publication/2026-12/TECHNICAL_REPORT.md:378,max_iter=5000,yes,ALL-NAMED-TOKENS-PRESENT,OD-007 (B6D-09 stays UNREVIEWED while t1210-ec4131 review text is withheld)
+N4-U084,data/lab/d2_foundation_xverify-t1224-7274e3/units.csv:85,publication/2026-12/TECHNICAL_REPORT.md:378,all 140 solves,yes,ALL-NAMED-TOKENS-PRESENT,OD-007 (B6D-09 stays UNREVIEWED while t1210-ec4131 review text is withheld)
+N4-U084,data/lab/d2_foundation_xverify-t1224-7274e3/units.csv:85,publication/2026-12/TECHNICAL_REPORT.md:378,1e-11,yes,ALL-NAMED-TOKENS-PRESENT,OD-007 (B6D-09 stays UNREVIEWED while t1210-ec4131 review text is withheld)
+N4-U084,data/lab/d2_foundation_xverify-t1224-7274e3/units.csv:85,publication/2026-12/TECHNICAL_REPORT.md:378,1e-13,yes,ALL-NAMED-TOKENS-PRESENT,OD-007 (B6D-09 stays UNREVIEWED while t1210-ec4131 review text is withheld)
+N4-U085,data/lab/d2_foundation_xverify-t1224-7274e3/units.csv:86,publication/2026-12/TECHNICAL_REPORT.md:379,X1 existence,yes,ALL-NAMED-TOKENS-PRESENT,none
+N4-U085,data/lab/d2_foundation_xverify-t1224-7274e3/units.csv:86,publication/2026-12/TECHNICAL_REPORT.md:379,radial ansatz,yes,ALL-NAMED-TOKENS-PRESENT,none
+N4-U085,data/lab/d2_foundation_xverify-t1224-7274e3/units.csv:86,publication/2026-12/TECHNICAL_REPORT.md:379,no static two-body solution exists,yes,ALL-NAMED-TOKENS-PRESENT,none

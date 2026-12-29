@@ -1,0 +1,72 @@
+od,kind,target,item_index,item_text
+OD-005,SECTION-AS-WORDED,TR 3.6,0,Final wording of the B4k results in technical-report §3.6 and in the popular article
+OD-006,SECTION-AS-WORDED,TR 4.5,1,Review status of the boundary-sensitivity caveat in technical report §4.5 and §7.2 and in the article's §5
+OD-006,SECTION-AS-WORDED,TR 7.2,1,Review status of the boundary-sensitivity caveat in technical report §4.5 and §7.2 and in the article's §5
+OD-006,SECTION-AS-WORDED,ART 5,1,Review status of the boundary-sensitivity caveat in technical report §4.5 and §7.2 and in the article's §5
+OD-007,SECTION-AS-WORDED,TR 4.4,1,Final wording of the stage-2a material in technical report §4.4 and article §5
+OD-007,SECTION-AS-WORDED,ART 5,1,Final wording of the stage-2a material in technical report §4.4 and article §5
+OD-013,SECTION-AS-WORDED,TR 10,0,Final wording of the G7 stage-2c row in technical-report §10 and in the 12-28 review package
+OD-015,SECTION-AS-WORDED,TR 10.4,0,Final wording of technical-report §10.4 row B6d-S1/2a and its §10.5 row beyond 'owner disposition requested'
+OD-015,SECTION-AS-WORDED,TR 10.5,0,Final wording of technical-report §10.4 row B6d-S1/2a and its §10.5 row beyond 'owner disposition requested'
+OD-016,SECTION-AS-WORDED,TR 4.5,1,"Consistent B6d solver-error wording in technical report §§4.5, 7.2, 7.3, 7.12, 8 and 11.6 for the 12-28 review package"
+OD-016,SECTION-AS-WORDED,TR 7.2,1,"Consistent B6d solver-error wording in technical report §§4.5, 7.2, 7.3, 7.12, 8 and 11.6 for the 12-28 review package"
+OD-016,SECTION-AS-WORDED,TR 7.3,1,"Consistent B6d solver-error wording in technical report §§4.5, 7.2, 7.3, 7.12, 8 and 11.6 for the 12-28 review package"
+OD-016,SECTION-AS-WORDED,TR 7.12,1,"Consistent B6d solver-error wording in technical report §§4.5, 7.2, 7.3, 7.12, 8 and 11.6 for the 12-28 review package"
+OD-016,SECTION-AS-WORDED,TR 8,1,"Consistent B6d solver-error wording in technical report §§4.5, 7.2, 7.3, 7.12, 8 and 11.6 for the 12-28 review package"
+OD-016,SECTION-AS-WORDED,TR 11.6,1,"Consistent B6d solver-error wording in technical report §§4.5, 7.2, 7.3, 7.12, 8 and 11.6 for the 12-28 review package"
+OD-006,ID,B6D-13,0,Register promotion of B6D-13…B6D-20 (D1)
+OD-006,ID,B6D-14,0,Register promotion of B6D-13…B6D-20 (D1)
+OD-006,ID,B6D-15,0,Register promotion of B6D-13…B6D-20 (D1)
+OD-006,ID,B6D-16,0,Register promotion of B6D-13…B6D-20 (D1)
+OD-006,ID,B6D-17,0,Register promotion of B6D-13…B6D-20 (D1)
+OD-006,ID,B6D-18,0,Register promotion of B6D-13…B6D-20 (D1)
+OD-006,ID,B6D-19,0,Register promotion of B6D-13…B6D-20 (D1)
+OD-006,ID,B6D-20,0,Register promotion of B6D-13…B6D-20 (D1)
+OD-007,ID,B6D-04,0,Register promotion of B6D-04…B6D-12 (D1)
+OD-007,ID,B6D-05,0,Register promotion of B6D-04…B6D-12 (D1)
+OD-007,ID,B6D-06,0,Register promotion of B6D-04…B6D-12 (D1)
+OD-007,ID,B6D-07,0,Register promotion of B6D-04…B6D-12 (D1)
+OD-007,ID,B6D-08,0,Register promotion of B6D-04…B6D-12 (D1)
+OD-007,ID,B6D-09,0,Register promotion of B6D-04…B6D-12 (D1)
+OD-007,ID,B6D-10,0,Register promotion of B6D-04…B6D-12 (D1)
+OD-007,ID,B6D-11,0,Register promotion of B6D-04…B6D-12 (D1)
+OD-007,ID,B6D-12,0,Register promotion of B6D-04…B6D-12 (D1)
+OD-010,ID,B6D-29,0,Promotion of B6D-29…B6D-37 on the existing cross-provider accept
+OD-010,ID,B6D-30,0,Promotion of B6D-29…B6D-37 on the existing cross-provider accept
+OD-010,ID,B6D-31,0,Promotion of B6D-29…B6D-37 on the existing cross-provider accept
+OD-010,ID,B6D-32,0,Promotion of B6D-29…B6D-37 on the existing cross-provider accept
+OD-010,ID,B6D-33,0,Promotion of B6D-29…B6D-37 on the existing cross-provider accept
+OD-010,ID,B6D-34,0,Promotion of B6D-29…B6D-37 on the existing cross-provider accept
+OD-010,ID,B6D-35,0,Promotion of B6D-29…B6D-37 on the existing cross-provider accept
+OD-010,ID,B6D-36,0,Promotion of B6D-29…B6D-37 on the existing cross-provider accept
+OD-010,ID,B6D-37,0,Promotion of B6D-29…B6D-37 on the existing cross-provider accept
+OD-010,ID,B4K-22,1,"Promotion of B4K-22…B4K-26 and B4K-36…B4K-38 on today's planned independent verification, if it is accepted"
+OD-010,ID,B4K-23,1,"Promotion of B4K-22…B4K-26 and B4K-36…B4K-38 on today's planned independent verification, if it is accepted"
+OD-010,ID,B4K-24,1,"Promotion of B4K-22…B4K-26 and B4K-36…B4K-38 on today's planned independent verification, if it is accepted"
+OD-010,ID,B4K-25,1,"Promotion of B4K-22…B4K-26 and B4K-36…B4K-38 on today's planned independent verification, if it is accepted"
+OD-010,ID,B4K-26,1,"Promotion of B4K-22…B4K-26 and B4K-36…B4K-38 on today's planned independent verification, if it is accepted"
+OD-010,ID,B4K-36,1,"Promotion of B4K-22…B4K-26 and B4K-36…B4K-38 on today's planned independent verification, if it is accepted"
+OD-010,ID,B4K-37,1,"Promotion of B4K-22…B4K-26 and B4K-36…B4K-38 on today's planned independent verification, if it is accepted"
+OD-010,ID,B4K-38,1,"Promotion of B4K-22…B4K-26 and B4K-36…B4K-38 on today's planned independent verification, if it is accepted"
+OD-010,ID,B4K-25,2,Draft wording of the review status of B4K-25 and the stage-2d entries
+OD-017,ID,B4K-22,0,"Correction of register cells B4K-22, B4K-24, B4K-25 and B4K-28 (C2 r3 proposals PC-01a, PC-04a, PC-05a and PC-08)"
+OD-017,ID,B4K-24,0,"Correction of register cells B4K-22, B4K-24, B4K-25 and B4K-28 (C2 r3 proposals PC-01a, PC-04a, PC-05a and PC-08)"
+OD-017,ID,B4K-25,0,"Correction of register cells B4K-22, B4K-24, B4K-25 and B4K-28 (C2 r3 proposals PC-01a, PC-04a, PC-05a and PC-08)"
+OD-017,ID,B4K-28,0,"Correction of register cells B4K-22, B4K-24, B4K-25 and B4K-28 (C2 r3 proposals PC-01a, PC-04a, PC-05a and PC-08)"
+OD-017,ID,B4K-24,1,Removal of D1 r25 divergence items 3 and 4 (article line 81 and the report versus register B4K-24 and B4K-25)
+OD-017,ID,B4K-25,1,Removal of D1 r25 divergence items 3 and 4 (article line 81 and the report versus register B4K-24 and B4K-25)
+OD-012,REVIEW-LABEL,TR 3.13,0;1,Review-status labelling of the B4k part of Section 3 in the 12-28 review package / Whether a second cross-provider audit of §§3.13–3.23 and §7.4 is planned
+OD-012,REVIEW-LABEL,TR 3.14,0;1,Review-status labelling of the B4k part of Section 3 in the 12-28 review package / Whether a second cross-provider audit of §§3.13–3.23 and §7.4 is planned
+OD-012,REVIEW-LABEL,TR 3.15,0;1,Review-status labelling of the B4k part of Section 3 in the 12-28 review package / Whether a second cross-provider audit of §§3.13–3.23 and §7.4 is planned
+OD-012,REVIEW-LABEL,TR 3.16,0;1,Review-status labelling of the B4k part of Section 3 in the 12-28 review package / Whether a second cross-provider audit of §§3.13–3.23 and §7.4 is planned
+OD-012,REVIEW-LABEL,TR 3.17,0;1,Review-status labelling of the B4k part of Section 3 in the 12-28 review package / Whether a second cross-provider audit of §§3.13–3.23 and §7.4 is planned
+OD-012,REVIEW-LABEL,TR 3.18,0;1,Review-status labelling of the B4k part of Section 3 in the 12-28 review package / Whether a second cross-provider audit of §§3.13–3.23 and §7.4 is planned
+OD-012,REVIEW-LABEL,TR 3.19,0;1,Review-status labelling of the B4k part of Section 3 in the 12-28 review package / Whether a second cross-provider audit of §§3.13–3.23 and §7.4 is planned
+OD-012,REVIEW-LABEL,TR 3.20,0;1,Review-status labelling of the B4k part of Section 3 in the 12-28 review package / Whether a second cross-provider audit of §§3.13–3.23 and §7.4 is planned
+OD-012,REVIEW-LABEL,TR 3.21,0;1,Review-status labelling of the B4k part of Section 3 in the 12-28 review package / Whether a second cross-provider audit of §§3.13–3.23 and §7.4 is planned
+OD-012,REVIEW-LABEL,TR 3.22,0;1,Review-status labelling of the B4k part of Section 3 in the 12-28 review package / Whether a second cross-provider audit of §§3.13–3.23 and §7.4 is planned
+OD-012,REVIEW-LABEL,TR 3.23,0;1,Review-status labelling of the B4k part of Section 3 in the 12-28 review package / Whether a second cross-provider audit of §§3.13–3.23 and §7.4 is planned
+OD-012,REVIEW-LABEL,TR 7.4,0;1,Review-status labelling of the B4k part of Section 3 in the 12-28 review package / Whether a second cross-provider audit of §§3.13–3.23 and §7.4 is planned
+OD-017,ITEM,PC-08,0,"Correction of register cells B4K-22, B4K-24, B4K-25 and B4K-28 (C2 r3 proposals PC-01a, PC-04a, PC-05a and PC-08)"
+OD-017,ITEM,DIV-3,1,Removal of D1 r25 divergence items 3 and 4 (article line 81 and the report versus register B4K-24 and B4K-25)
+OD-017,ITEM,DIV-4,1,Removal of D1 r25 divergence items 3 and 4 (article line 81 and the report versus register B4K-24 and B4K-25)

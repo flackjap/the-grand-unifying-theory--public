@@ -1,0 +1,2 @@
+0773fd14b00ffcca57a8b4c05352d069a24d3ff75f7977c3c49e61fc61c37d6a  PREREG_ADDENDUM_2.md
+sealed_at_utc: 2026-12-29T08:03:48Z (POST-COLLECTION: written after run-1 outputs were seen)

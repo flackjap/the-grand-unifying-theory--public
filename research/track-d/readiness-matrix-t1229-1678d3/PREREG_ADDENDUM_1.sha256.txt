@@ -1,0 +1,2 @@
+ffa9fdc83ec7fe75900547e8142f5cc5d3db6f2b3b94007b66dfde8ac1ed2821  PREREG_ADDENDUM_1.md
+sealed_at_utc: 2026-12-29T07:59:37Z (pre-collection; no script or output existed)

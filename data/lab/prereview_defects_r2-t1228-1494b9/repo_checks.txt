@@ -1,0 +1,5 @@
+Repository checks, revision 1, 2026-12-28 (summary lines only). Run in a clean rsync copy of the r1 tree under $LAB_SCRATCH/repo (excluding data/lab/scratch and .lab), after all r1 script and output changes; only REPORT.md and this file were edited afterwards
+make verify: SUMMARY: 30 passed, 0 failed (exit 0)
+make replay-check: REPLAY REGRESSION CHECKS: 82 passed, 0 failed; BOUNDARY SELF-TEST SUMMARY: 11/11 discriminating controls passed; --self-test-fail control exited 1 as required (exit 0)
+make stage0-verify: VERIFIED OK, both optimization levels; corruption negative controls passed at both levels (exit 0)
+Toolchain: Python 3.14.8; g++ --version not recorded (sandbox xcrun error in r0; not retried in r1)

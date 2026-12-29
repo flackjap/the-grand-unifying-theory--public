@@ -1,0 +1,160 @@
+{
+  "schema": "gutlab-review-record/1",
+  "task_id": "t1229-41a940",
+  "task_title": "Independent cross-provider recomputation and source check of the remaining article-cited UNREVIEWED entries B1-13, B1-14, C1A-03, C1A-05, C1A-08 (with C1A-09), B4K-15 and C1N-02, with verdicts on the ",
+  "track": "C",
+  "task_author_provider": "codex",
+  "reviewer_provider": "claude",
+  "reviewer_model": "claude-opus-5-5",
+  "reviewer_session": "d93b1ceb-2866-474b-873f-c843f9a097ac",
+  "invocation_id": 776,
+  "reviewed_at": "2026-12-29T08:37:17+01:00",
+  "independence": "cross-provider",
+  "revision": 1,
+  "reviewed_patch_sha256": "dfeb84efdd3b81fd59c8b716e009371301c4aac8d0ea2023bc189cc8911693bd",
+  "integrated_revision": true,
+  "commit_sha": "7507ad6121aa84988df4ac0edd152bf08946a23d",
+  "pr": "https://github.com/flackjap/the-grand-unifying-theory/pull/175",
+  "verdict": "accept",
+  "review": {
+    "verdict": "accept",
+    "summary": "The revised work holds up under independent re-derivation, re-execution and a second solver built on a different method. reproduce.sh exits 0 and the four numerical tables regenerate byte-identically. The only warning comes from `.lab/LIMITS.json`, which is listed in the revision hash list but is absent from the review snapshot. That file is harness metadata, not a scientific input. I re-derived the C1A-03 virial identities (F+U=ω²I, H=2F, E−4πC=2α_bI) and the C1A-08 rescaling map, including the integral powers, the s^-3 scaling of the raw interaction integral and the corrected M_g/M_i. I also re-derived the C1A-05 identity 4πC/E−1=V2−V1, showing that the archived b5 ratio of 1 is imposed by tuning the frequency, and the B4K-15 chain-length condition S=Φᵀ(Φ+GX₁). I retrieved the LPS 2018 v2 TeX source myself and confirmed equations (6), (7), (8) and (10), the field map, both factor-two normalizations and the tail coefficient. My own RK4 shooting solver uses no transformed-variable finite differences and no block Newton step. It reproduces the archived energies and charges to about 1e-10. At dr=0.01 it gives |4πC/E−1|≤4.6e-12, |V1|≤1.8e-12 and |V2|≤2.6e-12 at all five C1A-03 frequencies. That independently supports the archived bounds below 5e-12, which the author could only transcription-check. At ω̂=0.6, α_b=0.01 it gives direct−corrected=−6.1e-11 and direct−historical=−2.0217e-4, and C_def/C_hat equals 1/s. An exact random control with S≠0 gives nullities 1,2,2,2; a tuned S=0 case gives 1,2,3,4. All sentence and cell SHA-256 values match the snapshot. The patch adds 21 text files, all inside scope_paths. No frozen, draft, register or checker file is touched, and no restricted benchmark name appears. The remaining issues are minor: verdict-category consistency for C1A-08 and C1A-05, and some label and hash-list hygiene.",
+    "findings": [
+      {
+        "id": "R1",
+        "severity": "minor",
+        "target": "data/lab/c1a_b1_xverify-t1229-41a940/claim_verdicts.csv row C1A-08; PREREG.md verdict precedence",
+        "finding": "C1A-08 is graded NEEDS-REWORDING because the cell is 'ambiguous'. But the PREREG says 'Prefer contradiction then missing premise then wording'. Read against its own cited source, the cell's statement that the 'interaction integrals' scale by (1−α_b)^(-1/2) contradicts I_int=∫σ²|ψ|² as defined at AUDIT.md:81, which scales as (1−α_b)^(-3/2). The misstatement originates in the AUDIT bullet, not in a register transcription. The M_g/M_i formula itself is unaffected.",
+        "evidence": "AUDIT.md:81 defines I_int as the raw integral. AUDIT.md:429-431 and register line 511 say '(1−α_b)^{-1/2} for the gradient and interaction integrals'. The REPORT's own derivation states that the raw J scales as s^-3. My shooting run confirms the map: f(0) and σ(0) are identical for α_b=0 and 0.01, and C ratio = 1.0050378153 = 1/s.",
+        "confidence": "medium",
+        "requested_action": "Either justify explicitly under the precedence rule why ambiguity, not contradiction, applies, or regrade to ERROR-FOUND scoped to the integral-scaling clause only. The proposed replacement text is correct either way."
+      },
+      {
+        "id": "R2",
+        "severity": "minor",
+        "target": "proposed_corrections.csv line 508 vs claim_verdicts.csv row C1A-05",
+        "finding": "C1A-05 is CONFIRMED, yet proposed_corrections.csv contains a replacement for its register cell. The PREREG says 'Propose only needed changes' and reserves NEEDS-REWORDING for ambiguity. If inserting 'With ω tuned to impose 4πC=E' is needed, because 'yet |4πC/E−1|≤1.1e-16' presents a by-construction equality as a surprise, the verdict should be NEEDS-REWORDING. If it is not needed, it should be marked as an optional clarification rather than a correction.",
+        "evidence": "AUDIT.md:532 shows ω is tuned so that 4πC_flux=E. The author's own trials in check.py measure() with W=None set W=(C−F−H−U)/I, which gives dev=0 identically. REPORT 'Revision disclosures' calls the edit a clarification that 'leaves C1A-05 confirmed'.",
+        "confidence": "medium",
+        "requested_action": "Make the verdict and the corrections table consistent, either by regrading C1A-05 or by tagging the row as an optional clarification."
+      },
+      {
+        "id": "R3",
+        "severity": "minor",
+        "target": "sim/lab/c1a_b1_xverify-t1229-41a940/check.py acceptable(); negative control (c)",
+        "finding": "Negative control (c) is met only by the unsolved Gaussian seed (dev 0.0426). The single-profile 1e-3 threshold accepts converged but under-resolved solves at h=0.2 and h=0.4. It is far looser than the 5e-12 claim being checked. The author discloses this, and it meets the sealed PREREG, so it is not a governance breach. The control has little power to discriminate.",
+        "evidence": "I re-ran the coarse probe: h=0.2 gives dev −1.12e-4 (accepted), h=0.4 gives −4.59e-4 (accepted), h=0.8 gives −1.99e-3 (rejected).",
+        "confidence": "high",
+        "requested_action": "No change needed for this task. Future pre-registrations should tie the acceptance threshold to the claimed precision or add an under-resolved-family control."
+      },
+      {
+        "id": "R4",
+        "severity": "suggestion",
+        "target": "data/lab/c1a_b1_xverify-t1229-41a940/revision_start.txt and input_hashes_start.txt",
+        "finding": "The input-hash lists include harness metadata (.lab/LIMITS.json, .lab/TASK.json), which is not a scientific input. LIMITS.json differs between the two lists and is absent from the review snapshot, so reproduce.sh emits a drift warning on every run outside the author's sandbox.",
+        "evidence": "reproduce.sh output: 'shasum: .lab/LIMITS.json: No such file or directory', then 'WARNING snapshot drift or missing inputs'. The two lists carry hashes 317d82ad… and 9f6c84b2… for LIMITS.json.",
+        "confidence": "high",
+        "requested_action": "Restrict the input-hash lists to the scientific inputs the task reads."
+      },
+      {
+        "id": "R5",
+        "severity": "suggestion",
+        "target": "REPORT.md labels",
+        "finding": "Some paragraphs labelled CONDITIONAL_CONSTRUCTION are method descriptions or provenance disclosures, for example 'Revision disclosures' paragraph 1 about the shared method family. They are not conditional constructions. N3 scope is given once per section rather than per statement.",
+        "evidence": "REPORT.md: '### Revision disclosures' → '**CONDITIONAL_CONSTRUCTION** The review identifies a shared method family…'",
+        "confidence": "medium",
+        "requested_action": "Relabel disclosure paragraphs, for example as MODEL_ASSUMPTION on provenance, and consider per-statement scope tags."
+      },
+      {
+        "id": "R6",
+        "severity": "suggestion",
+        "target": "REPORT.md C1A-03 section; claim_verdicts.csv C1A-03",
+        "finding": "The author says the independent mesh cannot resolve the archived bounds below 5e-12. A fourth-order shooting method from the reviewer does resolve them, and finds all three diagnostics below the claimed bounds. The CONFIRMED verdict is therefore better supported than the report states. That support comes from the reviewer, not from the author's artifact.",
+        "evidence": "Reviewer run `python3 -B data/lab/scratch/rev1/family01.py data/lab/scratch/rev1` (dr=0.01): max |dev|=4.55e-12, max |V1|=1.82e-12, max |V2|=2.59e-12. Values at dr=0.04, 0.02 and 0.01 fall by about 16× per halving.",
+        "confidence": "high",
+        "requested_action": "Optional: note in the report that a reviewer's different-method check supports the archived bounds."
+      }
+    ],
+    "reproduced": [
+      {
+        "cmd": "PYTHON=/opt/homebrew/bin/python3 sh sim/lab/c1a_b1_xverify-t1229-41a940/reproduce.sh",
+        "matched": true,
+        "notes": "Exit 0. PREREG and manifest hashes OK. Two runs byte-identical, all four tables match, all controls PASS, corrupted verdict copy rejected. Drift WARNING only because .lab/LIMITS.json is absent from the review snapshot."
+      },
+      {
+        "cmd": "python3 -B sim/lab/c1a_b1_xverify-t1229-41a940/check.py $LAB_SCRATCH/rev1/out",
+        "matched": true,
+        "notes": "All four CSVs byte-identical to committed tables (0.4 s)."
+      },
+      {
+        "cmd": "shasum -a 256 research/track-c/C1A-B1-B4K15-xverify-t1229-41a940/PREREG.md",
+        "matched": true,
+        "notes": "571f7125…dc00341, equal to PREREG.sha256.txt."
+      },
+      {
+        "cmd": "python3 -B -c '…check.solve(h,80,.6) for h in (.2,.4,.8)…' sim/lab/c1a_b1_xverify-t1229-41a940",
+        "matched": true,
+        "notes": "True, True, False with deviations 1.12e-4, 4.59e-4, 1.99e-3, as the author reported."
+      },
+      {
+        "cmd": "python3 -I -c '<recompute SHA-256 of sentence_verdicts sentences and proposed_corrections cells against snapshot>'",
+        "matched": true,
+        "notes": "All 8 sentences found on the stated lines with matching SHA-256. Both register cells (508, 511) match the old_sha256."
+      },
+      {
+        "cmd": "python3 -B data/lab/scratch/rev1/shoot.py 0.02",
+        "matched": true,
+        "notes": "Reviewer's independent RK4 shooting solver, a different method. At ω̂=0.6: 4πE=30.3406775754 (archive 30.3406775674), I/E=1.04312513. With α_b=0.01: direct 0.97936168118, corrected 0.97936168124, historical 0.97956384675. direct−corrected=−6.1e-11 and direct−historical=−2.0217e-4, so only the corrected formula passes. C ratio = 1/s exactly."
+      },
+      {
+        "cmd": "python3 -B data/lab/scratch/rev1/family.py data/lab/scratch/rev1 ; python3 -B data/lab/scratch/rev1/family01.py data/lab/scratch/rev1",
+        "matched": true,
+        "notes": "Independent shooting at ω∈{0.30,0.45,0.60,0.75,0.90}, dr=0.04/0.02/0.01. Diagnostics are about 1e-9, then about 8e-11, then at most 4.6e-12, converging at fourth order. Energies agree with the archived E0 to about 1e-10. This supports C1A-03, including the bounds below 5e-12."
+      },
+      {
+        "cmd": "python3 -I data/lab/scratch/rev1/jordan.py",
+        "matched": true,
+        "notes": "Exact rational controls. Six random 3×3 pencils with S≠0 of both signs give nullities 1,2,2,2. A tuned 3×3 case with S=0 gives 1,2,3,4. Consistent with the B4K-15 derivation and jordan_control.csv."
+      },
+      {
+        "cmd": "curl https://arxiv.org/e-print/1805.11929v2 (into scratch) and read paper1.tex lines 195-316",
+        "matched": true,
+        "notes": "Retrieved LPS v2 TeX. Equations (6) energy, (7) Q=8πω∫r²Y², (8) field equations, (10) X~1−C/r confirmed by environment order. The prose after (10) reverses the energy/charge order, as the author noted."
+      }
+    ],
+    "claim_dispositions": [
+      {
+        "statement": "C1A-08 NEEDS-REWORDING. The raw interaction integral scales as s^-3, its coupled contribution as s^-1, and the corrected mass ratio remains supported.",
+        "disposition": "supported_with_caveats",
+        "notes": "Physics independently re-derived and numerically confirmed by a different-method solve. The category choice (NEEDS-REWORDING vs ERROR-FOUND) is debatable under the PREREG precedence rule (R1)."
+      },
+      {
+        "statement": "C1A-03 is CONFIRMED under the sealed consistency criterion; independent extrapolation supports the identities to about 1e-9; the reported bounds below 5e-12 were only transcription-checked.",
+        "disposition": "supported",
+        "notes": "Author tables reproduced. The reviewer's RK4 shooting independently reaches ≤4.6e-12, stronger than the author claims (R6)."
+      },
+      {
+        "statement": "The individual radial acceptance threshold accepts converged solutions at h=0.2 and 0.4 and rejects h=0.8.",
+        "disposition": "supported",
+        "notes": "Re-run, values match exactly."
+      },
+      {
+        "statement": "C1A-05 remains CONFIRMED: frequency tuning imposes ratio equality by construction, while the separate residuals distinguish the tested non-solutions.",
+        "disposition": "supported_with_caveats",
+        "notes": "Mechanism verified: 4πC/E−1=V2−V1 and AUDIT.md:532 tuning. A correction is proposed for a CONFIRMED entry, which is a verdict/table inconsistency (R2)."
+      },
+      {
+        "statement": "B1-13, B1-14, B4K-15 and C1N-02 retain their CONFIRMED verdicts.",
+        "disposition": "supported",
+        "notes": "B1-13 checked against LPS v2 TeX retrieved by the reviewer. B4K-15 chain algebra re-derived, with exact random and S=0 controls. B1-14 checked against B1 REPORT.md:28,30,69. C1N-02 checked against NOVELTY_MATRIX.md:47,384,471,534 and register line 1350."
+      },
+      {
+        "statement": "All eight targeted article sentences remain FAITHFUL.",
+        "disposition": "supported",
+        "notes": "Hashes verified. Each sentence is entailed by the checked entry. Line 41 sentence 3 is existential ('can still give') and so true, though it omits that the frequency was tuned."
+      }
+    ],
+    "independence_note": "I wrote my own pure-Python RK4 two-level shooting solver in the scratch area. It integrates u=rf and w=rσ outward from the origin, bisects on f(0) and uses a secant on σ(0). This differs from the author's finite-difference block-Newton method, which is the method overlap the author disclosed. The only thing I took from the author's solver was σ(0) starting guesses for the secant; the converged values do not depend on them. With it I recomputed C1A-03 at all five frequencies and three step sizes, and the C1A-08/C1A-09 direct α_b=0.01 solve at ω̂=0.6. I wrote an exact-rational random companion-matrix control for B4K-15. I re-derived by hand the virial, flux and Derrick identities, the bare-mass scaling map and integral powers, the C1A-05 identity and tuning mechanism, and the Jordan-chain solvability condition. I retrieved the LPS arXiv:1805.11929v2 TeX source myself and checked equations (6), (7), (8) and (10) and both normalizations. I re-ran the author's reproduce.sh, check.py and coarse probe, and recomputed every sentence and cell hash. I did not run make verify, make replay-check or the frozen-manifest check; those are assigned to the runner on the integrated head. All my files are under data/lab/scratch/rev1."
+  },
+  "note": "Recorded verbatim by the lab runner from its local invocation log, under owner decision OD-003 (option A). This record is provenance only. It does not change the status of any claim; claims-register updates require a reviewed lab PR."
+}

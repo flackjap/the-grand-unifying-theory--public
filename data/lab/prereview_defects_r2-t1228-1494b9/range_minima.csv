@@ -1,0 +1,3 @@
+file,n_rows,n_valid,min_omega_valid,max_omega_valid
+data/lab/b2_lowp.csv,31,31,0.002636893336,0.250267397604
+data/lab/b2_subnormal.csv,18,18,0.002536446485,0.002636893351

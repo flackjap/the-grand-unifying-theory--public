@@ -1,0 +1,9 @@
+RUN COMPARISON (two independent invocations of check.py)
+diff -u run1.out run2.out exit_code=0 (BYTE-IDENTICAL)
+--- output ---
+PERSISTENCE XVERIFY CHECKER (t1229-1943fd)
+Inputs & primary evidence hashed & unchanged: 43
+Targets checked: 19/19 | Quotes byte-verified: 19/19 | REPORT.md §4 table matched: 19/19
+Persistence counts: DEFECT-PERSISTS=1 DEFECT-ADDRESSED=13 TEXT-ABSENT=5 UNDETERMINABLE=0
+Faithfulness counts: FAITHFUL=18 NEEDS-REWORDING=1 MISSING-PREMISE=0 ERROR-FOUND=0 STALE-OR-SUPERSEDED=0
+RESULT: PASS (0 errors)

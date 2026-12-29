@@ -1,0 +1,27 @@
+input hashes (start): ok
+run 1: ok
+independent tally (run 1): ok
+controls: ok
+run 2: ok
+independent tally (run 2): ok
+matrix.csv IDENTICAL 8ad2d112d5d8d189d763b3d317c5bb6fa9db06b9108bbc14246f6034fa67a047
+blockers.csv IDENTICAL 4efcfc96b320b919f03a0199019422bbe116fd43eb89e5c3be7bb45be82ac82f
+items.csv IDENTICAL 33e3f8c7a0380ad4a34811d4077ac31a28f1715af69ee04f688fc1be6df71eab
+rule_comparison.csv IDENTICAL 32963b58a55084aaf8dbfc3f072beb66ee1045109ee13b017ef37448cb0fb6ab
+section_reads.csv IDENTICAL d8f60b222c6406f636f6a8160a5f63ed8a186b22b3e665338f628e5ad1333998
+od_blocks.csv IDENTICAL 579f395300d2f75bbd27ee04837ff9d5af7fc59942515b94e9f7028d4fec5233
+source_records.csv IDENTICAL 2a0f08d8cd2c8ea5c3548c7b54ef18cdb6af1970f77c29483afda97e6ab59113
+totals.csv IDENTICAL b0f6b330b9761890ccd6732c7118f8ea893fc57915a25fc60ffa456cb3cb7bda
+corrections.csv IDENTICAL 86081a81d27d7a5367970d07087ada9a54775f5c9842c8c4a9cb78667d20fa8b
+verdict_sources.csv IDENTICAL 43079e164fb06e319af046a42582090fd6ed4bc68cbc5698b0a96df983420fae
+content_checks.csv IDENTICAL b21ba157e9740d06e37fa78221113d2f12489e4ac5fb53adeb8d5edaa1d3e3df
+independent_tally.csv IDENTICAL 5c5fd3ce1bd3609a4369fe883a81a36a833b4159e4ca5183c50d29a1df262602
+input hashes (end): ok
+input hashes: unchanged (93 files)
+PREREG.md: OK
+PREREG_ADDENDUM_1.md: OK
+PREREG_ADDENDUM_2.md: OK
+PREREG_ADDENDUM_3.md: OK
+PREREG_ADDENDUM_4.md: OK
+PREREG_ADDENDUM_5.md: OK
+run_all failures: 0

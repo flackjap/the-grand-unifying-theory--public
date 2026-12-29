@@ -1,0 +1,2 @@
+314116d6937e9ed5b3d01d9baf26ff43855ec4fb217bf0ef0ed68134fe6e59a2  PREREG_ADDENDUM_R1.md
+sealed 2026-12-28T13:02:03Z, after r0 collection and before any r1 edit to sim/lab/prereview_defects_r2-t1228-1494b9/ scripts

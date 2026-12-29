@@ -1,0 +1,17 @@
+baseline copy run: exit 0, 110 rows
+NC1 register status of B2-15 (REG:475) -> UNREVIEWED: rows changed ['TR:101:3.5', 'TR:203:3.12', 'TR:970:10.2', 'ART:43:4'] -> DETECTED
+NC2 V2 verdict at publication/2026-12/TECHNICAL_REPORT.md:532 -> ERROR-FOUND: row TR:530:4.16 worst=ERROR-FOUND(ERROR-FOUND)@data/lab/c1n01_priorart-t1228-20156b/sentence_verdicts.csv:2 -> DETECTED
+NC3 fake defect (doc injection: False): persistence=ABSENT, TR:preamble class=BLOCKED-BY-OWNER-DECISION -> DETECTED
+NC3b fake defect (doc injection: True): persistence=PRESENT, TR:preamble class=BLOCKED-BY-LIVE-ERROR -> DETECTED
+NC4 heading 3.9 deleted: baseline rows 110, mutated rows 109, missing 3.9 row ['TR:179:3.9'] -> DETECTED
+NC5 fabricated OD-099 in L1 row 2: exit 3, "STRUCTURAL: UNKNOWN-OD: OD-099 in data/lab/prereview_defects-t1227-9a6c4f/ledger.csv:2" -> DETECTED
+NC7a C1N-04-CELL anchor line REG:724 -> "Removed.": baseline PRESENT, mutated ABSENT, confirmed-live blocker rows 0 -> DETECTED
+NC7b original ART-S2 sentence re-inserted at ART:71: baseline ABSENT, mutated PRESENT, confirmed-live ERROR-FOUND blocker rows 1 -> DETECTED
+NC8 one article byte changed: V3S items 13, baseline ['PRESENT-BY-FILE-HASH'], mutated ['UNRESOLVED-PERSISTENCE'] -> DETECTED
+NC9 N3-S003 re-inserted at ART:6: baseline ABSENT, mutated PRESENT -> DETECTED
+NC10 FULL-BODY token removed from research/track-d/D3-article-n3audit-t1223-e46c1c/PREREG.md: ART READY-AS-LABELLED rows baseline 5, mutated 0 -> DETECTED
+NC11 section-3 tagged-only verdicts deleted (21 rows): baseline ART:29:3 attributed True, zero-audited rows attributed [], mutated ART:29:3 attributed False -> DETECTED
+NC12 max_iter=5000 removed from TR:378: N4-U084 baseline ALL-NAMED-TOKENS-PRESENT, mutated TOKENS-MISSING:max_iter=5000 -> DETECTED
+NC13 t1227-31ebee independence -> cross-provider: exit 3, "STRUCTURAL: A5 D3: exclusion premise of t1227-31ebee fails: independence = 'cross-provider', expected 'same-provider'" -> DETECTED
+NC6 hash verifier: real outputs exit 0, uncorrupted copy exit 0, corrupted copy exit 1 -> DETECTED
+controls: 15 of 15 detected (NC1=ok NC2=ok NC3=ok NC3b=ok NC4=ok NC5=ok NC7a=ok NC7b=ok NC8=ok NC9=ok NC10=ok NC11=ok NC12=ok NC13=ok NC6=ok)

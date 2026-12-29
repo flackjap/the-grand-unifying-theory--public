@@ -1,0 +1,4 @@
+baseline: check_article exit 0; body word count 5000 (range 3000-5000)
+r1 correction: check_article exit 0; body word count 4999 (range 3000-5000)
+r0 correction: check_article exit 1; body word count 5011 (range 3000-5000)
+article restored with SHA-256 equality (409aa61ac79d..)

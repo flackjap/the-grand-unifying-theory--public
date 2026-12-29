@@ -1,0 +1,6 @@
+NC-B1 PASS: real t>0 count 2 -> ERROR-FOUND; mutated count 1 -> HOLDS-AS-WORDED
+NC-LOC PASS: planted line found under F-B1,F-EXPL
+NC-HASH PASS: copy sha256 409aa61ac79d.. -> 0b31e04173f2..
+PC PASS: two locator runs identical (73 locations)
+NC-LR PASS: rederive.py exit/lr_check written: corrupted 1/False; missing 1/False; genuine 0/True; run_all-without-LR_TEX 3/False
+ALL CONTROLS PASS

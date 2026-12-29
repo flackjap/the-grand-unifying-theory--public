@@ -1,0 +1,2 @@
+176cba11ed9244380e46854e949d88b7f1378682cb04be999b5c9e443362b9ee  PREREG_ADDENDUM_4.md
+sealed_at_utc: 2026-12-29T08:40:05Z (POST-COLLECTION, revision 2: written after revision-1 outputs and review F1-F3 were seen; before any revision-2 script change)

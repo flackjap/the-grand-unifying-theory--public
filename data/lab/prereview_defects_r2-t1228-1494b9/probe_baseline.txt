@@ -1,0 +1,16 @@
+baseline check_register exit 1 | mechanism ODs: OD-017
+baseline check_applied_d1r25 exit 0 | mechanism ODs: OD-017
+baseline line_diff_foundfix exit 0 | mechanism ODs: OD-016
+baseline line_diff_s1s2fix exit 0 | mechanism ODs: none (no governing open OD)
+baseline check_foundation_current exit 0 | mechanism ODs: none (no governing open OD)
+baseline check_section1 exit 1 | mechanism ODs: none (no governing open OD)
+baseline check_section2 exit 1 | mechanism ODs: none (no governing open OD)
+baseline check_section9 exit 0 | mechanism ODs: none (no governing open OD)
+baseline check_r31 exit 1 | mechanism ODs: none (no governing open OD)
+baseline check_r32 exit 1 | mechanism ODs: none (no governing open OD)
+baseline check_article exit 0 | mechanism ODs: OD-011
+baseline article_run_controls exit 1 | mechanism ODs: OD-011
+baseline b2b1_pin_stage exit 0 | mechanism ODs: none (no governing open OD)
+baseline d3r6_prehash_pin_stage exit 0 | mechanism ODs: none (no governing open OD)
+open owner decisions: 13 (OD-005,OD-006,OD-007,OD-008,OD-009,OD-010,OD-011,OD-012,OD-013,OD-014,OD-015,OD-016,OD-017)
+locations probed: 13; all restored with SHA-256 equality

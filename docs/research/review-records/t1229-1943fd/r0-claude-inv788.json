@@ -1,0 +1,155 @@
+{
+  "schema": "gutlab-review-record/1",
+  "task_id": "t1229-1943fd",
+  "task_title": "Read-only cross-provider persistence and faithfulness check of the unresolved TR foundation-audit findings, the unverdicted article line-71 replacement and the C1A-08 wording propagation (pre-register",
+  "track": "D",
+  "task_author_provider": "antigravity",
+  "reviewer_provider": "claude",
+  "reviewer_model": "claude-opus-5-5",
+  "reviewer_session": "798064ee-3613-4e41-abb4-93507cf9b7f3",
+  "invocation_id": 788,
+  "reviewed_at": "2026-12-29T10:28:45+01:00",
+  "independence": "cross-provider",
+  "revision": 0,
+  "reviewed_patch_sha256": "f10700584e80c9c0ecb8b9befe83ac3d3edba6c84af85cd29a4fde1bd94c6c8c",
+  "integrated_revision": false,
+  "commit_sha": null,
+  "pr": null,
+  "verdict": "revise",
+  "review": {
+    "verdict": "revise",
+    "summary": "The science holds up and the patch stays within its write scope. The delivered verification pipeline does not reproduce, so the verdict is revise.\n\n1. **C1A-08 derivation.** My own derivation agrees with the author's, and so does an independent solver run on a non-commensurate grid. The exact map is f(x)=f̂(sx), σ(x)=σ̂(sx), ω²=α_b+(1−α_b)ω̂² with s=√(1−α_b) and A=B=1. Under it, I_{f²}, raw J and raw J₁ scale as s⁻³; the gradient integrals, κJ and 4πC=2κJ₁ scale as s⁻¹; and M_g/M_i=1/(1+2α_bÎ_{f²}/((1−α_b)Ê)).\n2. **Register cell C1A-08 (CLAIMS_REGISTER.md:511).** Its clause \"interaction integrals by (1−α_b)^{−1/2}\" is false for raw J. The defect is live, and editing it is blocked by OD-017 and the row-snapshot checks in check_register.py; I checked both.\n3. **Group A, Group B and the other five Group C units.** Spot checks against the current text and the primary sources support the verdicts.\n4. **Reproduction failure.** `sh sim/lab/persistence_xverify-t1229-1943fd/run_all.sh` exits 1 on the patched tree, because the SHA256SUMS.txt entry for verdicts.csv does not match. The author's file evidently had CRLF line endings (Python's csv default); the patch carries LF only. Converting LF back to CRLF reproduces the recorded hash 7d2118f0…, so the content is the same, but the claims \"run_all.sh exit 0\" and \"20/20 SHA256SUMS\" are not reproducible as delivered.\n\nMinor problems:\n- The addendum changes what TEXT-ABSENT means for Group C after the text was inspected, yet says there is \"no vocabulary change\".\n- The readiness class for §§4.14, 4.20 and 7.5 is given two ways.\n- The primary-evidence files are not hashed.\n- The checker does not catch a flipped verdict.\n- The claim that the preregistration was sealed before any target text was read rests only on a self-reported timestamp.",
+    "findings": [
+      {
+        "id": "F1",
+        "severity": "major",
+        "target": "data/lab/persistence_xverify-t1229-1943fd/SHA256SUMS.txt; data/lab/persistence_xverify-t1229-1943fd/verdicts.csv; sim/lab/persistence_xverify-t1229-1943fd/run_all.sh",
+        "finding": "The committed pipeline fails on the delivered tree. run_all.sh exits 1 because the SHA256SUMS.txt entry for verdicts.csv does not match the file. The author reports exit 0 and '20/20 SHA256SUMS.txt checks'; I could not reproduce that.",
+        "evidence": "`LAB_SCRATCH=$PWD/data/lab/scratch/review sh sim/lab/persistence_xverify-t1229-1943fd/run_all.sh` gave exit=1 with 'data/lab/persistence_xverify-t1229-1943fd/verdicts.csv: FAILED' and 'shasum: WARNING: 1 computed checksum did NOT match'. On disk the file hashes to 0a7dee9a…; the recorded value is 7d2118f0…. The file has no CR bytes, and the patch has none either (grep -c $'\\r' gives 0). Converting LF to CRLF gives sha256 7d2118f0901d1e60…, exactly the recorded value. The generator (data/lab/scratch/build_verdicts.py) used csv's default CRLF terminator and was not committed. Every earlier stage passes: C1A-08 PASS, inputs 7/7 unchanged, 19/19 quotes, two runs byte-identical, controls 7/7.",
+        "confidence": "high",
+        "requested_action": "Make the line endings stable. Either write verdicts.csv with lineterminator='\\n' and regenerate SHA256SUMS.txt, or have the checker normalise line endings. Then re-run run_all.sh on a tree built from the patch as transmitted and report the actual exit code. Commit the verdicts builder or describe how verdicts.csv was produced."
+      },
+      {
+        "id": "F2",
+        "severity": "minor",
+        "target": "research/track-d/persistence-xverify-t1229-1943fd/PREREG_ADDENDUM_1.md",
+        "finding": "The addendum, written after the targets were inspected, changes the sealed meaning of TEXT-ABSENT for Group C. Sealed meaning: neither the passage nor a replacement exists. New meaning: the defective wording is absent while the passage is present. The addendum also says there is 'no vocabulary or threshold change'. The addendum is dated and disclosed, which is allowed. But the 'no change' claim is inaccurate, and anyone reading verdicts.csv will take TEXT-ABSENT for these five present, quoted passages in its sealed sense.",
+        "evidence": "PREREG.md §3.1 sealed definition versus PREREG_ADDENDUM_1.md 'Clarification' item 1. In verdicts.csv, the five Group C TEXT-ABSENT rows carry non-empty, byte-verified quotes.",
+        "confidence": "high",
+        "requested_action": "Describe the addendum as a post-inspection redefinition of the token for Group C, and state in REPORT.md §4 that TEXT-ABSENT in Group C means 'no defective wording propagated'. Alternatively, admit that no sealed token fit the case."
+      },
+      {
+        "id": "F3",
+        "severity": "minor",
+        "target": "research/track-d/persistence-xverify-t1229-1943fd/REPORT.md §5 (rows TR:516, TR:574, TR:711)",
+        "finding": "For §§4.14, 4.20 and 7.5 the report gives two classes: BLOCKED-BY-OWNER-DECISION (OD-017) under the citation-attached rubric, and READY-WITH-DISCLOSED-LIMITATION on the section prose alone. The task asks for the class the verdicts imply. The governing rubric attaches defects in cited register entries to the row (readiness matrix OQ-3), so the second class does not follow from that rubric.",
+        "evidence": "REPORT.md lines 167-169. Readiness-matrix REPORT.md:166 (OQ-3) says that without a blocker record for C1A-08, §§4.14, 4.20 and 7.5 stay NOT-DETERMINED. Blockers.csv precedent: REG items 2 and 18–19, which carry OD-017, are classified owner-decision.",
+        "confidence": "medium",
+        "requested_action": "Give one implied class under the governing rubric, BLOCKED-BY-OWNER-DECISION (OD-017). Mention the prose-only reading, if at all, as non-governing."
+      },
+      {
+        "id": "F4",
+        "severity": "minor",
+        "target": ".lab/AUTHOR_RESULT.json claim 1; REPORT.md header",
+        "finding": "Two problems with the seal claim. First, it is stated as fact but rests only on a self-reported timestamp; the snapshot has no git history or independent timestamp to show PREREG.md was hashed before any target text was read. Second, the claim is filed as MODEL_ASSUMPTION, although it is a procedural attestation rather than a model premise.",
+        "evidence": "PREREG.md 'Sealed (UTC): 2026-12-29T09:17Z'. commands_run[0] is self-reported. PREREG.md also quotes target line numbers taken from the task, which is fine but does not demonstrate the order of events.",
+        "confidence": "medium",
+        "requested_action": "State plainly that the ordering is self-attested and cannot be verified from this snapshot. File the procedural claim separately from the model premises."
+      },
+      {
+        "id": "F5",
+        "severity": "suggestion",
+        "target": "data/lab/persistence_xverify-t1229-1943fd/inputs_sha256_start.txt / SHA256SUMS.txt",
+        "finding": "The primary-evidence files that the verdicts cite by line are not hashed, so their locators could drift without detection. These include docs/Faza_A_B_…E7.md, sim/e7_radial.cpp, sim/c3_emergent_spin2.cpp, research/track-c/C1-virial-identity/AUDIT.md, the B6c/B6d reports, data/lab/c1n04_xverify-t1228-9656a5/verdicts.csv, docs/research/owner-decisions.json and the d1_register snapshot JSONs. check.py checks only that these files exist, not their line ranges.",
+        "evidence": "check.py verify_verdicts: for primary_evidence_locator it checks only that the path is a file. The input manifest lists 7 files.",
+        "confidence": "high",
+        "requested_action": "Add the cited primary-evidence files to the start and end input manifests. These files are read by the task, so hashing them is allowed."
+      },
+      {
+        "id": "F6",
+        "severity": "suggestion",
+        "target": "sim/lab/persistence_xverify-t1229-1943fd/check.py",
+        "finding": "The checker accepts a changed verdict. Setting C1A08-REG to FAITHFUL with empty proposed_wording passes. The REPORT.md cross-check compares only the 8-character quote-hash prefix, not the verdict columns, so the table in REPORT.md and verdicts.csv can disagree without detection.",
+        "evidence": "My control rc3, which flips the C1A08-REG faithfulness verdict to FAITHFUL, exits 0. My controls rc1 (forged quote with a recomputed hash) and rc2 (correct quote at the wrong line) are both rejected, exit 1.",
+        "confidence": "high",
+        "requested_action": "Optionally cross-check the persistence and faithfulness tokens in the REPORT.md §4 table against verdicts.csv, and add that as a negative control."
+      },
+      {
+        "id": "F7",
+        "severity": "suggestion",
+        "target": "REPORT.md Step 2 / Step 5",
+        "finding": "Two wording issues. First, 'exact and unique' is true only within the rescaling ansatz σ=Bσ̂(sx), f=Af̂(sx); it says nothing about uniqueness of the deformed solutions. Second, the author's BVP cross-check uses a deformed grid that is the exact scaled image of the undeformed grid (r_max/s, same N). The ~1e-13 agreement therefore mostly shows that the discrete equations transform covariantly under the map; it is not an independent continuum test.",
+        "evidence": "verify_c1a08_scaling.py lines 364-372 (rmax0/s, same n_pts). My non-commensurate control (vertex grid in u=rf, w=rσ, R=60/N=2400 against R=70/N=2100) agrees only to about 5e-6, as expected for a continuum test.",
+        "confidence": "high",
+        "requested_action": "Reword to 'unique within the rescaling ansatz'. Note that the BVP check is a discrete-covariance check and that the grid-convergence and analytic-profile tests carry the continuum claim."
+      }
+    ],
+    "reproduced": [
+      {
+        "cmd": "LAB_SCRATCH=$PWD/data/lab/scratch/review sh sim/lab/persistence_xverify-t1229-1943fd/run_all.sh",
+        "matched": false,
+        "notes": "Exit 1, not the reported exit 0. Stages 1–4 match the author's outputs exactly: C1A-08 PASS with identical table values; INPUT HASHES UNCHANGED 7/7; checker 19/19 targets and 19/19 quotes, counts 1/13/5/0 and 18/1/0/0/0/0; two runs byte-identical; 7/7 controls rejected. Stage 5 fails: verdicts.csv does not match SHA256SUMS.txt (LF/CRLF, see F1). The other 19 entries are OK."
+      },
+      {
+        "cmd": "python3 -I -c '<hash verdicts.csv with LF replaced by CRLF>'",
+        "matched": true,
+        "notes": "Gives 7d2118f0901d1e609b5834173d9e4cfc83b35992c75f232dde7752f46779c49c, identical to the SHA256SUMS.txt entry. The content matches; only the line terminators were lost."
+      },
+      {
+        "cmd": "python3 -I -B data/lab/scratch/review/indep_c1a08.py (reviewer-written, independent of the author's solver)",
+        "matched": true,
+        "notes": "Independent vertex-centred Newton solver in u=rf, w=rσ; undeformed R=60/N=2400 and deformed R=70/N=2100, deliberately non-commensurate and unscaled. At α_b=0.10/0.25/0.50: I_{f²}, J and J₁ ratios equal s⁻³ to ≤5e-6, and I_∇f, I_∇σ, κJ and 4πC equal s⁻¹ to ≤6e-6. Direct M_g/M_i = 0.763200/0.517921/0.263688, against the corrected formula 0.763207/0.517925/0.263689 and the author's 0.76321039/0.51792436/0.26368725. The historical formula gives 0.7817/0.5889/0.4173, clearly ruled out."
+      },
+      {
+        "cmd": "python3 -I -B sim/lab/persistence_xverify-t1229-1943fd/check.py --verdicts <scratch mutants rc1, rc2, rc3>",
+        "matched": true,
+        "notes": "Reviewer controls. rc1 (forged quote with a self-consistent recomputed hash) is rejected, exit 1. rc2 (correct quote, wrong line locator L377 for N4-U085) is rejected, exit 1. rc3 (verdict flipped to FAITHFUL) is accepted, exit 0, as expected for a mechanical checker; recorded as F6."
+      },
+      {
+        "cmd": "grep/sed inspection of TR:79,166,167,195,375-379,453,460-463,518,583,715,801; ART:71,91; REG:511,1532; units.csv prior findings; owner-decisions.json OD-017; d1_register r4–r7/r10 JSONs",
+        "matched": true,
+        "notes": "Each Group A prior defect named in units.csv is fixed in the current line, including U084's B6c 5000-iteration cap, the 1e-11 stopping rule, the 1e-13 proxy and the B6D-27 citation, and U085's X1. U091 omits B6 AUDIT, which is defensible: the gravity/DSH clause of the §4.7 scope sentence is backed by the cited REPORT_STAGE2B.md:10. 'interaction integral' appears in the three publication files only at REG:511. C1A-08 is pinned in r4/r5/r6/r7 rows and in r10_status_baseline.json:238; OD-017 'blocks' includes register Claim-cell corrections."
+      }
+    ],
+    "claim_dispositions": [
+      {
+        "statement": "Model premises and sealed vocabularies are imposed; PREREG.md and the start input hashes were sealed before any target text was read; one disclosed addendum.",
+        "disposition": "supported_with_caveats",
+        "notes": "PREREG.md matches its hash 0d8f725f…, and the input hashes match start=end=disk. The seal-before-read ordering is self-attested only (F4). The addendum is a semantic redefinition, not just a 'clarification' (F2)."
+      },
+      {
+        "statement": "C1A-08 DERIVATION: under the exact map, I_{f²}, J and J₁ go as s⁻³; I_∇f, I_∇σ, κJ and 4πC go as s⁻¹; E=s⁻¹Ê+2α_b s⁻³Î_{f²}; M_g/M_i=1/(1+2α_bÎ_{f²}/((1−α_b)Ê)).",
+        "disposition": "supported",
+        "notes": "I re-derived it from Faza_A_B §3.3, with energy density from line ~108 and the virial identities at 145-151, and the deformation in AUDIT.md §3.1. The Euler–Lagrange equations, the conditions s²=κ, A=B=1 and ω²=α_b+κω̂², the Derrick relation I_∇σ=2I_∇f, the Gauss relation 4πC=2κJ+2I_∇σ, and E−4πC=2α_bI_{f²} all check out. 'Unique' should be read as unique within the rescaling ansatz (F7)."
+      },
+      {
+        "statement": "NUMERICAL_OBSERVATION: radial BVP solves confirm every scaling power to ≤9.05e-13; raw J differs from s⁻¹ by 11.11%–100%; virial residuals converge as N goes 800→1600→3200.",
+        "disposition": "supported_with_caveats",
+        "notes": "I reproduced the author's output exactly. The 1e-13 level reflects discrete covariance on scaled grids (F7). My non-commensurate control confirms the continuum claim to about 5e-6."
+      },
+      {
+        "statement": "All 12 Group A units are DEFECT-ADDRESSED and FAITHFUL; the TR:378/379 blockers are cleared; §§3.11 and 4.8 are READY-WITH-DISCLOSED-LIMITATION.",
+        "disposition": "supported_with_caveats",
+        "notes": "I compared every unit with its units.csv defect and the current text; each named defect is fixed. I checked the primary sources in depth for U084, U085 and U091; for the other units I relied on the text comparison plus the author's locators."
+      },
+      {
+        "statement": "ART-L71-S2 is DEFECT-ADDRESSED and FAITHFUL: the penalised update rule does not keep every state on the surface, and the executed run stayed on it because it started in an invariant subspace.",
+        "disposition": "supported",
+        "notes": "I checked against sim/c3_emergent_spin2.cpp:188-235. The initial data have h_yy=−h_xx, h_zz=h_xz=h_yz=0, and compute_acc preserves that subspace. The trace penalty −λ_tr·tr drives h_zz for diag(f,f,0), which gives the existential counterexample. The sentence leaves out the gapless longitudinal modes from the earlier proposal; that is an editorial omission, not an error."
+      },
+      {
+        "statement": "Only REG:511 carries the defective wording, so it is DEFECT-PERSISTS / NEEDS-REWORDING, blocked by OD-017 and the check_register.py snapshots. The five downstream passages carry no defect and are faithful; §§4.14, 4.20 and 7.5 are implied BLOCKED-BY-OWNER-DECISION.",
+        "disposition": "supported_with_caveats",
+        "notes": "I confirmed the scan, the OD-017 'blocks' text and the snapshot pins. NEEDS-REWORDING against ERROR-FOUND is a borderline call: under AUDIT.md:409-411's raw I_int, the clause is literally false. The prereg's NEEDS-REWORDING definition explicitly covers conflating raw J with κJ, so I accept it. The TEXT-ABSENT label means something other than its sealed definition (F2). The two-way readiness class should be resolved (F3)."
+      },
+      {
+        "statement": "Mechanical checker: 19/19 coverage and quotes, start=end input hashes, byte-identical runs, 7/7 controls rejected, 20/20 SHA256SUMS.txt; run_all.sh exits 0.",
+        "disposition": "unsupported",
+        "notes": "On the delivered tree, run_all.sh exits 1 and SHA256SUMS gives 19/20, failing on verdicts.csv because of the line endings (F1). Every other part of the claim reproduces."
+      }
+    ],
+    "independence_note": "What I did myself:\n- **Derivation:** re-derived the C1A-08 scaling map by hand from the primary model equations (Faza_A_B §3.3, the code comment at e7_radial.cpp:455-464, and the deformation in C1 AUDIT §3.1). This covered the Euler–Lagrange equations, the conditions on s, A, B and ω, the s-power of every integral (raw against κ-coupled), the energy, the Derrick and Gauss virials, and the M_g/M_i formula.\n- **Own solver:** wrote and ran an independent pure-stdlib Newton solver in scratch (data/lab/scratch/review/indep_c1a08.py). It uses a different discretisation and non-commensurate, unscaled domains, and it reproduced the author's M_g/M_i values while ruling out the historical formula.\n- **Author's pipeline:** re-ran run_all.sh with LAB_SCRATCH set to my own scratch directory. It failed; I diagnosed the line-ending cause and confirmed it by recomputing the hash.\n- **Extra controls:** designed and ran three negative controls of my own against check.py.\n- **Text checks:** compared all 12 Group A units directly with the units.csv defects and the current lines of the technical report. I checked Group B against the C3 source code and the C1N-04 verdicts, and checked the OD-017 text and the d1_register snapshot pins.\n- **Scope:** confirmed that every patched file is a new file inside scope_paths, with no edits to frozen files, manuscripts or checkers.\n\nI did not open the prior C1A-B1-B4K15 cross-verification report. I did not run in-tree make targets, which were not requested and were left to the runner. All my writes went to data/lab/scratch/review."
+  },
+  "note": "Recorded verbatim by the lab runner from its local invocation log, under owner decision OD-003 (option A). This record is provenance only. It does not change the status of any claim; claims-register updates require a reviewed lab PR.",
+  "revision_note": "This review is of an earlier revision whose patch is not the integrated one; the integrated revision has its own record."
+}

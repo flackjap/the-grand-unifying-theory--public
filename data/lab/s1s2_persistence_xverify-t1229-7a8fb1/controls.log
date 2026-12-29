@@ -1,0 +1,80 @@
+# Negative controls for task t1229-7a8fb1 (scratch copies only)
+## BEFORE (uncorrupted baseline)
+exit_code=0
+CHECK_SUMMARY: rows=23 quotes_verified=23 cited_checks=45 reg_tags=19 pe_locators=73 pe_anchors=108 inputs=38
+PERSISTENCE_COUNTS: DEFECT-ADDRESSED=21 DEFECT-PERSISTS=2 TEXT-ABSENT=0 UNDETERMINABLE=0
+FAITHFULNESS_COUNTS: ERROR-FOUND=3 FAITHFUL=18 MISSING-PREMISE=0 NEEDS-REWORDING=1 STALE-OR-SUPERSEDED=1
+RESULT: PASS (0 errors)
+
+## AFTER NC1_SHIFTED_LOCATOR: Shift S1-L42 current_line from 42 to 43
+exit_code=1 | status=DETECTED
+CHECK_SUMMARY: rows=23 quotes_verified=22 cited_checks=45 reg_tags=19 pe_locators=73 pe_anchors=108 inputs=38
+PERSISTENCE_COUNTS: DEFECT-ADDRESSED=21 DEFECT-PERSISTS=2 TEXT-ABSENT=0 UNDETERMINABLE=0
+FAITHFULNESS_COUNTS: ERROR-FOUND=3 FAITHFUL=18 MISSING-PREMISE=0 NEEDS-REWORDING=1 STALE-OR-SUPERSEDED=1
+ERROR: row 3 (S1-L42): quoted_text not verbatim at research/track-d/D2-section1-t1222-d40302/SECTION1_DRAFT.md:43
+RESULT: FAIL (1 errors)
+
+## AFTER NC1B_SHIFTED_CITED_LOCATOR: Shift cited [loc: TR:45] to TR:44 in scratch S1 copy while keeping DEFECT-ADDRESSED
+exit_code=1 | status=DETECTED
+CHECK_SUMMARY: rows=23 quotes_verified=23 cited_checks=45 reg_tags=19 pe_locators=73 pe_anchors=108 inputs=38
+PERSISTENCE_COUNTS: DEFECT-ADDRESSED=21 DEFECT-PERSISTS=2 TEXT-ABSENT=0 UNDETERMINABLE=0
+FAITHFULNESS_COUNTS: ERROR-FOUND=3 FAITHFUL=18 MISSING-PREMISE=0 NEEDS-REWORDING=1 STALE-OR-SUPERSEDED=1
+ERROR: row 3 (S1-L42): DEFECT-ADDRESSED but cited locator failed: S1 quote mismatch at publication/2026-12/TECHNICAL_REPORT.md:44: 'it is one candidate model class, not the foundatio'
+ERROR: row 3 (S1-L42): cited locator failed (S1 quote mismatch at publication/2026-12/TECHNICAL_REPORT.md:44: 'it is one candidate model class, not the foundatio') but faithfulness_verdict='FAITHFUL' not in {NEEDS-REWORDING, ERROR-FOUND}
+RESULT: FAIL (2 errors)
+
+## AFTER NC2_DELETED_QUOTE: Delete quoted_text on S1-L43 (non-TEXT-ABSENT)
+exit_code=1 | status=DETECTED
+CHECK_SUMMARY: rows=23 quotes_verified=22 cited_checks=44 reg_tags=18 pe_locators=73 pe_anchors=108 inputs=38
+PERSISTENCE_COUNTS: DEFECT-ADDRESSED=21 DEFECT-PERSISTS=2 TEXT-ABSENT=0 UNDETERMINABLE=0
+FAITHFULNESS_COUNTS: ERROR-FOUND=3 FAITHFUL=18 MISSING-PREMISE=0 NEEDS-REWORDING=1 STALE-OR-SUPERSEDED=1
+ERROR: row 4 (S1-L43): empty quoted_text on non-TEXT-ABSENT row
+ERROR: row 4 (S1-L43): quoted_text_sha256 mismatch
+RESULT: FAIL (2 errors)
+
+## AFTER NC3_WRONG_UNIT_ID: Replace S1-L41 with invalid unit_id S1-L99
+exit_code=1 | status=DETECTED
+CHECK_SUMMARY: rows=23 quotes_verified=23 cited_checks=45 reg_tags=19 pe_locators=73 pe_anchors=104 inputs=38
+PERSISTENCE_COUNTS: DEFECT-ADDRESSED=21 DEFECT-PERSISTS=2 TEXT-ABSENT=0 UNDETERMINABLE=0
+FAITHFULNESS_COUNTS: ERROR-FOUND=3 FAITHFUL=18 MISSING-PREMISE=0 NEEDS-REWORDING=1 STALE-OR-SUPERSEDED=1
+ERROR: unit_id set/order mismatch: missing=['S1-L41'] extra=['S1-L99']
+ERROR: row 2 (S1-L99): missing PE_CONTENT_ANCHORS definition
+RESULT: FAIL (2 errors)
+
+## AFTER NC4_MUTATED_INPUT_HASH: Mutate 1 hex digit in scratch copy of inputs_sha256_end.txt
+exit_code=1 | status=DETECTED
+CHECK_SUMMARY: rows=23 quotes_verified=23 cited_checks=45 reg_tags=19 pe_locators=73 pe_anchors=108 inputs=38
+PERSISTENCE_COUNTS: DEFECT-ADDRESSED=21 DEFECT-PERSISTS=2 TEXT-ABSENT=0 UNDETERMINABLE=0
+FAITHFULNESS_COUNTS: ERROR-FOUND=3 FAITHFUL=18 MISSING-PREMISE=0 NEEDS-REWORDING=1 STALE-OR-SUPERSEDED=1
+ERROR: inputs_sha256_start.txt and inputs_sha256_end.txt differ
+ERROR: end input hash mismatch for AGENTS.md
+RESULT: FAIL (2 errors)
+
+## AFTER NC5_FABRICATED_FAITHFUL_ABSENT: Set S1-L45 to TEXT-ABSENT with empty quote and FAITHFUL verdict
+exit_code=1 | status=DETECTED
+CHECK_SUMMARY: rows=23 quotes_verified=22 cited_checks=44 reg_tags=18 pe_locators=73 pe_anchors=108 inputs=38
+PERSISTENCE_COUNTS: DEFECT-ADDRESSED=20 DEFECT-PERSISTS=2 TEXT-ABSENT=1 UNDETERMINABLE=0
+FAITHFULNESS_COUNTS: ERROR-FOUND=3 FAITHFUL=18 MISSING-PREMISE=0 NEEDS-REWORDING=1 STALE-OR-SUPERSEDED=1
+ERROR: row 6 (S1-L45): forbidden FAITHFUL verdict on TEXT-ABSENT unit
+RESULT: FAIL (1 errors)
+
+## AFTER NC6_FABRICATED_FAITHFUL_FAILED_LOCATOR: Set S1-L46 (failed TR:79 quote) to FAITHFUL while keeping DEFECT-PERSISTS
+exit_code=1 | status=DETECTED
+CHECK_SUMMARY: rows=23 quotes_verified=23 cited_checks=45 reg_tags=19 pe_locators=73 pe_anchors=108 inputs=38
+PERSISTENCE_COUNTS: DEFECT-ADDRESSED=21 DEFECT-PERSISTS=2 TEXT-ABSENT=0 UNDETERMINABLE=0
+FAITHFULNESS_COUNTS: ERROR-FOUND=3 FAITHFUL=19 MISSING-PREMISE=0 NEEDS-REWORDING=0 STALE-OR-SUPERSEDED=1
+ERROR: row 7 (S1-L46): cited locator failed (S1 quote mismatch at publication/2026-12/TECHNICAL_REPORT.md:79: 'Binding pre-registered verdict INCONCLUSIVE at all') but faithfulness_verdict='FAITHFUL' not in {NEEDS-REWORDING, ERROR-FOUND}
+RESULT: FAIL (1 errors)
+
+## AFTER NC7_MISLOCATED_PE_LOCATOR: Shift S1-L52 primary-evidence locator from STD:167-174 to in-bounds STD:174-180
+exit_code=1 | status=DETECTED
+CHECK_SUMMARY: rows=23 quotes_verified=23 cited_checks=45 reg_tags=19 pe_locators=73 pe_anchors=108 inputs=38
+PERSISTENCE_COUNTS: DEFECT-ADDRESSED=21 DEFECT-PERSISTS=2 TEXT-ABSENT=0 UNDETERMINABLE=0
+FAITHFULNESS_COUNTS: ERROR-FOUND=3 FAITHFUL=18 MISSING-PREMISE=0 NEEDS-REWORDING=1 STALE-OR-SUPERSEDED=1
+ERROR: row 11 (S1-L52): primary locator docs/standards/MODEL_ASSUMPTIONS_AND_NEUTRALITY.md:174-180 missing content anchor '## 5. Research families and actual status (N7)'
+ERROR: row 11 (S1-L52): primary locator docs/standards/MODEL_ASSUMPTIONS_AND_NEUTRALITY.md:174-180 missing content anchor 'Continuous nonlinear & multicomponent field dynamics'
+ERROR: row 11 (S1-L52): primary locator docs/standards/MODEL_ASSUMPTIONS_AND_NEUTRALITY.md:174-180 missing content anchor 'Regular discrete microscopic structures & local Hamiltonians'
+ERROR: row 11 (S1-L52): primary locator docs/standards/MODEL_ASSUMPTIONS_AND_NEUTRALITY.md:174-180 missing content anchor 'Stochastic & relational discrete structures'
+RESULT: FAIL (4 errors)
+
+CONTROLS_SUMMARY: 8/8 DETECTED | RESULT=PASS

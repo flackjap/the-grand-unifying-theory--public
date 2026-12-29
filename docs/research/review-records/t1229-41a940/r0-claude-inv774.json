@@ -1,0 +1,181 @@
+{
+  "schema": "gutlab-review-record/1",
+  "task_id": "t1229-41a940",
+  "task_title": "Independent cross-provider recomputation and source check of the remaining article-cited UNREVIEWED entries B1-13, B1-14, C1A-03, C1A-05, C1A-08 (with C1A-09), B4K-15 and C1N-02, with verdicts on the ",
+  "track": "C",
+  "task_author_provider": "codex",
+  "reviewer_provider": "claude",
+  "reviewer_model": "claude-opus-5-5",
+  "reviewer_session": "5ed94433-3360-4198-85ee-116e80089939",
+  "invocation_id": 774,
+  "reviewed_at": "2026-12-29T08:26:35+01:00",
+  "independence": "cross-provider",
+  "revision": 0,
+  "reviewed_patch_sha256": "bc3a73115c6a9c52a79fd5f5f15edade6aecd700aaf0ee3be510a4cdb17dbf1c",
+  "integrated_revision": false,
+  "commit_sha": null,
+  "pr": null,
+  "verdict": "revise",
+  "review": {
+    "verdict": "revise",
+    "summary": "The substantive scientific content survives independent checking.\n\n- **B1-13:** I retrieved the arXiv:1805.11929v2 TeX source this session and read the equations myself. Eq. (6) is the energy, (7) the charge, (8) the field equations and (10) the Coulomb tail. The map X=σ, Y=√2 f with μ=0, m=1 gives the B1 equations exactly, doubles E and |Q|, and leaves C unchanged. The prose after (10) does reverse the order, as the author notes.\n- **B4K-15:** the length-two Jordan chain derivation is correct. I confirmed it with my own exact-arithmetic control: 200 random 3×3 pencils with S≠0, and an explicit S=0 case where the chain grows to 4.\n- **C1A-08 and C1A-09:** the corrected M_g/M_i formula holds. My own solver (cell-centred grid, unknowns σ and f, banded Newton) reproduces the archived direct ratios at ω̂ = 0.37612, 0.60 and 0.82982 to ≤4e-10. The historical-formula differences come out as −4.188e-4, −2.022e-4 and −1.271e-4, matching the archive.\n- **C1A-03:** my solver agrees with the author's to ~1e-8 in E and C, with extrapolated diagnostics ≤4e-10.\n- **C1A-05:** the mechanism (ω tuned so that 4πC = E, which forces dev = V2 − V1 = 0) is correct and matches AUDIT.md:541.\n- **Reproducibility:** the author's reproduction script exits 0 for me, and the two runs are byte-identical. All eight sentence hashes match the article, and every B4K-15 tag is covered.\n\nThe major problem is C1A-08. The register cell says the \"interaction integrals\" scale by (1−α_b)^(-1/2). In the cited audit's notation the interaction integral is I_int = ∫σ²|ψ̂|² (AUDIT.md:81, :409–411), and it scales as (1−α_b)^(-3/2). My solve gives the ratio 1.01518971, which equals s^-3. Only (1−α_b)·I_int scales as (1−α_b)^(-1/2). The author's REPORT notices this (\"The raw J scales as s^{-3}\") but still marks the entry CONFIRMED and proposes no correction. The PREREG's own categories (CONFIRMED-WITH-CORRECTION for transcription defects, NEEDS-REWORDING for ambiguity) require a different verdict and a proposed_corrections row. The article sentence at line 91 is unaffected.\n\nThe minor problems:\n- The C1A-03 confirmation of the 5e-12 bounds rests on reading the archive, because the 1e-7 consistency floor cannot discriminate at that precision.\n- The C1A-03 acceptance threshold of 1e-3 accepts a converged but 16× coarser solve (h = 0.4). Control (c) only tests an unconverged seed.\n- The 'kind' column mislabels two register kinds.\n- The solver shares its method family with c1_virial, which is not disclosed.\n\nIntegration checks (make verify, replay-check, stage0-verify) were not run by the author or by me.",
+    "findings": [
+      {
+        "id": "F1",
+        "severity": "major",
+        "target": "data/lab/c1a_b1_xverify-t1229-41a940/claim_verdicts.csv row C1A-08; proposed_corrections.csv (header-only)",
+        "finding": "The C1A-08 verdict is CONFIRMED although the register cell's scaling statement is wrong or ambiguous in the notation of its cited source. The cell says the map scales 'the gradient and interaction integrals by (1−α_b)^(-1/2)'. The cited AUDIT.md defines I_int=∫σ²|ψ̂|² (line 81) and writes the deformed identities with (1−α_b)I_int explicitly (lines 409–411). Raw I_int therefore scales as (1−α_b)^(-3/2); only the coupled product (1−α_b)I_int scales as (1−α_b)^(-1/2). The author's own REPORT records this ('The interaction here includes its coupling. The raw J scales as s^{-3}') but neither changes the verdict nor proposes a correction. The PREREG maps exactly this situation to CONFIRMED-WITH-CORRECTION (incidental transcription defect) or NEEDS-REWORDING (ambiguity). Task item (2) asked specifically for the integral scalings. The M_g/M_i formula and the 'missing factor' claim are correct, and the article sentence at line 91 is unaffected.",
+        "evidence": "Independent solve (data/lab/scratch/revtools/rsolve.py alpha 0.37612 0.6 0.82982): J ratio α/hat = 1.01518971 = s^-3; kJ ratio = 1.00503782 = s^-1; F and H ratio = 1.00503782. AUDIT.md:81 I_int=∫σ²|ψ̂|²; AUDIT.md:409–411; CLAIMS_REGISTER.md:511; REPORT.md C1A-08 DERIVATION paragraph.",
+        "confidence": "high",
+        "requested_action": "Re-adjudicate C1A-08 under the sealed rule as CONFIRMED-WITH-CORRECTION or NEEDS-REWORDING. Add a proposed_corrections.csv row for CLAIMS_REGISTER.md:511 with the old cell SHA-256 and replacement text, for example: '…scales I_{f^2} and the raw interaction integral ∫σ²f² by (1−α_b)^{-3/2}, and the gradient integrals and the coupled interaction term (1−α_b)∫σ²f² by (1−α_b)^{-1/2}…'. Apply nothing. Keep the line-91 sentence FAITHFUL."
+      },
+      {
+        "id": "F2",
+        "severity": "minor",
+        "target": "claim_verdicts.csv row C1A-03; PREREG C1A-03 rule",
+        "finding": "CONFIRMED covers a register cell whose content is specific finest-grid bounds (<5e-12; 4.937e-12, 3.596e-12, 3.942e-12). The independent solver resolves only ~1e-9 after extrapolation. The sealed consistency rule (1e-7 floor) could not have failed for any archived bound below 1e-7, so the trillionth-place numbers are confirmed only by transcription from family.csv (snapshot.py), not independently. The author discloses this, but the verdict and rationale do not separate the two.",
+        "evidence": "check.py: assert abs(r)<max(1e-7,abs(r-extrap(x,y))); radial_family.csv extrapolated rows 4.6e-12 to 8.5e-10; REPORT.md: 'The independent mesh does not resolve the archived trillionth-place bounds.' My own solver gives extrapolated dev 4.8e-11 to 4.1e-10, consistent with this but equally unable to resolve 5e-12.",
+        "confidence": "high",
+        "requested_action": "State in the C1A-03 rationale that the identity is independently confirmed to ~1e-9 and the 5e-12 bounds are transcription-checked only. Alternatively, record the bound component as NOT-DETERMINED at independent resolution."
+      },
+      {
+        "id": "F3",
+        "severity": "minor",
+        "target": "check.py acceptable(); negative control (c)",
+        "finding": "The per-solve acceptance rule (each |diagnostic|<1e-3) does not reject an under-resolved but converged solve. Control (c) uses only an unconverged Gaussian seed, so only refinement monotonicity and the Richardson rule guard against under-resolution. The task allowed either form of control (c), so this is not a violation, but the acceptance rule is weak.",
+        "evidence": "Reviewer run of the author's solve(): h=0.2 gives dev −1.12e-4 (acceptable True); h=0.4 gives dev −4.59e-4 (acceptable True); only h=0.8 is rejected (dev −1.99e-3).",
+        "confidence": "high",
+        "requested_action": "Document that the acceptance threshold alone accepts h ≤ 0.4. Optionally add an under-resolved control rejected by the refinement and extrapolation rule (a future, separately sealed addendum; do not alter the sealed rule)."
+      },
+      {
+        "id": "F4",
+        "severity": "minor",
+        "target": "claim_verdicts.csv column 'kind'",
+        "finding": "The 'kind' column gives DERIVATION for B1-14 (register kind MODEL_ASSUMPTION since r1) and for C1A-05 (register kind NUMERICAL_OBSERVATION). If the column means the register kind, it is wrong. If it means the kind of the verification, the header should say so.",
+        "evidence": "CLAIMS_REGISTER.md:455 (B1-14 MODEL_ASSUMPTION), :508 (C1A-05 NUMERICAL_OBSERVATION), :789 (r1 reclassification).",
+        "confidence": "high",
+        "requested_action": "Rename the column (for example 'verification_kind') or correct the values."
+      },
+      {
+        "id": "F5",
+        "severity": "suggestion",
+        "target": "C1A-05 verdict rationale",
+        "finding": "The register cell's 'yet' framing omits that the b5 frequency was chosen to impose 4πC=E (AUDIT.md:541). The non-discrimination is therefore by construction, not an empirical surprise. The cell remains true and CONFIRMED is defensible. The author found the mechanism, but the verdict files record no proposed clarifying note.",
+        "evidence": "AUDIT.md:541 'ω is tuned so that 4πC_flux=E exactly'; CLAIMS_REGISTER.md:508; my algebra: with σ solved for given f, 4πC/E−1 = V2−V1, so tuning ω forces V1=V2.",
+        "confidence": "medium",
+        "requested_action": "Optionally propose a clarifying clause for C1A-05 ('ω tuned to impose 4πC=E') in proposed_corrections.csv for the later correction-only task."
+      },
+      {
+        "id": "F6",
+        "severity": "minor",
+        "target": "REPORT.md independence/disclosure paragraph",
+        "finding": "The author's solver uses the same formulation as the original sim/lab/c1_virial: unknowns u=rf and r(1−σ), solved by a 2×2 block-tridiagonal Newton step (c1_virial README.md:19–21). The code differs (second order, undamped, own seed, no continuation), and there is no sign of copying. The REPORT does not disclose the overlap in method family or whether the README was read. Its impact on the verdicts is cancelled by the reviewer's structurally different solver, which agrees.",
+        "evidence": "sim/lab/c1_virial/README.md:19–21; check.py solve(); reviewer rsolve.py (cell-centred, σ and f, banded LU) reproduces E and C to ~1e-8 and the α_b ratios to ≤4e-10.",
+        "confidence": "medium",
+        "requested_action": "Add a one-line disclosure of the shared method family and of whether the c1_virial README was read before sealing."
+      }
+    ],
+    "reproduced": [
+      {
+        "cmd": "LAB_SCRATCH=data/lab/scratch PYTHON=python3 sh sim/lab/c1a_b1_xverify-t1229-41a940/reproduce.sh",
+        "matched": true,
+        "notes": "Exit 0. Own-file manifest OK. Two runs byte-identical. Four tables match the committed ones. Controls PASS and the corrupted verdict copy is rejected. One expected warning: .lab/LIMITS.json is absent from the reviewer snapshot, and the script correctly treats input drift as a warning only."
+      },
+      {
+        "cmd": "python3 -B sim/lab/c1a_b1_xverify-t1229-41a940/check.py data/lab/scratch/rev && cmp each csv",
+        "matched": true,
+        "notes": "All four CSVs are byte-identical to the committed tables."
+      },
+      {
+        "cmd": "shasum -a 256 research/track-c/C1A-B1-B4K15-xverify-t1229-41a940/PREREG.md",
+        "matched": true,
+        "notes": "571f7125…0341, as recorded. The seal timing cannot be verified without git history."
+      },
+      {
+        "cmd": "python3 -I data/lab/scratch/revtools/rsolve.py family (reviewer's independent cell-centred σ,f banded-Newton solver)",
+        "matched": true,
+        "notes": "Clean second order. Extrapolated dev 4.8e-11 to 4.1e-10 and V2 3.8e-11 to 4.2e-10 at ω = 0.3 to 0.9. E and C agree with the author and with archived family.csv (for example ω = 0.6: E 30.3406776, C 2.4144344). V1 is identically satisfied in my scheme (summation by parts), so it is not an independent test there."
+      },
+      {
+        "cmd": "python3 -I data/lab/scratch/revtools/rsolve.py alpha 0.37612 0.6 0.82982",
+        "matched": true,
+        "notes": "Direct minus corrected is 1.6e-10, 4.0e-10 and 1.2e-10. Direct minus historical is −4.188e-4, −2.022e-4 and −1.271e-4, matching archived direct_minus_report. η(direct) = 0.031809. Raw J scales as s^-3, not s^-1 (finding F1)."
+      },
+      {
+        "cmd": "python3 -I data/lab/scratch/revtools/jordan.py",
+        "matched": true,
+        "notes": "200 random exact 3×3 pencils with one-dimensional ker K, all with S≠0: nullities plateau at 2. Explicit 3×3 S=0 case: nullities 1,2,3,4. Explicit S=2: plateau at 2. This confirms B4K-15 and the author's jordan_control.csv."
+      },
+      {
+        "cmd": "python3 -I -B data/lab/scratch/revtools/coarse.py sim/lab/c1a_b1_xverify-t1229-41a940/check.py",
+        "matched": false,
+        "notes": "Discriminating control. The author's acceptance rule accepts h = 0.2 and h = 0.4 converged solves and rejects only h = 0.8 (finding F3). The author's solver at ω̂ = 0.3 and 0.9 matches the archived α_b direct ratios (0.9357581337, 0.9884852557)."
+      },
+      {
+        "cmd": "python3 -I data/lab/scratch/revtools/sent.py",
+        "matched": true,
+        "notes": "All 8 sentences are verbatim on their lines and bounded as full sentences. SHA-256 values match. Every reg-unrev tag for the seven entries in the article is covered (B4K-15 on lines 79 and 81)."
+      },
+      {
+        "cmd": "WebFetch arXiv e-print 1805.11929v2 (TeX source), extracted in scratch",
+        "matched": true,
+        "notes": "Equation numbering confirmed: (6) energy, (7) charge, (8) field equations, (10) X ~ 1 − C/r. Map and factor-two normalizations re-derived. Page numbers '3–5' cannot be checked from TeX."
+      }
+    ],
+    "claim_dispositions": [
+      {
+        "statement": "B1-13 is CONFIRMED. The field substitution preserves the stationary equations and scalar tail coefficient and doubles the energy and charge magnitudes.",
+        "disposition": "supported",
+        "notes": "I re-derived this from the LPS TeX source retrieved in this session. Eqs. (6), (7), (8) and (10) are correctly numbered. With X=σ, Y=√2 f, μ=0, m=1: E_LPS = 2E_B1, Q_LPS = 4ωI = 2Q_B1, and C is the same."
+      },
+      {
+        "statement": "B1-14 is CONFIRMED. The stationary spherical reduction and the limits of the historical perturbation evidence are accurately described.",
+        "disposition": "supported_with_caveats",
+        "notes": "B1 REPORT.md:28 and 69 support the X0–X5 description and article line 45. The claim_verdicts kind 'DERIVATION' does not match the register kind MODEL_ASSUMPTION (F4)."
+      },
+      {
+        "statement": "C1A-03 is CONFIRMED under the sealed consistency criterion.",
+        "disposition": "supported_with_caveats",
+        "notes": "The identity holds to ~1e-9 in two independent solvers (the author's and mine). The 5e-12 bounds are confirmed only by transcription from the archive, and the 1e-7 floor does not discriminate at that precision (F2). The acceptance threshold is weak (F3)."
+      },
+      {
+        "statement": "C1A-05 is CONFIRMED. Frequency tuning forces the ratio to unity while the independently calculated virial residuals remain nonzero.",
+        "disposition": "supported",
+        "notes": "Mechanism verified against AUDIT.md:541. With σ solved for given f, 4πC/E−1 = V2−V1 holds algebraically. The author's Gaussian family reproduces the effect. Suggest noting the tuning premise (F5)."
+      },
+      {
+        "statement": "C1A-08 is CONFIRMED. The corrected expression includes the missing reciprocal factor; extrapolated direct ratio 0.97936168206, 8.15e-10 above corrected, 2.02e-4 below historical.",
+        "disposition": "supported_with_caveats",
+        "notes": "The numbers and the formula are reproduced at three frequencies by my own solver. However, the register's '(1−α_b)^(-1/2) for interaction integrals' is wrong for the raw I_int of the cited audit (s^-3 measured). Under the PREREG the verdict should be CONFIRMED-WITH-CORRECTION or NEEDS-REWORDING, with a proposed correction (F1)."
+      },
+      {
+        "statement": "B4K-15 is CONFIRMED. Nonzero S terminates the unique zero Jordan chain at length two, allowing linear growth; the zero-S control has a longer chain.",
+        "disposition": "supported",
+        "notes": "I re-derived the companion-form chain conditions (S≠0 is necessary and sufficient for the chain to end at two, and z1 + t·z0 is a solution) and confirmed them with my own exact random control."
+      },
+      {
+        "statement": "C1N-02 is CONFIRMED. The novelty classification and disclaimer agree with the matrix and the corrected B4K-22 verdict.",
+        "disposition": "supported_with_caveats",
+        "notes": "NOVELTY_MATRIX.md:47 and 384 support REFORMULATED and the contribution list. Line 534 still says the restricted operator 'is the scalar S', which the B4K-22 correction at register line 1350 withdraws (it is S/‖Φ‖²). The C1N-02 cell does not repeat that phrase, so the verdict stands. The author's REPORT notes the normalization."
+      },
+      {
+        "statement": "All eight targeted sentences are FAITHFUL under the scoped entry verdicts.",
+        "disposition": "supported",
+        "notes": "Hashes and verbatim extraction verified. Line 91 remains FAITHFUL even after the F1 change to the register-cell verdict."
+      },
+      {
+        "statement": "The historical bare-mass expression fails the independent direct-solve comparison.",
+        "disposition": "supported",
+        "notes": "Historical-formula differences of 1.27e-4 to 4.19e-4 against a 2e-6 tolerance at three frequencies (my solve)."
+      },
+      {
+        "statement": "LPS 2018 retrieved this session, verified: true.",
+        "disposition": "supported",
+        "notes": "I independently retrieved the TeX source and the abstract page (v2, 2 Jun 2018, PRD 98 045018). The equation numbers match. The page range was not checked."
+      }
+    ],
+    "independence_note": "I wrote my own radial solver from the field equations, without reusing the author's check.py or sim/lab/c1_virial. It uses a cell-centred grid with unknowns σ and f, a different energy quadrature and a banded LU Newton solve. I used it to re-run the C1A-03 five-frequency family and the C1A-08/C1A-09 α_b=0.01 direct solves at three frequencies, including the raw-integral scaling ratios. I wrote my own exact-arithmetic Jordan-chain control: 200 random 3×3 pencils plus explicit S=0 and S≠0 cases. By hand I re-derived the LPS map and factor-two normalizations, the bare-mass rescaling and its integral powers, E − 4πC = 2α_b·I, the corrected ratio, the identity dev = V2 − V1 for C1A-05, and the companion-matrix chain conditions. I retrieved the LPS TeX source myself and read Eqs. (1)–(10). I re-ran the author's reproduction script and check.py, and ran the author's solver on coarse grids as a discriminating control. I recomputed the sentence hashes and tag coverage. I read the cited audit, B1 report, novelty-matrix rows, register cells and code comment. I did not run make verify, replay-check or stage0-verify. I could not verify the PREREG seal timing because the snapshot has no git history. All my files are in the scratch area."
+  },
+  "note": "Recorded verbatim by the lab runner from its local invocation log, under owner decision OD-003 (option A). This record is provenance only. It does not change the status of any claim; claims-register updates require a reviewed lab PR.",
+  "revision_note": "This review is of an earlier revision whose patch is not the integrated one; the integrated revision has its own record."
+}
