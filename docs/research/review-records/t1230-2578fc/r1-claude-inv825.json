@@ -1,0 +1,156 @@
+{
+  "schema": "gutlab-review-record/1",
+  "task_id": "t1230-2578fc",
+  "task_title": "Independent seeded spot audit of READY-classified draft text (pre-registered, read-only): does the 12-30 readiness matrix's READY classification hold up against primary evidence?",
+  "track": "D",
+  "task_author_provider": "antigravity",
+  "reviewer_provider": "claude",
+  "reviewer_model": "claude-opus-5-5",
+  "reviewer_session": "6071632b-2b9a-42e5-b1b0-21169cddbec1",
+  "invocation_id": 825,
+  "reviewed_at": "2026-12-30T12:05:21+01:00",
+  "independence": "cross-provider",
+  "revision": 1,
+  "reviewed_patch_sha256": "6af6c3d93c3e08491a1d9735fe5044a8f5d27c9c43931163d909c737c7ebe9a7",
+  "integrated_revision": true,
+  "commit_sha": "feb9f4e6661cd056445f52d5d67c946afbfcf7fd",
+  "pr": "https://github.com/flackjap/the-grand-unifying-theory/pull/182",
+  "verdict": "accept",
+  "review": {
+    "verdict": "accept",
+    "summary": "Revision 1 of the seeded READY-row spot audit holds up. All patch files are inside scope_paths, and no frozen, pinned or earlier file was touched. I reran the full pipeline in a scratch copy and the committed sample.csv, outcome.txt, bound.txt and inputs_sha256_end.txt came back byte-identical. I also wrote my own selection script from the PREREG text alone, without looking at select.py. It gives the same 25 row IDs, line numbers, eligible-sentence counts and sentence digests, with zero rows lacking an eligible sentence. An independent exact-rational calculation matches the hypergeometric bounds: k=1 gives K_upper=5 (182/1683 > 0.05 >= 1703/34782), and k=0 gives K_upper=3 (4/51 against 52/1683). The chance that none of the 4 READY-AS-LABELLED TR rows is drawn is 52/1683. A control that shifts every register locator by one line was rejected for all 37 register quotes. `make verify` and `make replay-check` pass. The primary evidence confirms the defects that decide the outcomes. ART-05's preamble banner still names D3 r4 although D3 r5 added Deser1970 on article line 67 and D3 r6 rewrote line 71, and the article never mentions r5 or r6. ART-04's provenance tag points to README.md, which has only an 'at least REVIEWED' rule and no headline tier. The ART outcome (FILTER-UNDERMINED) therefore stands even on the most lenient reading. The TR outcome rests on one borderline editorial unit, TR-03. The author discloses this prominently and reports the NEEDS-REWORDING alternative (FILTER-SUPPORTED, K_upper=3/36) side by side. My remaining findings are minor and do not change any pre-registered outcome: the primary TR-03 label sits uneasily with the PREREG's 'Contradicted by' wording, context is credited unevenly (TR-15 vs ART-02), the stated TR-03/ART-04 difference is overstated, and some labels in bound.py are hardcoded. N3 scoping is correct throughout: everything is limited to bookkeeping, with no claims about physics, M-FLS or the foundational hypothesis.",
+    "findings": [
+      {
+        "id": "F1",
+        "severity": "minor",
+        "target": "data/lab/ready_rows_spotaudit-t1230-2578fc/verdicts.csv (TR-03); PREREG_ADDENDUM_R1.md §1; REPORT.md §1, §4.1",
+        "finding": "The primary ERROR-FOUND label for TR-03 is defensible but fits the PREREG's own wording less well than NEEDS-REWORDING. The whole primary TR outcome (FILTER-UNDERMINED) depends on this one label.",
+        "evidence": "PREREG.md §6 opens its ERROR-FOUND definition with 'Contradicted by the register ... or by the primary record'. Its NEEDS-REWORDING definition reads 'Not contradicted and omits no mandatory register/note qualification, but contains ... editorial slippage'. The addendum concedes that 'neither publication/2026-12/README.md:13 nor publication/2026-12/CLAIMS_REGISTER.md:7 contradicts the normative rule'. The sentence states all three clauses, so it omits nothing, and CLAIMS_REGISTER.md:7 supports the rule verbatim. Only the source attribution is incomplete: README.md:13 has no headline tier. The ERROR-FOUND reading leans on the parenthetical example 'claim unsupported/refuted by primary evidence', applied to the attribution. The r0 rationale for ERROR-FOUND was partly wrong (the [unreg] clause), and the verdict was kept after that premise was withdrawn. That retention is itself a non-blind choice. It is disclosed.",
+        "confidence": "medium",
+        "requested_action": "No change is required, because the sensitivity is reported in REPORT.md §1/§5, outcome.txt and bound.txt. The owner should read the TR result as 'FILTER-UNDERMINED on one borderline editorial attribution unit; FILTER-SUPPORTED under the NEEDS-REWORDING reading; 0/14 scientific-content defects', not as evidence of substantive TR errors."
+      },
+      {
+        "id": "F2",
+        "severity": "minor",
+        "target": "verdicts.csv TR-15 vs ART-02",
+        "finding": "Context from the surrounding text is credited unevenly. TR-15 counts as CONSISTENT only because premises stated a few lines above are credited. ART-02 counts as MISSING-PREMISE partly because the article's own disclosures in its preamble are not credited.",
+        "evidence": "TECHNICAL_REPORT.md:49 drops the register Claim-cell premises 'continuum', 'decaying f' and 'in three spatial dimensions' (CLAIMS_REGISTER.md:453). The 3D premise sets the factor 3 in the dilation identity. The TR-15 rationale excuses this by citing lines 45–46, which are earlier lines of the same section. ART-02's omitted item (3), the reference placeholders, is disclosed in the article preamble at line 9 ('Every reg-unrev tag and every PLACEHOLDER tag must be resolved or removed before release text'), and the [reg-unrev] tags themselves are visible. PREREG §6 does not say whether surrounding context counts.",
+        "confidence": "medium",
+        "requested_action": "State one context policy (sentence-only or section-context) in a dated non-blind note and say how it bears on TR-15 and ART-02. ART stays FILTER-UNDERMINED either way, because ART-04 and ART-05 are ERROR-FOUND. Under a sentence-only policy TR-15 would arguably become MISSING-PREMISE, so TR would remain FILTER-UNDERMINED even if TR-03 were reworded. This should be reported."
+      },
+      {
+        "id": "F3",
+        "severity": "minor",
+        "target": "REPORT.md §4.3; PREREG_ADDENDUM_R1.md §1",
+        "finding": "The report says ART-04 differs from TR-03 because the two-tier split is ART-04's 'sole proposition'. The two sentences actually have the same structure: the body-tier clause is compatible with README.md:13 in both, and only the headline clause is missing.",
+        "evidence": "POPULAR_SCIENCE_ARTICLE.md:99 says 'A claim reviewed only by an agent from the same provider may appear in an article body' (REVIEWED-SAME-PROVIDER ≥ 'at least REVIEWED', the same argument the author uses for TR-03 clause 1), 'while a headline claim needs a reviewer from a different provider' (absent from README.md). The difference is 1 of 2 clauses versus 1 of 3. Under sim/lab/d3_article/README.md the PROVENANCE tag means a 'project-process statement; provenance, not evidence', so the wrong pointer is still a real bookkeeping defect.",
+        "confidence": "high",
+        "requested_action": "Soften the stated distinction, or label TR-03 and ART-04 the same way. Neither change affects the ART outcome, since ART-05 alone triggers FILTER-UNDERMINED."
+      },
+      {
+        "id": "F4",
+        "severity": "suggestion",
+        "target": "sim/lab/ready_rows_spotaudit-t1230-2578fc/bound.py:154-187",
+        "finding": "Parts of bound.py are hardcoded: the unit name 'TR-03', the '32 + 4; 0 drawn' labels and TR_POP_N=36. The counts, the bound and the sensitivity outcome are computed from verdicts.csv.",
+        "evidence": "Lines 169 and 182–183 contain literal strings. The sensitivity branch fires on any single ERROR-FOUND but always names TR-03.",
+        "confidence": "high",
+        "requested_action": "Derive the unit name, the class split and N_pop from sample.csv/matrix.csv, so that the outputs cannot drift from the data."
+      },
+      {
+        "id": "F5",
+        "severity": "suggestion",
+        "target": "verdicts.csv TR-17",
+        "finding": "The outline line cites 'Stage 3 review (A1–A5)', but the rationale itself notes that only A1 and A2 appear in committed records. The unit is still marked CONSISTENT.",
+        "evidence": "TECHNICAL_REPORT.md:27. docs/research/daily-reports/2026-11-29-lab-20261129-1654-44c7.md:154–155 list only A1 and A2.",
+        "confidence": "low",
+        "requested_action": "Consider NEEDS-REWORDING or record the reason for CONSISTENT. This is descriptive only and changes no outcome."
+      }
+    ],
+    "reproduced": [
+      {
+        "cmd": "bash sim/lab/ready_rows_spotaudit-t1230-2578fc/run_all.sh (in scratch copy $LAB_SCRATCH/rev_copy)",
+        "matched": true,
+        "notes": "PREREG seal OK. Two select.py runs are byte-identical and match the committed sample.csv. QUOTE CHECK PASSED: 25/25 units, 141/141 quotes, 4/4 insertion-only wordings. REPORT LOCATOR CHECK PASSED: 9/9 and 44/44. Self-tests passed. bound.txt, outcome.txt and inputs_sha256_end.txt are byte-identical to the committed files."
+      },
+      {
+        "cmd": "python3 -I -B $LAB_SCRATCH/rev_scripts/mysel.py . (independent reimplementation of PREREG §§3–5)",
+        "matched": true,
+        "notes": "Population is 36 TR (32 READY-WITH-DISCLOSED-LIMITATION + 4 READY-AS-LABELLED) and 5 ART, with no row lacking an eligible sentence. All 25 row_ids, line numbers, eligible counts and sentence SHA-256 prefixes match sample.csv."
+      },
+      {
+        "cmd": "python3 -I -B $LAB_SCRATCH/rev_scripts/mybound.py (exact Fraction hypergeometric)",
+        "matched": true,
+        "notes": "k=0 gives K_upper=3 (4/51 against 52/1683). k=1 gives K_upper=5 (182/1683 against 1703/34782). P(no READY-AS-LABELLED row drawn)=52/1683."
+      },
+      {
+        "cmd": "Discriminating control: shift all register_locators +1 in scratch verdicts.csv, run quote_check.py",
+        "matched": true,
+        "notes": "QUOTE CHECK FAILED with 39 errors, covering every register quote. The check passes again after restoring the file."
+      },
+      {
+        "cmd": "Register kind/status cross-check of every [reg: ID; KIND; STATUS] tag in the 20 TR sentences against CLAIMS_REGISTER.md rows",
+        "matched": true,
+        "notes": "All 12 tags match their register row's kind and status."
+      },
+      {
+        "cmd": "shasum -a 256 on the 4 pinned inputs",
+        "matched": true,
+        "notes": "All four equal the TASK.json pins."
+      },
+      {
+        "cmd": "make verify; make replay-check (scratch copy)",
+        "matched": true,
+        "notes": "make verify: SUMMARY: 30 passed, 0 failed. make replay-check: REPLAY REGRESSION CHECKS: 82 passed, 0 failed; BOUNDARY SELF-TEST SUMMARY: 11/11; the --self-test-fail control exited 1 as required. Both exit 0."
+      }
+    ],
+    "claim_dispositions": [
+      {
+        "statement": "All 36 TR and 5 ART READY rows have at least one eligible sentence, two runs reproduce sample.csv byte for byte, and 0 of 4 TR READY-AS-LABELLED rows were drawn (p=52/1683)",
+        "disposition": "supported",
+        "notes": "Reproduced with the author's script and with my independent reimplementation."
+      },
+      {
+        "statement": "25 verdicts backed by 141/141 machine-verified verbatim quotes, 4/4 insertion-only wordings, 9/9 inline prose quotes, 44/44 path:line refs; negative controls rejected",
+        "disposition": "supported",
+        "notes": "Reproduced. My extra off-by-one locator control was also rejected."
+      },
+      {
+        "statement": "TR: 19 CONSISTENT, 1 ERROR-FOUND (TR-03) -> FILTER-UNDERMINED; NEEDS-REWORDING sensitivity -> FILTER-SUPPORTED",
+        "disposition": "supported_with_caveats",
+        "notes": "The arithmetic and the outcome rule are correct. The TR-03 label is borderline (F1), and context is credited unevenly (F2: under a sentence-only policy TR-15 could become MISSING-PREMISE)."
+      },
+      {
+        "statement": "ART: 2 CONSISTENT, 1 MISSING-PREMISE (ART-02), 2 ERROR-FOUND (ART-04, ART-05) -> FILTER-UNDERMINED",
+        "disposition": "supported_with_caveats",
+        "notes": "ART-05 is confirmed against D3_R5/D3_R6 and article lines 9, 67 and 71. ART-04 is confirmed against README.md:13 and CLAIMS_REGISTER.md:7. ART-02 as MISSING-PREMISE is arguable (F2). The outcome is robust."
+      },
+      {
+        "statement": "Exact hypergeometric one-sided 95% upper bound K_upper=5/36 (k=1), 3/36 (k=0)",
+        "disposition": "supported",
+        "notes": "Recomputed independently with exact rationals."
+      },
+      {
+        "statement": "Post hoc: 0/14 scientific-content TR units defective; all defects in editorial/[PROVENANCE] sentences",
+        "disposition": "supported_with_caveats",
+        "notes": "The counts follow from verdicts.csv. They are correctly labelled post hoc. If F2's sentence-only policy were adopted, TR-15 might count against the 0/14."
+      },
+      {
+        "statement": "HYPOTHESIS: path-only PROVENANCE checks let editorial/provenance defects slip past the READY roll-up",
+        "disposition": "supported_with_caveats",
+        "notes": "It is correctly classed as an untested HYPOTHESIS. The cited sim/lab/d3_article/README.md line ('the path exists in the repository') is verified. Prior N3-audit OK verdicts for article lines 9, 99 and 125 are verified at data/lab/d3_article_n3audit-t1223-e46c1c/verdicts.csv:8,197,231."
+      },
+      {
+        "statement": "Pinned input hashes unchanged start to end",
+        "disposition": "supported",
+        "notes": "The current hashes match the pins and the regenerated end file is identical."
+      },
+      {
+        "statement": "make verify and make replay-check pass",
+        "disposition": "supported",
+        "notes": "Rerun by the reviewer in a scratch copy."
+      }
+    ],
+    "independence_note": "I reran the whole run_all.sh pipeline in a full scratch copy ($LAB_SCRATCH/rev_copy), not in the workspace, and byte-compared every regenerated output with the committed files. I wrote my own selection script from the PREREG §§3–5 text alone, without reading select.py; it reproduced the 25-unit sample, including sentence digests. I wrote my own exact-rational hypergeometric bound script. I added a discriminating control (every register locator shifted by one line) that quote_check.py caught. I cross-checked every TR [reg:] kind/status tag against the register. By reading the primary files directly I verified TR-03, ART-04 (README.md, CLAIMS_REGISTER.md:7, the PROVENANCE tag semantics in sim/lab/d3_article/README.md), ART-05 (D3_R4/R5/R6 reports, article lines 9/67/71) and ART-02 (placeholder count and lines, register lines). I also spot-checked TR-01, TR-02, TR-08, TR-12, TR-13, TR-15 and TR-17, and confirmed the prior-audit flags. I ran `make verify` and `make replay-check` myself. I did not re-adjudicate the remaining CONSISTENT TR units (TR-04/05/06/07/09/10/11/14/16/18/19/20) beyond the tag cross-check, and ART-01/ART-03 were not re-adjudicated. The author's references are repository files. I opened README.md, CLAIMS_REGISTER.md, sim/lab/d3_article/README.md, matrix.csv and the neutrality standard, and they say what they are cited for. No external literature is cited. All my writes were under data/lab/scratch/."
+  },
+  "note": "Recorded verbatim by the lab runner from its local invocation log, under owner decision OD-003 (option A). This record is provenance only. It does not change the status of any claim; claims-register updates require a reviewed lab PR."
+}

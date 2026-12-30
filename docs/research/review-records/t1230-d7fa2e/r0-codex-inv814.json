@@ -1,0 +1,137 @@
+{
+  "schema": "gutlab-review-record/1",
+  "task_id": "t1230-d7fa2e",
+  "task_title": "Section 11 missing-premise units: independent re-adjudication and verified correction proposals for the nine technical-report units without recorded correction text (pre-registered, additive, read-onl",
+  "track": "D",
+  "task_author_provider": "claude",
+  "reviewer_provider": "codex",
+  "reviewer_model": "default",
+  "reviewer_session": "01a2c633-4cfe-7da2-abf1-2c793db8a91d",
+  "invocation_id": 814,
+  "reviewed_at": "2026-12-30T10:06:20+01:00",
+  "independence": "cross-provider",
+  "revision": 0,
+  "reviewed_patch_sha256": "3f0c122035d489c7c54d47622b9d97116c6a21bdf8566fb835aa06bc5da0ea65",
+  "integrated_revision": false,
+  "commit_sha": null,
+  "pr": null,
+  "verdict": "revise",
+  "review": {
+    "verdict": "revise",
+    "summary": "The baseline results reproduce, and both repository checks passed independently. The proposals remain incomplete for several units, and two additional negative controls exposed checker failures. The patch stays within the declared scope. These findings concern wording fidelity and verification only.",
+    "findings": [
+      {
+        "id": "F1",
+        "severity": "major",
+        "target": "sim/lab/s11_premise_fixes-t1230-d7fa2e/check.py, K3–K5",
+        "finding": "DERIVATION — Substring provenance does not establish that an insertion preserves the source's meaning. The checker trusts the declared qualifier role and permits removal of a source negation.",
+        "evidence": "NUMERICAL_OBSERVATION — In scratch, I appended '; a proven continuum count' to U019 and declared it a RESTRICTION from register line 1020, which says 'Not a proven continuum count.' Running check.py on the mutated CSV returned PASS 114/114. The independent tally also returned four passes for U019.",
+        "confidence": "high",
+        "requested_action": "Bind permissible insertions to independently reviewed, unit-specific source spans and their polarity, restricted object and insertion position. Add this negation-stripping counterexample as a negative control."
+      },
+      {
+        "id": "F2",
+        "severity": "major",
+        "target": "PROPOSALS.md and verdicts.csv, N5-U044",
+        "finding": "DERIVATION — The proposed wording retains the unqualified B6C-07 NOT-SUPPORTED verdict. The report supersedes the blind severity judgment without updating the operative proposal or machine-readable verdict.",
+        "evidence": "CLAIMS_REGISTER.md:667 expressly restricts the verdict to the pre-registered four-quantity criterion. REPORT_STAGE2.md:294 explicitly distinguishes the narrower energy-and-derivative sentence. The proposed TR:1107 still says '(B6C-07 NOT-SUPPORTED)'.",
+        "confidence": "high",
+        "requested_action": "Insert the criterion restriction, cite register line 667 and the primary record, and retain the blind decision separately from one clearly identified final adjudication. Regenerate the evidence."
+      },
+      {
+        "id": "F3",
+        "severity": "major",
+        "target": "PROPOSALS.md, N5-U019, N5-U020, N5-U032 and N5-U035",
+        "finding": "DERIVATION — Several proposed insertions leave governing restrictions unresolved. U032 remains broader than its cited result. U019 retains the ambiguous theorem attribution. U020 adds context already excluded by its stated space. U035 leaves the retrieval period unspecified.",
+        "evidence": "Register line 691 and REPORT_STEP5.md:133,197 restrict kernel-blindness to the continuum-background v channel. U032 merely adds 'continuum'. Register line 673 limits B4K-22 to finite real pencils, whereas REPORT_STEP4.md:185 attributes the continuum count to Lin–Zeng. U019 still says B4K-22 identifies the index theorem in the continuum clause. TR:1077 already says 'in X', while register line 1353 specifies the phase-zero quotient and weak pairing. Register line 695 limits non-retrieval to the step-5 session. U035 instead repeats the sign premise as another list item.",
+        "confidence": "high",
+        "requested_action": "Restore the channel and background in U032, distinguish the finite and continuum identifications in U019, reassess U020 against the corrected zero-mode statement, and qualify the retrieval session in U035. Explain individually why any remaining dated correction is or is not mandatory under P2."
+      },
+      {
+        "id": "F4",
+        "severity": "major",
+        "target": "check.py K6, tally.py, compare.py and run_all.sh",
+        "finding": "DERIVATION — The verification pipeline can pass with missing evidence. The independent comparison also omits ownership checks and copies verdict labels from the same input.",
+        "evidence": "NUMERICAL_OBSERVATION — Running check.py with an empty hash manifest returned PASS 101/101. K6 iterates only over supplied paths. tally.py outputs K1–K4, omits K5 and takes verdicts directly from column 3. compare.py compares them to that same CSV and prints disagreement counts without returning failure. run_all.sh records DIFFERENT without failing.",
+        "confidence": "high",
+        "requested_action": "Require the complete expected pin set, reject missing or duplicate records, independently verify source ownership and proposal coverage, and make disagreement or nondeterminism exit nonzero. Add missing-manifest and disagreement controls."
+      },
+      {
+        "id": "F5",
+        "severity": "minor",
+        "target": "REPORT.md, verdicts.csv and PREREG.md P5",
+        "finding": "DERIVATION — Some primary-record quotations establish related background without supporting the specific qualification under adjudication. The report also lacks the required repository-check summaries.",
+        "evidence": "U032 quotes REPORT_STEP5.md:221 about unverified facts instead of the channel result at :133 or :197. U048 quotes only 'UNDECIDED'. U051 quotes the original open question at REPORT_STAGE2B.md:218, which cannot establish the later seven-cell qualification. The author explicitly reports both make commands as unrun.",
+        "confidence": "high",
+        "requested_action": "Add primary locators and quotations for the actual restrictions and later qualifications, update the pins, and include the repository-check summary lines from a scratch reproduction."
+      }
+    ],
+    "reproduced": [
+      {
+        "cmd": "shasum -a 256 research/errata-proposals/s11-premise-fixes-t1230-d7fa2e/PREREG.md",
+        "matched": true,
+        "notes": "85c34b9d18275aeec9eab91f698461a728503d37f6c2925dd3341a0a7b27aff8. The digest verifies content, not the historical reading order."
+      },
+      {
+        "cmd": "sh sim/lab/s11_premise_fixes-t1230-d7fa2e/run_all.sh",
+        "matched": true,
+        "notes": "Scratch reproduction passed 112/112 twice, detected 8/8 negative controls and passed the positive control. Both comparisons were byte-identical. Zero reported disagreements. All seven evidence checksums matched."
+      },
+      {
+        "cmd": "make verify",
+        "matched": true,
+        "notes": "Independent scratch run exited 0. SUMMARY: 30 passed, 0 failed. The author had not run this check."
+      },
+      {
+        "cmd": "make replay-check",
+        "matched": true,
+        "notes": "Independent scratch run exited 0. 82 passed, 0 failed. Boundary controls 11/11 passed. The single-field corruption produced the required 81 passed, 1 failed."
+      },
+      {
+        "cmd": "python3 -I check.py with scratch U019 negation-stripping mutation, followed by tally.py",
+        "matched": false,
+        "notes": "The checker incorrectly passed 114/114 and the tally accepted the mutated proposal. Initial here-document creation failed under the environment restrictions. Retrying with python3 -I -c created the mutation successfully."
+      },
+      {
+        "cmd": "python3 -I check.py with an empty scratch input-hash manifest",
+        "matched": false,
+        "notes": "Incorrectly passed 101/101. All eleven input checks disappeared."
+      }
+    ],
+    "claim_dispositions": [
+      {
+        "statement": "All nine live lines match the audit hashes, while the whole report hash differs.",
+        "disposition": "supported",
+        "notes": "NUMERICAL_OBSERVATION — Reproduced K1 and checked the earlier audit input manifest against the current report pin."
+      },
+      {
+        "statement": "The blind adjudication yields seven confirmed, one severity-disputed and one missing-premise-disputed unit.",
+        "disposition": "supported_with_caveats",
+        "notes": "The recorded counts reproduce. The substantive grounds are incomplete for several units. The seal does not independently establish chronology."
+      },
+      {
+        "statement": "U044 requires the four-quantity criterion and merits a revised major judgment.",
+        "disposition": "supported",
+        "notes": "DERIVATION — Register line 667 and REPORT_STAGE2.md:294 directly support this correction."
+      },
+      {
+        "statement": "All eight proposals are insertion-only and have textual source provenance.",
+        "disposition": "supported_with_caveats",
+        "notes": "The mechanical property reproduces. It does not establish semantic preservation, completeness or minimality."
+      },
+      {
+        "statement": "Eight negative controls are detected and repeated outputs are identical.",
+        "disposition": "supported",
+        "notes": "NUMERICAL_OBSERVATION — The original controls and determinism results reproduced. Additional controls exposed uncovered failure modes."
+      },
+      {
+        "statement": "Whether U048 needs an explicit joint-limit qualifier remains disputed.",
+        "disposition": "supported_with_caveats",
+        "notes": "DERIVATION — TR:1114 explicitly confines the failure to tested finite grids. Register line 1123 prohibits interpreting it as a limit verdict. Under P2 the dispute is defensible, although the report should explicitly address both limit qualifications."
+      }
+    ],
+    "independence_note": "I independently compared the live wording, governing register cells, dated notes, audit rationales and cited primary records. I reproduced the seal, checker, tally, controls, evidence checksums and both required repository checks in scratch. I constructed two additional counterexamples. The 19-file, 91,273-byte patch is confined to the three permitted directories and changes no existing acceptance criterion or frozen file. Historical blindness and unrecorded transient author writes cannot be independently established from the snapshot. No external literature claim was independently adjudicated. The review concerns documentary scope fidelity only."
+  },
+  "note": "Recorded verbatim by the lab runner from its local invocation log, under owner decision OD-003 (option A). This record is provenance only. It does not change the status of any claim; claims-register updates require a reviewed lab PR.",
+  "revision_note": "This review is of an earlier revision whose patch is not the integrated one; the integrated revision has its own record."
+}

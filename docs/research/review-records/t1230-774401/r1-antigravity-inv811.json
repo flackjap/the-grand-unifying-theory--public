@@ -1,0 +1,132 @@
+{
+  "schema": "gutlab-review-record/1",
+  "task_id": "t1230-774401",
+  "task_title": "Verified known-defects and corrections annex for the provisional text (pre-registered, additive, read-only on the drafts): one reader-facing entry per confirmed-live release-blocking item, with an ind",
+  "track": "D",
+  "task_author_provider": "claude",
+  "reviewer_provider": "antigravity",
+  "reviewer_model": "gemini-4-neon-high",
+  "reviewer_session": "d78a9301-8bd4-473c-9a46-199bb6d90380",
+  "invocation_id": 811,
+  "reviewed_at": "2026-12-30T09:41:23+01:00",
+  "independence": "cross-provider",
+  "revision": 1,
+  "reviewed_patch_sha256": "41b92ba3e1db2f7284f9cc1223afefedd0d97d475a5e83c80f80b01d49338c0a",
+  "integrated_revision": true,
+  "commit_sha": "9d7973b93656b58af9320772bd35b8514a38d612",
+  "pr": "https://github.com/flackjap/the-grand-unifying-theory/pull/180",
+  "verdict": "accept",
+  "review": {
+    "claim_dispositions": [
+      {
+        "disposition": "supported",
+        "notes": "Independently verified all 5 task-pinned hashes in .lab/TASK.json and all 25 hashes in inputs_sha256_start.txt / inputs_sha256_end.txt against the files on disk; start and end files are byte-identical and all 25 files match.",
+        "statement": "All 25 pinned input hashes, including the 5 the task pins, are the same at the start and the end of the run."
+      },
+      {
+        "disposition": "supported",
+        "notes": "Independently scanned all 6 target files directly from disk without using the author's scripts; 0/33 mismatches on persistence, found_lines, and quoted_text SHA-256. Confirmed 31 PRESENT, 2 AMBIGUOUS (L2V-TR:92 on TR:92 and TR:743; R24-L1424 on CR:1125, CR:1161, CR:1424), 0 ABSENT, 0 MOVED.",
+        "statement": "Of the 33 items, 31 are PRESENT at their recorded line and 2 are AMBIGUOUS. L2V-TR:92's short anchor also occurs at TR:743. R24-L1424's string occurs at CR lines 1125, 1161 and 1424. No item is ABSENT or MOVED."
+      },
+      {
+        "disposition": "supported",
+        "notes": "Independently evaluated sim/lab/d2_r31_b6dalg-t1226-cf809a/edits.py and compared TR_EDITS[440,445,477,683,793,1117] and TR_EDITS_EXTRA[1117] against items.csv: exact byte-for-byte match on old, new, SHA-256, and extra edit; confirmed all old strings occur on the recorded live lines and docs/lab/D2_R32_REPORT.md:61 matches the carried caveat verbatim.",
+        "statement": "sim/lab/d2_r31_b6dalg-t1226-cf809a/edits.py is present in the snapshot. For each of the six OD016 items, its TR_EDITS[line][0] equals the ledger check_string and occurs on the recorded live line. TR_EDITS[line][1], plus TR_EDITS_EXTRA[1117] for L1117, is recorded as the correction. Each OD016 entry also carries the verbatim restatement caveat from docs/lab/D2_R32_REPORT.md:61."
+      },
+      {
+        "disposition": "supported",
+        "notes": "Verified directly in data/lab/prereview_defects-t1227-9a6c4f/ledger.csv lines 17, 19, 21, 28, 30, 31 and research/track-d/D1-r25-records-c2r3-t1227-9152cc/REPORT.md lines 135, 140, 144. Target file, recorded line, and check_string_sha256 match for all three pairs; DIV-4 and PC-08 share the same string and line.",
+        "statement": "DIV-1, DIV-3 and DIV-4 have recorded C2 r3 proposals. They are PC-02c (ledger.csv:21), PC-04a (ledger.csv:17) and PC-08 (ledger.csv:19). Each PC row has the same target_file, target_line_recorded and check_string_sha256 as its DIV row. DIV-4 and PC-08 are the same string on the same line."
+      },
+      {
+        "disposition": "supported_with_caveats",
+        "notes": "All 8 ERROR-FOUND corrections are genuinely supported by the primary evidence (independently recomputed from data/lab/b1/original.txt:35-43, timeseries.csv, summary.csv, TR:369/375-377, CR:563/705/708/710/712, stage2d/ladder.csv, stage2d/ck_rows.csv, stage2c/ladder.csv, and b6c/configs.csv). Caveat (Finding F1): primary_checks.py:127 evaluates contradicts_defect as `bool(f[\"interior_below\"]) or f[\"max\"] > BOUND` for the 4 non-L2V-TR:743 B1 items, which fails to flag a synthetic counterexample where interior_below is empty (exclusivity true). On the real data, interior_below=[20.0] is non-empty, so all 8 verdicts stand.",
+        "statement": "Under the revised rules, which split each correction into propositions and fail closed when evidence is missing, all 8 ERROR-FOUND corrections are CORRECTION-CONFIRMED. The B1 items are checked against data/lab/b1/original.txt:35-43, timeseries.csv and summary.csv. The S2 items are checked against the live TR and CR lines and against stage2d/ladder.csv (9 grids × 2 BCs, all conv=1), stage2d/ck_rows.csv, stage2c/ladder.csv and b6c/configs.csv."
+      },
+      {
+        "disposition": "supported_with_caveats",
+        "notes": "Reproduced 0 mismatches between builder and tally and 15/15 controls detected in both independent scratch runs and run_all.sh. Caveat (disclosed by author): C10–C15 were registered post-seal in non-blind Addendum 1, and tally.py consumes needle_spec.csv written by build.py (PREREG §6). Independently verified all 33 needles and classes directly from source records without needle_spec.csv.",
+        "statement": "The builder and the independent tally agree on persistence, quoted-text SHA-256 and class for all 33 items. All 15 pre-registered negative controls are detected, including the new C10–C15 that turn reviewer controls A–D into pre-registered controls."
+      },
+      {
+        "disposition": "supported",
+        "notes": "Independently ran make verify (exit 0, SUMMARY: 30 passed, 0 failed) and make replay-check (exit 0, REPLAY REGRESSION CHECKS: 82 passed, 0 failed, BOUNDARY SELF-TEST SUMMARY: 11/11 discriminating controls passed, --self-test-fail exited 1 as required).",
+        "statement": "make verify and make replay-check pass on this tree. make verify reports SUMMARY: 30 passed, 0 failed. make replay-check reports REPLAY REGRESSION CHECKS: 82 passed, 0 failed, and BOUNDARY SELF-TEST SUMMARY: 11/11; its self-test-fail run exited 1 as required."
+      }
+    ],
+    "findings": [
+      {
+        "confidence": "high",
+        "evidence": "In primary_checks.py:127, `contradicts_defect` for L2V-CR:446, V3S-ART:57, L2V-ART:57 and L2V-TR:92 is `bool(f[\"interior_below\"]) or f[\"max\"] > BOUND`. Because the defective text (\"holds only at the endpoint\" / \"holds only at the final time\") already entails `max > BOUND`, the `or f[\"max\"] > BOUND` disjunct makes `contradicts_defect` true even when `interior_below` is empty. Adversarial Counterexample A (scratch copy mutating original.txt at t=20 to Q=69.5820, 0.00589% >= 0.003%, and mutating all 0 < t < 160 rows in timeseries.csv to exceed 0.003%, leaving only t=0 and t=160 below 0.003%) flipped L2V-TR:743 to CORRECTION-DISPUTED (`defect contradicted=False`), but L2V-CR:446, V3S-ART:57, L2V-ART:57 and L2V-TR:92 still returned CORRECTION-CONFIRMED (`defect contradicted=True`). On the real snapshot data, t=20 has |dQ|/Q0 = 0.00000% < 0.003% (`interior_below=[20.0]`) and dense perturbed series have 181–196 interior t>0 samples below 0.003%, so all 5 real B1 verdicts remain genuinely confirmed.",
+        "finding": "Logic bug in B1 `contradicts_defect` predicate (`or f[\"max\"] > BOUND`) fails to detect a synthetic counterexample where endpoint exclusivity actually holds, for 4 of the 5 B1 items.",
+        "id": "R1-F1",
+        "requested_action": "In any future revision of primary_checks.py, replace `bool(f[\"interior_below\"]) or f[\"max\"] > BOUND` on line 127 with `bool(f[\"interior_below\"])` for exclusivity defects and add a negative control mutating t=20 above 0.003%. No change required to accept current verdicts because real data has `interior_below=[20.0]`.",
+        "severity": "minor",
+        "target": "sim/lab/known_defects_annex-t1230-774401/primary_checks.py:127"
+      },
+      {
+        "confidence": "high",
+        "evidence": "run_all.sh:25 writes lines 1–7 of SHA256SUMS.txt from inside `data/lab/known_defects_annex-t1230-774401/` (bare filenames like `items.csv`), then line 26 appends `research/track-d/known-defects-annex-t1230-774401/ANNEX.md` from the repository root. Running `shasum -a 256 -c SHA256SUMS.txt` from either directory therefore fails on one part of the file, even though all 8 individual digests match their target files on disk. Similarly, PREREG.sha256.txt and PREREG_ADDENDUM_1.sha256.txt contain a second date line that emits `shasum: WARNING: 1 line is improperly formatted` under `shasum -c` (while still returning OK and exit 0).",
+        "finding": "Mixed relative base paths in `SHA256SUMS.txt` prevent single-command `shasum -a 256 -c` verification.",
+        "id": "R1-F2",
+        "requested_action": "In future runs, write all entries in SHA256SUMS.txt using consistent repository-root-relative paths.",
+        "severity": "minor",
+        "target": "data/lab/known_defects_annex-t1230-774401/SHA256SUMS.txt; sim/lab/known_defects_annex-t1230-774401/run_all.sh:25-26"
+      },
+      {
+        "confidence": "high",
+        "evidence": "(1) In items.csv, V3S-ART:57 carries `note=\"sentence ordinal 2; record gives no verbatim string\"`, because sentence_verdicts.csv:8 targets only sentence 2 of POPULAR_SCIENCE_ARTICLE.md:57 while `quoted_text` (`line-only`) quotes both sentences on line 57. annex.py does not render the `note` field, so a reader of ANNEX.md sees a two-sentence Defective text paired with a one-sentence Recorded correction without the sentence-ordinal scope note. (2) REPORT.md:5 says addenda were written \"after the r0 run and the r1 review\" (should be \"r0 review\"). (3) controls.py:verify_corrections checks `TR_EDITS[k][1]` for OD016 items but does not re-check `extra_correction_text` (`TR_EDITS_EXTRA[1117][1]`), which we verified independently.",
+        "finding": "Minor presentation and audit-coverage omissions: `annex.py` omits `items.csv`'s `note` column (hiding sentence-ordinal context for V3S-ART:57), `REPORT.md:5` has a minor typo (\"r1 review\"), and `controls.py:verify_corrections` skips `TR_EDITS_EXTRA[1117]`.",
+        "id": "R1-F3",
+        "requested_action": "Optional cleanup in a future pass: render non-empty `note` fields in ANNEX.md, correct \"r1 review\" to \"r0 review\" in REPORT.md:5, and check `TR_EDITS_EXTRA` in controls.py.",
+        "severity": "minor",
+        "target": "sim/lab/known_defects_annex-t1230-774401/annex.py; research/track-d/known-defects-annex-t1230-774401/REPORT.md:5; sim/lab/known_defects_annex-t1230-774401/controls.py:55-64"
+      },
+      {
+        "confidence": "high",
+        "evidence": "primary_checks.py:125 checks `round(x, d) == float(arg)` (Python round-half-to-even), whereas PREREG.md §5 specifies \"rounding half away from zero\". None of the 5 live B1 corrections invokes the `number` proposition branch (V3S-ART:57 hits `bound_value`, the others have no percentage numbers). Separately, REPORT.md:49 and AUTHOR_RESULT.json note that `g++ --version` failed in the sandbox due to an xcrun cache-permission error; on this workspace `g++ --version` emits the xcrun error to stderr but still prints `Apple clang version 21.0.0 (clang-2100.3.34.2)` to stdout and exits 0.",
+        "finding": "Rounding mode in unused B1 `number` branch uses round-half-to-even rather than PREREG §5 round-half-away-from-zero, and `g++ --version` is available on stdout despite stderr xcrun warning.",
+        "id": "R1-F4",
+        "requested_action": "Use Decimal ROUND_HALF_UP if the B1 `number` branch is exercised in future tasks; note Apple clang version 21.0.0 (clang-2100.3.34.2) if toolchain recording is updated.",
+        "severity": "suggestion",
+        "target": "sim/lab/known_defects_annex-t1230-774401/primary_checks.py:125; research/track-d/known-defects-annex-t1230-774401/REPORT.md:49"
+      }
+    ],
+    "independence_note": "Independently audited all 22 patch files against scope_paths and governance rules; verified all 3 PREREG/addendum seals, all 8 SHA256SUMS.txt digests, all 5 task-pinned hashes, and all 25 input hashes; wrote standalone scratch verification scripts (data/lab/scratch/rev_audit.py and rev_audit2.py, sharing no code with build.py/tally.py/primary_checks.py) that (a) re-scanned all 6 target drafts directly for all 33 items (0/33 mismatches), (b) cross-checked every field of items.csv against blockers.csv, items_n78.csv, and all 7 source record files including verifying all 11 NO-RECORDED-CORRECTION items have no missed correction column, (c) executed sim/lab/d2_r31_b6dalg-t1226-cf809a/edits.py directly to confirm exact equality with build.py's AST evaluator on all 6 OD016 items and TR_EDITS_EXTRA[1117], (d) recomputed B1 TEST 2 and dense timeseries percentages (including baseline) and inspected TR:369/375-377, CR:563/705/708/710/712, stage2d/ladder.csv, stage2d/ck_rows.csv, stage2c/ladder.csv, and b6c/configs.csv directly; ran 5 adversarial controls in scratch (Counterexample A exposing the B1 `contradicts_defect` bug, Counterexample B removing Lrho=40 from TR:376, Counterexample C mutating G_r40 Lrho to 42 in b6c/configs.csv, Counterexample D setting conv=0 in stage2d/ladder.csv, and a same-line duplication test on build.py and tally.py); and independently re-ran the full pipeline in scratch, sh sim/lab/known_defects_annex-t1230-774401/run_all.sh, primary_checks.py directly, make verify, and make replay-check.",
+    "reproduced": [
+      {
+        "cmd": "shasum -a 256 -c PREREG.sha256.txt && shasum -a 256 -c PREREG_ADDENDUM_1.sha256.txt && shasum -a 256 -c PREREG_ADDENDUM_2.sha256.txt && shasum -a 256 -c inputs_sha256_start.txt",
+        "matched": true,
+        "notes": "All 3 seals OK (PREREG.md eeca1d16..., Addendum 1 445261e8..., Addendum 2 27e76497...); all 25 pinned input files OK; inputs_sha256_start.txt == inputs_sha256_end.txt; all 8 SHA256SUMS.txt hashes OK when checked from their respective base paths."
+      },
+      {
+        "cmd": "sh sim/lab/known_defects_annex-t1230-774401/run_all.sh",
+        "matched": true,
+        "notes": "Exit 0; 33 items, 0 build errors, 8/8 CORRECTION-CONFIRMED, 0 tally mismatches, 15/15 controls detected, two runs byte-identical; all 9 output files (including ANNEX.md) verified byte-identical to committed patch files before and after execution."
+      },
+      {
+        "cmd": "python3 -I -B sim/lab/known_defects_annex-t1230-774401/primary_checks.py --root . --items data/lab/known_defects_annex-t1230-774401/items.csv --out data/lab/scratch/pc_direct",
+        "matched": true,
+        "notes": "Exit 0; output primary_checks.csv is byte-identical to committed data/lab/known_defects_annex-t1230-774401/primary_checks.csv."
+      },
+      {
+        "cmd": "make verify",
+        "matched": true,
+        "notes": "Exit 0; SUMMARY: 30 passed, 0 failed."
+      },
+      {
+        "cmd": "make replay-check",
+        "matched": true,
+        "notes": "Exit 0; REPLAY REGRESSION CHECKS: 82 passed, 0 failed; BOUNDARY SELF-TEST SUMMARY: 11/11 discriminating controls passed; --self-test-fail exited 1 on single-field boundary corruption (1/82 failed) as required."
+      },
+      {
+        "cmd": "python3 -I -B data/lab/scratch/rev_audit.py && python3 -I -B data/lab/scratch/rev_audit2.py",
+        "matched": true,
+        "notes": "Independent scratch verification and adversarial controls: 0/33 direct-scan or field-mapping mismatches; edits.py AST==Python execution; Counterexamples B/C/D (TR:376, b6c/configs.csv, stage2d/ladder.csv) all properly returned CORRECTION-DISPUTED; Counterexample A (mutated B1 data where endpoint exclusivity is true) exposed minor bug R1-F1 in primary_checks.py:127."
+      }
+    ],
+    "summary": "Accept. All five r0 review findings (F1–F5) are resolved, all 22 changed files are strictly within scope_paths with zero edits to drafts, checkers, or frozen files, and no restricted areas or whole-repository hash lists are named. Independent re-execution of run_all.sh, primary_checks.py, make verify (30/30 passed), and make replay-check (82/82 passed, 11/11 boundary self-tests, --self-test-fail exit 1) reproduced every committed output byte-for-byte. Independent verification from raw source records and primary data confirmed all 33 items (31 PRESENT, 2 AMBIGUOUS, 22 recorded corrections including the 6 edits.py OD016 entries with D2_R32_REPORT.md:61 caveat and 3 DIV PC cross-references with D1-r25 caveats, 11 verbatim reasons with no recorded correction) and all 8 ERROR-FOUND primary-evidence verdicts (8/8 CORRECTION-CONFIRMED). Three minor findings and one suggestion are noted—most notably an adversarial counterexample showing that `primary_checks.py:127`'s `contradicts_defect` clause (`or f[\"max\"] > BOUND`) would not catch a synthetic B1 dataset where endpoint exclusivity actually holds, though the real primary data (`t=20` at 0.00000% < 0.003% and 181–196 interior dense samples below bound) genuinely contradicts exclusivity and leaves all 8 verdicts unaffected.",
+    "verdict": "accept"
+  },
+  "note": "Recorded verbatim by the lab runner from its local invocation log, under owner decision OD-003 (option A). This record is provenance only. It does not change the status of any claim; claims-register updates require a reviewed lab PR."
+}

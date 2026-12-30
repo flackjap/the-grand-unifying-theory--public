@@ -1,0 +1,540 @@
+{
+ "tr": "publication/2026-12/TECHNICAL_REPORT.md",
+ "reg": "publication/2026-12/CLAIMS_REGISTER.md",
+ "audit": "data/lab/d2_s11_xverify-t1224-9232a3/units.csv",
+ "units": [
+  {
+   "unit": "N5-U019",
+   "audit_id": "U019",
+   "line": 1076,
+   "verdict": "MISSING-PREMISE-CONFIRMED",
+   "my_grade": "minor",
+   "audit_grade": "minor",
+   "register_lines": [
+    620,
+    673,
+    676,
+    1020
+   ],
+   "primary": [
+    "research/track-b/B4k-krein-index/REPORT_STEP4.md:13",
+    "research/track-b/B4k-krein-index/REPORT_STEP4.md:15",
+    "research/track-b/B4k-krein-index/REPORT_STEP4.md:191"
+   ],
+   "governing_quote": {
+    "line": 1020,
+    "text": "the BJK theorem itself does not apply in $L^2$ (B4K-23). Not a proven continuum count."
+   },
+   "omitted": "(i) B4K-22 Claim cell (reg:673; Scope: finite real gyroscopic pencils): the index-theorem identification is the finite-dimensional, real-coefficient case, so it is not an identification of the continuum count; (ii) dated B4S-23 note (reg:1020): the BJK theorem itself does not apply in L^2 (B4K-23)",
+   "insertions": [
+    {
+     "after": "and B4K-22 identifies the index theorem",
+     "block": " (the finite-dimensional, real-coefficient case); the BJK theorem itself does not apply in $L^2$ (B4K-23)",
+     "qualifiers": [
+      {
+       "text": "the finite-dimensional, real-coefficient case",
+       "src_line": 673,
+       "mode": "verbatim",
+       "role": "RESTRICTION",
+       "neg": []
+      },
+      {
+       "text": "the BJK theorem itself does not apply in $L^2$ (B4K-23)",
+       "src_line": 1020,
+       "mode": "verbatim",
+       "role": "RESTRICTION",
+       "neg": [
+        "not"
+       ]
+      }
+     ]
+    }
+   ],
+   "blind_verdict": "MISSING-PREMISE-CONFIRMED",
+   "primary_quotes": [
+    "Theorem T is the finite-dimensional, real-coefficient case of the instability index theorem",
+    "*BJK in $L^2$ fails.* Its compactness/no-essential-spectrum premise is **derived to fail** for the $l=0$ M-FLS pencil (§4.3).",
+    "other function spaces"
+   ],
+   "already_present": ""
+  },
+  {
+   "unit": "N5-U020",
+   "audit_id": "U020",
+   "line": 1077,
+   "verdict": "MISSING-PREMISE-CONFIRMED",
+   "my_grade": "minor",
+   "audit_grade": "minor",
+   "register_lines": [
+    621,
+    676,
+    1021,
+    1353
+   ],
+   "primary": [
+    "research/track-b/B4k-krein-index/REPORT_STEP4.md:177",
+    "research/track-b/B4k-krein-index/xp-verify/REPORT.md:12",
+    "research/track-b/B4k-krein-index/xp-verify/REPORT.md:63",
+    "research/track-b/B4k-krein-index/xp-verify/REPORT.md:74"
+   ],
+   "governing_quote": {
+    "line": 1353,
+    "text": "(ii) The phase zero is separated: it enters only through the quotient $E_0/\\ker L$ with form matrix $[Q']$"
+   },
+   "omitted": "dated r7 correction (ii) of B4K-25 (reg:1353): the zero-mode term enters only through the quotient E_0/ker L of the generalized kernel by ker L (r2: reduced to this pure restriction; the r1 clause also carried the positive content 'with form matrix [Q']', inadmissible under M4 from a G2 note). The earlier blind qualifier 'in other spaces the kernel can differ' (reg:1021) is withdrawn: the unit already restricts the statement to X",
+   "insertions": [
+    {
+     "after": "$\\mathrm{span}\\{(\\Phi,0),(X_1,\\Phi)\\}$ in $\\mathbf X$",
+     "block": ", only through the quotient $E_0/\\ker L$",
+     "qualifiers": [
+      {
+       "text": "only through the quotient $E_0/\\ker L$",
+       "src_line": 1353,
+       "mode": "verbatim",
+       "role": "RESTRICTION",
+       "neg": [
+        "only"
+       ]
+      }
+     ]
+    }
+   ],
+   "blind_verdict": "MISSING-PREMISE-CONFIRMED",
+   "primary_quotes": [
+    "*in $\\mathbf X$ and under (A2), (A3)*",
+    "separate the phase zero",
+    "Thus under (A2), \\(\\ker A=\\ker L=\\operatorname{span}\\{v_0\\}\\), \\(v_0=(\\Phi,0)\\).",
+    "Therefore \\(E_0=\\operatorname{span}\\{v_0,v_1\\}\\). The quotient by \\(\\ker L\\) has form matrix \\([Q']\\) in basis \\([v_1]\\). It contributes \\(k_0^{\\le0}=[Q'<0]\\) by (2.12)."
+   ],
+   "already_present": ""
+  },
+  {
+   "unit": "N5-U031",
+   "audit_id": "U031",
+   "line": 1091,
+   "verdict": "MISSING-PREMISE-CONFIRMED",
+   "my_grade": "minor",
+   "audit_grade": "minor",
+   "register_lines": [
+    659,
+    673,
+    1013,
+    1349
+   ],
+   "primary": [
+    "research/track-b/B4k-krein-index/REPORT_STEP4.md:13"
+   ],
+   "governing_quote": {
+    "line": 673,
+    "text": "Theorem T (B4K-01) is the finite-dimensional, real-coefficient case of the instability index theorem"
+   },
+   "omitted": "B4K-22 Claim/Scope: the identification is with the finite-dimensional, real-coefficient case (Scope: finite real gyroscopic pencils)",
+   "insertions": [
+    {
+     "after": "a special case of a published index theorem",
+     "block": " (the finite-dimensional, real-coefficient case)",
+     "qualifiers": [
+      {
+       "text": "the finite-dimensional, real-coefficient case",
+       "src_line": 673,
+       "mode": "verbatim",
+       "role": "RESTRICTION",
+       "neg": []
+      }
+     ]
+    }
+   ],
+   "blind_verdict": "MISSING-PREMISE-CONFIRMED",
+   "primary_quotes": [
+    "Theorem T is the finite-dimensional, real-coefficient case of the instability index theorem"
+   ],
+   "already_present": ""
+  },
+  {
+   "unit": "N5-U032",
+   "audit_id": "U032",
+   "line": 1092,
+   "verdict": "MISSING-PREMISE-CONFIRMED",
+   "my_grade": "major",
+   "audit_grade": "major",
+   "register_lines": [
+    678,
+    687,
+    690,
+    691,
+    1143
+   ],
+   "primary": [
+    "research/track-b/B4k-krein-index/REPORT_STEP5.md:133",
+    "research/track-b/B4k-krein-index/REPORT_STEP5.md:197",
+    "research/track-b/B4k-krein-index/REPORT_STEP5.md:145"
+   ],
+   "governing_quote": {
+    "line": 691,
+    "text": "continuum-background Dirichlet balls are **kernel-blind** in the $v$ channel"
+   },
+   "omitted": "(i) B4K-36 premises and the unretrieved standard facts on which the derived Dirichlet-ball result rests (reg:687); (ii) B4K-40 Claim cell (reg:691): kernel-blindness is for continuum-background Dirichlet balls in the v channel, not the finite-difference boxes named in the preceding clause",
+   "insertions": [
+    {
+     "after": "with $R_*$ unquantified (B4K-36",
+     "block": "; premises (S1), (S2), (D1)–(D3) and density of radial test functions; the Sobolev and min–max facts used are cited as standard and were not retrieved",
+     "qualifiers": [
+      {
+       "text": "premises (S1), (S2), (D1)–(D3) and density of radial test functions; the Sobolev and min–max facts used are cited as standard and were not retrieved",
+       "src_line": 687,
+       "mode": "verbatim",
+       "role": "RESTRICTION",
+       "neg": [
+        "not"
+       ]
+      }
+     ]
+    },
+    {
+     "after": "transfer in no direction by a derived argument (B4K-39), and ",
+     "block": "continuum-background ",
+     "qualifiers": [
+      {
+       "text": "continuum-background",
+       "src_line": 691,
+       "mode": "verbatim",
+       "role": "RESTRICTION",
+       "neg": []
+      }
+     ]
+    },
+    {
+     "after": "Dirichlet balls are kernel-blind",
+     "block": " in the $v$ channel",
+     "qualifiers": [
+      {
+       "text": "in the $v$ channel",
+       "src_line": 691,
+       "mode": "verbatim",
+       "role": "RESTRICTION",
+       "neg": []
+      }
+     ]
+    }
+   ],
+   "blind_verdict": "MISSING-PREMISE-CONFIRMED",
+   "primary_quotes": [
+    "So $\\dim\\ker K_R^V=0$ for all $R$, while $\\dim\\ker K^V=1$.",
+    "Dirichlet boxes are kernel-blind: $\\dim\\ker K^V_R=0$ for all $R$"
+   ],
+   "already_present": ""
+  },
+  {
+   "unit": "N5-U035",
+   "audit_id": "U035",
+   "line": 1095,
+   "verdict": "MISSING-PREMISE-CONFIRMED",
+   "my_grade": "minor",
+   "audit_grade": "minor",
+   "register_lines": [
+    695
+   ],
+   "primary": [
+    "research/track-b/B4k-krein-index/REPORT_STEP5.md:207",
+    "research/track-b/B4k-krein-index/REPORT_STEP5.md:221"
+   ],
+   "governing_quote": {
+    "line": 695,
+    "text": "(A3), the sign of $dQ/d\\omega|_{\\sigma(\\infty)=1}$ on the whole branch, is untouched (`OQ5-4`, step-`4` `OQ-3`)."
+   },
+   "omitted": "B4K-44 Claim cell (reg:695): (i) the domain of the OQ5-4 sign premise (the sign of dQ/domega at sigma(infinity)=1 on the whole branch); (ii) the OQ5-5 facts were not retrieved in the step-5 session",
+   "insertions": [
+    {
+     "after": "the sign premise (A3)",
+     "block": " (the sign of $dQ/d\\omega|_{\\sigma(\\infty)=1}$ on the whole branch)",
+     "qualifiers": [
+      {
+       "text": "the sign of $dQ/d\\omega|_{\\sigma(\\infty)=1}$ on the whole branch",
+       "src_line": 695,
+       "mode": "verbatim",
+       "role": "RESTRICTION",
+       "neg": []
+      }
+     ]
+    },
+    {
+     "after": "the unretrieved functional-analytic facts",
+     "block": " (not retrieved in the step-`5` session)",
+     "qualifiers": [
+      {
+       "text": "not retrieved in the step-`5` session",
+       "src_line": 695,
+       "mode": "verbatim",
+       "role": "RESTRICTION",
+       "neg": [
+        "not"
+       ]
+      }
+     ]
+    }
+   ],
+   "blind_verdict": "MISSING-PREMISE-CONFIRMED",
+   "primary_quotes": [
+    "(A3)/sign of $dQ/d\\omega|_{\\sigma(\\infty)=1}$ on the whole branch is untouched (step-4 OQ-3).",
+    "Several standard functional-analysis facts are cited as standard and unverified."
+   ],
+   "already_present": ""
+  },
+  {
+   "unit": "N5-U044",
+   "audit_id": "U044",
+   "line": 1107,
+   "verdict": "MISSING-PREMISE-CONFIRMED",
+   "my_grade": "major",
+   "audit_grade": "major",
+   "register_lines": [
+    575,
+    576,
+    667,
+    668,
+    671,
+    982,
+    985,
+    1498,
+    1512,
+    1519,
+    1523
+   ],
+   "primary": [
+    "research/track-b/B6c-two-body-force-convergence/REPORT.md:209",
+    "research/track-b/B6d-two-body-solver-control/REPORT_STAGE2.md:294",
+    "research/track-b/B6d-two-body-solver-control/REPORT_STAGE2.md:292",
+    "research/track-b/B6d-two-body-solver-control/REPORT_STAGE2.md:111"
+   ],
+   "governing_quote": {
+    "line": 667,
+    "text": "HYPOTHESIS B6C-07 is **NOT-SUPPORTED** under the pre-registered four-quantity criterion"
+   },
+   "omitted": "(i) B6D-07 Claim cell (reg:667): NOT-SUPPORTED holds under the pre-registered four-quantity criterion [non-blind: found after reading the audit rationale]; (ii) dated r22/r23 notes on B6C-15 and B6D-11 (reg:1498, 1523): the capped solves carry no algebraic-error certificate, and for converged solves B6D-11 is partly answered; (iii) [r3, non-blind, review F1] B6D-08 Claim/Scope cell (reg:668) and the r3 per-entry note naming B6D-08 (reg:982): the maxima are stage-2a observations on six grids with origin-centred Robin boundary and tolerance 1e-11",
+   "insertions": [
+    {
+     "after": "B6D-02; B6D-08",
+     "block": " (stage 2a on six grids; origin-centred Robin boundary; tolerance 1e-11)",
+     "qualifiers": [
+      {
+       "text": "stage 2a on six grids",
+       "src_line": 982,
+       "mode": "verbatim",
+       "role": "RESTRICTION",
+       "neg": []
+      },
+      {
+       "text": "origin-centred Robin boundary",
+       "src_line": 668,
+       "mode": "verbatim",
+       "role": "RESTRICTION",
+       "neg": []
+      },
+      {
+       "text": "tolerance 1e-11",
+       "src_line": 668,
+       "mode": "normalised",
+       "role": "RESTRICTION",
+       "neg": []
+      }
+     ]
+    },
+    {
+     "after": "(B6C-07 NOT-SUPPORTED",
+     "block": " under the pre-registered four-quantity criterion",
+     "qualifiers": [
+      {
+       "text": "under the pre-registered four-quantity criterion",
+       "src_line": 667,
+       "mode": "verbatim",
+       "role": "RESTRICTION",
+       "neg": []
+      }
+     ]
+    },
+    {
+     "after": "The algebraic $\\sigma$ error itself",
+     "block": " — the capped solves still carry no algebraic-error certificate —",
+     "qualifiers": [
+      {
+       "text": "the capped solves still carry no algebraic-error certificate",
+       "src_line": 1523,
+       "mode": "normalised",
+       "role": "RESTRICTION",
+       "neg": [
+        "no"
+       ]
+      }
+     ]
+    },
+    {
+     "after": "stays unbounded and open (B6D-11",
+     "block": "; for the converged solves B6D-11 stays partly answered",
+     "qualifiers": [
+      {
+       "text": "for the converged solves B6D-11 stays partly answered",
+       "src_line": 1523,
+       "mode": "verbatim",
+       "role": "RESTRICTION",
+       "neg": []
+      }
+     ]
+    }
+   ],
+   "blind_verdict": "SEVERITY-DISPUTED",
+   "primary_quotes": [
+    "The true σ error is not known.",
+    "record the pre-registered verdict **NOT-SUPPORTED** as the verdict of the stage-2 four-quantity criterion, explicitly not as a verdict on the narrower registered sentence",
+    "The cap changes $X_1$ and $X_2$ by ≤ 0.044 pp and $X_3$ by ≤ 0.55 pp; the largest change is on G_h16",
+    "Within the six grids, no pre-registered B6c test flips except F1",
+    "The force ratios $X_1$ and $X_2$ move by at most 0.044 pp on any grid (G_h16, $R_0=36$)"
+   ],
+   "already_present": "",
+   "editorial_note": "M1 forbids deleting the live main clause \"The algebraic $\\sigma$ error itself … stays unbounded and open (B6D-11)\". r3 therefore attaches the restriction to the subject (the dash clause naming the capped solves) and the converged-solve exception to the B6D-11 citation. A correction task that may edit, not only insert, should reconcile the sentence so that \"unbounded and open\" is read as applying to the capped solves, with B6D-11 partly answered for the converged solves (reg:1523). Any such rewording needs its own check."
+  },
+  {
+   "unit": "N5-U047",
+   "audit_id": "U047",
+   "line": 1110,
+   "verdict": "MISSING-PREMISE-CONFIRMED",
+   "my_grade": "major",
+   "audit_grade": "major",
+   "register_lines": [
+    579,
+    719
+   ],
+   "primary": [
+    "research/track-b/B6d-two-body-solver-control/REPORT_STAGE2D.md:78"
+   ],
+   "governing_quote": {
+    "line": 719,
+    "text": "at $R_0=24$ only, on the nine grids $(L_\\rho,L_z)=s(64,80)$, $s\\in\\{1,1.25,1.5\\}$, $h\\in\\{0.25,0.20,0.16\\}$, under the frozen stage `2c` extrapolation rule; no statement for other $R_0$."
+   },
+   "omitted": "B6D-36 Scope: at R0=24 only; no statement for other R0",
+   "insertions": [
+    {
+     "after": "no admissible extrapolation under its frozen rule",
+     "block": " (at $R_0=24$ only; no statement for other $R_0$)",
+     "qualifiers": [
+      {
+       "text": "at $R_0=24$ only",
+       "src_line": 719,
+       "mode": "verbatim",
+       "role": "RESTRICTION",
+       "neg": [
+        "only"
+       ]
+      },
+      {
+       "text": "no statement for other $R_0$",
+       "src_line": 719,
+       "mode": "verbatim",
+       "role": "RESTRICTION",
+       "neg": [
+        "no"
+       ]
+      }
+     ]
+    }
+   ],
+   "blind_verdict": "MISSING-PREMISE-CONFIRMED",
+   "primary_quotes": [
+    "$X_1$ and $X_2$ are not extrapolable by the §7 rule under either condition."
+   ],
+   "already_present": ""
+  },
+  {
+   "unit": "N5-U048",
+   "audit_id": "U048",
+   "line": 1114,
+   "verdict": "MISSING-PREMISE-DISPUTED",
+   "my_grade": "none",
+   "audit_grade": "minor",
+   "register_lines": [
+    670,
+    698,
+    699,
+    702,
+    1011,
+    1123
+   ],
+   "primary": [
+    "research/track-b/B6d-two-body-solver-control/REPORT_STAGE2D.md:32",
+    "research/track-b/B6d-two-body-solver-control/REPORT_STAGE2D.md:76"
+   ],
+   "governing_quote": {
+    "line": 1123,
+    "text": "The FAIL verdict is a **finite-box result at the tested grids**"
+   },
+   "omitted": "",
+   "insertions": [],
+   "blind_verdict": "MISSING-PREMISE-DISPUTED",
+   "primary_quotes": [
+    "**UNDECIDED** (scientific: both conditions extrapolable, both intervals straddle 1.9%)",
+    "That the point estimates sit above the bound is **not** a failure verdict."
+   ],
+   "already_present": "on the tested finite grids"
+  },
+  {
+   "unit": "N5-U051",
+   "audit_id": "U051",
+   "line": 1117,
+   "verdict": "MISSING-PREMISE-CONFIRMED",
+   "my_grade": "minor",
+   "audit_grade": "minor",
+   "register_lines": [
+    703,
+    1125,
+    1496,
+    1512,
+    1521
+   ],
+   "primary": [
+    "research/track-b/B6d-two-body-solver-control/REPORT_STAGE2B.md:218",
+    "research/track-b/B6d-two-body-solver-control/alg-bound-s5a-t1226-4862d7/REPORT.md:150"
+   ],
+   "governing_quote": {
+    "line": 1521,
+    "text": "B6D-20 stays partly answered for its first item, with unchanged Kind and Status; C2 adds a certified HOLDS cell and no excess, and the other two-centre solves outside the seven cells stay open."
+   },
+   "omitted": "dated r22/r23 notes on B6D-20: the first item (algebraic-error bound) is partly answered; only the two-centre solves outside the seven certified cells stay open [r3, review F2: the restriction is now attached to the first item, before 'the others stay open']",
+   "insertions": [
+    {
+     "after": "cannot be stated as condition-independent)",
+     "block": "; B6D-20 stays partly answered for its first item, and the other two-centre solves outside the seven cells stay open",
+     "qualifiers": [
+      {
+       "text": "B6D-20 stays partly answered for its first item",
+       "src_line": 1521,
+       "mode": "verbatim",
+       "role": "RESTRICTION",
+       "neg": []
+      },
+      {
+       "text": "the other two-centre solves outside the seven cells stay open",
+       "src_line": 1521,
+       "mode": "verbatim",
+       "role": "RESTRICTION",
+       "neg": []
+      }
+     ]
+    }
+   ],
+   "blind_verdict": "MISSING-PREMISE-CONFIRMED",
+   "primary_quotes": [
+    "A bound on the algebraic error of the converged solves (unchanged from B6D-11).",
+    "seven certified cells: P1, S1–S4"
+   ],
+   "already_present": "",
+   "editorial_note": "M1 forbids deleting the live final clause \"the others stay open\". r3 places the first-item restriction before it, so that \"the others\" reads as the remaining list items. A correction task that may edit, not only insert, should reconcile the sentence (for example by naming the items that stay open) against reg:1521. Any such rewording needs its own check."
+  }
+ ],
+ "fixed_pins": [
+  "publication/2026-12/TECHNICAL_REPORT.md",
+  "publication/2026-12/CLAIMS_REGISTER.md",
+  "data/lab/d2_s11_xverify-t1224-9232a3/units.csv",
+  "data/lab/known_defects_annex-t1230-774401/items.csv",
+  "research/track-d/known-defects-annex-t1230-774401/ANNEX.md",
+  "data/lab/readiness_matrix_successor-t1230-5670ee/blockers.csv"
+ ]
+}

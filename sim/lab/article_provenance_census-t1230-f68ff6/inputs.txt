@@ -1,0 +1,12 @@
+publication/2026-12/POPULAR_SCIENCE_ARTICLE.md
+publication/2026-12/CLAIMS_REGISTER.md
+publication/2026-12/REFERENCES.md
+publication/2026-12/README.md
+sim/lab/d3_article/README.md
+docs/Hipoteza_dinamickog_prostora_gravitacija_istrazivacki_dosije.md
+docs/standards/MODEL_ASSUMPTIONS_AND_NEUTRALITY.md
+AGENTS.md
+research/track-d/known-defects-annex-t1230-774401/ANNEX.md
+data/lab/readiness_matrix_successor-t1230-5670ee/blockers.csv
+research/track-d/ready-rows-spotaudit-t1230-2578fc/REPORT.md
+data/lab/ready_rows_spotaudit-t1230-2578fc/verdicts.csv

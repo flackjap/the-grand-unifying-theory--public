@@ -1,0 +1,137 @@
+{
+  "schema": "gutlab-review-record/1",
+  "task_id": "t1230-774401",
+  "task_title": "Verified known-defects and corrections annex for the provisional text (pre-registered, additive, read-only on the drafts): one reader-facing entry per confirmed-live release-blocking item, with an ind",
+  "track": "D",
+  "task_author_provider": "claude",
+  "reviewer_provider": "antigravity",
+  "reviewer_model": "gemini-4-neon-high",
+  "reviewer_session": "f39db18c-3b5c-439d-a2e0-ba28611245f2",
+  "invocation_id": 809,
+  "reviewed_at": "2026-12-30T09:20:27+01:00",
+  "independence": "cross-provider",
+  "revision": 0,
+  "reviewed_patch_sha256": "e2d5b61ae920da3a8fe1812af92047139b6bd85b8295e00c3dcd255f52df12e6",
+  "integrated_revision": false,
+  "commit_sha": null,
+  "pr": null,
+  "verdict": "revise",
+  "review": {
+    "claim_dispositions": [
+      {
+        "disposition": "supported",
+        "notes": "Independently verified via shasum -a 256 against all 5 task-pinned hashes and all 20 entries of inputs_sha256_start.txt (which equals inputs_sha256_end.txt).",
+        "statement": "All 5 pinned input hashes match the task values at start and end of the run."
+      },
+      {
+        "disposition": "supported",
+        "notes": "Independently audited all 33 items in data/lab/scratch/review_r0_audit.py against live target files: 31 PRESENT, 2 AMBIGUOUS (L2V-TR:92 at TR lines 92 and 743; R24-L1424 at CR lines 1125, 1161, 1424), 0 ABSENT, 0 MOVED, 0 mismatches.",
+        "statement": "Of the 33 items, 31 are PRESENT at their recorded line and 2 are AMBIGUOUS. L2V-TR:92's recorded anchor 'holds only at the endpoint' also occurs at TR:743. R24-L1424's string occurs at CR lines 1125, 1161 and 1424. None is ABSENT or MOVED."
+      },
+      {
+        "disposition": "supported",
+        "notes": "Verified directly against data/lab/readiness_matrix_successor-t1230-5670ee/blockers.csv:23 (PRESENT) and data/lab/prereview_defects-t1227-9a6c4f/ledger.csv:38 (AMBIGUOUS, count_file=3).",
+        "statement": "For R24-L1424, blockers.csv records persistence PRESENT, but the ledger it cites (prereview_defects-t1227-9a6c4f/ledger.csv:38) records AMBIGUOUS (count_file=3). This annex reproduces AMBIGUOUS."
+      },
+      {
+        "disposition": "supported_with_caveats",
+        "notes": "Primary numerical values in data/lab/b1/original.txt:35-43 were independently recomputed (t=0: 0.000000%, t=20: 0.000000%, t=40: 0.004742%, t=60: 0.005173%, t=80: 0.004167%, t=100: 0.003593%, t=120: 0.003593%, t=140: 0.003305%, t=160: 0.002730%) and substantively confirm the four recorded corrections. Caveat (F3): primary_checks.py's verdict_b1() ignores its corr parameter and therefore confirms even a corrupted/false correction string (Control A).",
+        "statement": "The archived B1 printed run gives |dQ|/Q0 below 0.003% at t=0, 20 and 160, and at or above it at t=40–140 (max 0.00517% at t=60). That confirms the recorded corrections for L2V-CR:446, L2V-TR:92, L2V-ART:57 and V3S-ART:57, and contradicts 'only at the endpoint/final time'."
+      },
+      {
+        "disposition": "supported_with_caveats",
+        "notes": "Independently recomputed from data/lab/b1/timeseries.csv and summary.csv: all 6 perturbed controls have endpoint 0.002604%–0.002692% (<0.003%), max 0.005127%–0.005170% (>0.003%), and 181–196 samples at t>0 below 0.003% (444–459 at or above). Substantively confirms L2V-TR:743, and Control E shows the data side discriminates; caveat (F3): verdict_b1() ignores its corr parameter (Control A).",
+        "statement": "In all 6 perturbed B1 controls (coarse, fine, fixed, half_step, large, small), the endpoint is below 0.003%, 181–196 samples at t>0 are below it, and the other samples are above it. That confirms the L2V-TR:743 correction."
+      },
+      {
+        "disposition": "supported_with_caveats",
+        "notes": "Substantively confirmed by independent inspection of TECHNICAL_REPORT.md:369,375-377, CLAIMS_REGISTER.md:563,705,708,710,712, data/lab/b6d/stage2d/ladder.csv (all 9 grids x 2 BCs), stage2d/ck_rows.csv (4 newly-run grids), stage2c/ladder.csv (S125_H20 x 2 BCs), and data/lab/b6c/configs.csv (G_r40 with Lrho=40). Caveats (F3): primary_checks.py fails open when solver CSVs are deleted (Control B), omits CR:563/G_r40 and b6c/configs.csv (Control C), omits checking 'stage2d' absence at TR:369 (Control D), and inspects ck_rows.csv (4 grids) instead of stage2d/ladder.csv (all 9 grids).",
+        "statement": "The S2-L70, L71 and L73 recorded corrections are supported by the cited live text (TR:369, 375–377; CR:705, 708, 710, 712) and by committed solver output. Stage 2d has h∈{0.16,0.20,0.25}, L_rho up to 96, L_z∈{100,120} and both boundary conditions; stage 2c contains S125_H20 and two boundary conditions."
+      },
+      {
+        "disposition": "unsupported",
+        "notes": "Directly refuted by the snapshot and by the author's own committed output (F1). sim/lab/d2_r31_b6dalg-t1226-cf809a/edits.py is present in the snapshot (19,586 bytes) and contains TR_EDITS for all 6 OD016 lines (440, 445, 477, 683, 793, 1117) plus TR_EDITS_EXTRA[1117], with every old substring matching live TECHNICAL_REPORT.md once. Moreover, the author's own committed items.csv rows 25–30 record 'edits.py present in snapshot: True', which AUTHOR_RESULT.json falsely quotes as 'False'.",
+        "statement": "edits.py (sim/lab/d2_r31_b6dalg-t1226-cf809a/edits.py), named by the task as a correction source, is absent from the snapshot. As a result, the six OD016 items have no recorded correction in the snapshot."
+      },
+      {
+        "disposition": "supported_with_caveats",
+        "notes": "Reproduced cleanly (0 mismatches, 9/9 controls detected, byte-identical to committed outputs). Caveat (F5): tally.py consumes needle_spec.csv emitted by build.py (disclosed in PREREG §6) and defaults any item missing from blockers.csv blindly to NEEDS-REWORDING without reading items_n78.csv (Tally Test 1).",
+        "statement": "The builder and the independent tally (no shared code) agree on persistence, quoted-text SHA-256 and class for all 33 items, and all 9 pre-registered negative controls are detected."
+      }
+    ],
+    "findings": [
+      {
+        "confidence": "high",
+        "evidence": "ls -la sim/lab/d2_r31_b6dalg-t1226-cf809a/ lists 10 files including edits.py (19,586 bytes). The author's own committed data/lab/known_defects_annex-t1230-774401/items.csv rows OD016-L440, L445, L477, L683, L793, L1117 (lines 25–30) literally record 'edits.py present in snapshot: True' in the note column (emitted by build.py:107-109), contradicting AUTHOR_RESULT.json claim 7 which quotes the field as 'False', PREREG.md §1 ('holds only README.md and check_r31.py'), ANNEX.md:23, and REPORT.md deviation 1. Inspecting sim/lab/d2_r31_b6dalg-t1226-cf809a/edits.py confirms TR_EDITS has entries for lines 440, 445, 477, 683, 793, and 1117 (plus TR_EDITS_EXTRA[1117]), and each old substring occurs exactly once on the corresponding live line of publication/2026-12/TECHNICAL_REPORT.md. Note also docs/lab/D2_R32_REPORT.md:61 (ledger.csv:15, OD016-RESTATE), which records that the edits.py texts are five-cell texts predating stage 5a/5b (with a seven-cell restatement held in sim/lab/d2_r33p_b6d7cell-t1226-c7633b/proposals.py).",
+        "finding": "False claim that sim/lab/d2_r31_b6dalg-t1226-cf809a/edits.py is absent from the snapshot, misquoting the author's own items.csv ('False' instead of 'True') and leaving all 6 OD016 items with 'no recorded correction' despite prepared corrections being present in edits.py.",
+        "id": "F1",
+        "requested_action": "Issue a dated, disclosed PREREG addendum correcting the false statement that edits.py is absent; update build.py to extract the prepared corrections for OD016-L440/L445/L477/L683/L793/L1117 verbatim from sim/lab/d2_r31_b6dalg-t1226-cf809a/edits.py (TR_EDITS and TR_EDITS_EXTRA[1117]) with exact locators and SHA-256 hashes while disclosing the recorded OD016-RESTATE caveat (D2_R32_REPORT.md:61: five-cell texts awaiting seven-cell restatement); pin edits.py in inputs_sha256_start/end.txt; regenerate all data files and update ANNEX.md, REPORT.md, and AUTHOR_RESULT.json.",
+        "severity": "critical",
+        "target": "research/track-d/known-defects-annex-t1230-774401/{PREREG.md,ANNEX.md,REPORT.md}, sim/lab/known_defects_annex-t1230-774401/build.py, data/lab/known_defects_annex-t1230-774401/items.csv, .lab/AUTHOR_RESULT.json"
+      },
+      {
+        "confidence": "high",
+        "evidence": "REPORT.md:28 states 'make verify and make replay-check were not run in this invocation because the time limit was reached'; AUTHOR_RESULT.json reports status='partial' with the same blocker. Reviewer independently ran both commands on the patched tree and both exited 0 (make verify: 30 passed, 0 failed; make replay-check: 82 passed, 0 failed, 11/11 boundary self-tests passed, --self-test-fail exited 1 as required).",
+        "finding": "Mandatory verification criterion unmet: make verify and make replay-check were not run by the author (task success criterion #8 and AGENTS.md).",
+        "id": "F2",
+        "requested_action": "After completing all revisions, run make verify and make replay-check on the final state and record their summary lines only (with toolchain versions) in REPORT.md and AUTHOR_RESULT.json.",
+        "severity": "major",
+        "target": "research/track-d/known-defects-annex-t1230-774401/REPORT.md, .lab/AUTHOR_RESULT.json"
+      },
+      {
+        "confidence": "high",
+        "evidence": "Executed discriminating controls in data/lab/scratch/review_r0_check.py against sim/lab/known_defects_annex-t1230-774401/primary_checks.py: (1) Control A mutated L2V-CR:446 correction_text in items.csv to 'holds ONLY at the endpoint and NEVER anywhere else, with max 99.9%' -> primary_checks.py still output CORRECTION-CONFIRMED because verdict_b1(item, corr, f) at lines 74–106 never reads corr (violating PREREG §5). (2) Control B deleted data/lab/b6d/stage2d/ck_rows.csv and data/lab/b6d/stage2c/ladder.csv in a scratch root -> primary_checks.py still output CORRECTION-CONFIRMED for N8-S2-L70, N8-S2-L71, N8-S2-L73 because verdict_s2 at lines 173–190 silently skips solver checks when solver_grids() returns 'MISSING' (failing open, violating TASK.json assumption 4). (3) Control C replaced 'G_r40' with 'REMOVED_GRID' on CLAIMS_REGISTER.md:563 -> N8-S2-L73 still output CORRECTION-CONFIRMED because S2_CLAIMS['N8-S2-L73'] (lines 125–136) never checks CR:563 (B6C-03) or data/lab/b6c/configs.csv (which confirms G_r40 has Lrho=40). (4) Control D appended '`sim/lab/b6d/stage2d/`' to TECHNICAL_REPORT.md:369 -> N8-S2-L73 still output CORRECTION-CONFIRMED because line 128 only checks absence of 'stage2c', not 'stage2d'. (5) data/lab/b6d/stage2d/ck_rows.csv holds only 4 newly-run grids (missing s=1 and S125_H20), whereas data/lab/b6d/stage2d/ladder.csv exists in the snapshot with all 9 converged grids x 2 BCs.",
+        "finding": "primary_checks.py has four discrimination/fail-open flaws: B1 checks ignore the proposed correction text, S2 checks fail open when solver files are missing, N8-S2-L73 omits CR:563/B6c-G_r40 and TR:369 stage2d checks, and stage-2d checks inspect the 4-grid ck_rows.csv instead of the complete 9-grid stage2d/ladder.csv.",
+        "id": "F3",
+        "requested_action": "(1) Make verdict_b1 inspect and validate the actual correction_text (rejecting exclusivity or mismatched numeric bounds); (2) make verdict_s2 fail closed (CORRECTION-NOT-DETERMINED) if required primary solver files are missing; (3) add CR:563 (B6C-03 / G_r40), data/lab/b6c/configs.csv (Lrho=40), and absence of 'stage2d' on TR:369 to N8-S2-L73, and verify all 9 stage-2d grids via data/lab/b6d/stage2d/ladder.csv (pinned in inputs_sha256_start/end.txt); (4) add negative controls in controls.py covering a mutated B1 correction_text and a mutated/missing S2 primary file.",
+        "severity": "major",
+        "target": "sim/lab/known_defects_annex-t1230-774401/primary_checks.py, sim/lab/known_defects_annex-t1230-774401/controls.py"
+      },
+      {
+        "confidence": "high",
+        "evidence": "TASK.json title/objective require 'one reader-facing entry per confirmed-live release-blocking item' with location, quoted defective text + SHA-256, defect class, source record line, recorded correction or verbatim recorded reason, gating OD/checker, and primary verdict (for ERROR-FOUND). ANNEX.md is 29 lines: its table omits quoted defective text, SHA-256, source record line, and gating OD/checker even for the 8 ERROR-FOUND items, collapses the other 25 items into 4 summary bullets referring readers to items.csv, and omits noting that C1A08-REG, S1-L46, and S2-L69 all have recorded proposed_wording corrections. In data/lab/prereview_defects-t1227-9a6c4f/ledger.csv, DIV-1 (:28), DIV-3 (:30), and DIV-4 (:31) leave new_string empty but explicitly identify string_origin as PROPOSED_CORRECTIONS.md PC-02c old, PC-04a old, and PC-08 old, whose verbatim new_string proposals are in the same ledger.csv at lines 21, 17, and 19 with identical target_file, target_line_recorded, and check_string_sha256 (DIV-4 is literally the same line and string as PC-08, yet items.csv/ANNEX.md say 'no recorded correction' for DIV-4 without cross-referencing PC-08). Finally, ANNEX.md:3 ('What this is.') has no classification label (violating success criterion #7), and ANNEX.md:19 tags mechanical CSV extractions as [DERIVATION] rather than [NUMERICAL_OBSERVATION].",
+        "finding": "ANNEX.md lacks per-item reader-facing entries for all 33 items, omits C2 r3 PC proposals quoted in ledger.csv for DIV-1/DIV-3/DIV-4 (including DIV-4 which duplicates PC-08), omits noting recorded corrections for NEEDS-REWORDING items, and has missing/misapplied claim classification labels.",
+        "id": "F4",
+        "requested_action": "Generate or expand ANNEX.md so every one of the 33 items has a complete reader-facing entry containing all fields specified in TASK.json objective; extract or explicitly cross-reference the C2 r3 PC proposals in ledger.csv (PC-02c, PC-04a, PC-08, noting any multi-part scope such as PC-03b/PC-04b/PC-04d per D1-r25 REPORT.md:133-144) for DIV-1, DIV-3, and DIV-4; label every statement/section in ANNEX.md with the appropriate classification (NUMERICAL_OBSERVATION with command for automated extractions/counts; MODEL_ASSUMPTION for snapshot authenticity).",
+        "severity": "major",
+        "target": "research/track-d/known-defects-annex-t1230-774401/ANNEX.md, sim/lab/known_defects_annex-t1230-774401/build.py, data/lab/known_defects_annex-t1230-774401/items.csv"
+      },
+      {
+        "confidence": "high",
+        "evidence": "(1) tally.py:49 uses cls.get(r['item'], 'NEEDS-REWORDING') without reading items_n78.csv; in reviewer Tally Test 1 (data/lab/scratch/review_r0_extra.py), removing DIV-1 from a scratch copy of blockers.csv caused tally.py to silently classify DIV-1 as NEEDS-REWORDING. (2) primary_checks.py:155-160 pools text from N8-S2-L70, N8-S2-L71, and S2-L69 when checking provenance of N8-S2-L73 substrings, and the two post-seal fixes to primary_checks.py are disclosed in REPORT.md without a dated PREREG addendum. (3) For L2V-ART:57 and L2V-TR:743, quoted_text (record anchor) differs slightly in span from correction_old (recorded only in note), and for L2V-TR:92 and L2V-TR:743 gating_as_recorded ends mid-word ('frozen by the r'), which was verified to be verbatim in blockers.csv:6-7.",
+        "finding": "Minor verification and bookkeeping weaknesses: tally.py defaults any item absent from blockers.csv to NEEDS-REWORDING without reading items_n78.csv; post-seal checker fixes lack a dated PREREG addendum; minor span/truncation annotations could be clearer for readers.",
+        "id": "F5",
+        "requested_action": "Update tally.py to read items_n78.csv directly and fail on any item missing from both blockers.csv and items_n78.csv; document all post-seal changes (edits.py and primary_checks.py) in a single dated PREREG addendum; add an explicit correction_old column (or note the anchor vs correction_old span) and mark the verbatim source truncation of blockers.csv:6-7 in ANNEX.md.",
+        "severity": "minor",
+        "target": "sim/lab/known_defects_annex-t1230-774401/tally.py, research/track-d/known-defects-annex-t1230-774401/{PREREG.md,ANNEX.md}"
+      }
+    ],
+    "independence_note": "Independently verified patch scope (all 17 files in .lab/PATCH.diff inside scope_paths, 0 edits to frozen/draft/register/checker files, 0 restricted-benchmark references), PREREG.md SHA-256, SHA256SUMS.txt, and all 20 input file SHA-256 digests. Independently re-ran build.py, primary_checks.py, tally.py, and controls.py twice in $LAB_SCRATCH/review_r0 and confirmed byte-identity with committed outputs. Wrote two independent Python audit scripts in $LAB_SCRATCH (review_r0_check.py, review_r0_audit.py, review_r0_extra.py) that: (a) independently verified persistence, line hits, SHA-256 hashes, correction locators, and reason locators for all 33 items against live target files and source CSVs; (b) inspected sim/lab/d2_r31_b6dalg-t1226-cf809a/edits.py and verified all 6 OD016 TR_EDITS entries against live TECHNICAL_REPORT.md; (c) independently recomputed all B1 primary figures from data/lab/b1/original.txt, timeseries.csv, and summary.csv and inspected live TR/CR lines plus B6d stage2d/ladder.csv, stage2d/ck_rows.csv, stage2c/ladder.csv, and B6c configs.csv for S2 items; (d) ran 6 new discriminating controls (Controls A–E on primary_checks.py and Tally Test 1 on tally.py); and (e) ran make verify and make replay-check locally (Apple clang 21.0.0, Python 3.14.8).",
+    "reproduced": [
+      {
+        "cmd": "grep '^diff --git ' .lab/PATCH.diff && shasum -a 256 -c PREREG.sha256.txt / SHA256SUMS.txt / inputs_sha256_start.txt",
+        "matched": true,
+        "notes": "All 17 files in PATCH.diff are new files strictly within scope_paths; PREREG.md, all 7 data outputs in SHA256SUMS.txt, and all 20 input files (including the 5 task-pinned inputs) match their recorded SHA-256 hashes."
+      },
+      {
+        "cmd": "python3 -I data/lab/scratch/review_r0_check.py (re-running build.py, primary_checks.py, tally.py, controls.py twice into $LAB_SCRATCH/review_r0 + Controls A–E)",
+        "matched": true,
+        "notes": "Pipeline reproduction matched committed items.csv, primary_checks.csv, independent_tally.csv, and controls.log byte-for-byte across both runs (33 items, 0 build errors, 8/8 CONFIRMED, 0 tally mismatches, 9/9 controls detected). However, inspecting sim/lab/d2_r31_b6dalg-t1226-cf809a/edits.py refuted claim 7, and reviewer Controls A–D exposed 4 discrimination/fail-open flaws in primary_checks.py (Control E passed)."
+      },
+      {
+        "cmd": "python3 -I data/lab/scratch/review_r0_audit.py && python3 -I data/lab/scratch/review_r0_extra.py",
+        "matched": true,
+        "notes": "Independent audit of all 33 items produced 0 mismatches on persistence, found_lines, quoted_text_sha256, and verified locators; B1 raw figures from original.txt and timeseries.csv matched; 0 restricted-benchmark references found in all 17 changed files; Tally Test 1 showed tally.py silently defaults an item removed from blockers.csv to NEEDS-REWORDING."
+      },
+      {
+        "cmd": "make verify && make replay-check",
+        "matched": true,
+        "notes": "Not run by author (F2). Independently executed on the patched tree (Apple clang 21.0.0, Python 3.14.8): make verify SUMMARY: 30 passed, 0 failed; make replay-check REPLAY REGRESSION CHECKS: 82 passed, 0 failed, BOUNDARY SELF-TEST SUMMARY: 11/11 discriminating controls passed, --self-test-fail exited 1 on 1/82 single-field corruption as required."
+      }
+    ],
+    "summary": "Verdict: revise. The author respected write scope and frozen-file governance (all 17 new files lie inside scope_paths, all 20 input SHA-256 pins match, no restricted-benchmark references appear), pre-registered before reading item texts, and produced deterministic, byte-reproducible persistence and B1/S2 data checks whose underlying persistence counts (31 PRESENT, 2 AMBIGUOUS) and substantive primary-evidence conclusions for the 8 ERROR-FOUND items hold under independent re-checking. However, four blocking issues require revision: (F1, critical) the claim that sim/lab/d2_r31_b6dalg-t1226-cf809a/edits.py is absent from the snapshot is false — edits.py IS present with prepared TR_EDITS for all 6 OD016 items, and the author's own committed items.csv literally records 'edits.py present in snapshot: True', which AUTHOR_RESULT.json misquotes as 'False'; (F2, major) mandatory make verify and make replay-check were not run by the author (reviewer ran both and confirmed they pass); (F3, major) discriminating controls show primary_checks.py ignores the proposed correction wording for B1 items, fails open when S2 solver CSVs are deleted, omits CR:563/G_r40 and TR:369 stage2d checks for N8-S2-L73, and inspects 4-grid ck_rows.csv instead of 9-grid stage2d/ladder.csv; (F4, major) ANNEX.md lacks per-item reader-facing entries for all 33 items, omits C2 r3 PC proposals from ledger.csv for DIV-1/DIV-3/DIV-4 (including DIV-4 duplicating PC-08), and has missing/misapplied claim labels. One minor finding (F5) notes tally.py's blind fallback to NEEDS-REWORDING, unaddended post-seal checker fixes, and source-truncation/span clarity.",
+    "verdict": "revise"
+  },
+  "note": "Recorded verbatim by the lab runner from its local invocation log, under owner decision OD-003 (option A). This record is provenance only. It does not change the status of any claim; claims-register updates require a reviewed lab PR.",
+  "revision_note": "This review is of an earlier revision whose patch is not the integrated one; the integrated revision has its own record."
+}

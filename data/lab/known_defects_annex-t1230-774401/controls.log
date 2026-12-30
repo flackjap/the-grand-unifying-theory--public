@@ -1,0 +1,16 @@
+DETECTED C1 corrupted string: ABSENT
+DETECTED C2 moved line: MOVED at 1155
+DETECTED C3 duplicated string: AMBIGUOUS
+DETECTED C4 swapped correction: clean=[] swapped=['L2V-CR:446', 'V3S-ART:57']
+DETECTED C5 fabricated locator: ['LOCATOR-MISMATCH PC-08 data/lab/prereview_defects-t1227-9a6c4f/ledger.csv:20']
+DETECTED C6 dropped item: ITEM-SET-MISMATCH n=32 missing=['DIV-1'] extra=[]
+DETECTED C7 flipped primary value: L2V-CR:446 -> CORRECTION-DISPUTED
+DETECTED C8 mutated input: pin check
+DETECTED C9 tally disagreement: clean=0 altered=['L2V-CR:446 persistence builder=MOVED tally=PRESENT']
+DETECTED C10 mutated B1 correction: L2V-CR:446 -> CORRECTION-DISPUTED
+DETECTED C11 solver file removed: ['CORRECTION-NOT-DETERMINED', 'CORRECTION-NOT-DETERMINED', 'CORRECTION-NOT-DETERMINED']
+DETECTED C12 CR:563 G_r40 removed: N8-S2-L73 -> CORRECTION-DISPUTED
+DETECTED C13 TR:369 stage2d appended: N8-S2-L73 -> CORRECTION-DISPUTED
+DETECTED C14 tally missing record: DIV-1 -> MISSING-RECORD; ['DIV-1 defect_class builder=S2 tally=MISSING-RECORD']
+DETECTED C15 edits.py correction mutated: ['OD016-L440']
+controls: 15/15 detected

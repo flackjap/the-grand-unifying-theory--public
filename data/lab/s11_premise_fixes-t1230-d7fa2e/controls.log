@@ -1,0 +1,22 @@
+C0_positive: expect=PASS checker_rc=0 failed_checks=- tally_rc=0 compare_rc=0 -> OK
+C1_mutated_old_text: expect=K1 checker_rc=1 failed_checks=K1,K9 tally_rc=1 compare_rc=1 -> OK
+C2_qualifier_absent_from_source: expect=K4 checker_rc=1 failed_checks=K4,K8,K9 tally_rc=1 compare_rc=1 -> OK
+C3_deleted_rider: expect=K2 checker_rc=1 failed_checks=K2,K3,K9 tally_rc=1 compare_rc=1 -> OK
+C4_added_positive_proposition: expect=K3 checker_rc=1 failed_checks=K3,K9 tally_rc=1 compare_rc=1 -> OK
+C5_swapped_unit_locator: expect=K1 checker_rc=1 failed_checks=K1 tally_rc=1 compare_rc=1 -> OK
+C6_changed_input_hash: expect=K6 checker_rc=1 failed_checks=K6 tally_rc=1 compare_rc=1 -> OK
+C7_qualifier_from_untagged_entry: expect=K5 checker_rc=1 failed_checks=K4,K5,K8,K9 tally_rc=1 compare_rc=1 -> OK
+C8_governing_quote_not_on_line: expect=K7:governing-quote checker_rc=1 failed_checks=K7:governing-quote tally_rc=1 compare_rc=1 -> OK
+C9_negation_stripped_qualifier: expect=K8 checker_rc=1 failed_checks=K8,K9 tally_rc=1 compare_rc=1 -> OK
+C10_empty_hash_manifest: expect=K6 checker_rc=1 failed_checks=K6 tally_rc=1 compare_rc=1 -> OK
+C11_pin_removed_from_manifest: expect=K6 checker_rc=1 failed_checks=K6 tally_rc=1 compare_rc=1 -> OK
+C12_duplicate_verdict_row: expect=K7:one-verdict checker_rc=1 failed_checks=K7:nine-units,K7:one-verdict tally_rc=1 compare_rc=1 -> OK
+C13_qualifier_wrong_position: expect=K9 checker_rc=1 failed_checks=K9 tally_rc=1 compare_rc=1 -> OK
+C14_tally_check_disagreement: expect=compare-nonzero compare_rc=1 -> OK
+C15_verdict_label_disagreement: expect=compare-nonzero compare_rc=1 -> OK
+C16_all_K6_records_removed: expect=compare-nonzero compare_rc=1 -> OK
+C17_one_K9_record_removed: expect=compare-nonzero compare_rc=1 -> OK
+C18_duplicate_checker_record: expect=compare-nonzero compare_rc=1 -> OK
+C19_checker_overall_fail: expect=compare-nonzero compare_rc=1 -> OK
+C20_checker_K9_fail_vs_tally_pass: expect=compare-nonzero compare_rc=1 -> OK
+negative controls detected: 20/20; positive control: PASS

@@ -1,0 +1,125 @@
+{
+  "schema": "gutlab-review-record/1",
+  "task_id": "t1230-d7fa2e",
+  "task_title": "Section 11 missing-premise units: independent re-adjudication and verified correction proposals for the nine technical-report units without recorded correction text (pre-registered, additive, read-onl",
+  "track": "D",
+  "task_author_provider": "claude",
+  "reviewer_provider": "codex",
+  "reviewer_model": "default",
+  "reviewer_session": "01a2c652-7ec0-7f40-9c00-7b802090f974",
+  "invocation_id": 818,
+  "reviewed_at": "2026-12-30T10:40:24+01:00",
+  "independence": "cross-provider",
+  "revision": 2,
+  "reviewed_patch_sha256": "9f0ec5b0030c0955f4e2a1daf9ff2eb04c24ae13c369e6beaa345028169a01bd",
+  "integrated_revision": false,
+  "commit_sha": null,
+  "pr": null,
+  "verdict": "revise",
+  "review": {
+    "verdict": "revise",
+    "summary": "The r2 checker and tally repairs reproduce successfully. The U020 quotient argument is mathematically sound under its stated premises. One substantive scope omission remains in U044, where the proposed numerical maxima lack their tested-grid restriction. The patch is additive and confined to the authorized paths.",
+    "findings": [
+      {
+        "id": "F1",
+        "severity": "major",
+        "target": "PROPOSALS.md U044, TR:1107, spec.json and verdicts.csv",
+        "finding": "DERIVATION — The replacement retains numerical upper bounds without limiting them to the tested stage-2a grids. Meeting a stopping rule alone does not specify the numerical regime in which those maxima were observed. This leaves a mandatory qualification missing under P2 and N3.",
+        "evidence": "The proposal says the cap moves X1 and X2 by at most 0.044 pp and X3 by at most 0.55 pp. CLAIMS_REGISTER.md:668 confines B6D-08 to the stage-2a reference solves with origin-centred Robin boundary and tolerance 1e-11. Register line 982 explicitly identifies six grids. REPORT_STAGE2.md:111 and :292 corroborate the measured maxima and tested regime. The U044 verdict's register_lines omit 668 and 982.",
+        "confidence": "high",
+        "requested_action": "Scope the maxima explicitly to the six tested stage-2a grids using register-supported wording. Cite the corresponding primary measurement and register lines, update the declared insertion and evidence, and rerun the checker, tally and controls. Preserve the four-quantity criterion and certificate qualifications already restored."
+      },
+      {
+        "id": "F2",
+        "severity": "minor",
+        "target": "PROPOSALS.md U051 and U044",
+        "finding": "DERIVATION — The insertion-only wording makes the updated certificate status unnecessarily ambiguous. U051 says that the others stay open before qualifying the first item as partly answered. U044 similarly retains the unqualified statement that the algebraic error stays unbounded and open before specifying the converged-solve exception.",
+        "evidence": "CLAIMS_REGISTER.md:1521 and :1523 distinguish the partly answered questions from the remaining uncertified solves. The proposed parentheticals contain these distinctions, but the main clauses still state the older general conclusions.",
+        "confidence": "medium",
+        "requested_action": "Where permitted by the sealed insertion-only rule, attach the restrictions directly to the affected subjects. Otherwise explicitly flag both sentences for editorial reconciliation before application."
+      }
+    ],
+    "reproduced": [
+      {
+        "cmd": "shasum -a 256 research/errata-proposals/s11-premise-fixes-t1230-d7fa2e/PREREG.md",
+        "matched": true,
+        "notes": "NUMERICAL_OBSERVATION — Digest 85c34b9d18275aeec9eab91f698461a728503d37f6c2925dd3341a0a7b27aff8 matches the seal."
+      },
+      {
+        "cmd": "sh sim/lab/s11_premise_fixes-t1230-d7fa2e/run_all.sh (twice in scratch copy), followed by comparison against submitted evidence",
+        "matched": true,
+        "notes": "NUMERICAL_OBSERVATION — Both invocations exited 0. Generated data and PROPOSALS.md matched the submission byte for byte. Checker 148/148, comparison 149/149 with zero disagreements, 20/20 negative controls detected, positive control passed."
+      },
+      {
+        "cmd": "python3 -I tally.py . <C13 inputs> <scratch tally> and python3 -I compare.py <C13 checks> <scratch tally> <C13 verdicts>",
+        "matched": true,
+        "notes": "NUMERICAL_OBSERVATION — Both exited 1 as expected. The tally identified N5-U031 and comparison rejected the failed OVERALL result."
+      },
+      {
+        "cmd": "grep -v ',K6' checks.csv > $LAB_SCRATCH/noK6.csv, followed by python3 -I compare.py",
+        "matched": true,
+        "notes": "NUMERICAL_OBSERVATION — Exit 1 with 149 expected and 134 found. An additional independent deletion of the U019 K1:unit-live record was rejected with 149 expected and 148 found."
+      },
+      {
+        "cmd": "make verify && make replay-check in scratch copy",
+        "matched": true,
+        "notes": "NUMERICAL_OBSERVATION — Both exited 0. Verification reported 30 passed and 0 failed. Replay passed, boundary controls passed 11/11, and intentional corruption produced 81 passed and 1 failed as required. Toolchain cache-write warnings occurred without changing these outcomes."
+      }
+    ],
+    "claim_dispositions": [
+      {
+        "statement": "U020's generalized-kernel nonpositive dimension exceeds the quotient contribution by one.",
+        "disposition": "supported",
+        "notes": "DERIVATION — From xp-verify/REPORT.md:63 and :71–74, the restricted form is diag(0,Q'). Under A3, Q' is nonzero. Removing the null direction gives exactly [Q'<0]. The wording judgment is reasonable under the dated correction at register line 1353."
+      },
+      {
+        "statement": "The U020 insertion satisfies M2 and M4.",
+        "disposition": "supported",
+        "notes": "DERIVATION — The inserted restriction occurs verbatim at register line 1353 and introduces no additional form-matrix assertion."
+      },
+      {
+        "statement": "The tally independently detects the C13 position mutation.",
+        "disposition": "supported",
+        "notes": "NUMERICAL_OBSERVATION — Reproduced with the generated C13 inputs."
+      },
+      {
+        "statement": "Comparison rejects missing checker records and inconsistent results.",
+        "disposition": "supported",
+        "notes": "NUMERICAL_OBSERVATION — The submitted controls and independent record deletion were detected."
+      },
+      {
+        "statement": "The checker, tally, determinism and control results reproduce.",
+        "disposition": "supported",
+        "notes": "NUMERICAL_OBSERVATION — Two complete scratch runs matched the submitted evidence."
+      },
+      {
+        "statement": "REPORT_STEP4.md:15 supports the U019 restriction.",
+        "disposition": "supported",
+        "notes": "DERIVATION — The cited primary record explicitly documents failure of the compactness premise in the stated function space."
+      },
+      {
+        "statement": "Repository regressions and replay controls pass.",
+        "disposition": "supported",
+        "notes": "NUMERICAL_OBSERVATION — Both requested make targets completed successfully in the scratch copy."
+      },
+      {
+        "statement": "Agreement on K9 establishes implementation agreement but leaves semantic sufficiency open.",
+        "disposition": "supported",
+        "notes": "DERIVATION — Both implementations use the same declared anchors in spec.json. U044 illustrates the remaining semantic limitation."
+      },
+      {
+        "statement": "All eight confirmed units have complete scope-restoring replacements.",
+        "disposition": "unsupported",
+        "notes": "DERIVATION — U044 still lacks the numerical regime governing its reported maxima. The eight-confirmed and one-disputed tally itself remains defensible."
+      },
+      {
+        "statement": "The preregistration preceded access to the audit rationale.",
+        "disposition": "not_checked",
+        "notes": "OPEN_QUESTION — The seal matches and the dated non-blind amendments are disclosed. The historical reading order cannot be independently established from the snapshot."
+      }
+    ],
+    "independence_note": "I independently examined the patch, sealed rules, register restrictions, primary-record quotations and proposed wording across all nine units. I re-derived the U020 form-index calculation, checked the finite-grid reasoning for U048, reran the pipeline twice and both requested repository checks, and tested missing-record rejection independently. The patch contains 22 new files within the declared scope and no changes to existing verification code or acceptance thresholds. No external scientific references were asserted in the author's reference list. This review concerns documentary scope fidelity only and makes no inference about the foundational hypothesis."
+  },
+  "note": "Recorded verbatim by the lab runner from its local invocation log, under owner decision OD-003 (option A). This record is provenance only. It does not change the status of any claim; claims-register updates require a reviewed lab PR.",
+  "revision_note": "This review is of an earlier revision whose patch is not the integrated one; the integrated revision has its own record."
+}

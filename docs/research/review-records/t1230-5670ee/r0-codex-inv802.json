@@ -1,0 +1,152 @@
+{
+  "schema": "gutlab-review-record/1",
+  "task_id": "t1230-5670ee",
+  "task_title": "Publication-readiness matrix successor (read-only, pre-registered): add the two merged cross-provider persistence checks t1229-1943fd and t1229-7a8fb1 to the 12-29 matrix and give per-row class change",
+  "track": "D",
+  "task_author_provider": "claude",
+  "reviewer_provider": "codex",
+  "reviewer_model": "default",
+  "reviewer_session": "01a2c5ce-0d83-72f1-829c-601abe9dabc3",
+  "invocation_id": 802,
+  "reviewed_at": "2026-12-30T08:15:44+01:00",
+  "independence": "cross-provider",
+  "revision": 0,
+  "reviewed_patch_sha256": "9a13fb45171379c6ebd569b1a44fa5e6e4a99f14d4c1164ade37b9293dfa2ef6",
+  "integrated_revision": false,
+  "commit_sha": null,
+  "pr": null,
+  "verdict": "revise",
+  "review": {
+    "verdict": "revise",
+    "summary": "The six reported class changes reproduce, and the counterfactual dependency counts agree with my independent reconstruction. The successor remains incomplete. Its independent tally fails with 77 disagreements, three inherited controls fail when run against the successor, and the new controls are absent from the submitted workflow. These are fixable verification failures. No manuscript defect or physics conclusion follows from them.",
+    "findings": [
+      {
+        "id": "R1",
+        "severity": "major",
+        "target": "sim/lab/readiness_matrix_successor-t1230-5670ee/tally.py and run_all.sh",
+        "finding": "The required independent verification of N7/N8 is missing. The successor runner exits 1.",
+        "evidence": "NUMERICAL_OBSERVATION — Re-running run_all.sh produced 'tally: DISAGREE (77 disagreements, 110 rows, 792 items)' and 'run_all failures: 1'. The submitted tally omits the 42 new items and 35 prior-item overrides. PREREG_SUCCESSOR.md §S7 requires independent recomputation of both.",
+        "confidence": "high",
+        "requested_action": "Implement the independent S4 override and N7/N8 tally specified in S7. Check every item, attachment, class and attribution, and require zero disagreements in both full runs."
+      },
+      {
+        "id": "R2",
+        "severity": "major",
+        "target": "sim/lab/readiness_matrix_successor-t1230-5670ee/controls.py:145–224 and matrix.py:1200–1221",
+        "finding": "Three inherited negative controls fail against the successor, beyond the author's reported omission of the control run.",
+        "evidence": "NUMERICAL_OBSERVATION — Running controls.py against the successor detected 12 of 15 controls. NC7a, NC9 and NC10 were missed. Their mutations produced the intended persistence or class changes, but each matrix invocation exited 1 because the deliberate mutation also caused class differences unrelated to N7/N8. The inherited assertions require exit 0. Re-running the three mutated inputs reproduced the attribution errors.",
+        "confidence": "high",
+        "requested_action": "Separate the inherited mutation tests from the comparison against the unmutated r3 baseline while preserving the original control assertions and the production attribution check. Document the failure and any necessary post-collection procedural amendment. Require all inherited controls to pass."
+      },
+      {
+        "id": "R3",
+        "severity": "major",
+        "target": "sim/lab/readiness_matrix_successor-t1230-5670ee/run_all.sh and controls.py",
+        "finding": "The runner omits all control execution, and the six preregistered successor controls have no durable implementation or results.",
+        "evidence": "DERIVATION — Given S7 and the task's mandatory negative-control criterion, the absence of NC14–NC19 and controls.log prevents acceptance. NUMERICAL_OBSERVATION — My scratch mutations detected all six expected effects, including an unresolved quote with no prior override and exit 3 for invalid review independence.",
+        "confidence": "high",
+        "requested_action": "Implement NC14–NC19 in the successor's scope, execute them and the inherited controls from run_all.sh, save controls.log, and propagate every failure."
+      },
+      {
+        "id": "R4",
+        "severity": "minor",
+        "target": "research/track-d/readiness-matrix-successor-t1230-5670ee/REPORT.md §4 and docs/lab/PUBLICATION_READINESS_2026-12-30.md",
+        "finding": "The submitted evidence lacks the two mandatory repository-check summaries.",
+        "evidence": "NUMERICAL_OBSERVATION — Both reports acknowledge the omission. My independent scratch runs returned exit 0 for make verify and make replay-check, including the required discriminating corruption control.",
+        "confidence": "high",
+        "requested_action": "Run both checks on the completed revision and record their summary lines only. Update the partial-status reports to reflect the actual verification outcome."
+      },
+      {
+        "id": "R5",
+        "severity": "minor",
+        "target": "sim/lab/readiness_matrix_successor-t1230-5670ee/run_all.sh:19–38",
+        "finding": "Several output-copy and checksum-generation failures can escape the runner's failure accounting.",
+        "evidence": "DERIVATION — The script uses set -u and accumulates FAIL explicitly. The output cp loop, SHA256SUMS.txt generation and final log copy lack failure checks. A failed copy can therefore leave a stale durable output while comparison of the two scratch runs succeeds.",
+        "confidence": "high",
+        "requested_action": "Check every required output write and checksum operation, verify the durable outputs against the generated manifest, and exit nonzero on any failure."
+      }
+    ],
+    "reproduced": [
+      {
+        "cmd": "sh sim/lab/readiness_matrix-t1229-1678d3/run_all.sh (scratch copy of required inputs and original scripts)",
+        "matched": true,
+        "notes": "NUMERICAL_OBSERVATION — Exit 0, run_all failures: 0. The regenerated matrix was byte-identical to committed r3."
+      },
+      {
+        "cmd": "python3 -I -B sim/lab/readiness_matrix_successor-t1230-5670ee/matrix.py --root . --out \"$LAB_SCRATCH/reg\" --no-n78",
+        "matched": true,
+        "notes": "NUMERICAL_OBSERVATION — Exit 0, 110 of 110 rows identical to r3."
+      },
+      {
+        "cmd": "sh sim/lab/readiness_matrix_successor-t1230-5670ee/run_all.sh (scratch copy)",
+        "matched": true,
+        "notes": "NUMERICAL_OBSERVATION — Reproduced the reported exit 1, 77 tally disagreements, eight byte-identical output comparisons, 113 unchanged input hashes and valid successor seal."
+      },
+      {
+        "cmd": "python3 -I -B sim/lab/readiness_matrix_successor-t1230-5670ee/controls.py . \"$LAB_SCRATCH/ctrl\" data/lab/readiness_matrix_successor-t1230-5670ee \"$LAB_SCRATCH/ctrl.log\" (scratch copy)",
+        "matched": false,
+        "notes": "NUMERICAL_OBSERVATION — 12 of 15 detected. NC7a, NC9 and NC10 failed the preregistered expectation."
+      },
+      {
+        "cmd": "Independent Python CSV and SHA-256 checks, followed by matrix.py --root . --out nc14 through nc19 on individually mutated scratch inputs",
+        "matched": true,
+        "notes": "NUMERICAL_OBSERVATION — All 19 N7 and 23 N8 quotes matched their recorded locators and hashes. Verdict flips and removals changed items_n78.csv. The corrupted first N8 quote became UNRESOLVED-PERSISTENCE without an override. Invalid independence exited 3."
+      },
+      {
+        "cmd": "make verify",
+        "matched": true,
+        "notes": "NUMERICAL_OBSERVATION — Scratch run exited 0. SUMMARY: 30 passed, 0 failed."
+      },
+      {
+        "cmd": "make replay-check",
+        "matched": true,
+        "notes": "NUMERICAL_OBSERVATION — Scratch run exited 0. Baseline 82/82 passed. The single-field corruption produced the required 81 passed, 1 failed and expected exit 1."
+      }
+    ],
+    "claim_dispositions": [
+      {
+        "statement": "The original workflow passes and regenerates the r3 matrix byte-for-byte.",
+        "disposition": "supported_with_caveats",
+        "notes": "NUMERICAL_OBSERVATION — Independently reproduced using the required input files in scratch. I did not establish the author's full-copy history or independently attribute every ancillary file difference."
+      },
+      {
+        "statement": "The disabled-source regression reproduces all 110 r3 classes.",
+        "disposition": "supported",
+        "notes": "NUMERICAL_OBSERVATION — Reproduced with --no-n78."
+      },
+      {
+        "statement": "Exactly six governing classes change under the sealed mapping.",
+        "disposition": "supported_with_caveats",
+        "notes": "NUMERICAL_OBSERVATION — Independent comparison identified TR:191:3.11, TR:456:4.8, TR:516:4.14, TR:574:4.20, TR:711:7.5 and S2. The submitted independent tally remains incomplete."
+      },
+      {
+        "statement": "The three NEEDS-REWORDING items are excluded from blockers.csv under the inherited inclusion rule, while the three N8 ERROR-FOUND items are included.",
+        "disposition": "supported",
+        "notes": "DERIVATION — The unchanged severity and tier filter accounts for the exclusions. S2-L69 has raw STALE-OR-SUPERSEDED, normalized to NEEDS-REWORDING. The report explains the exclusions as required."
+      },
+      {
+        "statement": "The sole-decision counterfactual counts are OD-006 1, OD-007 1, OD-010 1, OD-012 4, OD-013 2, OD-016 5 and OD-017 0.",
+        "disposition": "supported_with_caveats",
+        "notes": "CONDITIONAL_CONSTRUCTION — Independently reconstructed all 14 row identifiers from the emitted matrix and item data. OD-018 through OD-021 are absent from the snapshot register. Their external status and dependencies remain open questions."
+      },
+      {
+        "statement": "The successor preregistration was sealed before any N7/N8 verdict row was read.",
+        "disposition": "not_checked",
+        "notes": "The digest verifies, and the author documents the sequence. The supplied artifacts cannot independently establish historical read order."
+      },
+      {
+        "statement": "The N7 and N8 review records satisfy the sealed inclusion premises.",
+        "disposition": "supported",
+        "notes": "DERIVATION — Both specified local final records were inspected and contain accept, cross-provider and integrated_revision=true. This establishes the recorded inclusion premises only."
+      },
+      {
+        "statement": "The submitted changes remain within scope and preserve the existing class rules and frozen files.",
+        "disposition": "supported_with_caveats",
+        "notes": "The patch contains 24 scoped text files and is 517193 bytes. Comparison with the original matrix implementation showed the governing classifier preserved. The reported commands describe scratch writes and scoped outputs. No prohibited edit was identified. The historical execution trace was unavailable."
+      }
+    ],
+    "independence_note": "I independently reran both workflows and the disabled-source regression, compared the two matrices, verified all 42 current-text quote hashes and locators, reconstructed the sole-decision row sets, exercised all six new mutations, and diagnosed the three inherited control failures using their scratch inputs. I also ran the two required repository checks. I inspected the local preregistrations, addenda and final review records. No external scientific references were supplied. I did not independently reproduce the complete 792-item predecessor tally plus successor extensions, establish the historical sealing order, or re-adjudicate manuscript content. All conclusions concern procedural bookkeeping on this snapshot under the stated rules. No release clearance, review-status change, owner-decision resolution or physics inference is implied."
+  },
+  "note": "Recorded verbatim by the lab runner from its local invocation log, under owner decision OD-003 (option A). This record is provenance only. It does not change the status of any claim; claims-register updates require a reviewed lab PR.",
+  "revision_note": "This review is of an earlier revision whose patch is not the integrated one; the integrated revision has its own record."
+}

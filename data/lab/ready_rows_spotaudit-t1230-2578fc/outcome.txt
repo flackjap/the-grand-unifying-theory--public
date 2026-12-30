@@ -1,0 +1,32 @@
+Pre-registered filter outcomes (PREREG.md §7; bookkeeping reliability only, N3)
+===============================================================================
+
+TR (n=20 sampled without replacement from N=36 TR READY rows:
+    32 READY-WITH-DISCLOSED-LIMITATION + 4 READY-AS-LABELLED; 0 READY-AS-LABELLED drawn):
+  CONSISTENT:      19
+  NEEDS-REWORDING: 0
+  MISSING-PREMISE: 0
+  ERROR-FOUND:     1
+  NOT-DETERMINED:  0
+  DEFECTIVE total: 1 (ERROR-FOUND + MISSING-PREMISE)
+  OUTCOME (TR):    FILTER-UNDERMINED
+
+  Sensitivity (TR-03 borderline; see PREREG_ADDENDUM_R1.md):
+    The TR outcome rests on a single borderline unit (TR-03). Under the
+    alternative NEEDS-REWORDING reading (k=0 defective), TR becomes
+    FILTER-SUPPORTED with exact 95% upper bound K_upper = 3/36 (8.33%).
+
+ART (n=5 census of all N=5 ART READY-AS-LABELLED rows; 1 eligible sentence per row):
+  CONSISTENT:      2
+  NEEDS-REWORDING: 0
+  MISSING-PREMISE: 1
+  ERROR-FOUND:     2
+  NOT-DETERMINED:  0
+  DEFECTIVE total: 3 (ERROR-FOUND + MISSING-PREMISE)
+  OUTCOME (ART):   FILTER-UNDERMINED
+  Note (ART):      Even excluding MISSING-PREMISE (ART-02), 2/5 ERROR-FOUND
+                   (ART-04, ART-05) still triggers FILTER-UNDERMINED.
+
+N3 Scope: These outcomes evaluate bookkeeping reliability of the 2026-12-30
+readiness matrix READY classes only. They say nothing about physics, M-FLS,
+any model class, or the foundational Dynamic-Space Hypothesis.

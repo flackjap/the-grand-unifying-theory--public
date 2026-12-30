@@ -1,0 +1,151 @@
+{
+  "schema": "gutlab-review-record/1",
+  "task_id": "t1230-2578fc",
+  "task_title": "Independent seeded spot audit of READY-classified draft text (pre-registered, read-only): does the 12-30 readiness matrix's READY classification hold up against primary evidence?",
+  "track": "D",
+  "task_author_provider": "antigravity",
+  "reviewer_provider": "claude",
+  "reviewer_model": "claude-opus-5-5",
+  "reviewer_session": "4e5266c4-9824-4ff2-8110-01fe2695aa29",
+  "invocation_id": 823,
+  "reviewed_at": "2026-12-30T11:36:13+01:00",
+  "independence": "cross-provider",
+  "revision": 0,
+  "reviewed_patch_sha256": "ec83eb4f0bf308e7baa9107c8ec34a73b27e7e5d6738f073f74a6979fbcb94da",
+  "integrated_revision": false,
+  "commit_sha": null,
+  "pr": null,
+  "verdict": "revise",
+  "review": {
+    "verdict": "revise",
+    "summary": "The mechanics hold up. My own reimplementation of PREREG §§3–5 reproduces the 25-unit sample exactly (same rows, lines and sentence-hash prefixes, zero replacements). run_all.sh passes end to end and regenerates byte-identical outputs: seal OK, two clean runs identical, 143/143 quotes, mutation control rejected, bound self-test passed, input hashes equal at start and end. My exact-rational recomputation confirms K_upper = 5/36 (182/1683 > 0.05 ≥ 1703/34782). All four proposed wordings are insertion-only (checked with difflib). The patch touches only scope_paths. No pinned or frozen file changed, and no new file names the restricted benchmark. make verify (30 passed, 0 failed) and make replay-check (82 passed, 0 failed; 11/11 boundary controls; self-test-fail exits 1 as required) pass in a scratch copy.\n\nThe substantive problem is the TR result. FILTER-UNDERMINED for TR rests entirely on one contestable call, TR-03, and the report presents it as unconditional and as a \"primary-source contradiction\". TR-03's rule content matches CLAIMS_REGISTER.md:7 exactly. README.md:13 contradicts nothing in it: \"at least REVIEWED\" is compatible, and \"must cite a CLAIMS_REGISTER ID\" supports the [unreg] clause, which the author's own proposed wording concedes. The real defect is that the README is cited for one clause it lacks, the headline tier. Under PREREG §6 that fits NEEDS-REWORDING at least as well as ERROR-FOUND. With that reading TR would be FILTER-SUPPORTED with K_upper = 3/36. This sensitivity is not disclosed.\n\nThe ART outcome is robust: the stale banner in ART-05 alone triggers FILTER-UNDERMINED, and ART-04 is a defensible defect. ART-02's evidence is partly misread, though. There are also smaller errors: wrong rationale locators, a mislabelled TR population (32 + 4, not 36 of one class), and a post-hoc causal claim stated as DERIVATION. All of these can be fixed, so the verdict is revise.",
+    "findings": [
+      {
+        "id": "R1",
+        "severity": "major",
+        "target": "data/lab/ready_rows_spotaudit-t1230-2578fc/verdicts.csv (TR-03); REPORT.md §1, §4.1, §5; outcome.txt",
+        "finding": "The only TR defect, and so the whole TR FILTER-UNDERMINED outcome, rests on a borderline classification. The report calls it a 'Primary-source contradiction' and does not say the outcome depends on it. TR-03's normative content agrees with the register. The defect is an incomplete source attribution (the headline-tier clause is cited to a README that does not state it), which fits the PREREG's NEEDS-REWORDING definition ('editorial slippage relative to the register or primary record') at least as well as ERROR-FOUND.",
+        "evidence": "TECHNICAL_REPORT.md:40 states body ≥ REVIEWED-SAME-PROVIDER, headline = REVIEWED-CROSS-PROVIDER, and [unreg] statements ineligible. CLAIMS_REGISTER.md:7 states the same two tiers verbatim. README.md:13 says 'must cite a `CLAIMS_REGISTER` ID whose status is at least `REVIEWED`'. No status is literally 'REVIEWED', so the lowest qualifying status is REVIEWED-SAME-PROVIDER, which is consistent with clause 1. Clause 3 follows from the README because unregistered statements have no register ID; the author's own proposed wording says 'unregistered statements ineligible because they lack a register ID'. Only clause 2 (headline tier) is absent from the README, and absence is not contradiction. Reclassified, TR becomes 0 defective of 20, so FILTER-SUPPORTED with K_upper = 3/36 (bound.py's own k=0 benchmark).",
+        "confidence": "high",
+        "requested_action": "Add a sensitivity statement to the Executive Summary, §5 and outcome.txt: the TR outcome rests on a single unit, and under the alternative NEEDS-REWORDING reading TR would be FILTER-SUPPORTED with K_upper = 3/36. Retitle §4.1 from 'Primary-source contradiction' to 'source-attribution error (cited source lacks the headline-tier clause)'. Correct the TR-03 rationale, which wrongly counts the [unreg] clause as unsupported by the README. Either re-justify ERROR-FOUND explicitly against the PREREG §6 definitions or reclassify, and record whichever you do in a dated non-blind addendum. Do not change the PREREG itself."
+      },
+      {
+        "id": "R2",
+        "severity": "minor",
+        "target": "verdicts.csv (ART-02); REPORT.md §4.2",
+        "finding": "Part of the ERROR-FOUND evidence for ART-02 is misread or has no locator. (a) CLAIMS_REGISTER.md:749 says the J1.1 submission is 'not in this workspace', which describes the sanitized snapshot, yet it is used to claim the repository does not hold it. (b) The withheld review texts belong to records that exist in the repository, so 'holds the review records' is not contradicted by them. (c) The claim that B1, B2, C1a and B6 have 'no sealed pre-registration' has no verbatim locator. The genuine support is the stage-2d r2 gap with no accepting record (:1133) and the ESTABLISHED placeholders (10 counted). That reads more like MISSING-PREMISE than an outright contradiction. The ART outcome does not change: ART-05 alone triggers FILTER-UNDERMINED, and ≥2 defective units would as well.",
+        "evidence": "CLAIMS_REGISTER.md:749 says '...is **not in this workspace**'. CLAIMS_REGISTER.md:997 says 'the accepting cross-provider record ... exists, but its review text is **withheld**'. There is no locator for the pre-registration claim in the rationale or in the primary_locators. grep counts 10 occurrences of 'ESTABLISHED: ref needed' in the article, matching the author's figure.",
+        "confidence": "medium",
+        "requested_action": "Remove or rescope item (3) (workspace is not repository). Add verbatim locators for item (4) or drop it. Reconsider ERROR-FOUND versus MISSING-PREMISE for ART-02 and report the 3/5 figure with that caveat."
+      },
+      {
+        "id": "R3",
+        "severity": "minor",
+        "target": "REPORT.md lines 17, 20, 172; AUTHOR_RESULT claim 6; verdicts.csv ART-04 rationale",
+        "finding": "Wrong line locators in text that the quote checker does not cover. The post-hoc diagnosis cites sim/lab/d3_article/README.md:30 for 'the path exists in the repository', but that text is on line 33; line 30 is the [withdrawn: ID] row. The ART-04 rationale cites README.md:26 for headline enforcement, but line 26 is the table header; the [reg:] rule is on line 28. In an audit of provenance accuracy, these errors matter.",
+        "evidence": "grep -n 'path exists' sim/lab/d3_article/README.md gives line 33. sed -n 30p shows the '[withdrawn: ID]' row. sed -n 26,28p shows the header, the separator, then the [reg: ID, ID] row.",
+        "confidence": "high",
+        "requested_action": "Correct the locators to :33 and :28. Consider extending quote_check.py to cover quoted locators in the rationale and REPORT text, or state that rationale locators are not machine-checked."
+      },
+      {
+        "id": "R4",
+        "severity": "minor",
+        "target": "REPORT.md lines 13, 48, §7 scope sentence; AUTHOR_RESULT claims 1, 3, 7 and summary",
+        "finding": "The TR population is mislabelled as '36 READY-WITH-DISCLOSED-LIMITATION rows'. In fact it is 32 READY-WITH-DISCLOSED-LIMITATION plus 4 READY-AS-LABELLED rows. The selection itself is correct because it includes both classes, but none of the 4 TR READY-AS-LABELLED rows was drawn (probability about 3.1%), and the report does not disclose this.",
+        "evidence": "Class counts from matrix.csv: TR READY-WITH-DISCLOSED-LIMITATION 32, TR READY-AS-LABELLED 4 (TR:187:3.10, TR:668:7.1, TR:751:7.9, TR:1044:11), matching readiness-matrix REPORT.md:73. All 20 sampled TR rows carry READY-WITH-DISCLOSED-LIMITATION, and my reimplementation lists all 4 READY-AS-LABELLED rows among the 16 unsampled. C(32,20)/C(36,20) = 0.0309.",
+        "confidence": "high",
+        "requested_action": "Relabel the TR population as '36 TR READY rows (32 READY-WITH-DISCLOSED-LIMITATION + 4 READY-AS-LABELLED)' and note that the sample contains no TR READY-AS-LABELLED row."
+      },
+      {
+        "id": "R5",
+        "severity": "minor",
+        "target": "REPORT.md §1 (post-hoc bullet, line 20) and §6; AUTHOR_RESULT claim 6",
+        "finding": "The post-hoc diagnosis makes a causal claim, that path-only checks and claim/N3-focused audits 'caus[ed] the readiness matrix's READY roll-up to clear defective provenance/editorial rows', and labels it DERIVATION. No mechanism was tested; the 0/14 versus 4/4 split is a post-hoc partition with small counts, and the TR side contributes a single defect.",
+        "evidence": "REPORT.md:20 says '...causing the readiness matrix's READY roll-up to clear defective provenance/editorial rows'. The content/editorial partition is defined in §6 after the verdicts were known.",
+        "confidence": "medium",
+        "requested_action": "Reclassify the causal mechanism as HYPOTHESIS or OPEN_QUESTION, and keep the DERIVATION label for the descriptive counts only."
+      },
+      {
+        "id": "R6",
+        "severity": "suggestion",
+        "target": "PREREG.sha256.txt; REPORT.md §2.1",
+        "finding": "The seal-before-selection order cannot be checked from this snapshot, because there is no git history and file mtimes are not reliable. Only the hash integrity of PREREG.md can be confirmed. Separately, AUTHOR_RESULT claim 7 labels a measured hash equality as MODEL_ASSUMPTION; the authenticity premise is an assumption, but the start-equals-end equality is a NUMERICAL_OBSERVATION.",
+        "evidence": "shasum of PREREG.md equals c46511906a90...; the sealed_utc value is self-reported.",
+        "confidence": "high",
+        "requested_action": "State that the seal timing is self-attested, verifiable only from commit history at integration. Split claim 7 into a MODEL_ASSUMPTION (authenticity) and a NUMERICAL_OBSERVATION (hash equality)."
+      }
+    ],
+    "reproduced": [
+      {
+        "cmd": "bash sim/lab/ready_rows_spotaudit-t1230-2578fc/run_all.sh (outputs backed up to $LAB_SCRATCH/rev_backup first, then byte-compared)",
+        "matched": true,
+        "notes": "PREREG seal OK; two runs byte-identical and equal to sample.csv; QUOTE CHECK PASSED 25/25 units, 143/143 quotes; SELF-TEST PASSED (mutation rejected); BOUND SELF-TEST PASSED; TR and ART both FILTER-UNDERMINED; K_upper 5/36; input hashes unchanged. All six regenerated data files were byte-identical to the committed ones."
+      },
+      {
+        "cmd": "python3 -I data/lab/scratch/revscripts/mysel.py <root> (my own reimplementation of PREREG §§3–5)",
+        "matched": true,
+        "notes": "Population 36 TR / 5 ART; zero rows with no eligible sentence; same 20 TR rows in the same draw order, same per-row eligible counts, same line numbers and sentence SHA-256 prefixes for all 25 units."
+      },
+      {
+        "cmd": "python3 -I -c '<exact Fraction hypergeometric CDF, N=36, n=20, k=1, K=0..8>'",
+        "matched": true,
+        "notes": "P(X≤1|K=5) = 182/1683 = 0.10814 and P(X≤1|K=6) = 1703/34782 = 0.04896, so K_upper = 5. With k=0 (the alternative TR-03 reading), K_upper = 3."
+      },
+      {
+        "cmd": "python3 -I -c '<difflib opcode check: old_text vs proposed_wording>'",
+        "matched": true,
+        "notes": "TR-03, ART-02, ART-04 and ART-05 contain only 'insert' opcodes, so all four wordings are insertion-only."
+      },
+      {
+        "cmd": "Discriminating control: re-read primary records for the defect and spot-check units (README.md 1–13, CLAIMS_REGISTER.md 7/749/754/997/1133, D3_R5/R6 reports, posthoc.txt, C1-virial AUDIT.md 678–688)",
+        "matched": false,
+        "notes": "TR-01 (1.8707/1.9015/1.9263, p=2.437, Richardson +1.9389) and TR-02 (ratios 15.21–16.71, recomputed from the table) are confirmed CONSISTENT. ART-05 staleness is confirmed: r5 and r6 edits are not disclosed in the banner, whereas the TR preamble does log later passes, so TR-08 being CONSISTENT is a coherent standard. TR-03 contradiction is not confirmed: README.md:13 is compatible with the sentence (see R1). The wrong locator README.md:30 (should be :33) was found."
+      },
+      {
+        "cmd": "cd $LAB_SCRATCH/rev_make && make verify; make replay-check; ./sim/replay_f1_h1_i1_fixed_tqli --check --no-write",
+        "matched": true,
+        "notes": "make verify: SUMMARY: 30 passed, 0 failed. Replay check: REPLAY REGRESSION CHECKS: 82 passed, 0 failed (exit 0); BOUNDARY SELF-TEST SUMMARY: 11/11; self-test-fail exited 1 as required. Apple clang 21.0.0, Python 3.14.8."
+      }
+    ],
+    "claim_dispositions": [
+      {
+        "statement": "All 36 TR and 5 ART READY rows have an eligible sentence (0 replacements), and two clean runs of select.py reproduce the identical 25-unit sample.csv.",
+        "disposition": "supported",
+        "notes": "Reproduced by run_all.sh and by my own reimplementation. Caveat: the 36 TR rows are 32 READY-WITH-DISCLOSED-LIMITATION plus 4 READY-AS-LABELLED, not 36 of one class (R4)."
+      },
+      {
+        "statement": "All 25 verdicts are backed by 143/143 machine-verified verbatim line-checked quotes, and the mutation self-test rejects a corrupted quote.",
+        "disposition": "supported_with_caveats",
+        "notes": "Reproduced. Locators inside the rationale and REPORT prose are not machine-checked, and two of them are wrong (R3). A matching quote does not make the verdict correct (R1, R2)."
+      },
+      {
+        "statement": "TR: 19 CONSISTENT, 1 ERROR-FOUND (TR-03), 0 NOT-DETERMINED, giving FILTER-UNDERMINED.",
+        "disposition": "supported_with_caveats",
+        "notes": "The outcome rule is applied correctly to the verdict counts, but the only defect, TR-03, is a contestable classification. The README does not contradict the sentence; it omits one clause. Under a NEEDS-REWORDING reading TR is FILTER-SUPPORTED. The sensitivity must be disclosed (R1)."
+      },
+      {
+        "statement": "ART: 2 CONSISTENT, 3 ERROR-FOUND (ART-02, ART-04, ART-05), giving FILTER-UNDERMINED (3/5).",
+        "disposition": "supported_with_caveats",
+        "notes": "The outcome is robust: ART-05 (stale banner, confirmed against the D3_R5/R6 reports) alone triggers FILTER-UNDERMINED, and ART-04 (sole provenance tag points to a source lacking the rule) is a defensible defect. ART-02's evidence is partly misread, so 3/5 may be overstated in severity (R2)."
+      },
+      {
+        "statement": "Exact one-sided 95% hypergeometric upper bound K_upper = 5/36 for k=1, n=20, N=36.",
+        "disposition": "supported",
+        "notes": "Independently recomputed with exact rationals. The estimand is stated correctly. The bound depends on k, which depends on the TR-03 classification (k=0 gives 3/36)."
+      },
+      {
+        "statement": "Post hoc, 0/14 scientific-content TR units were defective, and all 4 defects were in editorial or [PROVENANCE] sentences that path-only checkers and claim/N3 audits do not content-check.",
+        "disposition": "supported_with_caveats",
+        "notes": "The descriptive counts follow from verdicts.csv. The cited checker locator is wrong (:30 should be :33), and the causal mechanism is asserted as DERIVATION without being tested (R3, R5)."
+      },
+      {
+        "statement": "All four pinned input files were unchanged from start to end.",
+        "disposition": "supported",
+        "notes": "I recomputed the hashes, which match the TASK.json values. Labelling a measured equality as MODEL_ASSUMPTION is a minor category misuse (R6)."
+      }
+    ],
+    "independence_note": "I am a Claude reviewer and did not write this work. I independently reimplemented the PREREG population, span, eligibility and seeded-selection rules from the PREREG text, without importing the author's select.py, and matched all 25 units. I re-ran run_all.sh after backing up its outputs, recomputed the hypergeometric bound with exact Fraction arithmetic, and checked that the proposed wordings are insertion-only. I re-read the primary sources for all 4 defect units (README.md, CLAIMS_REGISTER.md:7/117/749/754/997/1133, the D3_R5 and D3_R6 reports, the article preamble) and for spot-check units TR-01, TR-02, TR-08, TR-11, TR-17 and ART-01. I recounted matrix classes by doc, checked the prior-audit rows cited in the previously_audited column, grepped the patch for restricted-benchmark names, and ran make verify and make replay-check in a scratch copy. I did not verify the PREREG seal timing, which is not checkable without commit history, and I did not re-adjudicate the 13 remaining CONSISTENT units. All my reproduction artifacts are under data/lab/scratch/."
+  },
+  "note": "Recorded verbatim by the lab runner from its local invocation log, under owner decision OD-003 (option A). This record is provenance only. It does not change the status of any claim; claims-register updates require a reviewed lab PR.",
+  "revision_note": "This review is of an earlier revision whose patch is not the integrated one; the integrated revision has its own record."
+}

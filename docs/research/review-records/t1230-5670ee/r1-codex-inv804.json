@@ -1,0 +1,159 @@
+{
+  "schema": "gutlab-review-record/1",
+  "task_id": "t1230-5670ee",
+  "task_title": "Publication-readiness matrix successor (read-only, pre-registered): add the two merged cross-provider persistence checks t1229-1943fd and t1229-7a8fb1 to the 12-29 matrix and give per-row class change",
+  "track": "D",
+  "task_author_provider": "claude",
+  "reviewer_provider": "codex",
+  "reviewer_model": "default",
+  "reviewer_session": "01a2c5e0-b09a-7601-91b8-ee9933a35765",
+  "invocation_id": 804,
+  "reviewed_at": "2026-12-30T08:36:06+01:00",
+  "independence": "cross-provider",
+  "revision": 1,
+  "reviewed_patch_sha256": "4fb6534790799f4a1096df7e38702e83cfdcac239ff75fc1f5c6f58cd2f68ac6",
+  "integrated_revision": false,
+  "commit_sha": null,
+  "pr": null,
+  "verdict": "revise",
+  "review": {
+    "verdict": "revise",
+    "summary": "NUMERICAL_OBSERVATION: The 110-row regression, six class changes, 30 confirmed-live blockers, counterfactual map and 22 controls reproduce. DERIVATION: The report misstates the direct owner-decision dependency of three Section 2 errors, and the implementation truncates contrary evidence. The independent tally also misses a source-column corruption. These are fixable bookkeeping problems within this snapshot. No physics conclusion follows.",
+    "findings": [
+      {
+        "id": "R1",
+        "severity": "major",
+        "target": "matrix.py:816–829, blockers.csv, REPORT.md §3, docs/lab/PUBLICATION_READINESS_2026-12-30.md",
+        "finding": "DERIVATION: The three new Section 2 errors are incorrectly presented as directly gated by OD-006. The recorded source explicitly denies direct coverage. The implementation also violates S5's requirement to quote non-OD blocker evidence verbatim.",
+        "evidence": "N8 verdicts.csv records for S2-L70, S2-L71 and S2-L73 each contain a 623-character gating_pin_or_od field stating 'no OPEN OD covers these S2 lines directly (OD-006/007/010/017 are ID-level ODs on S2 cited register entries)'. The regex extracts only OD-006. matrix.py:829 truncates the evidence to 240 characters, ending mid-word at 'woul' and omitting the frozen pin and direct-coverage qualification. The publication summary says 'gated by OD-006'. In a scratch control removing the grouped ID references, all 110 governing classes and od_dependency.csv remained identical, while the three item-level OD assignments disappeared.",
+        "confidence": "high",
+        "requested_action": "Preserve the complete source field in blockers.csv. Distinguish the sealed regex result from direct item-level coverage and from section-level ID dependencies in both reports and the exported evidence. Preserve the sealed class calculation. If changing the mapping, disclose a dated addendum and provide the required comparison. Add a control for this qualified, grouped OD reference."
+      },
+      {
+        "id": "R2",
+        "severity": "minor",
+        "target": "sim/lab/readiness_matrix_successor-t1230-5670ee/tally_n78.py:189–202 and REPORT.md §3",
+        "finding": "NUMERICAL_OBSERVATION: The tally does not compare every column of items_n78.csv as claimed in Addendum 1 E2 and the report.",
+        "evidence": "The comparison tuple omits source. I changed only the first source cell from N7 to N8 in a complete scratch run, retaining item N7-N4-U023. tally.py exited 0 with AGREE, 0 disagreements, 110 rows, 834 items and 660 N7/N8 checks.",
+        "confidence": "high",
+        "requested_action": "Compare source against the independently derived source, reject duplicate item keys before constructing dictionaries, and add a source-corruption control. Regenerate the tally and its reported counts."
+      },
+      {
+        "id": "R3",
+        "severity": "minor",
+        "target": "research/track-d/readiness-matrix-successor-t1230-5670ee/REPORT.md §3",
+        "finding": "DERIVATION: The report overstates the availability of blocker assignments and the visibility of individual items in aggregate matrix columns.",
+        "evidence": "A CSV recount found 12 of 30 blockers with blocking=none, including V3S-ART:57, C1N-04-CELL and R24-L1424. The report says each item gives its blocking OD or checker. It also says all three excluded NEEDS-REWORDING items appear in worst_live_verdict and blocker. S1 has blocker=none and its worst verdict cites the earlier N6 source. S2's worst verdict cites N8-S2-L70, not L69.",
+        "confidence": "high",
+        "requested_action": "Report the 18 assigned and 12 unassigned items explicitly. Refer readers to items_n78.csv for individual evidence and describe the matrix columns as aggregates. Do not infer a missing decision or checker."
+      }
+    ],
+    "reproduced": [
+      {
+        "cmd": "sh sim/lab/readiness_matrix_successor-t1230-5670ee/run_all.sh (twice in scratch, followed by cmp of manifests)",
+        "matched": true,
+        "notes": "NUMERICAL_OBSERVATION: Both clean runs exited 0 and matched the submitted manifest exactly. Regression 110/110, zero tally disagreements, 22/22 controls, 113 unchanged input hashes, both seals OK. Initial launcher cache errors contaminated regression_r3.log and caused manifest comparisons to fail. Direct toolchain Python eliminated those warnings."
+      },
+      {
+        "cmd": "sh sim/lab/readiness_matrix-t1229-1678d3/run_all.sh in scratch, followed by cmp against committed matrix.csv",
+        "matched": true,
+        "notes": "NUMERICAL_OBSERVATION: run_all failures: 0, exit 0, matrix byte-identical."
+      },
+      {
+        "cmd": "python3 -I -B sim/lab/readiness_matrix_successor-t1230-5670ee/controls.py . <scratch-control-dir> <successor-output-dir> <scratch-log>",
+        "matched": true,
+        "notes": "NUMERICAL_OBSERVATION: 22 of 22 detected, exit 0. Used the complete durable output directory containing the manifest required by NC6."
+      },
+      {
+        "cmd": "make verify",
+        "matched": true,
+        "notes": "NUMERICAL_OBSERVATION: SUMMARY: 30 passed, 0 failed. Exit 0."
+      },
+      {
+        "cmd": "make replay-check",
+        "matched": true,
+        "notes": "NUMERICAL_OBSERVATION: 82 passed, 0 failed. Boundary controls 11/11. Corruption control 81 passed, 1 failed with expected exit 1. Overall exit 0."
+      },
+      {
+        "cmd": "make stage0-verify",
+        "matched": false,
+        "notes": "NUMERICAL_OBSERVATION: Additional repository check exited 2. Python 3.9.6 rejected the generator's Path | None annotation. No compatible newer Python was available on PATH. This is an operational failure outside the author's two required make targets."
+      },
+      {
+        "cmd": "python3 -I -B sim/lab/readiness_matrix_successor-t1230-5670ee/tally.py . <complete-run-copy-with-first-source-cell-changed> <scratch-tally.csv>",
+        "matched": false,
+        "notes": "NUMERICAL_OBSERVATION: An initial attempt using only durable files failed because section_reads.csv was absent. Retesting with a complete run exposed the missed source corruption. Exit 0, AGREE."
+      },
+      {
+        "cmd": "python3 -I -B sim/lab/readiness_matrix_successor-t1230-5670ee/matrix.py --root . --out alt (scratch N8 grouped-reference control)",
+        "matched": true,
+        "notes": "NUMERICAL_OBSERVATION: Removing the grouped indirect OD reference preserved all governing classes and the byte-identical counterfactual map. The three new errors lost their item-level OD-006 assignment."
+      }
+    ],
+    "claim_dispositions": [
+      {
+        "statement": "The disabled-source regression reproduces all 110 r3 classes.",
+        "disposition": "supported",
+        "notes": "NUMERICAL_OBSERVATION: Reproduced with zero differences and inherited tally agreement."
+      },
+      {
+        "statement": "Exactly six rows change governing class with the reported attribution.",
+        "disposition": "supported",
+        "notes": "NUMERICAL_OBSERVATION: The two limitation transitions, three OD-017 transitions and Section 2 live-error transition reproduce."
+      },
+      {
+        "statement": "The independent tally agrees on 110 rows, 834 items and 660 checks and compares every N7/N8 column.",
+        "disposition": "supported_with_caveats",
+        "notes": "NUMERICAL_OBSERVATION: Counts reproduce. The source column is unchecked. The disclosed limits on prior attachment and governing-class recomputation also apply."
+      },
+      {
+        "statement": "All 22 specified controls are detected.",
+        "disposition": "supported",
+        "notes": "NUMERICAL_OBSERVATION: Both the runner and standalone controls passed. The additional source corruption was missed."
+      },
+      {
+        "statement": "Addendum 1 E1 changes no production output on the unmutated snapshot.",
+        "disposition": "supported",
+        "notes": "NUMERICAL_OBSERVATION: All 16 comparisons were identical."
+      },
+      {
+        "statement": "Two full runs are byte-identical and the 113 input hashes remain unchanged.",
+        "disposition": "supported_with_caveats",
+        "notes": "NUMERICAL_OBSERVATION: Both clean invocations matched the submitted hashes. Launcher diagnostics can alter the captured regression log."
+      },
+      {
+        "statement": "There are 30 confirmed-live blockers and no unresolved blockers under the sealed inclusion rule.",
+        "disposition": "supported",
+        "notes": "DERIVATION: The reproduced inventory satisfies the inherited severity and tier filter. Twelve entries have no recorded OD or checker."
+      },
+      {
+        "statement": "The three Section 2 errors are gated directly by OD-006.",
+        "disposition": "unsupported",
+        "notes": "DERIVATION: The N8 source explicitly describes indirect ID-level dependencies and denies direct OD coverage. The sealed regex matches OD-006 mechanically."
+      },
+      {
+        "statement": "The single-decision counterfactual counts and absence of OD-018 through OD-021 from the snapshot register are as reported.",
+        "disposition": "supported",
+        "notes": "CONDITIONAL_CONSTRUCTION: Counts reproduce under S6. They resolve no owner decision."
+      },
+      {
+        "statement": "The unchanged original runner passes and reproduces the committed matrix.",
+        "disposition": "supported",
+        "notes": "NUMERICAL_OBSERVATION: Independently reproduced in scratch."
+      },
+      {
+        "statement": "make verify and make replay-check pass.",
+        "disposition": "supported",
+        "notes": "NUMERICAL_OBSERVATION: Both passed, including the expected corruption response."
+      },
+      {
+        "statement": "The original seal preceded collection of every N7/N8 verdict row.",
+        "disposition": "supported_with_caveats",
+        "notes": "DERIVATION: Both seals verify and the author records the order. The supplied artifacts cannot independently establish first-read chronology."
+      }
+    ],
+    "independence_note": "I independently compared the successor with the inherited class implementation, inspected the sealed rules and local source records, reran both pipelines and repository checks in scratch, recounted blocker assignments, and tested source corruption and indirect OD references. The patch adds 29 scoped files and does not modify frozen files, inherited checkers or acceptance thresholds. No external references were claimed. All conclusions concern publication bookkeeping on the supplied snapshot."
+  },
+  "note": "Recorded verbatim by the lab runner from its local invocation log, under owner decision OD-003 (option A). This record is provenance only. It does not change the status of any claim; claims-register updates require a reviewed lab PR.",
+  "revision_note": "This review is of an earlier revision whose patch is not the integrated one; the integrated revision has its own record."
+}

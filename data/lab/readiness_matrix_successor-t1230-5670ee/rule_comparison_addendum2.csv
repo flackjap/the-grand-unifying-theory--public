@@ -1,0 +1,17 @@
+file,comparison,detail
+blockers.csv,COLUMNS-APPENDED-ONLY,appended: od_ids_sealed_s5 od_ids_grouped_shorthand source_denies_direct_od_coverage od_reference_reading blocking_assignment; record_evidence completed for: N8-S2-L70 N8-S2-L71 N8-S2-L73
+class_changes.csv,IDENTICAL,
+class_vs_r3.csv,IDENTICAL,
+content_checks.csv,IDENTICAL,
+corrections.csv,IDENTICAL,
+items.csv,IDENTICAL,
+items_n78.csv,COLUMNS-APPENDED-ONLY,appended: source_blocker_field od_ids_sealed_s5 od_ids_grouped_shorthand source_denies_direct_od_coverage od_reference_reading; record_evidence completed for: none
+matrix.csv,IDENTICAL,
+n78_sources.csv,IDENTICAL,
+od_blocks.csv,IDENTICAL,
+od_dependency.csv,IDENTICAL,
+rule_comparison.csv,IDENTICAL,
+section_reads.csv,IDENTICAL,
+source_records.csv,IDENTICAL,
+totals.csv,IDENTICAL,
+verdict_sources.csv,IDENTICAL,

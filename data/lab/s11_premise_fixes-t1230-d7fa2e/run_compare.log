@@ -1,0 +1,5 @@
+checker run 1 sha256: 9019c2d5ff0e3f09d129f02dd2fb8362389cab9604d5106f0e27260f3fb50f1c
+checker run 2 sha256: 9019c2d5ff0e3f09d129f02dd2fb8362389cab9604d5106f0e27260f3fb50f1c
+determinism: IDENTICAL
+tally determinism: IDENTICAL
+checker records expected/found: 161/161; checker-vs-tally disagreements: 0

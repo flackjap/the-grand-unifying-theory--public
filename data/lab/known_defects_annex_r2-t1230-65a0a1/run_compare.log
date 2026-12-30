@@ -1,0 +1,16 @@
+run_compare: two independent builds of sim/lab/known_defects_annex_r2-t1230-65a0a1/build.py from the pinned inputs
+IDENTICAL items.csv c55ef2b353e6d1761d53c148537c953535bd14b570a650d6569e5133291c90b3
+IDENTICAL verdicts.csv 55f14ac3f2b9d324fff4fc2fea6fec0cb24bc7db794cb107c851a9dd820ac0f5
+IDENTICAL concordance.csv 196d8474366c45aa0f59dfe8df71877f6664cb82499a899bc0da4a726c03a9f2
+IDENTICAL class_changes.csv 13266c2c473bdc777104c1ebd219a1fbe8edfd4989053bcecce0918bee5ac0b5
+IDENTICAL nonblocking.csv 3e6ccd9062d7402522ccd9b0a642c6caa88fd0850ad4fe1ae0e3b73ed4697047
+IDENTICAL summary.txt 8aa7760e8e9d170e04faa5a398d5080735e7f87d8c63e8b8fc84b2ae4317b80b
+IDENTICAL ANNEX_R2.md 7d199bd5146e590265f3e9cf35c80357f869bd58423fd77ee815de797e67ba3f
+run_compare: BYTE-IDENTICAL (7/7)
+pre-install IDENTICAL items.csv
+pre-install IDENTICAL verdicts.csv
+pre-install IDENTICAL concordance.csv
+pre-install IDENTICAL class_changes.csv
+pre-install IDENTICAL nonblocking.csv
+pre-install IDENTICAL summary.txt
+pre-install IDENTICAL ANNEX_R2.md

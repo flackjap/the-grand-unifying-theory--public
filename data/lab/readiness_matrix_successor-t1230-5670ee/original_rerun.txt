@@ -1,0 +1,7 @@
+original t1229-1678d3 run_all.sh, unchanged, run on a full scratch copy of the current snapshot (to leave the committed originals untouched)
+summary line: run_all failures: 0
+exit status: 0
+matrix.csv classes: byte-identical to committed r3 matrix.csv
+differences vs committed r3 outputs: source_records.csv and input-hash lists only (review records for t1228-1494b9 r0/r1 and t1229-41a940 r0/r1 now committed; 97 vs 93 hashed inputs)
+revision 1 (2026-12-30): re-run again, unchanged, on a fresh full scratch copy of the current snapshot: summary line 'run_all failures: 0', exit status 0, matrix.csv byte-identical to committed r3 matrix.csv
+revision 2 (2026-12-30): re-run again, unchanged, on a fresh full scratch copy of the current snapshot: summary line 'run_all failures: 0', exit status 0, matrix.csv byte-identical to committed r3 matrix.csv

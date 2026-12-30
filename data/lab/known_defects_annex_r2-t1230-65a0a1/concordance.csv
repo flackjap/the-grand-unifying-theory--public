@@ -1,0 +1,6 @@
+location,spot_unit,spot_verdict,census_unit,census_verdict,audit_class_agreement,audit_defectiveness_agreement,reradj_verdict,reradj_vs_spot_class,reradj_vs_spot_defectiveness,reradj_vs_census_class,reradj_vs_census_defectiveness,overlap
+TR:40,TR-03,ERROR-FOUND,,,n/a,n/a,ERROR-FOUND,AGREE,AGREE,n/a,n/a,no
+ART:9,ART-05,ERROR-FOUND,,,n/a,n/a,CONSISTENT,DISAGREE,DISAGREE,n/a,n/a,no
+ART:99,ART-04,ERROR-FOUND,P24,ERROR-FOUND,AGREE,AGREE,ERROR-FOUND,AGREE,AGREE,AGREE,AGREE,yes
+ART:103,,,P25,MISSING-PREMISE,n/a,n/a,MISSING-PREMISE,n/a,n/a,AGREE,AGREE,no
+ART:125,ART-02,MISSING-PREMISE,P33,MISSING-PREMISE,AGREE,AGREE,MISSING-PREMISE,AGREE,AGREE,AGREE,AGREE,yes

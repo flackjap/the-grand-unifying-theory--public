@@ -1,0 +1,10 @@
+units: 33; tags: 33
+counts: CONSISTENT=24, NEEDS-REWORDING=6, MISSING-PREMISE=2, ERROR-FOUND=1, NOT-DETERMINED=0
+defective (ERROR-FOUND + MISSING-PREMISE): 3 -> P24(L99:ERROR-FOUND), P25(L103:MISSING-PREMISE), P33(L125:MISSING-PREMISE)
+needs-rewording (reported separately): P02, P08, P13, P16, P29, P32
+census outcome (PREREG §5): PROVENANCE-UNDERMINED
+defective units NEW vs annex and release-blocking list: 3/3 (P24, P25, P33)
+of which not listed in the 12-30 spot audit either: P25
+spot-audit hypothesis (PREREG §5 rule): CONFIRMED-FOR-THIS-POPULATION
+borderline units (sensitivity in REPORT): 19 (P01, P02, P03, P06, P08, P10, P12, P13, P16, P17, P20, P21, P24, P25, P26, P29, P31, P32, P33)
+not-determined > 3: no

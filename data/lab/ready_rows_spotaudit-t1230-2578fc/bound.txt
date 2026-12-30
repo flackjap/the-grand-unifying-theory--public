@@ -1,0 +1,40 @@
+Exact finite-population (hypergeometric) one-sided 95% upper bound (PREREG.md §8)
+==================================================================================
+
+Estimand (TR): K (and proportion p = K / 36) = the number (proportion) of TR READY
+rows among the N = 36 eligible TR READY rows (32 READY-WITH-DISCLOSED-LIMITATION +
+4 READY-AS-LABELLED) whose randomly chosen eligible sentence (under the pre-registered
+uniform-within-row sentence draw) is DEFECTIVE (ERROR-FOUND or MISSING-PREMISE).
+
+Population size N_pop:  36 (32 READY-WITH-DISCLOSED-LIMITATION + 4 READY-AS-LABELLED; all >= 1 eligible)
+Evaluated sample n:     20 (NOT-DETERMINED = 0; 0 of 4 TR READY-AS-LABELLED drawn, p = 52/1683 = 3.09%)
+Observed defective k:   1 (1 ERROR-FOUND, 0 MISSING-PREMISE)
+Observed sample rate:   1/20 = 0.050000 (5.00%)
+Confidence level:       95% one-sided (exact alpha = 0.05 = 1/20)
+
+Exact 95% upper bound K_upper: 5 / 36 (0.138889 = 13.89%)
+  P(X <= 1 | N=36, K=5, n=20) = 0.10814023 (> 0.05; exact 182/1683)
+  P(X <= 1 | N=36, K=6, n=20) = 0.04896211 (<= 0.05; exact 1703/34782)
+
+Exact lower-tail table P(X <= k | N=36, K, n=20):
+  K= 1 ( 2.78%): P(X <= 1) = 1.00000000
+  K= 2 ( 5.56%): P(X <= 1) = 0.69841270
+  K= 3 ( 8.33%): P(X <= 1) = 0.41456583
+  K= 4 (11.11%): P(X <= 1) = 0.22103387
+  K= 5 (13.89%): P(X <= 1) = 0.10814023 <-- K_upper (95% UCB)
+  K= 6 (16.67%): P(X <= 1) = 0.04896211 <-- first rejected (<= 0.05)
+  K= 7 (19.44%): P(X <= 1) = 0.02055661
+  K= 8 (22.22%): P(X <= 1) = 0.00798636
+  K= 9 (25.00%): P(X <= 1) = 0.00285565
+
+Sensitivity (TR-03 reclassified to NEEDS-REWORDING -> k = 0; PREREG_ADDENDUM_R1.md):
+  Exact 95% upper bound K_upper(k=0): 3 / 36 (0.083333 = 8.33%)
+  P(X = 0 | N=36, K=3, n=20) = 0.07843137 (> 0.05; exact 4/51)
+  P(X = 0 | N=36, K=4, n=20) = 0.03089721 (<= 0.05; exact 52/1683)
+  Filter outcome under k=0: FILTER-SUPPORTED
+
+ART (census of all N=5 ART READY-AS-LABELLED rows; 1 eligible sentence sampled per row):
+  Observed defective rows: 3 / 5 (60.00%: 2 ERROR-FOUND, 1 MISSING-PREMISE)
+  Excluding MISSING-PREMISE (ART-02): 2 / 5 (40.00% ERROR-FOUND; still FILTER-UNDERMINED)
+  Note: all 5 ART READY rows were audited (no between-row sampling uncertainty;
+  within-row sentence sampling remains for multi-sentence rows).

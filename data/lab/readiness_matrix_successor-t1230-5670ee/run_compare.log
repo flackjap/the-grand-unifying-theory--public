@@ -1,0 +1,38 @@
+input hashes (start): ok
+regression --no-n78: ok (regression (--no-n78): 110 of 110 rows identical to r3, 0 different)
+inherited tally (regression, --no-n78): ok
+run 1: ok
+run 2: ok
+independent tally (run 1): ok
+independent tally (run 2): ok
+tally run 1: summary,all,AGREE,,0 disagreements
+tally run 2: summary,all,AGREE,,0 disagreements
+independent_tally.csv IDENTICAL across runs
+control-copy run on unmutated snapshot: ok
+Addendum-1 E1 rule comparison: all outputs IDENTICAL
+a2-off run (revision-1 format): ok
+Addendum-2 rule comparison: ok
+blockers.csv IDENTICAL 5cb85afc491d84d1b0fd01c43d937e63789aec546f1c5d344da8653a4aa868b2
+class_changes.csv IDENTICAL 7ffe3b9812b3af538088a36b075a375ddb8e340b8bedbca14a3c82db1610d814
+class_vs_r3.csv IDENTICAL 508a33fcee05ecb16168a23fafab0021f648adb7c72dfbf1c8e43c5b44d9db45
+content_checks.csv IDENTICAL b21ba157e9740d06e37fa78221113d2f12489e4ac5fb53adeb8d5edaa1d3e3df
+corrections.csv IDENTICAL 86081a81d27d7a5367970d07087ada9a54775f5c9842c8c4a9cb78667d20fa8b
+items.csv IDENTICAL d4e0d32b98aff05f66ea4b00ed555556072015b057ed7c075b8db8efd1e93efa
+items_n78.csv IDENTICAL cc89d1e8eb9648c1300e130aea23f5f43b777ab7267d7d996d3bae6178fa57fb
+matrix.csv IDENTICAL c05550abef652925a7e859bb7f92bfa788dc758a2dffb4b6d9418ff44a23f816
+n78_sources.csv IDENTICAL 0f23a39d0e4c9f31a813072a56574d909176def93f16817b848af1b0abd0ec6a
+od_blocks.csv IDENTICAL 579f395300d2f75bbd27ee04837ff9d5af7fc59942515b94e9f7028d4fec5233
+od_dependency.csv IDENTICAL c07c6a0c276fd73a35efc453ba93f48c808b5499500b286b360c71ae5b52fc66
+rule_comparison.csv IDENTICAL fac0579dd38f0a735804dc676b38a1401a0952d781b485b021df743f55d99517
+section_reads.csv IDENTICAL d8f60b222c6406f636f6a8160a5f63ed8a186b22b3e665338f628e5ad1333998
+source_records.csv IDENTICAL f159ce21c9a25739d14c600cd9267f21b0deb470a37b6db85df8f3204b9b01a4
+totals.csv IDENTICAL 85f6a3070b9478e701916062151a23127fe4ac24ed1368862eecc543dcab1bb2
+verdict_sources.csv IDENTICAL 5f52a8833829b507ff6efc6f987b60c4ba7c1180c1b0f11728bfc19b6d8fc40a
+negative controls NC1-NC24: ok
+controls: 26 of 26 detected (NC1=ok NC2=ok NC3=ok NC3b=ok NC4=ok NC5=ok NC7a=ok NC7b=ok NC8=ok NC9=ok NC10=ok NC11=ok NC12=ok NC13=ok NC14=ok NC15=ok NC16=ok NC17=ok NC18=ok NC19=ok NC20=ok NC21=ok NC22=ok NC23=ok NC24=ok NC6=ok)
+input hashes (end): ok
+input hashes: unchanged (113 files)
+seal PREREG_SUCCESSOR.md: OK
+seal PREREG_SUCCESSOR_ADDENDUM_1.md: OK
+seal PREREG_SUCCESSOR_ADDENDUM_2.md: OK
+run_all failures: 0

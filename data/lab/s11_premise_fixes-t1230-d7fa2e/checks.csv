@@ -1,0 +1,162 @@
+unit_id,check,result,detail
+N5-U019,K7:one-verdict,PASS,MISSING-PREMISE-CONFIRMED
+N5-U019,K1:unit-live,PASS,line=1076
+N5-U019,K7:governing-quote,PASS,reg:1020
+N5-U019,K7:governing-owned,PASS,
+N5-U019,K7:primary-quote,PASS,3 quotes / 3 locators
+N5-U019,K7:omitted-stated,PASS,
+N5-U020,K7:one-verdict,PASS,MISSING-PREMISE-CONFIRMED
+N5-U020,K1:unit-live,PASS,line=1077
+N5-U020,K7:governing-quote,PASS,reg:1353
+N5-U020,K7:governing-owned,PASS,
+N5-U020,K7:primary-quote,PASS,4 quotes / 4 locators
+N5-U020,K7:omitted-stated,PASS,
+N5-U031,K7:one-verdict,PASS,MISSING-PREMISE-CONFIRMED
+N5-U031,K1:unit-live,PASS,line=1091
+N5-U031,K7:governing-quote,PASS,reg:673
+N5-U031,K7:governing-owned,PASS,
+N5-U031,K7:primary-quote,PASS,1 quotes / 1 locators
+N5-U031,K7:omitted-stated,PASS,
+N5-U032,K7:one-verdict,PASS,MISSING-PREMISE-CONFIRMED
+N5-U032,K1:unit-live,PASS,line=1092
+N5-U032,K7:governing-quote,PASS,reg:691
+N5-U032,K7:governing-owned,PASS,
+N5-U032,K7:primary-quote,PASS,2 quotes / 3 locators
+N5-U032,K7:omitted-stated,PASS,
+N5-U035,K7:one-verdict,PASS,MISSING-PREMISE-CONFIRMED
+N5-U035,K1:unit-live,PASS,line=1095
+N5-U035,K7:governing-quote,PASS,reg:695
+N5-U035,K7:governing-owned,PASS,
+N5-U035,K7:primary-quote,PASS,2 quotes / 2 locators
+N5-U035,K7:omitted-stated,PASS,
+N5-U044,K7:one-verdict,PASS,MISSING-PREMISE-CONFIRMED
+N5-U044,K1:unit-live,PASS,line=1107
+N5-U044,K7:governing-quote,PASS,reg:667
+N5-U044,K7:governing-owned,PASS,
+N5-U044,K7:primary-quote,PASS,5 quotes / 4 locators
+N5-U044,K7:omitted-stated,PASS,
+N5-U047,K7:one-verdict,PASS,MISSING-PREMISE-CONFIRMED
+N5-U047,K1:unit-live,PASS,line=1110
+N5-U047,K7:governing-quote,PASS,reg:719
+N5-U047,K7:governing-owned,PASS,
+N5-U047,K7:primary-quote,PASS,1 quotes / 1 locators
+N5-U047,K7:omitted-stated,PASS,
+N5-U048,K7:one-verdict,PASS,MISSING-PREMISE-DISPUTED
+N5-U048,K1:unit-live,PASS,line=1114
+N5-U048,K7:governing-quote,PASS,reg:1123
+N5-U048,K7:governing-owned,PASS,
+N5-U048,K7:primary-quote,PASS,2 quotes / 2 locators
+N5-U048,K7:already-present,PASS,on the tested finite grids
+N5-U051,K7:one-verdict,PASS,MISSING-PREMISE-CONFIRMED
+N5-U051,K1:unit-live,PASS,line=1117
+N5-U051,K7:governing-quote,PASS,reg:1521
+N5-U051,K7:governing-owned,PASS,
+N5-U051,K7:primary-quote,PASS,2 quotes / 2 locators
+N5-U051,K7:omitted-stated,PASS,
+ALL,K7:nine-units,PASS,9
+ALL,K6:manifest-complete,PASS,missing=[] extra=[] dup=[] bad=0
+ALL,K6:data/lab/d2_s11_xverify-t1224-9232a3/units.csv,PASS,
+ALL,K6:data/lab/known_defects_annex-t1230-774401/items.csv,PASS,
+ALL,K6:data/lab/readiness_matrix_successor-t1230-5670ee/blockers.csv,PASS,
+ALL,K6:publication/2026-12/CLAIMS_REGISTER.md,PASS,
+ALL,K6:publication/2026-12/TECHNICAL_REPORT.md,PASS,
+ALL,K6:research/track-b/B4k-krein-index/REPORT_STEP4.md,PASS,
+ALL,K6:research/track-b/B4k-krein-index/REPORT_STEP5.md,PASS,
+ALL,K6:research/track-b/B4k-krein-index/xp-verify/REPORT.md,PASS,
+ALL,K6:research/track-b/B6c-two-body-force-convergence/REPORT.md,PASS,
+ALL,K6:research/track-b/B6d-two-body-solver-control/REPORT_STAGE2.md,PASS,
+ALL,K6:research/track-b/B6d-two-body-solver-control/REPORT_STAGE2B.md,PASS,
+ALL,K6:research/track-b/B6d-two-body-solver-control/REPORT_STAGE2D.md,PASS,
+ALL,K6:research/track-b/B6d-two-body-solver-control/alg-bound-s5a-t1226-4862d7/REPORT.md,PASS,
+ALL,K6:research/track-d/known-defects-annex-t1230-774401/ANNEX.md,PASS,
+ALL,M5:one-proposal-per-confirmed,PASS,"N5-U019,N5-U020,N5-U031,N5-U032,N5-U035,N5-U044,N5-U047,N5-U051"
+N5-U019,K1:old-text,PASS,line=1076
+N5-U019,K2:insertion-only,PASS,blocks=1
+N5-U019,K4:q0,PASS,reg:673 verbatim
+N5-U019,K5:q0,PASS,RESTRICTION
+N5-U019,K8:q0,PASS,
+N5-U019,K4:q1,PASS,reg:1020 verbatim
+N5-U019,K5:q1,PASS,RESTRICTION
+N5-U019,K8:q1,PASS,
+N5-U019,K9:bound,PASS,
+N5-U019,K3:covered,PASS,
+N5-U020,K1:old-text,PASS,line=1077
+N5-U020,K2:insertion-only,PASS,blocks=1
+N5-U020,K4:q0,PASS,reg:1353 verbatim
+N5-U020,K5:q0,PASS,RESTRICTION
+N5-U020,K8:q0,PASS,
+N5-U020,K9:bound,PASS,
+N5-U020,K3:covered,PASS,
+N5-U031,K1:old-text,PASS,line=1091
+N5-U031,K2:insertion-only,PASS,blocks=1
+N5-U031,K4:q0,PASS,reg:673 verbatim
+N5-U031,K5:q0,PASS,RESTRICTION
+N5-U031,K8:q0,PASS,
+N5-U031,K9:bound,PASS,
+N5-U031,K3:covered,PASS,
+N5-U032,K1:old-text,PASS,line=1092
+N5-U032,K2:insertion-only,PASS,blocks=3
+N5-U032,K4:q0,PASS,reg:687 verbatim
+N5-U032,K5:q0,PASS,RESTRICTION
+N5-U032,K8:q0,PASS,
+N5-U032,K4:q1,PASS,reg:691 verbatim
+N5-U032,K5:q1,PASS,RESTRICTION
+N5-U032,K8:q1,PASS,
+N5-U032,K4:q2,PASS,reg:691 verbatim
+N5-U032,K5:q2,PASS,RESTRICTION
+N5-U032,K8:q2,PASS,
+N5-U032,K9:bound,PASS,
+N5-U032,K3:covered,PASS,
+N5-U035,K1:old-text,PASS,line=1095
+N5-U035,K2:insertion-only,PASS,blocks=2
+N5-U035,K4:q0,PASS,reg:695 verbatim
+N5-U035,K5:q0,PASS,RESTRICTION
+N5-U035,K8:q0,PASS,
+N5-U035,K4:q1,PASS,reg:695 verbatim
+N5-U035,K5:q1,PASS,RESTRICTION
+N5-U035,K8:q1,PASS,
+N5-U035,K9:bound,PASS,
+N5-U035,K3:covered,PASS,
+N5-U044,K1:old-text,PASS,line=1107
+N5-U044,K2:insertion-only,PASS,blocks=4
+N5-U044,K4:q0,PASS,reg:982 verbatim
+N5-U044,K5:q0,PASS,RESTRICTION
+N5-U044,K8:q0,PASS,
+N5-U044,K4:q1,PASS,reg:668 verbatim
+N5-U044,K5:q1,PASS,RESTRICTION
+N5-U044,K8:q1,PASS,
+N5-U044,K4:q2,PASS,reg:668 normalised | source='Tolerance 1e-11' | inserted='tolerance 1e-11' | N='tolerance 1e-11'
+N5-U044,K5:q2,PASS,RESTRICTION
+N5-U044,K8:q2,PASS,
+N5-U044,K4:q3,PASS,reg:667 verbatim
+N5-U044,K5:q3,PASS,RESTRICTION
+N5-U044,K8:q3,PASS,
+N5-U044,K4:q4,PASS,reg:1523 normalised | source='The capped solves still carry no algebraic-error certificate' | inserted='the capped solves still carry no algebraic-error certificate' | N='the capped solves still carry no algebraic-error certificate'
+N5-U044,K5:q4,PASS,RESTRICTION
+N5-U044,K8:q4,PASS,
+N5-U044,K4:q5,PASS,reg:1523 verbatim
+N5-U044,K5:q5,PASS,RESTRICTION
+N5-U044,K8:q5,PASS,
+N5-U044,K9:bound,PASS,
+N5-U044,K3:covered,PASS,
+N5-U047,K1:old-text,PASS,line=1110
+N5-U047,K2:insertion-only,PASS,blocks=1
+N5-U047,K4:q0,PASS,reg:719 verbatim
+N5-U047,K5:q0,PASS,RESTRICTION
+N5-U047,K8:q0,PASS,
+N5-U047,K4:q1,PASS,reg:719 verbatim
+N5-U047,K5:q1,PASS,RESTRICTION
+N5-U047,K8:q1,PASS,
+N5-U047,K9:bound,PASS,
+N5-U047,K3:covered,PASS,
+N5-U051,K1:old-text,PASS,line=1117
+N5-U051,K2:insertion-only,PASS,blocks=1
+N5-U051,K4:q0,PASS,reg:1521 verbatim
+N5-U051,K5:q0,PASS,RESTRICTION
+N5-U051,K8:q0,PASS,
+N5-U051,K4:q1,PASS,reg:1521 verbatim
+N5-U051,K5:q1,PASS,RESTRICTION
+N5-U051,K8:q1,PASS,
+N5-U051,K9:bound,PASS,
+N5-U051,K3:covered,PASS,
+ALL,OVERALL,PASS,160/160

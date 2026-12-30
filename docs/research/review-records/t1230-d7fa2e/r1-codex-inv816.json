@@ -1,0 +1,153 @@
+{
+  "schema": "gutlab-review-record/1",
+  "task_id": "t1230-d7fa2e",
+  "task_title": "Section 11 missing-premise units: independent re-adjudication and verified correction proposals for the nine technical-report units without recorded correction text (pre-registered, additive, read-onl",
+  "track": "D",
+  "task_author_provider": "claude",
+  "reviewer_provider": "codex",
+  "reviewer_model": "default",
+  "reviewer_session": "01a2c641-0e3f-72a3-ba67-34e986001250",
+  "invocation_id": 816,
+  "reviewed_at": "2026-12-30T10:21:21+01:00",
+  "independence": "cross-provider",
+  "revision": 1,
+  "reviewed_patch_sha256": "adb0ec26713ec9be673f8578d39f3d248087ed359434fb92e168737bc49a7e1a",
+  "integrated_revision": false,
+  "commit_sha": null,
+  "pr": null,
+  "verdict": "revise",
+  "review": {
+    "verdict": "revise",
+    "summary": "NUMERICAL_OBSERVATION — The submitted outputs reproduce byte for byte, and the repository regression checks pass. DERIVATION — The revised wording substantially addresses the earlier findings, but independent verification remains incomplete. The tally accepts a misplaced qualifier, and the comparison accepts missing checker evidence. The eight-confirmed, one-disputed adjudication also needs clearer justification for U020. These findings concern documentation fidelity and verification only.",
+    "findings": [
+      {
+        "id": "F1",
+        "severity": "major",
+        "target": "sim/lab/s11_premise_fixes-t1230-d7fa2e/tally.py and compare.py",
+        "finding": "NUMERICAL_OBSERVATION — The independent tally does not verify K9 insertion placement. The comparison reports agreement even when the checker explicitly rejects the proposed placement.",
+        "evidence": "Running tally.py on C13_qualifier_wrong_position returned 0 with eight confirmed and one disputed. The corresponding checker output records N5-U031,K9:bound,FAIL and OVERALL FAIL 147/148. Running compare.py on those outputs returned 0 and printed 'checker-vs-tally disagreements: 0'. The task requires agreement on every proposal check.",
+        "confidence": "high",
+        "requested_action": "Independently reconstruct or validate the reviewed insertion positions in the tally, compare K9 results explicitly, and require C13 to fail both verification implementations."
+      },
+      {
+        "id": "F2",
+        "severity": "major",
+        "target": "sim/lab/s11_premise_fixes-t1230-d7fa2e/compare.py",
+        "finding": "NUMERICAL_OBSERVATION — The comparison accepts missing checker records despite its stated fail-closed behavior.",
+        "evidence": "Removing every K6 record from checks.csv and comparing the resulting file against the unchanged tally.csv and verdicts.csv returned 0 with 'checker-vs-tally disagreements: 0'. The implementation initializes k6c to True and never requires a K6 record. It also omits K7, K9 and OVERALL from its comparison.",
+        "confidence": "high",
+        "requested_action": "Require the complete expected checker and tally record sets, reject missing or duplicate records, and reject an overall checker failure. Add a negative control that removes all checker K6 records."
+      },
+      {
+        "id": "F3",
+        "severity": "minor",
+        "target": "research/errata-proposals/s11-premise-fixes-t1230-d7fa2e/REPORT.md, U020, and data/lab/s11_premise_fixes-t1230-d7fa2e/checks.csv",
+        "finding": "DERIVATION — The quotient correction is supported by the register, but the report does not establish why the original statement about the generalized kernel becomes broader without it. The normalized provenance record also falls short of sealed rule M2.",
+        "evidence": "Register line 676 itself states that the zero-mode term comes from the generalized kernel. Line 1353 and xp-verify/REPORT.md:74 explain the quotient. The original unit already states the kernel and function space without specifying the form computation. P2 requires an identifiable overstatement. The K4 record contains only 'reg:1353 normalised', whereas M2 requires both strings. M4 also requires verbatim Claim/Scope provenance for a positive proposition, and the addendum does not explicitly reconcile this normalized dated-note insertion with M4.",
+        "confidence": "medium",
+        "requested_action": "Identify the precise overstatement excluded by the quotient clause or reconsider the verdict under P2. Record both normalized source and inserted strings, cite the detailed primary derivation at line 74, and explicitly reconcile the insertion with M4."
+      },
+      {
+        "id": "F4",
+        "severity": "minor",
+        "target": "data/lab/s11_premise_fixes-t1230-d7fa2e/verdicts.csv, N5-U019",
+        "finding": "DERIVATION — One primary locator supports a different restriction from the proposed L² qualification.",
+        "evidence": "REPORT_STEP4.md:191 says the result makes no statement about other function spaces. The explicit failure of the BJK compactness premise in L² appears at REPORT_STEP4.md:15. Register line 1020 supports the proposed rider directly.",
+        "confidence": "high",
+        "requested_action": "Add REPORT_STEP4.md:15 and its relevant verbatim quotation to the U019 primary evidence."
+      }
+    ],
+    "reproduced": [
+      {
+        "cmd": "shasum -a 256 research/errata-proposals/s11-premise-fixes-t1230-d7fa2e/PREREG.md",
+        "matched": true,
+        "notes": "NUMERICAL_OBSERVATION — Digest matches the recorded seal, 85c34b9d18275aeec9eab91f698461a728503d37f6c2925dd3341a0a7b27aff8."
+      },
+      {
+        "cmd": "sh sim/lab/s11_premise_fixes-t1230-d7fa2e/run_all.sh in a scratch repository copy, followed by diff -qr against the submitted data directory",
+        "matched": true,
+        "notes": "NUMERICAL_OBSERVATION — Exit 0. Both checker runs passed 148/148. Both tally runs agreed. All 15 negative controls and the positive control behaved as recorded. Generated evidence was byte-identical."
+      },
+      {
+        "cmd": "python3 -I tally.py on C9 and C10 control inputs",
+        "matched": true,
+        "notes": "NUMERICAL_OBSERVATION — Both returned 1 as expected, respectively reporting recheck:N5-U019 and k6 FAIL."
+      },
+      {
+        "cmd": "python3 -I tally.py on C13, followed by python3 -I compare.py on its checker and tally outputs",
+        "matched": false,
+        "notes": "NUMERICAL_OBSERVATION — Both returned 0 although the checker rejected K9. See F1."
+      },
+      {
+        "cmd": "Remove all K6 records from a scratch copy of checks.csv and run compare.py with the original tally and verdicts",
+        "matched": false,
+        "notes": "NUMERICAL_OBSERVATION — Comparison returned 0 with zero disagreements. See F2."
+      },
+      {
+        "cmd": "make verify && make replay-check in the scratch repository copy",
+        "matched": true,
+        "notes": "NUMERICAL_OBSERVATION — Both exited 0. SUMMARY: 30 passed, 0 failed. Replay: 82 passed, 0 failed. Boundary controls: 11/11 passed. Single-field corruption: 81 passed, 1 failed as required."
+      },
+      {
+        "cmd": "make stage0-verify in the scratch repository copy",
+        "matched": true,
+        "notes": "NUMERICAL_OBSERVATION — Default Python 3.9.6 failed on a union type annotation. Retrying with Python 3.14 exited 0, VERIFIED OK at both optimization levels."
+      },
+      {
+        "cmd": "Author scratch-only edit_spec.py, quote-verification one-liner and gen_props.py",
+        "matched": false,
+        "notes": "OPEN_QUESTION — The transient author scripts and exact one-liner were unavailable for direct replay. I checked the resulting artifacts and source quotations independently."
+      }
+    ],
+    "claim_dispositions": [
+      {
+        "statement": "All nine live unit hashes match the audit, although the whole technical-report hash changed.",
+        "disposition": "supported",
+        "notes": "NUMERICAL_OBSERVATION — K1 reproduced. The historical audit pin begins a0c90edd and the current report pin begins 2ae5bb61."
+      },
+      {
+        "statement": "Eight units omit mandatory qualifications and have minimal insertion-only proposals.",
+        "disposition": "supported_with_caveats",
+        "notes": "DERIVATION — The register supports the inserted wording. U020 still needs the P2 argument and M2/M4 reconciliation described in F3. Mechanical insertion checks alone do not establish minimality."
+      },
+      {
+        "statement": "U044 is confirmed major under the four-quantity criterion.",
+        "disposition": "supported",
+        "notes": "DERIVATION — Register line 667 and REPORT_STAGE2.md:294 explicitly distinguish the four-quantity verdict from the narrower hypothesis. The non-blind change is disclosed."
+      },
+      {
+        "statement": "U048 is disputed because the existing wording confines failure to the tested finite grids.",
+        "disposition": "supported",
+        "notes": "DERIVATION — TR:1114 carries the finite-grid restriction required by register line 1123. REPORT_STAGE2D.md:32 and :76 support the separate undecided limit result. The live sentence makes no limit assertion."
+      },
+      {
+        "statement": "The checker is deterministic and detects all 15 submitted negative controls.",
+        "disposition": "supported",
+        "notes": "NUMERICAL_OBSERVATION — The submitted pipeline and evidence reproduced. This result is limited to the submitted controls."
+      },
+      {
+        "statement": "The independent tally agrees on all nine labels and K1–K6 and K8, and separately rejects C9 and C10.",
+        "disposition": "supported_with_caveats",
+        "notes": "NUMERICAL_OBSERVATION — These specific baseline and mutation results reproduced. DERIVATION — They do not establish independent agreement on every proposal check. F1 and F2 give discriminating counterexamples."
+      },
+      {
+        "statement": "Repository checks pass and the patch leaves existing files unchanged.",
+        "disposition": "supported",
+        "notes": "NUMERICAL_OBSERVATION — Both requested regression commands passed. The 130,907-byte patch contains 21 additions confined to the declared directories. No existing verification code, frozen file or threshold was changed."
+      },
+      {
+        "statement": "The preregistration preceded access to the audit rationale.",
+        "disposition": "not_checked",
+        "notes": "OPEN_QUESTION — The digest and non-blind addendum are available. The historical reading order cannot be established from this snapshot."
+      },
+      {
+        "statement": "The checker does not establish semantic sufficiency or minimality independently of the author's specification.",
+        "disposition": "supported",
+        "notes": "DERIVATION — K9 uses the same spec.json that supplies the reviewed insertions. Semantic adequacy remains a reviewer judgment."
+      }
+    ],
+    "independence_note": "I independently compared the nine units with the governing register and cited primary records, examined the sealed rules and non-blind changes, inspected the patch scope, reproduced the pipeline and repository checks in scratch, and tested C9, C10, C13 and a newly constructed missing-K6 counterexample. The author supplied no external bibliography. I assessed the cited repository records as documentation evidence without re-adjudicating their underlying physics. The review makes no inference about the foundational hypothesis."
+  },
+  "note": "Recorded verbatim by the lab runner from its local invocation log, under owner decision OD-003 (option A). This record is provenance only. It does not change the status of any claim; claims-register updates require a reviewed lab PR.",
+  "revision_note": "This review is of an earlier revision whose patch is not the integrated one; the integrated revision has its own record."
+}

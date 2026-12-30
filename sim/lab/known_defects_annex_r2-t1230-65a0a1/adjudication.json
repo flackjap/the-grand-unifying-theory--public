@@ -1,0 +1,302 @@
+{
+  "_note": "Re-adjudication of task t1230-65a0a1 under PREREG.md section 5 (+ Addendum 1). Verdicts were first recorded at 2026-12-30T11:56:40Z, before any source rationale cell was read. Each quote is [path, line, verbatim substring, role]; role 'sentence' = the draft line itself, 'cited' = a file the defective sentence itself cites (bound mechanically by quote_check.py V3b: a path named in the sentence, or a PREREG Addendum 1 A1 label / audit-id match), 'context' = an uncited file, reported only for the adjacent reading. Revision 1 (2026-12-30, Addendum 2 B1): the role of the docs/lab/D3_R4_REPORT.md:110 quote was corrected from 'context' to 'cited', and the ART:9 rationale was reworded; no verdict was changed. Each absence entry is [path, case-insensitive string, expected count].",
+  "locations": {
+    "TR:40": {
+      "verdict": "ERROR-FOUND",
+      "borderline": "yes",
+      "adjacent": "NEEDS-REWORDING",
+      "quotes": [
+        [
+          "publication/2026-12/TECHNICAL_REPORT.md",
+          40,
+          "Article eligibility follows `publication/2026-12/README.md`",
+          "sentence"
+        ],
+        [
+          "publication/2026-12/README.md",
+          13,
+          "must cite a `CLAIMS_REGISTER` ID whose status is at least `REVIEWED`",
+          "cited"
+        ],
+        [
+          "publication/2026-12/README.md",
+          13,
+          "Claims that are only `UNREVIEWED` may appear in drafts but must be marked, and are removed before release.",
+          "cited"
+        ],
+        [
+          "publication/2026-12/CLAIMS_REGISTER.md",
+          7,
+          "A *headline* claim (abstract, title, conclusions) needs `REVIEWED-CROSS-PROVIDER`.",
+          "context"
+        ],
+        [
+          "sim/lab/d3_article/README.md",
+          28,
+          "inside a headline zone only `REVIEWED-CROSS-PROVIDER`",
+          "context"
+        ]
+      ],
+      "absence": [
+        [
+          "publication/2026-12/README.md",
+          "headline",
+          0
+        ],
+        [
+          "publication/2026-12/README.md",
+          "provider",
+          0
+        ]
+      ],
+      "rationale": "Main proposition: the eligibility rule follows the cited README, and that rule has a body tier (same-provider) and a headline tier (cross-provider). The cited README (13 lines) states only 'at least REVIEWED' (supporting the body tier loosely and the unreg clause through the UNREVIEWED-marking sentence). It contains neither 'headline' nor 'provider'. The headline-tier clause therefore has no support in the cited target: ERROR-FOUND (attribution) under the sealed census-style definition. The rule itself is stated in CLAIMS_REGISTER.md:7 and enforced at sim/lab/d3_article/README.md:28, both uncited. Adjacent reading NEEDS-REWORDING: a cross-file locator slip, since the content is true of the repository's rules."
+    },
+    "ART:9": {
+      "verdict": "CONSISTENT",
+      "borderline": "yes",
+      "adjacent": "ERROR-FOUND",
+      "quotes": [
+        [
+          "docs/lab/D3_R4_REPORT.md",
+          1,
+          "# D3 r4 — correction-only closure of the three AMBIGUOUS findings (S003, S176, S222) of audit t1223-e46c1c",
+          "cited"
+        ],
+        [
+          "docs/lab/D3_R4_REPORT.md",
+          4,
+          "**Author / provider:** Claude (research author).",
+          "cited"
+        ],
+        [
+          "docs/lab/D3_R4_REPORT.md",
+          5,
+          "**Date:** 2026-12-23.",
+          "cited"
+        ],
+        [
+          "research/track-d/D3-article-n3audit-t1223-e46c1c/REPORT.md",
+          36,
+          "| `AMBIGUOUS` | **3** |",
+          "cited"
+        ],
+        [
+          "docs/lab/D3_R3_REPORT.md",
+          5,
+          "**Date:** 2026-12-17.",
+          "cited"
+        ],
+        [
+          "docs/lab/D3_R2_REPORT.md",
+          1,
+          "correction of the popular-science article's two-body and finite-matrix passages (2026-12-14)",
+          "cited"
+        ],
+        [
+          "docs/lab/D3_R2_REPORT.md",
+          113,
+          "a correction of the D3 r1 draft of 2026-12-11 to the current register",
+          "cited"
+        ],
+        [
+          "docs/lab/D3_R1_REPORT.md",
+          1,
+          "first full draft of the popular-science article (2026-12-11, revision 3)",
+          "cited"
+        ],
+        [
+          "docs/lab/D3_R4_REPORT.md",
+          110,
+          "Article `13eb381e710cce1925d745a73c73c1cd02bbb6ae8a1d2257d68ca6303fe3f210`",
+          "cited"
+        ],
+        [
+          "docs/lab/D3_R5_REPORT.md",
+          124,
+          "The full list across revisions:",
+          "context"
+        ],
+        [
+          "docs/lab/D3_R5_REPORT.md",
+          126,
+          "`publication/2026-12/POPULAR_SCIENCE_ARTICLE.md`, `publication/2026-12/REFERENCES.md`",
+          "context"
+        ],
+        [
+          "docs/lab/D3_R6_REPORT.md",
+          22,
+          "**APPLIED.** Article line 71, sentences 1–2 only",
+          "context"
+        ]
+      ],
+      "absence": [],
+      "article_hash_after_r4": "13eb381e710cce1925d745a73c73c1cd02bbb6ae8a1d2257d68ca6303fe3f210",
+      "rationale": "The cited targets (the D3 r1-r4 reports, located by Addendum 1 A1, and the t1223-e46c1c audit report) support every explicit clause: D3 r4, 2026-12-23, a correction-only closure of three AMBIGUOUS findings of t1223-e46c1c, by Claude; D3 r3 2026-12-17; D3 r2 2026-12-14 as a correction of the D3 r1 draft of 2026-12-11 to the register. Under the sealed target-based rule this is CONSISTENT. Adjacent reading ERROR-FOUND, with support inside a cited target: the cited D3 r4 record itself pins the post-r4 article SHA-256 at D3_R4_REPORT.md:110, and the live article does not match it (checked mechanically by the build). So the live text is not the text that the r4 record describes. Uncited records add that later edits were applied (D3 r5 lists the article among its changed files; D3 r6 applied article line 71). The CONSISTENT verdict therefore depends on one reading of the banner: that it names the task under which the draft was last labelled, and does not assert that the live text is the r4 text. Under the other reading, that the banner identifies the live text as the D3 r4 draft, the cited D3 r4 record contradicts it and the verdict is ERROR-FOUND, which is the spot audit's ART-05 verdict. The sealed rule does not choose between these readings, so the location is borderline. The verdict was frozen by PREREG section 6 before this was recognised (Addendum 2 B1), and it is not changed. The disagreement with the spot audit is reported, not resolved."
+    },
+    "ART:99": {
+      "verdict": "ERROR-FOUND",
+      "borderline": "yes",
+      "adjacent": "NEEDS-REWORDING",
+      "quotes": [
+        [
+          "publication/2026-12/POPULAR_SCIENCE_ARTICLE.md",
+          99,
+          "a headline claim needs a reviewer from a different provider [PROVENANCE: publication/2026-12/README.md]",
+          "sentence"
+        ],
+        [
+          "publication/2026-12/README.md",
+          13,
+          "must cite a `CLAIMS_REGISTER` ID whose status is at least `REVIEWED`",
+          "cited"
+        ],
+        [
+          "publication/2026-12/CLAIMS_REGISTER.md",
+          7,
+          "An article claim needs at least `REVIEWED-SAME-PROVIDER`.",
+          "context"
+        ],
+        [
+          "sim/lab/d3_article/README.md",
+          28,
+          "inside a headline zone only `REVIEWED-CROSS-PROVIDER`",
+          "context"
+        ]
+      ],
+      "absence": [
+        [
+          "publication/2026-12/README.md",
+          "headline",
+          0
+        ],
+        [
+          "publication/2026-12/README.md",
+          "provider",
+          0
+        ]
+      ],
+      "rationale": "The sentence's only proposition is the same-provider body / cross-provider headline split, and its sole tag cites the README. The README states only 'at least REVIEWED' and contains neither 'provider' nor 'headline'. The main proposition therefore has no support in the cited target: ERROR-FOUND (attribution). The split is stated in CLAIMS_REGISTER.md:7 and enforced at sim/lab/d3_article/README.md:28, both uncited. Adjacent reading NEEDS-REWORDING: a cross-file locator slip."
+    },
+    "ART:103": {
+      "verdict": "MISSING-PREMISE",
+      "borderline": "yes",
+      "adjacent": "NEEDS-REWORDING",
+      "quotes": [
+        [
+          "publication/2026-12/POPULAR_SCIENCE_ARTICLE.md",
+          103,
+          "a script checks every tag against the register and its eligibility rules",
+          "sentence"
+        ],
+        [
+          "sim/lab/d3_article/README.md",
+          28,
+          "each ID exists; status is `REVIEWED-SAME-PROVIDER` or `REVIEWED-CROSS-PROVIDER`",
+          "cited"
+        ],
+        [
+          "sim/lab/d3_article/README.md",
+          31,
+          "| `[HYPOTHESIS]`, `[OPEN_QUESTION]` | Classification labels | — |",
+          "cited"
+        ],
+        [
+          "sim/lab/d3_article/README.md",
+          32,
+          "KEY is a key of the `REFERENCES.md` table",
+          "cited"
+        ],
+        [
+          "sim/lab/d3_article/README.md",
+          33,
+          "| the path exists in the repository |",
+          "cited"
+        ],
+        [
+          "sim/lab/d3_article/README.md",
+          42,
+          "must carry a tag. This is a heuristic",
+          "cited"
+        ],
+        [
+          "sim/lab/d3_article/README.md",
+          54,
+          "every untagged body sentence must appear verbatim (whitespace-normalized) in `untagged_allowlist.txt`, a hand-audited list of non-substantive sentences",
+          "cited"
+        ]
+      ],
+      "absence": [],
+      "rationale": "The allowlist clause and the tag requirement are supported (lines 42 and 54). The clause 'a script checks every tag against the register and its eligibility rules' omits a restriction the target's own table states: only reg-type tags are checked against the register (line 28); ESTABLISHED keys are checked against REFERENCES.md (line 32); PROVENANCE tags are checked only for path existence (line 33); and classification labels have no check (line 31, cell '—'). The omission materially widens what the reader is told was machine-checked: MISSING-PREMISE. Adjacent reading NEEDS-REWORDING, if 'its eligibility rules' is read as each tag type's own rule."
+    },
+    "ART:125": {
+      "verdict": "MISSING-PREMISE",
+      "borderline": "yes",
+      "adjacent": "NEEDS-REWORDING",
+      "quotes": [
+        [
+          "publication/2026-12/POPULAR_SCIENCE_ARTICLE.md",
+          125,
+          "the review records and the claims register behind every tagged sentence in this article [PROVENANCE: publication/2026-12/CLAIMS_REGISTER.md]",
+          "sentence"
+        ],
+        [
+          "publication/2026-12/CLAIMS_REGISTER.md",
+          3,
+          "**source** (repository path + line, or a verified reference)",
+          "cited"
+        ],
+        [
+          "publication/2026-12/CLAIMS_REGISTER.md",
+          26,
+          "Where the accepting record's review text is withheld, claim-level coverage cannot be checked",
+          "cited"
+        ],
+        [
+          "publication/2026-12/CLAIMS_REGISTER.md",
+          754,
+          "Its review text is **withheld** (`review: null`)",
+          "cited"
+        ],
+        [
+          "publication/2026-12/POPULAR_SCIENCE_ARTICLE.md",
+          23,
+          "[ESTABLISHED: ref needed]",
+          "context"
+        ]
+      ],
+      "absence": [],
+      "rationale": "The cited register states that a source may be 'a verified reference' (external to the repository) and that some accepting records have their review text withheld (rule (e), e.g. line 754). So the repository does not hold the review text behind every register-tagged sentence. The universal 'behind every tagged sentence' omits this materially narrowing qualification: MISSING-PREMISE. The article's own uncited [ESTABLISHED: ref needed] tags (e.g. line 23) are further tagged sentences with no source yet. Adjacent reading NEEDS-REWORDING, if 'review records' is read as the existence of record files, which the register confirms even where the text is withheld."
+    }
+  },
+  "unit_source_notes": {
+    "TR-03": {
+      "recorded_borderline": "yes",
+      "recorded_adjacent": "NEEDS-REWORDING",
+      "locator": "research/track-d/ready-rows-spotaudit-t1230-2578fc/PREREG_ADDENDUM_R1.md",
+      "line": 29,
+      "quote": "**Sensitivity (alternative `NEEDS-REWORDING` reading):**"
+    },
+    "ART-02": {
+      "recorded_borderline": "no",
+      "recorded_adjacent": "",
+      "locator": "research/track-d/ready-rows-spotaudit-t1230-2578fc/PREREG_ADDENDUM_R1.md",
+      "line": 50,
+      "quote": "is **reclassified from `ERROR-FOUND` to `MISSING-PREMISE`**",
+      "prior_reading": "ERROR-FOUND"
+    },
+    "ART-04": {
+      "recorded_borderline": "no",
+      "recorded_adjacent": "",
+      "locator": "",
+      "line": 0,
+      "quote": ""
+    },
+    "ART-05": {
+      "recorded_borderline": "no",
+      "recorded_adjacent": "",
+      "locator": "",
+      "line": 0,
+      "quote": ""
+    }
+  }
+}

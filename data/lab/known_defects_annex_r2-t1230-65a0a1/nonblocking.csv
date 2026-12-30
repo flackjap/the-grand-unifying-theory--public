@@ -1,0 +1,7 @@
+unit_id,recorded_verdict,recorded_line,current_lines,persistence,text_sha256,text_locator
+P02,NEEDS-REWORDING,13,13,PRESENT,81ab27b31cde1349f80a7b43fd99201e7a8b4fc8950cc33124ba921798d0cf91,data/lab/article_provenance_census-t1230-f68ff6/units.csv#unit_id=P02:sentence
+P08,NEEDS-REWORDING,17,17,PRESENT,d4c7d10673881490d42a1fb75824607dd8bee741589f32530b5fda2c9a7cb1d8,data/lab/article_provenance_census-t1230-f68ff6/units.csv#unit_id=P08:sentence
+P13,NEEDS-REWORDING,27,27,PRESENT,59b3b4e227973aba24ba18a310bec75ff5870be746a74210719eebf2e42afd97,data/lab/article_provenance_census-t1230-f68ff6/units.csv#unit_id=P13:sentence
+P16,NEEDS-REWORDING,45,45,PRESENT,1489ea56d64ed471352275dc3b6895eeff37133433901f1face866f1e91e508b,data/lab/article_provenance_census-t1230-f68ff6/units.csv#unit_id=P16:sentence
+P29,NEEDS-REWORDING,109,109,PRESENT,c4c0ab7a82f5a8f0e90f66edf25628f1955078130d21ad946297c58882bef36b,data/lab/article_provenance_census-t1230-f68ff6/units.csv#unit_id=P29:sentence
+P32,NEEDS-REWORDING,111,111,PRESENT,98602a0bde13fca1a346756aadd521d0cd6cf777b5b92ef232654e91226545ba,data/lab/article_provenance_census-t1230-f68ff6/units.csv#unit_id=P32:sentence

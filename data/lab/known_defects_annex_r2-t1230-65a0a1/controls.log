@@ -1,0 +1,15 @@
+controls for quote_check.py (expect: baseline exit 0, every mutation exit non-zero with its intended check code)
+baseline_unmutated             exit=0 expect=- codes=- OK 
+a_mutated_quote                exit=1 expect=V2 codes=V2,V6 OK | FAIL V2 TR:40 quote not at publication/2026-12/README.md:13: 'must cite a `CLAIMS_REGISTER` ID whose status is at least `R'
+b_wrong_line_number            exit=1 expect=V2 codes=V2,V6 OK | FAIL V2 TR:40 quote not at publication/2026-12/README.md:14: 'must cite a `CLAIMS_REGISTER` ID whose status is at least `R'
+c1_missing_quote_locator       exit=1 expect=V3 codes=V3,V3b,V6 OK | FAIL V3 TR:40 malformed or missing locator: ['', 13, 'must cite a `CLAIMS_REGISTER` ID whose status is at least `REVIEWED`', 'cited']
+c2_missing_wording_locator     exit=1 expect=I1 codes=I1 OK | FAIL I1 TR-03 locator proposed_wording_locator='' does not resolve
+d_correction_from_no_record    exit=1 expect=I2 codes=I2,V6 OK | FAIL I2 TR-03 proposed_wording differs from its record cell
+e_uncategorized_verdict        exit=1 expect=V1 codes=V1,V6 OK | FAIL V1 TR:40 verdict 'PROBABLY-FINE' not pre-registered
+f_changed_source_verdict       exit=1 expect=I2 codes=I2 OK | FAIL I2 TR-03 recorded_verdict differs from its record cell
+g_false_absence_claim          exit=1 expect=V4 codes=V4 OK | FAIL V4 TR:40 absence publication/2026-12/README.md|REVIEWED expected 0 got 3
+h_class_outside_vocabulary     exit=1 expect=C1 codes=C1 OK | FAIL C1 ART:123:10 proposed_class='READY-ISH' not a matrix class
+i_uncited_quote_as_cited       exit=1 expect=V3b codes=V3b,V6 OK | FAIL V3b TR:40 quote role 'cited' but publication/2026-12/CLAIMS_REGISTER.md is not cited by the sentence
+j_error_found_no_absence       exit=1 expect=V4b codes=V4b OK | FAIL V4b TR:40 ERROR-FOUND without an absence check
+k_annex_hand_edit              exit=1 expect=V6 codes=V6 OK | FAIL V6 TR:40 verdict line not in ANNEX_R2.md
+controls: ALL AS EXPECTED (0 unexpected)

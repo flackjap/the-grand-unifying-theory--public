@@ -1,0 +1,6 @@
+units: 7; distinct locations: 5 (TR:40, ART:9, ART:99, ART:103, ART:125)
+persistence: TR:40=PRESENT, ART:9=PRESENT, ART:99=PRESENT, ART:103=PRESENT, ART:125=PRESENT
+reradj verdicts: CONSISTENT=1, NEEDS-REWORDING=0, MISSING-PREMISE=2, ERROR-FOUND=2, NOT-DETERMINED=0
+reradj defective locations: 4 of 5
+units in t1230-774401 annex (items or text): 0
+scope (N3): text and provenance bookkeeping only; no bearing on physics, any model class, or the foundational hypothesis

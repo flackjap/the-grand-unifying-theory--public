@@ -1,0 +1,18 @@
+label,od,register_status,rows_blocked_by_od,rows_only_blocker_this_od,rows_only_blocker_this_od_ids,counterfactual_class_of_blocked_rows,n78_items_naming_unregistered_od,note
+COUNTERFACTUAL,OD-005,OPEN,0,0,none,none,none,not a resolution; OD stays as the register records it
+COUNTERFACTUAL,OD-006,OPEN,21,1,TR:preamble,BLOCKED-BY-OWNER-DECISION=20;READY-WITH-DISCLOSED-LIMITATION=1,none,not a resolution; OD stays as the register records it
+COUNTERFACTUAL,OD-007,OPEN,16,1,TR:399:4.4,BLOCKED-BY-OWNER-DECISION=15;READY-WITH-DISCLOSED-LIMITATION=1,none,not a resolution; OD stays as the register records it
+COUNTERFACTUAL,OD-008,OPEN,0,0,none,none,none,not a resolution; OD stays as the register records it
+COUNTERFACTUAL,OD-009,OPEN,0,0,none,none,none,not a resolution; OD stays as the register records it
+COUNTERFACTUAL,OD-010,OPEN,19,1,TR:340:4,BLOCKED-BY-OWNER-DECISION=18;READY-WITH-DISCLOSED-LIMITATION=1,none,not a resolution; OD stays as the register records it
+COUNTERFACTUAL,OD-011,OPEN,0,0,none,none,none,not a resolution; OD stays as the register records it
+COUNTERFACTUAL,OD-012,OPEN,5,4,TR:235:3.14;TR:239:3.15;TR:250:3.16;TR:697:7.4,BLOCKED-BY-OWNER-DECISION=1;READY-AS-LABELLED=1;READY-WITH-DISCLOSED-LIMITATION=3,none,not a resolution; OD stays as the register records it
+COUNTERFACTUAL,OD-013,OPEN,6,2,TR:955:10;TR:960:10.1,BLOCKED-BY-OWNER-DECISION=4;READY-AS-LABELLED=2,none,not a resolution; OD stays as the register records it
+COUNTERFACTUAL,OD-014,OPEN,0,0,none,none,none,not a resolution; OD stays as the register records it
+COUNTERFACTUAL,OD-015,OPEN,2,0,none,BLOCKED-BY-OWNER-DECISION=2,none,not a resolution; OD stays as the register records it
+COUNTERFACTUAL,OD-016,OPEN,19,5,TR:827:8;TR:849:8.2;TR:896:8.3a;TR:937:8.5;TR:941:8.6,BLOCKED-BY-OWNER-DECISION=14;READY-AS-LABELLED=5,none,not a resolution; OD stays as the register records it
+COUNTERFACTUAL,OD-017,OPEN,11,0,none,BLOCKED-BY-OWNER-DECISION=8;NOT-DETERMINED=3,none,not a resolution; OD stays as the register records it
+COUNTERFACTUAL,OD-018,NOT-IN-SNAPSHOT-REGISTER,0,0,none,none,none,not a resolution; OD stays as the register records it
+COUNTERFACTUAL,OD-019,NOT-IN-SNAPSHOT-REGISTER,0,0,none,none,none,not a resolution; OD stays as the register records it
+COUNTERFACTUAL,OD-020,NOT-IN-SNAPSHOT-REGISTER,0,0,none,none,none,not a resolution; OD stays as the register records it
+COUNTERFACTUAL,OD-021,NOT-IN-SNAPSHOT-REGISTER,0,0,none,none,none,not a resolution; OD stays as the register records it
