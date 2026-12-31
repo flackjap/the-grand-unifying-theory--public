@@ -1,0 +1,150 @@
+{
+  "schema": "gutlab-review-record/1",
+  "task_id": "t1231-97a785",
+  "task_title": "Fresh independent cross-provider review of B6d stage 2a entries B6D-04 to B6D-12 (OD-007 option B): independent verdict recomputation from the committed ladder data, re-solve of the threshold-deciding",
+  "track": "B",
+  "task_author_provider": "codex",
+  "reviewer_provider": "claude",
+  "reviewer_model": "claude-opus-5-5",
+  "reviewer_session": "f3824e45-47ba-4c76-b3f2-f5f2f62d9825",
+  "invocation_id": 864,
+  "reviewed_at": "2026-12-31T13:00:08+01:00",
+  "independence": "cross-provider",
+  "revision": 1,
+  "reviewed_patch_sha256": "431dd98e4ee1e91118f209a4c9cd8ecb528ca109fc7838e229c77d8a8033c2af",
+  "integrated_revision": true,
+  "commit_sha": "dc532be97190c983946d4082958ba7744777266d",
+  "pr": "https://github.com/flackjap/the-grand-unifying-theory/pull/198",
+  "verdict": "accept",
+  "review": {
+    "verdict": "accept",
+    "summary": "I found no critical or major problems, so the verdict is accept. Every number in the nine Claim cells that I recomputed matches, and so do all the threshold verdicts. The B6D-04 maxima are 0.93462967% (G_h16, R0=36), 1.08918614% and 1.89183067% (both G_h32, R0=36), with margins 0.06537033, 0.01081386 and 0.00816933 pp. All 12 binding cells hold. The B6D-05 cell (G_r52, R0=36) is 1.9932041% capped and 2.0064900% converged, so only (a3) flips and only on the six-grid set. The B6D-06 failure locations, the B6D-07 counts (0/12 → 9/12 and 0/6 → 6/6), the B6D-08 iteration and shift extrema and the B6D-12 inadmissible force orders all match. The author's full reproduce.sh ran in the foreground in a relocated scratch copy (about 147 s). It regenerated all six data artifacts byte-identically, and all 37 manifest entries verified. My own comparator found 0 mismatches in 1056 fields across 24 checkpoints. The four certificates (S2, S3, S4, C1) each have a total bound strictly smaller than their decision distance. The author's code shares no lines with the stage-2a scripts. The patch stays inside scope_paths, no stage-2a artifact hash changed, and make verify gives 30 passed, 0 failed. The remaining findings are minor. Two concern the precision of the suggested wording for B6D-09 and B6D-10. One concerns an undocumented asymmetry: the standalone-wording rule is not explained for B6D-04 and -05, which have later condition-dependence notes. One concerns rows in numbers.csv that are definitional, not recomputed. The missing git chronology and the fact that archived maxima were visible before the freeze are both disclosed honestly and are not scientific defects.",
+    "findings": [
+      {
+        "id": "R1",
+        "severity": "minor",
+        "target": "data/lab/b6d/xreview_stage2a-t1231-97a785/verdicts.csv row B6D-09 (suggested_wording); REVIEW.md B6D-09 bullet",
+        "finding": "The suggested wording for B6D-09 can be read as a replacement for the whole Claim cell. Read that way, it drops the third sentence, which is a limit on scope: 'The configuration is a constrained adiabatic superposition, not a stationary two-body solution; no entry here states a continuum force law or gravitational dynamics.' It also drops the referent 'B6D-01 … B6D-08'. It also calls S2, S3, S4 and C1 'stage-2a observables', but they are certificate cells, each covering one observable on one grid at R0=36.",
+        "evidence": "Suggested wording: 'Convergence denotes the update stop alone. Later conditional finite-grid certificates cover stage-2a observables S2, S3, S4 and C1. No uniform bound or discretization or box control follows.' Register line 669 Claim cell has three sentences. cert_crosscheck.csv: S2 = X2 G_h32/36, S3 = X3 G_h32/36, S4 = X1 G_r52/36, C1 = X2 G_ref/36.",
+        "confidence": "high",
+        "requested_action": "State that the suggestion replaces only the second sentence. Alternatively, keep sentences 1 and 3 verbatim. Name the four cells as (observable, grid, R0) instead of 'observables'."
+      },
+      {
+        "id": "R2",
+        "severity": "minor",
+        "target": "verdicts.csv row B6D-10 (suggested_wording); REVIEW.md B6D-10 bullet",
+        "finding": "The suggested wording points to B6D-15–B6D-17 as 'the later finite-grid answer'. It does not mention that r5 supersedes the r4 reading of that answer: the stage-2b verdicts are finite-box results, and the joint (L,h) limit at R0=24 is UNDECIDED (B6D-30–B6D-33). The same bullet also says 'B6D-15–16 record the subsequent answer', which conflicts with '15 through 17'.",
+        "evidence": "CLAIMS_REGISTER.md:234 says the r4 reading of B6C-12 is superseded. Its stage-2b verdicts are 'finite-box results at the tested grids', and the X3 bound is 'UNDECIDED' in the joint limit at R0=24. REVIEW.md:59 contains both 'B6D-15 through B6D-17' and 'B6D-15–16'.",
+        "confidence": "high",
+        "requested_action": "Add the r5 qualification to the suggestion, for example: '…see B6D-15 through B6D-17, qualified in r5 as finite-box results (joint limit at R0=24 UNDECIDED, B6D-30–B6D-33)'. Make the two entry ranges agree."
+      },
+      {
+        "id": "R3",
+        "severity": "minor",
+        "target": "REVIEW.md 'Revision addendum' and B6D-04/B6D-05 bullets",
+        "finding": "The revised rule judges each Claim 'as quoted on its own' against later evidence. Under that rule, B6D-09 to B6D-11 become NEEDS-REWORDING. B6D-04 and B6D-05 also have later register qualifications that the review never mentions: under the two-centre condition the X3 bound fails and the test-(a)/F1 failure is absent, and B6D-24 says the B6D-05 failure 'cannot be stated as condition-independent'. CONFIRMED is defensible, because the Scope cells of B6D-04 and B6D-05 name the origin-centred Robin condition. The review should still state this reason so the rule is visibly applied the same way to all nine entries.",
+        "evidence": "CLAIMS_REGISTER.md:1010 (B6D-04 r4 note), :1122 (B6D-05 'Condition-dependent'), :665 Reviews cell 'r5: qualified'. In REVIEW.md, the B6D-04 and B6D-05 bullets cite only REPORT_STAGE2 lines 28, 114–126 and 148–151.",
+        "confidence": "medium",
+        "requested_action": "Add one sentence to each of the B6D-04 and B6D-05 bullets. It should say that the later condition-dependence notes leave the Claim true within its Scope cell (origin-centred Robin), and that this is why the verdict stays CONFIRMED and not NEEDS-REWORDING."
+      },
+      {
+        "id": "R4",
+        "severity": "minor",
+        "target": "sim/lab/b6d/xreview_stage2a_t1231-97a785/recompute.py audit(); numbers.csv",
+        "finding": "Several rows in numbers.csv are definitional and recorded as matches. The thresholds are compared with the script's own hard-coded constants ('threshold %' rows for 1, 1.1, 1.9 and 2), and the four-quantity count is the length of a tuple in the script. These rows carry no recomputation evidence. Separately, diagnostics.csv is used in aggregates(), but its hash is not checked against the stage-2 manifest; the loop checks only gate, ladder, verdict and PREREG_STAGE2. I checked the thresholds against PREREG_STAGE2 §§1, 6 and 7 myself, and they are correct. diagnostics.csv matches its stage-2 manifest hash.",
+        "evidence": "numbers.csv rows such as 'B6D-04,threshold %,1,1,PREREG_STAGE2 §7(i),yes' and 'B6D-07,quantities,4,4,...'. recompute.py line 33: `if path in ('gate.csv','ladder.csv','verdict.csv',str(P))`.",
+        "confidence": "high",
+        "requested_action": "Label the definitional rows as 'transcribed', not 'recomputed', or drop them from the match count. Add diagnostics.csv to the stage-2 manifest hash check."
+      },
+      {
+        "id": "R5",
+        "severity": "suggestion",
+        "target": "recompute.py compare()",
+        "finding": "The re-solve set is checked against hard-coded expected maximum locations by an assert. If the data changed and the maximum moved, the pipeline would crash instead of reporting a mismatch or verdict. My perturbation control confirmed this: raising X2 at G_ref/36 to 1.12% triggered an AssertionError. The expected locations were disclosed in the PREREG ('expected h16 and h32 at 36'), so this is a robustness issue, not a scientific one.",
+        "evidence": "In my perturbation run, recompute.py exited at line 96 (`assert locations==...`).",
+        "confidence": "high",
+        "requested_action": "Optionally, report a moved maximum as an explicit mismatch or NOT-DETERMINED instead of asserting."
+      },
+      {
+        "id": "R6",
+        "severity": "minor",
+        "target": "PREREG.md provenance",
+        "finding": "The order in which the PREREG was frozen relative to the computations cannot be verified, because the snapshot has no git metadata. The PREREG also records that archived maxima rows were visible before the freeze. Both points are disclosed. The decision rules (inclusive thresholds, string equality, wall_s excluded) are fixed by PREREG_STAGE2 and the task, so there was little freedom to pick rules after seeing results. The revision addendum is dated and disclosed.",
+        "evidence": "PREREG.md line 2: 'No Git metadata… archived maxima lines visible during setup, no arithmetic yet.' AUTHOR_RESULT status is 'partial', with a blocker stated.",
+        "confidence": "high",
+        "requested_action": "None beyond keeping the disclosure. The owner should record the ordering at commit time."
+      }
+    ],
+    "reproduced": [
+      {
+        "cmd": "cd $LAB_SCRATCH/rev (relocated copy of the 37 manifest files) && LAB_SCRATCH=$LAB_SCRATCH/rev/scr bash sim/lab/b6d/xreview_stage2a_t1231-97a785/reproduce.sh",
+        "matched": true,
+        "notes": "Foreground run of about 147 s. It rebuilt the solver, ran all 12 re-solves (24 checkpoints), the controls and the recomputation. All 37 sha256 entries were OK, and the cmp against the saved manifest passed. cmp shows all six data artifacts byte-identical to the committed files."
+      },
+      {
+        "cmd": "python3 -I $LAB_SCRATCH/mine/cmp.py $LAB_SCRATCH/rev/scr (my own comparator, raw CK/S1 lines vs data/lab/b6d/stage2/ladder.csv)",
+        "matched": true,
+        "notes": "24 checkpoints, 1056 fields (wall_s excluded), 0 mismatches. This matches the author's count. The S1 column mapping (positions 1 and 4 for omega and C_1d) was confirmed independently."
+      },
+      {
+        "cmd": "python3 -I $LAB_SCRATCH/mine/rc.py (independent recomputation from ladder.csv using PREREG_STAGE2 §6 definitions and the solver tail at e7_two_body_b6d.cpp:600-604)",
+        "matched": true,
+        "notes": "Maxima: X1 0.93462967 (G_h16,36), X2 1.08918614 (G_h32,36), X3 1.89183067 (G_h32,36), all 12 cells hold. G_r52/36 X1: 1.9932041 capped, 2.0064900 converged. Test failures: b at G_r52/36 (+2.519833 converged), c at G_r52/36 (-3.889482) and G_z60/36 (-2.390298) at both checkpoints. a3 fails only at the converged G_r52/36 cell. a2 and the Richardson test pass everywhere, and T is 2% at all R0. Fitted orders: capped none; converged EQ, D1 and X3 defined at all three R0, F_corr none. Final solves: 60/60 converged, max_update 9.99989e-12, n/5000 between 2.1784 and 8.216. Largest capped-to-converged shifts: 0.03951223, 0.04359000 and 0.54854494 pp."
+      },
+      {
+        "cmd": "Discriminating control: perturb.py scales the final F_raw at G_ref R=36 so X2 dev becomes 1.12%, updates the stage-2 manifest hash, then runs both my rc.py and the author's recompute.py",
+        "matched": true,
+        "notes": "My recomputation flipped to X2 max 1.12000997 at G_ref/36, holds False. The author's pipeline refused to produce outputs (AssertionError on the max location). Both detect the change, but the author's pipeline signals it by crashing instead of reporting a verdict (finding R5)."
+      },
+      {
+        "cmd": "cd $LAB_SCRATCH/rev && make verify",
+        "matched": true,
+        "notes": "SUMMARY: 30 passed, 0 failed."
+      },
+      {
+        "cmd": "shasum -a 256 checks: PREREG.md vs PREREG.sha256.txt; PREREG_STAGE2.md, ladder.csv, verdict.csv, run_stage2.py and controls.py vs data/lab/b6d/stage2/SHA256SUMS.txt; author's SHA256SUMS.txt in the original workspace",
+        "matched": true,
+        "notes": "All hashes match, so no stage-2a artifact was altered. Overlap check between the author's scripts and stage2/run_stage2.py and controls.py: zero shared non-trivial lines, and nothing is imported from stage 2."
+      }
+    ],
+    "claim_dispositions": [
+      {
+        "statement": "B6D-04 and B6D-05 are CONFIRMED. Binding maxima remain 0.93462967%, 1.08918614% and 1.89183067%. The secondary cell changes from 1.9932041% to 2.0064900%.",
+        "disposition": "supported",
+        "notes": "Reproduced by my own recomputation and by a bit-exact re-solve of the deciding cells. The later r4 and r5 condition-dependence notes on B6D-04 and B6D-05 are not discussed (R3), but they do not change the verdict, because the Scope cells name the origin-centred Robin condition."
+      },
+      {
+        "statement": "B6D-06, B6D-07, B6D-08 and B6D-12 are CONFIRMED.",
+        "disposition": "supported",
+        "notes": "Failure locations, fit counts, stop flags, iteration extrema and shifts all reproduced. The flag on the counting defect at REPORT_STAGE2.md:294 ('energy and its derivative … 0/9 … 9/9') is correct: 9 requires D1/F_corr as well."
+      },
+      {
+        "statement": "B6D-09, B6D-10 and B6D-11 NEEDS-REWORDING when quoted independently.",
+        "disposition": "supported_with_caveats",
+        "notes": "The verdicts follow from the register notes r22/r23 (lines 1492–1494, 1517–1519) and r4 (line 1011). The suggested wordings for 09 and 10 need tightening (R1, R2)."
+      },
+      {
+        "statement": "The four applicable conditional certificates preserve their respective threshold decisions.",
+        "disposition": "supported_with_caveats",
+        "notes": "Checked against the committed bounds.csv files. S2 3.636e-4 < 0.01081, S3 3.203e-4 < 0.00817, S4 4.494e-4 < 0.00649 and C1 1.583e-3 < 0.01339 pp, and each enclosure lies on the same side of its threshold. This holds only under the certificate premises, which neither the author nor I re-derived. It does not cover h16 X1, C3 (h16 X2), the capped endpoint or the whole conjunction, and the author states these gaps."
+      },
+      {
+        "statement": "All 1,056 deterministic printed fields matched. The relocated reproduction regenerated all six data artifacts byte-identically and verified 37 manifest entries.",
+        "disposition": "supported",
+        "notes": "Reproduced exactly: my own relocated run and my own comparator."
+      },
+      {
+        "statement": "The supplemental full-domain perturbation changes the X3 maximum to 1.90437573% and the verdict to BOUND-EXCEEDED.",
+        "disposition": "supported",
+        "notes": "controls.log regenerated byte-identically within reproduce.sh, and the logic of controls.py was read. All four pre-registered controls also change their decisions as logged."
+      },
+      {
+        "statement": "make verify reported 30 passed, 0 failed.",
+        "disposition": "supported",
+        "notes": "Re-run in scratch: SUMMARY: 30 passed, 0 failed."
+      }
+    ],
+    "independence_note": "I did not write this work. I re-ran the author's whole reproduce.sh in my own relocated scratch copy: solver build, 12 re-solves, controls, recomputation and manifest checks. All outputs came out byte-identical. I wrote my own comparator for the raw re-solve output against ladder.csv (1056 fields, 0 mismatches). I wrote my own recomputation of X1, X2 and X3, D1, the tests a1, a2, a3, Richardson, b and c with T(R0), the fitted h-orders, the stop-rule statistics and the cap shifts. It works directly from PREREG_STAGE2 §6–7 and the solver tail at e7_two_body_b6d.cpp:600-604, and its results agree with every Claim-cell number. I built a perturbation control on a non-re-solved binding cell, and both pipelines detected it. I hand-checked the certificate bounds against the committed bounds.csv files and the synthesis coverage_summary.txt. I read the cited REPORT_STAGE2.md lines and the register rows and notes, verified the hashes of all stage-2a artifacts, checked that the author's code shares no lines with the stage-2a code, confirmed that the patch stays inside scope_paths with no binaries and no restricted-benchmark text, and ran make verify. I did not independently prove the certificate enclosures. The PREREG chronology cannot be checked, because the snapshot has no git metadata."
+  },
+  "note": "Recorded verbatim by the lab runner from its local invocation log, under owner decision OD-003 (option A). This record is provenance only. It does not change the status of any claim; claims-register updates require a reviewed lab PR."
+}

@@ -1,0 +1,3 @@
+pre  2ae5bb61cb4373e117b9a3b21bbf1cb996e5230bd0e01bd553d12044edc1d6e1  publication/2026-12/TECHNICAL_REPORT.md (current head)
+post 96047cff85fa49932860a71f8768247aed7934b3e31891f32d369b99e2ec1ae7  scratch dry-run copy (NOT APPLIED)
+changed_lines 40,1076,1077,1092,1095,1110,1125

@@ -1,0 +1,86 @@
+# Extended checker sweep (PREREG_ADDENDUM_2). Checkers run unchanged, no arguments, in scratch copies.
+# current report sha256 2ae5bb61cb4373e117b9a3b21bbf1cb996e5230bd0e01bd553d12044edc1d6e1
+# dry-run report sha256 96047cff85fa49932860a71f8768247aed7934b3e31891f32d369b99e2ec1ae7
+# candidates 38
+PRE-EXISTING-FAIL | sim/lab/b6d/alg_bound_synthesis_t1225-35a8c1/check.py | current: exit 1; IndexError: list index out of range | dry-run: exit 1; IndexError: list index out of range
+PRE-EXISTING-FAIL | sim/lab/d1_r24_b6dnotes-t1226-0cb2e7/check_r24.py | current: exit 2; check_r24.py: error: the following arguments are required: --pre | dry-run: exit 2; check_r24.py: error: the following arguments are required: --pre
+PRE-EXISTING-FAIL | sim/lab/d1_r25-t1227-9152cc/check_applied.py | current: exit 2; check_applied.py: error: the following arguments are required: --root | dry-run: exit 2; check_applied.py: error: the following arguments are required: --root
+PRE-EXISTING-FAIL | sim/lab/d1_register/check_register.py | current: exit 1; RESULT: FAIL (21 problems) | dry-run: exit 1; RESULT: FAIL (21 problems)
+  dry-run-only: 96047cff85fa49932860a71f8768247aed7934b3e31891f32d369b99e2ec1ae7  publication/2026-12/TECHNICAL_REPORT.md
+PRE-EXISTING-FAIL | sim/lab/d2_foundation_xverify-t1224-7274e3/check_coverage.py | current: exit 2; check_coverage.py: error: the following arguments are required: --units, --trace, --log-out | dry-run: exit 2; check_coverage.py: error: the following arguments are required: --units, --trace, --log-out
+PRE-EXISTING-FAIL | sim/lab/d2_foundation_xverify-t1224-7274e3/check_locators.py | current: exit 2; check_locators.py: error: the following arguments are required: --trace, --units, --verification, --log-out | dry-run: exit 2; check_locators.py: error: the following arguments are required: --trace, --units, --verification, --log-out
+PRE-EXISTING-FAIL | sim/lab/d2_r31_b6dalg-t1226-cf809a/check_r31.py | current: exit 1; targets checked: 12; RESULT: FAIL (3) | dry-run: exit 1; targets checked: 12; RESULT: FAIL (4)
+  dry-run-only: FAIL C1: report differs from the pre-edit text outside the declared lines
+  dry-run-only: targets checked: 12; RESULT: FAIL (4)
+PRE-EXISTING-FAIL | sim/lab/d2_r32_b6ds5-t1226-dac83d/check_r32.py | current: exit 1; RESULT: FAIL (3) | dry-run: exit 1; RESULT: FAIL (4)
+  dry-run-only: FAIL R4: report differs from the pre-edit text outside the declared segment of line 378
+  dry-run-only: RESULT: FAIL (4)
+PRE-EXISTING-FAIL | sim/lab/d2_r33p_b6d7cell-t1226-c7633b/check_r33p.py | current: exit 1; TypeError: argument should be a str or an os.PathLike object where __fspath__ returns a str, not 'NoneType' | dry-run: exit 1; TypeError: argument should be a str or an os.PathLike object where __fspath__ returns a str, not 'NoneType'
+PRE-EXISTING-FAIL | sim/lab/d2_report/check_section10.py | current: exit 1; check_section10: 59 units, 3 failures -> FAIL | dry-run: exit 1; check_section10: 59 units, 3 failures -> FAIL
+PRE-EXISTING-FAIL | sim/lab/d2_report/check_section11.py | current: exit 1; check_section11: 70 units, 61 in-scope open entries, 61 audit rows (CONSISTENT 52, NOT-CITED 6, STALE-OPEN 3), 4 failures -> FAIL | dry-run: exit 1; check_section11: 70 units, 61 in-scope open entries, 61 audit rows (CONSISTENT 52, NOT-CITED 6, STALE-OPEN 3), 4 failures -> FAIL
+PRE-EXISTING-FAIL | sim/lab/d2_report/check_section3.py | current: exit 1; RESULT: FAIL (15 failures; rules R1,R2,S0) | dry-run: exit 1; RESULT: FAIL (15 failures; rules R1,R2,S0)
+  dry-run-only: report    publication/2026-12/TECHNICAL_REPORT.md  sha256 96047cff85fa49932860a71f8768247aed7934b3e31891f32d369b99e2ec1ae7
+PRE-EXISTING-FAIL | sim/lab/d2_report/check_section3_b4k.py | current: exit 1; RESULT FAIL (19 failing checks; rules: N,S) | dry-run: exit 1; RESULT FAIL (19 failing checks; rules: N,S)
+  dry-run-only: sha256 publication/2026-12/TECHNICAL_REPORT.md 96047cff85fa49932860a71f8768247aed7934b3e31891f32d369b99e2ec1ae7
+  dry-run-only: FAIL S reconstructed pre-task sha256 6ebeb3083fe0a93d5c17f616475c52c734afec771382d23cf115f76e323e8bb5 != 5b0c7848b0ebb9fddbd403c167030b714f2b5757aa5178c311dc7081e806fa77 (edit outside the allowed regions?)
+PRE-EXISTING-FAIL | sim/lab/d2_report/check_section4_c1a.py | current: exit 1; RESULT: FAIL (3 failures; rules S0,U1) | dry-run: exit 1; RESULT: FAIL (3 failures; rules S0,U1)
+  dry-run-only: report sha256 96047cff85fa49932860a71f8768247aed7934b3e31891f32d369b99e2ec1ae7
+  dry-run-only: reconstructed pre-task sha256 41f94aa80479dd804bfbb53831f7ef2f79dd3635f7bf5a95deb8447470eea2ad (expected 3cfe7454107117e923f43b4146fd14d74161f5847a75132bc1cf7bb5ecbd508c)
+PRE-EXISTING-FAIL | sim/lab/d2_report/check_section4_force.py | current: exit 1; RESULT: FAIL (68 failures; rules N1,N2,S0,U2,V1) | dry-run: exit 1; RESULT: FAIL (68 failures; rules N1,N2,S0,U2,V1)
+  dry-run-only: report publication/2026-12/TECHNICAL_REPORT.md sha256 96047cff85fa49932860a71f8768247aed7934b3e31891f32d369b99e2ec1ae7
+  dry-run-only: reconstructed pre-task copy sha256 b8405400d36def436723faf7e6e431ba83f8a67673c5e0e7e695ad7abe8915d3 (expected 6477047450498fb1247fdd3d65bf7b85c346c3a69ac7f6ffad020dd2ce9ccd3c)
+PRE-EXISTING-FAIL | sim/lab/d2_report/check_section4_force_r6.py | current: exit 1; RESULT: FAIL (66 failures; rules INNER-A1,INNER-A2,INNER-N1,INNER-U1,INNER-V1,NT6,S0R6) | dry-run: exit 1; RESULT: FAIL (66 failures; rules INNER-A1,INNER-A2,INNER-N1,INNER-U1,INNER-V1,NT6,S0R6)
+  dry-run-only: report publication/2026-12/TECHNICAL_REPORT.md sha256 96047cff85fa49932860a71f8768247aed7934b3e31891f32d369b99e2ec1ae7
+  dry-run-only: S0R6 masked sha256 dd7b985682a01c55584ffed0dc7433c9521e48c2df532764a29e1ae3f6078115 (pre-task 6c3c4a81d7d06d0f5890c1c1ff0649fb1894cd6a5621aee8ddcc7593c4aca171)
+PRE-EXISTING-FAIL | sim/lab/d2_report/check_section7.py | current: exit 1; RESULT: FAIL (21 failures; rules A1,A2,N1,S0,U1) | dry-run: exit 1; RESULT: FAIL (21 failures; rules A1,A2,N1,S0,U1)
+  dry-run-only: report sha256 96047cff85fa49932860a71f8768247aed7934b3e31891f32d369b99e2ec1ae7
+  dry-run-only: reconstructed pre-task sha256 bdad72c7752a0faa311194145f89449602bde9da4b5c36a0e9bc99f56726bf78 (expected 3e081dab57e8ad0299662f5b3d5b2144aa9d3e3aa2a098699c3dc4d7d69a6e41)
+PRE-EXISTING-FAIL | sim/lab/d2_report/check_section8.py | current: exit 1; check_section8: 89 units, 4 failures -> FAIL | dry-run: exit 1; check_section8: 89 units, 4 failures -> FAIL
+UNAFFECTED | sim/lab/d2_report/foundfix-t1224-90a972/check_foundation_current.py | current: exit 0; RESULT: PASS | dry-run: exit 0; RESULT: PASS
+PRE-EXISTING-FAIL | sim/lab/d2_report/r18_s3b4k/check_r18.py | current: exit 1; RESULT FAIL (2) | dry-run: exit 1; RESULT FAIL (2)
+PRE-EXISTING-FAIL | sim/lab/d2_report/r19_b4s_s4/check_r19.py | current: exit 1; RESULT FAIL (6) | dry-run: exit 1; RESULT FAIL (6)
+PRE-EXISTING-FAIL | sim/lab/d2_report/r20_c1a_s4/check_r20.py | current: exit 1; RESULT FAIL (81) | dry-run: exit 1; RESULT FAIL (81)
+PRE-EXISTING-FAIL | sim/lab/d2_report/r21_s8/check_r21.py | current: exit 1; check_r21: 13 edits, 22 register citations checked, 18 failures -> FAIL | dry-run: exit 1; check_r21: 13 edits, 22 register citations checked, 18 failures -> FAIL
+PRE-EXISTING-FAIL | sim/lab/d2_report/r22_s10/check_r22.py | current: exit 1; check_r22: 7 failures -> FAIL | dry-run: exit 1; check_r22: 7 failures -> FAIL
+PRE-EXISTING-FAIL | sim/lab/d2_report/r23_s7/check_r23.py | current: exit 1; RESULT: FAIL (37 failures; rules C1-ARTICLE-HASH,C1-REGISTER-HASH,C2-PREFIX,C2-SUFFIX,C9-LOCATOR) | dry-run: exit 1; RESULT: FAIL (37 failures; rules C1-ARTICLE-HASH,C1-REGISTER-HASH,C2-PREFIX,C2-SUFFIX,C9-LOCATOR)
+PRE-EXISTING-FAIL | sim/lab/d2_report/r24_s6_s10-t1222-d23a88/check_r24.py | current: exit 2; check_r24.py: error: the following arguments are required: --base-report, --base-register | dry-run: exit 2; check_r24.py: error: the following arguments are required: --base-report, --base-register
+PRE-EXISTING-FAIL | sim/lab/d2_report/r25_s10-t1222-1f7457/check_r25.py | current: exit 2; check_r25.py: error: the following arguments are required: --base-report, --base-register | dry-run: exit 2; check_r25.py: error: the following arguments are required: --base-report, --base-register
+PRE-EXISTING-FAIL | sim/lab/d2_report/r26_s10fix-t1223-e49518/check_r26.py | current: exit 1; check_r26: 31 failures -> FAIL | dry-run: exit 1; check_r26: 31 failures -> FAIL
+PRE-EXISTING-FAIL | sim/lab/d2_report/s1s2fix-t1224-14e4f8/check_s1s2_current.py | current: exit 1; RESULT: FAIL (2; rules Q1,Q2) | dry-run: exit 1; RESULT: FAIL (2; rules Q1,Q2)
+  dry-run-only: INPUT_SHA256 96047cff85fa49932860a71f8768247aed7934b3e31891f32d369b99e2ec1ae7  publication/2026-12/TECHNICAL_REPORT.md
+PRE-EXISTING-FAIL | sim/lab/d2_report/section1-t1222-d40302/check_section1.py | current: exit 1; RESULT: FAIL (7) | dry-run: exit 1; RESULT: FAIL (7)
+PRE-EXISTING-FAIL | sim/lab/d2_report/section2-t1222-d60bf4/check_section2.py | current: exit 1; RESULT: FAIL (437 failures; rules C,H,Q) | dry-run: exit 1; RESULT: FAIL (437 failures; rules C,H,Q)
+UNAFFECTED | sim/lab/d2_report/section9-t1218-fb2b1d/check_section9.py | current: exit 0; RESULT: PASS (0 failures) | dry-run: exit 0; RESULT: PASS (0 failures)
+PRE-EXISTING-FAIL | sim/lab/d2_s10_xverify_t1223-96f0ef/check_g3_and_hashes.py | current: exit 1; AssertionError: Regenerated hash_checks.csv differs from committed copy | dry-run: exit 1; AssertionError: Regenerated hash_checks.csv differs from committed copy
+PRE-EXISTING-FAIL | sim/lab/d2_s11_xverify-t1224-9232a3/check_tags_locators.py | current: exit 2; check_tags_locators.py: error: the following arguments are required: --out-log | dry-run: exit 2; check_tags_locators.py: error: the following arguments are required: --out-log
+PRE-EXISTING-FAIL | sim/lab/d2_s3b4k_xverify_t1218-b9a6ae/check_coverage.py | current: exit 1; extraction drift | dry-run: exit 1; extraction drift
+BREAKS-ON-APPLICATION | sim/lab/persistence_xverify-t1229-1943fd/check.py | current: exit 0; RESULT: PASS (0 errors) | dry-run: exit 1; RESULT: FAIL (1 error(s))
+  dry-run-only: ERROR: inputs: on-disk SHA-256 changed for publication/2026-12/TECHNICAL_REPORT.md (2ae5bb61cb4373e117b9a3b21bbf1cb996e5230bd0e01bd553d12044edc1d6e1 != 96047cff85fa49932860a71f8768247aed7934b3e31891f32d369b99e2ec1ae7)
+  dry-run-only: RESULT: FAIL (1 error(s))
+PRE-EXISTING-FAIL | sim/lab/s11_premise_fixes-t1230-d7fa2e/check.py | current: exit 1; ValueError: not enough values to unpack (expected 5, got 0) | dry-run: exit 1; ValueError: not enough values to unpack (expected 5, got 0)
+BREAKS-ON-APPLICATION | sim/lab/s1s2_persistence_xverify-t1229-7a8fb1/check.py | current: exit 0; RESULT: PASS (0 errors) | dry-run: exit 1; RESULT: FAIL (2 errors)
+  dry-run-only: ERROR: input hash mismatch for publication/2026-12/TECHNICAL_REPORT.md: actual=96047cff85fa49932860a71f8768247aed7934b3e31891f32d369b99e2ec1ae7 expected=2ae5bb61cb4373e117b9a3b21bbf1cb996e5230bd0e01bd553d12044edc1d6e1
+  dry-run-only: ERROR: end input hash mismatch for publication/2026-12/TECHNICAL_REPORT.md
+  dry-run-only: RESULT: FAIL (2 errors)
+SWEEP: BREAKS-ON-APPLICATION 2, PRE-EXISTING-FAIL 34, UNAFFECTED 2
+SUPPLEMENT | sim/lab/s11_premise_fixes-t1230-d7fa2e/check.py (documented arguments) | current: exit 0; check: PASS 160/160 | dry-run: exit 1; check: FAIL 144/160
+  dry-run-only: check: FAIL 144/160
+  current FAIL rows in its checks CSV: 0
+  dry-run FAIL rows in its checks CSV: 17
+    N5-U019 | K1:unit-live | line=1076
+    N5-U020 | K1:unit-live | line=1077
+    N5-U032 | K1:unit-live | line=1092
+    N5-U035 | K1:unit-live | line=1095
+    N5-U047 | K1:unit-live | line=1110
+    ALL | K6:publication/2026-12/TECHNICAL_REPORT.md | start=2ae5bb61cb4373e117b9a3b21bbf1cb996e5230bd0e01bd553d12044edc1d6e1 end=2ae5bb61cb4373e117b9a3b21bbf1cb996e5230bd0e01bd553d12044edc1d6e1 now=96047cff85fa49932860a71f8768247aed7934b3e31891f32d369b99
+    N5-U019 | K1:old-text | line=1076
+    N5-U019 | K9:bound | 
+    N5-U020 | K1:old-text | line=1077
+    N5-U020 | K9:bound | 
+    N5-U032 | K1:old-text | line=1092
+    N5-U032 | K9:bound | 
+    N5-U035 | K1:old-text | line=1095
+    N5-U035 | K9:bound | 
+    N5-U047 | K1:old-text | line=1110
+    N5-U047 | K9:bound | 
+    ALL | OVERALL | 144/160

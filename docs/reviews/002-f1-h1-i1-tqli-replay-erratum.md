@@ -71,3 +71,13 @@ Using the **exact original PRNG seeds (`2026112201ULL`, `2026112208ULL`, `202611
   make replay-f1-h1-i1    # regenerates CSV/JSON archives in data/antigravity/replay_f1_h1_i1/ (primary observables at setprecision(17); JSON solver telemetry at setprecision(10))
   ```
 - The continuum limit of $I_{\text{raw}}(N)$ remains strictly a **Milestone 3 Benchmark J2** question and is intentionally not addressed here.
+
+---
+
+## Dated note, 2026-12-31: which statements hold only on the reference build
+
+Added with the owner's approval. The text above is unchanged. Source: [`REPLAY_PORTABILITY_2026-12-31.md`](../lab/REPLAY_PORTABILITY_2026-12-31.md), a Claude investigation without independent review.
+
+- **Build-specific.** The false-skip counts (`0` for F1, `0` for H1, `4` for I1), the old solver's residual `0.718`, the zero old-versus-fixed differences in F1, H1, `I1-1` and `I1-2B`, and the `+0.00136` shift at `gap = 0.12` describe the stated build only (Apple clang 21, macOS arm64). The defect depends on a computed value being exactly `0.0`, so last-bit rounding decides when it fires. Other compilers and processors give other counts and move other rows. `make replay-check` compares exact printed digits and is expected to fail there.
+- **Not build-specific in the builds tested.** The corrected solver agrees with the reference to `1.6e-8` or better in every table mean. The matched cutoffs give `0/32` negative values at every gap, and the negative mean at `gap = 0.05` comes from the cutoffs and not from `tqli`.
+- **Correction of an attribution.** Sections 1 and 4 say that the 4 triggers caused the shift at `gap = 0.12`. The instrumented run on the reference build places only 2 of the 4 in that gap, and a single realization carries the whole shift.

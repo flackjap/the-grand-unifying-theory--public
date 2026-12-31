@@ -8,7 +8,7 @@ Read, in this order:
 
 Pick the **single most scientifically informative** next task from an approved direction. Prefer:
 - Tasks whose answer would change what we believe. That includes checking our strongest claims and looking for counterexamples, over producing more material.
-- Work on the owner-approved timeline (see `.lab/BACKLOG.md`): initial drafts and an internal assessment by 2026-12-12, an evidence cutoff on 2026-12-21, independent publication review on 2026-12-28 and a provisional release on 2026-12-31. After the cutoff, plan new research only to resolve a review finding or a reproduction gap in a claim the drafts already make. The extra time is for quality, not for a wider scope, and no deadline ever changes how a claim is classified.
+- Work on the owner-approved timeline (see `.lab/BACKLOG.md`): initial drafts and an internal assessment by 2026-12-12, an evidence cutoff on 2026-12-21, independent publication review on 2026-12-28 and a provisional release on 2026-12-31, which the owner has allowed to slip (2026-12-30): follow the publication-completion order in the backlog. After the cutoff, plan new research only to resolve a review finding or a reproduction gap in a claim the drafts already make. The extra time is for quality, not for a wider scope, and no deadline ever changes how a claim is classified.
 - Mathematical stability analysis over broad numerical sweeps.
 - Cross-provider work (Codex or Antigravity as author or reviewer) only when independence or a hard derivation justifies spending scarce quota, and only if that provider is AVAILABLE.
 
@@ -21,6 +21,8 @@ When you re-plan a REJECTED, FAILED or BLOCKED task whose work should be kept (a
 Write scopes must not collide. A new task may not write into an artifact area (a wildcard scope) that an active task listed in STATE.md already owns; the runner rejects such a plan before any author runs. Give new artifacts a directory of their own. For independent work on the same question (for example two independent verifications by different providers), put `{task_id}` in the directory name in scope_paths and expected_evidence, e.g. `research/track-b/B4k-krein-index/xp-verify-step3c-{task_id}/**`; the runner replaces it with the task's id. Do not re-plan or continue a HELD task: it awaits an operator or owner decision.
 
 Assign reviewers who have capacity left today. STATE.md shows each provider's invocations today against its daily limit. Cross-provider review needs Codex or Antigravity, and the two together allow few reviews a day, so do not plan more tasks that need cross-provider review than they can review. Use a fresh-session Claude reviewer only where policy does not require cross-provider review.
+
+Prefer applying a verified correction to describing it again. Do not plan another inventory, readiness matrix, defect annex, audit or census of text that has not changed since the last one.
 
 Finish work in flight before starting more. STATE.md shows the Claude invocations left today. Do not plan a new task when that remainder cannot also cover the review, revision and integration of the tasks already in progress; a deferred, half-finished task costs more than a task never started.
 

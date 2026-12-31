@@ -1,0 +1,29 @@
+# check_register.py output, head checker (r14 absent) vs with r14 + mirrored loader; full diff
+1074,1095c1074
+< FAIL: review records of task t1226-724016 are not accounted for in the mapping file
+< FAIL: review records of task t1227-31ebee are not accounted for in the mapping file
+< FAIL: review records of task t1227-9152cc are not accounted for in the mapping file
+< FAIL: review records of task t1227-9a6c4f are not accounted for in the mapping file
+< FAIL: review records of task t1227-f299fd are not accounted for in the mapping file
+< FAIL: review records of task t1228-0df755 are not accounted for in the mapping file
+< FAIL: review records of task t1228-1494b9 are not accounted for in the mapping file
+< FAIL: review records of task t1228-20156b are not accounted for in the mapping file
+< FAIL: review records of task t1228-9656a5 are not accounted for in the mapping file
+< FAIL: review records of task t1228-9fb17b are not accounted for in the mapping file
+< FAIL: review records of task t1228-a581a6 are not accounted for in the mapping file
+< FAIL: review records of task t1229-1678d3 are not accounted for in the mapping file
+< FAIL: review records of task t1229-1943fd are not accounted for in the mapping file
+< FAIL: review records of task t1229-41a940 are not accounted for in the mapping file
+< FAIL: review records of task t1229-7a8fb1 are not accounted for in the mapping file
+< FAIL: review records of task t1230-2578fc are not accounted for in the mapping file
+< FAIL: review records of task t1230-5670ee are not accounted for in the mapping file
+< FAIL: review records of task t1230-65a0a1 are not accounted for in the mapping file
+< FAIL: review records of task t1230-774401 are not accounted for in the mapping file
+< FAIL: review records of task t1230-d7fa2e are not accounted for in the mapping file
+< FAIL: review records of task t1230-f68ff6 are not accounted for in the mapping file
+< RESULT: FAIL (21 problems)
+---
+> RESULT: PASS (all numeric tokens mapped and matched)
+# before: RESULT: FAIL (21 problems)
+# after:  RESULT: PASS (all numeric tokens mapped and matched)
+# lines identical apart from the diff above: 1074 after-lines

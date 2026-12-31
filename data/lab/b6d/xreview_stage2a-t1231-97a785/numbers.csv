@@ -1,0 +1,508 @@
+entry,measure,quoted,recomputed,source,match
+B6D-04,X1 converged,0.70230455,0.7023045536174832,verdict:92 vs ladder G_ref 24,yes
+B6D-04,X1 margin_pp,0.29769545,0.29769544638251677,verdict:92 vs ladder G_ref 24,yes
+B6D-04,X1 converged,0.30090634,0.30090634210047096,verdict:93 vs ladder G_ref 30,yes
+B6D-04,X1 margin_pp,0.69909366,0.699093657899529,verdict:93 vs ladder G_ref 30,yes
+B6D-04,X1 converged,0.93018232,0.930182316422079,verdict:94 vs ladder G_ref 36,yes
+B6D-04,X1 margin_pp,0.069817684,0.06981768357792095,verdict:94 vs ladder G_ref 36,yes
+B6D-04,X1 converged,0.6968266,0.6968266017124192,verdict:95 vs ladder G_h32 24,yes
+B6D-04,X1 margin_pp,0.3031734,0.30317339828758083,verdict:95 vs ladder G_h32 24,yes
+B6D-04,X1 converged,0.29759518,0.29759517869887286,verdict:96 vs ladder G_h32 30,yes
+B6D-04,X1 margin_pp,0.70240482,0.7024048213011271,verdict:96 vs ladder G_h32 30,yes
+B6D-04,X1 converged,0.92797277,0.9279727674252891,verdict:97 vs ladder G_h32 36,yes
+B6D-04,X1 margin_pp,0.072027233,0.07202723257471089,verdict:97 vs ladder G_h32 36,yes
+B6D-04,X1 converged,0.71012258,0.7101225812542689,verdict:98 vs ladder G_h16 24,yes
+B6D-04,X1 margin_pp,0.28987742,0.28987741874573114,verdict:98 vs ladder G_h16 24,yes
+B6D-04,X1 converged,0.3066297,0.3066296990491546,verdict:99 vs ladder G_h16 30,yes
+B6D-04,X1 margin_pp,0.6933703,0.6933703009508454,verdict:99 vs ladder G_h16 30,yes
+B6D-04,X1 converged,0.93462967,0.9346296747184013,verdict:100 vs ladder G_h16 36,yes
+B6D-04,X1 margin_pp,0.065370325,0.0653703252815987,verdict:100 vs ladder G_h16 36,yes
+B6D-04,X1 converged,0.56598169,0.5659816930980943,verdict:101 vs ladder G_r80 24,yes
+B6D-04,X1 margin_pp,0.43401831,0.4340183069019057,verdict:101 vs ladder G_r80 24,yes
+B6D-04,X1 converged,0.012268519,0.012268518825198083,verdict:102 vs ladder G_r80 30,yes
+B6D-04,X1 margin_pp,0.98773148,0.9877314811748019,verdict:102 vs ladder G_r80 30,yes
+B6D-04,X1 converged,0.35132672,0.35132671638120616,verdict:103 vs ladder G_r80 36,yes
+B6D-04,X1 margin_pp,0.64867328,0.6486732836187938,verdict:103 vs ladder G_r80 36,yes
+B6D-04,X1 converged,0.93462967,0.9346296747184013,verdict:104 vs ladder ALL ALL,yes
+B6D-04,X1 margin_pp,0.065370325,0.0653703252815987,verdict:104 vs ladder ALL ALL,yes
+B6D-04,X2 converged,0.75497507,0.7549750659943788,verdict:105 vs ladder G_ref 24,yes
+B6D-04,X2 margin_pp,0.34502493,0.3450249340056213,verdict:105 vs ladder G_ref 24,yes
+B6D-04,X2 converged,0.33723709,0.3372370912779976,verdict:106 vs ladder G_ref 30,yes
+B6D-04,X2 margin_pp,0.76276291,0.7627629087220025,verdict:106 vs ladder G_ref 30,yes
+B6D-04,X2 converged,1.08661,1.0866099653484174,verdict:107 vs ladder G_ref 36,yes
+B6D-04,X2 margin_pp,0.013390035,0.013390034651582727,verdict:107 vs ladder G_ref 36,yes
+B6D-04,X2 converged,0.75361808,0.7536180784799562,verdict:108 vs ladder G_h32 24,yes
+B6D-04,X2 margin_pp,0.34638192,0.3463819215200439,verdict:108 vs ladder G_h32 24,yes
+B6D-04,X2 converged,0.33818281,0.33818280602990747,verdict:109 vs ladder G_h32 30,yes
+B6D-04,X2 margin_pp,0.76181719,0.7618171939700926,verdict:109 vs ladder G_h32 30,yes
+B6D-04,X2 converged,1.0891861,1.0891861432128502,verdict:110 vs ladder G_h32 36,yes
+B6D-04,X2 margin_pp,0.010813857,0.010813856787149856,verdict:110 vs ladder G_h32 36,yes
+B6D-04,X2 converged,0.76028505,0.760285049246634,verdict:111 vs ladder G_h16 24,yes
+B6D-04,X2 margin_pp,0.33971495,0.3397149507533661,verdict:111 vs ladder G_h16 24,yes
+B6D-04,X2 converged,0.34048422,0.34048422415517976,verdict:112 vs ladder G_h16 30,yes
+B6D-04,X2 margin_pp,0.75951578,0.7595157758448203,verdict:112 vs ladder G_h16 30,yes
+B6D-04,X2 converged,1.0881538,1.0881537787932771,verdict:113 vs ladder G_h16 36,yes
+B6D-04,X2 margin_pp,0.011846221,0.011846221206722962,verdict:113 vs ladder G_h16 36,yes
+B6D-04,X2 converged,0.59615894,0.5961589427809111,verdict:114 vs ladder G_r80 24,yes
+B6D-04,X2 margin_pp,0.50384106,0.503841057219089,verdict:114 vs ladder G_r80 24,yes
+B6D-04,X2 converged,0.0088122968,0.008812296754945326,verdict:115 vs ladder G_r80 30,yes
+B6D-04,X2 margin_pp,1.0911877,1.0911877032450548,verdict:115 vs ladder G_r80 30,yes
+B6D-04,X2 converged,0.39252102,0.39252101954332375,verdict:116 vs ladder G_r80 36,yes
+B6D-04,X2 margin_pp,0.70747898,0.7074789804566763,verdict:116 vs ladder G_r80 36,yes
+B6D-04,X2 converged,1.0891861,1.0891861432128502,verdict:117 vs ladder ALL ALL,yes
+B6D-04,X2 margin_pp,0.010813857,0.010813856787149856,verdict:117 vs ladder ALL ALL,yes
+B6D-04,X3 converged,1.5174562,1.5174561609189174,verdict:118 vs ladder G_ref 24,yes
+B6D-04,X3 margin_pp,0.38254384,0.38254383908108247,verdict:118 vs ladder G_ref 24,yes
+B6D-04,X3 converged,0.78872204,0.7887220370144443,verdict:119 vs ladder G_ref 30,yes
+B6D-04,X3 margin_pp,1.111278,1.1112779629855556,verdict:119 vs ladder G_ref 30,yes
+B6D-04,X3 converged,1.8365386,1.8365386043048604,verdict:120 vs ladder G_ref 36,yes
+B6D-04,X3 margin_pp,0.063461396,0.06346139569513953,verdict:120 vs ladder G_ref 36,yes
+B6D-04,X3 converged,1.4858039,1.4858039421870917,verdict:121 vs ladder G_h32 24,yes
+B6D-04,X3 margin_pp,0.41419606,0.41419605781290825,verdict:121 vs ladder G_h32 24,yes
+B6D-04,X3 converged,0.83840775,0.8384077456716099,verdict:122 vs ladder G_h32 30,yes
+B6D-04,X3 margin_pp,1.0615923,1.06159225432839,verdict:122 vs ladder G_h32 30,yes
+B6D-04,X3 converged,1.8918307,1.891830668060912,verdict:123 vs ladder G_h32 36,yes
+B6D-04,X3 margin_pp,0.0081693319,0.008169331939087865,verdict:123 vs ladder G_h32 36,yes
+B6D-04,X3 converged,1.5433091,1.5433090862294163,verdict:124 vs ladder G_h16 24,yes
+B6D-04,X3 margin_pp,0.35669091,0.3566909137705836,verdict:124 vs ladder G_h16 24,yes
+B6D-04,X3 converged,0.74578745,0.7457874499613881,verdict:125 vs ladder G_h16 30,yes
+B6D-04,X3 margin_pp,1.1542126,1.1542125500386118,verdict:125 vs ladder G_h16 30,yes
+B6D-04,X3 converged,1.7879388,1.7879388040569433,verdict:126 vs ladder G_h16 36,yes
+B6D-04,X3 margin_pp,0.1120612,0.11206119594305664,verdict:126 vs ladder G_h16 36,yes
+B6D-04,X3 converged,1.7057561,1.7057561300076962,verdict:127 vs ladder G_r80 24,yes
+B6D-04,X3 margin_pp,0.19424387,0.1942438699923037,verdict:127 vs ladder G_r80 24,yes
+B6D-04,X3 converged,0.31972015,0.3197201450859555,verdict:128 vs ladder G_r80 30,yes
+B6D-04,X3 margin_pp,1.5802799,1.5802798549140444,verdict:128 vs ladder G_r80 30,yes
+B6D-04,X3 converged,0.89284117,0.8928411747482046,verdict:129 vs ladder G_r80 36,yes
+B6D-04,X3 margin_pp,1.0071588,1.0071588252517953,verdict:129 vs ladder G_r80 36,yes
+B6D-04,X3 converged,1.8918307,1.891830668060912,verdict:130 vs ladder ALL ALL,yes
+B6D-04,X3 margin_pp,0.0081693319,0.008169331939087865,verdict:130 vs ladder ALL ALL,yes
+B6D-05,a1 capped,PASS,PASS,verdict binding-run a1_aggregate vs ladder all centers,yes
+B6D-05,a2 capped,PASS,PASS,verdict binding-run a2_aggregate vs ladder all centers,yes
+B6D-05,a3 capped,PASS,PASS,verdict binding-run a3_aggregate vs ladder all centers,yes
+B6D-06,b capped,PASS,PASS,verdict binding-run b_aggregate vs ladder all centers,yes
+B6D-06,c capped,PASS,PASS,verdict binding-run c_aggregate vs ladder all centers,yes
+B6D-05,a capped,PASS,PASS,verdict binding-run a_aggregate vs ladder all centers,yes
+B6D-05,a1 converged,PASS,PASS,verdict binding-run a1_aggregate vs ladder all centers,yes
+B6D-05,a2 converged,PASS,PASS,verdict binding-run a2_aggregate vs ladder all centers,yes
+B6D-05,a3 converged,PASS,PASS,verdict binding-run a3_aggregate vs ladder all centers,yes
+B6D-06,b converged,PASS,PASS,verdict binding-run b_aggregate vs ladder all centers,yes
+B6D-06,c converged,PASS,PASS,verdict binding-run c_aggregate vs ladder all centers,yes
+B6D-05,a converged,PASS,PASS,verdict binding-run a_aggregate vs ladder all centers,yes
+B6D-05,a1 capped,PASS,PASS,verdict full-set a1_aggregate vs ladder all centers,yes
+B6D-05,a2 capped,PASS,PASS,verdict full-set a2_aggregate vs ladder all centers,yes
+B6D-05,a3 capped,PASS,PASS,verdict full-set a3_aggregate vs ladder all centers,yes
+B6D-06,b capped,FAIL,FAIL,verdict full-set b_aggregate vs ladder all centers,yes
+B6D-06,c capped,FAIL,FAIL,verdict full-set c_aggregate vs ladder all centers,yes
+B6D-05,a capped,PASS,PASS,verdict full-set a_aggregate vs ladder all centers,yes
+B6D-05,a1 converged,PASS,PASS,verdict full-set a1_aggregate vs ladder all centers,yes
+B6D-05,a2 converged,PASS,PASS,verdict full-set a2_aggregate vs ladder all centers,yes
+B6D-05,a3 converged,FAIL,FAIL,verdict full-set a3_aggregate vs ladder all centers,yes
+B6D-06,b converged,FAIL,FAIL,verdict full-set b_aggregate vs ladder all centers,yes
+B6D-06,c converged,FAIL,FAIL,verdict full-set c_aggregate vs ladder all centers,yes
+B6D-05,a converged,FAIL,FAIL,verdict full-set a_aggregate vs ladder all centers,yes
+B6D-04,maximum %,0.9346,0.9346296747184013,"ladder ('G_h16', 36) final X1, verdict bound ALL X1",yes
+B6D-04,margin pp,0.065,0.0653703252815987,"ladder ('G_h16', 36) final X1, verdict bound ALL X1",yes
+B6D-04,max R0,36,36,"ladder ('G_h16', 36) final X1, verdict bound ALL X1",yes
+B6D-04,threshold %,1,1,PREREG_STAGE2 §7(i),yes
+B6D-04,HOLDS count,12,12,"ladder ('G_h16', 36) final X1, verdict bound ALL X1",yes
+B6D-08,X1 max change pp,≤0.044,0.039512225625326636,"ladder all paired X, verdict cell delta_pp",yes
+B6D-04,maximum %,1.0892,1.0891861432128502,"ladder ('G_h32', 36) final X2, verdict bound ALL X2",yes
+B6D-04,margin pp,0.011,0.010813856787149856,"ladder ('G_h32', 36) final X2, verdict bound ALL X2",yes
+B6D-04,max R0,36,36,"ladder ('G_h32', 36) final X2, verdict bound ALL X2",yes
+B6D-04,threshold %,1.1,1.1,PREREG_STAGE2 §7(i),yes
+B6D-04,HOLDS count,12,12,"ladder ('G_h32', 36) final X2, verdict bound ALL X2",yes
+B6D-08,X2 max change pp,≤0.044,0.0435900007075718,"ladder all paired X, verdict cell delta_pp",yes
+B6D-04,maximum %,1.8918,1.891830668060912,"ladder ('G_h32', 36) final X3, verdict bound ALL X3",yes
+B6D-04,margin pp,0.008,0.008169331939087865,"ladder ('G_h32', 36) final X3, verdict bound ALL X3",yes
+B6D-04,max R0,36,36,"ladder ('G_h32', 36) final X3, verdict bound ALL X3",yes
+B6D-04,threshold %,1.9,1.9,PREREG_STAGE2 §7(i),yes
+B6D-04,HOLDS count,12,12,"ladder ('G_h32', 36) final X3, verdict bound ALL X3",yes
+B6D-08,X3 max change pp,≤0.55,0.5485449433283551,"ladder all paired X, verdict cell delta_pp",yes
+B6D-04,grids,"['G_h16', 'G_h32', 'G_r80', 'G_ref']","['G_h16', 'G_h32', 'G_r80', 'G_ref']",ladder id,yes
+B6D-04,centers,"[24, 30, 36]","[24, 30, 36]",verdict cell R0,yes
+B6D-05,grids,"['G_h16', 'G_h32', 'G_r52', 'G_r80', 'G_ref', 'G_z60']","['G_h16', 'G_h32', 'G_r52', 'G_r80', 'G_ref', 'G_z60']",ladder id,yes
+B6D-05,centers,"[24, 30, 36]","[24, 30, 36]",verdict cell R0,yes
+B6D-05,G_r40 or R0=20 present,False,False,"ladder id,R",yes
+B6D-05,retest grid count,6,6,ladder id,yes
+B6D-05,binding grid count,4,4,verdict bound grid,yes
+B6D-07,quantities,4,4,"PREREG_STAGE2 §7(iii) EQ,D1,X3,F",yes
+B6D-07,spacings,3,3,ladder h triple h,yes
+B6D-07,boxes,1,1,"ladder h triple Lrho,Lz_req",yes
+B6D-05,F1 % 5000,1.9932,1.9932040929393713,"ladder G_r52 36 X1, verdict F1 a3",yes
+B6D-05,F1 % 1000000,2.0065,2.0064900259515905,"ladder G_r52 36 X1, verdict F1 a3",yes
+B6D-05,threshold %,2,2,PREREG_STAGE2 §6 a3,yes
+B6D-06,final %,2.520,2.5198334594901617,"ladder G_r52 36 X2, verdict cell converged",yes
+B6D-06,final %,-3.8895,-3.8894815266965144,"ladder G_r52 36 X3, verdict cell converged",yes
+B6D-06,final %,-2.390,-2.3902984753824907,"ladder G_z60 36 X3, verdict cell converged",yes
+B6D-06,report double rounding,-3.890,-3.8895,REPORT_STAGE2:149 via 4 decimals,yes
+B6D-08,converged,60,60,"ladder final converged,max_update",yes
+B6D-08,min cap multiple,2.2,2.1784,ladder final n / 5000,yes
+B6D-08,max cap multiple,8.2,8.216,ladder final n / 5000,yes
+B6D-04,update tolerance,1e-11,9.99989e-12,ladder final max_update,yes
+B6D-05,update tolerance,1e-11,9.99989e-12,ladder final max_update,yes
+B6D-06,update tolerance,1e-11,9.99989e-12,ladder final max_update,yes
+B6D-08,update tolerance,1e-11,9.99989e-12,ladder final max_update,yes
+B6D-09,update tolerance,1e-11,9.99989e-12,ladder final max_update,yes
+B6D-11,update tolerance,1e-11,9.99989e-12,ladder final max_update,yes
+B6D-10,near 0.01 pp (two closest),0.01,"[0.01, 0.01]","verdict bound X2,X3 margin_pp",yes
+B6D-07,fit 3 24 5000,NA,NA,"ladder h triple EQ,D1,X3,F column 3",yes
+B6D-07,fit 4 24 5000,NA,NA,"ladder h triple EQ,D1,X3,F column 4",yes
+B6D-07,fit 5 24 5000,NA,NA,"ladder h triple EQ,D1,X3,F column 5",yes
+B6D-07,fit 6 24 5000,NA,NA,"ladder h triple EQ,D1,X3,F column 6",yes
+B6D-05,a2 %,≤2,0.13713778567330248,ladder 4 grids R0=24 cap=5000 F_ext,yes
+B6D-05,Richardson %,abs≤2,0.7194798487559482,ladder 4 grids R0=24 cap=5000 h triple X1,yes
+B6D-05,a2 %,≤2,0.4109945706551432,ladder 6 grids R0=24 cap=5000 F_ext,yes
+B6D-05,Richardson %,abs≤2,0.7194798487559482,ladder 6 grids R0=24 cap=5000 h triple X1,yes
+B6D-05,a1,True,True,"ladder G_ref 24 cap=5000 D1,F_ext,X1..3 T=2",yes
+B6D-05,a3,True,True,"ladder G_ref 24 cap=5000 D1,F_ext,X1..3 T=2",yes
+B6D-06,b,True,True,"ladder G_ref 24 cap=5000 D1,F_ext,X1..3 T=2",yes
+B6D-06,c,True,True,"ladder G_ref 24 cap=5000 D1,F_ext,X1..3 T=2",yes
+B6D-05,a1,True,True,"ladder G_h32 24 cap=5000 D1,F_ext,X1..3 T=2",yes
+B6D-05,a3,True,True,"ladder G_h32 24 cap=5000 D1,F_ext,X1..3 T=2",yes
+B6D-06,b,True,True,"ladder G_h32 24 cap=5000 D1,F_ext,X1..3 T=2",yes
+B6D-06,c,True,True,"ladder G_h32 24 cap=5000 D1,F_ext,X1..3 T=2",yes
+B6D-05,a1,True,True,"ladder G_h16 24 cap=5000 D1,F_ext,X1..3 T=2",yes
+B6D-05,a3,True,True,"ladder G_h16 24 cap=5000 D1,F_ext,X1..3 T=2",yes
+B6D-06,b,True,True,"ladder G_h16 24 cap=5000 D1,F_ext,X1..3 T=2",yes
+B6D-06,c,True,True,"ladder G_h16 24 cap=5000 D1,F_ext,X1..3 T=2",yes
+B6D-05,a1,True,True,"ladder G_r80 24 cap=5000 D1,F_ext,X1..3 T=2",yes
+B6D-05,a3,True,True,"ladder G_r80 24 cap=5000 D1,F_ext,X1..3 T=2",yes
+B6D-06,b,True,True,"ladder G_r80 24 cap=5000 D1,F_ext,X1..3 T=2",yes
+B6D-06,c,True,True,"ladder G_r80 24 cap=5000 D1,F_ext,X1..3 T=2",yes
+B6D-05,a1,True,True,"ladder G_r52 24 cap=5000 D1,F_ext,X1..3 T=2",yes
+B6D-05,a3,True,True,"ladder G_r52 24 cap=5000 D1,F_ext,X1..3 T=2",yes
+B6D-06,b,True,True,"ladder G_r52 24 cap=5000 D1,F_ext,X1..3 T=2",yes
+B6D-06,c,True,True,"ladder G_r52 24 cap=5000 D1,F_ext,X1..3 T=2",yes
+B6D-05,a1,True,True,"ladder G_z60 24 cap=5000 D1,F_ext,X1..3 T=2",yes
+B6D-05,a3,True,True,"ladder G_z60 24 cap=5000 D1,F_ext,X1..3 T=2",yes
+B6D-06,b,True,True,"ladder G_z60 24 cap=5000 D1,F_ext,X1..3 T=2",yes
+B6D-06,c,True,True,"ladder G_z60 24 cap=5000 D1,F_ext,X1..3 T=2",yes
+B6D-07,fit 3 30 5000,NA,NA,"ladder h triple EQ,D1,X3,F column 3",yes
+B6D-07,fit 4 30 5000,NA,NA,"ladder h triple EQ,D1,X3,F column 4",yes
+B6D-07,fit 5 30 5000,NA,NA,"ladder h triple EQ,D1,X3,F column 5",yes
+B6D-07,fit 6 30 5000,NA,NA,"ladder h triple EQ,D1,X3,F column 6",yes
+B6D-05,a2 %,≤2,0.3125372756662692,ladder 4 grids R0=30 cap=5000 F_ext,yes
+B6D-05,Richardson %,abs≤2,0.2855613561108173,ladder 4 grids R0=30 cap=5000 h triple X1,yes
+B6D-05,a2 %,≤2,0.9171676581622545,ladder 6 grids R0=30 cap=5000 F_ext,yes
+B6D-05,Richardson %,abs≤2,0.2855613561108173,ladder 6 grids R0=30 cap=5000 h triple X1,yes
+B6D-05,a1,True,True,"ladder G_ref 30 cap=5000 D1,F_ext,X1..3 T=2",yes
+B6D-05,a3,True,True,"ladder G_ref 30 cap=5000 D1,F_ext,X1..3 T=2",yes
+B6D-06,b,True,True,"ladder G_ref 30 cap=5000 D1,F_ext,X1..3 T=2",yes
+B6D-06,c,True,True,"ladder G_ref 30 cap=5000 D1,F_ext,X1..3 T=2",yes
+B6D-05,a1,True,True,"ladder G_h32 30 cap=5000 D1,F_ext,X1..3 T=2",yes
+B6D-05,a3,True,True,"ladder G_h32 30 cap=5000 D1,F_ext,X1..3 T=2",yes
+B6D-06,b,True,True,"ladder G_h32 30 cap=5000 D1,F_ext,X1..3 T=2",yes
+B6D-06,c,True,True,"ladder G_h32 30 cap=5000 D1,F_ext,X1..3 T=2",yes
+B6D-05,a1,True,True,"ladder G_h16 30 cap=5000 D1,F_ext,X1..3 T=2",yes
+B6D-05,a3,True,True,"ladder G_h16 30 cap=5000 D1,F_ext,X1..3 T=2",yes
+B6D-06,b,True,True,"ladder G_h16 30 cap=5000 D1,F_ext,X1..3 T=2",yes
+B6D-06,c,True,True,"ladder G_h16 30 cap=5000 D1,F_ext,X1..3 T=2",yes
+B6D-05,a1,True,True,"ladder G_r80 30 cap=5000 D1,F_ext,X1..3 T=2",yes
+B6D-05,a3,True,True,"ladder G_r80 30 cap=5000 D1,F_ext,X1..3 T=2",yes
+B6D-06,b,True,True,"ladder G_r80 30 cap=5000 D1,F_ext,X1..3 T=2",yes
+B6D-06,c,True,True,"ladder G_r80 30 cap=5000 D1,F_ext,X1..3 T=2",yes
+B6D-05,a1,True,True,"ladder G_r52 30 cap=5000 D1,F_ext,X1..3 T=2",yes
+B6D-05,a3,True,True,"ladder G_r52 30 cap=5000 D1,F_ext,X1..3 T=2",yes
+B6D-06,b,True,True,"ladder G_r52 30 cap=5000 D1,F_ext,X1..3 T=2",yes
+B6D-06,c,True,True,"ladder G_r52 30 cap=5000 D1,F_ext,X1..3 T=2",yes
+B6D-05,a1,True,True,"ladder G_z60 30 cap=5000 D1,F_ext,X1..3 T=2",yes
+B6D-05,a3,True,True,"ladder G_z60 30 cap=5000 D1,F_ext,X1..3 T=2",yes
+B6D-06,b,True,True,"ladder G_z60 30 cap=5000 D1,F_ext,X1..3 T=2",yes
+B6D-06,c,True,True,"ladder G_z60 30 cap=5000 D1,F_ext,X1..3 T=2",yes
+B6D-07,fit 3 36 5000,NA,NA,"ladder h triple EQ,D1,X3,F column 3",yes
+B6D-07,fit 4 36 5000,NA,NA,"ladder h triple EQ,D1,X3,F column 4",yes
+B6D-07,fit 5 36 5000,NA,NA,"ladder h triple EQ,D1,X3,F column 5",yes
+B6D-07,fit 6 36 5000,NA,NA,"ladder h triple EQ,D1,X3,F column 6",yes
+B6D-05,a2 %,≤2,0.5791320903774988,ladder 4 grids R0=36 cap=5000 F_ext,yes
+B6D-05,Richardson %,abs≤2,0.878213780058872,ladder 4 grids R0=36 cap=5000 h triple X1,yes
+B6D-05,a2 %,≤2,1.6362408794764915,ladder 6 grids R0=36 cap=5000 F_ext,yes
+B6D-05,Richardson %,abs≤2,0.878213780058872,ladder 6 grids R0=36 cap=5000 h triple X1,yes
+B6D-05,a1,True,True,"ladder G_ref 36 cap=5000 D1,F_ext,X1..3 T=2",yes
+B6D-05,a3,True,True,"ladder G_ref 36 cap=5000 D1,F_ext,X1..3 T=2",yes
+B6D-06,b,True,True,"ladder G_ref 36 cap=5000 D1,F_ext,X1..3 T=2",yes
+B6D-06,c,True,True,"ladder G_ref 36 cap=5000 D1,F_ext,X1..3 T=2",yes
+B6D-05,a1,True,True,"ladder G_h32 36 cap=5000 D1,F_ext,X1..3 T=2",yes
+B6D-05,a3,True,True,"ladder G_h32 36 cap=5000 D1,F_ext,X1..3 T=2",yes
+B6D-06,b,True,True,"ladder G_h32 36 cap=5000 D1,F_ext,X1..3 T=2",yes
+B6D-06,c,True,True,"ladder G_h32 36 cap=5000 D1,F_ext,X1..3 T=2",yes
+B6D-05,a1,True,True,"ladder G_h16 36 cap=5000 D1,F_ext,X1..3 T=2",yes
+B6D-05,a3,True,True,"ladder G_h16 36 cap=5000 D1,F_ext,X1..3 T=2",yes
+B6D-06,b,True,True,"ladder G_h16 36 cap=5000 D1,F_ext,X1..3 T=2",yes
+B6D-06,c,True,True,"ladder G_h16 36 cap=5000 D1,F_ext,X1..3 T=2",yes
+B6D-05,a1,True,True,"ladder G_r80 36 cap=5000 D1,F_ext,X1..3 T=2",yes
+B6D-05,a3,True,True,"ladder G_r80 36 cap=5000 D1,F_ext,X1..3 T=2",yes
+B6D-06,b,True,True,"ladder G_r80 36 cap=5000 D1,F_ext,X1..3 T=2",yes
+B6D-06,c,True,True,"ladder G_r80 36 cap=5000 D1,F_ext,X1..3 T=2",yes
+B6D-05,a1,True,True,"ladder G_r52 36 cap=5000 D1,F_ext,X1..3 T=2",yes
+B6D-05,a3,True,True,"ladder G_r52 36 cap=5000 D1,F_ext,X1..3 T=2",yes
+B6D-06,b,False,False,"ladder G_r52 36 cap=5000 D1,F_ext,X1..3 T=2",yes
+B6D-06,c,False,False,"ladder G_r52 36 cap=5000 D1,F_ext,X1..3 T=2",yes
+B6D-05,a1,True,True,"ladder G_z60 36 cap=5000 D1,F_ext,X1..3 T=2",yes
+B6D-05,a3,True,True,"ladder G_z60 36 cap=5000 D1,F_ext,X1..3 T=2",yes
+B6D-06,b,True,True,"ladder G_z60 36 cap=5000 D1,F_ext,X1..3 T=2",yes
+B6D-06,c,False,False,"ladder G_z60 36 cap=5000 D1,F_ext,X1..3 T=2",yes
+B6D-07,fits 5000,0/12,0/12,ladder h triples,yes
+B6D-07,energy and derivative 5000,0/6,0/6,"ladder h triples EQ,D1",yes
+B6D-12,inadmissible F orders 5000,3,3,ladder h triples F_ext,yes
+B6D-07,fit 3 24 1000000,defined,2.8544122116600823,"ladder h triple EQ,D1,X3,F column 3",yes
+B6D-07,fit 4 24 1000000,defined,1.956455789988237,"ladder h triple EQ,D1,X3,F column 4",yes
+B6D-07,fit 5 24 1000000,defined,2.3859797308677058,"ladder h triple EQ,D1,X3,F column 5",yes
+B6D-07,fit 6 24 1000000,NA,NA,"ladder h triple EQ,D1,X3,F column 6",yes
+B6D-05,a2 %,≤2,0.13843577442118615,ladder 4 grids R0=24 cap=1000000 F_ext,yes
+B6D-05,Richardson %,abs≤2,0.7317975099828281,ladder 4 grids R0=24 cap=1000000 h triple X1,yes
+B6D-05,a2 %,≤2,0.41319722920369895,ladder 6 grids R0=24 cap=1000000 F_ext,yes
+B6D-05,Richardson %,abs≤2,0.7317975099828281,ladder 6 grids R0=24 cap=1000000 h triple X1,yes
+B6D-05,a1,True,True,"ladder G_ref 24 cap=1000000 D1,F_ext,X1..3 T=2",yes
+B6D-05,a3,True,True,"ladder G_ref 24 cap=1000000 D1,F_ext,X1..3 T=2",yes
+B6D-06,b,True,True,"ladder G_ref 24 cap=1000000 D1,F_ext,X1..3 T=2",yes
+B6D-06,c,True,True,"ladder G_ref 24 cap=1000000 D1,F_ext,X1..3 T=2",yes
+B6D-05,a1,True,True,"ladder G_h32 24 cap=1000000 D1,F_ext,X1..3 T=2",yes
+B6D-05,a3,True,True,"ladder G_h32 24 cap=1000000 D1,F_ext,X1..3 T=2",yes
+B6D-06,b,True,True,"ladder G_h32 24 cap=1000000 D1,F_ext,X1..3 T=2",yes
+B6D-06,c,True,True,"ladder G_h32 24 cap=1000000 D1,F_ext,X1..3 T=2",yes
+B6D-05,a1,True,True,"ladder G_h16 24 cap=1000000 D1,F_ext,X1..3 T=2",yes
+B6D-05,a3,True,True,"ladder G_h16 24 cap=1000000 D1,F_ext,X1..3 T=2",yes
+B6D-06,b,True,True,"ladder G_h16 24 cap=1000000 D1,F_ext,X1..3 T=2",yes
+B6D-06,c,True,True,"ladder G_h16 24 cap=1000000 D1,F_ext,X1..3 T=2",yes
+B6D-05,a1,True,True,"ladder G_r80 24 cap=1000000 D1,F_ext,X1..3 T=2",yes
+B6D-05,a3,True,True,"ladder G_r80 24 cap=1000000 D1,F_ext,X1..3 T=2",yes
+B6D-06,b,True,True,"ladder G_r80 24 cap=1000000 D1,F_ext,X1..3 T=2",yes
+B6D-06,c,True,True,"ladder G_r80 24 cap=1000000 D1,F_ext,X1..3 T=2",yes
+B6D-05,a1,True,True,"ladder G_r52 24 cap=1000000 D1,F_ext,X1..3 T=2",yes
+B6D-05,a3,True,True,"ladder G_r52 24 cap=1000000 D1,F_ext,X1..3 T=2",yes
+B6D-06,b,True,True,"ladder G_r52 24 cap=1000000 D1,F_ext,X1..3 T=2",yes
+B6D-06,c,True,True,"ladder G_r52 24 cap=1000000 D1,F_ext,X1..3 T=2",yes
+B6D-05,a1,True,True,"ladder G_z60 24 cap=1000000 D1,F_ext,X1..3 T=2",yes
+B6D-05,a3,True,True,"ladder G_z60 24 cap=1000000 D1,F_ext,X1..3 T=2",yes
+B6D-06,b,True,True,"ladder G_z60 24 cap=1000000 D1,F_ext,X1..3 T=2",yes
+B6D-06,c,True,True,"ladder G_z60 24 cap=1000000 D1,F_ext,X1..3 T=2",yes
+B6D-07,fit 3 30 1000000,defined,3.2433232787956348,"ladder h triple EQ,D1,X3,F column 3",yes
+B6D-07,fit 4 30 1000000,defined,1.9545631880259964,"ladder h triple EQ,D1,X3,F column 4",yes
+B6D-07,fit 5 30 1000000,defined,2.210281773937073,"ladder h triple EQ,D1,X3,F column 5",yes
+B6D-07,fit 6 30 1000000,NA,NA,"ladder h triple EQ,D1,X3,F column 6",yes
+B6D-05,a2 %,≤2,0.3140348709586016,ladder 4 grids R0=30 cap=1000000 F_ext,yes
+B6D-05,Richardson %,abs≤2,0.4026041132303008,ladder 4 grids R0=30 cap=1000000 h triple X1,yes
+B6D-05,a2 %,≤2,0.9210040690348142,ladder 6 grids R0=30 cap=1000000 F_ext,yes
+B6D-05,Richardson %,abs≤2,0.4026041132303008,ladder 6 grids R0=30 cap=1000000 h triple X1,yes
+B6D-05,a1,True,True,"ladder G_ref 30 cap=1000000 D1,F_ext,X1..3 T=2",yes
+B6D-05,a3,True,True,"ladder G_ref 30 cap=1000000 D1,F_ext,X1..3 T=2",yes
+B6D-06,b,True,True,"ladder G_ref 30 cap=1000000 D1,F_ext,X1..3 T=2",yes
+B6D-06,c,True,True,"ladder G_ref 30 cap=1000000 D1,F_ext,X1..3 T=2",yes
+B6D-05,a1,True,True,"ladder G_h32 30 cap=1000000 D1,F_ext,X1..3 T=2",yes
+B6D-05,a3,True,True,"ladder G_h32 30 cap=1000000 D1,F_ext,X1..3 T=2",yes
+B6D-06,b,True,True,"ladder G_h32 30 cap=1000000 D1,F_ext,X1..3 T=2",yes
+B6D-06,c,True,True,"ladder G_h32 30 cap=1000000 D1,F_ext,X1..3 T=2",yes
+B6D-05,a1,True,True,"ladder G_h16 30 cap=1000000 D1,F_ext,X1..3 T=2",yes
+B6D-05,a3,True,True,"ladder G_h16 30 cap=1000000 D1,F_ext,X1..3 T=2",yes
+B6D-06,b,True,True,"ladder G_h16 30 cap=1000000 D1,F_ext,X1..3 T=2",yes
+B6D-06,c,True,True,"ladder G_h16 30 cap=1000000 D1,F_ext,X1..3 T=2",yes
+B6D-05,a1,True,True,"ladder G_r80 30 cap=1000000 D1,F_ext,X1..3 T=2",yes
+B6D-05,a3,True,True,"ladder G_r80 30 cap=1000000 D1,F_ext,X1..3 T=2",yes
+B6D-06,b,True,True,"ladder G_r80 30 cap=1000000 D1,F_ext,X1..3 T=2",yes
+B6D-06,c,True,True,"ladder G_r80 30 cap=1000000 D1,F_ext,X1..3 T=2",yes
+B6D-05,a1,True,True,"ladder G_r52 30 cap=1000000 D1,F_ext,X1..3 T=2",yes
+B6D-05,a3,True,True,"ladder G_r52 30 cap=1000000 D1,F_ext,X1..3 T=2",yes
+B6D-06,b,True,True,"ladder G_r52 30 cap=1000000 D1,F_ext,X1..3 T=2",yes
+B6D-06,c,True,True,"ladder G_r52 30 cap=1000000 D1,F_ext,X1..3 T=2",yes
+B6D-05,a1,True,True,"ladder G_z60 30 cap=1000000 D1,F_ext,X1..3 T=2",yes
+B6D-05,a3,True,True,"ladder G_z60 30 cap=1000000 D1,F_ext,X1..3 T=2",yes
+B6D-06,b,True,True,"ladder G_z60 30 cap=1000000 D1,F_ext,X1..3 T=2",yes
+B6D-06,c,True,True,"ladder G_z60 30 cap=1000000 D1,F_ext,X1..3 T=2",yes
+B6D-07,fit 3 36 1000000,defined,3.95076934169325,"ladder h triple EQ,D1,X3,F column 3",yes
+B6D-07,fit 4 36 1000000,defined,1.9476888319894305,"ladder h triple EQ,D1,X3,F column 4",yes
+B6D-07,fit 5 36 1000000,defined,2.1573823654586333,"ladder h triple EQ,D1,X3,F column 5",yes
+B6D-07,fit 6 36 1000000,NA,NA,"ladder h triple EQ,D1,X3,F column 6",yes
+B6D-05,a2 %,≤2,0.5765384905098481,ladder 4 grids R0=36 cap=1000000 F_ext,yes
+B6D-05,Richardson %,abs≤2,0.9377151048643593,ladder 4 grids R0=36 cap=1000000 h triple X1,yes
+B6D-05,a2 %,≤2,1.644042010221125,ladder 6 grids R0=36 cap=1000000 F_ext,yes
+B6D-05,Richardson %,abs≤2,0.9377151048643593,ladder 6 grids R0=36 cap=1000000 h triple X1,yes
+B6D-05,a1,True,True,"ladder G_ref 36 cap=1000000 D1,F_ext,X1..3 T=2",yes
+B6D-05,a3,True,True,"ladder G_ref 36 cap=1000000 D1,F_ext,X1..3 T=2",yes
+B6D-06,b,True,True,"ladder G_ref 36 cap=1000000 D1,F_ext,X1..3 T=2",yes
+B6D-06,c,True,True,"ladder G_ref 36 cap=1000000 D1,F_ext,X1..3 T=2",yes
+B6D-05,a1,True,True,"ladder G_h32 36 cap=1000000 D1,F_ext,X1..3 T=2",yes
+B6D-05,a3,True,True,"ladder G_h32 36 cap=1000000 D1,F_ext,X1..3 T=2",yes
+B6D-06,b,True,True,"ladder G_h32 36 cap=1000000 D1,F_ext,X1..3 T=2",yes
+B6D-06,c,True,True,"ladder G_h32 36 cap=1000000 D1,F_ext,X1..3 T=2",yes
+B6D-05,a1,True,True,"ladder G_h16 36 cap=1000000 D1,F_ext,X1..3 T=2",yes
+B6D-05,a3,True,True,"ladder G_h16 36 cap=1000000 D1,F_ext,X1..3 T=2",yes
+B6D-06,b,True,True,"ladder G_h16 36 cap=1000000 D1,F_ext,X1..3 T=2",yes
+B6D-06,c,True,True,"ladder G_h16 36 cap=1000000 D1,F_ext,X1..3 T=2",yes
+B6D-05,a1,True,True,"ladder G_r80 36 cap=1000000 D1,F_ext,X1..3 T=2",yes
+B6D-05,a3,True,True,"ladder G_r80 36 cap=1000000 D1,F_ext,X1..3 T=2",yes
+B6D-06,b,True,True,"ladder G_r80 36 cap=1000000 D1,F_ext,X1..3 T=2",yes
+B6D-06,c,True,True,"ladder G_r80 36 cap=1000000 D1,F_ext,X1..3 T=2",yes
+B6D-05,a1,True,True,"ladder G_r52 36 cap=1000000 D1,F_ext,X1..3 T=2",yes
+B6D-05,a3,False,False,"ladder G_r52 36 cap=1000000 D1,F_ext,X1..3 T=2",yes
+B6D-06,b,False,False,"ladder G_r52 36 cap=1000000 D1,F_ext,X1..3 T=2",yes
+B6D-06,c,False,False,"ladder G_r52 36 cap=1000000 D1,F_ext,X1..3 T=2",yes
+B6D-05,a1,True,True,"ladder G_z60 36 cap=1000000 D1,F_ext,X1..3 T=2",yes
+B6D-05,a3,True,True,"ladder G_z60 36 cap=1000000 D1,F_ext,X1..3 T=2",yes
+B6D-06,b,True,True,"ladder G_z60 36 cap=1000000 D1,F_ext,X1..3 T=2",yes
+B6D-06,c,False,False,"ladder G_z60 36 cap=1000000 D1,F_ext,X1..3 T=2",yes
+B6D-07,fits 1000000,9/12,9/12,ladder h triples,yes
+B6D-07,energy and derivative 1000000,6/6,6/6,"ladder h triples EQ,D1",yes
+B6D-12,inadmissible F orders 1000000,3,3,ladder h triples F_ext,yes
+B6D-04,X1-1_pct,0.70163098,0.7016309830940815,verdict:2 capped vs ladder same key G_ref R0=24 X1-1_pct,yes
+B6D-04,X1-1_pct,0.70230455,0.7023045536174832,verdict:2 converged vs ladder same key G_ref R0=24 X1-1_pct,yes
+B6D-04,X1-1_pct,-0.00067357052,-0.0006735705234017786,verdict:2 delta_pp vs ladder same key G_ref R0=24 X1-1_pct,yes
+B6D-04,X2-1_pct,0.75515392,0.755153916017437,verdict:3 capped vs ladder same key G_ref R0=24 X2-1_pct,yes
+B6D-04,X2-1_pct,0.75497507,0.7549750659943788,verdict:3 converged vs ladder same key G_ref R0=24 X2-1_pct,yes
+B6D-04,X2-1_pct,0.00017885002,0.00017885002305817466,verdict:3 delta_pp vs ladder same key G_ref R0=24 X2-1_pct,yes
+B6D-04,X3-1_pct,1.4781754,1.4781754330745578,verdict:4 capped vs ladder same key G_ref R0=24 X3-1_pct,yes
+B6D-04,X3-1_pct,1.5174562,1.5174561609189174,verdict:4 converged vs ladder same key G_ref R0=24 X3-1_pct,yes
+B6D-04,X3-1_pct,-0.039280728,-0.03928072784435965,verdict:4 delta_pp vs ladder same key G_ref R0=24 X3-1_pct,yes
+B6D-04,X1-1_pct,0.29622732,0.29622731696992144,verdict:7 capped vs ladder same key G_ref R0=30 X1-1_pct,yes
+B6D-04,X1-1_pct,0.30090634,0.30090634210047096,verdict:7 converged vs ladder same key G_ref R0=30 X1-1_pct,yes
+B6D-04,X1-1_pct,-0.0046790251,-0.004679025130549519,verdict:7 delta_pp vs ladder same key G_ref R0=30 X1-1_pct,yes
+B6D-04,X2-1_pct,0.3329578,0.33295779885198495,verdict:8 capped vs ladder same key G_ref R0=30 X2-1_pct,yes
+B6D-04,X2-1_pct,0.33723709,0.3372370912779976,verdict:8 converged vs ladder same key G_ref R0=30 X2-1_pct,yes
+B6D-04,X2-1_pct,-0.0042792924,-0.00427929242601266,verdict:8 delta_pp vs ladder same key G_ref R0=30 X2-1_pct,yes
+B6D-04,X3-1_pct,-0.71528921,-0.715289213578274,verdict:9 capped vs ladder same key G_ref R0=30 X3-1_pct,yes
+B6D-04,X3-1_pct,-0.78872204,-0.7887220370144443,verdict:9 converged vs ladder same key G_ref R0=30 X3-1_pct,yes
+B6D-04,X3-1_pct,0.073432823,0.0734328234361703,verdict:9 delta_pp vs ladder same key G_ref R0=30 X3-1_pct,yes
+B6D-04,X1-1_pct,0.9194825,0.9194825032869058,verdict:12 capped vs ladder same key G_ref R0=36 X1-1_pct,yes
+B6D-04,X1-1_pct,0.93018232,0.930182316422079,verdict:12 converged vs ladder same key G_ref R0=36 X1-1_pct,yes
+B6D-04,X1-1_pct,-0.010699813,-0.010699813135173208,verdict:12 delta_pp vs ladder same key G_ref R0=36 X1-1_pct,yes
+B6D-04,X2-1_pct,1.0751177,1.0751177288508496,verdict:13 capped vs ladder same key G_ref R0=36 X2-1_pct,yes
+B6D-04,X2-1_pct,1.08661,1.0866099653484174,verdict:13 converged vs ladder same key G_ref R0=36 X2-1_pct,yes
+B6D-04,X2-1_pct,-0.011492236,-0.01149223649756781,verdict:13 delta_pp vs ladder same key G_ref R0=36 X2-1_pct,yes
+B6D-04,X3-1_pct,-1.7006841,-1.7006841337483758,verdict:14 capped vs ladder same key G_ref R0=36 X3-1_pct,yes
+B6D-04,X3-1_pct,-1.8365386,-1.8365386043048604,verdict:14 converged vs ladder same key G_ref R0=36 X3-1_pct,yes
+B6D-04,X3-1_pct,0.13585447,0.13585447055648459,verdict:14 delta_pp vs ladder same key G_ref R0=36 X3-1_pct,yes
+B6D-04,X1-1_pct,0.69663667,0.6966366698309523,verdict:17 capped vs ladder same key G_h32 R0=24 X1-1_pct,yes
+B6D-04,X1-1_pct,0.6968266,0.6968266017124192,verdict:17 converged vs ladder same key G_h32 R0=24 X1-1_pct,yes
+B6D-04,X1-1_pct,-0.00018993188,-0.000189931881466876,verdict:17 delta_pp vs ladder same key G_h32 R0=24 X1-1_pct,yes
+B6D-04,X2-1_pct,0.75368684,0.7536868364689253,verdict:18 capped vs ladder same key G_h32 R0=24 X2-1_pct,yes
+B6D-04,X2-1_pct,0.75361808,0.7536180784799562,verdict:18 converged vs ladder same key G_h32 R0=24 X2-1_pct,yes
+B6D-04,X2-1_pct,6.8757989e-05,6.875798896910368e-05,verdict:18 delta_pp vs ladder same key G_h32 R0=24 X2-1_pct,yes
+B6D-04,X3-1_pct,1.4776125,1.4776124787173384,verdict:19 capped vs ladder same key G_h32 R0=24 X3-1_pct,yes
+B6D-04,X3-1_pct,1.4858039,1.4858039421870917,verdict:19 converged vs ladder same key G_h32 R0=24 X3-1_pct,yes
+B6D-04,X3-1_pct,-0.0081914635,-0.008191463469753302,verdict:19 delta_pp vs ladder same key G_h32 R0=24 X3-1_pct,yes
+B6D-04,X1-1_pct,0.29645318,0.2964531795285552,verdict:22 capped vs ladder same key G_h32 R0=30 X1-1_pct,yes
+B6D-04,X1-1_pct,0.29759518,0.29759517869887286,verdict:22 converged vs ladder same key G_h32 R0=30 X1-1_pct,yes
+B6D-04,X1-1_pct,-0.0011419992,-0.0011419991703176535,verdict:22 delta_pp vs ladder same key G_h32 R0=30 X1-1_pct,yes
+B6D-04,X2-1_pct,0.3371924,0.3371924048617858,verdict:23 capped vs ladder same key G_h32 R0=30 X2-1_pct,yes
+B6D-04,X2-1_pct,0.33818281,0.33818280602990747,verdict:23 converged vs ladder same key G_h32 R0=30 X2-1_pct,yes
+B6D-04,X2-1_pct,-0.00099040117,-0.0009904011681216573,verdict:23 delta_pp vs ladder same key G_h32 R0=30 X2-1_pct,yes
+B6D-04,X3-1_pct,-0.82201952,-0.8220195234165284,verdict:24 capped vs ladder same key G_h32 R0=30 X3-1_pct,yes
+B6D-04,X3-1_pct,-0.83840775,-0.8384077456716099,verdict:24 converged vs ladder same key G_h32 R0=30 X3-1_pct,yes
+B6D-04,X3-1_pct,0.016388222,0.01638822225508152,verdict:24 delta_pp vs ladder same key G_h32 R0=30 X3-1_pct,yes
+B6D-04,X1-1_pct,0.92544019,0.9254401890196551,verdict:27 capped vs ladder same key G_h32 R0=36 X1-1_pct,yes
+B6D-04,X1-1_pct,0.92797277,0.9279727674252891,verdict:27 converged vs ladder same key G_h32 R0=36 X1-1_pct,yes
+B6D-04,X1-1_pct,-0.0025325784,-0.002532578405634034,verdict:27 delta_pp vs ladder same key G_h32 R0=36 X1-1_pct,yes
+B6D-04,X2-1_pct,1.0865295,1.0865294834059513,verdict:28 capped vs ladder same key G_h32 R0=36 X2-1_pct,yes
+B6D-04,X2-1_pct,1.0891861,1.0891861432128502,verdict:28 converged vs ladder same key G_h32 R0=36 X2-1_pct,yes
+B6D-04,X2-1_pct,-0.0026566598,-0.0026566598068988867,verdict:28 delta_pp vs ladder same key G_h32 R0=36 X2-1_pct,yes
+B6D-04,X3-1_pct,-1.8615675,-1.8615675153027644,verdict:29 capped vs ladder same key G_h32 R0=36 X3-1_pct,yes
+B6D-04,X3-1_pct,-1.8918307,-1.891830668060912,verdict:29 converged vs ladder same key G_h32 R0=36 X3-1_pct,yes
+B6D-04,X3-1_pct,0.030263153,0.030263152758147616,verdict:29 delta_pp vs ladder same key G_h32 R0=36 X3-1_pct,yes
+B6D-04,X1-1_pct,0.70805353,0.7080535286603684,verdict:32 capped vs ladder same key G_h16 R0=24 X1-1_pct,yes
+B6D-04,X1-1_pct,0.71012258,0.7101225812542689,verdict:32 converged vs ladder same key G_h16 R0=24 X1-1_pct,yes
+B6D-04,X1-1_pct,-0.0020690526,-0.0020690525939004445,verdict:32 delta_pp vs ladder same key G_h16 R0=24 X1-1_pct,yes
+B6D-04,X2-1_pct,0.76032024,0.7603202380556784,verdict:33 capped vs ladder same key G_h16 R0=24 X2-1_pct,yes
+B6D-04,X2-1_pct,0.76028505,0.760285049246634,verdict:33 converged vs ladder same key G_h16 R0=24 X2-1_pct,yes
+B6D-04,X2-1_pct,3.5188809e-05,3.5188809044406355e-05,verdict:33 delta_pp vs ladder same key G_h16 R0=24 X2-1_pct,yes
+B6D-04,X3-1_pct,1.3592822,1.3592822127677318,verdict:34 capped vs ladder same key G_h16 R0=24 X3-1_pct,yes
+B6D-04,X3-1_pct,1.5433091,1.5433090862294163,verdict:34 converged vs ladder same key G_h16 R0=24 X3-1_pct,yes
+B6D-04,X3-1_pct,-0.18402687,-0.18402687346168456,verdict:34 delta_pp vs ladder same key G_h16 R0=24 X3-1_pct,yes
+B6D-04,X1-1_pct,0.28993013,0.28993013367870635,verdict:37 capped vs ladder same key G_h16 R0=30 X1-1_pct,yes
+B6D-04,X1-1_pct,0.3066297,0.3066296990491546,verdict:37 converged vs ladder same key G_h16 R0=30 X1-1_pct,yes
+B6D-04,X1-1_pct,-0.016699565,-0.016699565370448255,verdict:37 delta_pp vs ladder same key G_h16 R0=30 X1-1_pct,yes
+B6D-04,X2-1_pct,0.32422067,0.3242206692438687,verdict:38 capped vs ladder same key G_h16 R0=30 X2-1_pct,yes
+B6D-04,X2-1_pct,0.34048422,0.34048422415517976,verdict:38 converged vs ladder same key G_h16 R0=30 X2-1_pct,yes
+B6D-04,X2-1_pct,-0.016263555,-0.01626355491131104,verdict:38 delta_pp vs ladder same key G_h16 R0=30 X2-1_pct,yes
+B6D-04,X3-1_pct,-0.45227386,-0.45227386003429126,verdict:39 capped vs ladder same key G_h16 R0=30 X3-1_pct,yes
+B6D-04,X3-1_pct,-0.74578745,-0.7457874499613881,verdict:39 converged vs ladder same key G_h16 R0=30 X3-1_pct,yes
+B6D-04,X3-1_pct,0.29351359,0.29351358992709686,verdict:39 delta_pp vs ladder same key G_h16 R0=30 X3-1_pct,yes
+B6D-04,X1-1_pct,0.89511745,0.8951174490930747,verdict:42 capped vs ladder same key G_h16 R0=36 X1-1_pct,yes
+B6D-04,X1-1_pct,0.93462967,0.9346296747184013,verdict:42 converged vs ladder same key G_h16 R0=36 X1-1_pct,yes
+B6D-04,X1-1_pct,-0.039512226,-0.039512225625326636,verdict:42 delta_pp vs ladder same key G_h16 R0=36 X1-1_pct,yes
+B6D-04,X2-1_pct,1.0445638,1.0445637780857053,verdict:43 capped vs ladder same key G_h16 R0=36 X2-1_pct,yes
+B6D-04,X2-1_pct,1.0881538,1.0881537787932771,verdict:43 converged vs ladder same key G_h16 R0=36 X2-1_pct,yes
+B6D-04,X2-1_pct,-0.043590001,-0.0435900007075718,verdict:43 delta_pp vs ladder same key G_h16 R0=36 X2-1_pct,yes
+B6D-04,X3-1_pct,-1.2393939,-1.2393938607285881,verdict:44 capped vs ladder same key G_h16 R0=36 X3-1_pct,yes
+B6D-04,X3-1_pct,-1.7879388,-1.7879388040569433,verdict:44 converged vs ladder same key G_h16 R0=36 X3-1_pct,yes
+B6D-04,X3-1_pct,0.54854494,0.5485449433283551,verdict:44 delta_pp vs ladder same key G_h16 R0=36 X3-1_pct,yes
+B6D-04,X1-1_pct,0.56615713,0.5661571336402993,verdict:47 capped vs ladder same key G_r80 R0=24 X1-1_pct,yes
+B6D-04,X1-1_pct,0.56598169,0.5659816930980943,verdict:47 converged vs ladder same key G_r80 R0=24 X1-1_pct,yes
+B6D-04,X1-1_pct,0.00017544054,0.0001754405422049743,verdict:47 delta_pp vs ladder same key G_r80 R0=24 X1-1_pct,yes
+B6D-04,X2-1_pct,0.59755653,0.5975565260342819,verdict:48 capped vs ladder same key G_r80 R0=24 X2-1_pct,yes
+B6D-04,X2-1_pct,0.59615894,0.5961589427809111,verdict:48 converged vs ladder same key G_r80 R0=24 X2-1_pct,yes
+B6D-04,X2-1_pct,0.0013975833,0.0013975832533708044,verdict:48 delta_pp vs ladder same key G_r80 R0=24 X2-1_pct,yes
+B6D-04,X3-1_pct,1.5831225,1.5831225193942755,verdict:49 capped vs ladder same key G_r80 R0=24 X3-1_pct,yes
+B6D-04,X3-1_pct,1.7057561,1.7057561300076962,verdict:49 converged vs ladder same key G_r80 R0=24 X3-1_pct,yes
+B6D-04,X3-1_pct,-0.12263361,-0.12263361061342071,verdict:49 delta_pp vs ladder same key G_r80 R0=24 X3-1_pct,yes
+B6D-04,X1-1_pct,-0.015035872,-0.015035871827373537,verdict:52 capped vs ladder same key G_r80 R0=30 X1-1_pct,yes
+B6D-04,X1-1_pct,-0.012268519,-0.012268518825198083,verdict:52 converged vs ladder same key G_r80 R0=30 X1-1_pct,yes
+B6D-04,X1-1_pct,-0.002767353,-0.0027673530021754544,verdict:52 delta_pp vs ladder same key G_r80 R0=30 X1-1_pct,yes
+B6D-04,X2-1_pct,-0.010541698,-0.010541697568899888,verdict:53 capped vs ladder same key G_r80 R0=30 X2-1_pct,yes
+B6D-04,X2-1_pct,-0.0088122968,-0.008812296754945326,verdict:53 converged vs ladder same key G_r80 R0=30 X2-1_pct,yes
+B6D-04,X2-1_pct,-0.0017294008,-0.0017294008139545625,verdict:53 delta_pp vs ladder same key G_r80 R0=30 X2-1_pct,yes
+B6D-04,X3-1_pct,-0.30534242,-0.30534241905609827,verdict:54 capped vs ladder same key G_r80 R0=30 X3-1_pct,yes
+B6D-04,X3-1_pct,-0.31972015,-0.3197201450859555,verdict:54 converged vs ladder same key G_r80 R0=30 X3-1_pct,yes
+B6D-04,X3-1_pct,0.014377726,0.014377726029857207,verdict:54 delta_pp vs ladder same key G_r80 R0=30 X3-1_pct,yes
+B6D-04,X1-1_pct,0.34531577,0.3453157747858482,verdict:57 capped vs ladder same key G_r80 R0=36 X1-1_pct,yes
+B6D-04,X1-1_pct,0.35132672,0.35132671638120616,verdict:57 converged vs ladder same key G_r80 R0=36 X1-1_pct,yes
+B6D-04,X1-1_pct,-0.0060109416,-0.006010941595357977,verdict:57 delta_pp vs ladder same key G_r80 R0=36 X1-1_pct,yes
+B6D-04,X2-1_pct,0.3871612,0.38716119574659924,verdict:58 capped vs ladder same key G_r80 R0=36 X2-1_pct,yes
+B6D-04,X2-1_pct,0.39252102,0.39252101954332375,verdict:58 converged vs ladder same key G_r80 R0=36 X2-1_pct,yes
+B6D-04,X2-1_pct,-0.0053598238,-0.0053598237967245055,verdict:58 delta_pp vs ladder same key G_r80 R0=36 X2-1_pct,yes
+B6D-04,X3-1_pct,-0.84872836,-0.8487283628848985,verdict:59 capped vs ladder same key G_r80 R0=36 X3-1_pct,yes
+B6D-04,X3-1_pct,-0.89284117,-0.8928411747482046,verdict:59 converged vs ladder same key G_r80 R0=36 X3-1_pct,yes
+B6D-04,X3-1_pct,0.044112812,0.04411281186330607,verdict:59 delta_pp vs ladder same key G_r80 R0=36 X3-1_pct,yes
+B6D-05,X1-1_pct,0.98541656,0.9854165618767396,verdict:62 capped vs ladder same key G_r52 R0=24 X1-1_pct,yes
+B6D-05,X1-1_pct,0.98680945,0.9868094502482716,verdict:62 converged vs ladder same key G_r52 R0=24 X1-1_pct,yes
+B6D-05,X1-1_pct,-0.0013928884,-0.0013928883715319529,verdict:62 delta_pp vs ladder same key G_r52 R0=24 X1-1_pct,yes
+B6D-06,X2-1_pct,1.0934782,1.0934782354667716,verdict:63 capped vs ladder same key G_r52 R0=24 X2-1_pct,yes
+B6D-06,X2-1_pct,1.094448,1.0944480188633365,verdict:63 converged vs ladder same key G_r52 R0=24 X2-1_pct,yes
+B6D-06,X2-1_pct,-0.0009697834,-0.0009697833965649494,verdict:63 delta_pp vs ladder same key G_r52 R0=24 X2-1_pct,yes
+B6D-06,X3-1_pct,1.0960894,1.0960893878925626,verdict:64 capped vs ladder same key G_r52 R0=24 X3-1_pct,yes
+B6D-06,X3-1_pct,1.0833351,1.083335142876618,verdict:64 converged vs ladder same key G_r52 R0=24 X3-1_pct,yes
+B6D-06,X3-1_pct,0.012754245,0.012754245015944576,verdict:64 delta_pp vs ladder same key G_r52 R0=24 X3-1_pct,yes
+B6D-05,X1-1_pct,0.90792731,0.9079273082832184,verdict:67 capped vs ladder same key G_r52 R0=30 X1-1_pct,yes
+B6D-05,X1-1_pct,0.91391064,0.9139106438841083,verdict:67 converged vs ladder same key G_r52 R0=30 X1-1_pct,yes
+B6D-05,X1-1_pct,-0.0059833356,-0.005983335600889816,verdict:67 delta_pp vs ladder same key G_r52 R0=30 X1-1_pct,yes
+B6D-06,X2-1_pct,1.0660937,1.0660937217696898,verdict:68 capped vs ladder same key G_r52 R0=30 X2-1_pct,yes
+B6D-06,X2-1_pct,1.0725146,1.072514569939842,verdict:68 converged vs ladder same key G_r52 R0=30 X2-1_pct,yes
+B6D-06,X2-1_pct,-0.0064208482,-0.006420848170152205,verdict:68 delta_pp vs ladder same key G_r52 R0=30 X2-1_pct,yes
+B6D-06,X3-1_pct,-1.7318714,-1.7318714397869361,verdict:69 capped vs ladder same key G_r52 R0=30 X3-1_pct,yes
+B6D-06,X3-1_pct,-1.83175,-1.8317500229819927,verdict:69 converged vs ladder same key G_r52 R0=30 X3-1_pct,yes
+B6D-06,X3-1_pct,0.099878583,0.0998785831950566,verdict:69 delta_pp vs ladder same key G_r52 R0=30 X3-1_pct,yes
+B6D-05,X1-1_pct,1.9932041,1.9932040929393713,verdict:72 capped vs ladder same key G_r52 R0=36 X1-1_pct,yes
+B6D-05,X1-1_pct,2.00649,2.0064900259515905,verdict:72 converged vs ladder same key G_r52 R0=36 X1-1_pct,yes
+B6D-05,X1-1_pct,-0.013285933,-0.013285933012219253,verdict:72 delta_pp vs ladder same key G_r52 R0=36 X1-1_pct,yes
+B6D-06,X2-1_pct,2.5037979,2.5037978784214543,verdict:73 capped vs ladder same key G_r52 R0=36 X2-1_pct,yes
+B6D-06,X2-1_pct,2.5198335,2.5198334594901617,verdict:73 converged vs ladder same key G_r52 R0=36 X2-1_pct,yes
+B6D-06,X2-1_pct,-0.016035581,-0.016035581068707394,verdict:73 delta_pp vs ladder same key G_r52 R0=36 X2-1_pct,yes
+B6D-06,X3-1_pct,-3.7164285,-3.716428502511959,verdict:74 capped vs ladder same key G_r52 R0=36 X3-1_pct,yes
+B6D-06,X3-1_pct,-3.8894815,-3.8894815266965144,verdict:74 converged vs ladder same key G_r52 R0=36 X3-1_pct,yes
+B6D-06,X3-1_pct,0.17305302,0.17305302418455515,verdict:74 delta_pp vs ladder same key G_r52 R0=36 X3-1_pct,yes
+B6D-05,X1-1_pct,0.72886067,0.7288606674492826,verdict:77 capped vs ladder same key G_z60 R0=24 X1-1_pct,yes
+B6D-05,X1-1_pct,0.72933164,0.7293316440136088,verdict:77 converged vs ladder same key G_z60 R0=24 X1-1_pct,yes
+B6D-05,X1-1_pct,-0.00047097656,-0.0004709765643262642,verdict:77 delta_pp vs ladder same key G_z60 R0=24 X1-1_pct,yes
+B6D-06,X2-1_pct,0.78301603,0.7830160318921697,verdict:78 capped vs ladder same key G_z60 R0=24 X2-1_pct,yes
+B6D-06,X2-1_pct,0.78287354,0.7828735439811885,verdict:78 converged vs ladder same key G_z60 R0=24 X2-1_pct,yes
+B6D-06,X2-1_pct,0.00014248791,0.00014248791098125935,verdict:78 delta_pp vs ladder same key G_z60 R0=24 X2-1_pct,yes
+B6D-06,X3-1_pct,1.3896987,1.3896986700353553,verdict:79 capped vs ladder same key G_z60 R0=24 X3-1_pct,yes
+B6D-06,X3-1_pct,1.4397098,1.439709800659883,verdict:79 converged vs ladder same key G_z60 R0=24 X3-1_pct,yes
+B6D-06,X3-1_pct,-0.050011131,-0.05001113062452767,verdict:79 delta_pp vs ladder same key G_z60 R0=24 X3-1_pct,yes
+B6D-05,X1-1_pct,0.35503332,0.3550333234833447,verdict:82 capped vs ladder same key G_z60 R0=30 X1-1_pct,yes
+B6D-05,X1-1_pct,0.35667235,0.3566723511362557,verdict:82 converged vs ladder same key G_z60 R0=30 X1-1_pct,yes
+B6D-05,X1-1_pct,-0.0016390277,-0.0016390276529110182,verdict:82 delta_pp vs ladder same key G_z60 R0=30 X1-1_pct,yes
+B6D-06,X2-1_pct,0.3970784,0.3970783951182222,verdict:83 capped vs ladder same key G_z60 R0=30 X2-1_pct,yes
+B6D-06,X2-1_pct,0.39823384,0.3982338421571141,verdict:83 converged vs ladder same key G_z60 R0=30 X2-1_pct,yes
+B6D-06,X2-1_pct,-0.001155447,-0.0011554470388919214,verdict:83 delta_pp vs ladder same key G_z60 R0=30 X2-1_pct,yes
+B6D-06,X3-1_pct,-1.0142623,-1.0142622538823698,verdict:84 capped vs ladder same key G_z60 R0=30 X3-1_pct,yes
+B6D-06,X3-1_pct,-1.0119984,-1.011998358183086,verdict:84 converged vs ladder same key G_z60 R0=30 X3-1_pct,yes
+B6D-06,X3-1_pct,-0.0022638957,-0.0022638956992837578,verdict:84 delta_pp vs ladder same key G_z60 R0=30 X3-1_pct,yes
+B6D-05,X1-1_pct,1.0249595,1.024959528544911,verdict:87 capped vs ladder same key G_z60 R0=36 X1-1_pct,yes
+B6D-05,X1-1_pct,1.0277248,1.0277248157643637,verdict:87 converged vs ladder same key G_z60 R0=36 X1-1_pct,yes
+B6D-05,X1-1_pct,-0.0027652872,-0.0027652872194527944,verdict:87 delta_pp vs ladder same key G_z60 R0=36 X1-1_pct,yes
+B6D-06,X2-1_pct,1.1966336,1.1966335580460896,verdict:88 capped vs ladder same key G_z60 R0=36 X2-1_pct,yes
+B6D-06,X2-1_pct,1.1991513,1.1991512857315367,verdict:88 converged vs ladder same key G_z60 R0=36 X2-1_pct,yes
+B6D-06,X2-1_pct,-0.0025177277,-0.002517727685447113,verdict:88 delta_pp vs ladder same key G_z60 R0=36 X2-1_pct,yes
+B6D-06,X3-1_pct,-2.3910512,-2.391051163844904,verdict:89 capped vs ladder same key G_z60 R0=36 X3-1_pct,yes
+B6D-06,X3-1_pct,-2.3902985,-2.3902984753824907,verdict:89 converged vs ladder same key G_z60 R0=36 X3-1_pct,yes
+B6D-06,X3-1_pct,-0.00075268846,-0.0007526884624131647,verdict:89 delta_pp vs ladder same key G_z60 R0=36 X3-1_pct,yes

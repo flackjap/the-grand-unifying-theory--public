@@ -1,0 +1,298 @@
+# checker sweep, task t1231-ac7673 (checkers unchanged; scratch copies; dry-run post 4f8262c8e64d8fe1d587d94e35dd9cd3b569ec10230a8a9946d94588e801db2c)
+## A. t1231-5a12d9 pin_sweep.py (discovery rule of its PREREG_ADDENDUM_2), verbatim output
+# Extended checker sweep (PREREG_ADDENDUM_2). Checkers run unchanged, no arguments, in scratch copies.
+# current report sha256 2ae5bb61cb4373e117b9a3b21bbf1cb996e5230bd0e01bd553d12044edc1d6e1
+# dry-run report sha256 4f8262c8e64d8fe1d587d94e35dd9cd3b569ec10230a8a9946d94588e801db2c
+# candidates 38
+PRE-EXISTING-FAIL | sim/lab/b6d/alg_bound_synthesis_t1225-35a8c1/check.py | current: exit 1; IndexError: list index out of range | dry-run: exit 1; IndexError: list index out of range
+PRE-EXISTING-FAIL | sim/lab/d1_r24_b6dnotes-t1226-0cb2e7/check_r24.py | current: exit 2; check_r24.py: error: the following arguments are required: --pre | dry-run: exit 2; check_r24.py: error: the following arguments are required: --pre
+PRE-EXISTING-FAIL | sim/lab/d1_r25-t1227-9152cc/check_applied.py | current: exit 2; check_applied.py: error: the following arguments are required: --root | dry-run: exit 2; check_applied.py: error: the following arguments are required: --root
+UNAFFECTED | sim/lab/d1_register/check_register.py | current: exit 0; RESULT: PASS (all numeric tokens mapped and matched) | dry-run: exit 0; RESULT: PASS (all numeric tokens mapped and matched)
+PRE-EXISTING-FAIL | sim/lab/d2_foundation_xverify-t1224-7274e3/check_coverage.py | current: exit 2; check_coverage.py: error: the following arguments are required: --units, --trace, --log-out | dry-run: exit 2; check_coverage.py: error: the following arguments are required: --units, --trace, --log-out
+PRE-EXISTING-FAIL | sim/lab/d2_foundation_xverify-t1224-7274e3/check_locators.py | current: exit 2; check_locators.py: error: the following arguments are required: --trace, --units, --verification, --log-out | dry-run: exit 2; check_locators.py: error: the following arguments are required: --trace, --units, --verification, --log-out
+PRE-EXISTING-FAIL | sim/lab/d2_r31_b6dalg-t1226-cf809a/check_r31.py | current: exit 1; targets checked: 12; RESULT: FAIL (3) | dry-run: exit 1; targets checked: 12; RESULT: FAIL (4)
+  dry-run-only: FAIL C1: report differs from the pre-edit text outside the declared lines
+  dry-run-only: targets checked: 12; RESULT: FAIL (4)
+PRE-EXISTING-FAIL | sim/lab/d2_r32_b6ds5-t1226-dac83d/check_r32.py | current: exit 1; RESULT: FAIL (3) | dry-run: exit 1; RESULT: FAIL (4)
+  dry-run-only: FAIL R4: report differs from the pre-edit text outside the declared segment of line 378
+  dry-run-only: RESULT: FAIL (4)
+PRE-EXISTING-FAIL | sim/lab/d2_r33p_b6d7cell-t1226-c7633b/check_r33p.py | current: exit 1; TypeError: argument should be a str or an os.PathLike object where __fspath__ returns a str, not 'NoneType' | dry-run: exit 1; TypeError: argument should be a str or an os.PathLike object where __fspath__ returns a str, not 'NoneType'
+PRE-EXISTING-FAIL | sim/lab/d2_report/check_section10.py | current: exit 1; check_section10: 59 units, 3 failures -> FAIL | dry-run: exit 1; check_section10: 59 units, 3 failures -> FAIL
+PRE-EXISTING-FAIL | sim/lab/d2_report/check_section11.py | current: exit 1; check_section11: 70 units, 61 in-scope open entries, 61 audit rows (CONSISTENT 52, NOT-CITED 6, STALE-OPEN 3), 4 failures -> FAIL | dry-run: exit 1; check_section11: 70 units, 61 in-scope open entries, 61 audit rows (CONSISTENT 52, NOT-CITED 6, STALE-OPEN 3), 4 failures -> FAIL
+PRE-EXISTING-FAIL | sim/lab/d2_report/check_section3.py | current: exit 1; RESULT: FAIL (15 failures; rules R1,R2,S0) | dry-run: exit 1; RESULT: FAIL (15 failures; rules R1,R2,S0)
+  dry-run-only: report    publication/2026-12/TECHNICAL_REPORT.md  sha256 4f8262c8e64d8fe1d587d94e35dd9cd3b569ec10230a8a9946d94588e801db2c
+PRE-EXISTING-FAIL | sim/lab/d2_report/check_section3_b4k.py | current: exit 1; RESULT FAIL (19 failing checks; rules: N,S) | dry-run: exit 1; RESULT FAIL (19 failing checks; rules: N,S)
+  dry-run-only: sha256 publication/2026-12/TECHNICAL_REPORT.md 4f8262c8e64d8fe1d587d94e35dd9cd3b569ec10230a8a9946d94588e801db2c
+  dry-run-only: FAIL S reconstructed pre-task sha256 222be358fac0edd95748fcc091a2e88f581853b42e1cee23d46e300650651ae2 != 5b0c7848b0ebb9fddbd403c167030b714f2b5757aa5178c311dc7081e806fa77 (edit outside the allowed regions?)
+PRE-EXISTING-FAIL | sim/lab/d2_report/check_section4_c1a.py | current: exit 1; RESULT: FAIL (3 failures; rules S0,U1) | dry-run: exit 1; RESULT: FAIL (3 failures; rules S0,U1)
+  dry-run-only: report sha256 4f8262c8e64d8fe1d587d94e35dd9cd3b569ec10230a8a9946d94588e801db2c
+  dry-run-only: reconstructed pre-task sha256 b42b57edace0a57ab5c97e267c6e881c0b196146f65947339257d5a67c56c908 (expected 3cfe7454107117e923f43b4146fd14d74161f5847a75132bc1cf7bb5ecbd508c)
+PRE-EXISTING-FAIL | sim/lab/d2_report/check_section4_force.py | current: exit 1; RESULT: FAIL (68 failures; rules N1,N2,S0,U2,V1) | dry-run: exit 1; RESULT: FAIL (68 failures; rules N1,N2,S0,U2,V1)
+  dry-run-only: report publication/2026-12/TECHNICAL_REPORT.md sha256 4f8262c8e64d8fe1d587d94e35dd9cd3b569ec10230a8a9946d94588e801db2c
+  dry-run-only: reconstructed pre-task copy sha256 175989361a2ad42f80df61cc4ca1d8cdfb0e5b58ff0023546fa67e7c9da1a06c (expected 6477047450498fb1247fdd3d65bf7b85c346c3a69ac7f6ffad020dd2ce9ccd3c)
+PRE-EXISTING-FAIL | sim/lab/d2_report/check_section4_force_r6.py | current: exit 1; RESULT: FAIL (66 failures; rules INNER-A1,INNER-A2,INNER-N1,INNER-U1,INNER-V1,NT6,S0R6) | dry-run: exit 1; RESULT: FAIL (66 failures; rules INNER-A1,INNER-A2,INNER-N1,INNER-U1,INNER-V1,NT6,S0R6)
+  dry-run-only: report publication/2026-12/TECHNICAL_REPORT.md sha256 4f8262c8e64d8fe1d587d94e35dd9cd3b569ec10230a8a9946d94588e801db2c
+  dry-run-only: S0R6 masked sha256 4a976bebda44411268618a3ce14d037572dbcf487353c4f54d8ff652298400cc (pre-task 6c3c4a81d7d06d0f5890c1c1ff0649fb1894cd6a5621aee8ddcc7593c4aca171)
+  dry-run-only: units changed by r6: force 52, s7 51
+  dry-run-only: NT6 tokens traced: 316
+PRE-EXISTING-FAIL | sim/lab/d2_report/check_section7.py | current: exit 1; RESULT: FAIL (21 failures; rules A1,A2,N1,S0,U1) | dry-run: exit 1; RESULT: FAIL (21 failures; rules A1,A2,N1,S0,U1)
+  dry-run-only: report sha256 4f8262c8e64d8fe1d587d94e35dd9cd3b569ec10230a8a9946d94588e801db2c
+  dry-run-only: reconstructed pre-task sha256 37e27fdca36cf1abdadf196fc91f81c8f3861c6adc2cb176507e872caa001d0c (expected 3e081dab57e8ad0299662f5b3d5b2144aa9d3e3aa2a098699c3dc4d7d69a6e41)
+  dry-run-only: V1 B6D-20 excess              x1
+PRE-EXISTING-FAIL | sim/lab/d2_report/check_section8.py | current: exit 1; check_section8: 89 units, 4 failures -> FAIL | dry-run: exit 1; check_section8: 89 units, 4 failures -> FAIL
+UNAFFECTED | sim/lab/d2_report/foundfix-t1224-90a972/check_foundation_current.py | current: exit 0; RESULT: PASS | dry-run: exit 0; RESULT: PASS
+PRE-EXISTING-FAIL | sim/lab/d2_report/r18_s3b4k/check_r18.py | current: exit 1; RESULT FAIL (2) | dry-run: exit 1; RESULT FAIL (2)
+PRE-EXISTING-FAIL | sim/lab/d2_report/r19_b4s_s4/check_r19.py | current: exit 1; RESULT FAIL (6) | dry-run: exit 1; RESULT FAIL (6)
+PRE-EXISTING-FAIL | sim/lab/d2_report/r20_c1a_s4/check_r20.py | current: exit 1; RESULT FAIL (81) | dry-run: exit 1; RESULT FAIL (81)
+PRE-EXISTING-FAIL | sim/lab/d2_report/r21_s8/check_r21.py | current: exit 1; check_r21: 13 edits, 22 register citations checked, 18 failures -> FAIL | dry-run: exit 1; check_r21: 13 edits, 22 register citations checked, 18 failures -> FAIL
+PRE-EXISTING-FAIL | sim/lab/d2_report/r22_s10/check_r22.py | current: exit 1; check_r22: 7 failures -> FAIL | dry-run: exit 1; check_r22: 7 failures -> FAIL
+PRE-EXISTING-FAIL | sim/lab/d2_report/r23_s7/check_r23.py | current: exit 1; RESULT: FAIL (37 failures; rules C1-ARTICLE-HASH,C1-REGISTER-HASH,C2-PREFIX,C2-SUFFIX,C9-LOCATOR) | dry-run: exit 1; RESULT: FAIL (37 failures; rules C1-ARTICLE-HASH,C1-REGISTER-HASH,C2-PREFIX,C2-SUFFIX,C9-LOCATOR)
+PRE-EXISTING-FAIL | sim/lab/d2_report/r24_s6_s10-t1222-d23a88/check_r24.py | current: exit 2; check_r24.py: error: the following arguments are required: --base-report, --base-register | dry-run: exit 2; check_r24.py: error: the following arguments are required: --base-report, --base-register
+PRE-EXISTING-FAIL | sim/lab/d2_report/r25_s10-t1222-1f7457/check_r25.py | current: exit 2; check_r25.py: error: the following arguments are required: --base-report, --base-register | dry-run: exit 2; check_r25.py: error: the following arguments are required: --base-report, --base-register
+PRE-EXISTING-FAIL | sim/lab/d2_report/r26_s10fix-t1223-e49518/check_r26.py | current: exit 1; check_r26: 31 failures -> FAIL | dry-run: exit 1; check_r26: 31 failures -> FAIL
+PRE-EXISTING-FAIL | sim/lab/d2_report/s1s2fix-t1224-14e4f8/check_s1s2_current.py | current: exit 1; RESULT: FAIL (2; rules Q1,Q2) | dry-run: exit 1; RESULT: FAIL (2; rules Q1,Q2)
+  dry-run-only: INPUT_SHA256 4f8262c8e64d8fe1d587d94e35dd9cd3b569ec10230a8a9946d94588e801db2c  publication/2026-12/TECHNICAL_REPORT.md
+PRE-EXISTING-FAIL | sim/lab/d2_report/section1-t1222-d40302/check_section1.py | current: exit 1; RESULT: FAIL (7) | dry-run: exit 1; RESULT: FAIL (7)
+PRE-EXISTING-FAIL | sim/lab/d2_report/section2-t1222-d60bf4/check_section2.py | current: exit 1; RESULT: FAIL (437 failures; rules C,H,Q) | dry-run: exit 1; RESULT: FAIL (437 failures; rules C,H,Q)
+UNAFFECTED | sim/lab/d2_report/section9-t1218-fb2b1d/check_section9.py | current: exit 0; RESULT: PASS (0 failures) | dry-run: exit 0; RESULT: PASS (0 failures)
+PRE-EXISTING-FAIL | sim/lab/d2_s10_xverify_t1223-96f0ef/check_g3_and_hashes.py | current: exit 1; AssertionError: Regenerated hash_checks.csv differs from committed copy | dry-run: exit 1; AssertionError: Regenerated hash_checks.csv differs from committed copy
+PRE-EXISTING-FAIL | sim/lab/d2_s11_xverify-t1224-9232a3/check_tags_locators.py | current: exit 2; check_tags_locators.py: error: the following arguments are required: --out-log | dry-run: exit 2; check_tags_locators.py: error: the following arguments are required: --out-log
+PRE-EXISTING-FAIL | sim/lab/d2_s3b4k_xverify_t1218-b9a6ae/check_coverage.py | current: exit 1; extraction drift | dry-run: exit 1; extraction drift
+PRE-EXISTING-FAIL | sim/lab/persistence_xverify-t1229-1943fd/check.py | current: exit 1; RESULT: FAIL (1 error(s)) | dry-run: exit 1; RESULT: FAIL (2 error(s))
+  dry-run-only: ERROR: inputs: on-disk SHA-256 changed for publication/2026-12/TECHNICAL_REPORT.md (2ae5bb61cb4373e117b9a3b21bbf1cb996e5230bd0e01bd553d12044edc1d6e1 != 4f8262c8e64d8fe1d587d94e35dd9cd3b569ec10230a8a9946d94588e801db2c)
+  dry-run-only: RESULT: FAIL (2 error(s))
+PRE-EXISTING-FAIL | sim/lab/s11_premise_fixes-t1230-d7fa2e/check.py | current: exit 1; ValueError: not enough values to unpack (expected 5, got 0) | dry-run: exit 1; ValueError: not enough values to unpack (expected 5, got 0)
+BREAKS-ON-APPLICATION | sim/lab/s1s2_persistence_xverify-t1229-7a8fb1/check.py | current: exit 0; RESULT: PASS (0 errors) | dry-run: exit 1; RESULT: FAIL (2 errors)
+  dry-run-only: ERROR: input hash mismatch for publication/2026-12/TECHNICAL_REPORT.md: actual=4f8262c8e64d8fe1d587d94e35dd9cd3b569ec10230a8a9946d94588e801db2c expected=2ae5bb61cb4373e117b9a3b21bbf1cb996e5230bd0e01bd553d12044edc1d6e1
+  dry-run-only: ERROR: end input hash mismatch for publication/2026-12/TECHNICAL_REPORT.md
+  dry-run-only: RESULT: FAIL (2 errors)
+SWEEP: BREAKS-ON-APPLICATION 1, PRE-EXISTING-FAIL 34, UNAFFECTED 3
+SUPPLEMENT | sim/lab/s11_premise_fixes-t1230-d7fa2e/check.py (documented arguments) | current: exit 0; check: PASS 160/160 | dry-run: exit 1; check: FAIL 141/160
+  dry-run-only: check: FAIL 141/160
+  current FAIL rows in its checks CSV: 0
+  dry-run FAIL rows in its checks CSV: 20
+    N5-U019 | K1:unit-live | line=1076
+    N5-U020 | K1:unit-live | line=1077
+    N5-U031 | K1:unit-live | line=1091
+    N5-U032 | K1:unit-live | line=1092
+    N5-U035 | K1:unit-live | line=1095
+    N5-U047 | K1:unit-live | line=1110
+    ALL | K6:publication/2026-12/TECHNICAL_REPORT.md | start=2ae5bb61cb4373e117b9a3b21bbf1cb996e5230bd0e01bd553d12044edc1d6e1 end=2ae5bb61cb4373e117b9a3b21bbf1cb996e5230bd0e01bd553d12044edc1d6e1 now=4f8262c8e64d8fe1d587d94e35dd9cd3b569ec10230a8a9946d94588
+    N5-U019 | K1:old-text | line=1076
+    N5-U019 | K9:bound | 
+    N5-U020 | K1:old-text | line=1077
+    N5-U020 | K9:bound | 
+    N5-U031 | K1:old-text | line=1091
+    N5-U031 | K9:bound | 
+    N5-U032 | K1:old-text | line=1092
+    N5-U032 | K9:bound | 
+    N5-U035 | K1:old-text | line=1095
+    N5-U035 | K9:bound | 
+    N5-U047 | K1:old-text | line=1110
+    N5-U047 | K9:bound | 
+    ALL | OVERALL | 141/160
+## B. named checkers of the t1231-5a12d9 run_all.sh
+### current report sha256 2ae5bb61cb4373e117b9a3b21bbf1cb996e5230bd0e01bd553d12044edc1d6e1
+foundfix line_diff.py: exit 0; LINE_DIFF: PASS
+D1 r25 check_applied.py: exit 0; RESULT: PASS
+  reason: technical report sha256 2ae5bb61cb4373e117b9a3b21bbf1cb996e5230bd0e01bd553d12044edc1d6e1 (pre-task 2ae5bb61cb4373e117b9a3b21bbf1cb996e5230bd0e01bd553d12044edc1d6e1)
+t1230-774401 build.py: exit 0; build: items=33 errors=0
+### dryrun report sha256 4f8262c8e64d8fe1d587d94e35dd9cd3b569ec10230a8a9946d94588e801db2c
+foundfix line_diff.py: exit 1; LINE_DIFF: FAIL
+  reason: ERROR: rebuilt pre-task text does not match the recorded SHA-256
+D1 r25 check_applied.py: exit 1; RESULT: FAIL (1 problems)
+  reason: technical report sha256 4f8262c8e64d8fe1d587d94e35dd9cd3b569ec10230a8a9946d94588e801db2c (pre-task 2ae5bb61cb4373e117b9a3b21bbf1cb996e5230bd0e01bd553d12044edc1d6e1)
+  reason: FAIL: technical report differs from its pre-task state
+t1230-774401 build.py: exit 1; build: items=33 errors=8
+  reason: PIN-MISMATCH publication/2026-12/TECHNICAL_REPORT.md 4f8262c8e64d8fe1d587d94e35dd9cd3b569ec10230a8a9946d94588e801db2c != 2ae5bb61cb4373e117b9a3b21bbf1cb996e5230bd0e01bd553d12044edc1d6e1
+  reason: CORRECTION-OLD-NOT-ON-LINE L2V-TR:92
+  reason: CORRECTION-OLD-NOT-ON-LINE L2V-TR:743
+  reason: CORRECTION-OLD-NOT-ON-LINE OD016-L440
+  reason: CORRECTION-OLD-NOT-ON-LINE OD016-L445
+  reason: CORRECTION-OLD-NOT-ON-LINE OD016-L477
+  reason: CORRECTION-OLD-NOT-ON-LINE OD016-L683
+  reason: CORRECTION-OLD-NOT-ON-LINE OD016-L793
+## C. supplementary sweep (PREREG_ADDENDUM_3 item 4): 142 candidates, zero arguments, timeout 60 s
+# current report sha256 2ae5bb61cb4373e117b9a3b21bbf1cb996e5230bd0e01bd553d12044edc1d6e1; dry-run report sha256 4f8262c8e64d8fe1d587d94e35dd9cd3b569ec10230a8a9946d94588e801db2c
+# format: class | script | exit current/dry-run | last line current || last line dry-run
+PASS-BOTH | sim/lab/b4s/reexec_t1220-b1229c/frozen_manifest.sh | 0/0 | 2ae5bb61cb4373e117b9a3b21bbf1cb996e5230bd0e01bd553d12044edc1d6e1  publication/2026-12/TECHNICAL_REPORT.md || 4f8262c8e64d8fe1d587d94e35dd9cd3b569ec10230a8a9946d94588e801db2c  publication/2026-12/TECHNICAL_REPORT.md
+PASS-BOTH | sim/lab/b6d/alg_bound_synthesis_t1225-35a8c1/inventory_spec.py | 0/0 |  || 
+FAILS-BOTH-SAME | sim/lab/b6d/alg_bound_synthesis_t1225-35a8c1/synth.py | 1/1 | IndexError: list index out of range || IndexError: list index out of range
+FAILS-BOTH-SAME | sim/lab/d1_r20_b2r302-t1223-6f190a/run_controls.py | 1/1 | IndexError: list index out of range || IndexError: list index out of range
+FAILS-BOTH-SAME | sim/lab/d1_r21_records-t1223-f3de27/apply_tr_corrections.py | 1/1 | AssertionError: U7-23 || AssertionError: U7-23
+FAILS-BOTH-SAME | sim/lab/d1_r21_records-t1223-f3de27/run_controls.py | 1/1 | IndexError: list index out of range || IndexError: list index out of range
+NEEDS-ARGS (NOT-ASSESSED) | sim/lab/d1_r24_b6dnotes-t1226-0cb2e7/check_r24.py | 2/2 | check_r24.py: error: the following arguments are required: --pre || check_r24.py: error: the following arguments are required: --pre
+NEEDS-ARGS (NOT-ASSESSED) | sim/lab/d1_r24_b6dnotes-t1226-0cb2e7/notes.py | 2/2 | notes.py: error: the following arguments are required: --pre, --hits || notes.py: error: the following arguments are required: --pre, --hits
+NEEDS-ARGS (NOT-ASSESSED) | sim/lab/d1_r24_b6dnotes-t1226-0cb2e7/run_controls.py | 2/2 | run_controls.py: error: the following arguments are required: --pre, --applied, --work, --log || run_controls.py: error: the following arguments are required: --pre, --applied, --work, --log
+NEEDS-ARGS (NOT-ASSESSED) | sim/lab/d1_r25-t1227-9152cc/check_applied.py | 2/2 | check_applied.py: error: the following arguments are required: --root || check_applied.py: error: the following arguments are required: --root
+FAILS-BOTH-SAME | sim/lab/d1_r25-t1227-9152cc/divergence.py | 1/1 | IndexError: list index out of range || IndexError: list index out of range
+NEEDS-ARGS (NOT-ASSESSED) | sim/lab/d1_r25-t1227-9152cc/run_controls.py | 2/2 | run_controls.py: error: the following arguments are required: --scratch || run_controls.py: error: the following arguments are required: --scratch
+PASS-BOTH | sim/lab/d1_register/check_register.py | 0/0 | RESULT: PASS (all numeric tokens mapped and matched) || RESULT: PASS (all numeric tokens mapped and matched)
+FAILS-BOTH-SAME | sim/lab/d1_register/make_r11_precorrection.py | 1/1 | RECONSTRUCTION: NOT BYTE-EXACT || RECONSTRUCTION: NOT BYTE-EXACT
+FAILS-BOTH-SAME | sim/lab/d1_register/run_r10_negcontrols.py | 1/1 | AssertionError || AssertionError
+PASS-BOTH | sim/lab/d1_register/run_r11_a1_section_checkers.py | 0/0 | FAIL lines removed in addendum 1: none || FAIL lines removed in addendum 1: none
+FAILS-BOTH-SAME | sim/lab/d1_register/run_r11_addendum1_controls.py | 1/1 | ALL 5 ADDENDUM-1 CONTROLS BEHAVED AS REQUIRED: NO || ALL 5 ADDENDUM-1 CONTROLS BEHAVED AS REQUIRED: NO
+NEEDS-ARGS (NOT-ASSESSED) | sim/lab/d2_foundation_xverify-t1224-7274e3/build_subtle_controls_r1.py | 2/2 | build_subtle_controls_r1.py: error: the following arguments are required: --key-out, --key-sha-out, --deck-out || build_subtle_controls_r1.py: error: the following arguments are required: --key-out, --key-sha-out, --deck-out
+NEEDS-ARGS (NOT-ASSESSED) | sim/lab/d2_foundation_xverify-t1224-7274e3/check_coverage.py | 2/2 | check_coverage.py: error: the following arguments are required: --units, --trace, --log-out || check_coverage.py: error: the following arguments are required: --units, --trace, --log-out
+NEEDS-ARGS (NOT-ASSESSED) | sim/lab/d2_foundation_xverify-t1224-7274e3/check_locators.py | 2/2 | check_locators.py: error: the following arguments are required: --trace, --units, --verification, --log-out || check_locators.py: error: the following arguments are required: --trace, --units, --verification, --log-out
+NEEDS-ARGS (NOT-ASSESSED) | sim/lab/d2_foundation_xverify-t1224-7274e3/extract_units.py | 2/2 | extract_units.py: error: the following arguments are required: --out-dir || extract_units.py: error: the following arguments are required: --out-dir
+NEEDS-ARGS (NOT-ASSESSED) | sim/lab/d2_foundation_xverify-t1224-7274e3/run_compare.py | 2/2 | run_compare.py: error: the following arguments are required: --units, --log-out || run_compare.py: error: the following arguments are required: --units, --log-out
+FAILS-BOTH-CHANGED | sim/lab/d2_r31_b6dalg-t1226-cf809a/check_r31.py | 1/1 | targets checked: 12; RESULT: FAIL (3) || targets checked: 12; RESULT: FAIL (4)
+    dry-run reason: FAIL C1: report differs from the pre-edit text outside the declared lines
+    dry-run reason: FAIL C2: register first 1484 lines are not byte-identical to the pre-edit register
+    dry-run reason: FAIL C4: publication/2026-12/POPULAR_SCIENCE_ARTICLE.md changed
+FAILS-BOTH-SAME | sim/lab/d2_r31_b6dalg-t1226-cf809a/edits.py | 1/1 | REFUSED: drafts are not at their pre-edit SHA-256 || REFUSED: drafts are not at their pre-edit SHA-256
+NEEDS-ARGS (NOT-ASSESSED) | sim/lab/d2_r31_b6dalg-t1226-cf809a/evidence.py | 2/2 | evidence.py: error: the following arguments are required: --out || evidence.py: error: the following arguments are required: --out
+PASS-BOTH | sim/lab/d2_r31_b6dalg-t1226-cf809a/historical_checks.sh | 0/0 | Conclusion rule: a checker whose required base cannot be rebuilt is NOT-EXECUTED in both states (no validation performed). || Conclusion rule: a checker whose required base cannot be rebuilt is NOT-EXECUTED in both states (no validation performed).
+NEEDS-ARGS (NOT-ASSESSED) | sim/lab/d2_r32_b6ds5-t1226-dac83d/edits.py | 2/2 | edits.py: error: the following arguments are required: --root, --tr378 || edits.py: error: the following arguments are required: --root, --tr378
+NEEDS-ARGS (NOT-ASSESSED) | sim/lab/d2_r32_b6ds5-t1226-dac83d/evidence.py | 2/2 | evidence.py: error: the following arguments are required: --out || evidence.py: error: the following arguments are required: --out
+PASS-BOTH | sim/lab/d2_r32_b6ds5-t1226-dac83d/search.py | 0/0 | TECHNICAL_REPORT.md:378 [P1+P3+P4+P5+P6+P7] TARGET | | Other numerical choices | **[MODEL_ASSUMPTION]** Red-black SOR in double precision with || TECHNICAL_REPORT.md:1118 [P1+P3+P4+P5+P6+P7] TARGET | - **[OPEN_QUESTION]** Stage `2c`: whether the two-centre/origin gap shrinks with the box a
+FAILS-BOTH-SAME | sim/lab/d2_r33p_b6d7cell-t1226-c7633b/check_r33p.py | 1/1 | TypeError: argument should be a str or an os.PathLike object where __fspath__ returns a str, not 'NoneType' || TypeError: argument should be a str or an os.PathLike object where __fspath__ returns a str, not 'NoneType'
+NEEDS-ARGS (NOT-ASSESSED) | sim/lab/d2_r33p_b6d7cell-t1226-c7633b/proposals.py | 2/2 | proposals.py: error: the following arguments are required: --pre || proposals.py: error: the following arguments are required: --pre
+PASS-BOTH | sim/lab/d2_r33p_b6d7cell-t1226-c7633b/search.py | 0/0 | research/track-d/D2-section9-t1218-fb2b1d/SECTION9_DRAFT.md: 0 hit lines || research/track-d/D2-section9-t1218-fb2b1d/SECTION9_DRAFT.md: 0 hit lines
+FAILS-BOTH-SAME | sim/lab/d2_report/check_section10.py | 1/1 | check_section10: 59 units, 3 failures -> FAIL || check_section10: 59 units, 3 failures -> FAIL
+FAILS-BOTH-SAME | sim/lab/d2_report/check_section11.py | 1/1 | check_section11: 70 units, 61 in-scope open entries, 61 audit rows (CONSISTENT 52, NOT-CITED 6, STALE-OPEN 3), 4 failures -> FAIL || check_section11: 70 units, 61 in-scope open entries, 61 audit rows (CONSISTENT 52, NOT-CITED 6, STALE-OPEN 3), 4 failures -> FAIL
+FAILS-BOTH-SAME | sim/lab/d2_report/check_section3.py | 1/1 | RESULT: FAIL (15 failures; rules R1,R2,S0) || RESULT: FAIL (15 failures; rules R1,R2,S0)
+FAILS-BOTH-SAME | sim/lab/d2_report/check_section3_b4k.py | 1/1 | RESULT FAIL (19 failing checks; rules: N,S) || RESULT FAIL (19 failing checks; rules: N,S)
+FAILS-BOTH-SAME | sim/lab/d2_report/check_section4_c1a.py | 1/1 | RESULT: FAIL (3 failures; rules S0,U1) || RESULT: FAIL (3 failures; rules S0,U1)
+FAILS-BOTH-SAME | sim/lab/d2_report/check_section4_force.py | 1/1 | RESULT: FAIL (68 failures; rules N1,N2,S0,U2,V1) || RESULT: FAIL (68 failures; rules N1,N2,S0,U2,V1)
+FAILS-BOTH-SAME | sim/lab/d2_report/check_section4_force_r6.py | 1/1 | RESULT: FAIL (66 failures; rules INNER-A1,INNER-A2,INNER-N1,INNER-U1,INNER-V1,NT6,S0R6) || RESULT: FAIL (66 failures; rules INNER-A1,INNER-A2,INNER-N1,INNER-U1,INNER-V1,NT6,S0R6)
+FAILS-BOTH-SAME | sim/lab/d2_report/check_section7.py | 1/1 | RESULT: FAIL (21 failures; rules A1,A2,N1,S0,U1) || RESULT: FAIL (21 failures; rules A1,A2,N1,S0,U1)
+FAILS-BOTH-SAME | sim/lab/d2_report/check_section8.py | 1/1 | check_section8: 89 units, 4 failures -> FAIL || check_section8: 89 units, 4 failures -> FAIL
+BREAKS-ON-APPLICATION | sim/lab/d2_report/foundfix-t1224-90a972/line_diff.py | 0/1 | LINE_DIFF: PASS || LINE_DIFF: FAIL
+    dry-run reason: LINE_DIFF: FAIL
+NEEDS-ARGS (NOT-ASSESSED) | sim/lab/d2_report/foundfix-t1224-90a972/run_controls.py | 2/2 | run_controls.py: error: the following arguments are required: --scratch || run_controls.py: error: the following arguments are required: --scratch
+PASS-BOTH | sim/lab/d2_report/r18_s3b4k/edits_r18.py | 0/0 |  || 
+PASS-BOTH | sim/lab/d2_report/r19_b4s_s4/edits_r19.py | 0/0 |  || 
+TIMEOUT (NOT-ASSESSED) | sim/lab/d2_report/r19_b4s_s4/fixtures/isolated_verify_rev3_FIXTURE_fails_open.sh | TIMEOUT/TIMEOUT |  || 
+FAILS-BOTH-SAME | sim/lab/d2_report/r19_b4s_s4/isolated_verify.sh | 3/3 | ABORT: reconstruction of the pinned drafts failed or a pin does not match || ABORT: reconstruction of the pinned drafts failed or a pin does not match
+TIMEOUT (NOT-ASSESSED) | sim/lab/d2_report/r19_b4s_s4/isolated_verify_faultcontrol.sh | TIMEOUT/TIMEOUT | F1 PASS || F1 PASS
+PASS-BOTH | sim/lab/d2_report/r20_c1a_s4/edits_r20.py | 0/0 |  || 
+FAILS-BOTH-SAME | sim/lab/d2_report/r20_c1a_s4/isolated_verify.sh | 3/3 | ABORT: reconstruction || ABORT: reconstruction
+FAILS-BOTH-SAME | sim/lab/d2_report/r20_c1a_s4/manifest_r20.py | 1/1 | IndexError: list index out of range || IndexError: list index out of range
+PASS-BOTH | sim/lab/d2_report/r20_c1a_s4/sweep_r20.py | 0/0 | > Consequence, with premises B6-01 … B6-04 and B6-07 and the positive scalar-sector support of B6-05 and B6-06 (§4.1): among the historical results examined by B6, only the scalar-sector force is model-internal within M- || > Consequence, with premises B6-01 … B6-04 and B6-07 and the positive scalar-sector support of B6-05 and B6-06 (§4.1): among the historical results examined by B6, only the scalar-sector force is model-internal within M-
+FAILS-BOTH-SAME | sim/lab/d2_report/r21_s8/check_r21.py | 1/1 | check_r21: 13 edits, 22 register citations checked, 18 failures -> FAIL || check_r21: 13 edits, 22 register citations checked, 18 failures -> FAIL
+FAILS-BOTH-SAME | sim/lab/d2_report/r21_s8/edits_r21.py | 1/1 | IndexError: list index out of range || IndexError: list index out of range
+FAILS-BOTH-SAME | sim/lab/d2_report/r21_s8/isolated_verify.sh | 3/3 | ABORT: reconstruction || ABORT: reconstruction
+FAILS-BOTH-SAME | sim/lab/d2_report/r21_s8/manifest_r21.py | 1/1 | IndexError: list index out of range || IndexError: list index out of range
+FAILS-BOTH-SAME | sim/lab/d2_report/r22_s10/check_r22.py | 1/1 | check_r22: 7 failures -> FAIL || check_r22: 7 failures -> FAIL
+FAILS-BOTH-SAME | sim/lab/d2_report/r22_s10/edits_r22.py | 1/1 | IndexError: list index out of range || IndexError: list index out of range
+FAILS-BOTH-SAME | sim/lab/d2_report/r22_s10/run_controls.py | 1/1 | AssertionError: C9 G3 open gap altered || AssertionError: C9 G3 open gap altered
+FAILS-BOTH-SAME | sim/lab/d2_report/r23_s7/check_r23.py | 1/1 | RESULT: FAIL (37 failures; rules C1-ARTICLE-HASH,C1-REGISTER-HASH,C2-PREFIX,C2-SUFFIX,C9-LOCATOR) || RESULT: FAIL (37 failures; rules C1-ARTICLE-HASH,C1-REGISTER-HASH,C2-PREFIX,C2-SUFFIX,C9-LOCATOR)
+PASS-BOTH | sim/lab/d2_report/r23_s7/edits_r23.py | 0/0 |  || 
+FAILS-BOTH-SAME | sim/lab/d2_report/r23_s7/run_controls.py | 1/1 | IndexError: list index out of range || IndexError: list index out of range
+NEEDS-ARGS (NOT-ASSESSED) | sim/lab/d2_report/r24_s6_s10-t1222-d23a88/check_r24.py | 2/2 | check_r24.py: error: the following arguments are required: --base-report, --base-register || check_r24.py: error: the following arguments are required: --base-report, --base-register
+FAILS-BOTH-SAME | sim/lab/d2_report/r24_s6_s10-t1222-d23a88/recon_base_report_approx.py | 1/1 | IndexError: list index out of range || IndexError: list index out of range
+FAILS-BOTH-SAME | sim/lab/d2_report/r24_s6_s10-t1222-d23a88/run_controls_r24.py | 1/1 | IndexError: list index out of range || IndexError: list index out of range
+NEEDS-ARGS (NOT-ASSESSED) | sim/lab/d2_report/r25_s10-t1222-1f7457/check_r25.py | 2/2 | check_r25.py: error: the following arguments are required: --base-report, --base-register || check_r25.py: error: the following arguments are required: --base-report, --base-register
+FAILS-BOTH-SAME | sim/lab/d2_report/r25_s10-t1222-1f7457/run_negative_controls_r25.py | 1/1 | ValueError: not enough values to unpack (expected 3, got 0) || ValueError: not enough values to unpack (expected 3, got 0)
+FAILS-BOTH-SAME | sim/lab/d2_report/r26_s10fix-t1223-e49518/check_r26.py | 1/1 | check_r26: 31 failures -> FAIL || check_r26: 31 failures -> FAIL
+FAILS-BOTH-SAME | sim/lab/d2_report/r26_s10fix-t1223-e49518/edits_r26.py | 1/1 | refusing: publication/2026-12/TECHNICAL_REPORT.md is not at its base hash || refusing: publication/2026-12/TECHNICAL_REPORT.md is not at its base hash
+FAILS-BOTH-SAME | sim/lab/d2_report/r26_s10fix-t1223-e49518/run_controls_r26.py | 1/1 | AssertionError: (1004, 'replay of `sim/lab/d2_section6/README.md` (steps 0–5)') || AssertionError: (1004, 'replay of `sim/lab/d2_section6/README.md` (steps 0–5)')
+FAILS-BOTH-SAME | sim/lab/d2_report/run_negative_controls.py | 1/1 | control set-up failed: register mutation did not apply || control set-up failed: register mutation did not apply
+FAILS-BOTH-SAME | sim/lab/d2_report/run_negative_controls_section10.py | 1/1 | negative controls section10: FAIL || negative controls section10: FAIL
+FAILS-BOTH-SAME | sim/lab/d2_report/run_negative_controls_section11.py | 1/1 | negative controls section11: 15 mutations, FAIL || negative controls section11: 15 mutations, FAIL
+FAILS-BOTH-SAME | sim/lab/d2_report/run_negative_controls_section3_b4k.py | 1/1 | RESULT FAIL (9 controls) || RESULT FAIL (9 controls)
+FAILS-BOTH-SAME | sim/lab/d2_report/run_negative_controls_section4_c1a.py | 1/1 | IndexError: list index out of range || IndexError: list index out of range
+FAILS-BOTH-SAME | sim/lab/d2_report/run_negative_controls_section4_force.py | 1/1 | RESULT: 23 of 32 controls failed as expected || RESULT: 23 of 32 controls failed as expected
+FAILS-BOTH-SAME | sim/lab/d2_report/run_negative_controls_section4_force_r6.py | 1/1 | NEGATIVE CONTROLS: 13 of 14 caught || NEGATIVE CONTROLS: 13 of 14 caught
+FAILS-BOTH-SAME | sim/lab/d2_report/run_negative_controls_section7.py | 1/1 | NEGATIVE CONTROLS: FAILURE (19 mutations) || NEGATIVE CONTROLS: FAILURE (19 mutations)
+FAILS-BOTH-SAME | sim/lab/d2_report/run_negative_controls_section8.py | 1/1 | negative controls section8: FAIL || negative controls section8: FAIL
+PASS-BOTH | sim/lab/d2_report/s1s2fix-t1224-14e4f8/build_additive_adjudications.py | 0/0 | written <clone>/sim/lab/d2_report/s1s2fix-t1224-14e4f8/adjudications_additive.json || written <clone>/sim/lab/d2_report/s1s2fix-t1224-14e4f8/adjudications_additive.json
+FAILS-BOTH-SAME | sim/lab/d2_report/s1s2fix-t1224-14e4f8/check_s1s2_current.py | 1/1 | RESULT: FAIL (2; rules Q1,Q2) || RESULT: FAIL (2; rules Q1,Q2)
+FAILS-BOTH-SAME | sim/lab/d2_report/s1s2fix-t1224-14e4f8/run_controls.py | 1/1 | RESULT: FAIL || RESULT: FAIL
+FAILS-BOTH-SAME | sim/lab/d2_report/section1-t1222-d40302/audit_overreach.py | 1/1 | FAIL: missing=['TR:113:1', 'TR:118:1', 'TR:189:1', 'TR:315:2', 'TR:397:1', 'TR:453:1'] extra=['TR:112:1', 'TR:117:1', 'TR:188:1', 'TR:314:2', 'TR:396:1', 'TR:452:1'] bad=[] || FAIL: missing=['TR:113:1', 'TR:118:1', 'TR:189:1', 'TR:315:2', 'TR:397:1', 'TR:453:1'] extra=['TR:112:1', 'TR:117:1', 'TR:188:1', 'TR:314:2', 'TR:396:1', 'TR:452:1'] bad=[]
+FAILS-BOTH-SAME | sim/lab/d2_report/section1-t1222-d40302/check_section1.py | 1/1 | RESULT: FAIL (7) || RESULT: FAIL (7)
+FAILS-BOTH-SAME | sim/lab/d2_report/section1-t1222-d40302/run_negative_controls.py | 1/1 | SUMMARY: FAILURE || SUMMARY: FAILURE
+FAILS-BOTH-SAME | sim/lab/d2_report/section2-t1222-d60bf4/audit_section2.py | 1/1 | RESULT: FAIL || RESULT: FAIL
+FAILS-BOTH-SAME | sim/lab/d2_report/section2-t1222-d60bf4/check_section2.py | 1/1 | RESULT: FAIL (437 failures; rules C,H,Q) || RESULT: FAIL (437 failures; rules C,H,Q)
+FAILS-BOTH-SAME | sim/lab/d2_report/section2-t1222-d60bf4/run_negative_controls.py | 1/1 | RESULT: FAIL || RESULT: FAIL
+PASS-BOTH | sim/lab/d2_report/section9-t1218-fb2b1d/tally_provenance.py | 0/0 | T5 header rows=35 MISMATCH=8 || T5 header rows=35 MISMATCH=8
+FAILS-BOTH-SAME | sim/lab/d2_s10_xverify_t1223-96f0ef/check_g3_and_hashes.py | 1/1 | AssertionError: Regenerated hash_checks.csv differs from committed copy || AssertionError: Regenerated hash_checks.csv differs from committed copy
+FAILS-BOTH-CHANGED | sim/lab/d2_s10_xverify_t1223-96f0ef/coverage.py | 1/1 | AssertionError: TECHNICAL_REPORT.md hash mismatch: 2ae5bb61cb4373e117b9a3b21bbf1cb996e5230bd0e01bd553d12044edc1d6e1 || AssertionError: TECHNICAL_REPORT.md hash mismatch: 4f8262c8e64d8fe1d587d94e35dd9cd3b569ec10230a8a9946d94588e801db2c
+    dry-run reason: assert rep_sha == PINNED_REPORT_SHA, f"TECHNICAL_REPORT.md hash mismatch: {rep_sha}"
+    dry-run reason: AssertionError: TECHNICAL_REPORT.md hash mismatch: 4f8262c8e64d8fe1d587d94e35dd9cd3b569ec10230a8a9946d94588e801db2c
+FAILS-BOTH-SAME | sim/lab/d2_s10_xverify_t1223-96f0ef/make_controls.py | 1/1 | AssertionError: Regenerated CRLF key hash 4e63bd235f059828a7b318c91849bbc32ce7a5d8efe5115aba27fb1443cab89b != committed seal 330a7204e3da28911abb8bd0a27275920aa1d0c335fece9612b87aa0ae87334d || AssertionError: Regenerated CRLF key hash 4e63bd235f059828a7b318c91849bbc32ce7a5d8efe5115aba27fb1443cab89b != committed seal 330a7204e3da28911abb8bd0a27275920aa1d0c335fece9612b87aa0ae87334d
+PASS-BOTH | sim/lab/d2_s11_xverify-t1224-9232a3/build_controls.py | 0/0 | KEY_SEAL_SHA256=c0b7bd76f90a84d457511d9a0735c11eed15d4f439aca3f673c590abe290f42a || KEY_SEAL_SHA256=c647f9020bbb3d299d89803564449172782595350ea4d0d3e82c2c861d878f2b
+NEEDS-ARGS (NOT-ASSESSED) | sim/lab/d2_s11_xverify-t1224-9232a3/check_tags_locators.py | 2/2 | check_tags_locators.py: error: the following arguments are required: --out-log || check_tags_locators.py: error: the following arguments are required: --out-log
+NEEDS-ARGS (NOT-ASSESSED) | sim/lab/d2_s11_xverify-t1224-9232a3/extract_units.py | 2/2 | extract_units.py: error: the following arguments are required: --out-tsv || extract_units.py: error: the following arguments are required: --out-tsv
+BREAKS-ON-APPLICATION | sim/lab/d2_s11_xverify-t1224-9232a3/run_compare.py | 0/1 | RUN_COMPARE_RESULT=PASS || subprocess.CalledProcessError: Command '['/opt/homebrew/opt/python@3.14/bin/python3.14', '-IB', '<clone>/sim/lab/d2_s11_xverify-t1224-9232a3/tally_verdicts.py', '--report', 'publication/2026-12/TECHNICAL_REPORT.md', '--u
+    dry-run reason: raise CalledProcessError(retcode, process.args,
+    dry-run reason: subprocess.CalledProcessError: Command '['/opt/homebrew/opt/python@3.14/bin/python3.14', '-IB', '<clone>/sim/lab/d2_s11_xverify-t1224-9232a3/tally_verdicts.py', '--report', 'publication/2026-12/TECHNICAL_REPORT.md', '--units-csv', 'data/lab
+NEEDS-ARGS (NOT-ASSESSED) | sim/lab/d2_s11_xverify-t1224-9232a3/tally_verdicts.py | 2/2 | tally_verdicts.py: error: the following arguments are required: --units-csv, --trace-csv, --out-log || tally_verdicts.py: error: the following arguments are required: --units-csv, --trace-csv, --out-log
+PASS-BOTH | sim/lab/d2_s1s2_xverify_t1224-887bd5/build_units_csv.py | 0/0 | Wrote 114 rows to data/lab/d2_s1s2_xverify_t1224-887bd5/units.csv || Wrote 114 rows to data/lab/d2_s1s2_xverify_t1224-887bd5/units.csv
+PASS-BOTH | sim/lab/d2_s3b1b2b4s_xverify_t1218-812684/make_controls.py | 0/0 | STATEMENTS_CSV_SHA256=68cb9ccf35ae709e88c45930581a3f8ba8ad88659a0be57b4e323b97ac4b0420 || STATEMENTS_CSV_SHA256=0da668e93dc3ee5dd86998e4b2318e7aefd84c88b533552becf3358c5376409b
+PASS-BOTH | sim/lab/d2_s3b4k_xverify_t1218-b9a6ae/extract_statements.py | 0/0 |  || 
+FAILS-BOTH-SAME | sim/lab/d2_s4c1a_xverify_t1219-0062fc/audit.py | 1/1 | AssertionError || AssertionError
+PASS-BOTH | sim/lab/d2_s4force_xverify_t1218-51f576/make_controls.py | 0/0 | STATEMENTS_CSV_SHA256=2326187dd20bf1f39c6de2047c315d016c9127eaeb00a0c086bb1aa949bcafcc || STATEMENTS_CSV_SHA256=5cca4b33a83bf69640f8706e38f576ad0a95ed154c502af22fcd63f6a4d32c5e
+FAILS-BOTH-SAME | sim/lab/d2_s8_xverify_t1219-5baaf4/recompute.py | 1/1 | IndexError: list index out of range || IndexError: list index out of range
+FAILS-BOTH-SAME | sim/lab/d3_r6_c1n04fix-t1228-9fb17b/blocker_probe_args.py | 1/1 | ValueError: not enough values to unpack (expected 4, got 0) || ValueError: not enough values to unpack (expected 4, got 0)
+FAILS-BOTH-SAME | sim/lab/known_defects_annex-t1230-774401/annex.py | 1/1 | TypeError: main() missing 3 required positional arguments: 'items', 'primary', and 'out' || TypeError: main() missing 3 required positional arguments: 'items', 'primary', and 'out'
+NEEDS-ARGS (NOT-ASSESSED) | sim/lab/known_defects_annex-t1230-774401/build.py | 2/2 | build.py: error: the following arguments are required: --root, --out || build.py: error: the following arguments are required: --root, --out
+FAILS-BOTH-SAME | sim/lab/known_defects_annex-t1230-774401/controls.py | 1/1 | IndexError: list index out of range || IndexError: list index out of range
+NEEDS-ARGS (NOT-ASSESSED) | sim/lab/known_defects_annex-t1230-774401/primary_checks.py | 2/2 | primary_checks.py: error: the following arguments are required: --root, --items, --out || primary_checks.py: error: the following arguments are required: --root, --items, --out
+FAILS-BOTH-SAME | sim/lab/known_defects_annex_r2-t1230-65a0a1/build.py | 1/1 | IndexError: list index out of range || IndexError: list index out of range
+FAILS-BOTH-SAME | sim/lab/known_defects_annex_r2-t1230-65a0a1/quote_check.py | 1/1 | IndexError: list index out of range || IndexError: list index out of range
+PASS-BOTH | sim/lab/persistence_xverify-t1229-1943fd/build_verdicts.py | 0/0 | Wrote 19 rows to data/lab/persistence_xverify-t1229-1943fd/verdicts.csv (31770 bytes, LF-only, sha256=2f28999827ce358bc2b26abca45dfb3e87fb068f8fc6480c87518c76df6fb15b) || Wrote 19 rows to data/lab/persistence_xverify-t1229-1943fd/verdicts.csv (31770 bytes, LF-only, sha256=2f28999827ce358bc2b26abca45dfb3e87fb068f8fc6480c87518c76df6fb15b)
+FAILS-BOTH-CHANGED | sim/lab/persistence_xverify-t1229-1943fd/check.py | 1/1 | RESULT: FAIL (1 error(s)) || RESULT: FAIL (2 error(s))
+    dry-run reason: Faithfulness counts: FAITHFUL=18 NEEDS-REWORDING=1 MISSING-PREMISE=0 ERROR-FOUND=0 STALE-OR-SUPERSEDED=0
+    dry-run reason: ERROR: inputs: on-disk SHA-256 changed for publication/2026-12/TECHNICAL_REPORT.md (2ae5bb61cb4373e117b9a3b21bbf1cb996e5230bd0e01bd553d12044edc1d6e1 != 4f8262c8e64d8fe1d587d94e35dd9cd3b569ec10230a8a9946d94588e801db2c)
+    dry-run reason: ERROR: inputs: on-disk SHA-256 changed for sim/lab/d1_register/check_register.py (b2861fba341e48fa073b68e915fdee541810519f79570b0e317e693a4b5e7577 != 9484866ce82afac3995dcc856b91f09c1f0ddb330f93badd93b0a644b89f2f86)
+NEEDS-ARGS (NOT-ASSESSED) | sim/lab/prereview_defects-t1227-9a6c4f/probe_checkers.py | 2/2 | probe_checkers.py: error: the following arguments are required: --tree, --ledger, --out || probe_checkers.py: error: the following arguments are required: --tree, --ledger, --out
+NEEDS-ARGS (NOT-ASSESSED) | sim/lab/prereview_defects-t1227-9a6c4f/run_controls.py | 2/2 | run_controls.py: error: the following arguments are required: --scratch, --out || run_controls.py: error: the following arguments are required: --scratch, --out
+NEEDS-ARGS (NOT-ASSESSED) | sim/lab/prereview_defects_r2-t1228-1494b9/locate.py | 2/2 | locate.py: error: the following arguments are required: mode, --out || locate.py: error: the following arguments are required: mode, --out
+FAILS-BOTH-SAME | sim/lab/prereview_defects_r2-t1228-1494b9/run_all.sh | 3/3 | LR_TEX unset or missing: refusing to run (lr_check.txt left unchanged) || LR_TEX unset or missing: refusing to run (lr_check.txt left unchanged)
+FAILS-BOTH-SAME | sim/lab/readiness_matrix-t1229-1678d3/matrix.py | 1/1 | TypeError: expected str, bytes or os.PathLike object, not NoneType || TypeError: expected str, bytes or os.PathLike object, not NoneType
+FAILS-BOTH-SAME | sim/lab/readiness_matrix-t1229-1678d3/tally.py | 1/1 | IndexError: list index out of range || IndexError: list index out of range
+FAILS-BOTH-SAME | sim/lab/readiness_matrix_successor-t1230-5670ee/matrix.py | 1/1 | TypeError: expected str, bytes or os.PathLike object, not NoneType || TypeError: expected str, bytes or os.PathLike object, not NoneType
+FAILS-BOTH-SAME | sim/lab/readiness_matrix_successor-t1230-5670ee/tally.py | 1/1 | IndexError: list index out of range || IndexError: list index out of range
+PASS-BOTH | sim/lab/readiness_matrix_successor-t1230-5670ee/tally_n78.py | 0/0 |  || 
+BREAKS-ON-APPLICATION | sim/lab/ready_rows_spotaudit-t1230-2578fc/quote_check.py | 0/1 | QUOTE CHECK PASSED: 25/25 units, 141/141 structured verbatim line-checked quotes OK; 4/4 proposed wordings strictly insertion-only. || - TR-03: draft_quote not found verbatim on publication/2026-12/TECHNICAL_REPORT.md:40
+    dry-run reason: QUOTE CHECK FAILED (1 error(s)):
+    dry-run reason: - TR-03: draft_quote not found verbatim on publication/2026-12/TECHNICAL_REPORT.md:40
+BREAKS-ON-APPLICATION | sim/lab/ready_rows_spotaudit-t1230-2578fc/run_all.sh | 0/1 | INPUT HASHES UNCHANGED (start == end): OK || TWO CLEAN RUNS BYTE-IDENTICAL: OK
+TIMEOUT (NOT-ASSESSED) | sim/lab/register_corrections_prep-t1231-8241d4/run_all.sh | TIMEOUT/TIMEOUT | CONTROLS: ALL AS EXPECTED (8 cases x 2 modes) || CONTROLS: ALL AS EXPECTED (8 cases x 2 modes)
+PASS-BOTH | sim/lab/release_inventory-t1222-61f333/inventory.py | 0/0 | inventory: done, 0 tag findings || inventory: done, 0 tag findings
+FAILS-BOTH-SAME | sim/lab/release_inventory-t1222-61f333/tally_check.py | 1/1 | TALLY CHECK: DISAGREE || TALLY CHECK: DISAGREE
+PASS-BOTH | sim/lab/release_inventory_r2-t1226-724016/inventory.py | 0/0 | inventory: done, 0 tag findings || inventory: done, 0 tag findings
+BREAKS-ON-APPLICATION | sim/lab/release_inventory_r2-t1226-724016/tally_check.py | 0/1 | TALLY CHECK: AGREE || TALLY CHECK: DISAGREE
+FAILS-BOTH-SAME | sim/lab/replay_portability/ctx.py | 1/1 | FileNotFoundError: [Errno 2] No such file or directory: 'TECHNICAL_REPORT.md' || FileNotFoundError: [Errno 2] No such file or directory: 'TECHNICAL_REPORT.md'
+PASS-BOTH | sim/lab/repro_g6_t1220-930aba/inventory.py | 0/0 | NOT-RE-RUN      J1R     0/2   num=0   (no report path in Source) || NOT-RE-RUN      J1R     0/2   num=0   (no report path in Source)
+FAILS-BOTH-SAME | sim/lab/repro_g6_t1220-930aba/records.py | 1/1 | discovered record dirs missing from curated table: ['research/track-b/B2B1-xverify-t1228-a581a6', 'research/track-b/B4k-krein-index/reexec-step3c-b-t1222-5d975e', 'research/track-b/B4k-krein-index/reexec-step3c-t1221-0ee || discovered record dirs missing from curated table: ['research/track-b/B2B1-xverify-t1228-a581a6', 'research/track-b/B4k-krein-index/reexec-step3c-b-t1222-5d975e', 'research/track-b/B4k-krein-index/reexec-step3c-t1221-0ee
+FAILS-BOTH-SAME | sim/lab/s11_premise_fixes-t1230-d7fa2e/check.py | 1/1 | ValueError: not enough values to unpack (expected 5, got 0) || ValueError: not enough values to unpack (expected 5, got 0)
+FAILS-BOTH-SAME | sim/lab/s11_premise_fixes-t1230-d7fa2e/gen_proposals_md.py | 1/1 | IndexError: list index out of range || IndexError: list index out of range
+FAILS-BOTH-SAME | sim/lab/s11_premise_fixes-t1230-d7fa2e/tally.py | 1/1 | IndexError: list index out of range || IndexError: list index out of range
+PASS-BOTH | sim/lab/s1s2_persistence_xverify-t1229-7a8fb1/build_verdicts.py | 0/0 | WROTE 23 rows to data/lab/s1s2_persistence_xverify-t1229-7a8fb1/verdicts.csv || WROTE 23 rows to data/lab/s1s2_persistence_xverify-t1229-7a8fb1/verdicts.csv
+BREAKS-ON-APPLICATION | sim/lab/s1s2_persistence_xverify-t1229-7a8fb1/check.py | 0/1 | RESULT: PASS (0 errors) || RESULT: FAIL (2 errors)
+    dry-run reason: FAITHFULNESS_COUNTS: ERROR-FOUND=3 FAITHFUL=18 MISSING-PREMISE=0 NEEDS-REWORDING=1 STALE-OR-SUPERSEDED=1
+    dry-run reason: ERROR: input hash mismatch for publication/2026-12/TECHNICAL_REPORT.md: actual=4f8262c8e64d8fe1d587d94e35dd9cd3b569ec10230a8a9946d94588e801db2c expected=2ae5bb61cb4373e117b9a3b21bbf1cb996e5230bd0e01bd553d12044edc1d6e1
+    dry-run reason: ERROR: end input hash mismatch for publication/2026-12/TECHNICAL_REPORT.md
+BREAKS-ON-APPLICATION | sim/lab/s1s2_persistence_xverify-t1229-7a8fb1/run_all.sh | 0/1 | RESULT: PASS (0 errors) || 
+NEEDS-ARGS (NOT-ASSESSED) | sim/lab/tr_corrections_prep-t1231-5a12d9/dry_run.py | 2/2 | dry_run.py: error: the following arguments are required: --spec, --outdir, --scratch || dry_run.py: error: the following arguments are required: --spec, --outdir, --scratch
+NEEDS-ARGS (NOT-ASSESSED) | sim/lab/tr_corrections_prep-t1231-5a12d9/parse_sources.py | 2/2 | parse_sources.py: error: the following arguments are required: --out || parse_sources.py: error: the following arguments are required: --out
+NEEDS-ARGS (NOT-ASSESSED) | sim/lab/tr_corrections_prep-t1231-5a12d9/pin_sweep.py | 2/2 | pin_sweep.py: error: the following arguments are required: --post, --scratch, --out || pin_sweep.py: error: the following arguments are required: --post, --scratch, --out
+BREAKS-ON-APPLICATION | sim/lab/tr_corrections_prep-t1231-5a12d9/run_all.sh | 0/1 | RESULT: run start and end identical || AssertionError: pre-file is not the recorded head
+    dry-run reason: assert sha(tr) == HEAD, "pre-file is not the recorded head"
+    dry-run reason: AssertionError: pre-file is not the recorded head
+NEEDS-ARGS (NOT-ASSESSED) | sim/lab/tr_corrections_prep-t1231-5a12d9/successor_check.py | 2/2 | successor_check.py: error: the following arguments are required: pre, post || successor_check.py: error: the following arguments are required: pre, post
+# C summary: BREAKS-ON-APPLICATION=8; FAILS-BOTH-CHANGED=3; FAILS-BOTH-SAME=74; NEEDS-ARGS (NOT-ASSESSED)=29; PASS-BOTH=25; TIMEOUT (NOT-ASSESSED)=3
+## D. documented invocations (PREREG_ADDENDUM_4), unchanged scripts, fresh clones, 120 s alarm
+D1 cur exit=0 | run_all: OK
+    reason: a_mutated_quote                exit=1 expect=V2 codes=V2,V6 OK | FAIL V2 TR:40 quote not at publication/2026-12/README.md:13: 'must cite a `CLAIMS_REGISTER` ID whose status is at least `R'
+    reason: b_wrong_line_number            exit=1 expect=V2 codes=V2,V6 OK | FAIL V2 TR:40 quote not at publication/2026-12/README.md:14: 'must cite a `CLAIMS_REGISTER` ID whose status is at least `R'
+    reason: c1_missing_quote_locator       exit=1 expect=V3 codes=V3,V3b,V6 OK | FAIL V3 TR:40 malformed or missing locator: ['', 13, 'must cite a `CLAIMS_REGISTER` ID whose status is at least `REVIEWED`', 'cited']
+    reason: c2_missing_wording_locator     exit=1 expect=I1 codes=I1 OK | FAIL I1 TR-03 locator proposed_wording_locator='' does not resolve
+D23 cur exit=0 | quote_check: PASS (0 failures)
+D4 cur exit=0 | dry run: applicable=7 changed_lines=7 post_sha256=96047cff85fa49932860a71f8768247aed7934b3e31891f32d369b99e2ec1ae7 (scratch only, not applied)
+D1 dry exit=1 | > 4f8262c8e64d8fe1d587d94e35dd9cd3b569ec10230a8a9946d94588e801db2c  publication/2026-12/TECHNICAL_REPORT.md
+    reason: INPUT HASH MISMATCH before build
+D23 dry exit=1 | IndexError: list index out of range
+    reason: Traceback (most recent call last):
+    reason:   File "<clone>/sim/lab/known_defects_annex_r2-t1230-65a0a1/build.py", line 413, in <module>
+    reason:   File "<clone>/sim/lab/known_defects_annex_r2-t1230-65a0a1/build.py", line 168, in main
+    reason:   File "<clone>/sim/lab/known_defects_annex_r2-t1230-65a0a1/build.py", line 169, in <lambda>
+D4 dry exit=1 | AssertionError: pre-file is not the recorded head
+    reason: Traceback (most recent call last):
+    reason:   File "<clone>/sim/lab/tr_corrections_prep-t1231-5a12d9/dry_run.py", line 218, in <module>
+    reason:   File "<clone>/sim/lab/tr_corrections_prep-t1231-5a12d9/dry_run.py", line 171, in main
+    reason: AssertionError: pre-file is not the recorded head

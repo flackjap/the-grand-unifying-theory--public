@@ -796,6 +796,31 @@ class AdvisorTests(unittest.TestCase):
         finally:
             shutil.rmtree(tree)
 
+    def test_public_export_drops_excluded_paths(self):
+        """Advisor traffic and the unreleased article candidate are committed but never exported."""
+        sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "tools" / "release"))
+        import export_public
+        repo = Path(tempfile.mkdtemp(prefix="export-excl-"))
+        tree = None
+        hidden = ["docs/research/steering/x.md", "publication/2026-12/article-release/ARTICLE.md",
+                  "publication/2026-12/article-release/reviews/r.md", "sim/lab/article_release/untagged_audited.txt",
+                  "data/lab/article_release/check.log"]
+        kept = ["publication/2026-12/TECHNICAL_REPORT.md", "sim/lab/other/a.py", "README.md"]
+        try:
+            for f in hidden + kept:
+                (repo / f).parent.mkdir(parents=True, exist_ok=True)
+                (repo / f).write_text("x")
+            g = lambda *a: subprocess.run(["git", "-c", "user.name=t", "-c", "user.email=t@example.com",
+                                           "-c", "commit.gpgsign=false", *a], cwd=repo, check=True, capture_output=True)
+            g("init", "-q"); g("add", "-A"); g("commit", "-q", "-m", "t")
+            tree, _ = export_public.export(repo, "HEAD")
+            got = {p.relative_to(tree).as_posix() for p in tree.rglob("*") if p.is_file()}
+            self.assertEqual(got, set(kept) | {"PUBLIC_SNAPSHOT.md"})
+        finally:
+            shutil.rmtree(repo)
+            if tree:
+                shutil.rmtree(tree)
+
     def test_decision_choice_must_be_a_declared_option(self):
         did = decisions.add({"question": "q?", "significance": "s", "options": ["Erratum note", "Leave as is"],
                              "recommended": "Erratum note", "reasoning": "r", "blocks": ["b"], "continues": ["c"]})

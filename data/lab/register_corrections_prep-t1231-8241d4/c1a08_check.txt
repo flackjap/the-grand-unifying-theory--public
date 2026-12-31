@@ -1,0 +1,31 @@
+PASS exact map f(r)=fhat(s r), sigma(r)=sigmahat(s r), w^2=a+(1-a)what^2: 200 exact rational points, 0 nonzero residuals
+PASS control: amplitude-only map without x->s x is rejected: residual -0.025333333333333333
+PASS exponent of (1-a) for I_f2 = int f^2: derived -3/2, claimed -3/2
+PASS exponent of (1-a) for I_grad_f = int |grad f|^2: derived -1/2, claimed -1/2
+PASS exponent of (1-a) for I_grad_sigma = 1/2 int |grad sigma|^2: derived -1/2, claimed -1/2
+PASS exponent of (1-a) for raw I_int = J = int sigma^2 f^2: derived -3/2, claimed -3/2
+PASS exponent of (1-a) for raw J_1 = int sigma f^2: derived -3/2, claimed -3/2
+PASS exponent of (1-a) for coupled (1-a) I_int: derived -1/2, claimed -1/2
+PASS exponent of (1-a) for 4 pi C = 2 (1-a) J_1 (Gauss): derived -1/2, claimed -1/2
+PASS raw interaction exponent differs from the cell's (1-a)^(-1/2): raw -3/2 vs cell -1/2 (cell wording 'interaction integrals by (1-a)^(-1/2)' holds only for the coupled term)
+PASS E = Ehat/s + 2a Ihat_f2/s^3 and M_g/M_i = 1/(1+2a Ihat_f2/((1-a) Ehat)): 50 exact rational points
+PASS quadrature a=0.01 I_f2 = int f^2: measured exponent -1.500000000
+PASS quadrature a=0.01 I_grad_f = int |grad f|^2: measured exponent -0.500000000
+PASS quadrature a=0.01 I_grad_sigma = 1/2 int |grad sigma|^2: measured exponent -0.500000000
+PASS quadrature a=0.01 raw I_int = J = int sigma^2 f^2: measured exponent -1.500000000
+PASS quadrature a=0.01 raw J_1 = int sigma f^2: measured exponent -1.500000000
+PASS quadrature a=0.01 coupled (1-a) I_int: measured exponent -0.500000000
+PASS quadrature a=0.01 4 pi C = 2 (1-a) J_1 (Gauss): measured exponent -0.500000000
+PASS quadrature a=0.3 I_f2 = int f^2: measured exponent -1.500000000
+PASS quadrature a=0.3 I_grad_f = int |grad f|^2: measured exponent -0.500000000
+PASS quadrature a=0.3 I_grad_sigma = 1/2 int |grad sigma|^2: measured exponent -0.500000000
+PASS quadrature a=0.3 raw I_int = J = int sigma^2 f^2: measured exponent -1.500000000
+PASS quadrature a=0.3 raw J_1 = int sigma f^2: measured exponent -1.500000000
+PASS quadrature a=0.3 coupled (1-a) I_int: measured exponent -0.500000000
+PASS quadrature a=0.3 4 pi C = 2 (1-a) J_1 (Gauss): measured exponent -0.500000000
+PASS committed data w=0.6 h=0.1 R=80: I_over_E=1.0431777599: recomputed corrected 0.97936066140 (file 0.9793606614), historical 0.97956283669 (file 0.97956283669); alpha_b inferred 0.0100000000
+PASS committed data w=0.6 h=0.05 R=80: I_over_E=1.0431382848: recomputed corrected 0.97936142629 (file 0.97936142629), historical 0.97956359425 (file 0.97956359425); alpha_b inferred 0.0100000003
+PASS committed data w=0.6 h=0.025 R=80: I_over_E=1.0431284167: recomputed corrected 0.97936161751 (file 0.97936161751), historical 0.97956378363 (file 0.97956378363); alpha_b inferred 0.0100000000
+PASS committed data w=0.6 h=0.025 R=100: I_over_E=1.0431284165: recomputed corrected 0.97936161751 (file 0.97936161751), historical 0.97956378363 (file 0.97956378363); alpha_b inferred 0.0100000000
+PASS direct solve converges to corrected formula (order ~2), not historical: |direct-corrected| orders 2.002, 2.001; extrapolated delta_corrected 8.1524120787e-10; delta_historical(h->0) -0.00020216469387
+C1A08_CHECK: ALL PASS

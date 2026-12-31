@@ -1,0 +1,17 @@
+N1 extra unapproved changed line (line 1 + one space): full=REJECTED line-level-only=REJECTED
+N2 approved line 40 left unapplied: full=REJECTED line-level-only=REJECTED
+N3 per-line old hash tampered: full=REJECTED line-level-only=REJECTED
+N4 per-line new hash tampered: full=REJECTED line-level-only=REJECTED
+N5 pre pin tampered: full=REJECTED line-level-only=accepted
+N6 post pin tampered: full=REJECTED line-level-only=accepted
+N7 self-consistent approved.json for a one-character change (pins disagree with dryrun_sha256.txt/edit_spec.csv): full=REJECTED line-level-only=accepted
+N8 approved line content changed by one character: full=REJECTED line-level-only=REJECTED
+N9 one line deleted: full=REJECTED line-level-only=REJECTED
+N10 duplicated post line in dryrun_sha256.txt: full=REJECTED line-level-only=accepted
+N11 approved.json line_count tampered (999999): full=REJECTED line-level-only=REJECTED
+N12 pre line of dryrun_sha256.txt tampered: full=REJECTED line-level-only=accepted
+N13 changed_lines line of dryrun_sha256.txt tampered (extra line 1): full=REJECTED line-level-only=accepted
+B1 exact dry-run copy: PASS (SUCCESSOR_CHECK: PASS (approved lines 20))
+B2 byte copies at other paths: PASS (SUCCESSOR_CHECK: PASS (approved lines 20))
+B3 line-level mode on the dry-run copy: PASS (SUCCESSOR_CHECK: PASS (approved lines 20))
+CONTROLS: OK (negative rejected 13/13 in full mode; 7/13 also by line-level checks alone; benign 3/3 PASS)

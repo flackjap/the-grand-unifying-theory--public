@@ -1,0 +1,2 @@
+84401e664ce37f71bb1d8c231faa968260ac095db1e6bfd7adeaafd71150501d  PREREG_ADDENDUM_2.md
+sealed 2026-12-31T09:09:04Z, revision 1, before pin_sweep.py was first run

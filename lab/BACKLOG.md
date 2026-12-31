@@ -13,9 +13,31 @@ The owner approved this revised timeline on the scientific advisor's recommendat
 | 2026-12-12 | Internal scientific assessment and initial publication drafts (D1–D3). |
 | 2026-12-21 | Target scientific evidence cutoff. After this date, plan new research only to resolve a review finding or a reproduction gap in a claim the drafts already make. |
 | 2026-12-28 | Independent publication review. |
-| 2026-12-31 | Provisional public release. Preparing it is drafting work; the release itself remains an owner decision. |
+| 2026-12-31 | Provisional public release. Preparing it is drafting work; the release itself remains an owner decision. Postponable since 2026-12-30: the owner put scientific integrity ahead of the date. |
 
 The extra time is for scientific quality, not for a wider scope. It authorizes no new direction. Track Q and Track L stay post-milestone.
+
+## Publication completion, from 2026-12-31 (owner instruction of 2026-12-30)
+
+This section takes precedence over every section below. **The 12-31 date may be postponed. Finish the corrections; do not work to the date.** The release stays an owner decision. Authority still comes only from the approved policy and from decisions recorded in the register: plan work that depends on a decision only when STATE.md shows it RESOLVED, and follow its note. All conditions in the 12-28 section below still hold; where the two differ on order or date, this one governs.
+
+**Two separate deliverables.** (A) The popular article, which may be released first. A reader-facing candidate that cites only reviewed entries is in `publication/2026-12/article-release/`. It is excluded from the public snapshot until the owner approves its release. The first task of 2026-12-31 is one cross-provider review of it (see item 0). Do not edit the text itself: findings go to the operator. Do not quote more than short phrases of it in files outside that directory, because those files become public. Do not spend tasks on the old draft `POPULAR_SCIENCE_ARTICLE.md` except where a correction below names it. (B) The technical report with its register, references and Sections 1, 2 and 9.
+
+**Stop measuring, start correcting.** Do not plan another inventory, readiness matrix, defect annex, spot audit or census of text that has not changed since the last one. The defects are known: `known-defects-annex-t1230-774401`, `known-defects-annex-r2-t1230-65a0a1`, `s11_premise_fixes-t1230-d7fa2e`. One new readiness matrix is due only after the corrections below have merged.
+
+**Order of work.** Each item is one task unless it says otherwise. Skip an item whose decision is still open and take the next.
+0. **Independent review of the article candidate.** Author Codex or Antigravity, not Claude. Read `ARTICLE_SOURCE.md` sentence by sentence against the cited register rows with their later notes, the primary records, and `REFERENCES_ADDENDUM.md` against the cited papers. Report every sentence that says more than its evidence, with exact quote, evidence and suggested wording, and a verdict. Write the report only to `publication/2026-12/article-release/reviews/`. No decision is needed for this.
+1. **Technical-report corrections (OD-016, OD-019, general rule OD-020).** One successor check for the report, then the twelve deferred OD-016 lines with the r31 header note, and in the same task or the next the other verified report corrections: lines 40, 92, 743 and 1125, and the nine Section 11 premise units with the wording verified by t1230-d7fa2e. One successor check for all of these, not one per line. Cross-provider review.
+2. **Register-cell corrections (OD-017, general rule OD-020).** PC-01a, PC-04a, PC-05a, PC-08, L2V-CR:446, C1N-04 and the note at register line 1424. Add C1A-08: its cell says the "interaction integrals" scale as (1-alpha_b)^(-1/2). The raw integral scales as (1-alpha_b)^(-3/2); only the integral including its coupling factor (1-alpha_b) scales as (1-alpha_b)^(-1/2). The formula for M_g/M_i is unaffected. Cross-provider review. In the same task, or before it if the decisions are still open, account for the review records that `check_register.py` reports as unmapped (21 on 2026-12-31, tasks t1226-724016 to t1230-f68ff6), as D1 r25 did: additive mapping, no promotion, checker rule unchanged. The checker must pass before the register can be released.
+3. **New entries from existing independent verifications (OD-010 A).** Many entries the report cites are UNREVIEWED although a cross-provider verification of the same statement is committed (see the register's "xverify verification CONFIRMED" notes and t1228-a581a6, t1229-41a940, t1228-9656a5). Register the independently verified statements as new entries under the unchanged D1 rules. Start with those the report's headline sections use: B6-01, B6D-15, B6D-16, B6D-17, B6D-19, B4K-26, B1-14, B2-13, C1A-03, C1A-05. The old entries keep their status.
+4. **Fresh cross-provider review of B6D-04 to B6D-12 (OD-007 B).**
+5. **Small authorized items, together if they fit one task:** OD-006 LF manifest (7 of 14 files differ, by line endings only), OD-011 C33 repair, the OD-012, OD-013 and OD-015 labels, OD-005 wording.
+6. **Sections 1, 2 and 9 (OD-021, OD-018).** Correct the four Section 1/2 units. Regenerate Section 9 with current decision counts and a complete seal.
+7. **Reconcile and assemble** the report, then one independent cross-provider read of the changed text and of Sections 3, 4 and 7, then one readiness matrix.
+
+If none of the decisions is recorded, the useful independent work is limited: finish deferred reviews, prepare (as text under `research/`, not applied) the successor checks and exact edits for items 1 and 2 so that they can land in one step, then stop. Do not fill the day.
+
+**Surface decisions early.** If a task is blocked by a pin or a rule that OD-020 does not cover, raise it in the same run with the exact file and check.
 
 ## Publication finish, 2026-12-28 to 2026-12-31 (owner handoff of 2026-12-26)
 
@@ -129,7 +151,7 @@ Sources: `docs/Faza_A_B_*.md`, `sim/e7_radial.cpp`, `sim/e7_two_body.cpp`, `docs
 | R2 | P1 (post-release) | **Blind re-audit of §§3.13–3.23 and §7.4**, if the owner wants the non-blind label removed. | OD-012 |
 | R3 | P1 (post-release) | **The parked threads:** remaining B4k continuum threads (OQ5-2…5), the B6d X3 limit stage, the B6b redo. `docs/lab/FOCUS_2026-12-13_TO_12-21.md` has their state. | OD-014 C |
 | R4 | P1 (post-release) | **Families with no re-execution record** in the G6 inventory of the technical report §10. | reproduction gap |
-| R5 | P2 (post-release) | **Linux portability of the historical replay** (17 failures with g++ 14.2 on x86_64; reference Mac passes). Investigate only; no threshold changes. | PR #130 |
+| R5 | P2 (post-release) | **Linux portability of the historical replay** (17 failures with g++ 14.2 on x86_64; reference Mac passes). Investigate only; no threshold changes. **Investigated 2026-12-31** (`docs/lab/REPLAY_PORTABILITY_2026-12-31.md`): last-bit rounding, mainly fused multiply-add, decides when the deliberately preserved defective solver misfires. The corrected solver agrees everywhere to 1.6e-8. Not a publication blocker while the platform limit is disclosed. Dated note added to Erratum 002. | PR #130 |
 
 ### Track Q — Quantum foundations: deterministic dynamics and emergent quantum statistics
 

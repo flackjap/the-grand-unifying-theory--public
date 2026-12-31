@@ -2775,6 +2775,18 @@ def main():
             if key in mapping[k]:
                 pre0.append('review_mapping_r13.json redefines %s %s of an earlier mapping' % (k, key))
         mapping[k].update(mapping13[k])
+    # r14 (D1 r26, t1231-8241d4): other review records only (additive; may not redefine anything earlier)
+    with open(os.path.join(HERE, 'review_mapping_r14.json'), encoding='utf-8') as fh:
+        mapping14 = json.load(fh)
+    if mapping14['status_rule_sha256'] != mapping['status_rule_sha256']:
+        pre0.append('review_mapping_r14.json records a different status-rule hash than review_mapping_r2.json')
+    if mapping14['artifacts'] or mapping14['entries']:
+        pre0.append('review_mapping_r14.json must add no artifact and no entry mapping')
+    for k in ('artifacts', 'other_records', 'entries'):
+        for key in mapping14[k]:
+            if key in mapping[k]:
+                pre0.append('review_mapping_r14.json redefines %s %s of an earlier mapping' % (k, key))
+        mapping[k].update(mapping14[k])
     with open(VALUE_MAP_R10, encoding='utf-8') as fh:
         vmap10 = json.load(fh)
     if args.r10_verdict or args.r10_drop_note or args.r10_dup_note or args.r10_note_replace:

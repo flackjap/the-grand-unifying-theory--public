@@ -1,0 +1,34 @@
+unit,rule,result
+PC-01a,C2 records agree on old,PASS
+PC-01a,C2 records agree on new,PASS
+PC-01a,C1 old occurs once in file and on line,PASS
+PC-01a,C3 only the Claim cell changes,PASS
+PC-01a,C4 no status word added or removed,PASS
+PC-01a,C5 new numeric tokens [] within value map [],PASS
+PC-04a,C2 records agree on old,PASS
+PC-04a,C2 records agree on new,PASS
+PC-04a,C1 old occurs once in file and on line,PASS
+PC-04a,C3 only the Claim cell changes,PASS
+PC-04a,C4 no status word added or removed,PASS
+PC-04a,C5 new numeric tokens [] within value map [],PASS
+PC-05a,C2 records agree on old,PASS
+PC-05a,C2 records agree on new,PASS
+PC-05a,C1 old occurs once in file and on line,PASS
+PC-05a,C3 only the Claim cell changes,PASS
+PC-05a,C4 no status word added or removed,PASS
+PC-05a,C5 new numeric tokens ['2.2'] within value map ['2.2'],PASS
+PC-08,C2 records agree on old,PASS
+PC-08,C2 records agree on new,PASS
+PC-08,C1 old occurs once in file and on line,PASS
+PC-08,C3 only the Claim cell changes,PASS
+PC-08,C4 no status word added or removed,PASS
+PC-08,C5 new numeric tokens [] within value map [],PASS
+L2V-CR:446,C2 records agree on old,PASS
+L2V-CR:446,C2 records agree on new,PASS
+L2V-CR:446,C1 old occurs once in file and on line,PASS
+L2V-CR:446,C3 only the Claim cell changes,PASS
+L2V-CR:446,C4 no status word added or removed,PASS
+L2V-CR:446,C5 new numeric tokens [] within value map [],PASS
+C1A-08,C2 records agree on old,PASS
+C1A-08,C2 records agree on new,FAIL
+ALL,no two applicable units share a line,PASS

@@ -1,0 +1,75 @@
+{
+ "_doc": "t1231-8241d4 approved register-cell edits (PREPARED, NOT APPLIED). Applying them needs OD-017/OD-020 and cross-provider review; no Kind/Status/Reviews/Scope/Sources cell changes; no promotion.",
+ "approved": [
+  {
+   "entry": "B1-05",
+   "line": 446,
+   "new_cell_sha256": "7764eef91f8c8f4bb6b91989e4211c2faf7e8e02c0404de8e04bab8de7a36e8e",
+   "new_line_sha256": "23b4d9133137e4682366ea247adb6dccfe115e3b4eee970a6cb63b67bd8112e8",
+   "new_string_sha256": "c11d81a61e5414a0178c8229f4b760a9cbee0b786311ac6c7783b4b9c95a31fb",
+   "old_cell_sha256": "9ce3abf87f112e73ff7c28eb99d30169faca42e483cf321564fa127c5bd24a03",
+   "old_line_sha256": "cb3cfee82f2264fa96b8efd65991f89c081ce4f3ba8d67408574c538abd54fdb",
+   "old_string_sha256": "dde39fada2ffa0fa62958575d82ce338156316f19f677c9cdab76ea04dce8297",
+   "source_anchor": "data/lab/prereview_defects_r2-t1228-1494b9/verdicts.csv:row41(line=446)",
+   "unit": "L2V-CR:446",
+   "value_map": []
+  },
+  {
+   "entry": "B4K-22",
+   "line": 673,
+   "new_cell_sha256": "f0cc051d16f40002ba554e9d8c796ced0121e677b79d978ab4fc03ad53837925",
+   "new_line_sha256": "3f720e896d90da87d0eaad55459b8800c44ffeed195a77a05f4eb689d4e9b3ee",
+   "new_string_sha256": "c480e0409af92f7b9843a224e8ad9b7c18d77c885c8af3ccd83c6f92d743678c",
+   "old_cell_sha256": "5ca3c8ee55d2416df464021af02d9e910da7f3f45f2294c8efadcf54546262be",
+   "old_line_sha256": "5b063bc31364be9b4de117b5012f4819e80b36b77d0f71c8a0ac0393fe5ad248",
+   "old_string_sha256": "3b20b8f697ddd0aa95635fbec9ddd2c60809bee52ac6e9536548e696d169b91e",
+   "source_anchor": "research/track-c/C2-reference-verification/r3-t1227-31ebee/PROPOSED_CORRECTIONS.md:13",
+   "unit": "PC-01a",
+   "value_map": []
+  },
+  {
+   "entry": "B4K-24",
+   "line": 675,
+   "new_cell_sha256": "180e85364d2f69af923a5d76b74c37680eba0096ef25e7a5e7ba610ac38bbbb0",
+   "new_line_sha256": "3137be43edb8dda9994c04bdfe306688ac9a99e703ecc591c1982d87ecd29930",
+   "new_string_sha256": "1086f3d851ddea3c6fa360810ae17b27c3f83634d5bb7ac152fee6652afa4f1c",
+   "old_cell_sha256": "bf559514bb1278a7147150e6232f1c1546c2975daaae0d68c72616a5c30f56d4",
+   "old_line_sha256": "4dbbde45d70aff9891fc5aecb9ad3f93fcdd010bdf4820c02657857c72590dfb",
+   "old_string_sha256": "6fcec3e62e52b1833bcffca425b452755b446fa9d5bc87ff5fb5de84199b4d47",
+   "source_anchor": "research/track-c/C2-reference-verification/r3-t1227-31ebee/PROPOSED_CORRECTIONS.md:50",
+   "unit": "PC-04a",
+   "value_map": []
+  },
+  {
+   "entry": "B4K-25",
+   "line": 676,
+   "new_cell_sha256": "b55d1a5e159d101d9fe9ad157470b7d3f045db140f83a521ea21d5ca72d6b029",
+   "new_line_sha256": "e0e60b3e0dcb10e8ad64c9348440cace917d28abae72599de2d0ff60ef670931",
+   "new_string_sha256": "7a5dd11947a856b607d6269327b98383817bdadaf7df3d4c8663d2f5030804bb",
+   "old_cell_sha256": "63d8a14b67a7bb4ece746b8906190ec80e200a3bf469547122da59ed484b7d21",
+   "old_line_sha256": "9615d24632ace54e444b2d940387a2c77d8a34613eab21b3ae867a742f1d27be",
+   "old_string_sha256": "530c214eabfe6a43723f9ad3e1e7cdf125b161fa90ddcc51e3370dd96e7a0091",
+   "source_anchor": "research/track-c/C2-reference-verification/r3-t1227-31ebee/PROPOSED_CORRECTIONS.md:95",
+   "unit": "PC-08",
+   "value_map": []
+  },
+  {
+   "entry": "B4K-28",
+   "line": 679,
+   "new_cell_sha256": "a6505218418da914a05831d68aecb95d68c4acebef92fd06121c122d028dfbdf",
+   "new_line_sha256": "b69e1f6e342e4c7906e51a73334cd6dbab50ee4ca92943655d155b3523f3ced2",
+   "new_string_sha256": "f1a05d451c4d93e8688823ee495df397854ac871ed26fcc8506eb700cb93ab09",
+   "old_cell_sha256": "9bf0e4beb1ccd1cf1f4f5b28c91259491f403b32b01ea4de64a52c95038cb55a",
+   "old_line_sha256": "99f428996ab405f7e6e95a48ebb3500bbe89c37ba3aed8297c61d8c9909d28f2",
+   "old_string_sha256": "0bfd007229198e67dd66ee59e69886c21e4651d682347d396f84fc7ab08ed9fe",
+   "source_anchor": "research/track-c/C2-reference-verification/r3-t1227-31ebee/PROPOSED_CORRECTIONS.md:68",
+   "unit": "PC-05a",
+   "value_map": [
+    "2.2"
+   ]
+  }
+ ],
+ "post_sha256": "db25436e150a657c27f090d47b4e145d7ff90e58f174560f5cf975903e47e7a6",
+ "pre_sha256": "602c821b49537f62d34b6d32cff70240246e8f9a378ba46c081ae1b16a88ac68",
+ "register": "publication/2026-12/CLAIMS_REGISTER.md"
+}

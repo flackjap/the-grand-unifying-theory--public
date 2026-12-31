@@ -4,7 +4,7 @@
 One-way and history-free:
 * The tree of one private commit is taken with `git archive`. It carries no history and no other
   branches, so protected branches and old commit metadata never leave the private repo.
-* Excluded paths are dropped (advisor traffic; see EXCLUDE). Any path with a `.github`
+* Excluded paths are dropped (advisor traffic and unreleased publications; see EXCLUDE). Any path with a `.github`
   component (workflows, actions, CI config) is never exported, so nothing can run on the
   public repository.
 * Every file is scanned. Any secret-shaped string, any email address other than known-safe
@@ -38,7 +38,14 @@ from pathlib import Path
 
 NOREPLY_NAME = "flackjap"
 NOREPLY_EMAIL = "1690227+flackjap@users.noreply.github.com"
-EXCLUDE = ("docs/research/steering/",)          # advisor traffic: the only outside-written text
+EXCLUDE = (
+    "docs/research/steering/",                   # advisor traffic: the only outside-written text
+    # Unreleased article candidate (owner, 2026-12-31): on main so it can be reviewed, not public.
+    # Remove these three lines only on the owner's explicit approval to publish the article.
+    "publication/2026-12/article-release/",
+    "sim/lab/article_release/",
+    "data/lab/article_release/",
+)
 NEVER_COMPONENTS = {".github"}                   # workflows/actions/CI: never exported, at any depth
 SNAPSHOT_SUBJECT = re.compile(r"^Snapshot of research main [0-9a-f]{12} \(\d{4}-\d{2}-\d{2}\)$")
 MERGE_SUBJECT = re.compile(r"^Merge pull request #\d+ from flackjap/sync/[0-9-]+-[0-9a-f]{7}$")

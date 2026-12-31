@@ -1,0 +1,28 @@
+unit_id,line,status,verdict,applicable,seven_cell_block,claim_id_rule_t1231_5a12d9,prev_package_status,reasons
+R33P-HDR,20,LIVE,CONFLICT-WITH-OTHER-UNIT,no,no,ok,r31 string replaced,"header note lists lines not in the approved set: 1107,1117"
+TR40,40,LIVE,VERIFIED-AGAINST-SOURCE,yes,no,ok,LIVE,
+TR92,92,LIVE,VERIFIED-AGAINST-SOURCE,yes,no,ok,AMBIGUOUS,
+R33P-L440,440,LIVE,VERIFIED-AGAINST-SOURCE,yes,yes,ok,r31 string replaced,
+R33P-L445,445,LIVE,VERIFIED-AGAINST-SOURCE,yes,yes,ok,r31 string replaced,
+R33P-L477,477,LIVE,VERIFIED-AGAINST-SOURCE,yes,yes,ok,r31 string replaced,
+R33P-L682,682,LIVE,VERIFIED-AGAINST-SOURCE,yes,yes,ok,r31 string replaced,
+R33P-L683,683,LIVE,VERIFIED-AGAINST-SOURCE,yes,yes,ok,r31 string replaced,
+TR743,743,LIVE,VERIFIED-AGAINST-SOURCE,yes,no,ok,OVERLAP,
+R33P-L793,793,LIVE,VERIFIED-AGAINST-SOURCE,yes,yes,ok,r31 string replaced,
+R33P-L814,814,LIVE,VERIFIED-AGAINST-SOURCE,yes,yes,ok,r31 string replaced,
+R33P-L843,843,LIVE,VERIFIED-AGAINST-SOURCE,yes,yes,ok,r31 string replaced,
+S11-N5-U019,1076,LIVE,VERIFIED-AGAINST-SOURCE,yes,no,ok,LIVE,
+S11-N5-U020,1077,LIVE,VERIFIED-AGAINST-SOURCE,yes,no,ok,LIVE,
+S11-N5-U031,1091,LIVE,VERIFIED-AGAINST-SOURCE,yes,no,CONFLICT,LIVE,unresolved claim IDs (t1231-5a12d9 rule): OD-010; resolved under the PREREG §5 OD rule
+S11-N5-U032,1092,LIVE,VERIFIED-AGAINST-SOURCE,yes,no,ok,LIVE,
+S11-N5-U035,1095,LIVE,VERIFIED-AGAINST-SOURCE,yes,no,ok,LIVE,
+R33P-L1107,1107,LIVE,NEEDS-REVIEWER-CHOICE,no,yes,ok,r31 string replaced,rule M overlap/touch on line 1107 with S11-N5-U044
+S11-N5-U044,1107,LIVE,NEEDS-REVIEWER-CHOICE,no,no,ok,OVERLAP,rule M overlap/touch on line 1107 with R33P-L1107
+S11-N5-U047,1110,LIVE,VERIFIED-AGAINST-SOURCE,yes,no,ok,LIVE,
+S11-N5-U048,1114,NO-PROPOSAL,NOT-ASSESSED,no,no,ok,NO-PROPOSAL,no recorded proposal
+R33P-L1115,1115,LIVE,VERIFIED-AGAINST-SOURCE,yes,yes,ok,r31 string replaced,
+R33P-L1117,1117,LIVE,NEEDS-REVIEWER-CHOICE,no,yes,ok,r31 string replaced,rule M overlap/touch on line 1117 with S11-N5-U051
+S11-N5-U051,1117,LIVE,NEEDS-REVIEWER-CHOICE,no,no,ok,OVERLAP,rule M overlap/touch on line 1117 with R33P-L1117
+R33P-L1118,1118,LIVE,VERIFIED-AGAINST-SOURCE,yes,yes,ok,r31 string replaced,
+TR1125,1125,LIVE,VERIFIED-AGAINST-SOURCE,yes,no,ok,LIVE,
+R33P-S2-53,53,OUT-OF-TARGET,NOT-ASSESSED,no,no,ok,r31 string replaced,target file research/track-d/D2-section2-t1222-d60bf4/SECTION2_DRAFT.md is outside the technical-report set

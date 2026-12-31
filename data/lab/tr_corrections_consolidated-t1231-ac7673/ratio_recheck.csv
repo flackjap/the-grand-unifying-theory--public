@@ -1,0 +1,8 @@
+cell,source,B_tot_pp,margin_pp,B_over_margin,B_lt_margin,recorded_verdict_ok
+P1,data/lab/b6d/alg_bound_synthesis-t1225-35a8c1/recheck.csv cell=P1; data/lab/b6d/alg_bound-t1224-4a0c60/bounds.csv verdict,5873619/10000000000,3/2000,0.391575,True,True
+S1,data/lab/b6d/alg_bound_synthesis-t1225-35a8c1/recheck.csv cell=S1; data/lab/b6d/alg_bound_s4b-t1225-a6a97b/bounds.csv verdict,2116091/250000000,1315071207/50000000000,0.321822,True,True
+S2,data/lab/b6d/alg_bound_synthesis-t1225-35a8c1/recheck.csv cell=S2; data/lab/b6d/alg_bound_s2-t1225-03ddfb/bounds.csv verdict,45451/125000000,540692839/50000000000,0.0336243,True,True
+S3,data/lab/b6d/alg_bound_synthesis-t1225-35a8c1/recheck.csv cell=S3; data/lab/b6d/alg_bound_s3-t1225-91c627/bounds.csv verdict,3203089/10000000000,8169331939/1000000000000,0.0392087,True,True
+S4,data/lab/b6d/alg_bound_synthesis-t1225-35a8c1/recheck.csv cell=S4; data/lab/b6d/alg_bound_s2-t1225-03ddfb/bounds.csv verdict,2247151/5000000000,6490025951/1000000000000,0.0692494,True,True
+C1,data/lab/b6d/alg_bound_s5a-t1226-4862d7/bounds.csv cell=C1,1583489/1000000000,267800693/20000000000,0.118259,True,True
+C2,data/lab/b6d/alg_bound_s5a-t1226-4862d7/bounds.csv cell=C2,1835231/1000000000,1918827833/100000000000,0.0956433,True,True

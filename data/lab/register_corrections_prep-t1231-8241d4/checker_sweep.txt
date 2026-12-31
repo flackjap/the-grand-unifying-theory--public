@@ -1,0 +1,38 @@
+# Part A checker sweep: committed checkers run unchanged; 'head' = current tree, 'dryrun' = same tree with the dry-run register
+sim/lab/d1_register/check_register.py | head exit 0: RESULT: PASS (all numeric tokens mapped and matched) | dryrun exit 1: RESULT: FAIL (26 problems) | BLOCKING
+sim/lab/d2_r33p_b6d7cell-t1226-c7633b/check_r33p.py --root . | head exit 1: TypeError: argument should be a str or an os.PathLike object where __fspath__ returns a str, not 'NoneType' | dryrun exit 1: TypeError: argument should be a str or an os.PathLike object where __fspath__ returns a str, not 'NoneType' | SAME
+sim/lab/known_defects_annex-t1230-774401/build.py --root . --out @ROOT@/.kda_out | head exit 0: build: items=33 errors=0 | dryrun exit 1:   CORRECTION-OLD-NOT-ON-LINE DIV-4 | BLOCKING
+sim/lab/d1_r25-t1227-9152cc/check_applied.py --root . | head exit 0: RESULT: PASS | dryrun exit 1: RESULT: FAIL (4 problems) | BLOCKING
+sim/lab/d1_register/run_r11_negcontrols.py | head exit 0: ALL 10 CONTROLS REJECTED: YES | dryrun exit 0: ALL 10 CONTROLS REJECTED: YES | SAME
+sim/lab/d1_r21_records-t1223-f3de27/tally_check.py | head exit 0: TALLY: AGREE (0 problems) | dryrun exit 0: TALLY: AGREE (0 problems) | SAME
+sim/lab/d1_r25-t1227-9152cc/tally_check.py | head exit 0: TALLY: AGREE (0 problems) | dryrun exit 0: TALLY: AGREE (0 problems) | SAME
+SWEEP: 7 scripts; blocking (pass at head, fail with dryrun): sim/lab/d1_register/check_register.py, sim/lab/known_defects_annex-t1230-774401/build.py --root . --out @ROOT@/.kda_out, sim/lab/d1_r25-t1227-9152cc/check_applied.py --root .
+# static: committed scripts under sim/ that contain the register's current SHA-256 (full or >=8-hex prefix)
+sim/lab/known_defects_annex-t1230-774401/build.py | PIN-REGISTER-HASH(full)
+# check_register.py FAIL lines on the dry-run register:
+FAIL: B4K-28: unmapped numeric token '2.2'
+FAIL: B1-05: Claim/Kind/Scope/Source differ from the r4 snapshot (R14)
+FAIL: B4K-22: Claim/Kind/Scope/Source differ from the r4 snapshot (R14)
+FAIL: B4K-24: Claim/Kind/Scope/Source differ from the r4 snapshot (R14)
+FAIL: B4K-25: Claim/Kind/Scope/Source differ from the r4 snapshot (R14)
+FAIL: B4K-28: Claim/Kind/Scope/Source differ from the r4 snapshot (R14)
+FAIL: B1-05: Claim/Kind/Scope/Source differ from the r5 snapshot (R17)
+FAIL: B4K-22: Claim/Kind/Scope/Source differ from the r5 snapshot (R17)
+FAIL: B4K-24: Claim/Kind/Scope/Source differ from the r5 snapshot (R17)
+FAIL: B4K-25: Claim/Kind/Scope/Source differ from the r5 snapshot (R17)
+FAIL: B4K-28: Claim/Kind/Scope/Source differ from the r5 snapshot (R17)
+FAIL: B1-05: Claim/Kind/Scope/Source differ from the r6 snapshot (R19)
+FAIL: B4K-22: Claim/Kind/Scope/Source differ from the r6 snapshot (R19)
+FAIL: B4K-24: Claim/Kind/Scope/Source differ from the r6 snapshot (R19)
+FAIL: B4K-25: Claim/Kind/Scope/Source differ from the r6 snapshot (R19)
+FAIL: B4K-28: Claim/Kind/Scope/Source differ from the r6 snapshot (R19)
+FAIL: B1-05: Claim/Kind/Scope/Source differ from the r7 snapshot (R23)
+FAIL: B4K-22: Claim/Kind/Scope/Source differ from the r7 snapshot (R23)
+FAIL: B4K-24: Claim/Kind/Scope/Source differ from the r7 snapshot (R23)
+FAIL: B4K-25: Claim/Kind/Scope/Source differ from the r7 snapshot (R23)
+FAIL: B4K-28: Claim/Kind/Scope/Source differ from the r7 snapshot (R23)
+FAIL: R32: B1-05 Claim/Kind/Scope/Source cells differ from the r10 baseline
+FAIL: R32: B4K-22 Claim/Kind/Scope/Source cells differ from the r10 baseline
+FAIL: R32: B4K-24 Claim/Kind/Scope/Source cells differ from the r10 baseline
+FAIL: R32: B4K-25 Claim/Kind/Scope/Source cells differ from the r10 baseline
+FAIL: R32: B4K-28 Claim/Kind/Scope/Source cells differ from the r10 baseline

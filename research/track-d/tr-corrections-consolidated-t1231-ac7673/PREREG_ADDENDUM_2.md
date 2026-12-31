@@ -1,0 +1,5 @@
+# PREREG addendum 2 (task t1231-ac7673) — K1 row lookup for the stage-1 bounds format, sealed before the third run
+
+Disclosure: the second run of `build.py` (after addendum 1) still reported `trace=FAIL`, on one check only: K1 for P1. The stage-1 record `data/lab/b6d/alg_bound-t1224-4a0c60/bounds.csv` uses an older layout. Its `cell` column is `P1 G_ref R0=24 bc=two` (not `P1`), and it has no `grid` column. The addendum-1 lookup found no row, and it reported `None`. This is again an implementation fault. PREREG §6 and addendum 1 are otherwise unchanged.
+
+Correction: the cell's bounds row is the unique row whose `cell` equals the cell ID or starts with the cell ID followed by a space. The grid of that row is its `grid` column if the column exists. Otherwise it is the token after the cell ID in the `cell` label, and R0 and centre in the label (`R0=…`, `bc=…`) must also match the coverage row. Everything else is unchanged. If K1 still fails, the affected units are CONFLICT-WITH-REGISTER (clause trace FAIL).

@@ -1,0 +1,13 @@
+## current report sha256 2ae5bb61cb4373e117b9a3b21bbf1cb996e5230bd0e01bd553d12044edc1d6e1
+foundfix line_diff.py: exit 0; LINE_DIFF: PASS
+D1 r25 check_applied.py: exit 0; RESULT: PASS
+  reason: technical report sha256 2ae5bb61cb4373e117b9a3b21bbf1cb996e5230bd0e01bd553d12044edc1d6e1 (pre-task 2ae5bb61cb4373e117b9a3b21bbf1cb996e5230bd0e01bd553d12044edc1d6e1)
+t1230-774401 build.py: exit 0; build: items=33 errors=0
+## dryrun report sha256 96047cff85fa49932860a71f8768247aed7934b3e31891f32d369b99e2ec1ae7
+foundfix line_diff.py: exit 1; LINE_DIFF: FAIL
+  reason: ERROR: rebuilt pre-task text does not match the recorded SHA-256
+D1 r25 check_applied.py: exit 1; RESULT: FAIL (1 problems)
+  reason: technical report sha256 96047cff85fa49932860a71f8768247aed7934b3e31891f32d369b99e2ec1ae7 (pre-task 2ae5bb61cb4373e117b9a3b21bbf1cb996e5230bd0e01bd553d12044edc1d6e1)
+  reason: FAIL: technical report differs from its pre-task state
+t1230-774401 build.py: exit 1; build: items=33 errors=1
+  reason: PIN-MISMATCH publication/2026-12/TECHNICAL_REPORT.md 96047cff85fa49932860a71f8768247aed7934b3e31891f32d369b99e2ec1ae7 != 2ae5bb61cb4373e117b9a3b21bbf1cb996e5230bd0e01bd553d12044edc1d6e1

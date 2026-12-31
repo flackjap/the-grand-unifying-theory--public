@@ -1,0 +1,156 @@
+{
+  "schema": "gutlab-review-record/1",
+  "task_id": "t1231-5a12d9",
+  "task_title": "Technical-report correction package (prepared, not applied): one consolidated, source-parsed edit specification and one hashed successor line-diff check for the item-1 corrections, dry-run on a scratc",
+  "track": "D",
+  "task_author_provider": "claude",
+  "reviewer_provider": "claude",
+  "reviewer_model": "claude-opus-5-5",
+  "reviewer_session": "cb6cd578-1406-4871-9cda-3b997d5aab49",
+  "invocation_id": 851,
+  "reviewed_at": "2026-12-31T10:20:12+01:00",
+  "independence": "same-provider",
+  "revision": 1,
+  "reviewed_patch_sha256": "2e5f585768e9f0324618709e6a942d7781782a89f8c62a715a279515fbe4b678",
+  "integrated_revision": true,
+  "commit_sha": "678dae99abba252d2ac433f4b4957d287745a86d",
+  "pr": "https://github.com/flackjap/the-grand-unifying-theory/pull/195",
+  "verdict": "accept",
+  "review": {
+    "verdict": "accept",
+    "summary": "Revision 1 of the technical-report correction package holds up under independent re-execution. All 23 patched files are new and lie inside the three scope_paths. No frozen file, existing checker, threshold or publication file was touched. The technical report (2ae5bb61…6e1), the claims register (602c821b…ac68), the popular article and all 12 article-release files still match the task-start snapshot. All three PREREG seals verify. I re-ran run_all.sh on a scratch copy of the tree. Every committed artifact came out byte-identical (edit_spec 6507e732…, post SHA-256 96047cff…1ae7, consistency 7/11/7/1, SUCCESSOR_CHECK PASS, CONTROLS 9/9, SWEEP 2/34/2, s11 supplement 160/160 → 144/160). The only difference was the end timestamp line. I also re-parsed all 25 units that have proposals with my own script, written separately from the author's parser. All 25 old/new strings match edit_spec.csv. The S11 old texts are whole current lines with matching old_sha256. TR1125's recorded line hash matches line 1125 only. Applying the 7 applicable units myself gives the same post hash. The successor check rejected all 9 of my own extra mutations in full mode: an extra character on an approved line, swapped unapproved lines, CRLF, U+2028, a line shift with the count preserved, an extra OD-016 unit, a trailing space, identity, and a forged approved.json supplied via --approved. The OD-016 staleness result is backed directly by CLAIMS_REGISTER.md:1530 ('any later application must first restate them to Q23'), and the r23 notes at 1516–1528 match the quoted fragments verbatim. I traced the s11 check.py K1/K9 failures in its code. K9 does start from the condition old == TR line, so the liveness attribution is correct. I also closed the inherited open question F6: arXiv:1010.0030 (via ar5iv) prints Eq. (9) E = 2√2 π φ₁ √Q and Eq. (10) C = φ₁R = √(Q/2), and calls them 'exact in the large-Q limit'. That supports the TR1125 locator. What remains is minor and does not block: the automated consistency check does not cover TR1125's existing [reg:] tags, a scope sentence omits Addendum 2, Addendum 1 was added after the first run (it is disclosed and conservative), and some PREREG wording does not quite match the code. make verify, replay-check and stage0-verify pass on a scratch copy. Nothing is applied, and the report does not claim otherwise.",
+    "findings": [
+      {
+        "id": "R1",
+        "severity": "suggestion",
+        "target": "research/track-d/tr-corrections-prep-t1231-5a12d9/REPORT.md §10 (Levin–Rubakov locator OPEN_QUESTION); AUTHOR_RESULT references[0]",
+        "finding": "The Eqs. (9)–(10) locator in the applicable TR1125 wording is correct. The OPEN_QUESTION can be resolved or annotated for the applying task.",
+        "evidence": "WebFetch https://arxiv.org/abs/1010.0030 gives V. Rubakov and A. Levin, 'Q-balls with scalar charges', Mod.Phys.Lett.A26:409-413 (2011), v1 30 Sep 2010. WebFetch https://ar5iv.labs.arxiv.org/html/1010.0030 shows Eq. (8) R=√Q/(√2 φ₁), Eq. (9) E=2√2 π φ₁ √Q, Eq. (10) C=φ₁R=√(Q/2), and the sentence 'the expressions (8), (9), (10) are exact in the large-Q limit'. Then E/C = 4π φ₁, which matches the C1N-01 record's reasoning. Caveat: I read this through the ar5iv HTML rendering and a summarizer, not the printed PDF text.",
+        "confidence": "medium",
+        "requested_action": "Optionally note in §10 that a reviewer retrieved the paper and confirmed the Eq. (9)–(10) locator and the 'exact in the large-Q limit' wording. The applying task should still re-check it against the printed version."
+      },
+      {
+        "id": "R2",
+        "severity": "minor",
+        "target": "sim/lab/tr_corrections_prep-t1231-5a12d9/dry_run.py verdicts(); REPORT.md §4 last bullet",
+        "finding": "Under rule R-1125, the TR1125 old and new strings stop before ' [reg:', so the automated register Kind/Status comparison sees no claim IDs for TR1125 (consistency.csv claim_ids_in_new is empty). The report's statement that the kept tags C1A-21 and C1N-01 match the register is therefore a manual check, not an output of the pipeline.",
+        "evidence": "consistency.csv row TR1125 has claim_ids_in_new='' and register_kind_status=''. I checked manually: CLAIMS_REGISTER.md:524 has C1A-21 as OPEN_QUESTION/REVIEWED-CROSS-PROVIDER, and :721 has C1N-01 as DERIVATION/UNREVIEWED. Both match the tags on report line 1125, so the claim is true.",
+        "confidence": "high",
+        "requested_action": "Label that sentence as a manual observation with its command, or extend the register check to the whole post-edit line of each applicable unit."
+      },
+      {
+        "id": "R3",
+        "severity": "minor",
+        "target": "REPORT.md §9 scope sentence",
+        "finding": "The N3 scope sentence says the statuses and verdicts hold 'under PREREG and Addendum 1'. It does not mention Addendum 2, which governs the §7.2 checker-sweep results.",
+        "evidence": "REPORT.md line 144 versus §7.2 and the Rules paragraph.",
+        "confidence": "high",
+        "requested_action": "Add 'and Addendum 2 (checker inventory)' to the scope sentence."
+      },
+      {
+        "id": "R4",
+        "severity": "suggestion",
+        "target": "PREREG_ADDENDUM_1.md (rule S)",
+        "finding": "Rule S was sealed after the first pipeline run had been seen, so it is a post-hoc rule. This is disclosed (D2), it can only remove units, and the register's own statement at CLAIMS_REGISTER.md:1530 independently gives the same OD-016 conclusion. The first-run result can be reproduced with --no-rule-s.",
+        "evidence": "PREREG_ADDENDUM_1.sha256.txt 'sealed … after the first pipeline run, before the second'. CLAIMS_REGISTER.md:1530: 'their texts proposed in D2 r31 predate stage 5a and stage 5b, so any later application must first restate them to Q23'.",
+        "confidence": "high",
+        "requested_action": "None required. Keep the disclosure as it is."
+      },
+      {
+        "id": "R5",
+        "severity": "suggestion",
+        "target": "PREREG.md §6 vs dry_run.py",
+        "finding": "PREREG §6 says an OD-016 dispositions-hash mismatch is 'recorded as an observation'. In code, any such mismatch would be added to mism and would yield the SOURCE-MISMATCH verdict, removing the unit. The difference has no effect, because no mismatch occurred and no OD-016 unit is applicable for other reasons.",
+        "evidence": "dry_run.py verdicts(): the OD-016 branch appends to mism, then 'elif mism: verdict = SOURCE-MISMATCH'. consistency.csv source_hash_mismatches='none' for all rows.",
+        "confidence": "high",
+        "requested_action": "Optionally note this in the deviations list (D-series) for the applying task."
+      }
+    ],
+    "reproduced": [
+      {
+        "cmd": "rsync tree to $LAB_SCRATCH/rev/tree; LAB_SCRATCH=$LAB_SCRATCH/rev/x sh sim/lab/tr_corrections_prep-t1231-5a12d9/run_all.sh <task-start snapshot>",
+        "matched": true,
+        "notes": "All 10 data artifacts compared with cmp. Nine are byte-identical: approved.json, checker_sweep.txt, consistency.csv, controls.log, dryrun.diff, dryrun_sha256.txt, edit_spec.csv, pinning_checkers_before_dryrun.txt, successor_check.log. inputs_sha256_start_end.txt differs only in the end timestamp. Summary: parse 26 (LIVE 19 / OVERLAP 5 / AMBIGUOUS 1 / NO-PROPOSAL 1), consistency 7/11/7/1, post 96047cff…1ae7, SUCCESSOR_CHECK PASS (approved lines 7), CONTROLS OK 9/9, SWEEP 2/34/2, s11 supplement PASS 160/160 → FAIL 144/160, 'RESULT: start and end identical'. About 12.8 s."
+      },
+      {
+        "cmd": "python3 -I -B $LAB_SCRATCH/rev/scripts/indep.py . (reviewer's own re-parse of edits.py, pretask_lines.json, annex/annex-r2 items.csv, C1N-01 sentence_verdicts.csv, s11 proposals.csv)",
+        "matched": true,
+        "notes": "All 25 units with proposals have identical old/new strings ('ok 24 bad []' plus TR1125's new string checked via the C1N-01 field). Old-string occurrence counts match the spec, including TR92 at 2 (lines 92 and 743). The S11 old_text equals the whole current line with matching old_sha256. The 1125 line hash matches. Both TR40 hashes match."
+      },
+      {
+        "cmd": "python3 -I -B $LAB_SCRATCH/rev/scripts/ctl.py . $LAB_SCRATCH/rev/ctl (reviewer's own independent application + 9 extra mutations)",
+        "matched": true,
+        "notes": "Applying the 7 units myself gives post sha 96047cff…1ae7, and it PASSes. M1–M9 are all rejected in full mode: an extra character on approved line 40, swapped unapproved lines, CRLF, U+2028 on an unapproved line, a delete+insert shift with the line count preserved, an extra OD016-L440 unit, a trailing space on 1125, identity, and a forged approved.json passed via --approved, which (f) caught. As designed, M9 passes with --no-file-hash."
+      },
+      {
+        "cmd": "shasum -a 256 -c on the task-start snapshot (15 files: TR, register, popular article, 12 article-release files); shasum of PREREG, ADDENDUM_1, ADDENDUM_2",
+        "matched": true,
+        "notes": "All invariant files are unchanged. The three seal hashes match 8637b0d4…, 111360dc…, 84401e66…"
+      },
+      {
+        "cmd": "make verify; make replay-check; make stage0-verify (fresh scratch copy of the patched tree)",
+        "matched": true,
+        "notes": "verify SUMMARY: 30 passed, 0 failed. replay-check REPLAY REGRESSION CHECKS: 82 passed, 0 failed; BOUNDARY SELF-TEST SUMMARY: 11/11 (with the expected corruption-control 81/1). stage0-verify: VERIFIED OK, both optimization levels. All exited 0."
+      },
+      {
+        "cmd": "find <my scratch tree> -newer start.txt -type f, excluding the task data dir",
+        "matched": true,
+        "notes": "The pipeline wrote nothing outside data/lab/tr_corrections_prep-t1231-5a12d9/ and scratch, and created no __pycache__."
+      }
+    ],
+    "claim_dispositions": [
+      {
+        "statement": "Status of the 26 units at report head 2ae5bb61…6e1: LIVE 19, OVERLAP 5, AMBIGUOUS 1 (TR92), NO-PROPOSAL 1 (S11-N5-U048), STALE 0; second parser run byte-identical (edit_spec.csv 6507e732…).",
+        "disposition": "supported",
+        "notes": "Reproduced byte-identically, and occurrence counts and line locations were independently recomputed."
+      },
+      {
+        "statement": "Consistency verdicts VERIFIED 7 / CONFLICT-WITH-REGISTER 11 / CONFLICT-WITH-OTHER-UNIT 7 / NOT-ASSESSED 1; applicable set TR40, TR1125, S11-N5-U019/U020/U032/U035/U047; dry run changes exactly lines 40,1076,1077,1092,1095,1110,1125; post 96047cff…1ae7; nothing applied.",
+        "disposition": "supported_with_caveats",
+        "notes": "Reproduced, and the post hash was recomputed independently. Caveat (R2): for TR1125 the register tag check is manual, not automated. The manual check is correct (reg:524, :721)."
+      },
+      {
+        "statement": "The twelve r31 OD-016 wordings and the header note are content-stale; CLAIMS_REGISTER.md:1530 requires restating them to Q23; rule S finds the superseded clauses.",
+        "disposition": "supported",
+        "notes": "Register lines 1516–1530 checked verbatim. Rule S is post-hoc but disclosed and conservative (R4)."
+      },
+      {
+        "statement": "successor_check.py passes on (current, dry-run) and rejects 9/9 controls; C1–C8 also rejected line-level; C9 rejected only by (f).",
+        "disposition": "supported",
+        "notes": "Reproduced. My 9 extra mutations were also rejected. The stated limitation, that a coordinated edit of approved.json, dryrun_sha256.txt and HEAD would go undetected, is accurate."
+      },
+      {
+        "statement": "Extended sweep (rule P, 38 candidates): BREAKS-ON-APPLICATION 2, PRE-EXISTING-FAIL 34, UNAFFECTED 2; check_r31/check_r32 gain one pin failure each.",
+        "disposition": "supported",
+        "notes": "checker_sweep.txt reproduced byte-identically. The scope is correctly stated as a lower bound."
+      },
+      {
+        "statement": "s11 t1230-d7fa2e check.py with documented arguments: PASS 160/160 on current, FAIL 144/160 on dry-run; 16 FAIL rows = K6 pin + K1:unit-live, K1:old-text, K9:bound × 5 units (old-text liveness).",
+        "disposition": "supported",
+        "notes": "Reproduced. I checked the attribution in the checker code: K1 compares the audit line hash, and K9's first condition is old == TR line."
+      },
+      {
+        "statement": "Applying the package would make at least six currently passing checkers fail (line_diff.py, check_applied.py, 774401 build.py, two persistence check.py, s11 check.py); all pins except the s11 liveness failures.",
+        "disposition": "supported",
+        "notes": "Follows from the reproduced pinning_checkers_before_dryrun.txt and checker_sweep.txt. Correctly scoped as a lower bound, and leaves the decision to the owner."
+      },
+      {
+        "statement": "OPEN_QUESTION: do the 7 argument-requiring or 3 crashing candidates also pin the report?",
+        "disposition": "supported",
+        "notes": "A legitimate open question under rule P item 5."
+      },
+      {
+        "statement": "OPEN_QUESTION: the Levin–Rubakov Eqs. (9)–(10) locator in TR1125 has not been checked against the paper.",
+        "disposition": "supported_with_caveats",
+        "notes": "Accurate as a statement of what the author did. I retrieved the paper through ar5iv: Eq. (9) is E=2√2πφ₁√Q, Eq. (10) is C=√(Q/2), and they are called 'exact in the large-Q limit'. The locator is correct (R1)."
+      },
+      {
+        "statement": "Mandatory checks on a scratch copy of the final tree: verify 30/0, replay-check 82/0 and 11/11, stage0-verify VERIFIED OK both optimization levels.",
+        "disposition": "supported",
+        "notes": "Re-run independently with the same summary lines, all exit 0."
+      }
+    ],
+    "independence_note": "I did not write this work. I copied the patched tree to scratch and re-ran run_all.sh myself, comparing every artifact with cmp. I wrote my own scripts in scratch: one re-parses all source records without using parse_sources.py and compares the strings with edit_spec.csv; the other applies the 7 applicable units myself, confirms the post hash, and runs 9 additional mutation controls (including a forged approved.json) against successor_check.py in both modes. I verified the start/end invariants with shasum -c, and I checked the seal hashes. I read the register text cited for the OD-016 staleness derivation (lines 1516–1530, 524, 721, 7) and the s11 check.py K1/K6/K9 code behind the failure attribution. I retrieved arXiv:1010.0030 (abstract page and ar5iv HTML) to check the inherited Eq. (9)–(10) locator. I ran make verify, make replay-check and make stage0-verify on a fresh scratch copy. I confirmed from the patch that all 23 files are new and inside scope_paths, and that the pipeline wrote nothing else in my copy. All my reproduction outputs are in data/lab/scratch/rev/."
+  },
+  "note": "Recorded verbatim by the lab runner from its local invocation log, under owner decision OD-003 (option A). This record is provenance only. It does not change the status of any claim; claims-register updates require a reviewed lab PR."
+}

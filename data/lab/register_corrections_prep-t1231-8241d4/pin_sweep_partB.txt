@@ -1,0 +1,86 @@
+# Part B pin sweep, run BEFORE any edit of sim/lab/d1_register (2026-12-31T09:50:32Z); PREREG §7
+## static classification (pin_sweep.py --part B): scripts under sim/ referencing check_register.py / review_mapping_r* / d1_register
+sim/lab/d1_r20_b2r302-t1223-6f190a/run_controls.py | RUNS-CHECKER
+sim/lab/d1_r21_records-t1223-f3de27/checkers_before_after.sh | RUNS-CHECKER
+sim/lab/d1_r21_records-t1223-f3de27/classify_records.py | MAY-ENUMERATE-MAPPINGS, PIN-OUTPUT-OR-PARSES-OUTPUT
+sim/lab/d1_r21_records-t1223-f3de27/run_controls.py | MAY-ENUMERATE-MAPPINGS, RUNS-CHECKER
+sim/lab/d1_r21_records-t1223-f3de27/status_cells.py | RUNS-CHECKER
+sim/lab/d1_r21_records-t1223-f3de27/tally_check.py | MAY-ENUMERATE-MAPPINGS, PIN-OUTPUT-OR-PARSES-OUTPUT
+sim/lab/d1_r24_b6dnotes-t1226-0cb2e7/existing_checkers.sh | REFERENCE-ONLY
+sim/lab/d1_r25-t1227-9152cc/classify_records.py | MAY-ENUMERATE-MAPPINGS
+sim/lab/d1_r25-t1227-9152cc/run_controls.py | RUNS-CHECKER, PIN-OUTPUT-OR-PARSES-OUTPUT
+sim/lab/d1_r25-t1227-9152cc/tally_check.py | MAY-ENUMERATE-MAPPINGS, PIN-OUTPUT-OR-PARSES-OUTPUT
+sim/lab/d1_register/b6_07_order_check.py | REFERENCE-ONLY
+sim/lab/d1_register/check_register.py | MAY-ENUMERATE-MAPPINGS, RUNS-CHECKER, PIN-OUTPUT-OR-PARSES-OUTPUT
+sim/lab/d1_register/make_r10_status_baseline.py | RUNS-CHECKER
+sim/lab/d1_register/make_r11_precorrection.py | REFERENCE-ONLY
+sim/lab/d1_register/make_r4_rows_sha256.py | RUNS-CHECKER
+sim/lab/d1_register/make_r5_rows_sha256.py | RUNS-CHECKER
+sim/lab/d1_register/make_r6_rows_sha256.py | REFERENCE-ONLY
+sim/lab/d1_register/make_r7_rows_sha256.py | REFERENCE-ONLY
+sim/lab/d1_register/make_r8_status_baseline.py | RUNS-CHECKER
+sim/lab/d1_register/make_r9_status_baseline.py | RUNS-CHECKER
+sim/lab/d1_register/run_r10_negcontrols.py | RUNS-CHECKER, PIN-OUTPUT-OR-PARSES-OUTPUT
+sim/lab/d1_register/run_r11_a1_section_checkers.py | REFERENCE-ONLY
+sim/lab/d1_register/run_r11_addendum1_controls.py | RUNS-CHECKER
+sim/lab/d1_register/run_r11_negcontrols.py | RUNS-CHECKER
+sim/lab/d1_register/run_r8_negcontrols.py | RUNS-CHECKER, PIN-OUTPUT-OR-PARSES-OUTPUT
+sim/lab/d2_r31_b6dalg-t1226-cf809a/existing_checkers.py | RUNS-CHECKER
+sim/lab/d2_r32_b6ds5-t1226-dac83d/existing_checkers.py | RUNS-CHECKER
+sim/lab/d2_report/check_section11.py | REFERENCE-ONLY
+sim/lab/d2_report/r18_s3b4k/check_r18.py | REFERENCE-ONLY
+sim/lab/d2_report/r18_s3b4k/edits_r18.py | REFERENCE-ONLY
+sim/lab/d2_report/r18_s3b4k/run_r18_controls.py | REFERENCE-ONLY
+sim/lab/d2_report/r19_b4s_s4/check_r19.py | REFERENCE-ONLY
+sim/lab/d2_report/r19_b4s_s4/isolated_verify.sh | RUNS-CHECKER
+sim/lab/d2_report/r19_b4s_s4/run_r19_controls.py | REFERENCE-ONLY
+sim/lab/d2_report/r19_b4s_s4/fixtures/isolated_verify_rev3_FIXTURE_fails_open.sh | RUNS-CHECKER
+sim/lab/d2_report/r20_c1a_s4/check_r20.py | PIN-OUTPUT-OR-PARSES-OUTPUT
+sim/lab/d2_report/r20_c1a_s4/isolated_verify.sh | RUNS-CHECKER, PIN-OUTPUT-OR-PARSES-OUTPUT
+sim/lab/d2_report/r20_c1a_s4/run_r20_controls.py | REFERENCE-ONLY
+sim/lab/d2_report/r25_s10-t1222-1f7457/run_existing_checkers.py | RUNS-CHECKER
+sim/lab/d2_report/section9-t1218-fb2b1d/tally_provenance.py | RUNS-CHECKER
+sim/lab/d3_r6_c1n04fix-t1228-9fb17b/compare_checks.py | RUNS-CHECKER, PIN-OUTPUT-OR-PARSES-OUTPUT
+sim/lab/d3_r6_c1n04fix-t1228-9fb17b/reproduce.sh | RUNS-CHECKER
+sim/lab/persistence_xverify-t1229-1943fd/build_verdicts.py | RUNS-CHECKER
+sim/lab/prereview_defects-t1227-9a6c4f/items.json | PIN-OUTPUT-OR-PARSES-OUTPUT
+sim/lab/prereview_defects-t1227-9a6c4f/probe_checkers.py | RUNS-CHECKER
+sim/lab/prereview_defects_r2-t1228-1494b9/probe.py | RUNS-CHECKER
+sim/lab/readiness_matrix-t1229-1678d3/matrix.py | RUNS-CHECKER
+sim/lab/readiness_matrix_successor-t1230-5670ee/matrix.py | RUNS-CHECKER
+# 48 files listed
+## pins of the checker's SHA-256 or a mapping file's SHA-256: 0 scripts
+## dynamic (pin_run.py): unchanged scripts, no arguments, scratch head root vs scratch root with r14 + mirrored loader
+sim/lab/d1_r20_b2r302-t1223-6f190a/run_controls.py | head exit 1: IndexError: list index out of range | r14 exit 1: IndexError: list index out of range | SAME
+sim/lab/d1_r21_records-t1223-f3de27/classify_records.py | head exit 1: IndexError: list index out of range | r14 exit 1: IndexError: list index out of range | SAME
+sim/lab/d1_r21_records-t1223-f3de27/run_controls.py | head exit 1: IndexError: list index out of range | r14 exit 1: IndexError: list index out of range | SAME
+sim/lab/d1_r21_records-t1223-f3de27/status_cells.py | head exit 1: IndexError: list index out of range | r14 exit 1: IndexError: list index out of range | SAME
+sim/lab/d1_r21_records-t1223-f3de27/tally_check.py | head exit 0: TALLY: AGREE (0 problems) | r14 exit 0: TALLY: AGREE (0 problems) | SAME
+sim/lab/d1_r25-t1227-9152cc/classify_records.py | head exit 1: IndexError: list index out of range | r14 exit 1: IndexError: list index out of range | SAME
+sim/lab/d1_r25-t1227-9152cc/run_controls.py | head exit 2: run_controls.py: error: the following arguments are required: --scratch | r14 exit 2: run_controls.py: error: the following arguments are required: --scratch | SAME
+sim/lab/d1_r25-t1227-9152cc/tally_check.py | head exit 0: TALLY: AGREE (0 problems) | r14 exit 0: TALLY: AGREE (0 problems) | SAME
+sim/lab/d1_register/check_register.py | head exit 1: RESULT: FAIL (21 problems) | r14 exit 0: RESULT: PASS (all numeric tokens mapped and matched) | EXIT-CHANGED
+sim/lab/d1_register/run_r10_negcontrols.py | head exit 1: AssertionError | r14 exit 1: AssertionError | SAME
+sim/lab/d1_register/run_r11_addendum1_controls.py | head exit 1: ALL 5 ADDENDUM-1 CONTROLS BEHAVED AS REQUIRED: NO | r14 exit 1: ALL 5 ADDENDUM-1 CONTROLS BEHAVED AS REQUIRED: NO | SAME
+sim/lab/d1_register/run_r11_negcontrols.py | head exit 0: ALL 10 CONTROLS REJECTED: YES | r14 exit 0: ALL 10 CONTROLS REJECTED: YES | SAME
+sim/lab/d1_register/run_r8_negcontrols.py | head exit 1: r8 positive controls: 0 of 1 behave as required | r14 exit 0: r8 positive controls: 1 of 1 behave as required | EXIT-CHANGED
+sim/lab/d2_r31_b6dalg-t1226-cf809a/existing_checkers.py | head exit 1: IndexError: list index out of range | r14 exit 1: IndexError: list index out of range | SAME
+sim/lab/d2_r32_b6ds5-t1226-dac83d/existing_checkers.py | head exit 1: IndexError: list index out of range | r14 exit 1: IndexError: list index out of range | SAME
+sim/lab/d2_report/r20_c1a_s4/check_r20.py | head exit 1: RESULT FAIL (81) | r14 exit 1: RESULT FAIL (81) | SAME
+sim/lab/d2_report/r25_s10-t1222-1f7457/run_existing_checkers.py | head exit 1: IndexError: list index out of range | r14 exit 1: IndexError: list index out of range | SAME
+sim/lab/d2_report/section9-t1218-fb2b1d/tally_provenance.py | head exit 0: T5 header rows=35 MISMATCH=8 | r14 exit 0: T5 header rows=35 MISMATCH=8 | SAME
+sim/lab/d3_r6_c1n04fix-t1228-9fb17b/compare_checks.py | head exit 1: IndexError: list index out of range | r14 exit 1: IndexError: list index out of range | SAME
+sim/lab/persistence_xverify-t1229-1943fd/build_verdicts.py | head exit 0: Wrote 19 rows to data/lab/persistence_xverify-t1229-1943fd/verdicts.csv (31770 bytes, LF-only, sha256=2f28999827ce358bc2b26abca45dfb3e87fb068f8fc6480c87518c76df | r14 exit 0: Wrote 19 rows to data/lab/persistence_xverify-t1229-1943fd/verdicts.csv (31770 bytes, LF-only, sha256=2f28999827ce358bc2b26abca45dfb3e87fb068f8fc6480c87518c76df | SAME
+sim/lab/prereview_defects-t1227-9a6c4f/probe_checkers.py | head exit 2: probe_checkers.py: error: the following arguments are required: --tree, --ledger, --out | r14 exit 2: probe_checkers.py: error: the following arguments are required: --tree, --ledger, --out | SAME
+sim/lab/prereview_defects_r2-t1228-1494b9/probe.py | head exit 2: probe.py: error: the following arguments are required: --tree, --verdicts, --out | r14 exit 2: probe.py: error: the following arguments are required: --tree, --verdicts, --out | SAME
+sim/lab/readiness_matrix-t1229-1678d3/matrix.py | head exit 1: TypeError: expected str, bytes or os.PathLike object, not NoneType | r14 exit 1: TypeError: expected str, bytes or os.PathLike object, not NoneType | SAME
+sim/lab/readiness_matrix_successor-t1230-5670ee/matrix.py | head exit 1: TypeError: expected str, bytes or os.PathLike object, not NoneType | r14 exit 1: TypeError: expected str, bytes or os.PathLike object, not NoneType | SAME
+SWEEP: 24 scripts; blocking (pass at head, fail with r14): none
+## argument-requiring control suites run with a scratch argument
+rootH: r25 run_controls: CONTROLS: 9 of 10 discriminate
+rootH: r21 run_controls: CONTROLS: FAILURE
+rootB: r25 run_controls: CONTROLS: 9 of 10 discriminate
+rootB: r21 run_controls: CONTROLS: ALL DISCRIMINATE
+## head: both suites exit 1 (r25 9 of 10, control i-flag not discriminating; r21 FAILURE), so neither passes at head; with r14: r25 unchanged 9 of 10, r21 ALL DISCRIMINATE
+## not exercised with arguments (exit 1/2 at head without arguments, same with r14): see lines with IndexError/argument errors above
+RULE OUTCOME: no committed script that passes at head fails with the r14 edit -> Part B edit APPLIED (PREREG §7)

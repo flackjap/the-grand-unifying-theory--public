@@ -1,0 +1,6 @@
+P0 unmutated r14: exit 0; RESULT: PASS (all numeric tokens mapped and matched); FAIL lines 0 [] -> AS REQUIRED
+B1 remove t1228-0df755 from r14: exit 1; RESULT: FAIL (1 problems); FAIL lines 1 ['FAIL: review records of task t1228-0df755 are not accounted for in the mapping file'] -> AS REQUIRED
+B2 add an artifact to r14: exit 1; RESULT: FAIL (2 problems); FAIL lines 2 ['FAIL: review_mapping_r14.json must add no artifact and no entry mapping', "FAIL: register header does not quote the current counts line '| X-r26 | 0 → 0 | 0 → 0 | 0 → 0 | 0 → 0 | 0 → 0 | 0 → 0 | 0 → 0 | 0 → 0 |'"] -> AS REQUIRED
+B3 add an entry mapping to r14: exit 1; RESULT: FAIL (3 problems); FAIL lines 3 ['FAIL: review_mapping_r14.json must add no artifact and no entry mapping', 'FAIL: review_mapping_r14.json redefines entries B4K-25 of an earlier mapping'] -> AS REQUIRED
+B4 r14 redefines r12 other_record t1222-d40302: exit 1; RESULT: FAIL (1 problems); FAIL lines 1 ['FAIL: review_mapping_r14.json redefines other_records t1222-d40302 of an earlier mapping'] -> AS REQUIRED
+PARTB_CONTROLS: ALL AS REQUIRED (5 cases)

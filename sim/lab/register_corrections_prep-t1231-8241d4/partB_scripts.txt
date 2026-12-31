@@ -1,0 +1,25 @@
+# Part B dynamic pin-sweep list (pin_run.py format): the 24 python scripts classified non-REFERENCE-ONLY by pin_sweep.py --part B, make_r* excluded
+sim/lab/d1_r20_b2r302-t1223-6f190a/run_controls.py
+sim/lab/d1_r21_records-t1223-f3de27/classify_records.py
+sim/lab/d1_r21_records-t1223-f3de27/run_controls.py
+sim/lab/d1_r21_records-t1223-f3de27/status_cells.py
+sim/lab/d1_r21_records-t1223-f3de27/tally_check.py
+sim/lab/d1_r25-t1227-9152cc/classify_records.py
+sim/lab/d1_r25-t1227-9152cc/run_controls.py
+sim/lab/d1_r25-t1227-9152cc/tally_check.py
+sim/lab/d1_register/check_register.py
+sim/lab/d1_register/run_r10_negcontrols.py
+sim/lab/d1_register/run_r11_addendum1_controls.py
+sim/lab/d1_register/run_r11_negcontrols.py
+sim/lab/d1_register/run_r8_negcontrols.py
+sim/lab/d2_r31_b6dalg-t1226-cf809a/existing_checkers.py
+sim/lab/d2_r32_b6ds5-t1226-dac83d/existing_checkers.py
+sim/lab/d2_report/r20_c1a_s4/check_r20.py
+sim/lab/d2_report/r25_s10-t1222-1f7457/run_existing_checkers.py
+sim/lab/d2_report/section9-t1218-fb2b1d/tally_provenance.py
+sim/lab/d3_r6_c1n04fix-t1228-9fb17b/compare_checks.py
+sim/lab/persistence_xverify-t1229-1943fd/build_verdicts.py
+sim/lab/prereview_defects-t1227-9a6c4f/probe_checkers.py
+sim/lab/prereview_defects_r2-t1228-1494b9/probe.py
+sim/lab/readiness_matrix-t1229-1678d3/matrix.py
+sim/lab/readiness_matrix_successor-t1230-5670ee/matrix.py

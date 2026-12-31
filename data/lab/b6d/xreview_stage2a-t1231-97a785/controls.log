@@ -1,0 +1,5 @@
+replace force ('PASS', 'FAIL') => ('PASS', 'PASS')
+threshold + 0.006490025951590539 ('PASS', 'FAIL') => ('PASS', 'PASS')
+swap checkpoints ('PASS', 'FAIL') => ('FAIL', 'PASS')
+drop ('G_h16', 36) BOUND-HOLDS => NOT-DETERMINED
+supplemental E_tot +1e-5 at ('G_h32', 35, 1000000), X3 max 1.90437573% at ('G_h32', 36) BOUND-HOLDS => BOUND-EXCEEDED

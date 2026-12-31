@@ -1,0 +1,17 @@
+P1 positive (head, dry run) | mode=full | exit 0 | AS EXPECTED | -
+P1 positive (head, dry run) | mode=no-file-hash | exit 0 | AS EXPECTED | -
+N1 extra unapproved edit (L1) | mode=full | exit 1 | AS EXPECTED | FAIL (b) post sha256 0dc69d44f619bfe0 != recorded dry-run; FAIL (d) changed-line set differs: unapproved [1], approved-but-unchanged []
+N1 extra unapproved edit (L1) | mode=no-file-hash | exit 1 | AS EXPECTED | FAIL (d) changed-line set differs: unapproved [1], approved-but-unchanged []
+N2 dropped approved edit (L446 reverted) | mode=full | exit 1 | AS EXPECTED | FAIL (b) post sha256 c548d4e1edf068d5 != recorded dry-run; FAIL (d) changed-line set differs: unapproved [], approved-but-unchanged [446]
+N2 dropped approved edit (L446 reverted) | mode=no-file-hash | exit 1 | AS EXPECTED | FAIL (d) changed-line set differs: unapproved [], approved-but-unchanged [446]; FAIL (e) L446 new line sha256 mismatch
+N3 altered new string (L679) | mode=full | exit 1 | AS EXPECTED | FAIL (b) post sha256 fe7411e809de3254 != recorded dry-run; FAIL (e) L679 new line sha256 mismatch
+N3 altered new string (L679) | mode=no-file-hash | exit 1 | AS EXPECTED | FAIL (e) L679 new line sha256 mismatch; FAIL (f) L679 a non-Claim cell changed
+N4 duplicated approved line (L673) | mode=full | exit 1 | AS EXPECTED | FAIL (b) post sha256 80f858e0d0bd191d != recorded dry-run; FAIL (c) line count 1532 != 1533
+N4 duplicated approved line (L673) | mode=no-file-hash | exit 1 | AS EXPECTED | FAIL (c) line count 1532 != 1533; FAIL (d) changed-line set differs: unapproved [674, 677, 678, 680, 681, 682, 683, 684, 685, 686], approved-but-unchanged []
+N5 modified pre-file (L1) | mode=full | exit 1 | AS EXPECTED | FAIL (a) pre sha256 52899d60b52254b4 / record 602c821b49537f62 != head; FAIL (d) changed-line set differs: unapproved [1], approved-but-unchanged []
+N5 modified pre-file (L1) | mode=no-file-hash | exit 1 | AS EXPECTED | FAIL (d) changed-line set differs: unapproved [1], approved-but-unchanged []
+N6 swapped old/new (POST as PRE, PRE as POST) | mode=full | exit 1 | AS EXPECTED | FAIL (a) pre sha256 db25436e150a657c / record 602c821b49537f62 != head; FAIL (b) post sha256 602c821b49537f62 != recorded dry-run
+N6 swapped old/new (POST as PRE, PRE as POST) | mode=no-file-hash | exit 1 | AS EXPECTED | FAIL (e) L446 old line sha256 mismatch; FAIL (e) L446 new line sha256 mismatch
+N7 tampered approved record (L675 new hash) | mode=full | exit 1 | AS EXPECTED | FAIL (h) approved.json sha256 != dryrun_sha256.txt; FAIL (e) L675 new line sha256 mismatch
+N7 tampered approved record (L675 new hash) | mode=no-file-hash | exit 1 | AS EXPECTED | FAIL (e) L675 new line sha256 mismatch
+CONTROLS: ALL AS EXPECTED (8 cases x 2 modes)

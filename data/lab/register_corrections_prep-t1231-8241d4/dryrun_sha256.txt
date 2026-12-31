@@ -1,0 +1,5 @@
+pre 602c821b49537f62d34b6d32cff70240246e8f9a378ba46c081ae1b16a88ac68 publication/2026-12/CLAIMS_REGISTER.md
+post db25436e150a657c27f090d47b4e145d7ff90e58f174560f5cf975903e47e7a6 scratch dry-run copy
+approved 83e974f7bfe3aa9249470963ac267acb8a1e6261a2d3929a92bd04dc681d5056 approved.json
+changed_lines 446,673,675,676,679
+applied_units L2V-CR:446,PC-01a,PC-04a,PC-08,PC-05a

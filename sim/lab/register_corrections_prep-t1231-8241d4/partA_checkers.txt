@@ -1,0 +1,9 @@
+# Part A checker sweep (PREREG §6): committed checkers that read or pin CLAIMS_REGISTER.md, run unchanged
+# on a scratch root (current tree) and a scratch root whose register is the dry-run copy. pin_run.py list format.
+sim/lab/d1_register/check_register.py
+sim/lab/d2_r33p_b6d7cell-t1226-c7633b/check_r33p.py --root .
+sim/lab/known_defects_annex-t1230-774401/build.py --root . --out @ROOT@/.kda_out
+sim/lab/d1_r25-t1227-9152cc/check_applied.py --root .
+sim/lab/d1_register/run_r11_negcontrols.py
+sim/lab/d1_r21_records-t1223-f3de27/tally_check.py
+sim/lab/d1_r25-t1227-9152cc/tally_check.py

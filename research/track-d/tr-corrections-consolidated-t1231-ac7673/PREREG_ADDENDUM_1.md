@@ -1,0 +1,8 @@
+# PREREG addendum 1 (task t1231-ac7673) — two trace-implementation corrections, sealed before the second run
+
+Disclosure: the first run of `build.py` (2026-12-31T10:22:42Z, after the PREREG seal 10:19:58Z) reported `trace=FAIL` on two checks. Both failures are in the check implementation, not in the r33p text or the records. The clauses of PREREG §6 are unchanged. No verdict category, unit, merge rule or successor-check rule changes. The first-run output was overwritten in the task directory; its summary line is recorded here and in the REPORT.
+
+1. **K1, S4.** The check read the quantity from the synthesis `coverage.csv`, whose `quantity` column for `stage2/verdict.csv:195` holds the test label `a3` (secondary test a3), not the estimator. Correction: for each cell, the quantity is read from the cell's own `bounds.csv` row (`quantity` column, e.g. `data/lab/b6d/alg_bound_s2-t1225-03ddfb/bounds.csv` row S4 = `X1`). Grid, R0 and centre are still read from `coverage.csv`, and the grid must also equal the bounds row's `grid`.
+2. **K4, C1/C2.** The check required `ok=1` on every row of `data/lab/b6d/alg_bound_s5a-t1226-4862d7/premise_checks.csv`. Rows whose `check` starts with `info` are informational and carry an empty `ok`. Correction: every row whose `check` does not start with `info` must have `ok=1`, there must be at least one such row for each of C1 and C2, and the stage-5a REPORT must name Lemma 1, Corollary 2 and Proposition 3.
+
+Both corrections are fixed before the second run. If either still fails, the affected r33p units are reported CONFLICT-WITH-REGISTER (clause trace FAIL), as the PREREG prescribes.

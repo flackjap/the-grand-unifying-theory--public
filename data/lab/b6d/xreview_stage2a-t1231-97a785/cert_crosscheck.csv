@@ -1,0 +1,7 @@
+cell,grid,R0,observable,entry,final_pct,threshold_pct,margin_pp,certified_total_pp,smaller,source,verdict_line,reason,register_notes
+S4,G_r52,36,X1,5,2.0064900259515905,2,0.006490025951590539,4.494302e-04,yes,data/lab/b6d/alg_bound_s2-t1225-03ddfb/bounds.csv,195,,"CLAIMS_REGISTER.md r22:1492-1494, r23:1517-1519"
+S3,G_h32,36,X3,4,1.891830668060912,1.9,0.008169331939087865,,unavailable,data/lab/b6d/alg_bound_s2-t1225-03ddfb/bounds.csv,123,repro mismatch or incomplete evidence in h32_two37,"CLAIMS_REGISTER.md r22:1492-1494, r23:1517-1519"
+S2,G_h32,36,X2,4,1.0891861432128502,1.1,0.010813856787149856,3.636080e-04,yes,data/lab/b6d/alg_bound_s2-t1225-03ddfb/bounds.csv,110,,"CLAIMS_REGISTER.md r22:1492-1494, r23:1517-1519"
+S3,G_h32,36,X3,4,1.891830668060912,1.9,0.008169331939087865,3.203089e-04,yes,data/lab/b6d/alg_bound_s3-t1225-91c627/bounds.csv,123,,"CLAIMS_REGISTER.md r22:1492-1494, r23:1517-1519"
+C1,G_ref,36,X2,4,1.0866099653484174,1.1,0.013390034651582727,1.583489e-03,yes,data/lab/b6d/alg_bound_s5a-t1226-4862d7/bounds.csv,107,,"CLAIMS_REGISTER.md r22:1492-1494, r23:1517-1519"
+C3,G_h16,36,X2,4,1.0881537787932771,1.1,0.011846221206722962,,unavailable,data/lab/b6d/alg_bound_s5b-t1226-994c1b/bounds.csv,113,repro mismatch or incomplete evidence in h16_two36; repro mismatch h16_two36 E_tot,"CLAIMS_REGISTER.md r22:1492-1494, r23:1517-1519"

@@ -1,0 +1,2 @@
+8637b0d4db52b19d56737fcccec1820a426606e2b9e63dfd2b9e6c5c97fe4384  PREREG.md
+sealed 2026-12-31T08:38:38Z, before any parser, edit specification or dry run

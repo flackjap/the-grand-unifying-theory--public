@@ -1,0 +1,156 @@
+{
+ "approved_lines": [
+  40,
+  92,
+  440,
+  445,
+  477,
+  682,
+  683,
+  743,
+  793,
+  814,
+  843,
+  1076,
+  1077,
+  1091,
+  1092,
+  1095,
+  1110,
+  1115,
+  1118,
+  1125
+ ],
+ "file": "publication/2026-12/TECHNICAL_REPORT.md",
+ "line_count": 1154,
+ "lines": [
+  {
+   "line": 40,
+   "new_line_sha256": "55c24e55c080dc189d3b79127e3465f76f5650020fab5dc477395aa06af16a58",
+   "old_line_sha256": "69dc88bf956809a8053219148a631964f996380aff061fcd017ca1c2ed6aef2d",
+   "unit_id": "TR40"
+  },
+  {
+   "line": 92,
+   "new_line_sha256": "3df2f914a8e1ccf5fdd35133f39d76c1d6b325c3d93224c59f682a2ae3508c62",
+   "old_line_sha256": "26b90e440ee89982c23185e8242e2dc95fbae9f14d64c0b925f857932f3917f9",
+   "unit_id": "TR92"
+  },
+  {
+   "line": 440,
+   "new_line_sha256": "74a76f91293841421b5f381a8b815cddb59f4fbadac2873358d5c40cf32d484c",
+   "old_line_sha256": "3ba6091d1a86d2d796440b92fa49e4d3a407837da2df90d4a45af01aac58fa4f",
+   "unit_id": "R33P-L440"
+  },
+  {
+   "line": 445,
+   "new_line_sha256": "c9a7c845adcb070ed77205aae7a5f3f95b6a1e7839ec8503654f0e45ad5f4df4",
+   "old_line_sha256": "58f6d6164e6fea9803b9095e50397107d44547cfe295a80e7720b53c5ed7835e",
+   "unit_id": "R33P-L445"
+  },
+  {
+   "line": 477,
+   "new_line_sha256": "7bcd68d7917cc27b3721e394a0a81fb739277976aa39328d18fe1932afd163f2",
+   "old_line_sha256": "057d5394368ff4e8d7454b85ae9c30840e7c76e0d25820ca4818cef6fd222dba",
+   "unit_id": "R33P-L477"
+  },
+  {
+   "line": 682,
+   "new_line_sha256": "938b486aac5522f6cb3de74d56c840d47888254027f29b5597192e3fcce9bb96",
+   "old_line_sha256": "24114342eb9767ade3a7c9387d13587807a14d68f5dbc863d625597f1f86e1b3",
+   "unit_id": "R33P-L682"
+  },
+  {
+   "line": 683,
+   "new_line_sha256": "bca40fedc91e933aeb1698231319790626c7982f61a4db2e03eaf6a3e4f8ea98",
+   "old_line_sha256": "27426050d274babd5b2470024f11cde162ea985967999b54e7c12c6640a964cd",
+   "unit_id": "R33P-L683"
+  },
+  {
+   "line": 743,
+   "new_line_sha256": "57a6121db3994df77340091e20346d7b6f7dc537a8eac5e825d1550cd5720cac",
+   "old_line_sha256": "d080ad7d2cebefa3ed67b0cc916101800ac706444ed053f9923fdceb3fda833a",
+   "unit_id": "TR743"
+  },
+  {
+   "line": 793,
+   "new_line_sha256": "8b2ca4e85a24b9dce17b3b1663ebce688a4eeb62a1d6ddf0bf4cbd560136dc63",
+   "old_line_sha256": "a18c717e2cc8899e08d5f54817143e23e97b9d7cae70ade64ccbc5ee64b3c5bd",
+   "unit_id": "R33P-L793"
+  },
+  {
+   "line": 814,
+   "new_line_sha256": "4ae7b42edc20bb20bc5ca5fe36870d6b57dc282cce67ba8c83c28e6eb13a9c7c",
+   "old_line_sha256": "0baa59835862c1ac0d8c24c05ada00441335316bae153ffc1e31f52949e942ae",
+   "unit_id": "R33P-L814"
+  },
+  {
+   "line": 843,
+   "new_line_sha256": "a1b2aeaea6b71f3eb21a0cf4c8d524616d8ed0c333324d35ec17b9646c691443",
+   "old_line_sha256": "b268da254e65db7095d0c96f0a57e3f2153794e32ddf7e9d0344ce639e311a24",
+   "unit_id": "R33P-L843"
+  },
+  {
+   "line": 1076,
+   "new_line_sha256": "004cffd6effd0b77a51cba7d40cb8253034d73f74a00f00d9727e41fd5a03a43",
+   "old_line_sha256": "b562ad2e5b2ea5161ca8ecabeaaf1af9d284cf3bc22347641abf40fdd3c56387",
+   "unit_id": "S11-N5-U019"
+  },
+  {
+   "line": 1077,
+   "new_line_sha256": "68f0142dd4a64c78df30b3e7799bc96728c301e0af9021e0af307e3c85d587ee",
+   "old_line_sha256": "db23421720d5332ddd5505816e6371d99eb723af61025fd5069a1e4702d73693",
+   "unit_id": "S11-N5-U020"
+  },
+  {
+   "line": 1091,
+   "new_line_sha256": "50c7ce5e80b9cdc8e96e4c2fe310a1e94c1dbc49dafd0d6a46fa44cf9886df66",
+   "old_line_sha256": "e0da7b3890f8491237a0273e8132abf40cb873ed41994025b2c7f1fe72265a60",
+   "unit_id": "S11-N5-U031"
+  },
+  {
+   "line": 1092,
+   "new_line_sha256": "1bc162b22f2dac08ecd0e2c951f344f71efa0e096b5b9e7b57689a448fc0d7c5",
+   "old_line_sha256": "00d2eb8d7c57420a0898233da6ce35569b0d91a8b9278f8d754558632edcfda6",
+   "unit_id": "S11-N5-U032"
+  },
+  {
+   "line": 1095,
+   "new_line_sha256": "ae1c746dcda80ea3abb3fd94e3711dfa72d2abdc2e5572ea5cc28ede716faaa3",
+   "old_line_sha256": "4af91b0c9af405c42b36de51548e46c70dcd8376282ad06c33bf3db1455dfa18",
+   "unit_id": "S11-N5-U035"
+  },
+  {
+   "line": 1110,
+   "new_line_sha256": "90c561fb45c70b2a3f01327529516aa8bc6c325f94359bbefab18d58b4f3d2bc",
+   "old_line_sha256": "e82acc59309fcb54b6304904cacd884562984df2b872113b7a2b728307470c2f",
+   "unit_id": "S11-N5-U047"
+  },
+  {
+   "line": 1115,
+   "new_line_sha256": "023e8f5fa4ee8f3b89603c60cce0df4c27fbde0859ce955a1e29617e7c3d248f",
+   "old_line_sha256": "6e04918f1c86de3a85856ff347fc77753d3f754828ec403a07775c9c7cb5d00a",
+   "unit_id": "R33P-L1115"
+  },
+  {
+   "line": 1118,
+   "new_line_sha256": "254508679374d70607cb9d20dd56dc794cc39e04ba9ad73ae29ff632fefbf49e",
+   "old_line_sha256": "7ad565e1279896c9b93620d011c33fd62abbd0a0450a23c93264c4c4d59762ec",
+   "unit_id": "R33P-L1118"
+  },
+  {
+   "line": 1125,
+   "new_line_sha256": "78aff18c9bb152154df651b35e2faf10cc93f57dd3c23572397f91080943db64",
+   "old_line_sha256": "b3f81110c5b119a31f4124167657db657d470124c375b4483ffa5a66b7094cbd",
+   "unit_id": "TR1125"
+  }
+ ],
+ "post_sha256": "4f8262c8e64d8fe1d587d94e35dd9cd3b569ec10230a8a9946d94588e801db2c",
+ "pre_sha256": "2ae5bb61cb4373e117b9a3b21bbf1cb996e5230bd0e01bd553d12044edc1d6e1",
+ "requires": [
+  "OD-016 RESOLVED",
+  "OD-019 RESOLVED"
+ ],
+ "status": "PREPARED-NOT-APPLIED",
+ "task": "t1231-ac7673"
+}
