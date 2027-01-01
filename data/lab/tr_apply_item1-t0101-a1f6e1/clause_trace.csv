@@ -1,0 +1,53 @@
+check,line,statement,primary_record,result
+T1,all,ac7673 seven-cell clause trace rows all PASS (23 rows),data/lab/tr_corrections_consolidated-t1231-ac7673/clause_trace.csv,PASS
+T1,all,std7_block sha256 equals recorded std7_sha256,data/lab/d2_r33p_b6d7cell-t1226-c7633b/proposals.json,PASS
+T1,1107,r33p new segment 1 verbatim,data/lab/tr_corrections_consolidated-t1231-ac7673/edit_spec.csv R33P-L1107,PASS
+T1,1107,seven-cell block == std7_block,data/lab/d2_r33p_b6d7cell-t1226-c7633b/proposals.json,PASS
+T1,1107,r33p pre_line hash matches,data/lab/d2_r33p_b6d7cell-t1226-c7633b/proposals.json / edit_spec pin_check,PASS
+T2,1107,kept S11 op insert@262 verbatim in composed line,data/lab/s11_premise_fixes-t1230-d7fa2e/proposals.csv N5-U044,PASS
+T2,1107,kept S11 op insert@462 verbatim in composed line,data/lab/s11_premise_fixes-t1230-d7fa2e/proposals.csv N5-U044,PASS
+T2,1107,edit_spec S11 new_string == proposals.csv new_text (and old),data/lab/s11_premise_fixes-t1230-d7fa2e/proposals.csv N5-U044,PASS
+T2,1107,s11 verdict MISSING-PREMISE-CONFIRMED,data/lab/s11_premise_fixes-t1230-d7fa2e/verdicts.csv N5-U044,PASS
+T3,1107,qualifier on register line (verbatim): stage 2a on six grids,publication/2026-12/CLAIMS_REGISTER.md:982,PASS
+T3,1107,kept qualifier verbatim in composed line,data/lab/s11_premise_fixes-t1230-d7fa2e/proposals.csv N5-U044,PASS
+T3,1107,qualifier on register line (verbatim): origin-centred Robin boundary,publication/2026-12/CLAIMS_REGISTER.md:668,PASS
+T3,1107,kept qualifier verbatim in composed line,data/lab/s11_premise_fixes-t1230-d7fa2e/proposals.csv N5-U044,PASS
+T3,1107,qualifier on register line (normalised): tolerance 1e-11,publication/2026-12/CLAIMS_REGISTER.md:668,PASS
+T3,1107,kept qualifier verbatim in composed line,data/lab/s11_premise_fixes-t1230-d7fa2e/proposals.csv N5-U044,PASS
+T3,1107,qualifier on register line (verbatim): under the pre-registered four-quantity criterion,publication/2026-12/CLAIMS_REGISTER.md:667,PASS
+T3,1107,kept qualifier verbatim in composed line,data/lab/s11_premise_fixes-t1230-d7fa2e/proposals.csv N5-U044,PASS
+T3,1107,qualifier on register line (normalised): the capped solves still carry no algebraic-error certificate,publication/2026-12/CLAIMS_REGISTER.md:1523,PASS
+T3,1107,dropped qualifier carried by r33p phrase: The capped solves carry no algebraic-error certificate,PREREG_ADDENDUM_1 rule 5,PASS
+T3,1107,carrier key words on the same register line,publication/2026-12/CLAIMS_REGISTER.md:1523,PASS
+T3,1107,qualifier on register line (verbatim): for the converged solves B6D-11 stays partly answered,publication/2026-12/CLAIMS_REGISTER.md:1523,PASS
+T3,1107,dropped qualifier carried by r33p phrase: For the converged solves B6D-11 is partly answered,PREREG_ADDENDUM_1 rule 5,PASS
+T3,1107,carrier key words on the same register line,publication/2026-12/CLAIMS_REGISTER.md:1523,PASS
+T4,1107,no superseded fragment (27 checked),publication/2026-12/CLAIMS_REGISTER.md 'superseded by' notes,PASS
+T1,1117,r33p new segment 1 verbatim,data/lab/tr_corrections_consolidated-t1231-ac7673/edit_spec.csv R33P-L1117,PASS
+T1,1117,r33p new segment 2 verbatim,data/lab/tr_corrections_consolidated-t1231-ac7673/edit_spec.csv R33P-L1117,PASS
+T1,1117,seven-cell block == std7_block,data/lab/d2_r33p_b6d7cell-t1226-c7633b/proposals.json,PASS
+T1,1117,r33p pre_line hash matches,data/lab/d2_r33p_b6d7cell-t1226-c7633b/proposals.json / edit_spec pin_check,PASS
+T2,1117,kept S11 op insert@488 verbatim in composed line,data/lab/s11_premise_fixes-t1230-d7fa2e/proposals.csv N5-U051,PASS
+T2,1117,edit_spec S11 new_string == proposals.csv new_text (and old),data/lab/s11_premise_fixes-t1230-d7fa2e/proposals.csv N5-U051,PASS
+T2,1117,s11 verdict MISSING-PREMISE-CONFIRMED,data/lab/s11_premise_fixes-t1230-d7fa2e/verdicts.csv N5-U051,PASS
+T3,1117,qualifier on register line (verbatim): B6D-20 stays partly answered for its first item,publication/2026-12/CLAIMS_REGISTER.md:1521,PASS
+T3,1117,kept qualifier verbatim in composed line,data/lab/s11_premise_fixes-t1230-d7fa2e/proposals.csv N5-U051,PASS
+T3,1117,qualifier on register line (verbatim): the other two-centre solves outside the seven cells stay open,publication/2026-12/CLAIMS_REGISTER.md:1521,PASS
+T3,1117,kept qualifier verbatim in composed line,data/lab/s11_premise_fixes-t1230-d7fa2e/proposals.csv N5-U051,PASS
+T4,1117,no superseded fragment (27 checked),publication/2026-12/CLAIMS_REGISTER.md 'superseded by' notes,PASS
+T5,20,header line new hash == edit_spec new_line_sha256,data/lab/tr_corrections_consolidated-t1231-ac7673/edit_spec.csv R33P-HDR,PASS
+T5,20,"header line list [440, 445, 477, 682, 683, 793, 814, 843, 1107, 1115, 1117, 1118] == applied r33p lines",data/lab/tr_corrections_consolidated-t1231-ac7673/edit_spec.csv R33P-*,PASS
+T5,440,r33p qualification present on listed line,data/lab/tr_corrections_consolidated-t1231-ac7673/edit_spec.csv R33P-L440,PASS
+T5,445,r33p qualification present on listed line,data/lab/tr_corrections_consolidated-t1231-ac7673/edit_spec.csv R33P-L445,PASS
+T5,477,r33p qualification present on listed line,data/lab/tr_corrections_consolidated-t1231-ac7673/edit_spec.csv R33P-L477,PASS
+T5,682,r33p qualification present on listed line,data/lab/tr_corrections_consolidated-t1231-ac7673/edit_spec.csv R33P-L682,PASS
+T5,683,r33p qualification present on listed line,data/lab/tr_corrections_consolidated-t1231-ac7673/edit_spec.csv R33P-L683,PASS
+T5,793,r33p qualification present on listed line,data/lab/tr_corrections_consolidated-t1231-ac7673/edit_spec.csv R33P-L793,PASS
+T5,814,r33p qualification present on listed line,data/lab/tr_corrections_consolidated-t1231-ac7673/edit_spec.csv R33P-L814,PASS
+T5,843,r33p qualification present on listed line,data/lab/tr_corrections_consolidated-t1231-ac7673/edit_spec.csv R33P-L843,PASS
+T5,1107,r33p qualification present on listed line,data/lab/tr_corrections_consolidated-t1231-ac7673/edit_spec.csv R33P-L1107,PASS
+T5,1115,r33p qualification present on listed line,data/lab/tr_corrections_consolidated-t1231-ac7673/edit_spec.csv R33P-L1115,PASS
+T5,1117,r33p qualification present on listed line,data/lab/tr_corrections_consolidated-t1231-ac7673/edit_spec.csv R33P-L1117,PASS
+T5,1118,r33p qualification present on listed line,data/lab/tr_corrections_consolidated-t1231-ac7673/edit_spec.csv R33P-L1118,PASS
+T4,20,no superseded fragment in header note,publication/2026-12/CLAIMS_REGISTER.md,PASS
+T7,all,"lines changed from Part A file == {20,1107,1117}; 1114 unchanged",composed file,PASS

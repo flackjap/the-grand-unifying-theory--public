@@ -1,0 +1,25 @@
+# OD-006 Part A controls; command: python3 -I sim/lab/od006_od011_repairs-t1231-09b038/run_lf_negative_controls.py
+# corrupted copies live in the scratch area (not evidence, not committed)
+PA0 committed tree: exit 0 (RESULT: PASS (0 failures)) -> PASS as expected
+PA0s unmodified scratch copy: exit 0, 0 FAIL lines -> PASS as expected
+NA1 one flipped byte in data file pilot.csv: exit 1, 3 FAIL lines -> REJECTED (ok)
+    FAIL: check 4: pilot.csv sha256 b4f570fcceefd950e4b8c59d726f27bdb582a10fa79210b9d20a45543e345799 != LF manifest a80bf0230eb5911bd8178688b8a3145fe91cf63b08d65d8742782d13a6848c97
+    FAIL: check 5: pilot.csv: neither raw nor LF->CRLF sha256 reproduces original manifest 03a82ea20a4439e15a1c5216696739fa9169e7bf460f23fe3b5172392d2cfabb
+    FAIL: check 6: re-derived LF manifest body differs from the committed body
+NA2 one stray CR inserted in control.csv: exit 1, 4 FAIL lines -> REJECTED (ok)
+    FAIL: check 3: control.csv contains 1 CR bytes
+    FAIL: check 4: control.csv sha256 24709d0a0d411f527a324c20fe8fb4dbf468dc7649ea11fbd3431256b5e620f1 != LF manifest 7ef9f288496050ebecbfe5655c0a55bc44ffd53e16b636b8dc7050097d71f5bd
+    FAIL: check 5: control.csv: neither raw nor LF->CRLF sha256 reproduces original manifest 79b76439c5da54e879cd193fd51c33e331f96d0a196d6653e980a353846d64cb
+    FAIL: check 6: re-derived LF manifest body differs from the committed body
+NA3 mixed line endings in gate.csv: exit 1, 4 FAIL lines -> REJECTED (ok)
+    FAIL: check 3: gate.csv contains 6 CR bytes
+    FAIL: check 4: gate.csv sha256 911cda2b22e2fe6db43855db5ce4aeb6ec988c717180a7185681472cfb180a8f != LF manifest 62a6631d0ddce681f0ed513752f24fc99f601fc380782291775bcfffedeca7d3
+    FAIL: check 5: gate.csv: neither raw nor LF->CRLF sha256 reproduces original manifest 9b8cedea4b97d4b5f1e7cd46f8aee0c20c55b381f2e2c63ae836e71764eefe62
+    FAIL: check 6: re-derived LF manifest body differs from the committed body
+NA4a one line of the original manifest edited: exit 1, 2 FAIL lines -> REJECTED (ok)
+    FAIL: check 1: original manifest sha256 0bcc845c945a63174d3ea402e1ee3eaa21bee3afa80238f370e955650e404982 != LF header 0283163182e9296e0172f9d456717d3ffa6fba1651daa2301dde913ff4b45c98
+    FAIL: check 5: gate.csv: neither raw nor LF->CRLF sha256 reproduces original manifest 0b8cedea4b97d4b5f1e7cd46f8aee0c20c55b381f2e2c63ae836e71764eefe62
+NA4b one line of the LF manifest edited: exit 1, 2 FAIL lines -> REJECTED (ok)
+    FAIL: check 4: gate.csv sha256 62a6631d0ddce681f0ed513752f24fc99f601fc380782291775bcfffedeca7d3 != LF manifest 02a6631d0ddce681f0ed513752f24fc99f601fc380782291775bcfffedeca7d3
+    FAIL: check 6: re-derived LF manifest body differs from the committed body
+ALL PART A CONTROLS AS PREREGISTERED: yes

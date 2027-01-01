@@ -1,0 +1,8 @@
+verify_evidence.py (task t0101-e4bb21)
+CTION1_DRAFT.md:46 quotations=6 evidence=7
+CTION2_DRAFT.md:69 quotations=2 evidence=3
+CTION2_DRAFT.md:70 quotations=2 evidence=3
+CTION2_DRAFT.md:71 quotations=2 evidence=3
+CTION2_DRAFT.md:72 quotations=2 evidence=3
+CTION2_DRAFT.md:73 quotations=8 evidence=11
+EVIDENCE: PASS (30 triples, 6 lines)

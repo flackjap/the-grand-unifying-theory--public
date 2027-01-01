@@ -1,0 +1,16 @@
+R0_unmodified_copy | want 0 got 0 | OK | CHECKER_EXPECTATIONS: OK (19 checkers)
+R1_C04_fails_on_PRE | want 1 got 1 | OK | CHECKER_EXPECTATIONS: FAILED: C04
+R2_C02_POST_timeout | want 1 got 1 | OK | CHECKER_EXPECTATIONS: FAILED: C02
+R3_G4_PRE_signature_changed | want 1 got 1 | OK | CHECKER_EXPECTATIONS: FAILED: G4
+R4_C01_passes_POST | want 1 got 1 | OK | CHECKER_EXPECTATIONS: FAILED: C01
+R6_R1_PRE_exit_0 | want 1 got 1 | OK | CHECKER_EXPECTATIONS: FAILED: R1
+R7_C05_POST_exit127_command_not_found | want 1 got 1 | OK | CHECKER_EXPECTATIONS: FAILED: C05
+R8_C05_POST_child_signature_removed | want 1 got 1 | OK | CHECKER_EXPECTATIONS: FAILED: C05
+R9_C03_POST_unrelated_KeyError | want 1 got 1 | OK | CHECKER_EXPECTATIONS: FAILED: C03
+R10_G1_POST_signature_changed | want 1 got 1 | OK | CHECKER_EXPECTATIONS: FAILED: G1
+R11_R1_one_id_replaced_both_sides | want 1 got 1 | OK | CHECKER_EXPECTATIONS: FAILED: R1
+R12_C14_POST_ABSENT_localization_removed | want 1 got 1 | OK | CHECKER_EXPECTATIONS: FAILED: C14
+R13_C10_POST_B6D31_diff_removed | want 1 got 1 | OK | CHECKER_EXPECTATIONS: FAILED: C10
+R14_C09_POST_ModuleNotFoundError | want 1 got 1 | OK | CHECKER_EXPECTATIONS: FAILED: C09
+R5_python_lt_3.10 | exit 1, report unchanged | OK | RUN_ALL FAIL: python3 >= 3.10 required, got python3: error: 
+RUNNER_CONTROLS: OK

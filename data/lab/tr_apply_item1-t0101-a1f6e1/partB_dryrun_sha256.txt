@@ -1,0 +1,4 @@
+# Part B scratch dry run (compose_trace.py, 52 checks, 0 FAIL), recorded 2027-01-01T08:25:31Z before the real application
+partA_post 4f8262c8e64d8fe1d587d94e35dd9cd3b569ec10230a8a9946d94588e801db2c
+partB_post 4c8043fd45e0a40ba737968517c2c9f4bede46acfadfb872416c66d8f32f21f3
+partB_lines 20,1107,1117

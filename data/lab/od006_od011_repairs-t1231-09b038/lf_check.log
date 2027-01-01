@@ -1,0 +1,4 @@
+# command: python3 -I sim/lab/od006_od011_repairs-t1231-09b038/check_lf_manifest.py (committed tree)
+entries checked: 14; original manifest sha256: 0283163182e9296e0172f9d456717d3ffa6fba1651daa2301dde913ff4b45c98; LF manifest sha256: 56012868e9ee42c106ed06e342ab305b32020e61bb92c489ae553a0e14040bd9
+RESULT: PASS (0 failures)
+exit 0

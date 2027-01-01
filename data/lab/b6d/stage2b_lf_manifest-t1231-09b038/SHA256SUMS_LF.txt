@@ -1,0 +1,21 @@
+# SHA256SUMS_LF.txt -- additive LF-normalized manifest (OD-006 option A), dated 2026-12-31
+# task: t1231-09b038; generator: sim/lab/od006_od011_repairs-t1231-09b038/classify_stage2b.py
+# source manifest: data/lab/b6d/stage2b/SHA256SUMS.txt (left untouched)
+# source manifest sha256: 0283163182e9296e0172f9d456717d3ffa6fba1651daa2301dde913ff4b45c98
+# normalization rule: committed bytes contain no CR (0x0D); SHA-256 of bytes.replace(LF, CRLF) equals the original manifest hash; listed hash = SHA-256 of the committed LF bytes
+# path rule: entry without "/" is relative to data/lab/b6d/stage2b/; otherwise repository-relative
+# scope: file-integrity provenance only; no statement about solver correctness or convergence
+62a6631d0ddce681f0ed513752f24fc99f601fc380782291775bcfffedeca7d3  gate.csv
+7ef9f288496050ebecbfe5655c0a55bc44ffd53e16b636b8dc7050097d71f5bd  control.csv
+a80bf0230eb5911bd8178688b8a3145fe91cf63b08d65d8742782d13a6848c97  pilot.csv
+4a60e06472ffe27519a5b7a8defd32f12333933b17c9ad51f0a95f92011d1fa2  ladder.csv
+006cb2a35074f73445493339b9ee6f90e626ad06053239d4d611fd65c0b51a1a  verdict.csv
+ee7ef9f8500debde1969b5bc1d292ebc622a0b89d5598ec5145e34290549f49e  drift.csv
+407ebb1ac9dd92db143a1b518c24da64c0bdc84368067b3116a76dfc6b706a00  timing.csv
+1aa0ad289211804722630a5015390069b0f0230c9f05fbace4161254e5023dc4  summary.txt
+9550fd874133d0f024d5c1eb1a83720f35466b19fe0d21ab661d7a6e301ae128  posthoc.txt
+6e55f910612c57df760b8f38812a2cd655e3d535ba852d752f883a68392f72f5  sim/lab/b6d/stage2b/e7_two_body_b6d_bc2.cpp
+8637a37fb121ecc00f3300bdbdb0afc097e529c9f6577fa7c0a365ef47004014  sim/lab/b6d/stage2b/run_stage2b.py
+c14b6af6df6274c7c2fd2b1d87552be5a19f6ec68ae7b14cb977f79e12a11990  sim/lab/b6d/stage2b/posthoc.py
+2f876b865049b993cee92ae9d850b0e8b1166885ff6dd5d979a71a28b558b4a4  sim/lab/b6d/e7_two_body_b6d.cpp
+d93ead28a92adef65b212bc5b95b5eb5111463d43252ebc52bf36d45b97b5035  research/track-b/B6d-two-body-solver-control/PREREG_STAGE2B.md

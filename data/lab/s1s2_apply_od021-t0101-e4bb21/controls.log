@@ -1,0 +1,12 @@
+OK   P0 positive: edited drafts unchanged                           expect PASS got exit=0 ACCEPTED  [SUCCESSOR_CHECK t0101-e4bb21 (2027-01-01): PASS (edited lines 6, notes 2)]
+OK   N1 unlisted line changed (S1:47)                               expect FAIL got exit=1 REJECTED  [SUCCESSOR_CHECK t0101-e4bb21 (2027-01-01): FAIL (2; rules S3,S7) (edited lines 6, notes 2)]
+OK   N2 listed line reverted (S2:71 to its old text)                expect FAIL got exit=1 REJECTED  [SUCCESSOR_CHECK t0101-e4bb21 (2027-01-01): FAIL (2; rules S4,S7) (edited lines 6, notes 2)]
+OK   N3 extra appended line after the note (S2)                     expect FAIL got exit=1 REJECTED  [SUCCESSOR_CHECK t0101-e4bb21 (2027-01-01): FAIL (3; rules S2,S5,S7) (edited lines 6, notes 2)]
+OK   N4a register status label changed in a draft tag (S2:70 B6D-29) expect FAIL got exit=1 REJECTED  [SUCCESSOR_CHECK t0101-e4bb21 (2027-01-01): FAIL (3; rules S4,S6,S7) (edited lines 6, notes 2)]
+OK   N4b register status label changed in the register (B6D-30)     expect FAIL got exit=1 REJECTED  [SUCCESSOR_CHECK t0101-e4bb21 (2027-01-01): FAIL (1; rules S6) (edited lines 6, notes 2)]
+OK   N5 CRLF line endings (S1)                                      expect FAIL got exit=1 REJECTED  [SUCCESSOR_CHECK t0101-e4bb21 (2027-01-01): FAIL (92; rules S3,S4,S5,S7) (edited lines 6, notes 2)]
+OK   N6 pre-edit snapshot (reconstructed, hash-verified; rc 0)      expect FAIL got exit=1 REJECTED  [SUCCESSOR_CHECK t0101-e4bb21 (2027-01-01): FAIL (10; rules S2,S4,S7) (edited lines 6, notes 2)]
+OK   NE2 current-state checker on the N2 mutation                   expect FAIL got exit=1 REJECTED  [RESULT: FAIL (1; rules Q2)]
+OK   PE current-state checker on the edited drafts                  expect PASS got exit=0 ACCEPTED  [RESULT: PASS]
+OK   NE1 altered S2:70 quotation in a spec.py copy                  expect FAIL got exit=1 REJECTED  [EVIDENCE: FAIL (3) (30 triples, 6 lines)]
+CONTROLS: OK (negative rejected 9/9; positive accepted 2/2)

@@ -1,0 +1,153 @@
+{
+  "schema": "gutlab-review-record/1",
+  "task_id": "t0101-a1f6e1",
+  "task_title": "Apply the item-1 technical-report corrections under OD-016 A / OD-019 A / OD-020 C: the 20 cross-provider-accepted units of package t1231-ac7673, plus (only if independently traced) a composed text fo",
+  "track": "D",
+  "task_author_provider": "claude",
+  "reviewer_provider": "codex",
+  "reviewer_model": "default",
+  "reviewer_session": "01a2d064-0a69-7951-97a8-eb4c4f658629",
+  "invocation_id": 876,
+  "reviewed_at": "2027-01-01T09:35:46+01:00",
+  "independence": "cross-provider",
+  "revision": 0,
+  "reviewed_patch_sha256": "77ae1b102f92b7729faff814131a625e32c581ca44eb5304ac3817727abc7260",
+  "integrated_revision": false,
+  "commit_sha": null,
+  "pr": null,
+  "verdict": "revise",
+  "review": {
+    "verdict": "revise",
+    "summary": "Part A reproduces exactly. Part B reproduces the reported wording and hashes, but its required independent primary-record trace is missing. The application runner also permits failed checks to return success. These are fixable acceptance failures confined to editorial provenance and verification of this draft.",
+    "findings": [
+      {
+        "id": "F1",
+        "severity": "major",
+        "target": "sim/lab/tr_apply_item1-t0101-a1f6e1/compose_trace.py:68–77,115 and REPORT.md §5",
+        "finding": "DERIVATION — Part B was applied without the complete scripted primary-record trace required by the task and PREREG §5. The script accepts an inherited PASS table and checks text identity without verifying the underlying certificate records.",
+        "evidence": "NUMERICAL_OBSERVATION — I ran compose_trace.py in a scratch directory containing no certificate bounds, recheck or coverage files and only the first data row of the inherited 23-row clause_trace.csv. It reported 52 checks, 0 FAIL and reproduced the final report byte-for-byte. The author explicitly discloses the inherited trace in REPORT.md §5.",
+        "confidence": "high",
+        "requested_action": "Implement and run the complete clause-to-primary-record checks, including the seven-cell premises, exclusions, aggregate coverage and header claims. Require complete trace coverage and add missing-record and truncated-trace controls. Otherwise restore the pinned Part A report and record Part B as prepared only."
+      },
+      {
+        "id": "F2",
+        "severity": "major",
+        "target": "sim/lab/tr_apply_item1-t0101-a1f6e1/run_all.sh:35–38,49–74 and summarize_checkers.py",
+        "finding": "DERIVATION — The application procedure writes the report before checking register tags and original-checker outcomes. It suppresses successor and register-tag failures, and the checker summarizer reports unexpected exit statuses without rejecting them. This defeats the specified stop and fallback conditions.",
+        "evidence": "NUMERICAL_OBSERVATION — With the default Python 3.9 interpreter, C04 and C05 both failed on PRE at check.py:192 because the union type annotation was unsupported. The runner nevertheless returned 0. With Python 3.14.8 both passed on PRE. The runner uses `|| true` for successor and register-tag checks and merely prints the register output difference.",
+        "confidence": "high",
+        "requested_action": "Validate the candidate in scratch before writing the report. Propagate mandatory check failures, reject unexpected PRE outcomes and timeouts, compare register failures against the accepted baseline, and enforce the Part B fallback. Document or check the required Python version."
+      },
+      {
+        "id": "F3",
+        "severity": "minor",
+        "target": "data/lab/tr_apply_item1-t0101-a1f6e1/checker_prepost.csv C05, C08, C09 and REPORT.md §6",
+        "finding": "DERIVATION — The requested localization is incomplete for three checker failures. C05 and C08 have empty localization fields, while C09 records the subprocess exception without the failing pins.",
+        "evidence": "NUMERICAL_OBSERVATION — Running tally_verdicts.py with the arguments from C09's traceback exposed 11 unit_text_sha256 mismatches for U019, U020, U031, U032, U035, U044, U047, U049, U051, U052 and U056. The committed C09 row omits these diagnostics.",
+        "confidence": "high",
+        "requested_action": "Capture the relevant child logs before deleting scratch clones and record the exact affected pins or lines for each wrapper."
+      },
+      {
+        "id": "F4",
+        "severity": "minor",
+        "target": ".lab/AUTHOR_RESULT.json summary and checker claim, REPORT.md:112,167",
+        "finding": "DERIVATION — Only three of the four already-failing checkers exhibit an additional failed check. G4 encounters the same assertion with a different observed hash.",
+        "evidence": "NUMERICAL_OBSERVATION — G1 changes from 3 to 4 failures, G2 from 3 to 4 and G3 from 1 to 2. G4 fails at coverage.py:196 on both snapshots against the same PINNED_REPORT_SHA. REPORT.md:112 correctly describes this distinction.",
+        "confidence": "high",
+        "requested_action": "Correct the summary and claim to distinguish the three additional failures from G4's changed diagnostic."
+      }
+    ],
+    "reproduced": [
+      {
+        "cmd": "sh sim/lab/tr_apply_item1-t0101-a1f6e1/run_all.sh --write-report (scratch copy, default Python 3.9)",
+        "matched": false,
+        "notes": "Runner exited 0 despite C04 and C05 failing on PRE. Cache creation warnings also affected captured diagnostics."
+      },
+      {
+        "cmd": "PATH=/opt/homebrew/bin:$PATH sh sim/lab/tr_apply_item1-t0101-a1f6e1/run_all.sh (scratch copy, Python 3.14.8)",
+        "matched": true,
+        "notes": "Exit 0. All regenerated data files matched the submitted directory byte-for-byte. C01–C14 passed PRE and failed POST. G1–G4 and R1 failed on both."
+      },
+      {
+        "cmd": "python3 -I sim/lab/tr_apply_item1-t0101-a1f6e1/successor_check.py publication/2026-12/TECHNICAL_REPORT.md",
+        "matched": true,
+        "notes": "PASS, 23 approved lines. The reproduction also rejected 17 negative controls and accepted both benign controls."
+      },
+      {
+        "cmd": "python3 -I compose_trace.py --post-a <scratch Part A> --out-post out --outdir . (minimal scratch input set with one inherited trace row)",
+        "matched": false,
+        "notes": "Discriminating control unexpectedly passed all 52 checks without primary certificate files. Output matched the submitted report."
+      },
+      {
+        "cmd": "python3 -IB sim/lab/d2_s11_xverify-t1224-9232a3/tally_verdicts.py --report publication/2026-12/TECHNICAL_REPORT.md --units-csv data/lab/d2_s11_xverify-t1224-9232a3/units.csv --trace-csv data/lab/d2_s11_xverify-t1224-9232a3/primary_trace.csv --out-log $LAB_SCRATCH/tally.log",
+        "matched": true,
+        "notes": "TALLY_RESULT=FAIL, validation_errors=11. Localized the C09 failure."
+      },
+      {
+        "cmd": "make verify",
+        "matched": true,
+        "notes": "30 passed, 0 failed."
+      },
+      {
+        "cmd": "make replay-check",
+        "matched": true,
+        "notes": "82 passed, 0 failed. Boundary controls 11/11 passed. Expected corruption control produced 81 passed, 1 failed. Exit 0."
+      },
+      {
+        "cmd": "make stage0-verify",
+        "matched": false,
+        "notes": "Default Python environment returned exit 2. The filtered output did not retain the underlying diagnostic."
+      },
+      {
+        "cmd": "PATH=/opt/homebrew/bin:$PATH make stage0-verify",
+        "matched": true,
+        "notes": "VERIFIED OK at both optimization levels. Exit 0."
+      }
+    ],
+    "claim_dispositions": [
+      {
+        "statement": "The 20 Part A units reproduce the pinned pre-edit and Part A hashes.",
+        "disposition": "supported",
+        "notes": "NUMERICAL_OBSERVATION — The reproduction and independent line comparison matched all 20 specified line numbers and both hashes."
+      },
+      {
+        "statement": "Part B is mechanically composed and satisfies the required scripted clause trace.",
+        "disposition": "supported_with_caveats",
+        "notes": "The mechanical composition and reported 52 passing checks reproduce. The independent primary-record trace fails the discriminating control in F1. The recorded dry-run chronology cannot be independently authenticated from the snapshot."
+      },
+      {
+        "statement": "Exactly 23 lines differ and the successor controls pass.",
+        "disposition": "supported",
+        "notes": "NUMERICAL_OBSERVATION — Independent comparison found 1,154 lines in each version, with the specified 20 changes followed by exactly lines 20, 1107 and 1117."
+      },
+      {
+        "statement": "All 14 original checkers pass PRE and fail POST, and four others gain failures.",
+        "disposition": "supported_with_caveats",
+        "notes": "The 14-checker result reproduces on Python 3.14.8. G4 changes its diagnostic only. Three wrapper failures need better localization."
+      },
+      {
+        "statement": "The register checker has five pre-existing failures and all 62 edited-line tags match.",
+        "disposition": "supported",
+        "notes": "NUMERICAL_OBSERVATION — The Python 3.14.8 reproduction matched the committed register evidence byte-for-byte."
+      },
+      {
+        "statement": "Part A content verification is inherited from the accepted package.",
+        "disposition": "supported_with_caveats",
+        "notes": "MODEL_ASSUMPTION — The task explicitly permits this inheritance for Part A. It does not extend that permission to the independent Part B trace."
+      },
+      {
+        "statement": "OD-016 A, OD-019 A and OD-020 C authorize the work.",
+        "disposition": "supported_with_caveats",
+        "notes": "MODEL_ASSUMPTION — The prepared wording and backlog reference exist. The task supplies the resolution assumption. The snapshot does not independently establish the full decision record."
+      },
+      {
+        "statement": "The composed wording requires independent acceptance under OD-020.",
+        "disposition": "supported",
+        "notes": "The prepared decision wording supports this procedural requirement. Acceptance is withheld pending F1 and F2."
+      }
+    ],
+    "independence_note": "I independently inspected the scoped patch, checked the preregistration digests and cited local records, compared all three report versions, reran the checker suite in scratch with two Python environments, directly localized C09, and tested the composition script with missing primary evidence. I found no frozen-file, existing-checker, threshold or acceptance-criterion modification in the patch. The review concerns one draft and its finite-grid certificate provenance only. It establishes no conclusion about continuum errors, physical model classes or the foundational hypothesis."
+  },
+  "note": "Recorded verbatim by the lab runner from its local invocation log, under owner decision OD-003 (option A). This record is provenance only. It does not change the status of any claim; claims-register updates require a reviewed lab PR.",
+  "revision_note": "This review is of an earlier revision whose patch is not the integrated one; the integrated revision has its own record."
+}

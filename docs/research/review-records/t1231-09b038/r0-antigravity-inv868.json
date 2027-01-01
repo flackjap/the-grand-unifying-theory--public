@@ -1,0 +1,167 @@
+{
+  "schema": "gutlab-review-record/1",
+  "task_id": "t1231-09b038",
+  "task_title": "OD-006 LF-normalized stage-2b manifest and OD-011 dated C33 control repair (pre-registered, additive successors; originals untouched)",
+  "track": "D",
+  "task_author_provider": "claude",
+  "reviewer_provider": "antigravity",
+  "reviewer_model": "gemini-4-neon-high",
+  "reviewer_session": "12d5c0e1-6937-4ef3-83c3-019894ea6f53",
+  "invocation_id": 868,
+  "reviewed_at": "2027-01-01T08:16:27+01:00",
+  "independence": "cross-provider",
+  "revision": 0,
+  "reviewed_patch_sha256": "2bdbaaa4f0b839a72e13f21ce9aa58c8f861b5528656c4619f64186e29037000",
+  "integrated_revision": true,
+  "commit_sha": "f7f824a183ddd2781930ddbb122b025b12bf0690",
+  "pr": "https://github.com/flackjap/the-grand-unifying-theory/pull/201",
+  "verdict": "accept",
+  "review": {
+    "claim_dispositions": [
+      {
+        "disposition": "supported",
+        "notes": "Independently re-hashed all 14 entries of data/lab/b6d/stage2b/SHA256SUMS.txt (sha256 02831631...5c98, 0 CR bytes) with an inline script: 7 RAW-MATCH (summary.txt, posthoc.txt, 5 repo-relative source/PREREG files), 7 LINE-ENDING-ONLY (all 7 CSVs), 0 OTHER-DISCREPANCY, 0 CR bytes in every file. Matches classification.csv bit-for-bit.",
+        "statement": "All 14 stage-2b manifest entries classify as 7 RAW-MATCH and 7 LINE-ENDING-ONLY, with 0 OTHER-DISCREPANCY. The LINE-ENDING-ONLY entries are exactly the seven CSVs (gate, control, pilot, ladder, verdict, drift, timing). All 14 files contain 0 CR bytes."
+      },
+      {
+        "disposition": "supported_with_caveats",
+        "notes": "Re-ran check_lf_manifest.py and run_lf_negative_controls.py; all 6 Part A controls behaved as reported and logs reproduced bit-for-bit. Caveats (Findings F1, F2): check_lf_manifest.py check 5 implements (raw OR LF->CRLF) match rather than PREREG check 5's literal LF->CRLF-only wording (necessary for RAW-MATCH files, but undocumented as a deviation and misdescribed in the docstring/header), and check 6 compares non-empty non-comment lines rather than strict byte-for-byte manifest equality.",
+        "statement": "The additive LF manifest SHA256SUMS_LF.txt (sha256 56012868…40bd9) passes check_lf_manifest.py on the committed tree. All four required negative controls (flipped byte, stray CR, mixed line endings, edited manifest line; the last run both on the original and on the LF manifest) fail, and the unmodified scratch copy passes."
+      },
+      {
+        "disposition": "supported_with_caveats",
+        "notes": "Conclusion holds for all 7 CSVs, verified against sim/lab/b6d/stage2b/run_stage2b.py and Python 3.14.8 csv.py source (csv.excel.lineterminator == '\\r\\n'), while summary.txt (line 484) and posthoc.txt (posthoc.py:55) use plain text writes. Caveat (Finding F3): the cited lines 61-62, 181-182, 207-208 cover only timing.csv, gate.csv, and control.csv, omitting pilot.csv (251-252), ladder.csv (295-296, csv.DictWriter), verdict.csv (480-481), and drift.csv (482-483). Reference to Python docs is honestly marked verified: false.",
+        "statement": "The stage-2b CSVs had CRLF bytes when the manifest was computed: run_stage2b.py writes them with csv.writer on files opened with newline='', and Python's csv default lineterminator is '\\r\\n'."
+      },
+      {
+        "disposition": "supported",
+        "notes": "Appropriately labelled HYPOTHESIS and scoped to the provenance mechanism, noting that the workspace is not a git repository and has no .gitattributes.",
+        "statement": "The LF bytes in the snapshot come from line-ending normalization (for example git text normalization) between generation and commit. The mechanism is not visible in this snapshot, which is not a git repository and has no .gitattributes."
+      },
+      {
+        "disposition": "supported",
+        "notes": "Re-ran run_controls_c33_successor.py; c33_before.txt and c33_after.txt reproduced bit-for-bit, with 51/52 controls REJECTED, C33 NOT DISCRIMINATING, 'ALL CONTROLS REJECTED: NO', and 54/54 verdict keys identical to data/lab/d3_article/controls.txt. Verified sim/lab/d3_article/run_controls.py is imported unmodified with only OUT and SCRATCH redirected and no __pycache__ created.",
+        "statement": "The original d3 control runner (CONTROLS and main unmodified, output/scratch redirected) reproduces the recorded state at the verdict level: baseline exit 0, 51 of 52 REJECTED, C33 NOT DISCRIMINATING, 'ALL CONTROLS REJECTED: NO'."
+      },
+      {
+        "disposition": "supported",
+        "notes": "Independently ran diff data/lab/d3_article/controls.txt data/lab/od006_od011_repairs-t1231-09b038/c33_before.txt (exit 1); output matches c33_before_vs_recorded.diff identically (4 incidental lines: C09 3 vs 2 FAIL lines, C13 word count 8578 vs 8576, C14 line 31 vs 33, C43 2 vs 1 FAIL lines). The script honestly reports 'ALL PART B PREDICTIONS AS PREREGISTERED: NO' and exits 1 without altering PREREG.md.",
+        "statement": "The preregistered prediction that the 'before' output is byte-identical to the recorded data/lab/d3_article/controls.txt FAILED. Four incidental lines differ: C09 and C43 FAIL-line counts, the C13 word count (8578 vs 8576) and the C14 line number (31 vs 33)."
+      },
+      {
+        "disposition": "supported",
+        "notes": "Appropriately labelled HYPOTHESIS; corroborated by check_article.py reporting 'body word count: 5000 (range 3000-5000)', direct inspection of C09.md and C43.md FAIL lines ('word count 5001 outside [3000, 5000]' plus allowlist failure on C09), and POPULAR_SCIENCE_ARTICLE.md line 9 noting the D3 r4 revision (2026-12-23).",
+        "statement": "The byte differences arise because the article was edited after controls.txt was last written. The current body word count is exactly 5000, the upper bound, so corruptions that add words also trigger the word-count rule."
+      },
+      {
+        "disposition": "supported",
+        "notes": "Independently reproduced C33R, P1, N1, and N2 via run_controls_c33_successor.py and additionally tested check_article.py against scratch REFERENCES copies using '**Abstract level**' and unbolded 'Content checked' (both rejected with the exact C33 Content-checked failure). Verified check_article.py --references logic in lines 202-214 and 413-427.",
+        "statement": "Repaired C33 (synthetic key SynthOD011Ctl at 'Record only' in a scratch REFERENCES copy, checker unchanged, --references) is REJECTED: exit 1 with 'is in REFERENCES.md but not at the \\\"Content checked\\\" level'. P1 (unmodified article, same copy) exits 0. N1 (the key at Content checked) exits 0 with no FAIL line. N2 (row deleted) gives 'in neither REFERENCES.md nor a register cell' and no Content-checked line."
+      },
+      {
+        "disposition": "supported",
+        "notes": "Verified PATCH.diff contains only 15 new files (all '--- /dev/null') strictly within scope_paths and none of the 24 input files; independently re-hashed all 60 entries in input_hashes.txt with 0 mismatches before and after our review runs.",
+        "statement": "The original manifest, the 14 stage-2b files, run_controls.py, check_article.py and its auxiliary lists, controls.txt, REFERENCES.md, the article and the register are byte-unchanged before and after all runs."
+      },
+      {
+        "disposition": "supported",
+        "notes": "Appropriately classified as OPEN_QUESTION; mathematically sound given check 3 in check_lf_manifest.py.",
+        "statement": "Would a checkout with other line-ending settings (for example core.autocrlf on Windows) yield CRLF working-tree bytes, making the LF check fail while the original manifest matches again?"
+      }
+    ],
+    "findings": [
+      {
+        "confidence": "high",
+        "evidence": "Independent check over the 14 entries of data/lab/b6d/stage2b/SHA256SUMS.txt confirms that 7 files (summary.txt, posthoc.txt, and the 5 repo-relative source/PREREG files) have sha256(bytes.replace(LF, CRLF)) != original_manifest_sha256 (they match raw LF bytes directly). PREREG.md:35 and check_lf_manifest.py:9 both state check 5 as 'every/each file's LF->CRLF-transformed SHA-256 equals its original-manifest hash', whereas check_lf_manifest.py:85 implements `if sha(b) != oh and sha(b.replace(b'\\\\n', b'\\\\r\\\\n')) != oh:`. REPORT.md Deviations lists D1-D3 only. SHA256SUMS_LF.txt:5 states the normalization rule as 'SHA-256 of bytes.replace(LF, CRLF) equals the original manifest hash' without noting the raw-match case for 7 entries.",
+        "finding": "Undocumented discrepancy between PREREG.md check 5 (plus check_lf_manifest.py docstring and SHA256SUMS_LF.txt header line 5) and the implemented check 5 for RAW-MATCH files. The implemented disjunction (raw OR LF->CRLF matches original manifest) is mathematically required for mixed RAW-MATCH + LINE-ENDING-ONLY manifests and does not weaken integrity, so this is a preregistration-documentation / header-accuracy defect rather than a broken check.",
+        "id": "F1",
+        "requested_action": "If revised in a follow-up, record the check-5 wording clarification as a deviation from PREREG.md in REPORT.md, align check_lf_manifest.py's docstring with line 85, and note in SHA256SUMS_LF.txt header line 5 that RAW-MATCH entries match their raw LF bytes while LINE-ENDING-ONLY entries match under LF->CRLF.",
+        "severity": "minor",
+        "target": "research/track-d/od006-od011-repairs-t1231-09b038/PREREG.md:35, sim/lab/od006_od011_repairs-t1231-09b038/check_lf_manifest.py:9,85, data/lab/b6d/stage2b_lf_manifest-t1231-09b038/SHA256SUMS_LF.txt:5, research/track-d/od006-od011-repairs-t1231-09b038/REPORT.md"
+      },
+      {
+        "confidence": "high",
+        "evidence": "In check_lf_manifest.py:88, `committed_body = [l for l in lf_t.splitlines() if l.strip() and not l.startswith('#')]` strips empty lines and ignores non-hash header comments. Independent adversarial scratch controls: inserting a blank line inside the LF manifest body (Adv2c), appending an extra trailing blank line (Adv2e), and modifying the date header from 2026-12-31 to 2099-01-01 (Adv2d) all exited 0 with 0 failures. (Reordering body lines Adv2a and injecting a CR byte into the LF manifest Adv2b were properly rejected.)",
+        "finding": "check_lf_manifest.py check 6 does not enforce strict 'byte-for-byte' body equality as phrased in PREREG.md:36 (blank lines inside or after the body and edits to non-hash header comments pass exit 0). All hash/file integrity corruptions (NA1-NA4b, reordering, CR in manifest) are still caught.",
+        "id": "F2",
+        "requested_action": "Optionally tighten check 6 to compare the raw non-comment tail bytes (or check full manifest formatting without blank lines) or clarify in REPORT.md that check 6 compares non-empty non-comment body lines.",
+        "severity": "minor",
+        "target": "sim/lab/od006_od011_repairs-t1231-09b038/check_lf_manifest.py:88-90, research/track-d/od006-od011-repairs-t1231-09b038/PREREG.md:36"
+      },
+      {
+        "confidence": "high",
+        "evidence": "Direct inspection of sim/lab/b6d/stage2b/run_stage2b.py shows CSV writes at lines 61-62 (timing.csv, csv.writer), 181-182 (gate.csv, csv.writer), 207-208 (control.csv, csv.writer), 251-252 (pilot.csv, csv.writer), 295-296 (ladder.csv, csv.DictWriter, which delegates to csv.writer with default dialect 'excel'), 480-481 (verdict.csv, csv.writer), and 482-483 (drift.csv, csv.writer). REPORT.md A-7 and AUTHOR_RESULT.json claim 3 cite only lines 61-62, 181-182, 207-208 and 'csv.writer'.",
+        "finding": "Incomplete line-number and writer-class citation in Derivation A-7: only 3 of the 7 CSV write sites in run_stage2b.py are cited, and ladder.csv uses csv.DictWriter rather than csv.writer directly. The derivation's conclusion still holds for all 7 CSVs.",
+        "id": "F3",
+        "requested_action": "If updated, list all seven CSV write sites (lines 61-62, 181-182, 207-208, 251-252, 295-296 [DictWriter], 480-483) in REPORT.md row A-7.",
+        "severity": "minor",
+        "target": "research/track-d/od006-od011-repairs-t1231-09b038/REPORT.md (A-7), .lab/AUTHOR_RESULT.json (claim 3)"
+      },
+      {
+        "confidence": "high",
+        "evidence": "classify_stage2b.py:68 checks `if ch == mh: k = 'RAW-MATCH'` without checking `cr == 0`, whereas check_lf_manifest.py:81 rejects any CR byte; this edge case does not trigger on the committed files because all 14 have 0 CR bytes. Separately, input_hashes.txt records hashes for 24 inputs and 12 task outputs, omitting REPORT.md and PREREG.sha256.txt (expected because REPORT.md cites input_hashes.txt).",
+        "finding": "Two minor polish items: (a) classify_stage2b.py allows RAW-MATCH with non-zero CR bytes even though check_lf_manifest.py check 3 rejects any CR byte (vacuous on current data since cr=0 everywhere); (b) input_hashes.txt does not list REPORT.md or PREREG.sha256.txt.",
+        "id": "F4",
+        "requested_action": "Consider requiring cr == 0 for RAW-MATCH in future reuse of classify_stage2b.py and noting in input_hashes.txt why REPORT.md and PREREG.sha256.txt are not hashed inside it.",
+        "severity": "suggestion",
+        "target": "sim/lab/od006_od011_repairs-t1231-09b038/classify_stage2b.py:68-73, data/lab/od006_od011_repairs-t1231-09b038/input_hashes.txt"
+      }
+    ],
+    "independence_note": "Independently inspected PATCH.diff (all 15 added files, 73,779 bytes, 0 binaries, all strictly within scope_paths and 0 modifications to frozen/original files), wrote an independent Python verification script to re-hash and re-classify all 14 entries of data/lab/b6d/stage2b/SHA256SUMS.txt and verify all 60 hashes in input_hashes.txt plus PREREG.sha256.txt, independently re-ran classify_stage2b.py, run_lf_negative_controls.py, check_lf_manifest.py, run_controls_c33_successor.py, diff, check_article.py, and all three repository make checks (verify, replay-check, stage0-verify) confirming bit-for-bit reproducibility of all 6 generated task outputs, audited run_stage2b.py, posthoc.py, run_controls.py, check_article.py, REFERENCES.md, POPULAR_SCIENCE_ARTICLE.md, and Python 3.14.8's csv.py source directly, and ran additional adversarial controls in $LAB_SCRATCH (classifier flipped-byte and missing-file stop-rule checks; LF-manifest line reordering, CR injection, blank-line insertion, and date-header tampering; check_article.py with '**Abstract level**' and unbolded 'Content checked' synthetic rows; direct verification of C09/C43 FAIL lines).",
+    "reproduced": [
+      {
+        "cmd": "Independent inline Python hash & classification audit of all 14 stage-2b entries, PREREG.md, and 60 input_hashes.txt entries",
+        "matched": true,
+        "notes": "Original manifest sha256 02831631...5c98 (0 CR); 7 RAW-MATCH, 7 LINE-ENDING-ONLY, 0 OTHER-DISCREPANCY; 0 CR in all 14 files; PREREG.md hash matches PREREG.sha256.txt; 60/60 input_hashes.txt entries match with 0 mismatches."
+      },
+      {
+        "cmd": "python3 -I sim/lab/od006_od011_repairs-t1231-09b038/classify_stage2b.py",
+        "matched": true,
+        "notes": "Exit 0; LINE-ENDING-ONLY=7, RAW-MATCH=7; SHA256SUMS_LF.txt and classification.csv reproduced bit-for-bit identically to committed files."
+      },
+      {
+        "cmd": "python3 -I sim/lab/od006_od011_repairs-t1231-09b038/run_lf_negative_controls.py",
+        "matched": true,
+        "notes": "Exit 0; PA0, PA0s PASS; NA1, NA2, NA3, NA4a, NA4b REJECTED; ALL PART A CONTROLS AS PREREGISTERED: yes; lf_check.log and lf_negative_controls.log reproduced bit-for-bit."
+      },
+      {
+        "cmd": "python3 -I sim/lab/od006_od011_repairs-t1231-09b038/check_lf_manifest.py",
+        "matched": true,
+        "notes": "Exit 0; entries checked: 14; RESULT: PASS (0 failures)."
+      },
+      {
+        "cmd": "python3 -I sim/lab/od006_od011_repairs-t1231-09b038/run_controls_c33_successor.py",
+        "matched": true,
+        "notes": "Exit 1 (as designed due to failed byte-identity prediction); before: 51/52 REJECTED, C33 NOT DISCRIMINATING; C33R REJECTED, P1 exit 0, N1 exit 0, N2 missing-key failure; post-hoc 54/54 verdict keys identical; c33_before.txt and c33_after.txt reproduced bit-for-bit."
+      },
+      {
+        "cmd": "diff data/lab/d3_article/controls.txt data/lab/od006_od011_repairs-t1231-09b038/c33_before.txt",
+        "matched": true,
+        "notes": "Exit 1; stdout identical to c33_before_vs_recorded.diff (4 incidental line differences)."
+      },
+      {
+        "cmd": "python3 -I sim/lab/d3_article/check_article.py",
+        "matched": true,
+        "notes": "Exit 0; body word count: 5000 (range 3000-5000); RESULT: PASS (0 failures). Also confirmed C09 and C43 fail with 'word count 5001 outside [3000, 5000]' (and allowlist failure on C09)."
+      },
+      {
+        "cmd": "python3 -I -c \"import csv, inspect; print(repr(csv.excel.lineterminator)); print(inspect.getsource(csv.excel))\"",
+        "matched": true,
+        "notes": "Exit 0; csv.excel.lineterminator == '\\r\\n' confirmed directly from Python 3.14.8 stdlib csv.py."
+      },
+      {
+        "cmd": "Adversarial controls in $LAB_SCRATCH (classify_stage2b stop-rule, check_lf_manifest edge cases, check_article alternative below-Content-checked levels)",
+        "matched": true,
+        "notes": "classify() classified flipped byte and missing file as OTHER-DISCREPANCY; check_lf_manifest rejected line reordering and CR in LF manifest, but passed blank-line insertion and date-header edit (Findings F1/F2); check_article rejected '**Abstract level**' and unbolded 'Content checked' with the C33 Content-checked failure."
+      },
+      {
+        "cmd": "make verify && make replay-check && make stage0-verify (built binaries removed afterwards)",
+        "matched": true,
+        "notes": "All exit 0 on Apple clang 21.0.0 / Python 3.14.8. make verify: SUMMARY: 30 passed, 0 failed. make replay-check: REPLAY REGRESSION CHECKS: 82 passed, 0 failed; BOUNDARY SELF-TEST SUMMARY: 11/11 discriminating controls passed; expected-failure self-test PASS. make stage0-verify: VERIFIED OK, both optimization levels."
+      }
+    ],
+    "summary": "Accept. Both Part A (OD-006 option A additive LF-normalized stage-2b manifest) and Part B (OD-011 dated C33 control repair) meet all task success criteria, stay strictly within scope_paths (15 new text files, ~74 KB, 0 binaries, 0 frozen/original files altered), reproduce bit-for-bit on independent re-execution, pass all three repository verification suites, and maintain rigorous N3 scoping and preregistration honesty (notably reporting the failed stricter byte-identity prediction on c33_before.txt without modifying PREREG.md or controls.txt, and cleanly labelling the 54/54 verdict-level comparison as post-hoc). No critical or major findings were found; three minor documentation/edge-case findings (F1: unlogged PREREG check-5 wording discrepancy for RAW-MATCH files; F2: check-6 line-list vs strict byte-for-byte body comparison; F3: incomplete line-number citation in A-7) and one polish suggestion (F4) are recorded.",
+    "verdict": "accept"
+  },
+  "note": "Recorded verbatim by the lab runner from its local invocation log, under owner decision OD-003 (option A). This record is provenance only. It does not change the status of any claim; claims-register updates require a reviewed lab PR."
+}

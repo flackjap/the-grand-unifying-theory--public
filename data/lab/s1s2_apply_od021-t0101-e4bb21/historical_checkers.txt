@@ -1,0 +1,24 @@
+historical checkers, unmodified (task t0101-e4bb21); files byte-identical: see SHA256SUMS.txt
+== PRE drafts: S1 629303e28fd42aa820bc0539d5fab7afb4dd640de273f3b94dde419be3ec9bfa S2 d799f099813076e713e3f85285f748defd2e99e5709322df4cfd4e196ac7fd5b
+PRE line_diff exit=0 RESULT: PASS | S1/S2 fail lines 0; other fail lines 0
+PRE check_r33p exit=1 RESULT: FAIL (28 problems) | Q10 problems total 4, on S1/S2 drafts 0; other-rule problems 24 (invocation with --pre . --root . is not that task's protocol; not interpreted)
+PRE check_r31 exit=1 targets checked: 12; RESULT: FAIL (4) | S1/S2 fail lines 0; other fail lines 4
+    other: FAIL C1: report differs from the pre-edit text outside the declared lines
+    other: FAIL C2: register first 1484 lines are not byte-identical to the pre-edit register
+    other: FAIL C4: publication/2026-12/POPULAR_SCIENCE_ARTICLE.md changed
+    other: FAIL C4: publication/2026-12/REFERENCES.md changed
+== POST drafts: S1 ae3f05848215627c31565a3356fe5e8e39588db68a3bbe3584e45474e2fc11d0 S2 0d364e83e8afa9bf6939ed3930a0f9c9342d983194c265693ab0937ce2c64cbe
+POST line_diff exit=1 RESULT: FAIL (3; rules D1,D2) | S1/S2 fail lines 3; other fail lines 0
+    FAIL [D2] S1 appended lines are not exactly [empty, editorial r29 line]: 3 lines
+    FAIL [D1] S2:72 changed but is neither a finding line nor a lockstep dependant
+    FAIL [D2] S2 appended lines are not exactly [empty, editorial r29 line]: 3 lines
+POST check_r33p exit=1 RESULT: FAIL (30 problems) | Q10 problems total 6, on S1/S2 drafts 2; other-rule problems 24 (invocation with --pre . --root . is not that task's protocol; not interpreted)
+    PROBLEM Q10 research/track-d/D2-section1-t1222-d40302/SECTION1_DRAFT.md: in-tree draft differs from its start SHA-256
+    PROBLEM Q10 research/track-d/D2-section2-t1222-d60bf4/SECTION2_DRAFT.md: in-tree draft differs from its start SHA-256
+POST check_r31 exit=1 targets checked: 12; RESULT: FAIL (6) | S1/S2 fail lines 2; other fail lines 4
+    other: FAIL C1: report differs from the pre-edit text outside the declared lines
+    other: FAIL C2: register first 1484 lines are not byte-identical to the pre-edit register
+    other: FAIL C4: publication/2026-12/POPULAR_SCIENCE_ARTICLE.md changed
+    other: FAIL C4: publication/2026-12/REFERENCES.md changed
+    FAIL C4: research/track-d/D2-section1-t1222-d40302/SECTION1_DRAFT.md changed
+    FAIL C4: research/track-d/D2-section2-t1222-d60bf4/SECTION2_DRAFT.md changed
