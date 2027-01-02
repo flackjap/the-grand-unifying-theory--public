@@ -1,0 +1,24 @@
+CONTROL_i synthetic square well sqrt(V0)a=2pi, analytic count 2: PASS
+CONTROL_ii h=0.2 R=20: n_minus=1  q(f,0)=1.518e-04  eps*=1.532937  q(f,-eps*/2 f)=-8.056227e-01 (float) sign_exact=- PASS
+CONTROL_ii h=0.2 R=40: n_minus=1  q(f,0)=1.510e-04  eps*=1.532939  q(f,-eps*/2 f)=-8.056240e-01 (float) sign_exact=- PASS
+CONTROL_ii h=0.1 R=20: n_minus=1  q(f,0)=3.930e-05  eps*=1.532772  q(f,-eps*/2 f)=-8.055403e-01 (float) sign_exact=- PASS
+CONTROL_ii h=0.1 R=40: n_minus=1  q(f,0)=3.774e-05  eps*=1.532774  q(f,-eps*/2 f)=-8.055428e-01 (float) sign_exact=- PASS
+CONTROL_ii overall: PASS
+NESTING qUW h=0.2: n_minus(R=20)=1 <= n_minus(R=40)=1 : OK
+NESTING qUW h=0.1: n_minus(R=20)=1 <= n_minus(R=40)=1 : OK
+NESTING q0 h=0.2: n_minus(R=20)=1 <= n_minus(R=40)=1 : OK
+NESTING q0 h=0.1: n_minus(R=20)=1 <= n_minus(R=40)=1 : OK
+CONTROL_iii lambda=1.000000 n_minus=1 margin_ok=1
+CONTROL_iii lambda=2.000000 n_minus=2 margin_ok=1
+CONTROL_iii lambda=1.500000 n_minus=1 margin_ok=1
+CONTROL_iii lambda=1.750000 n_minus=1 margin_ok=1
+CONTROL_iii lambda=1.875000 n_minus=1 margin_ok=1
+CONTROL_iii lambda=1.937500 n_minus=1 margin_ok=1
+CONTROL_iii lambda=1.968750 n_minus=1 margin_ok=1
+CONTROL_iii lambda=1.984375 n_minus=2 margin_ok=1
+CONTROL_iii lambda=1.976562 n_minus=2 margin_ok=1
+CONTROL_iii lambda=1.972656 n_minus=1 margin_ok=1
+CONTROL_iii PASS: count rises to >=2; Galerkin critical lambda_2 in (1.972656, 1.976562] at (h,R)=(0.2,40) [OPTIMISTIC margin indicator: Galerkin counts are lower bounds; true threshold <= Galerkin one]
+VERDICT qUW: GALERKIN-COUNT=1  (n_minus per case (0.2,20),(0.2,40),(0.1,20),(0.1,40) = [1, 1, 1, 1]; conditional on background accuracy)
+VERDICT q0: GALERKIN-COUNT=1  (n_minus per case (0.2,20),(0.2,40),(0.1,20),(0.1,40) = [1, 1, 1, 1]; conditional on background accuracy)
+RUNTIME galerkin.py 94.5s

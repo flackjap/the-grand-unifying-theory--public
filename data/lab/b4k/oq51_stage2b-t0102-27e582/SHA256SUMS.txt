@@ -1,0 +1,19 @@
+# files written or read by task t0102-27e582
+d4da59202edd2e096228c74d7824ab28ebdf4a67466c03321c98973483fc5995  research/track-b/B4k-krein-index/oq51-stage2b-t0102-27e582/PREREG.md
+bcbd0465c6350795e227cfe01ef9a3ec59d73a478348fd00ca406d494bcdbc45  research/track-b/B4k-krein-index/oq51-stage2b-t0102-27e582/PREREG.sha256.txt
+9b61196faab521cc1f53c4fcc36d924025b7d38f4b00e4dbd25cb43e022568fa  research/track-b/B4k-krein-index/oq51-stage2b-t0102-27e582/PREREG_ADDENDUM_A1.md
+b96dec1b6b14ed961c81569ecf9b1ce87beeabbaa4e4c84dd301a95a687470ac  research/track-b/B4k-krein-index/oq51-stage2b-t0102-27e582/REPORT.md
+64f42f2bd63897a28bd386a19e1806275f60cd103fd1ccb422dfe9f03837c96c  sim/lab/b4k/oq51_stage2b-t0102-27e582/stage2b.py
+f36aa0fd528c94538a0ea1cb3805e4cc003d53134d6e22d34a748c3cfea3de2b  sim/lab/b4k/oq51_stage2b-t0102-27e582/posthoc_compressed_hs.py
+92b33516d4cf00e98db9f86d9b2132aa76aa7e4534df6c327bc4f4c97a45537f  sim/lab/b4k/oq51_stage2b-t0102-27e582/run_all.sh
+733add15e216a64b8f53d9fe63c6b6b0c419dd8291e8af7c80dc814269c4b5b3  sim/lab/b4k/oq51_stage2a-t0102-eb990f/export_bg.cpp
+d92a7d09281493b98e974ccf1bda28d4db99f735bbc99cd893356410615b91c6  sim/lab/b4s/b4s_spectral.cpp
+09b1b66c752d9027c0185ebf6fb16f88ddea559c77f7476baa1c7183485fbdc2  data/lab/b4k/oq51_stage2b-t0102-27e582/background_check.txt
+124e07396f402ea3e5006e608bf9b073bc5ff057e4660be45d9f0be3ed4d7e31  data/lab/b4k/oq51_stage2b-t0102-27e582/node_count.csv
+782efacb04847e7d494a0c65218c72edc4bc7a5b6ece10d41a0783718fea2054  data/lab/b4k/oq51_stage2b-t0102-27e582/hs_bound.csv
+57b6480cd17bf6334024e7a7e3ee689619b24bda273ec3bfa5471f46a4370f7a  data/lab/b4k/oq51_stage2b-t0102-27e582/controls_and_verdict.txt
+0a770d6c67f30c3f5eca6554b8fc0c7cb09736cd0c6a905ffa03442b1ece27fa  data/lab/b4k/oq51_stage2b-t0102-27e582/posthoc_compressed_hs.txt
+4f597669d4e0ea2d925c5984306a6e1526da6a6d06186125ce3c7ffebb489513  data/lab/b4k/oq51_stage2b-t0102-27e582/run_log.txt
+# uncommitted scratch backgrounds (regenerate with run_all.sh):
+fde884e4aa125ae8588bdbbb08b467465f77dd1c03c8ed4116ac858ec0787e39  scratch:bg_h0.05_r60.txt
+45f390ba47524931d857dd0e68af79b511dc04dde68415afaad59120d55ae16d  scratch:bg_h0.1_r80.txt

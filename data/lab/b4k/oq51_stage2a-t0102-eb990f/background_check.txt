@@ -1,0 +1,6 @@
+BG primary h=0.050000000000000003 r_max=60 newton_res=9.948e-12 nodeless=True Q=63.123642640428 C=3.474489302310 OK
+BG check_res h=0.10000000000000001 r_max=60 newton_res=2.191e-12 nodeless=True Q=63.123642900276 C=3.474489142286 OK
+BG check_wall h=0.10000000000000001 r_max=80 newton_res=5.329e-12 nodeless=True Q=63.123642900517 C=3.474489142217 OK
+BGDIFF primary-vs-check_res on [0,40]: max|df|=5.171e-08 max|dsigma|=2.304e-08 tol=1e-5 PASS
+BGDIFF primary-vs-check_wall on [0,40]: max|df|=5.171e-08 max|dsigma|=2.304e-08 tol=1e-5 PASS
+BACKGROUND_CHECK PASS

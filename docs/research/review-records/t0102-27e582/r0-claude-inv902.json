@@ -1,0 +1,170 @@
+{
+  "schema": "gutlab-review-record/1",
+  "task_id": "t0102-27e582",
+  "task_title": "B4k OQ5-1 stage 2b (OD-014 C): a perturbative sufficient criterion for n^{≤0}(S_0) ≤ 1 at omega = 0.474, using a Sturm node-count lower bound on the second level of L_omega and a Hilbert–Schmidt upper",
+  "track": "B",
+  "task_author_provider": "claude",
+  "reviewer_provider": "claude",
+  "reviewer_model": "claude-opus-5-5",
+  "reviewer_session": "6854492a-6231-44a3-82bd-ae21fe9e8827",
+  "invocation_id": 902,
+  "reviewed_at": "2027-01-02T10:13:39+01:00",
+  "independence": "same-provider",
+  "revision": 0,
+  "reviewed_patch_sha256": "8e00fdf36a8eb5eeb3f29accf0c4ae98a02d074438cae1e41266f14c99de91aa",
+  "integrated_revision": true,
+  "commit_sha": "d32542b13de46df0835b1fe6dc1a33341c7e293c",
+  "pr": "https://github.com/flackjap/the-grand-unifying-theory/pull/211",
+  "verdict": "accept",
+  "review": {
+    "verdict": "accept",
+    "summary": "The patch adds 14 new files and nothing else. Every file sits inside the three scope_paths and all diffs are against /dev/null. No frozen or earlier B4k file is touched. The PREREG.md hash verifies. A full re-run of run_all.sh in a scratch mirror reproduces every committed output byte for byte, including the background hashes. Derivations D1–D4 check out independently: the radial kernel m(r)m(s)min(r,s); ||T||_HS^2 = 2∫m^2A; the g = ρ'+κρ decay lemma and the tail bound; the min–max lemma; r_+ = C(1+√(1−κ²))/κ²; the compressed-HS identity; and the closed forms used in C(ii). An independent 3-point finite-difference Sturm-sequence calculation on the raw background grid, with Richardson extrapolation, gives λ2 ≈ 0.24954441. That value lies inside the author's bracket (0.2495444024, 0.2495444076]. The independent HS norm, op norm and compressed op norm agree with the author's to about 1e-5. The preregistered verdict UNCERTIFIED is applied correctly. C(i) does fail its containment clause at h=0.02, the rule was not relaxed, and CRITERION-NOT-MET is never read as evidence against (T). The N3 scope, the register and the claims table are present. make verify reports 30 passed, 0 failed. Remaining issues are minor: (1) the author blames the C(i) miscount on the Coulomb singularity, but the same RK4 counter also overshoots on a smooth harmonic oscillator at both preregistered step sizes, so smoothness is not a mitigation; (2) one inference is labelled DER but carries this error-magnitude transfer; (3) the claimed between-step agreement of '<1e-10' overstates resolution, because the bisection cell is 5.2e-9 wide; (4) C(ii) uses κ1 = 1−1/R, which differs from D4's κ1² = inf q; (5) the Teschl chapter pinpoint is unverified.",
+    "findings": [
+      {
+        "id": "F1",
+        "severity": "minor",
+        "target": "REPORT.md §5.5 C(i) bullet ('probably caused by the −2/r singularity') and D3 step 4(b) ('The main potential is smooth…')",
+        "finding": "The report attributes the non-conservative C(i) miscount to the Coulomb singularity and implies the smooth main potential is safer. A smooth control contradicts this. The author's own NodeCounter, on the smooth 3D harmonic-oscillator s-wave V = r^2 − 3 (exact second level 4), also returns a bracket that excludes the exact level at both preregistered steps. So RK4 discretization bias in the node count is generically non-conservative here. It is not specific to the singularity.",
+        "evidence": "Reviewer script data/lab/scratch/rev_scripts/ctl_nodecount.py (run with python3 -I -B) gave: HO h=0.020 E*=4.0000002869, EU=4.0000002925; HO h=0.010 E*=4.0000000136, EU=4.0000000192 (exact 4). Coulomb h=0.005 gives E*=0.7499999995, identical to h=0.01. For the main problem, an independent FD+Richardson estimate gives λ2 ≈ 0.24954441, inside the author's bracket. So the main-problem numbers are not affected at the 1e-8 level.",
+        "confidence": "high",
+        "requested_action": "Replace the singularity attribution with 'RK4 discretization bias in the count, observed also on a smooth control'. Drop 'the main potential is smooth' as a mitigation. Keep the HYP lesson and extend it: any future certified E* needs a subtracted δ_ode margin or interval ODE, whatever the smoothness."
+      },
+      {
+        "id": "F2",
+        "severity": "minor",
+        "target": "REPORT.md §5.5, '[DER, arithmetic] The defect is ~1e-7 of the gap … so it could not change any per-combination outcome'",
+        "finding": "This is not pure arithmetic. It assumes the main-problem ODE error is of the same order as the control's error. That is an empirical transfer, so a DERIVATION label overreaches slightly. The conclusion is numerically supported: the independent FD check agrees with E* to about 1e-8, far below the gap of 0.636.",
+        "evidence": "The statement relies on control-error magnitude, not on a bound for the main ODE. The reviewer's FD Richardson estimate is λ2 ≈ (4·0.249532485 − 0.249496721)/3 = 0.2495444.",
+        "confidence": "medium",
+        "requested_action": "Relabel as NUMERICAL_OBSERVATION (or HYPOTHESIS), citing the two-step and two-background agreement."
+      },
+      {
+        "id": "F3",
+        "severity": "minor",
+        "target": "REPORT.md §5.1 ('The difference between steps is below 1e-10') and AUTHOR_RESULT summary ('<1e-10')",
+        "finding": "Bisection stops at width < 1e-8. The final cell is 5.2e-9 wide, and both step sizes land in the same cell. Identical E* values show agreement only to within about 5e-9. They do not show agreement to 1e-10.",
+        "evidence": "node_count.csv: λ2_hi − λ2_lo = 0.2495444076 − 0.2495444024 = 5.2e-9 for both h_ode.",
+        "confidence": "high",
+        "requested_action": "State it as 'identical to bisection resolution (5.2e-9)'."
+      },
+      {
+        "id": "F4",
+        "severity": "suggestion",
+        "target": "stage2b.py control (ii) tail bound, κ1 = 1 − 1/R (PREREG C(ii))",
+        "finding": "For the test profile ρ = r e^{−r}, ρ''/ρ = 1 − 2/r. The D4 premise q ≥ κ1² would therefore give κ1 = √(1 − 2/R), but the control uses the slightly larger κ1 = 1 − 1/R. The decay bound still holds because 1+x ≤ e^x, and the control passes. It does not exactly exercise the D4 recipe, whereas the main computation applies κ1² = min q0 correctly. This was preregistered, so it is not a violation.",
+        "evidence": "stage2b.py line 269: tail_bound(AR_ex, R*exp(−R), R, 1.0, 1.0 − 1.0/R). (1−1/R)² = 1 − 2/R + 1/R² > 1 − 2/R.",
+        "confidence": "high",
+        "requested_action": "Note it in the report. In a later stage, preregister the control with κ1 taken from the same inf-q rule as D4."
+      },
+      {
+        "id": "F5",
+        "severity": "minor",
+        "target": "REPORT.md D1 (O1) references",
+        "finding": "Simon, arXiv:math/0311049, exists with the stated title and year, and its §3 is titled 'Sturm Theory of the Real Line'; the reviewer confirmed both. The exact theorem statement could not be checked, since the PDF text is compressed. Teschl GSM 157 (2nd ed., 2014, ISBN 978-1-4704-1704-8) exists, but the pinpoint 'Ch. 9 (oscillation theory)' could not be confirmed. The author marks both verified: false, which is honest.",
+        "evidence": "WebFetch of arxiv.org/abs/math/0311049 and of the PDF outline; a web search confirmed the GSM 157 bibliographic data but not the chapter content.",
+        "confidence": "medium",
+        "requested_action": "Keep verified: false. If possible, give a theorem number (for example from Simon §3 or a standard text) rather than a chapter-level pinpoint."
+      },
+      {
+        "id": "F6",
+        "severity": "suggestion",
+        "target": "PREREG.md header vs PREREG_ADDENDUM_A1.md",
+        "finding": "PREREG.md says addenda are 'appended below the seal line'. The addendum was instead placed in a separate dated file so the hash still verifies. This is disclosed, it changes no preregistered item, and the post-hoc diagnostic is clearly nonbinding. The deviation is acceptable. Pre-computation sealing itself cannot be verified independently from a non-git snapshot, since only the recorded timestamp is available.",
+        "evidence": "shasum -a 256 PREREG.md = d4da5920…5995, matching PREREG.sha256.txt. Addendum dated 09:08Z, after the first run at 09:07Z.",
+        "confidence": "high",
+        "requested_action": "None required. Future preregistrations could state up front that addenda go in separate files."
+      }
+    ],
+    "reproduced": [
+      {
+        "cmd": "LAB_SCRATCH=$M/scr sh sim/lab/b4k/oq51_stage2b-t0102-27e582/run_all.sh (run from a scratch mirror $M=data/lab/scratch/rev_mirror holding copies of the needed sim/research files)",
+        "matched": true,
+        "notes": "rc=0, total 8 s. diff against the committed background_check.txt, node_count.csv, hs_bound.csv, controls_and_verdict.txt and posthoc_compressed_hs.txt is empty. The background hashes fde884e4… and 45f390ba… match SHA256SUMS.txt. VERDICT UNCERTIFIED; C(i) FAIL at h=0.02; C(ii) and C(iii) PASS."
+      },
+      {
+        "cmd": "shasum -a 256 PREREG.md; shasum -a 256 export_bg.cpp b4s_spectral.cpp",
+        "matched": true,
+        "notes": "PREREG d4da5920… matches the seal. Exporter 733add15… and B4s source d92a7d09… match the recorded hashes."
+      },
+      {
+        "cmd": "python3 -I data/lab/scratch/rev_scripts/indep_fd.py bg_h0.05_r60.txt bg_h0.1_r80.txt (independent 3-point FD Dirichlet Sturm-sequence count on the raw grid, no interpolation)",
+        "matched": true,
+        "notes": "λ2(h=0.05)=0.249532485 and λ2(h=0.1)=0.249496721, giving a Richardson value of 0.24954441, inside the author's bracket. λ1 → 0 as O(h²) (−3.8e-6 and −1.5e-5), consistent with D1. λ3 = 0.408. Raw-grid HS = 0.107616 (author 0.107615), ||T0||_est = 0.106732 (author 0.106731), ||P T0 P||_est = 0.015648 (author 0.015647), <Tφ,φ> = 0.103184."
+      },
+      {
+        "cmd": "python3 -I -B data/lab/scratch/rev_scripts/ctl_nodecount.py <mirror sim dir> (discriminating controls on the author's NodeCounter)",
+        "matched": false,
+        "notes": "Coulomb at h=0.02 reproduces the author's failure (E*=0.7500000289). Finer steps pass (0.7499999995 at h=0.01 and h=0.005). The smooth harmonic-oscillator control (exact 4) gives E*=4.00000029 at h=0.02 and 4.000000014 at h=0.01: non-conservative at both steps. This contradicts the author's singularity attribution (F1) but does not affect the verdict."
+      },
+      {
+        "cmd": "make verify",
+        "matched": true,
+        "notes": "SUMMARY: 30 passed, 0 failed"
+      }
+    ],
+    "claim_dispositions": [
+      {
+        "statement": "L_omega >= 0 on L^2_rad with kernel span{f}, via the half-line oscillation theorem",
+        "disposition": "supported_with_caveats",
+        "notes": "The logic is correct given (O1) and stage 2a premises. The reference is not verified in full text. FD check: λ1 → 0."
+      },
+      {
+        "statement": "Min–max lemma: 8||P_perp T_0 P_perp|| < mu_2 implies n^{<=0}(S_0) <= 1; compression used in the lemma, full norm in certification",
+        "disposition": "supported",
+        "notes": "Re-derived. Codimension argument, reduction by the eigenvector f, contradiction via <S_0x,x>>0."
+      },
+      {
+        "statement": "Non-oscillation radius r_+ = C(1+sqrt(1-kappa^2))/kappa^2; certified N(E)=1 implies lambda_2 >= E",
+        "disposition": "supported",
+        "notes": "Root of κ²r²−2Cr+C² checked. The non-oscillation lemma is correct. The code uses max(r_+, r_q) with a ρρ'>0 stop."
+      },
+      {
+        "statement": "Radial HS formula ||T_0||_HS^2 = 2∫m^2A and tail bound 2(A(R)+tau_1)tau_0",
+        "disposition": "supported",
+        "notes": "Kernel m(r)m(s)min(r,s) and the g=ρ'+κρ decay lemma re-derived. The C(ii) closed forms were checked by hand."
+      },
+      {
+        "statement": "Applied numbers E* <= lambda_2 and HS_up >= ||T_0||_HS hold only conditionally (CC)",
+        "disposition": "supported_with_caveats",
+        "notes": "The CC label is appropriate. The reviewer's smooth control shows the RK4 count can be non-conservative even on smooth potentials (F1)."
+      },
+      {
+        "statement": "E* = 0.2495444024 (B1) / 0.2495444179 (B2), identical at both h_ode; ground checks pass; lambda_2 < 1-omega^2",
+        "disposition": "supported_with_caveats",
+        "notes": "Reproduced exactly and confirmed by the independent FD/Richardson check. 'Agreement <1e-10' overstates resolution (F3)."
+      },
+      {
+        "statement": "8*HS_up = 0.86092 vs 0.9*E* = 0.22459 on all 8 combinations, ratio 3.450; NOT MET; lambda=2 also NOT MET",
+        "disposition": "supported",
+        "notes": "Reproduced. Independent raw-grid HS gives 8HS = 0.86093."
+      },
+      {
+        "statement": "Preregistered verdict UNCERTIFIED because of C(i) containment failure at h=0.02; C(ii), C(iii), background pass",
+        "disposition": "supported",
+        "notes": "Reproduced. The verdict logic in the code matches PREREG §V. C(iii) is correctly described as uninformative."
+      },
+      {
+        "statement": "HS bound nearly tight (HS/op = 1.008); loss from dropping compression: 8||P T P||_est = 0.1252 < E*",
+        "disposition": "supported",
+        "notes": "Independent power iteration on the raw grid gives 0.106732 and 0.015648. Nonbinding Nyström estimates, not rigorous lower bounds of the continuum norm."
+      },
+      {
+        "statement": "Post-hoc 8||P T P||_HS ≈ 0.1345 = 0.54 E* (nonbinding)",
+        "disposition": "supported_with_caveats",
+        "notes": "Identity ||PTP||²_HS = ||T||² − 2||Tφ||² + <Tφ,φ>² re-derived. Reproduced. Correctly labelled post hoc and not an upper bound."
+      },
+      {
+        "statement": "A separately preregistered compressed-HS criterion could certify n^{<=0}(S_0) <= 1 at omega = 0.474 (HYP)",
+        "disposition": "supported_with_caveats",
+        "notes": "The HYPOTHESIS label is appropriate. The margin is plausible given a compressed op-norm estimate of 0.125, but the compressed route is untested."
+      },
+      {
+        "statement": "Whether n^{<=0}(S_0) <= 1 at omega = 0.474 (OQ)",
+        "disposition": "supported",
+        "notes": "Correctly left open. It is not claimed either way."
+      }
+    ],
+    "independence_note": "Independently re-derived: the radial reduction of (−Δ)^{-1} to the kernel m(r)m(s)min(r,s) under ρ = ru; the HS formula 2∫m²A; the ρ_f decay lemma and tail bound; the min–max lemma D2; the roots of the exterior q(r) giving r_+; the compressed-HS trace identity; and the closed forms for A(R), the exact tail and 1/32 in control C(ii), which showed the κ1 discrepancy in F4. Independently re-ran the full run_all.sh in a scratch mirror (data/lab/scratch/rev_mirror), so the author's outputs were not overwritten. All committed outputs matched byte for byte. Wrote and ran an independent check with a different method: 3-point FD, Sturm-sequence counts on the raw background grid with no interpolation, Richardson extrapolation, raw-grid HS and power iteration. It confirmed λ2 ≈ 0.24954441, inside the author's bracket, and HS, op-norm and compressed-norm values to about 1e-5. Ran discriminating controls on the author's node counter (Coulomb at h=0.005; a smooth harmonic oscillator). These showed non-conservative RK4 bias on a smooth potential too. Checked the patch for new-files-only and scope, verified the PREREG and input source hashes, grep-checked the new files for restricted-benchmark mentions (none), and ran make verify (30 passed, 0 failed). References: the Simon arXiv abstract and PDF outline were retrieved, confirming the title, year and §3 heading, but not the theorem text. The Teschl bibliographic data was confirmed by web search but not the chapter pinpoint. All reviewer files are in data/lab/scratch/. The reviewer and author are the same provider (OD-014 C), so this review is not cross-provider independent."
+  },
+  "note": "Recorded verbatim by the lab runner from its local invocation log, under owner decision OD-003 (option A). This record is provenance only. It does not change the status of any claim; claims-register updates require a reviewed lab PR."
+}

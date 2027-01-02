@@ -1,0 +1,15 @@
+# files written by task t0102-eb990f only
+060988d1e0420c4367d4200c64772dc2b9be4a1bd3c157135e6994fd6689c3b4  research/track-b/B4k-krein-index/oq51-stage2a-t0102-eb990f/PREREG.md
+5d6849975256e16e303b5bb9926828f5f2249617d2c938b35b4db9f75905006f  research/track-b/B4k-krein-index/oq51-stage2a-t0102-eb990f/PREREG.sha256.txt
+3c720b085328bc019f610aa889ad046bb84c0d262d885f87a0dc94485d907e00  research/track-b/B4k-krein-index/oq51-stage2a-t0102-eb990f/REPORT.md
+733add15e216a64b8f53d9fe63c6b6b0c419dd8291e8af7c80dc814269c4b5b3  sim/lab/b4k/oq51_stage2a-t0102-eb990f/export_bg.cpp
+9212ccfeaf01c6517237b4ab81effed36bcb7a2c84903e668b292905a1dd58de  sim/lab/b4k/oq51_stage2a-t0102-eb990f/galerkin.py
+e553b728c79bb69a0d77aafd15904192ea2b390c7dbc3fd5eb4a03848f8efc8b  sim/lab/b4k/oq51_stage2a-t0102-eb990f/run_all.sh
+304ed3c378f5636008621ab2f939acfc46dcd7da328542046445f709f7d6ece4  data/lab/b4k/oq51_stage2a-t0102-eb990f/background_check.txt
+b6c97c709c47d38e0a140df48b006a88717dc25b2e30484263d4c215574384b0  data/lab/b4k/oq51_stage2a-t0102-eb990f/inertia_table.csv
+b8ad7e10b6dc18f0c38fcb45ee9ac7f13ab2e3f40d26f006f202713fc399d75f  data/lab/b4k/oq51_stage2a-t0102-eb990f/controls_and_verdicts.txt
+747abeda5519243fe02854bf8e83f51577e2c976c43dd2cc14f8ddac2bef0e8c  data/lab/b4k/oq51_stage2a-t0102-eb990f/run_log.txt
+# uncommitted scratch backgrounds (regenerate with run_all.sh):
+fde884e4aa125ae8588bdbbb08b467465f77dd1c03c8ed4116ac858ec0787e39  scratch:bg_h0.05_r60.txt
+4f95f93a6f5de2a9b4d379a22fe81692a1a6d3f4c981855232ff25840bd7ba88  scratch:bg_h0.1_r60.txt
+45f390ba47524931d857dd0e68af79b511dc04dde68415afaad59120d55ae16d  scratch:bg_h0.1_r80.txt

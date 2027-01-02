@@ -1,0 +1,23 @@
+BACKGROUND_CHECK PASS
+C(i) h_ode=0.020 N(-0.01)=0 N(+0.01)=1 E*=0.750000029 bracket=(0.750000029, 0.750000035] |E*-0.75|=2.89e-08 certified=True FAIL
+C(i) h_ode=0.010 N(-0.01)=0 N(+0.01)=1 E*=0.749999999 bracket=(0.749999999, 0.750000005] |E*-0.75|=5.22e-10 certified=True PASS
+CONTROL(i) FAIL
+C(ii) R=2 I(0.02)=0.027335350059 I(0.01)=0.027332487769 exact_R=0.027331532326 tailbound=9.661e-03 exact_tail=3.918e-03 HS_up=0.1923518280 HS_exact=0.1767766953 PASS
+C(ii) R=4 I(0.02)=0.031170928273 I(0.01)=0.031167816516 exact_R=0.031166777904 tailbound=1.119e-04 exact_tail=8.322e-05 HS_up=0.1768782729 HS_exact=0.1767766953 PASS
+C(ii) R=20 I(0.02)=0.031254161224 I(0.01)=0.031251041326 exact_R=0.031250000000 tailbound=1.118e-18 exact_tail=1.062e-18 HS_up=0.1767972882 HS_exact=0.1767766953 PASS
+C(ii) R=30 I(0.02)=0.031254161224 I(0.01)=0.031251041326 exact_R=0.031250000000 tailbound=2.265e-27 exact_tail=2.189e-27 HS_up=0.1767972882 HS_exact=0.1767766953 PASS
+CONTROL(ii) PASS
+CONTROL(iii) PASS (criterion at lambda=2 NOT MET on all 8 combinations)
+NODE_COUNTS certified+ground_ok on all (background,h_ode): True
+B1 h_ode=0.020 R_t=20: 8*HS_up=0.86091959  0.9*E*=0.22458996  ratio 8HS_up/E*=3.4500  NOT-MET | lambda=2: 32*HS_up=3.44367837 NOT-MET
+B1 h_ode=0.020 R_t=30: 8*HS_up=0.86091959  0.9*E*=0.22458996  ratio 8HS_up/E*=3.4500  NOT-MET | lambda=2: 32*HS_up=3.44367835 NOT-MET
+B1 h_ode=0.010 R_t=20: 8*HS_up=0.86091959  0.9*E*=0.22458996  ratio 8HS_up/E*=3.4500  NOT-MET | lambda=2: 32*HS_up=3.44367837 NOT-MET
+B1 h_ode=0.010 R_t=30: 8*HS_up=0.86091959  0.9*E*=0.22458996  ratio 8HS_up/E*=3.4500  NOT-MET | lambda=2: 32*HS_up=3.44367835 NOT-MET
+B2 h_ode=0.020 R_t=20: 8*HS_up=0.86091959  0.9*E*=0.22458998  ratio 8HS_up/E*=3.4500  NOT-MET | lambda=2: 32*HS_up=3.44367838 NOT-MET
+B2 h_ode=0.020 R_t=30: 8*HS_up=0.86091959  0.9*E*=0.22458998  ratio 8HS_up/E*=3.4500  NOT-MET | lambda=2: 32*HS_up=3.44367836 NOT-MET
+B2 h_ode=0.010 R_t=20: 8*HS_up=0.86091959  0.9*E*=0.22458998  ratio 8HS_up/E*=3.4500  NOT-MET | lambda=2: 32*HS_up=3.44367838 NOT-MET
+B2 h_ode=0.010 R_t=30: 8*HS_up=0.86091959  0.9*E*=0.22458998  ratio 8HS_up/E*=3.4500  NOT-MET | lambda=2: 32*HS_up=3.44367836 NOT-MET
+nonbinding B1: ||T_0||_op,est=0.10673108  ||P_perp T_0 P_perp||_est=0.01564693  8*compressed_est=0.12517542
+nonbinding B2: ||T_0||_op,est=0.10673108  ||P_perp T_0 P_perp||_est=0.01564693  8*compressed_est=0.12517542
+python_runtime_s 1.5
+VERDICT UNCERTIFIED

@@ -1,0 +1,6 @@
+profile h=0.050000000000000003 r_max=60 newton_res=9.948e-12 nodeless=1 Q=63.123642640428 C=3.474489302310 OK
+profile h=0.10000000000000001 r_max=80 newton_res=5.329e-12 nodeless=1 Q=63.123642900517 C=3.474489142217 OK
+max|df|=5.171e-08 max|dsigma|=2.304e-08 on (0,40] (tol 1e-5)
+profile h=0.050000000000000003: min sigma_0=0.142181 max sigma_0=0.942082192 on (0,r_max)
+profile h=0.10000000000000001: min sigma_0=0.142181 max sigma_0=0.956563456 on (0,r_max)
+BACKGROUND_CHECK PASS
