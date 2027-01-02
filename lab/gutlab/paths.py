@@ -30,6 +30,7 @@ PENDING_HANDOFFS = LAB_HOME / "state" / "pending-handoffs.json"   # dry runs nev
 LOGS = LAB_HOME / "logs"
 RUNS = LAB_HOME / "runs"
 WORKSPACES = LAB_HOME / "ws"
+PRESERVED = LAB_HOME / "preserved"   # local archives, never committed (may hold withheld reviews)
 HOMES = LAB_HOME / "homes"           # per-provider lab identities (separate HOME / config dirs)
 INTEGRATION = LAB_HOME / "integration" / "repo"
 INBOX = LAB_HOME / "inbox" / "steering"

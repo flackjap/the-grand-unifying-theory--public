@@ -19,7 +19,7 @@ from pathlib import Path
 import uuid
 from zoneinfo import ZoneInfo
 
-from . import advisor, decisions, disclosure, paths, providers, report, sandbox, workspace
+from . import advisor, cleanup, decisions, disclosure, paths, providers, report, sandbox, workspace
 from .policy import PolicyError, approve, load, load_config
 from .state import State
 
@@ -112,6 +112,14 @@ def cmd_daily(a):
             except Exception as e:  # noqa: BLE001
                 lab.state.event("public_snapshot", None, None, ok=False, detail=repr(e)[:300])
                 print(f"public snapshot failed: {e!r:.200}")
+            if keep_days := cfg.get("cleanup", {}).get("keep_days"):
+                try:
+                    r = cleanup.clear_finished(lab.state, keep_days)
+                    print(f"cleared the copies of {len(r['cleared'])} finished task(s)"
+                          + "".join(f"\n  kept {k['task']}: {k['why']}" for k in r["kept"]))
+                except Exception as e:  # noqa: BLE001 - housekeeping never fails the day
+                    lab.state.event("clear_finished_failed", None, None, error=repr(e)[:300])
+                    print(f"clearing finished tasks failed: {e!r:.200}")
 
 
 def _pending() -> list[dict]:
@@ -548,7 +556,8 @@ def cmd_task_add(a):
     if errs:
         sys.exit("rejected by policy: " + "; ".join(errs))
     tid = f"t{dt.date.today():%m%d}-{os.urandom(3).hex()}"
-    lab.state.upsert_task(tid, track=spec["track"], title=spec["title"][:200], spec=spec, author=spec["author"],
+    # The dry-run Lab above only validates. Its state is the dry-run database, which the daily run never reads.
+    State().upsert_task(tid, track=spec["track"], title=spec["title"][:200], spec=spec, author=spec["author"],
                           reviewer=spec["reviewer"], context_set=spec["context_set"], status="OPEN", step="PLANNED")
     print(f"queued {tid}")
 

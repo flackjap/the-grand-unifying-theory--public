@@ -71,6 +71,11 @@ commit_email = ""
 # and verification fails closed if it differs.
 python = ""
 
+# After the daily report, archive and remove the repository copies of tasks merged at least this many
+# days ago (lab/gutlab/cleanup.py). Remove this section to switch it off.
+[cleanup]
+keep_days = 3
+
 # Daily public snapshot (requires authority.publish_public_snapshot)
 [public]
 remote_url = "git@github.com:flackjap/the-grand-unifying-theory--public.git"

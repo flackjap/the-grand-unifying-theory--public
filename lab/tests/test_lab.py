@@ -10,6 +10,7 @@ import shutil
 import signal
 import subprocess
 import sys
+import tarfile
 import tempfile
 import time
 import unittest
@@ -23,7 +24,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
 import unittest.mock  # noqa: E402
 
-from gutlab import advisor, cli, decisions, disclosure, integrate, paths, records, report, workspace  # noqa: E402
+from gutlab import advisor, cleanup, cli, decisions, disclosure, integrate, paths, records, report, workspace  # noqa: E402
 from gutlab.policy import PolicyError  # noqa: E402
 from gutlab.loop import Lab  # noqa: E402
 from gutlab.policy import load  # noqa: E402
@@ -796,6 +797,23 @@ class AdvisorTests(unittest.TestCase):
         finally:
             shutil.rmtree(tree)
 
+    def test_task_add_queues_in_the_live_database(self):
+        """2026-12-31: task-add wrote to the dry-run database, so an operator's task never ran."""
+        import argparse
+        spec = {"track": "D", "title": "task-add probe", "author": "codex", "reviewer": "claude",
+                "context_set": "public-main"}
+        f = Path(tempfile.mkdtemp(prefix="task-add-")) / "t.json"
+        f.write_text(json.dumps(spec))
+        try:
+            with unittest.mock.patch.object(Lab, "validate", return_value=[]):
+                cli.cmd_task_add(argparse.Namespace(file=str(f)))
+            db = State()
+            ids = [t["id"] for t in db.open_tasks() if t["title"] == "task-add probe"]
+            self.assertEqual(len(ids), 1)
+            db.upsert_task(ids[0], status="FAILED")   # leave nothing open for other tests
+        finally:
+            shutil.rmtree(f.parent)
+
     def test_public_export_drops_excluded_paths(self):
         """Advisor traffic and the unreleased article candidate are committed but never exported."""
         sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "tools" / "release"))
@@ -1564,6 +1582,166 @@ class ReadinessTests(unittest.TestCase):
             self.assertEqual(advisor.report_status(self.st, self.day), "IN_PROGRESS")
         finally:
             self.st.end_run(rid2, "COMPLETED", "")
+
+
+class ClearFinishedTests(unittest.TestCase):
+    """Repository copies of merged tasks are archived, verified and removed. Everything else stays."""
+
+    def setUp(self):
+        self.tmp = Path(tempfile.mkdtemp(prefix="clear-"))
+        self.repo, self.ws, self.kept = self.tmp / "repo", self.tmp / "ws", self.tmp / "preserved"
+        self.repo.mkdir()
+        self.env = dict(os.environ, GIT_AUTHOR_NAME="t", GIT_AUTHOR_EMAIL="t@t", GIT_COMMITTER_NAME="t", GIT_COMMITTER_EMAIL="t@t")
+        self.git("init", "-q", "-b", "main")
+        self.on_main = self.commit("on-main.txt", "on main\n")
+        self.git("update-ref", "refs/remotes/origin/main", self.on_main)
+        self.git("checkout", "-q", "-b", "side")
+        self.off_main = self.commit("side.txt", "only on a side branch\n")
+        for name, val in (("WORKSPACES", self.ws), ("PRESERVED", self.kept)):
+            p = unittest.mock.patch.object(paths, name, val, create=True)
+            p.start()
+            self.addCleanup(p.stop)
+        self.st = State(self.tmp / "lab.sqlite")
+        self.addCleanup(self.unlock_and_remove)
+
+    def unlock_and_remove(self):
+        for d, _, _ in os.walk(self.tmp):
+            os.chmod(d, 0o700)
+        shutil.rmtree(self.tmp)
+
+    def git(self, *a):
+        return subprocess.run(["git", *a], cwd=self.repo, check=True, env=self.env, capture_output=True, text=True).stdout.strip()
+
+    def commit(self, name, text):
+        (self.repo / name).write_text(text)
+        self.git("add", "-A")
+        self.git("commit", "-q", "-m", name)
+        return self.git("rev-parse", "HEAD")
+
+    def task(self, tid, status="DONE", merged=True, age_days=5, commit=None):
+        copy = self.ws / tid / "author-r0-aaaaaa"
+        (copy / "data").mkdir(parents=True)
+        (copy / "on-main.txt").write_text("on main\n")
+        (copy / "data" / "scratch.txt").write_text(f"unique to {tid}\n")
+        (self.ws / tid / "review-r0-bbbbbb").mkdir()
+        (self.ws / tid / "patch.diff").write_text("patch")
+        (self.ws / tid / "integration.json").write_text(json.dumps({"merged": merged}))
+        self.st.upsert_task(tid, status=status, commit_sha=commit or self.on_main, title=tid)
+        self.st.conn.execute("UPDATE tasks SET updated=? WHERE id=?", (time.time() - age_days * 86400, tid))
+        return copy
+
+    def clear(self):
+        return cleanup.clear_finished(self.st, keep_days=3, repo=self.repo)
+
+    def archived(self, tid):
+        """path -> content, as the archive of `tid` restores it."""
+        d = self.kept / "finished-tasks" / tid
+        with tarfile.open(d / "files.tar.gz") as tf:
+            blobs = {m.name.rsplit("/", 1)[-1]: tf.extractfile(m).read() for m in tf}
+        rows = [l.split("\t") for l in (d / "MANIFEST.tsv").read_text().splitlines()[1:]]
+        return {json.loads(p): blobs.get(sha, sha) for sha, _, p in rows}
+
+    def test_merged_task_loses_its_copies_and_keeps_its_records(self):
+        self.task("t0101-aaaaaa")
+        r = self.clear()
+        self.assertEqual(r["cleared"], ["t0101-aaaaaa"])
+        self.assertEqual(sorted(os.listdir(self.ws / "t0101-aaaaaa")), ["integration.json", "patch.diff"])
+
+    def test_archive_restores_every_file_that_main_does_not_have(self):
+        copy = self.task("t0101-aaaaaa")
+        (copy / "from-side.txt").write_text("only on a side branch\n")   # in the repository, but not on main
+        self.clear()
+        self.assertEqual(self.archived("t0101-aaaaaa"), {
+            "author-r0-aaaaaa/data/scratch.txt": b"unique to t0101-aaaaaa\n",
+            "author-r0-aaaaaa/from-side.txt": b"only on a side branch\n"})
+
+    def test_everything_not_finished_merged_and_old_stays(self):
+        for i, st in enumerate(("REJECTED", "FAILED", "BLOCKED", "DEFERRED", "HELD", "OPEN")):
+            self.task(f"t0101-00000{i}", status=st)
+        self.task("t0101-00000a", age_days=2)
+        self.task("t0101-00000b", merged=False)
+        self.task("t0101-00000c", commit=self.off_main)
+        (self.task("t0101-00000d").parent / "integration.json").unlink()
+        r = self.clear()
+        self.assertEqual(r["cleared"], [])
+        for d in self.ws.iterdir():
+            self.assertTrue((d / "author-r0-aaaaaa" / "data" / "scratch.txt").exists(), d.name)
+        self.assertEqual(sorted(k["task"] for k in r["kept"]), ["t0101-00000b", "t0101-00000c", "t0101-00000d"])
+
+    def test_unreadable_folder_keeps_the_task_and_others_still_clear(self):
+        locked = self.task("t0101-aaaaaa") / "data"
+        locked.chmod(0)
+        self.task("t0101-bbbbbb")
+        r = self.clear()
+        locked.chmod(0o700)
+        self.assertEqual(r["cleared"], ["t0101-bbbbbb"])
+        self.assertTrue((locked / "scratch.txt").exists())
+        self.assertFalse((self.kept / "finished-tasks" / "t0101-aaaaaa").exists())
+
+    def test_damaged_archive_deletes_nothing(self):
+        copy = self.task("t0101-aaaaaa")
+        real = cleanup.write_archive
+
+        def damaged(d, files):
+            real(d, files)
+            with tarfile.open(d / "files.tar.gz", "w:gz"):
+                pass
+        with unittest.mock.patch.object(cleanup, "write_archive", damaged):
+            r = self.clear()
+        self.assertEqual(r["cleared"], [])
+        self.assertTrue((copy / "data" / "scratch.txt").exists())
+        self.assertEqual(list((self.kept / "finished-tasks").iterdir()), [])
+
+    def test_links_are_recorded_and_never_followed(self):
+        outside = self.tmp / "outside"
+        outside.mkdir()
+        (outside / "precious.txt").write_text("precious")
+        copy = self.task("t0101-aaaaaa")
+        (copy / "link").symlink_to(outside)
+        (self.ws / "t0101-aaaaaa" / "author-r1-cccccc").symlink_to(outside)
+        self.clear()
+        self.assertEqual((outside / "precious.txt").read_text(), "precious")
+        self.assertFalse(copy.exists())
+        self.assertEqual(self.archived("t0101-aaaaaa")["author-r0-aaaaaa/link"], f"link:{outside}")
+
+    def test_read_only_folders_are_removed(self):
+        copy = self.task("t0101-aaaaaa")
+        (copy / "data").chmod(0o500)
+        self.assertEqual(self.clear()["cleared"], ["t0101-aaaaaa"])
+        self.assertFalse(copy.exists())
+
+    def test_interrupted_removal_is_finished_without_touching_the_first_archive(self):
+        self.task("t0101-aaaaaa")
+        with unittest.mock.patch.object(cleanup, "_remove", side_effect=OSError("interrupted")):
+            self.assertEqual(self.clear()["cleared"], [])
+        first = (self.kept / "finished-tasks" / "t0101-aaaaaa" / "files.tar.gz").read_bytes()
+        self.assertEqual(self.clear()["cleared"], ["t0101-aaaaaa"])
+        self.assertEqual((self.kept / "finished-tasks" / "t0101-aaaaaa" / "files.tar.gz").read_bytes(), first)
+        self.assertEqual(self.clear(), {"cleared": [], "kept": []})   # nothing left to do
+
+    def daily(self, dry_run=False, cfg=None, clear=None):
+        calls = []
+        rec = lambda n, v=None: lambda *a, **k: calls.append(n) or v  # noqa: E731
+        lab = unittest.mock.Mock(policy=test_policy(), state=self.st)
+        lab.run.return_value = "COMPLETED"
+        m = unittest.mock.patch.multiple
+        with unittest.mock.patch("gutlab.loop.Lab", return_value=lab), \
+             m(cli, load=lambda **k: test_policy(), catch_up_handoffs=rec("catch-up"), make_report=rec("report", ("", True)),
+               publish_day=rec("publish"), publish_public=rec("public"),
+               load_config=lambda p: {"schedule": {}, "advisor": {"timezone": "Europe/Belgrade"}, **(cfg if cfg is not None else {"cleanup": {"keep_days": 3}})}), \
+             m(advisor, sync_guidance=rec("sync", []), publish_catch_up=rec("review")), \
+             unittest.mock.patch.object(cleanup, "clear_finished", clear or rec("clear", {"cleared": [], "kept": []})):
+            cli.cmd_daily(unittest.mock.Mock(dry_run=dry_run, no_integrate=True, iterations=1))
+        return calls
+
+    def test_daily_run_clears_last_and_only_when_configured(self):
+        self.assertEqual(self.daily()[-2:], ["public", "clear"])
+        self.assertNotIn("clear", self.daily(dry_run=True))
+        self.assertNotIn("clear", self.daily(cfg={}))
+
+    def test_failed_clearing_does_not_fail_the_daily_run(self):
+        self.assertIn("public", self.daily(clear=unittest.mock.Mock(side_effect=OSError("disk"))))
+        self.assertEqual(self.st.conn.execute("SELECT count(*) FROM events WHERE kind='clear_finished_failed'").fetchone()[0], 1)
 
 
 class PinnedPythonTests(unittest.TestCase):

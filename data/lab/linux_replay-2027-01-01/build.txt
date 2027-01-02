@@ -1,0 +1,1 @@
+g++ -O3 -std=c++17 -Wall -Wextra -Wno-unused-variable -Wno-unused-but-set-variable -Wno-unused-parameter sim/replay_f1_h1_i1_fixed_tqli.cpp -o sim/replay_f1_h1_i1_fixed_tqli

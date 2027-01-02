@@ -35,6 +35,8 @@ This section takes precedence over every section below. **The 12-31 date may be 
 6. **Sections 1, 2 and 9 (OD-021, OD-018).** Correct the four Section 1/2 units. Regenerate Section 9 with current decision counts and a complete seal.
 7. **Reconcile and assemble** the report, then one independent cross-provider read of the changed text and of Sections 3, 4 and 7, then one readiness matrix.
 
+**State on 2027-01-01 (evening).** Item 0 is done (t0101-77b453), and the operator applied its findings and stored the Linux replay log in `data/lab/linux_replay-2027-01-01/`. Do not plan another reading of the article. No review item is open for deliverable A, which waits only for the owner. Spend review capacity on deliverable B.
+
 **State on 2026-12-31 (evening).** Item 4 is done (t1231-97a785). Items 1 and 2 are prepared but not applied: use the packages of t1231-ac7673 (20 of 26 report units) and t1231-8241d4 (five register cells), and do not prepare them again. OD-005 to OD-023 are all recorded as RESOLVED since 2026-12-31 (evening), so items 1, 2, 3 and 6 can now be applied, each within the conditions written in its resolution note. The register checker passed after t1231-8241d4 and now lists only the review records of 2026-12-31 as unmapped. Account for them in the same way when item 2 is applied.
 
 If none of the decisions is recorded, the useful independent work is limited: finish deferred reviews, prepare (as text under `research/`, not applied) the successor checks and exact edits for items 1 and 2 so that they can land in one step, then stop. Do not fill the day.

@@ -1,0 +1,41 @@
+=== [1/3] Replaying Phase F1 (seed 2026112201ULL, N_big=500, N_ens=10) ===
+  F1: c_eff old=4.201100 vs fixed=4.201100 | p_raw old=1.849188 vs fixed=1.849188 | boost_diff old=0.00e+00 vs fixed=0.00e+00 | max|dS|=0.000e+00
+  F1 solver stats OLD: calls=434, r0_breaks=0, r0_false_skips=3, iter>80=0, max_res=3.772e-15, max_ortho=4.449e-15
+  F1 solver stats FIX: calls=434, r0_breaks=0, max_iter=9, max_res=3.772e-15, max_ortho=4.449e-15
+
+=== [2/3] Replaying Phase H1 (seed 2026112208ULL, H1-3: 7 spacetimes, N=360, N_sub=162, M=48) ===
+  H1: dS_SY/d(RV) old=+0.015963 vs fixed=+0.015860 | dS_raw/d(RV) old=-0.105727 vs fixed=-0.105718 | max|dS|=8.055e-04
+  H1 solver stats OLD: calls=2352, r0_breaks=0, r0_false_skips=13, iter>80=0, max_res=1.894e-02, max_ortho=3.885e-15
+  H1 solver stats FIX: calls=2352, r0_breaks=0, max_iter=10, max_res=3.515e-15, max_ortho=3.885e-15
+
+=== [3/3] Replaying Phase I1 (seed 2026112209ULL: I1-1, I1-2A isolation, I1-2B) ===
+  I1-1 m=0.0 | dS_SY(dS-AdS) old=+0.107677 vs fix=+0.107677 | dS_raw old=+0.813944 vs fix=+0.813944
+  I1-1 m=2.5 | dS_SY(dS-AdS) old=+0.058959 vs fix=+0.058959 | dS_raw old=+0.440533 vs fix=+0.440533
+  I1-1 m=5.0 | dS_SY(dS-AdS) old=+0.064626 vs fix=+0.064626 | dS_raw old=+0.124326 vs fix=+0.124326
+  I1-2A gap=0.01 | I_raw old=0.26882 fix=0.26882 | ArmA(old+mis)=+0.17844(neg=7) | ArmB(fix+mis)=+0.17947(neg=7) | ArmC1(fix+matAvg)=+0.17169(neg=0) | ArmC2(fix+matGeo)=+0.17408(neg=0)
+  I1-2A gap=0.05 | I_raw old=0.19360 fix=0.19360 | ArmA(old+mis)=-0.00554(neg=6) | ArmB(fix+mis)=-0.00554(neg=6) | ArmC1(fix+matAvg)=+0.11534(neg=0) | ArmC2(fix+matGeo)=+0.11618(neg=0)
+  I1-2A gap=0.12 | I_raw old=0.12784 fix=0.12784 | ArmA(old+mis)=+0.05273(neg=6) | ArmB(fix+mis)=+0.05273(neg=6) | ArmC1(fix+matAvg)=+0.06244(neg=0) | ArmC2(fix+matGeo)=+0.06355(neg=0)
+  I1-2A gap=0.24 | I_raw old=0.09509 fix=0.09509 | ArmA(old+mis)=+0.08412(neg=4) | ArmB(fix+mis)=+0.08412(neg=4) | ArmC1(fix+matAvg)=+0.03737(neg=0) | ArmC2(fix+matGeo)=+0.03729(neg=0)
+  I1-2B AdS_2 (H=1.40) | I_raw(m=0) old=0.17832 fix=0.17832 | I_raw(m=3) old=0.15831 fix=0.15831
+  I1-2B Flat M_2 (H=0) | I_raw(m=0) old=0.18225 fix=0.18225 | I_raw(m=3) old=0.15470 fix=0.15470
+  I1-2B dS_2  (H=1.40) | I_raw(m=0) old=0.20387 fix=0.20387 | I_raw(m=3) old=0.16905 fix=0.16905
+  I1 solver stats OLD: calls=5120, r0_breaks=0, r0_false_skips=10, iter>80=0, max_res=5.005e-01, max_ortho=3.417e-15
+  I1 solver stats FIX: calls=7424, r0_breaks=0, max_iter=14, max_res=3.898e-15, max_ortho=3.417e-15
+  [FAIL] Orig H1 S_raw row | formatted="32.8055" expected="32.8048" (raw=32.805532811719608)
+  [FAIL] Orig H1 S_SY row | formatted="2.2047" expected="2.2055" (raw=2.2047181126768849)
+  [FAIL] Orig H1 S_raw row | formatted="32.7256" expected="32.7258" (raw=32.725598403380666)
+  [FAIL] Orig H1 S_SY row | formatted="2.2440" expected="2.2441" (raw=2.2439952772139096)
+  [FAIL] Orig H1 S_raw row | formatted="32.2167" expected="32.2163" (raw=32.216728198140444)
+  [FAIL] Orig H1 S_SY row | formatted="2.2630" expected="2.2632" (raw=2.2630010180755731)
+  [FAIL] Orig H1 S_raw row | formatted="32.7172" expected="32.7166" (raw=32.717217379827652)
+  [FAIL] Orig H1 S_SY row | formatted="2.2479" expected="2.2483" (raw=2.2479237660791465)
+  [FAIL] Orig H1 slope_SY | formatted="+0.0160" expected="+0.0159" (raw=0.015963087139977111)
+  [FAIL] Orig I1-2A ArmA I_SY row | formatted="0.1784" expected="0.1795" (raw=0.17844069880195237)
+  [FAIL] Orig I1-2A ArmA I_SY row | formatted="0.0527" expected="0.0514" (raw=0.052731759045904644)
+  [FAIL] H1 per-realization max|old-fix| == 0.0
+  [FAIL] I1-1 per-realization max|old-fix| == 0.0
+  [FAIL] Old F1 r0_false_skips == 0
+  [FAIL] Old H1 r0_false_skips == 0
+  [FAIL] Old I1 r0_false_skips == 4
+  [FAIL] I1-2A gap=0.12 tqli bug shift in [1e-3, 2e-3]
+REPLAY REGRESSION CHECKS: 65 passed, 17 failed

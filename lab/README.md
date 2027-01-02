@@ -31,10 +31,11 @@ every agent call: sandbox-exec (Seatbelt) + per-call egress proxy + per-provider
 | `gutlab/loop.py` | The research loop, budgets, quota-aware allocation, deferral (authorship is never reassigned) |
 | `gutlab/integrate.py` | Branch, exact-commit verification, PR with evidence, delegated-merge eligibility (pure function) |
 | `gutlab/report.py` | Daily report: deterministic operations sections plus LLM scientific narrative; local and sanitized repository copies |
+| `gutlab/cleanup.py` | After the daily report: archive and remove the repository copies of tasks merged at least `[cleanup] keep_days` ago. Unfinished, rejected, failed and blocked tasks are never touched |
 | `gutlab/beads.py` | Neutral Beads create/update/close as actor `gutlab` |
 | `prompts/`, `schemas/` | Role prompts and strict JSON result contracts (plan, result, review, report) |
 
-Runtime data lives outside the repository, in `~/gut-lab/` (override with `GUTLAB_HOME`): `approved/` (policy copy + hash), `state/lab.sqlite`, `runs/<run>/<task>/<invocation>/` (cmd, sandbox profile, stdout/stderr, egress log, outcome), `ws/` (task workspaces), `homes/<provider>/` (lab identities), `integration/repo`, `inbox/steering/`, `reports/`, `control/`.
+Runtime data lives outside the repository, in `~/gut-lab/` (override with `GUTLAB_HOME`): `approved/` (policy copy + hash), `state/lab.sqlite`, `runs/<run>/<task>/<invocation>/` (cmd, sandbox profile, stdout/stderr, egress log, outcome), `ws/` (task workspaces), `preserved/` (local archives, never committed), `homes/<provider>/` (lab identities), `integration/repo`, `inbox/steering/`, `reports/`, `control/`.
 
 ## Commands
 
